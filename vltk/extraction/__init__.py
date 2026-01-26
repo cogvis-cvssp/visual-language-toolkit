@@ -1,7 +1,91 @@
 """
 Pose extraction wrappers.
 
-Provides consistent interfaces for different extraction backends.
+Provides consistent interfaces for different extraction backends:
+- MediaPipe: Body, hand, and face landmarks
+- WiLoR: High-quality 3D hand poses with MANO parameters
+- NLF: Full-body SMPLX poses
+- Uplift: 2D to 3D pose conversion
+
+Example usage:
+    from vltk.extraction import MediaPipeExtractor, extract_mediapipe
+
+    # Using the class
+    extractor = MediaPipeExtractor()
+    extractor.load_model()
+    result = extractor.extract_from_video("video.mp4")
+
+    # Using the convenience function
+    result = extract_mediapipe("video.mp4", output_path="poses.h5")
 """
 
-__all__ = []
+from vltk.extraction.base import (
+    PoseExtractor,
+    ExtractionConfig,
+    ExtractionResult,
+    get_video_info,
+    read_video_frames,
+)
+
+# Lazy imports to avoid loading heavy dependencies
+def __getattr__(name):
+    """Lazy import extraction modules."""
+    if name in ("MediaPipeExtractor", "MediaPipeConfig", "extract_mediapipe"):
+        from vltk.extraction.mediapipe import (
+            MediaPipeExtractor,
+            MediaPipeConfig,
+            extract_mediapipe,
+        )
+        return locals()[name]
+
+    elif name in ("WiLoRExtractor", "WiLoRConfig", "extract_wilor"):
+        from vltk.extraction.wilor import (
+            WiLoRExtractor,
+            WiLoRConfig,
+            extract_wilor,
+        )
+        return locals()[name]
+
+    elif name in ("NLFExtractor", "NLFConfig", "extract_nlf"):
+        from vltk.extraction.nlf import (
+            NLFExtractor,
+            NLFConfig,
+            extract_nlf,
+        )
+        return locals()[name]
+
+    elif name in ("PoseUplifter", "UpliftConfig", "uplift_poses"):
+        from vltk.extraction.uplift import (
+            PoseUplifter,
+            UpliftConfig,
+            uplift_poses,
+        )
+        return locals()[name]
+
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+__all__ = [
+    # Base classes
+    "PoseExtractor",
+    "ExtractionConfig",
+    "ExtractionResult",
+    "get_video_info",
+    "read_video_frames",
+    # MediaPipe
+    "MediaPipeExtractor",
+    "MediaPipeConfig",
+    "extract_mediapipe",
+    # WiLoR
+    "WiLoRExtractor",
+    "WiLoRConfig",
+    "extract_wilor",
+    # NLF
+    "NLFExtractor",
+    "NLFConfig",
+    "extract_nlf",
+    # Uplift
+    "PoseUplifter",
+    "UpliftConfig",
+    "uplift_poses",
+]

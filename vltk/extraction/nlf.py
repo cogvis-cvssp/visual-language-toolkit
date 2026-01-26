@@ -1,0 +1,349 @@
+"""
+NLF (Neural Lifting Field) SMPLX pose extraction wrapper.
+
+NLF provides full-body SMPLX parameters including body, hands, and face.
+This wrapper integrates with the signmunculusisambard pipeline.
+
+Usage:
+    from vltk.extraction.nlf import NLFExtractor, NLFConfig
+
+    config = NLFConfig(
+        model_path="path/to/nlf_model.torchscript",
+        smplx_path="path/to/SMPLX_NEUTRAL.npz",
+    )
+    extractor = NLFExtractor(config)
+    extractor.load_model()
+    result = extractor.extract_from_video("video.mp4")
+"""
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Optional, Dict, Any, Union, List
+import numpy as np
+
+from vltk.data.core import PoseSequence
+from vltk.extraction.base import (
+    PoseExtractor,
+    ExtractionConfig,
+    ExtractionResult,
+    get_video_info,
+)
+
+
+@dataclass
+class NLFConfig(ExtractionConfig):
+    """NLF-specific configuration."""
+    # Model paths
+    model_path: Optional[str] = None
+    smplx_path: Optional[str] = None
+    detector_path: Optional[str] = None
+
+    # Processing parameters
+    detection_confidence: float = 0.05
+    img_batch_size: int = 64
+    det_batch_size: int = 64
+
+    # SMPLX parameters
+    num_betas: int = 10
+    fov: float = 60.0
+
+    # GPU acceleration
+    use_amp: bool = True
+    use_gpu_decode: bool = True
+
+
+class NLFExtractor(PoseExtractor):
+    """
+    NLF full-body pose extractor.
+
+    Extracts 55 SMPLX keypoints (body + hands + face) with full
+    SMPLX parameters including shape and pose.
+    """
+
+    def __init__(self, config: Optional[NLFConfig] = None):
+        super().__init__(config or NLFConfig())
+        self.config: NLFConfig = self.config
+        self._processor = None
+
+    @property
+    def name(self) -> str:
+        return "nlf"
+
+    @property
+    def output_format(self) -> str:
+        return "smplx"
+
+    def load_model(self, **kwargs) -> None:
+        """
+        Load NLF model.
+
+        Requires the signmunculusisambard NLF processor.
+        """
+        model_path = kwargs.get("model_path", self.config.model_path)
+        smplx_path = kwargs.get("smplx_path", self.config.smplx_path)
+        detector_path = kwargs.get("detector_path", self.config.detector_path)
+
+        if model_path is None:
+            raise ValueError(
+                "NLF model_path required. "
+                "Set via NLFConfig or load_model(model_path=...)"
+            )
+
+        # Try to import from signmunculusisambard
+        try:
+            import sys
+            nlf_path = Path("/home/ef0036/Projects/signmunculusisambard/NLF_SIF")
+            if nlf_path.exists():
+                sys.path.insert(0, str(nlf_path))
+
+            from nlf_processor import NLFProcessorOptimized, NLFConfig as NLFProcessorConfig
+        except ImportError:
+            raise ImportError(
+                "NLF processor not found. Ensure signmunculusisambard "
+                "is available at /home/ef0036/Projects/signmunculusisambard"
+            )
+
+        # Create processor config
+        nlf_config = NLFProcessorConfig(
+            model_path=model_path,
+            smplx_path=smplx_path,
+            detector_path=detector_path,
+        )
+
+        # Initialize processor
+        import torch
+        device = torch.device(self.config.device)
+        self._processor = NLFProcessorOptimized(nlf_config, device)
+        self._initialized = True
+
+    def extract_from_video(
+        self,
+        video_path: Union[str, Path],
+        output_path: Optional[Union[str, Path]] = None,
+    ) -> ExtractionResult:
+        """Extract full-body poses from video."""
+        if not self._initialized:
+            self.load_model()
+
+        video_path = Path(video_path)
+        info = get_video_info(video_path)
+
+        try:
+            import torch
+
+            # Use GPU video decoding if available
+            if self.config.use_gpu_decode:
+                frames = self._decode_video_gpu(video_path)
+            else:
+                from vltk.extraction.base import read_video_frames
+                frames = read_video_frames(video_path)
+                frames = torch.from_numpy(frames).to(self.config.device)
+
+            # Process frames
+            results = self._processor.process_frames(frames, base_frame_idx=0)
+
+            # Convert to PoseSequence
+            poses = self._results_to_poses(results, info["fps"], info["num_frames"])
+
+            result = ExtractionResult(
+                poses=poses,
+                num_frames=info["num_frames"],
+                num_detections=results.get("num_detections", 0),
+                fps=info["fps"],
+                metadata={
+                    "source_video": str(video_path),
+                    "video_info": info,
+                    "extractor": self.name,
+                }
+            )
+
+            if output_path is not None:
+                self._save_nlf_results(results, output_path, info)
+
+            return result
+
+        except Exception as e:
+            return ExtractionResult(
+                errors=[str(e)],
+                fps=info.get("fps", 25.0),
+            )
+
+    def _decode_video_gpu(self, video_path: Path) -> "torch.Tensor":
+        """Decode video using GPU acceleration."""
+        try:
+            import decord
+            decord.bridge.set_bridge("torch")
+
+            vr = decord.VideoReader(
+                str(video_path),
+                ctx=decord.gpu(int(self.config.device.split(":")[-1])),
+            )
+            frames = vr.get_batch(range(len(vr)))
+            return frames
+
+        except Exception:
+            # Fallback to CPU decoding
+            from vltk.extraction.base import read_video_frames
+            import torch
+
+            frames = read_video_frames(video_path)
+            return torch.from_numpy(frames).to(self.config.device)
+
+    def _results_to_poses(
+        self,
+        results: Dict[str, Any],
+        fps: float,
+        num_frames: int,
+    ) -> PoseSequence:
+        """Convert NLF results to PoseSequence."""
+        # NLF outputs sparse detections with frame_idx
+        joints3d = results.get("joints3d", np.array([]))
+        frame_idx = results.get("frame_idx", np.array([]))
+
+        # Initialize dense arrays (T, 55, 3) for SMPLX joints
+        data = np.zeros((num_frames, 55, 3), dtype=np.float32)
+        confidence = np.zeros((num_frames, 55), dtype=np.float32)
+
+        # Fill in detected poses (take first detection per frame)
+        for frame in range(num_frames):
+            if frame < len(frame_idx):
+                start_idx, count = frame_idx[frame]
+                if count > 0 and start_idx < len(joints3d):
+                    data[frame] = joints3d[start_idx]
+                    conf = results.get("joint_uncertainties", None)
+                    if conf is not None and start_idx < len(conf):
+                        confidence[frame] = 1.0 - np.clip(conf[start_idx], 0, 1)
+                    else:
+                        confidence[frame] = 1.0
+
+        return PoseSequence(
+            data=data,
+            fps=fps,
+            format="smplx",
+            confidence=confidence,
+            metadata={
+                "num_keypoints": 55,
+                "keypoint_format": "smplx_55",
+                "sparse_results": {
+                    "num_detections": len(joints3d),
+                    "frame_idx": frame_idx,
+                }
+            }
+        )
+
+    def _save_nlf_results(
+        self,
+        results: Dict[str, Any],
+        output_path: Path,
+        video_info: Dict[str, Any],
+    ) -> None:
+        """Save NLF results in native H5 format."""
+        try:
+            import h5py
+            import hdf5plugin
+        except ImportError:
+            raise ImportError("h5py and hdf5plugin required for saving")
+
+        output_path = Path(output_path)
+        compress_kwargs = hdf5plugin.LZ4() if self.config.compress else {}
+
+        with h5py.File(output_path, "w") as f:
+            # Save main arrays
+            for key in ["joints3d", "joints2d", "joint_uncertainties",
+                       "img_idx", "frame_idx", "boxes"]:
+                if key in results and results[key] is not None:
+                    f.create_dataset(key, data=results[key], **compress_kwargs)
+
+            # Save SMPLX parameters
+            if "smplx" in results:
+                grp = f.create_group("smplx")
+                for key, value in results["smplx"].items():
+                    if isinstance(value, np.ndarray):
+                        grp.create_dataset(key, data=value, **compress_kwargs)
+
+            # Metadata
+            f.attrs["fps"] = video_info["fps"]
+            f.attrs["num_frames"] = video_info["num_frames"]
+            f.attrs["extractor"] = self.name
+
+    def extract_from_frames(
+        self,
+        frames: np.ndarray,
+        fps: float = 25.0,
+    ) -> ExtractionResult:
+        """Extract from numpy frames."""
+        if not self._initialized:
+            self.load_model()
+
+        import torch
+        frames_tensor = torch.from_numpy(frames).to(self.config.device)
+
+        results = self._processor.process_frames(frames_tensor, base_frame_idx=0)
+        poses = self._results_to_poses(results, fps, len(frames))
+
+        return ExtractionResult(
+            poses=poses,
+            num_frames=len(frames),
+            num_detections=results.get("num_detections", 0),
+            fps=fps,
+        )
+
+    def get_smplx_params(
+        self,
+        video_path: Union[str, Path],
+    ) -> Dict[str, np.ndarray]:
+        """
+        Extract full SMPLX parameters (not just keypoints).
+
+        Returns:
+            Dictionary with SMPLX parameters:
+            - global_orient: (M, 3) root rotation
+            - body_pose: (M, 63) body joint rotations
+            - left_hand_pose: (M, 45) left hand rotations
+            - right_hand_pose: (M, 45) right hand rotations
+            - betas: (M, 10) shape parameters
+            - trans: (M, 3) translation
+        """
+        if not self._initialized:
+            self.load_model()
+
+        import torch
+
+        video_path = Path(video_path)
+        if self.config.use_gpu_decode:
+            frames = self._decode_video_gpu(video_path)
+        else:
+            from vltk.extraction.base import read_video_frames
+            frames = read_video_frames(video_path)
+            frames = torch.from_numpy(frames).to(self.config.device)
+
+        results = self._processor.process_frames(frames, base_frame_idx=0)
+
+        return results.get("smplx", {})
+
+
+# Convenience function
+def extract_nlf(
+    video_path: Union[str, Path],
+    model_path: str,
+    output_path: Optional[Union[str, Path]] = None,
+    smplx_path: Optional[str] = None,
+) -> ExtractionResult:
+    """
+    Quick extraction using NLF.
+
+    Args:
+        video_path: Input video path
+        model_path: Path to NLF TorchScript model
+        output_path: Optional output H5 path
+        smplx_path: Optional path to SMPLX neutral model
+
+    Returns:
+        ExtractionResult with full-body poses
+    """
+    config = NLFConfig(
+        model_path=model_path,
+        smplx_path=smplx_path,
+    )
+    extractor = NLFExtractor(config)
+    return extractor.extract_from_video(video_path, output_path)
