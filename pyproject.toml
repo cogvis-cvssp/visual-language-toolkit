@@ -1,0 +1,92 @@
+[project]
+name = "vltk"
+version = "0.1.0"
+description = "Visual Language Toolkit for sign language research"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Sign Language Research Team"}
+]
+keywords = ["sign language", "computer vision", "machine learning", "linguistics", "ELAN"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "h5py>=3.8.0",
+    "tqdm>=4.65.0",
+    "pyyaml>=6.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+# Pose extraction backends
+mediapipe = ["mediapipe>=0.10.0"]
+wilor = ["torch>=2.0.0"]
+nlf = ["torch>=2.0.0"]
+
+# Deep learning
+torch = ["torch>=2.0.0", "torchvision>=0.15.0"]
+
+# Data loading (for LMDB support)
+data = ["lmdb>=1.4.0", "msgpack>=1.0.0"]
+
+# Metrics
+metrics = ["sacrebleu>=2.3.0", "rouge-score>=0.1.2"]
+
+# Analysis
+analysis = ["scikit-learn>=1.3.0", "umap-learn>=0.5.0", "hdbscan>=0.8.0"]
+
+# Visualization
+vis = ["matplotlib>=3.7.0", "opencv-python>=4.8.0"]
+
+# Development
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+# All optional deps (except dev)
+all = ["vltk[mediapipe,torch,data,metrics,analysis,vis]"]
+
+[project.scripts]
+vltk = "vltk.cli:main"
+
+[project.urls]
+Repository = "https://github.com/yourusername/vltk"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["vltk*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=vltk"
