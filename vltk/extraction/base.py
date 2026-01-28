@@ -2,36 +2,42 @@
 Base classes for pose extraction.
 """
 
+import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional, Dict, Any, Union, List
+from typing import Any
+
 import numpy as np
 
 from vltk.data.core import PoseSequence
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
 class ExtractionConfig:
     """Base configuration for extraction."""
+
     device: str = "cuda:0"
     batch_size: int = 32
     confidence_threshold: float = 0.5
     output_format: str = "h5"
     compress: bool = True
     verbose: bool = True
-    extra: Dict[str, Any] = field(default_factory=dict)
+    extra: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
 class ExtractionResult:
     """Result from pose extraction."""
-    poses: Optional[PoseSequence] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+
+    poses: PoseSequence | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
     num_frames: int = 0
     num_detections: int = 0
     fps: float = 25.0
-    errors: List[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
 
     @property
     def success(self) -> bool:
@@ -46,7 +52,7 @@ class PoseExtractor(ABC):
     the required methods for consistent API.
     """
 
-    def __init__(self, config: Optional[ExtractionConfig] = None):
+    def __init__(self, config: ExtractionConfig | None = None):
         """
         Initialize the extractor.
 
@@ -82,8 +88,8 @@ class PoseExtractor(ABC):
     @abstractmethod
     def extract_from_video(
         self,
-        video_path: Union[str, Path],
-        output_path: Optional[Union[str, Path]] = None,
+        video_path: str | Path,
+        output_path: str | Path | None = None,
     ) -> ExtractionResult:
         """
         Extract poses from a video file.
@@ -118,7 +124,7 @@ class PoseExtractor(ABC):
     def save_results(
         self,
         result: ExtractionResult,
-        output_path: Union[str, Path],
+        output_path: str | Path,
     ) -> Path:
         """
         Save extraction results to file.
@@ -146,10 +152,10 @@ class PoseExtractor(ABC):
 
     def process_batch(
         self,
-        video_paths: List[Union[str, Path]],
-        output_dir: Union[str, Path],
+        video_paths: list[str | Path],
+        output_dir: str | Path,
         skip_existing: bool = True,
-    ) -> Dict[str, ExtractionResult]:
+    ) -> dict[str, ExtractionResult]:
         """
         Process multiple videos.
 
@@ -180,17 +186,48 @@ class PoseExtractor(ABC):
             try:
                 result = self.extract_from_video(video_path, output_path)
                 results[str(video_path)] = result
-            except Exception as e:
-                results[str(video_path)] = ExtractionResult(
-                    errors=[str(e)]
-                )
+            except FileNotFoundError as e:
+                error_msg = f"Video file not found: {e}"
+                logger.error(error_msg)
+                results[str(video_path)] = ExtractionResult(errors=[error_msg])
                 if self.config.verbose:
-                    print(f"  Error: {e}")
+                    print(f"  Error: {error_msg}")
+            except PermissionError as e:
+                error_msg = f"Permission denied accessing video: {e}"
+                logger.error(error_msg)
+                results[str(video_path)] = ExtractionResult(errors=[error_msg])
+                if self.config.verbose:
+                    print(f"  Error: {error_msg}")
+            except (OSError, IOError) as e:
+                error_msg = f"IO error processing video: {e}"
+                logger.error(error_msg)
+                results[str(video_path)] = ExtractionResult(errors=[error_msg])
+                if self.config.verbose:
+                    print(f"  Error: {error_msg}")
+            except ValueError as e:
+                error_msg = f"Invalid video data: {e}"
+                logger.error(error_msg)
+                results[str(video_path)] = ExtractionResult(errors=[error_msg])
+                if self.config.verbose:
+                    print(f"  Error: {error_msg}")
+            except RuntimeError as e:
+                error_msg = f"Runtime error during extraction: {e}"
+                logger.error(error_msg)
+                results[str(video_path)] = ExtractionResult(errors=[error_msg])
+                if self.config.verbose:
+                    print(f"  Error: {error_msg}")
+            except Exception as e:
+                # Catch any other unexpected errors, log with full traceback
+                error_msg = f"Unexpected error processing {video_path.name}: {e}"
+                logger.exception(error_msg)
+                results[str(video_path)] = ExtractionResult(errors=[error_msg])
+                if self.config.verbose:
+                    print(f"  Error: {error_msg}")
 
         return results
 
 
-def get_video_info(video_path: Union[str, Path]) -> Dict[str, Any]:
+def get_video_info(video_path: str | Path) -> dict[str, Any]:
     """
     Get video metadata.
 
@@ -206,20 +243,22 @@ def get_video_info(video_path: Union[str, Path]) -> Dict[str, Any]:
         raise ImportError("opencv-python required: pip install opencv-python")
 
     cap = cv2.VideoCapture(str(video_path))
-    info = {
-        "fps": cap.get(cv2.CAP_PROP_FPS),
-        "num_frames": int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),
-        "width": int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)),
-        "height": int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),
-    }
-    cap.release()
-    return info
+    try:
+        info = {
+            "fps": cap.get(cv2.CAP_PROP_FPS),
+            "num_frames": int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),
+            "width": int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)),
+            "height": int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),
+        }
+        return info
+    finally:
+        cap.release()
 
 
 def read_video_frames(
-    video_path: Union[str, Path],
+    video_path: str | Path,
     start_frame: int = 0,
-    end_frame: Optional[int] = None,
+    end_frame: int | None = None,
     step: int = 1,
 ) -> np.ndarray:
     """

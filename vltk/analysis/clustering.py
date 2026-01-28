@@ -2,8 +2,9 @@
 Clustering and embedding analysis tools.
 """
 
-from typing import List, Optional, Tuple, Literal
 from dataclasses import dataclass
+from typing import Literal
+
 import numpy as np
 
 
@@ -14,8 +15,8 @@ class ClusteringResult:
     embeddings: np.ndarray  # (N, D) original embeddings
     projections: np.ndarray  # (N, 2) or (N, 3) reduced projections
     cluster_ids: np.ndarray  # (N,) cluster assignments (-1 = noise)
-    sample_ids: List[str]  # Sample identifiers
-    labels: Optional[List[str]] = None  # Optional ground truth labels
+    sample_ids: list[str]  # Sample identifiers
+    labels: list[str] | None = None  # Optional ground truth labels
 
     @property
     def num_clusters(self) -> int:
@@ -27,7 +28,7 @@ class ClusteringResult:
     def num_samples(self) -> int:
         return len(self.sample_ids)
 
-    def get_cluster(self, cluster_id: int) -> Tuple[np.ndarray, List[str]]:
+    def get_cluster(self, cluster_id: int) -> tuple[np.ndarray, list[str]]:
         """Get embeddings and IDs for a specific cluster."""
         mask = self.cluster_ids == cluster_id
         return (
@@ -35,7 +36,7 @@ class ClusteringResult:
             [sid for sid, m in zip(self.sample_ids, mask) if m],
         )
 
-    def get_noise_points(self) -> Tuple[np.ndarray, List[str]]:
+    def get_noise_points(self) -> tuple[np.ndarray, list[str]]:
         """Get embeddings and IDs for noise points (cluster_id = -1)."""
         return self.get_cluster(-1)
 
@@ -68,12 +69,12 @@ class ClusteringResult:
 
 def cluster_embeddings(
     embeddings: np.ndarray,
-    sample_ids: List[str],
+    sample_ids: list[str],
     method: Literal["hdbscan", "kmeans", "agglomerative"] = "hdbscan",
-    n_clusters: Optional[int] = None,
+    n_clusters: int | None = None,
     projection: Literal["umap", "tsne", "pca"] = "umap",
     projection_dim: int = 2,
-    labels: Optional[List[str]] = None,
+    labels: list[str] | None = None,
     **kwargs,
 ) -> ClusteringResult:
     """
@@ -126,10 +127,10 @@ def cluster_embeddings(
 def find_similar(
     query: np.ndarray,
     database: np.ndarray,
-    sample_ids: List[str],
+    sample_ids: list[str],
     k: int = 5,
     metric: str = "cosine",
-) -> List[Tuple[str, float]]:
+) -> list[tuple[str, float]]:
     """
     Find k most similar samples to query.
 
@@ -223,10 +224,194 @@ def reduce_dimensions(
         raise ValueError(f"Unknown method: {method}")
 
 
+class PoseClusterer:
+    """
+    Cluster poses to identify common postures/configurations.
+
+    Useful for analyzing sign patterns, finding representative poses,
+    and reducing pose sequence complexity.
+
+    Example:
+        >>> clusterer = PoseClusterer(n_clusters=10, method='kmeans')
+        >>> clusterer.fit(pose_sequence)
+        >>> labels = clusterer.predict(pose_sequence)
+        >>> centers = clusterer.get_cluster_centers()
+    """
+
+    def __init__(
+        self,
+        n_clusters: int = 10,
+        method: Literal["kmeans", "agglomerative", "hdbscan"] = "kmeans",
+        **kwargs,
+    ):
+        """
+        Initialize pose clusterer.
+
+        Args:
+            n_clusters: Number of clusters (ignored for hdbscan)
+            method: Clustering method
+            **kwargs: Additional parameters passed to clustering algorithm
+        """
+        self.n_clusters = n_clusters
+        self.method = method
+        self.kwargs = kwargs
+        self._clusterer = None
+        self._fitted = False
+
+    def fit(self, poses) -> "PoseClusterer":
+        """
+        Fit clusterer to pose data.
+
+        Args:
+            poses: PoseSequence or numpy array of shape (T, N, C)
+
+        Returns:
+            self for chaining
+        """
+        from vltk.data.core import PoseSequence
+
+        if isinstance(poses, PoseSequence):
+            data = poses.data
+        else:
+            data = poses
+
+        # Flatten each frame to 1D: (T, N*C)
+        T = data.shape[0]
+        flat_data = data.reshape(T, -1)
+
+        # Remove invalid frames (all zeros)
+        valid_mask = np.any(flat_data != 0, axis=1)
+        valid_data = flat_data[valid_mask]
+
+        if len(valid_data) == 0:
+            raise ValueError("No valid pose data to cluster")
+
+        # Create and fit clusterer
+        if self.method == "kmeans":
+            try:
+                from sklearn.cluster import KMeans
+            except ImportError:
+                raise ImportError("scikit-learn required: pip install scikit-learn")
+
+            self._clusterer = KMeans(
+                n_clusters=min(self.n_clusters, len(valid_data)), random_state=42, **self.kwargs
+            )
+            self._clusterer.fit(valid_data)
+
+        elif self.method == "agglomerative":
+            try:
+                from sklearn.cluster import AgglomerativeClustering
+            except ImportError:
+                raise ImportError("scikit-learn required: pip install scikit-learn")
+
+            self._clusterer = AgglomerativeClustering(
+                n_clusters=min(self.n_clusters, len(valid_data)), **self.kwargs
+            )
+            self._clusterer.fit(valid_data)
+            self._cluster_labels = self._clusterer.labels_
+
+        elif self.method == "hdbscan":
+            try:
+                import hdbscan
+            except ImportError:
+                raise ImportError("hdbscan required: pip install hdbscan")
+
+            defaults = {"min_cluster_size": 5}
+            defaults.update(self.kwargs)
+            self._clusterer = hdbscan.HDBSCAN(**defaults)
+            self._clusterer.fit(valid_data)
+
+        else:
+            raise ValueError(f"Unknown method: {self.method}")
+
+        self._valid_data = valid_data
+        self._valid_mask = valid_mask
+        self._fitted = True
+        return self
+
+    def predict(self, poses) -> np.ndarray:
+        """
+        Predict cluster labels for pose data.
+
+        Args:
+            poses: PoseSequence or numpy array
+
+        Returns:
+            Array of cluster labels per frame (-1 for invalid frames)
+        """
+        if not self._fitted:
+            raise RuntimeError("Must call fit() before predict()")
+
+        from vltk.data.core import PoseSequence
+
+        if isinstance(poses, PoseSequence):
+            data = poses.data
+        else:
+            data = poses
+
+        T = data.shape[0]
+        flat_data = data.reshape(T, -1)
+
+        labels = np.full(T, -1, dtype=np.int32)
+        valid_mask = np.any(flat_data != 0, axis=1)
+        valid_data = flat_data[valid_mask]
+
+        if len(valid_data) == 0:
+            return labels
+
+        if self.method == "kmeans":
+            valid_labels = self._clusterer.predict(valid_data)
+        elif self.method == "agglomerative":
+            # Agglomerative doesn't have predict, use nearest centroid
+            try:
+                from sklearn.metrics import pairwise_distances
+            except ImportError:
+                raise ImportError("scikit-learn required: pip install scikit-learn")
+
+            centers = self.get_cluster_centers()
+            dists = pairwise_distances(valid_data, centers)
+            valid_labels = np.argmin(dists, axis=1)
+        elif self.method == "hdbscan":
+            try:
+                import hdbscan
+            except ImportError:
+                raise ImportError("hdbscan required: pip install hdbscan")
+
+            valid_labels, _ = hdbscan.approximate_predict(self._clusterer, valid_data)
+        else:
+            raise ValueError(f"Unknown method: {self.method}")
+
+        labels[valid_mask] = valid_labels
+        return labels
+
+    def get_cluster_centers(self) -> np.ndarray:
+        """
+        Get cluster center poses.
+
+        Returns:
+            Array of shape (n_clusters, D) with cluster centers
+        """
+        if not self._fitted:
+            raise RuntimeError("Must call fit() first")
+
+        if self.method == "kmeans":
+            return self._clusterer.cluster_centers_
+        else:
+            # Compute centers from data
+            labels = self._clusterer.labels_
+            n_clusters = len(set(labels)) - (1 if -1 in labels else 0)
+            centers = []
+            for i in range(n_clusters):
+                mask = labels == i
+                if mask.any():
+                    centers.append(self._valid_data[mask].mean(axis=0))
+            return np.array(centers)
+
+
 def _cluster(
     embeddings: np.ndarray,
     method: str,
-    n_clusters: Optional[int],
+    n_clusters: int | None,
     **kwargs,
 ) -> np.ndarray:
     """Perform clustering."""

@@ -288,7 +288,13 @@ export const useAppStore = create<AppState>()(
       // Data Source
       dataSource: defaultDataSource,
       setDataSource: (source) => {
-        set({ dataSource: source })
+        // Clear error notifications when data source changes
+        const currentNotifications = get().notifications
+        const nonErrorNotifications = currentNotifications.filter(n => n.type !== 'error')
+        set({
+          dataSource: source,
+          notifications: nonErrorNotifications,
+        })
         // Also update workspace context when data source changes
         if (source.type === 'dataset' && source.datasetName) {
           get().setWorkspaceContext({
@@ -443,7 +449,11 @@ export const useAppStore = create<AppState>()(
       notifications: [],
       notificationHistory: [],
       addNotification: (type, message, options) => {
-        const id = Date.now().toString()
+        // Use crypto.randomUUID() for collision-resistant unique IDs
+        // Falls back to timestamp + random string for older browsers
+        const id = typeof crypto !== 'undefined' && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).substring(2, 11)}`
         const notification = {
           id,
           type,

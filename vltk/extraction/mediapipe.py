@@ -16,16 +16,130 @@ Usage:
     body_poses = result.poses  # PoseSequence with body keypoints
 """
 
-from dataclasses import dataclass, field
+import hashlib
+import logging
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional, Dict, Any, Union, List
+from typing import Any
+
 import numpy as np
+
+logger = logging.getLogger(__name__)
+
+# SHA256 checksums for MediaPipe model files
+# These can be updated when new model versions are released
+# To compute a checksum for a model file, use: compute_model_checksum(path)
+MODEL_CHECKSUMS: dict[str, str | None] = {
+    "pose_landmarker_heavy.task": None,  # Checksum not yet verified
+    "pose_landmarker_full.task": None,
+    "pose_landmarker_lite.task": None,
+    "hand_landmarker.task": None,
+    "holistic_landmarker.task": None,
+}
+
+
+def compute_model_checksum(file_path: Path) -> str:
+    """
+    Compute SHA256 checksum of a file.
+
+    Useful for getting checksums of existing model files to add to MODEL_CHECKSUMS.
+
+    Args:
+        file_path: Path to the file to compute checksum for
+
+    Returns:
+        Hexadecimal SHA256 checksum string
+
+    Example:
+        >>> from vltk.extraction.mediapipe import compute_model_checksum
+        >>> checksum = compute_model_checksum(Path.home() / ".cache/mediapipe/hand_landmarker.task")
+        >>> print(f'"hand_landmarker.task": "{checksum}",')
+    """
+    sha256_hash = hashlib.sha256()
+    with open(file_path, "rb") as f:
+        for chunk in iter(lambda: f.read(8192), b""):
+            sha256_hash.update(chunk)
+    return sha256_hash.hexdigest()
+
+
+def verify_checksum(file_path: Path, expected_hash: str) -> bool:
+    """
+    Verify SHA256 checksum of a file.
+
+    Args:
+        file_path: Path to the file to verify
+        expected_hash: Expected SHA256 checksum (hexadecimal string)
+
+    Returns:
+        True if checksum matches, False otherwise
+    """
+    actual_hash = compute_model_checksum(file_path)
+    return actual_hash == expected_hash
+
+
+def download_with_verification(
+    url: str,
+    dest_path: Path,
+    expected_hash: str | None = None,
+) -> None:
+    """
+    Download a file and optionally verify its checksum.
+
+    Downloads to a temporary file first, verifies checksum if provided,
+    then moves to the final destination. This prevents corrupted/partial
+    downloads from being used.
+
+    Args:
+        url: URL to download from
+        dest_path: Destination path for the downloaded file
+        expected_hash: Optional SHA256 checksum to verify against.
+            If None, a warning is logged but download proceeds.
+
+    Raises:
+        ValueError: If checksum verification fails
+        urllib.error.URLError: If download fails
+    """
+    import urllib.request
+
+    # Download to temporary location first
+    temp_path = dest_path.with_suffix(dest_path.suffix + ".tmp")
+
+    try:
+        urllib.request.urlretrieve(url, temp_path)
+
+        # Verify checksum if provided
+        if expected_hash is not None:
+            if not verify_checksum(temp_path, expected_hash):
+                actual_hash = compute_model_checksum(temp_path)
+                temp_path.unlink()
+                raise ValueError(
+                    f"Checksum verification failed for {dest_path.name}. "
+                    f"Expected: {expected_hash}, Got: {actual_hash}. "
+                    "The downloaded file may be corrupted or tampered with."
+                )
+            logger.debug(f"Checksum verified for {dest_path.name}")
+        else:
+            # No checksum provided - log warning for security awareness
+            logger.warning(
+                f"No checksum available for {dest_path.name}. "
+                "Download proceeding without verification. "
+                "Consider computing and adding the checksum to MODEL_CHECKSUMS."
+            )
+
+        # Move to final location
+        temp_path.rename(dest_path)
+
+    except Exception:
+        # Clean up temp file on any error
+        if temp_path.exists():
+            temp_path.unlink()
+        raise
 
 from vltk.data.core import PoseSequence
 from vltk.extraction.base import (
-    PoseExtractor,
     ExtractionConfig,
     ExtractionResult,
+    PoseExtractor,
     get_video_info,
     read_video_frames,
 )
@@ -34,6 +148,7 @@ from vltk.extraction.base import (
 @dataclass
 class MediaPipeConfig(ExtractionConfig):
     """MediaPipe-specific configuration."""
+
     # Detection components to enable
     enable_body: bool = True
     enable_hands: bool = True
@@ -58,12 +173,13 @@ class MediaPipeExtractor(PoseExtractor):
     and optionally face landmarks (468 points).
     """
 
-    def __init__(self, config: Optional[MediaPipeConfig] = None):
+    def __init__(self, config: MediaPipeConfig | None = None):
         super().__init__(config or MediaPipeConfig())
         self.config: MediaPipeConfig = self.config
         self._holistic = None
         self._hands = None
         self._pose = None
+        self._use_legacy_api = True  # Will be set in load_model
 
     @property
     def name(self) -> str:
@@ -78,39 +194,86 @@ class MediaPipeExtractor(PoseExtractor):
         try:
             import mediapipe as mp
         except ImportError:
-            raise ImportError(
-                "mediapipe required: pip install mediapipe"
-            )
+            raise ImportError("mediapipe required: pip install mediapipe")
 
         self._mp = mp
+        self._use_legacy_api = hasattr(mp, "solutions")
 
-        if self.config.enable_body and self.config.enable_hands:
-            # Use holistic for combined detection
-            self._holistic = mp.solutions.holistic.Holistic(
-                static_image_mode=self.config.static_image_mode,
-                model_complexity=self.config.model_complexity,
-                min_detection_confidence=self.config.min_detection_confidence,
-                min_tracking_confidence=self.config.min_tracking_confidence,
-            )
-        elif self.config.enable_body:
-            self._pose = mp.solutions.pose.Pose(
-                static_image_mode=self.config.static_image_mode,
-                model_complexity=self.config.model_complexity,
-                min_detection_confidence=self.config.min_detection_confidence,
-                min_tracking_confidence=self.config.min_tracking_confidence,
-            )
-        elif self.config.enable_hands:
-            self._hands = mp.solutions.hands.Hands(
-                static_image_mode=self.config.static_image_mode,
-                max_num_hands=2,
-                model_complexity=self.config.model_complexity,
-                min_detection_confidence=self.config.min_detection_confidence,
-                min_tracking_confidence=self.config.min_tracking_confidence,
-            )
+        if self._use_legacy_api:
+            # Legacy API (MediaPipe < 0.10)
+            if self.config.enable_body and self.config.enable_hands:
+                self._holistic = mp.solutions.holistic.Holistic(
+                    static_image_mode=self.config.static_image_mode,
+                    model_complexity=self.config.model_complexity,
+                    min_detection_confidence=self.config.min_detection_confidence,
+                    min_tracking_confidence=self.config.min_tracking_confidence,
+                )
+            elif self.config.enable_body:
+                self._pose = mp.solutions.pose.Pose(
+                    static_image_mode=self.config.static_image_mode,
+                    model_complexity=self.config.model_complexity,
+                    min_detection_confidence=self.config.min_detection_confidence,
+                    min_tracking_confidence=self.config.min_tracking_confidence,
+                )
+            elif self.config.enable_hands:
+                self._hands = mp.solutions.hands.Hands(
+                    static_image_mode=self.config.static_image_mode,
+                    max_num_hands=2,
+                    model_complexity=self.config.model_complexity,
+                    min_detection_confidence=self.config.min_detection_confidence,
+                    min_tracking_confidence=self.config.min_tracking_confidence,
+                )
+        else:
+            # New task-based API (MediaPipe >= 0.10)
+
+            from mediapipe.tasks import python
+            from mediapipe.tasks.python import vision
+
+            model_dir = Path.home() / ".cache" / "mediapipe"
+            model_dir.mkdir(parents=True, exist_ok=True)
+
+            if self.config.enable_body:
+                pose_model_path = model_dir / "pose_landmarker_heavy.task"
+                if not pose_model_path.exists():
+                    print("Downloading pose landmarker model...")
+                    download_with_verification(
+                        "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/latest/pose_landmarker_heavy.task",
+                        pose_model_path,
+                        MODEL_CHECKSUMS.get("pose_landmarker_heavy.task"),
+                    )
+
+                base_options = python.BaseOptions(model_asset_path=str(pose_model_path))
+                options = vision.PoseLandmarkerOptions(
+                    base_options=base_options,
+                    running_mode=vision.RunningMode.IMAGE,
+                    min_pose_detection_confidence=self.config.min_detection_confidence,
+                    min_tracking_confidence=self.config.min_tracking_confidence,
+                )
+                self._pose = vision.PoseLandmarker.create_from_options(options)
+
+            if self.config.enable_hands:
+                hand_model_path = model_dir / "hand_landmarker.task"
+                if not hand_model_path.exists():
+                    print("Downloading hand landmarker model...")
+                    download_with_verification(
+                        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task",
+                        hand_model_path,
+                        MODEL_CHECKSUMS.get("hand_landmarker.task"),
+                    )
+
+                base_options = python.BaseOptions(model_asset_path=str(hand_model_path))
+                options = vision.HandLandmarkerOptions(
+                    base_options=base_options,
+                    running_mode=vision.RunningMode.IMAGE,
+                    num_hands=2,
+                    min_hand_detection_confidence=self.config.min_detection_confidence,
+                    min_tracking_confidence=self.config.min_tracking_confidence,
+                )
+                self._hands = vision.HandLandmarker.create_from_options(options)
 
         self._initialized = True
 
-    def _process_frame(self, frame: np.ndarray) -> Dict[str, Any]:
+    def _process_frame(self, frame: np.ndarray) -> dict[str, Any]:
         """Process a single frame."""
         result = {
             "body": None,
@@ -119,68 +282,101 @@ class MediaPipeExtractor(PoseExtractor):
             "face": None,
         }
 
-        if self._holistic is not None:
-            detection = self._holistic.process(frame)
+        if self._use_legacy_api:
+            # Legacy API processing
+            if self._holistic is not None:
+                detection = self._holistic.process(frame)
 
-            if detection.pose_landmarks:
-                result["body"] = self._landmarks_to_array(
-                    detection.pose_landmarks.landmark, 33
-                )
+                if detection.pose_landmarks:
+                    result["body"] = self._landmarks_to_array(detection.pose_landmarks.landmark, 33)
 
-            if detection.left_hand_landmarks:
-                result["left_hand"] = self._landmarks_to_array(
-                    detection.left_hand_landmarks.landmark, 21
-                )
-
-            if detection.right_hand_landmarks:
-                result["right_hand"] = self._landmarks_to_array(
-                    detection.right_hand_landmarks.landmark, 21
-                )
-
-            if self.config.enable_face and detection.face_landmarks:
-                result["face"] = self._landmarks_to_array(
-                    detection.face_landmarks.landmark, 468
-                )
-
-        elif self._pose is not None:
-            detection = self._pose.process(frame)
-            if detection.pose_landmarks:
-                result["body"] = self._landmarks_to_array(
-                    detection.pose_landmarks.landmark, 33
-                )
-
-        elif self._hands is not None:
-            detection = self._hands.process(frame)
-            if detection.multi_hand_landmarks:
-                for hand_landmarks, handedness in zip(
-                    detection.multi_hand_landmarks,
-                    detection.multi_handedness
-                ):
-                    hand_type = handedness.classification[0].label.lower()
-                    key = f"{hand_type}_hand"
-                    result[key] = self._landmarks_to_array(
-                        hand_landmarks.landmark, 21
+                if detection.left_hand_landmarks:
+                    result["left_hand"] = self._landmarks_to_array(
+                        detection.left_hand_landmarks.landmark, 21
                     )
+
+                if detection.right_hand_landmarks:
+                    result["right_hand"] = self._landmarks_to_array(
+                        detection.right_hand_landmarks.landmark, 21
+                    )
+
+                if self.config.enable_face and detection.face_landmarks:
+                    result["face"] = self._landmarks_to_array(
+                        detection.face_landmarks.landmark, 468
+                    )
+
+            elif self._pose is not None:
+                detection = self._pose.process(frame)
+                if detection.pose_landmarks:
+                    result["body"] = self._landmarks_to_array(detection.pose_landmarks.landmark, 33)
+
+            elif self._hands is not None:
+                detection = self._hands.process(frame)
+                if detection.multi_hand_landmarks:
+                    for hand_landmarks, handedness in zip(
+                        detection.multi_hand_landmarks, detection.multi_handedness
+                    ):
+                        hand_type = handedness.classification[0].label.lower()
+                        key = f"{hand_type}_hand"
+                        result[key] = self._landmarks_to_array(hand_landmarks.landmark, 21)
+        else:
+            # New task-based API processing (MediaPipe >= 0.10)
+            import mediapipe as mp
+
+            # Convert frame to MediaPipe Image
+            mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame)
+
+            if self._pose is not None:
+                detection = self._pose.detect(mp_image)
+                if detection.pose_landmarks and len(detection.pose_landmarks) > 0:
+                    result["body"] = self._landmarks_to_array_new_api(
+                        detection.pose_landmarks[0], 33
+                    )
+
+            if self._hands is not None:
+                detection = self._hands.detect(mp_image)
+                if detection.hand_landmarks:
+                    for i, hand_landmarks in enumerate(detection.hand_landmarks):
+                        # Determine handedness
+                        if detection.handedness and i < len(detection.handedness):
+                            hand_type = detection.handedness[i][0].category_name.lower()
+                        else:
+                            hand_type = "right" if i == 0 else "left"
+                        key = f"{hand_type}_hand"
+                        result[key] = self._landmarks_to_array_new_api(hand_landmarks, 21)
 
         return result
 
-    def _landmarks_to_array(
-        self, landmarks, num_landmarks: int
-    ) -> np.ndarray:
-        """Convert MediaPipe landmarks to numpy array."""
+    def _landmarks_to_array(self, landmarks, num_landmarks: int) -> np.ndarray:
+        """Convert MediaPipe landmarks to numpy array (legacy API)."""
         arr = np.zeros((num_landmarks, 4), dtype=np.float32)
 
         for i, lm in enumerate(landmarks):
             if i >= num_landmarks:
                 break
-            arr[i] = [lm.x, lm.y, lm.z, lm.visibility if hasattr(lm, 'visibility') else 1.0]
+            arr[i] = [lm.x, lm.y, lm.z, lm.visibility if hasattr(lm, "visibility") else 1.0]
+
+        return arr
+
+    def _landmarks_to_array_new_api(self, landmarks, num_landmarks: int) -> np.ndarray:
+        """Convert MediaPipe landmarks to numpy array (new task API)."""
+        arr = np.zeros((num_landmarks, 4), dtype=np.float32)
+
+        for i, lm in enumerate(landmarks):
+            if i >= num_landmarks:
+                break
+            # New API uses .x, .y, .z attributes directly
+            visibility = lm.visibility if hasattr(lm, "visibility") else 1.0
+            if visibility is None:
+                visibility = 1.0
+            arr[i] = [lm.x, lm.y, lm.z, visibility]
 
         return arr
 
     def extract_from_video(
         self,
-        video_path: Union[str, Path],
-        output_path: Optional[Union[str, Path]] = None,
+        video_path: str | Path,
+        output_path: str | Path | None = None,
     ) -> ExtractionResult:
         """Extract poses from video."""
         if not self._initialized:
@@ -189,7 +385,7 @@ class MediaPipeExtractor(PoseExtractor):
         video_path = Path(video_path)
         info = get_video_info(video_path)
         fps = info["fps"]
-        num_frames = info["num_frames"]
+        info["num_frames"]
 
         # Read and process frames
         frames = read_video_frames(video_path)
@@ -258,12 +454,9 @@ class MediaPipeExtractor(PoseExtractor):
         right_hand_data = np.array(right_hand_data, dtype=np.float32)
 
         # Combine body and hands (total: 33 + 21 + 21 = 75 keypoints)
-        combined_data = np.concatenate(
-            [body_data, left_hand_data, right_hand_data], axis=1
-        )
+        combined_data = np.concatenate([body_data, left_hand_data, right_hand_data], axis=1)
         combined_conf = np.concatenate(
-            [np.array(body_conf), np.array(left_hand_conf), np.array(right_hand_conf)],
-            axis=1
+            [np.array(body_conf), np.array(left_hand_conf), np.array(right_hand_conf)], axis=1
         )
 
         # Create PoseSequence
@@ -277,7 +470,7 @@ class MediaPipeExtractor(PoseExtractor):
                 "num_hand_keypoints": 21,
                 "keypoint_order": ["body", "left_hand", "right_hand"],
                 "extractor": self.name,
-            }
+            },
         )
 
         return ExtractionResult(
@@ -292,17 +485,31 @@ class MediaPipeExtractor(PoseExtractor):
         """Release resources."""
         if self._holistic is not None:
             self._holistic.close()
+            self._holistic = None
         if self._pose is not None:
-            self._pose.close()
+            if hasattr(self._pose, "close"):
+                self._pose.close()
+            self._pose = None
         if self._hands is not None:
-            self._hands.close()
+            if hasattr(self._hands, "close"):
+                self._hands.close()
+            self._hands = None
         self._initialized = False
+
+    def __enter__(self):
+        """Context manager entry."""
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        """Context manager exit - release resources."""
+        self.close()
+        return False
 
 
 # Convenience function
 def extract_mediapipe(
-    video_path: Union[str, Path],
-    output_path: Optional[Union[str, Path]] = None,
+    video_path: str | Path,
+    output_path: str | Path | None = None,
     enable_hands: bool = True,
     enable_face: bool = False,
 ) -> ExtractionResult:

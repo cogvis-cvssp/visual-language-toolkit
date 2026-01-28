@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
 import {
   Home,
   Database,
@@ -33,6 +34,10 @@ import {
   Download,
   RefreshCw,
   X,
+  Loader2,
+  Layers,
+  WifiOff,
+  ServerOff,
   type LucideIcon,
 } from 'lucide-react'
 import { useAppStore } from '@/stores/appStore'
@@ -41,6 +46,8 @@ import { Button } from './ui/Button'
 import { Tooltip } from './ui/Tooltip'
 import { ServerTerminal } from './common/ServerTerminal'
 import { NotificationHistory } from './notifications/NotificationHistory'
+import { useOnlineStatus, useServerStatus } from '@/hooks'
+import * as api from '@/api'
 
 // ============================================================================
 // Types
@@ -74,6 +81,7 @@ const navSections: NavSection[] = [
     defaultOpen: true,
     items: [
       { to: '/datasets', icon: Database, label: 'Datasets', shortcut: 'D' },
+      { to: '/annotations', icon: Layers, label: 'Annotations', shortcut: 'A' },
       { to: '/data', icon: FolderOpen, label: 'Local Files' },
     ],
   },
@@ -129,6 +137,7 @@ const navSections: NavSection[] = [
 const pathLabels: Record<string, string> = {
   '': 'Dashboard',
   'datasets': 'Datasets',
+  'annotations': 'Annotations',
   'data': 'Local Files',
   'extract': 'Extract',
   'jobs': 'Jobs',
@@ -151,28 +160,90 @@ const pathLabels: Record<string, string> = {
 // ============================================================================
 
 function ApiStatusIndicator() {
-  const { apiHealthStatus } = useAppStore()
+  const { data: health, isLoading, isError } = useQuery({
+    queryKey: ['api-health-layout'],
+    queryFn: api.healthCheck,
+    refetchInterval: 30000, // Check every 30 seconds
+    staleTime: 25000,
+    retry: 1,
+  })
 
-  const isHealthy = apiHealthStatus?.status === 'healthy'
-  const statusText = isHealthy ? 'API Connected' : 'API Disconnected'
+  const isHealthy = !isError && health?.status === 'healthy'
+  const statusText = isLoading
+    ? 'Checking API...'
+    : isHealthy
+    ? 'API Connected'
+    : 'API Disconnected'
 
   return (
     <Tooltip content={statusText} side="bottom">
-      <div className="flex items-center gap-1.5 px-2 py-1 text-xs font-mono">
-        {isHealthy ? (
+      <div
+        className="flex items-center gap-1.5 px-2 py-1 text-xs font-mono"
+        role="status"
+        aria-live="polite"
+        aria-label={statusText}
+      >
+        {isLoading ? (
           <>
-            <CheckCircle className="w-3.5 h-3.5 text-green-500" />
+            <Loader2 className="w-3.5 h-3.5 text-muted-foreground animate-spin" aria-hidden="true" />
+            <span className="text-muted-foreground hidden sm:inline">Checking...</span>
+          </>
+        ) : isHealthy ? (
+          <>
+            <CheckCircle className="w-3.5 h-3.5 text-green-500" aria-hidden="true" />
             <span className="text-muted-foreground hidden sm:inline">Connected</span>
           </>
         ) : (
           <>
-            <AlertCircle className="w-3.5 h-3.5 text-red-500" />
+            <AlertCircle className="w-3.5 h-3.5 text-red-500" aria-hidden="true" />
             <span className="text-muted-foreground hidden sm:inline">Disconnected</span>
           </>
         )}
       </div>
     </Tooltip>
   )
+}
+
+/**
+ * Connection status indicator showing offline/server unavailable states
+ * Only displays when there's a connection issue
+ */
+function ConnectionStatus() {
+  const isOnline = useOnlineStatus()
+  const { isServerUp } = useServerStatus()
+
+  if (!isOnline) {
+    return (
+      <Tooltip content="No internet connection" side="bottom">
+        <div
+          className="flex items-center gap-2 px-3 py-1.5 text-xs bg-destructive/10 border border-destructive/30"
+          role="alert"
+          aria-live="assertive"
+        >
+          <WifiOff className="w-4 h-4 text-destructive" aria-hidden="true" />
+          <span className="text-destructive font-medium">Offline</span>
+        </div>
+      </Tooltip>
+    )
+  }
+
+  if (!isServerUp) {
+    return (
+      <Tooltip content="Cannot connect to backend server" side="bottom">
+        <div
+          className="flex items-center gap-2 px-3 py-1.5 text-xs bg-yellow-500/10 border border-yellow-500/30"
+          role="alert"
+          aria-live="polite"
+        >
+          <ServerOff className="w-4 h-4 text-yellow-600" aria-hidden="true" />
+          <span className="text-yellow-600 font-medium">Server unavailable</span>
+        </div>
+      </Tooltip>
+    )
+  }
+
+  // Don't show anything when connection is healthy
+  return null
 }
 
 function CommandPaletteTrigger() {
@@ -183,16 +254,18 @@ function CommandPaletteTrigger() {
           'flex items-center gap-1.5 px-2 py-1 text-xs',
           'bg-muted/50 border border-border',
           'text-muted-foreground hover:text-foreground hover:bg-muted',
-          'transition-colors'
+          'transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
         )}
         onClick={() => {
           // Trigger command palette - dispatch custom event
           window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))
         }}
+        aria-label="Open command palette (Ctrl+K)"
+        aria-keyshortcuts="Control+k"
       >
-        <Command className="w-3.5 h-3.5" />
+        <Command className="w-3.5 h-3.5" aria-hidden="true" />
         <span className="hidden sm:inline">Search</span>
-        <kbd className="ml-1 px-1 py-0.5 text-[10px] bg-background border border-border font-mono">
+        <kbd className="ml-1 px-1 py-0.5 text-[10px] bg-background border border-border font-mono" aria-hidden="true">
           Ctrl+K
         </kbd>
       </button>
@@ -223,20 +296,21 @@ function WorkspaceContextIndicator() {
   }
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-1.5" role="region" aria-label="Current workspace">
       <button
         onClick={handleClick}
         className={cn(
           'flex items-center gap-1.5 px-2 py-1 text-xs',
           'bg-primary/10 border border-primary/30',
           'text-primary hover:bg-primary/20',
-          'transition-colors max-w-40'
+          'transition-colors max-w-40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
         )}
+        aria-label={`Current workspace: ${contextName}. Click to view details.`}
       >
         {contextType === 'dataset' ? (
-          <Database className="w-3.5 h-3.5 flex-shrink-0" />
+          <Database className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
         ) : (
-          <FolderOpen className="w-3.5 h-3.5 flex-shrink-0" />
+          <FolderOpen className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
         )}
         <span className="truncate font-medium">{contextName}</span>
       </button>
@@ -246,9 +320,10 @@ function WorkspaceContextIndicator() {
             e.stopPropagation()
             clearDataSource()
           }}
-          className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+          className="p-1 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          aria-label="Clear current workspace"
         >
-          <X className="w-3 h-3" />
+          <X className="w-3 h-3" aria-hidden="true" />
         </button>
       </Tooltip>
     </div>
@@ -260,34 +335,39 @@ function QuickActionsToolbar() {
   const runningJobs = activeExtractionJobs.filter(j => j.status === 'running').length
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-1" role="toolbar" aria-label="Quick actions">
       <Tooltip content="New Extraction" side="bottom">
-        <Button variant="ghost" size="icon" className="h-8 w-8">
-          <Plus className="w-4 h-4" />
+        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="New Extraction">
+          <Plus className="w-4 h-4" aria-hidden="true" />
         </Button>
       </Tooltip>
 
       <Tooltip content="Run Pipeline" side="bottom">
-        <Button variant="ghost" size="icon" className="h-8 w-8">
-          <Play className="w-4 h-4" />
+        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Run Pipeline">
+          <Play className="w-4 h-4" aria-hidden="true" />
         </Button>
       </Tooltip>
 
       <Tooltip content="Export Data" side="bottom">
-        <Button variant="ghost" size="icon" className="h-8 w-8">
-          <Download className="w-4 h-4" />
+        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Export Data">
+          <Download className="w-4 h-4" aria-hidden="true" />
         </Button>
       </Tooltip>
 
       <Tooltip content="Refresh" side="bottom">
-        <Button variant="ghost" size="icon" className="h-8 w-8">
-          <RefreshCw className="w-4 h-4" />
+        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Refresh">
+          <RefreshCw className="w-4 h-4" aria-hidden="true" />
         </Button>
       </Tooltip>
 
       {runningJobs > 0 && (
-        <div className="flex items-center gap-1.5 px-2 py-1 ml-2 bg-orange-500/10 border border-orange-500/20">
-          <Activity className="w-3.5 h-3.5 text-orange-500 animate-pulse" />
+        <div
+          className="flex items-center gap-1.5 px-2 py-1 ml-2 bg-orange-500/10 border border-orange-500/20"
+          role="status"
+          aria-live="polite"
+          aria-label={`${runningJobs} extraction jobs running`}
+        >
+          <Activity className="w-3.5 h-3.5 text-orange-500 animate-pulse" aria-hidden="true" />
           <span className="text-xs text-orange-500 font-medium">{runningJobs} running</span>
         </div>
       )}
@@ -301,38 +381,49 @@ function Breadcrumbs() {
 
   if (pathSegments.length === 0) {
     return (
-      <div className="flex items-center gap-1 text-xs text-muted-foreground">
-        <Home className="w-3.5 h-3.5" />
-        <span>/</span>
-        <span className="text-foreground">Dashboard</span>
-      </div>
+      <ol className="flex items-center gap-1 text-xs text-muted-foreground list-none m-0 p-0">
+        <li className="flex items-center gap-1">
+          <Home className="w-3.5 h-3.5" aria-hidden="true" />
+          <span aria-hidden="true">/</span>
+          <span className="text-foreground" aria-current="page">Dashboard</span>
+        </li>
+      </ol>
     )
   }
 
   return (
-    <div className="flex items-center gap-1 text-xs text-muted-foreground">
-      <NavLink to="/" className="hover:text-foreground transition-colors">
-        <Home className="w-3.5 h-3.5" />
-      </NavLink>
+    <ol className="flex items-center gap-1 text-xs text-muted-foreground list-none m-0 p-0">
+      <li className="flex items-center">
+        <NavLink
+          to="/"
+          className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          aria-label="Home"
+        >
+          <Home className="w-3.5 h-3.5" aria-hidden="true" />
+        </NavLink>
+      </li>
       {pathSegments.map((segment, index) => {
         const path = '/' + pathSegments.slice(0, index + 1).join('/')
         const isLast = index === pathSegments.length - 1
         const label = pathLabels[segment] || segment
 
         return (
-          <div key={path} className="flex items-center gap-1">
-            <span>/</span>
+          <li key={path} className="flex items-center gap-1">
+            <span aria-hidden="true">/</span>
             {isLast ? (
-              <span className="text-foreground">{label}</span>
+              <span className="text-foreground" aria-current="page">{label}</span>
             ) : (
-              <NavLink to={path} className="hover:text-foreground transition-colors">
+              <NavLink
+                to={path}
+                className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              >
                 {label}
               </NavLink>
             )}
-          </div>
+          </li>
         )
       })}
-    </div>
+    </ol>
   )
 }
 
@@ -355,6 +446,7 @@ function NavSectionComponent({
   const isActive = section.items.some(item =>
     location.pathname === item.to || location.pathname.startsWith(item.to + '/')
   )
+  const sectionId = `nav-section-${section.id}`
 
   if (collapsed) {
     // In collapsed mode, show section icon that links to first item
@@ -366,14 +458,16 @@ function NavSectionComponent({
             to={firstItem.to}
             className={({ isActive: linkActive }) =>
               cn(
-                'flex items-center justify-center w-10 h-10 transition-colors',
+                'flex items-center justify-center w-10 h-10 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
                 linkActive || isActive
                   ? 'bg-primary text-primary-foreground'
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               )
             }
+            aria-label={section.label}
+            aria-current={isActive ? 'true' : undefined}
           >
-            <section.icon className="w-5 h-5" />
+            <section.icon className="w-5 h-5" aria-hidden="true" />
           </NavLink>
         </Tooltip>
       </div>
@@ -387,51 +481,60 @@ function NavSectionComponent({
         onClick={onToggle}
         className={cn(
           'flex items-center w-full px-3 py-2 text-xs font-medium uppercase tracking-wider',
-          'text-muted-foreground hover:text-foreground transition-colors',
+          'text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
           isActive && 'text-foreground'
         )}
+        aria-expanded={isOpen}
+        aria-controls={sectionId}
       >
-        <section.icon className="w-4 h-4 mr-2" />
+        <section.icon className="w-4 h-4 mr-2" aria-hidden="true" />
         <span className="flex-1 text-left">{section.label}</span>
         {isOpen ? (
-          <ChevronUp className="w-3.5 h-3.5" />
+          <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
         ) : (
-          <ChevronDown className="w-3.5 h-3.5" />
+          <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
         )}
       </button>
 
       {/* Section items */}
       {isOpen && (
-        <ul className="mt-1 space-y-0.5">
-          {section.items.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    'flex items-center gap-2 px-3 py-1.5 ml-4 text-sm transition-colors',
-                    'border-l-2',
-                    isActive
-                      ? 'border-primary bg-primary/10 text-foreground'
-                      : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground hover:border-muted-foreground/30'
-                  )
-                }
-              >
-                <item.icon className="w-4 h-4 flex-shrink-0" />
-                <span className="flex-1">{item.label}</span>
-                {item.shortcut && (
-                  <kbd className="px-1 py-0.5 text-[10px] bg-muted border border-border font-mono">
-                    {item.shortcut}
-                  </kbd>
-                )}
-                {item.to === '/extract' && runningJobs > 0 && (
-                  <span className="px-1.5 py-0.5 text-[10px] font-medium bg-orange-500 text-white">
-                    {runningJobs}
-                  </span>
-                )}
-              </NavLink>
-            </li>
-          ))}
+        <ul id={sectionId} className="mt-1 space-y-0.5" role="list">
+          {section.items.map((item) => {
+            const isItemActive = location.pathname === item.to || location.pathname.startsWith(item.to + '/')
+            return (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex items-center gap-2 px-3 py-1.5 ml-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+                      'border-l-2',
+                      isActive
+                        ? 'border-primary bg-primary/10 text-foreground'
+                        : 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground hover:border-muted-foreground/30'
+                    )
+                  }
+                  aria-current={isItemActive ? 'page' : undefined}
+                >
+                  <item.icon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  <span className="flex-1">{item.label}</span>
+                  {item.shortcut && (
+                    <kbd className="px-1 py-0.5 text-[10px] bg-muted border border-border font-mono" aria-hidden="true">
+                      {item.shortcut}
+                    </kbd>
+                  )}
+                  {item.to === '/extract' && runningJobs > 0 && (
+                    <span
+                      className="px-1.5 py-0.5 text-[10px] font-medium bg-orange-500 text-white"
+                      aria-label={`${runningJobs} running jobs`}
+                    >
+                      {runningJobs}
+                    </span>
+                  )}
+                </NavLink>
+              </li>
+            )
+          })}
         </ul>
       )}
     </div>
@@ -608,6 +711,8 @@ export function Layout() {
           'flex flex-col bg-card border-r border-border transition-all duration-200',
           sidebarCollapsed ? 'w-14' : 'w-60'
         )}
+        role="complementary"
+        aria-label="Sidebar navigation"
       >
         {/* Logo */}
         <div className="flex items-center h-12 px-3 border-b border-border">
@@ -664,7 +769,7 @@ export function Layout() {
         </div>
 
         {/* Navigation sections */}
-        <nav className="flex-1 py-2 overflow-y-auto">
+        <nav className="flex-1 py-2 overflow-y-auto" role="navigation" aria-label="Main navigation">
           {navSections.map((section) => (
             <NavSectionComponent
               key={section.id}
@@ -721,24 +826,26 @@ export function Layout() {
             <Tooltip content={theme === 'dark' ? 'Light Mode' : 'Dark Mode'} side="right">
               <button
                 onClick={toggleTheme}
-                className="flex items-center justify-center w-10 h-10 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                className="flex items-center justify-center w-10 h-10 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               >
                 {theme === 'dark' ? (
-                  <Sun className="w-5 h-5" />
+                  <Sun className="w-5 h-5" aria-hidden="true" />
                 ) : (
-                  <Moon className="w-5 h-5" />
+                  <Moon className="w-5 h-5" aria-hidden="true" />
                 )}
               </button>
             </Tooltip>
           ) : (
             <button
               onClick={toggleTheme}
-              className="flex items-center gap-2 w-full px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              className="flex items-center gap-2 w-full px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 flex-shrink-0" />
+                <Sun className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
               ) : (
-                <Moon className="w-4 h-4 flex-shrink-0" />
+                <Moon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
               )}
               <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
             </button>
@@ -750,15 +857,18 @@ export function Layout() {
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
               className={cn(
                 'flex items-center justify-center w-full h-8',
-                'text-muted-foreground hover:bg-muted hover:text-foreground transition-colors',
+                'text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
                 sidebarCollapsed ? 'w-10' : ''
               )}
+              aria-label={sidebarCollapsed ? 'Expand sidebar (Ctrl+B)' : 'Collapse sidebar (Ctrl+B)'}
+              aria-expanded={!sidebarCollapsed}
+              aria-keyshortcuts="Control+b"
             >
               {sidebarCollapsed ? (
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
               ) : (
                 <>
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   <span className="ml-2 text-xs">Collapse</span>
                 </>
               )}
@@ -778,6 +888,7 @@ export function Layout() {
           </div>
 
           <div className="flex items-center gap-2">
+            <ConnectionStatus />
             <CommandPaletteTrigger />
             <div className="w-px h-6 bg-border" />
             <NotificationHistory />
@@ -787,12 +898,12 @@ export function Layout() {
         </header>
 
         {/* Breadcrumb bar */}
-        <div className="h-8 border-b border-border bg-muted/30 flex items-center px-4">
+        <nav className="h-8 border-b border-border bg-muted/30 flex items-center px-4" aria-label="Breadcrumb">
           <Breadcrumbs />
-        </div>
+        </nav>
 
         {/* Page content */}
-        <main className="flex-1 overflow-hidden flex flex-col bg-background">
+        <main className="flex-1 overflow-hidden flex flex-col bg-background" role="main" aria-label="Main content">
           <div className="flex-1 overflow-auto">
             <Outlet />
           </div>

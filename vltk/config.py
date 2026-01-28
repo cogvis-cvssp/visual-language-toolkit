@@ -3,15 +3,30 @@ Configuration management for VLTK.
 
 Provides centralized path configuration for datasets, annotations,
 and features with environment variable support.
+
+All paths can be configured via environment variables:
+    VLTK_RESEARCH_DATA_ROOT - Base path for research data (default: /vol/research)
+    VLTK_FEATURE_POOL_ROOT - Base path for feature pool (default: /vol/research/SignFeaturePool)
+    VLTK_DATASETS_ROOT - Base path for datasets (default: /vol/research/datasets)
+    VLTK_ANNOTATION_ROOT - Path to unified annotations
+    VLTK_VIDEO_ROOT - Override for video root
+    VLTK_FEATURE_ROOT - Path to extracted features
+    VLTK_DATASET_ROOT - General dataset root override
+    VLTK_NLF_MODEL_PATH - Path to NLF model weights
+    VLTK_WILOR_MODEL_PATH - Path to WiLoR model weights
+    VLTK_SIGNREP_ROOT - Path to SignRep installation
+    VLTK_SIGNREP_CHECKPOINT - Path to SignRep checkpoint
+    VLTK_IK_SOLVER_ROOT - Path to IK solver installation
+    VLTK_SEGMENTOR_PATH - Path to segmentor model checkpoint
 """
 
 from __future__ import annotations
 
 import os
-from pathlib import Path
-from typing import Optional, Dict, Any
+import threading
 from dataclasses import dataclass, field
-
+from pathlib import Path
+from typing import Any
 
 # Environment variable names
 ENV_ANNOTATION_ROOT = "VLTK_ANNOTATION_ROOT"
@@ -19,19 +34,60 @@ ENV_VIDEO_ROOT = "VLTK_VIDEO_ROOT"
 ENV_FEATURE_ROOT = "VLTK_FEATURE_ROOT"
 ENV_DATASET_ROOT = "VLTK_DATASET_ROOT"
 
+# New environment variables for configurable paths
+ENV_RESEARCH_DATA_ROOT = "VLTK_RESEARCH_DATA_ROOT"
+ENV_FEATURE_POOL_ROOT = "VLTK_FEATURE_POOL_ROOT"
+ENV_DATASETS_ROOT = "VLTK_DATASETS_ROOT"
+ENV_NLF_MODEL_PATH = "VLTK_NLF_MODEL_PATH"
+ENV_WILOR_MODEL_PATH = "VLTK_WILOR_MODEL_PATH"
+ENV_SIGNREP_ROOT = "VLTK_SIGNREP_ROOT"
+ENV_SIGNREP_CHECKPOINT = "VLTK_SIGNREP_CHECKPOINT"
+ENV_IK_SOLVER_ROOT = "VLTK_IK_SOLVER_ROOT"
+ENV_SEGMENTOR_PATH = "VLTK_SEGMENTOR_PATH"
+ENV_NLF_ROOT = "VLTK_NLF_ROOT"
 
-# Default paths for research network
-DEFAULT_DATASET_ROOTS = {
-    "singlevideo": Path("/vol/research/datasets/singlevideo"),
-    "multiview": Path("/vol/research/datasets/multiview"),
-    "mixedmode": Path("/vol/research/datasets/mixedmode"),
-}
 
-DEFAULT_FEATURE_ROOT = Path("/vol/research/SignFeaturePool/features2")
+def _get_research_data_root() -> Path:
+    """Get the research data root from environment or default."""
+    return Path(os.environ.get(ENV_RESEARCH_DATA_ROOT, "/vol/research"))
+
+
+def _get_datasets_root() -> Path:
+    """Get the datasets root from environment or default."""
+    env_val = os.environ.get(ENV_DATASETS_ROOT)
+    if env_val:
+        return Path(env_val)
+    return _get_research_data_root() / "datasets"
+
+
+def _get_feature_pool_root() -> Path:
+    """Get the feature pool root from environment or default."""
+    env_val = os.environ.get(ENV_FEATURE_POOL_ROOT)
+    if env_val:
+        return Path(env_val)
+    return _get_research_data_root() / "SignFeaturePool"
+
+
+# Default paths for research network (computed from environment)
+def get_default_dataset_roots() -> dict[str, Path]:
+    """Get default dataset root paths, configurable via environment."""
+    datasets_root = _get_datasets_root()
+    return {
+        "singlevideo": datasets_root / "singlevideo",
+        "multiview": datasets_root / "multiview",
+        "mixedmode": datasets_root / "mixedmode",
+    }
+
+
+# Legacy compatibility - these are computed at import time
+# but will respect environment variables if set
+DEFAULT_DATASET_ROOTS = get_default_dataset_roots()
+
+DEFAULT_FEATURE_ROOT = _get_feature_pool_root() / "features2"
 
 
 # Dataset-specific paths on research network
-DATASET_PATHS: Dict[str, Dict[str, Any]] = {
+DATASET_PATHS: dict[str, dict[str, Any]] = {
     "bslcp": {
         "root": DEFAULT_DATASET_ROOTS["multiview"] / "BSLCP",
         "annotation_format": "elan",
@@ -173,7 +229,7 @@ class VLTKConfig:
         return self._default_annotation_root
 
     @property
-    def video_root(self) -> Optional[Path]:
+    def video_root(self) -> Path | None:
         """Root directory for video files (if overridden)."""
         env_path = os.environ.get(ENV_VIDEO_ROOT)
         if env_path:
@@ -189,14 +245,14 @@ class VLTKConfig:
         return DEFAULT_FEATURE_ROOT
 
     @property
-    def dataset_root(self) -> Optional[Path]:
+    def dataset_root(self) -> Path | None:
         """General dataset root (if overridden)."""
         env_path = os.environ.get(ENV_DATASET_ROOT)
         if env_path:
             return Path(env_path)
         return None
 
-    def get_dataset_path(self, dataset: str) -> Optional[Path]:
+    def get_dataset_path(self, dataset: str) -> Path | None:
         """
         Get the root path for a specific dataset.
 
@@ -218,7 +274,7 @@ class VLTKConfig:
 
         return None
 
-    def get_dataset_info(self, dataset: str) -> Optional[Dict[str, Any]]:
+    def get_dataset_info(self, dataset: str) -> dict[str, Any] | None:
         """
         Get configuration info for a specific dataset.
 
@@ -273,8 +329,7 @@ class VLTKConfig:
             List of dataset names
         """
         return [
-            name for name, info in DATASET_PATHS.items()
-            if info.get("language") == language.lower()
+            name for name, info in DATASET_PATHS.items() if info.get("language") == language.lower()
         ]
 
     def list_datasets_by_format(self, annotation_format: str) -> list:
@@ -288,13 +343,15 @@ class VLTKConfig:
             List of dataset names
         """
         return [
-            name for name, info in DATASET_PATHS.items()
+            name
+            for name, info in DATASET_PATHS.items()
             if info.get("annotation_format") == annotation_format.lower()
         ]
 
 
 # Global config instance
-_config: Optional[VLTKConfig] = None
+_config: VLTKConfig | None = None
+_config_lock = threading.Lock()
 
 
 def get_config() -> VLTKConfig:
@@ -302,17 +359,83 @@ def get_config() -> VLTKConfig:
     Get the global VLTK configuration.
 
     Creates the config instance on first call.
+    Thread-safe using double-checked locking pattern.
 
     Returns:
         VLTKConfig instance
     """
     global _config
     if _config is None:
-        _config = VLTKConfig()
+        with _config_lock:
+            # Double-check after acquiring lock
+            if _config is None:
+                _config = VLTKConfig()
     return _config
 
 
 def reset_config():
     """Reset the global configuration (useful for testing)."""
     global _config
-    _config = None
+    with _config_lock:
+        _config = None
+
+
+# ============================================================================
+# Model Path Helpers
+# ============================================================================
+
+
+def get_nlf_model_path() -> Path | None:
+    """Get the NLF model path from environment."""
+    env_val = os.environ.get(ENV_NLF_MODEL_PATH)
+    if env_val:
+        return Path(env_val)
+    return None
+
+
+def get_wilor_model_path() -> Path | None:
+    """Get the WiLoR model path from environment."""
+    env_val = os.environ.get(ENV_WILOR_MODEL_PATH)
+    if env_val:
+        return Path(env_val)
+    return None
+
+
+def get_signrep_root() -> Path | None:
+    """Get the SignRep installation root from environment."""
+    env_val = os.environ.get(ENV_SIGNREP_ROOT)
+    if env_val:
+        return Path(env_val)
+    return None
+
+
+def get_signrep_checkpoint() -> Path | None:
+    """Get the SignRep checkpoint path from environment."""
+    env_val = os.environ.get(ENV_SIGNREP_CHECKPOINT)
+    if env_val:
+        return Path(env_val)
+    return None
+
+
+def get_ik_solver_root() -> Path | None:
+    """Get the IK solver installation root from environment."""
+    env_val = os.environ.get(ENV_IK_SOLVER_ROOT)
+    if env_val:
+        return Path(env_val)
+    return None
+
+
+def get_segmentor_path() -> Path | None:
+    """Get the segmentor model checkpoint path from environment."""
+    env_val = os.environ.get(ENV_SEGMENTOR_PATH)
+    if env_val:
+        return Path(env_val)
+    return None
+
+
+def get_nlf_root() -> Path | None:
+    """Get the NLF installation root from environment."""
+    env_val = os.environ.get(ENV_NLF_ROOT)
+    if env_val:
+        return Path(env_val)
+    return None

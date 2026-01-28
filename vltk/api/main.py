@@ -6,19 +6,35 @@ Provides REST endpoints for all toolkit functionality.
 
 from __future__ import annotations
 
+import asyncio
 import json
+import logging
 import os
+import threading
 import uuid
-from collections.abc import Generator
-from datetime import datetime
+from collections.abc import Callable, Generator
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta
+from functools import wraps
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, TypeVar
 
 import numpy as np
-from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Query
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
+
+# Rate limiting support (optional)
+try:
+    from slowapi import Limiter, _rate_limit_exceeded_handler
+    from slowapi.errors import RateLimitExceeded
+    from slowapi.util import get_remote_address
+
+    RATE_LIMITING_AVAILABLE = True
+except ImportError:
+    RATE_LIMITING_AVAILABLE = False
+    Limiter = None  # type: ignore[misc, assignment]
 
 # Create FastAPI app
 app = FastAPI(
@@ -40,26 +56,73 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Rate limiting setup (optional - requires slowapi)
+# Configure limits via environment variables or use defaults
+# Limits are per-IP address
+limiter: Limiter | None = None
+if RATE_LIMITING_AVAILABLE:
+    limiter = Limiter(key_func=get_remote_address)
+    app.state.limiter = limiter
+    app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+# Type variable for decorator
+F = TypeVar("F", bound=Callable[..., Any])
+
+
+def rate_limit(limit: str) -> Callable[[F], F]:
+    """
+    Rate limit decorator that gracefully handles missing slowapi.
+
+    Args:
+        limit: Rate limit string (e.g., "5/minute", "100/hour")
+
+    Returns:
+        Decorator that applies rate limiting if available, or passes through otherwise.
+
+    Example:
+        @rate_limit("10/minute")
+        async def my_endpoint():
+            ...
+    """
+
+    def decorator(func: F) -> F:
+        if RATE_LIMITING_AVAILABLE and limiter is not None:
+            # Apply the limiter decorator
+            return limiter.limit(limit)(func)  # type: ignore[return-value]
+        return func
+
+    return decorator
+
+
 # Security: Allowed root directories for file access
 # Configure via environment variable or default to common paths
+# Include /tmp for uploads and user home directory
+_default_allowed = "/vol/research,/home,/tmp"
 ALLOWED_ROOTS = [
-    Path(p).resolve()
-    for p in os.environ.get("VLTK_ALLOWED_PATHS", "/vol/research,/home").split(",")
+    Path(p).expanduser().resolve()
+    for p in os.environ.get("VLTK_ALLOWED_PATHS", _default_allowed).split(",")
     if p.strip()
 ]
+# Also add the user's home directory explicitly (handles ~ expansion)
+_user_home = Path.home()
+if _user_home not in ALLOWED_ROOTS:
+    ALLOWED_ROOTS.append(_user_home)
 
 
-def validate_path(path: str, must_exist: bool = True) -> Path:
+def validate_path(path: str, must_exist: bool = True, allow_creation: bool = False) -> Path:
     """
     Validate that a path is within allowed directories and optionally exists.
 
     Security: This function prevents path traversal attacks by:
-    1. Checking for '..' components before resolution
-    2. Verifying the resolved path is within ALLOWED_ROOTS
+    1. Checking for dangerous patterns BEFORE resolution (null bytes, encoded traversal)
+    2. Checking for '..' as path components
+    3. Verifying the resolved path is within ALLOWED_ROOTS
+    4. Re-checking after resolution to prevent symlink attacks
 
     Args:
         path: The path to validate
         must_exist: If True, check that the file exists
+        allow_creation: If True, validates parent directory for new files
 
     Returns:
         Resolved Path object
@@ -67,36 +130,85 @@ def validate_path(path: str, must_exist: bool = True) -> Path:
     Raises:
         HTTPException: If path is invalid or outside allowed directories
     """
+    import logging
+
+    logger = logging.getLogger(__name__)
+
+    # Security: Block null bytes which can truncate paths in some systems
+    if "\x00" in path:
+        logger.warning(f"Path validation blocked null byte attack: {repr(path[:50])}")
+        raise HTTPException(403, "Invalid path: null bytes not allowed")
+
+    # Security: Block URL-encoded traversal attempts
+    if "%2e" in path.lower() or "%2f" in path.lower():
+        logger.warning(f"Path validation blocked encoded traversal: {path[:50]}")
+        raise HTTPException(403, "Invalid path: encoded characters not allowed")
+
     # Block path traversal attempts BEFORE resolution
     # Check for '..' as a path component, not just substring
-    path_obj = Path(path)
+    path_obj = Path(path).expanduser()  # Expand ~ to user home directory
     if ".." in path_obj.parts:
+        logger.warning(f"Path validation blocked traversal attempt: {path[:100]}")
         raise HTTPException(403, "Path traversal not allowed")
 
     try:
-        resolved = path_obj.resolve()
+        resolved = path_obj.resolve(strict=False)
     except (OSError, ValueError) as e:
+        logger.warning(f"Path validation failed to resolve: {path[:100]} - {e}")
         raise HTTPException(400, f"Invalid path: {e}")
 
-    # Check if path is within allowed roots
+    # Security: Re-check for '..' AFTER resolution (catches symlink attacks)
+    # Compare resolved path string to ensure no traversal via symlinks
     if ALLOWED_ROOTS:
         is_allowed = any(
             resolved == root or resolved.is_relative_to(root) for root in ALLOWED_ROOTS
         )
         if not is_allowed:
+            logger.warning(
+                f"Path validation blocked access outside allowed roots: {resolved}"
+            )
             raise HTTPException(403, "Access denied: Path is outside allowed directories")
 
     if must_exist and not resolved.exists():
         raise HTTPException(404, f"File not found: {path}")
 
+    # For file creation, validate parent directory exists and is allowed
+    if allow_creation and not resolved.exists():
+        parent = resolved.parent
+        if not parent.exists():
+            raise HTTPException(400, f"Parent directory does not exist: {parent}")
+        # Ensure parent is also within allowed roots
+        if ALLOWED_ROOTS:
+            parent_allowed = any(
+                parent == root or parent.is_relative_to(root) for root in ALLOWED_ROOTS
+            )
+            if not parent_allowed:
+                logger.warning(
+                    f"Path validation blocked file creation outside allowed roots: {resolved}"
+                )
+                raise HTTPException(
+                    403, "Access denied: Cannot create files outside allowed directories"
+                )
+
     return resolved
 
 
 # In-memory job storage (use Redis/DB in production)
+# Thread safety: Use _jobs_lock when accessing jobs or job_logs
 jobs: dict[str, ExtractionJob] = {}
+_jobs_lock = threading.Lock()
 
 # In-memory log storage for extraction jobs
 job_logs: dict[str, list[str]] = {}
+_logs_lock = threading.Lock()
+
+# Job cleanup configuration
+JOB_TTL_HOURS = 24  # How long to keep completed jobs
+MAX_JOBS = 1000  # Maximum number of jobs to keep
+JOB_CLEANUP_INTERVAL_SECONDS = 3600  # Run cleanup every hour
+
+# Logger for job cleanup
+_job_cleanup_logger = logging.getLogger(__name__)
 
 # User settings directory
 SETTINGS_DIR = Path.home() / ".vltk"
@@ -237,14 +349,73 @@ class ExtractionJob(BaseModel):
 
 
 def add_job_log(job_id: str, message: str, level: str = "info"):
-    """Add a log message for a job."""
-    if job_id not in job_logs:
-        job_logs[job_id] = []
+    """Add a log message for a job. Thread-safe."""
     timestamp = datetime.now().strftime("%H:%M:%S")
-    job_logs[job_id].append(f"[{timestamp}] [{level.upper()}] {message}")
-    # Keep only last 1000 log entries
-    if len(job_logs[job_id]) > 1000:
-        job_logs[job_id] = job_logs[job_id][-1000:]
+    log_entry = f"[{timestamp}] [{level.upper()}] {message}"
+    with _logs_lock:
+        if job_id not in job_logs:
+            job_logs[job_id] = []
+        job_logs[job_id].append(log_entry)
+        # Keep only last 1000 log entries
+        if len(job_logs[job_id]) > 1000:
+            job_logs[job_id] = job_logs[job_id][-1000:]
+
+
+def cleanup_old_jobs() -> int:
+    """
+    Remove jobs older than TTL and enforce max job limit.
+
+    This function is thread-safe and uses the _jobs_lock and _logs_lock
+    to prevent race conditions when cleaning up jobs and logs.
+
+    Returns:
+        Number of jobs removed.
+    """
+    now = datetime.now()
+    ttl_cutoff = now - timedelta(hours=JOB_TTL_HOURS)
+
+    jobs_to_remove: list[str] = []
+
+    # Find jobs to remove based on TTL
+    with _jobs_lock:
+        for job_id, job in jobs.items():
+            # Remove completed/failed/cancelled jobs older than TTL
+            if job.status in ("completed", "failed", "cancelled"):
+                if job.completed_at:
+                    try:
+                        completed_time = datetime.fromisoformat(job.completed_at)
+                        if completed_time < ttl_cutoff:
+                            jobs_to_remove.append(job_id)
+                    except ValueError:
+                        # Invalid timestamp, mark for removal
+                        jobs_to_remove.append(job_id)
+
+        # Remove old jobs
+        for job_id in jobs_to_remove:
+            jobs.pop(job_id, None)
+
+        # If still over limit, remove oldest completed jobs
+        if len(jobs) > MAX_JOBS:
+            completed_jobs = [
+                (jid, j)
+                for jid, j in jobs.items()
+                if j.status in ("completed", "failed", "cancelled")
+            ]
+            # Sort by completed_at (oldest first), handling None
+            completed_jobs.sort(key=lambda x: x[1].completed_at or "")
+
+            excess = len(jobs) - MAX_JOBS
+            for job_id, _ in completed_jobs[:excess]:
+                jobs.pop(job_id, None)
+                if job_id not in jobs_to_remove:
+                    jobs_to_remove.append(job_id)
+
+    # Clean up logs for removed jobs
+    with _logs_lock:
+        for job_id in jobs_to_remove:
+            job_logs.pop(job_id, None)
+
+    return len(jobs_to_remove)
 
 
 class PoseDataRequest(BaseModel):
@@ -411,9 +582,8 @@ async def discover_videos(request: VideoDiscoveryRequest):
 
     Returns list of videos with metadata.
     """
-    root = Path(request.root_path)
-    if not root.exists():
-        raise HTTPException(404, f"Path not found: {request.root_path}")
+    # Security: Validate path is within allowed directories
+    root = validate_path(request.root_path, must_exist=True)
     if not root.is_dir():
         raise HTTPException(400, f"Not a directory: {request.root_path}")
 
@@ -518,19 +688,27 @@ async def get_video_info_endpoint(path: str):
 
 
 @app.post("/api/extraction/start", response_model=ExtractionJob)
-async def start_extraction(request: ExtractionRequest, background_tasks: BackgroundTasks):
+@rate_limit("5/minute")
+async def start_extraction(
+    request: Request, body: ExtractionRequest, background_tasks: BackgroundTasks
+):
     """
     Start an extraction pipeline job.
 
     This runs in the background and can be monitored via /api/extraction/status/{job_id}.
+
+    Rate limited to 5 requests per minute (extraction is very expensive).
     """
-    input_path = Path(request.input_path)
-    output_root = Path(request.output_root)
+    # Security: Validate all paths are within allowed directories
+    input_path = validate_path(body.input_path, must_exist=True)
+    output_root = validate_path(body.output_root, must_exist=False, allow_creation=True)
 
-    if not input_path.exists():
-        raise HTTPException(404, f"Input path not found: {request.input_path}")
+    # Also validate any specific video paths if provided
+    if body.video_paths:
+        for video_path in body.video_paths:
+            validate_path(video_path, must_exist=True)
 
-    # Create output directory
+    # Create output directory (already validated)
     output_root.mkdir(parents=True, exist_ok=True)
 
     # Create job
@@ -541,9 +719,10 @@ async def start_extraction(request: ExtractionRequest, background_tasks: Backgro
         created_at=datetime.now().isoformat(),
         input_path=str(input_path),
         output_root=str(output_root),
-        config=request.config,
+        config=body.config,
     )
-    jobs[job_id] = job
+    with _jobs_lock:
+        jobs[job_id] = job
 
     # Start background extraction
     background_tasks.add_task(
@@ -551,9 +730,9 @@ async def start_extraction(request: ExtractionRequest, background_tasks: Backgro
         job_id,
         input_path,
         output_root,
-        request.config,
-        request.recursive,
-        request.video_paths,
+        body.config,
+        body.recursive,
+        body.video_paths,
     )
 
     return job
@@ -562,9 +741,10 @@ async def start_extraction(request: ExtractionRequest, background_tasks: Backgro
 @app.get("/api/extraction/status/{job_id}", response_model=ExtractionJob)
 async def get_extraction_status(job_id: str):
     """Get status of an extraction job."""
-    if job_id not in jobs:
-        raise HTTPException(404, f"Job not found: {job_id}")
-    return jobs[job_id]
+    with _jobs_lock:
+        if job_id not in jobs:
+            raise HTTPException(404, f"Job not found: {job_id}")
+        return jobs[job_id]
 
 
 class ExtractionCancelled(Exception):
@@ -574,10 +754,11 @@ class ExtractionCancelled(Exception):
 
 
 def check_job_cancelled(job_id: str) -> bool:
-    """Check if a job has been cancelled. Returns True if cancelled."""
-    if job_id in jobs and jobs[job_id].status == "cancelled":
-        return True
-    return False
+    """Check if a job has been cancelled. Returns True if cancelled. Thread-safe."""
+    with _jobs_lock:
+        if job_id in jobs and jobs[job_id].status == "cancelled":
+            return True
+        return False
 
 
 def raise_if_cancelled(job_id: str):
@@ -589,13 +770,14 @@ def raise_if_cancelled(job_id: str):
 @app.post("/api/extraction/cancel/{job_id}")
 async def cancel_extraction(job_id: str):
     """Cancel an extraction job."""
-    if job_id not in jobs:
-        raise HTTPException(404, f"Job not found: {job_id}")
+    with _jobs_lock:
+        if job_id not in jobs:
+            raise HTTPException(404, f"Job not found: {job_id}")
 
-    job = jobs[job_id]
-    if job.status == "running":
-        job.status = "cancelled"
-        add_job_log(job_id, "Cancellation requested - stopping at next checkpoint", "warning")
+        job = jobs[job_id]
+        if job.status == "running":
+            job.status = "cancelled"
+    add_job_log(job_id, "Cancellation requested - stopping at next checkpoint", "warning")
 
     return {"status": "cancelled", "job_id": job_id}
 
@@ -603,25 +785,44 @@ async def cancel_extraction(job_id: str):
 @app.get("/api/extraction/jobs", response_model=list[ExtractionJob])
 async def list_extraction_jobs():
     """List all extraction jobs."""
-    return list(jobs.values())
+    with _jobs_lock:
+        return list(jobs.values())
 
 
 @app.get("/api/extraction/logs/{job_id}")
 async def get_extraction_logs(job_id: str, offset: int = 0, limit: int = 100):
     """Get logs for an extraction job."""
-    if job_id not in jobs:
-        raise HTTPException(404, f"Job not found: {job_id}")
+    with _jobs_lock:
+        if job_id not in jobs:
+            raise HTTPException(404, f"Job not found: {job_id}")
 
-    logs = job_logs.get(job_id, [])
-    total = len(logs)
+    with _logs_lock:
+        logs = job_logs.get(job_id, [])
+        total = len(logs)
+        result_logs = logs[offset : offset + limit]
 
     return {
         "job_id": job_id,
-        "logs": logs[offset : offset + limit],
+        "logs": result_logs,
         "total": total,
         "offset": offset,
         "has_more": offset + limit < total,
     }
+
+
+def _get_job(job_id: str) -> ExtractionJob | None:
+    """Get a job by ID with thread safety."""
+    with _jobs_lock:
+        return jobs.get(job_id)
+
+
+def _update_job(job_id: str, **kwargs) -> None:
+    """Update job fields with thread safety."""
+    with _jobs_lock:
+        if job_id in jobs:
+            job = jobs[job_id]
+            for key, value in kwargs.items():
+                setattr(job, key, value)
 
 
 async def run_extraction_pipeline(
@@ -637,9 +838,10 @@ async def run_extraction_pipeline(
 
     This is executed as a background task.
     """
-    job = jobs[job_id]
-    job.status = "running"
-    job.started_at = datetime.now().isoformat()
+    job = _get_job(job_id)
+    if job is None:
+        return
+    _update_job(job_id, status="running", started_at=datetime.now().isoformat())
 
     add_job_log(job_id, "Starting extraction pipeline", "info")
     add_job_log(job_id, f"Input path: {input_path}", "info")
@@ -683,7 +885,7 @@ async def run_extraction_pipeline(
                 except PermissionError:
                     add_job_log(job_id, f"Permission denied accessing {input_path}", "error")
 
-        job.total_videos = len(video_files)
+        _update_job(job_id, total_videos=len(video_files))
         add_job_log(job_id, f"Found {len(video_files)} videos to process", "info")
 
         # Create output subdirectories
@@ -699,62 +901,76 @@ async def run_extraction_pipeline(
 
         # Process each video
         for i, video_path in enumerate(video_files):
-            if job.status == "cancelled":
+            # Check cancellation status thread-safely
+            if check_job_cancelled(job_id):
                 add_job_log(job_id, "Job cancelled by user", "warning")
                 break
 
-            job.current_video = video_path.name
-            job.processed_videos = i
+            _update_job(job_id, current_video=video_path.name, processed_videos=i)
 
             add_job_log(job_id, f"Processing [{i+1}/{len(video_files)}]: {video_path.name}", "info")
 
             try:
+                # Get fresh job reference for process_single_video
+                current_job = _get_job(job_id)
+                if current_job is None:
+                    break
                 await process_single_video(
                     video_path,
                     output_root,
                     config,
-                    job,
+                    current_job,
                     job_id,
                 )
-                job.successful.append(str(video_path))
-                add_job_log(job_id, f"✓ Completed: {video_path.name}", "info")
+                with _jobs_lock:
+                    jobs[job_id].successful.append(str(video_path))
+                add_job_log(job_id, f"Completed: {video_path.name}", "info")
             except ExtractionCancelled:
-                add_job_log(job_id, f"⚠ Cancelled during: {video_path.name}", "warning")
+                add_job_log(job_id, f"Cancelled during: {video_path.name}", "warning")
                 break
             except Exception as e:
-                job.failed.append(
-                    {
-                        "path": str(video_path),
-                        "error": str(e),
-                    }
-                )
-                add_job_log(job_id, f"✗ Failed: {video_path.name} - {str(e)}", "error")
+                with _jobs_lock:
+                    jobs[job_id].failed.append(
+                        {
+                            "path": str(video_path),
+                            "error": str(e),
+                        }
+                    )
+                add_job_log(job_id, f"Failed: {video_path.name} - {str(e)}", "error")
 
-        job.processed_videos = len(job.successful) + len(job.failed)
-        job.status = "completed" if job.status != "cancelled" else "cancelled"
-        job.completed_at = datetime.now().isoformat()
+        # Final status update
+        with _jobs_lock:
+            job = jobs.get(job_id)
+            if job:
+                job.processed_videos = len(job.successful) + len(job.failed)
+                job.status = "completed" if job.status != "cancelled" else "cancelled"
+                job.completed_at = datetime.now().isoformat()
+                final_status = job.status
+                successful_count = len(job.successful)
+                failed_count = len(job.failed)
 
-        if job.status == "cancelled":
+        if final_status == "cancelled":
             add_job_log(
                 job_id,
-                f"Pipeline cancelled: {len(job.successful)} completed, {len(job.failed)} failed",
+                f"Pipeline cancelled: {successful_count} completed, {failed_count} failed",
                 "warning",
             )
         else:
             add_job_log(
                 job_id,
-                f"Pipeline finished: {len(job.successful)} successful, {len(job.failed)} failed",
+                f"Pipeline finished: {successful_count} successful, {failed_count} failed",
                 "info",
             )
 
     except ExtractionCancelled:
-        job.status = "cancelled"
-        job.completed_at = datetime.now().isoformat()
+        _update_job(job_id, status="cancelled", completed_at=datetime.now().isoformat())
         add_job_log(job_id, "Pipeline cancelled by user", "warning")
     except Exception as e:
-        job.status = "failed"
-        job.failed.append({"path": "pipeline", "error": str(e)})
-        job.completed_at = datetime.now().isoformat()
+        with _jobs_lock:
+            if job_id in jobs:
+                jobs[job_id].status = "failed"
+                jobs[job_id].failed.append({"path": "pipeline", "error": str(e)})
+                jobs[job_id].completed_at = datetime.now().isoformat()
         add_job_log(job_id, f"Pipeline error: {str(e)}", "error")
 
 
@@ -1038,10 +1254,16 @@ async def process_single_video(
                         if resolved_path:
                             checkpoint_dirs.append(resolved_path / "checkpoints")
 
-                        # Also check common locations
+                        # Also check common locations (configurable via environment)
+                        from vltk.config import get_segmentor_path, _get_research_data_root
+
+                        env_segmentor = get_segmentor_path()
+                        if env_segmentor and env_segmentor.parent.exists():
+                            checkpoint_dirs.append(env_segmentor.parent)
+
                         checkpoint_dirs.extend(
                             [
-                                Path("/vol/research/extol/SignSegmentor/checkpoints"),
+                                _get_research_data_root() / "extol" / "SignSegmentor" / "checkpoints",
                                 Path.home() / "Projects" / "SignSegmentor" / "checkpoints",
                             ]
                         )
@@ -2223,12 +2445,15 @@ async def get_dataset_cooccurrence_matrix(
 
 
 @app.post("/api/analysis/quality", response_model=QualityMetricsResponse)
-async def get_quality_metrics(request: QualityMetricsRequest):
+@rate_limit("30/minute")
+async def get_quality_metrics(request: Request, body: QualityMetricsRequest):
     """
     Get extraction quality metrics for processed videos.
 
     Analyzes H5 pose files to compute detection rates, confidence scores,
     temporal gaps, and per-keypoint quality metrics.
+
+    Rate limited to 30 requests per minute.
     """
     from vltk.io.h5 import get_h5_metadata, load_poses_h5
 
@@ -2243,7 +2468,7 @@ async def get_quality_metrics(request: QualityMetricsRequest):
 
     confidence_threshold = 0.5  # Frames below this are "low confidence"
 
-    for h5_path_str in request.h5_paths:
+    for h5_path_str in body.h5_paths:
         try:
             h5_path = validate_path(h5_path_str, must_exist=True)
 
@@ -2264,7 +2489,7 @@ async def get_quality_metrics(request: QualityMetricsRequest):
             )
 
             # Detection coverage
-            if request.check_coverage:
+            if body.check_coverage:
                 # Frame has detection if any keypoint is non-zero
                 data = poses.data  # Shape: (num_frames, num_keypoints, dims)
                 valid_mask = np.any(data != 0, axis=(1, 2))
@@ -2275,7 +2500,7 @@ async def get_quality_metrics(request: QualityMetricsRequest):
                 all_detection_rates.append(metrics.detection_rate)
 
                 # Find gaps in detection
-                if request.check_temporal:
+                if body.check_temporal:
                     gap_starts = []
                     gap_ends = []
                     in_gap = False
@@ -2303,7 +2528,7 @@ async def get_quality_metrics(request: QualityMetricsRequest):
                         all_gaps.extend(gap_lengths)
 
             # Confidence scores
-            if request.check_confidence and poses.confidence is not None:
+            if body.check_confidence and poses.confidence is not None:
                 conf = poses.confidence
                 # Filter out zero/invalid confidence values
                 valid_conf = conf[conf > 0]
@@ -2320,7 +2545,7 @@ async def get_quality_metrics(request: QualityMetricsRequest):
                     )
 
             # Per-keypoint detection rates
-            if request.check_coverage and poses.num_keypoints > 0:
+            if body.check_coverage and poses.num_keypoints > 0:
                 data = poses.data
                 keypoint_rates = {}
                 for kp_idx in range(min(poses.num_keypoints, 50)):  # Limit to first 50 keypoints
@@ -2369,7 +2594,7 @@ async def get_quality_metrics(request: QualityMetricsRequest):
         summary["max_gap_length"] = max(all_gaps)
 
     return QualityMetricsResponse(
-        num_files=len(request.h5_paths),
+        num_files=len(body.h5_paths),
         num_successful=num_successful,
         num_failed=num_failed,
         metrics=metrics_list,
@@ -2493,10 +2718,20 @@ async def stream_video(
 # Feature Detection Endpoints
 # ============================================================================
 
-FEATURE_POOLS = [
-    "/vol/research/SignFeaturePool/features2",
-    "/vol/research/SignFeaturePool/features",
-]
+
+def _get_feature_pools() -> list[str]:
+    """Get feature pool paths from environment or defaults."""
+    from vltk.config import _get_feature_pool_root
+
+    feature_pool_root = _get_feature_pool_root()
+    return [
+        str(feature_pool_root / "features2"),
+        str(feature_pool_root / "features"),
+    ]
+
+
+# Computed at runtime to respect environment variables
+FEATURE_POOLS = _get_feature_pools()
 
 
 class DetectedFeatures(BaseModel):
@@ -2582,9 +2817,10 @@ async def scan_feature_directory(root: str):
 
     Returns a mapping of video names to their feature files.
     """
-    root_path = Path(root)
-    if not root_path.exists():
-        raise HTTPException(404, f"Path not found: {root}")
+    # Security: Validate path is within allowed directories
+    root_path = validate_path(root, must_exist=True)
+    if not root_path.is_dir():
+        raise HTTPException(400, f"Not a directory: {root}")
 
     features_by_video: dict[str, dict[str, str]] = {}
 
@@ -2655,20 +2891,29 @@ class DatasetStatistics(BaseModel):
 
 
 @app.post("/api/batch/export")
-async def batch_export_segments(request: BatchExportRequest):
+@rate_limit("30/minute")
+async def batch_export_segments(request: Request, body: BatchExportRequest):
     """
     Export multiple ELAN files to a unified format.
 
     Useful for creating training datasets or analysis spreadsheets.
+
+    Rate limited to 30 requests per minute.
     """
     from vltk.io.elan import read_eaf
+
+    # Security: Validate output path is within allowed directories
+    output_path_validated = validate_path(
+        body.output_path, must_exist=False, allow_creation=True
+    )
 
     all_data = []
     errors = []
 
-    for elan_path in request.elan_paths:
+    for elan_path in body.elan_paths:
         try:
-            path = Path(elan_path)
+            # Security: Validate each input path
+            path = validate_path(elan_path, must_exist=False)
             if not path.exists():
                 errors.append({"path": elan_path, "error": "File not found"})
                 continue
@@ -2684,7 +2929,7 @@ async def batch_export_segments(request: BatchExportRequest):
                     "label": seg.label,
                     "tier": seg.tier,
                 }
-                if request.include_metadata and seg.metadata:
+                if body.include_metadata and seg.metadata:
                     row.update(seg.metadata)
                 all_data.append(row)
 
@@ -2694,11 +2939,12 @@ async def batch_export_segments(request: BatchExportRequest):
     if not all_data:
         raise HTTPException(400, "No data to export")
 
-    output_path = Path(request.output_path)
+    # Use the validated output path
+    output_path = output_path_validated
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     try:
-        if request.output_format == "csv":
+        if body.output_format == "csv":
             import csv
 
             with open(output_path, "w", newline="", encoding="utf-8") as f:
@@ -2706,11 +2952,11 @@ async def batch_export_segments(request: BatchExportRequest):
                 writer.writeheader()
                 writer.writerows(all_data)
 
-        elif request.output_format == "json":
+        elif body.output_format == "json":
             with open(output_path, "w", encoding="utf-8") as f:
                 json.dump(all_data, f, indent=2, ensure_ascii=False)
 
-        elif request.output_format == "parquet":
+        elif body.output_format == "parquet":
             try:
                 import pandas as pd
 
@@ -2723,7 +2969,7 @@ async def batch_export_segments(request: BatchExportRequest):
             "status": "success",
             "output_path": str(output_path),
             "total_segments": len(all_data),
-            "files_processed": len(request.elan_paths) - len(errors),
+            "files_processed": len(body.elan_paths) - len(errors),
             "errors": errors,
         }
 
@@ -2831,17 +3077,20 @@ async def get_pose_statistics(path: str):
 import time
 
 _manifest_cache: dict[str, tuple[dict, float]] = {}
+_cache_lock = threading.Lock()
 MANIFEST_CACHE_TTL = 300  # 5 minutes
 
 
 def _get_cached_manifest(dataset: str) -> dict | None:
-    """Get manifest from cache if fresh, else load and cache."""
+    """Get manifest from cache if fresh, else load and cache. Thread-safe."""
     from vltk.config import get_config
 
-    if dataset in _manifest_cache:
-        manifest, cached_at = _manifest_cache[dataset]
-        if time.time() - cached_at < MANIFEST_CACHE_TTL:
-            return manifest
+    # Check cache first with lock
+    with _cache_lock:
+        if dataset in _manifest_cache:
+            manifest, cached_at = _manifest_cache[dataset]
+            if time.time() - cached_at < MANIFEST_CACHE_TTL:
+                return manifest
 
     config = get_config()
     annotation_dir = config.annotation_root / dataset
@@ -2856,7 +3105,8 @@ def _get_cached_manifest(dataset: str) -> dict | None:
     try:
         with open(manifest_path, encoding="utf-8") as f:
             manifest = json.load(f)
-        _manifest_cache[dataset] = (manifest, time.time())
+        with _cache_lock:
+            _manifest_cache[dataset] = (manifest, time.time())
         return manifest
     except Exception:
         return None
@@ -3066,7 +3316,8 @@ async def get_sample_segments(
 @app.post("/api/annotations/cache/clear")
 async def clear_annotation_cache():
     """Clear the annotation manifest cache."""
-    _manifest_cache.clear()
+    with _cache_lock:
+        _manifest_cache.clear()
     return {"status": "cleared", "message": "Annotation cache cleared"}
 
 
@@ -3681,57 +3932,64 @@ async def cross_dataset_similarity(
 
 
 @app.post("/api/similarity/index-video")
-async def index_video_for_similarity(request: IndexVideoRequest):
+@rate_limit("5/minute")
+async def index_video_for_similarity(request: Request, body: IndexVideoRequest):
     """
     Index a single video for similarity search.
 
     Computes the video embedding and adds it to the store.
+
+    Rate limited to 5 requests per minute (embedding computation is expensive).
     """
     search = get_similarity_search()
 
-    video_path = validate_path(request.video_path, must_exist=True)
+    video_path = validate_path(body.video_path, must_exist=True)
 
     try:
         video_id = search.index_video(
             video_path=video_path,
-            video_id=request.video_id,
-            dataset=request.dataset,
-            gloss=request.gloss,
+            video_id=body.video_id,
+            dataset=body.dataset,
+            gloss=body.gloss,
         )
 
         return {
             "status": "indexed",
             "video_id": video_id,
             "video_path": str(video_path),
-            "dataset": request.dataset,
+            "dataset": body.dataset,
         }
     except Exception as e:
         raise HTTPException(500, f"Indexing failed: {e}")
 
 
 @app.post("/api/similarity/index-dataset")
+@rate_limit("5/minute")
 async def index_dataset_for_similarity(
-    request: IndexDatasetRequest,
+    request: Request,
+    body: IndexDatasetRequest,
     background_tasks: BackgroundTasks,
 ):
     """
     Index an entire dataset for similarity search (background task).
 
     This can take a while for large datasets, so it runs in the background.
+
+    Rate limited to 5 requests per minute (very expensive operation).
     """
     from vltk.data.datasets import get_dataset
 
-    dataset_root = validate_path(request.dataset_root, must_exist=True)
+    dataset_root = validate_path(body.dataset_root, must_exist=True)
 
     job_id = str(uuid.uuid4())[:8]
 
     def index_task():
         try:
             search = get_similarity_search()
-            dataset = get_dataset(request.dataset_name, root=dataset_root)
-            count = search.index_dataset(dataset, max_samples=request.max_samples)
+            dataset = get_dataset(body.dataset_name, root=dataset_root)
+            count = search.index_dataset(dataset, max_samples=body.max_samples)
             search.save()
-            add_job_log(job_id, f"Indexed {count} videos from {request.dataset_name}")
+            add_job_log(job_id, f"Indexed {count} videos from {body.dataset_name}")
         except Exception as e:
             add_job_log(job_id, f"Indexing failed: {e}")
 
@@ -3740,7 +3998,7 @@ async def index_dataset_for_similarity(
     return {
         "status": "started",
         "job_id": job_id,
-        "dataset": request.dataset_name,
+        "dataset": body.dataset_name,
         "message": "Indexing started in background. Check /api/extraction/logs for progress.",
     }
 
@@ -3790,11 +4048,12 @@ async def save_similarity_index(path: str | None = None):
 
 # In-memory server logs storage
 _server_logs: list[dict[str, Any]] = []
+_server_logs_lock = threading.Lock()
 _max_server_logs = 500
 
 
 def add_server_log(level: str, message: str, source: str = "api"):
-    """Add a log entry to the server logs."""
+    """Add a log entry to the server logs. Thread-safe."""
     global _server_logs
     entry = {
         "timestamp": datetime.now().isoformat(),
@@ -3802,19 +4061,22 @@ def add_server_log(level: str, message: str, source: str = "api"):
         "message": message,
         "source": source,
     }
-    _server_logs.append(entry)
-    # Trim if too many logs
-    if len(_server_logs) > _max_server_logs:
-        _server_logs = _server_logs[-_max_server_logs:]
+    with _server_logs_lock:
+        _server_logs.append(entry)
+        # Trim if too many logs
+        if len(_server_logs) > _max_server_logs:
+            _server_logs = _server_logs[-_max_server_logs:]
 
 
 @app.get("/api/logs")
 async def get_server_logs(limit: int = Query(100, ge=1, le=500)):
     """Get recent server logs."""
-    logs = _server_logs[-limit:] if limit < len(_server_logs) else _server_logs
+    with _server_logs_lock:
+        logs = _server_logs[-limit:] if limit < len(_server_logs) else _server_logs.copy()
+        total = len(_server_logs)
     return {
         "logs": logs,
-        "total": len(_server_logs),
+        "total": total,
     }
 
 
@@ -4005,13 +4267,479 @@ async def save_user_settings(settings: UserSettings) -> dict[str, str]:
 
 
 # ============================================================================
+# Feature Connection Endpoints
+# ============================================================================
+
+
+class FeatureSourceModel(BaseModel):
+    """A feature source directory with naming pattern."""
+
+    path: str
+    feature_types: list[str] = []
+    naming_pattern: str = "{sample_id}_{feature_type}.h5"
+
+
+class FeatureConnectionConfigModel(BaseModel):
+    """Configuration for connecting features to a dataset."""
+
+    dataset_name: str
+    feature_sources: list[FeatureSourceModel]
+    last_scan: str | None = None
+
+
+class FeatureAvailabilityModel(BaseModel):
+    """Feature availability for a single sample."""
+
+    sample_id: str
+    available: dict[str, str]  # feature_type -> file path
+    missing: list[str]
+
+
+class FeatureSummaryModel(BaseModel):
+    """Summary of feature availability across a dataset."""
+
+    dataset_name: str
+    total_samples: int
+    feature_counts: dict[str, int]  # feature_type -> count
+    last_scan: str | None = None
+
+
+class ExtractionStepModel(BaseModel):
+    """A single step in an extraction plan."""
+
+    order: int
+    feature_type: str
+    sample_count: int
+    sample_ids: list[str]
+    depends_on: list[str]
+    is_extraction: bool
+
+
+class ExtractionPlanModel(BaseModel):
+    """Plan for extracting missing features."""
+
+    target_features: list[str]
+    steps: list[ExtractionStepModel]
+    total_samples: int
+    total_extractions: int
+
+
+class ConnectFeaturesRequest(BaseModel):
+    """Request to connect feature sources to a dataset."""
+
+    sources: list[FeatureSourceModel]
+
+
+class ScanFeaturesRequest(BaseModel):
+    """Request to scan for feature availability."""
+
+    sample_ids: list[str] | None = None  # None = scan all samples
+    feature_types: list[str] | None = None  # None = scan all types
+
+
+class ExtractFeaturesRequest(BaseModel):
+    """Request to extract missing features."""
+
+    target_features: list[str]
+    output_path: str
+    sample_ids: list[str] | None = None  # None = all samples
+    mode: str = "fill_missing"  # fill_missing | overwrite | selected_only
+
+
+class NamingPatternDetectionModel(BaseModel):
+    """Detected naming pattern in a directory."""
+
+    pattern: str
+    example: str
+    count: int
+
+
+# In-memory scan jobs storage
+_feature_scan_jobs: dict[str, dict] = {}
+_feature_scan_jobs_lock = threading.Lock()
+
+
+@app.post("/api/datasets/{name}/features/connect", response_model=FeatureConnectionConfigModel)
+async def connect_features(name: str, request: ConnectFeaturesRequest):
+    """
+    Configure feature sources for a dataset.
+
+    Connects one or more feature directories to a dataset,
+    specifying the naming pattern for each source.
+    """
+    from vltk.data.feature_manager import FeatureSource, get_feature_manager
+
+    # Validate all source paths exist
+    for source in request.sources:
+        source_path = Path(source.path)
+        if not source_path.exists():
+            raise HTTPException(404, f"Feature source path not found: {source.path}")
+        if not source_path.is_dir():
+            raise HTTPException(400, f"Feature source path is not a directory: {source.path}")
+
+    # Connect features
+    manager = get_feature_manager()
+    sources = [
+        FeatureSource(
+            path=s.path,
+            feature_types=s.feature_types,
+            naming_pattern=s.naming_pattern,
+        )
+        for s in request.sources
+    ]
+
+    config = manager.connect(name, sources)
+
+    add_server_log("INFO", f"Connected {len(sources)} feature sources to dataset '{name}'", "features")
+
+    return FeatureConnectionConfigModel(
+        dataset_name=config.dataset_name,
+        feature_sources=[
+            FeatureSourceModel(
+                path=s.path,
+                feature_types=s.feature_types,
+                naming_pattern=s.naming_pattern,
+            )
+            for s in config.feature_sources
+        ],
+        last_scan=config.last_scan,
+    )
+
+
+@app.get("/api/datasets/{name}/features/config")
+async def get_feature_config(name: str) -> FeatureConnectionConfigModel | None:
+    """Get the current feature connection config for a dataset."""
+    from vltk.data.feature_manager import get_feature_manager
+
+    manager = get_feature_manager()
+    config = manager.get_config(name)
+
+    if config is None:
+        return None
+
+    return FeatureConnectionConfigModel(
+        dataset_name=config.dataset_name,
+        feature_sources=[
+            FeatureSourceModel(
+                path=s.path,
+                feature_types=s.feature_types,
+                naming_pattern=s.naming_pattern,
+            )
+            for s in config.feature_sources
+        ],
+        last_scan=config.last_scan,
+    )
+
+
+@app.post("/api/datasets/{name}/features/scan")
+async def scan_features(
+    name: str,
+    request: ScanFeaturesRequest,
+    background_tasks: BackgroundTasks,
+):
+    """
+    Scan for feature availability across samples.
+
+    This runs as a background job for large datasets.
+    Returns a job_id to track progress.
+    """
+    from vltk.data.feature_manager import get_feature_manager
+
+    manager = get_feature_manager()
+    config = manager.get_config(name)
+
+    if config is None:
+        raise HTTPException(400, f"No feature configuration found for dataset: {name}. Connect features first.")
+
+    # Get sample IDs
+    sample_ids = request.sample_ids
+    if sample_ids is None:
+        # Try to get sample IDs from dataset
+        try:
+            from vltk.data.datasets import get_dataset
+
+            dataset = get_dataset(name)
+            sample_ids = list(dataset.sample_ids)
+        except Exception as e:
+            raise HTTPException(
+                400,
+                f"Could not get sample IDs for dataset '{name}'. Provide sample_ids in request. Error: {e}",
+            )
+
+    # Create scan job
+    job_id = str(uuid.uuid4())
+    with _feature_scan_jobs_lock:
+        _feature_scan_jobs[job_id] = {
+            "job_id": job_id,
+            "dataset_name": name,
+            "status": "pending",
+            "progress": 0,
+            "total_samples": len(sample_ids),
+            "scanned_samples": 0,
+            "error": None,
+        }
+
+    # Run scan in background
+    def run_scan():
+        try:
+            with _feature_scan_jobs_lock:
+                _feature_scan_jobs[job_id]["status"] = "running"
+            results = manager.scan(name, sample_ids, request.feature_types)
+            with _feature_scan_jobs_lock:
+                _feature_scan_jobs[job_id]["status"] = "completed"
+                _feature_scan_jobs[job_id]["scanned_samples"] = len(results)
+                _feature_scan_jobs[job_id]["progress"] = 100
+        except Exception as e:
+            with _feature_scan_jobs_lock:
+                _feature_scan_jobs[job_id]["status"] = "failed"
+                _feature_scan_jobs[job_id]["error"] = str(e)
+
+    background_tasks.add_task(run_scan)
+
+    add_server_log(
+        "INFO",
+        f"Started feature scan for dataset '{name}' with {len(sample_ids)} samples",
+        "features",
+    )
+
+    with _feature_scan_jobs_lock:
+        return _feature_scan_jobs[job_id].copy()
+
+
+@app.get("/api/datasets/{name}/features/scan/{job_id}")
+async def get_scan_status(name: str, job_id: str):
+    """Get the status of a feature scan job."""
+    with _feature_scan_jobs_lock:
+        if job_id not in _feature_scan_jobs:
+            raise HTTPException(404, f"Scan job not found: {job_id}")
+        return _feature_scan_jobs[job_id].copy()
+
+
+@app.get("/api/datasets/{name}/features/availability")
+async def get_feature_availability(
+    name: str,
+    offset: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=1000),
+) -> dict:
+    """
+    Get feature availability matrix (paginated).
+
+    Returns availability for each sample in the cached scan results.
+    """
+    from vltk.data.feature_manager import get_feature_manager
+
+    manager = get_feature_manager()
+    cache = manager._load_cache(name)
+
+    if cache is None:
+        return {
+            "dataset_name": name,
+            "samples": [],
+            "total": 0,
+            "offset": offset,
+            "limit": limit,
+            "error": "No scan data available. Run scan first.",
+        }
+
+    # Paginate
+    all_sample_ids = sorted(cache.keys())
+    page_ids = all_sample_ids[offset : offset + limit]
+
+    samples = [
+        FeatureAvailabilityModel(
+            sample_id=sid,
+            available=cache[sid].available,
+            missing=cache[sid].missing,
+        ).model_dump()
+        for sid in page_ids
+    ]
+
+    return {
+        "dataset_name": name,
+        "samples": samples,
+        "total": len(all_sample_ids),
+        "offset": offset,
+        "limit": limit,
+    }
+
+
+@app.get("/api/datasets/{name}/features/summary", response_model=FeatureSummaryModel)
+async def get_feature_summary(name: str):
+    """Get quick summary of feature availability from cache."""
+    from vltk.data.feature_manager import get_feature_manager
+
+    manager = get_feature_manager()
+    summary = manager.get_summary(name)
+
+    if summary is None:
+        return FeatureSummaryModel(
+            dataset_name=name,
+            total_samples=0,
+            feature_counts={},
+            last_scan=None,
+        )
+
+    return FeatureSummaryModel(
+        dataset_name=name,
+        total_samples=summary.total_samples,
+        feature_counts=summary.feature_counts,
+        last_scan=summary.last_scan,
+    )
+
+
+@app.get("/api/datasets/{name}/samples/{sample_id}/features")
+async def get_sample_features(name: str, sample_id: str) -> dict[str, str]:
+    """Get all feature file paths for a specific sample."""
+    from vltk.data.feature_manager import get_feature_manager
+
+    manager = get_feature_manager()
+    return manager.get_sample_features(name, sample_id)
+
+
+@app.get("/api/datasets/{name}/features/extract/plan", response_model=ExtractionPlanModel)
+async def get_extraction_plan(
+    name: str,
+    target_features: str = Query(..., description="Comma-separated list of target features"),
+):
+    """
+    Preview extraction plan (dry-run).
+
+    Shows dependency resolution and step ordering without executing.
+    """
+    from vltk.data.feature_manager import get_feature_manager
+
+    targets = [t.strip() for t in target_features.split(",")]
+
+    manager = get_feature_manager()
+
+    try:
+        plan = manager.plan_extraction(name, targets)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+    return ExtractionPlanModel(
+        target_features=plan.target_features,
+        steps=[
+            ExtractionStepModel(
+                order=s.order,
+                feature_type=s.feature_type,
+                sample_count=len(s.sample_ids),
+                sample_ids=s.sample_ids[:100],  # Limit for response
+                depends_on=s.depends_on,
+                is_extraction=s.is_extraction,
+            )
+            for s in plan.steps
+        ],
+        total_samples=plan.total_samples,
+        total_extractions=plan.total_extractions,
+    )
+
+
+@app.post("/api/datasets/{name}/features/extract")
+async def extract_features(
+    name: str,
+    request: ExtractFeaturesRequest,
+    background_tasks: BackgroundTasks,
+):
+    """
+    Extract only missing features (dependency-aware).
+
+    Creates an extraction job that processes features in dependency order.
+    """
+    from vltk.data.feature_manager import get_feature_manager
+
+    # Validate output path
+    output_path = validate_path(request.output_path, must_exist=False, allow_creation=True)
+
+    manager = get_feature_manager()
+
+    # Get extraction plan
+    try:
+        plan = manager.plan_extraction(name, request.target_features)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+    if plan.total_extractions == 0:
+        return {
+            "status": "no_extraction_needed",
+            "message": "All requested features are already available",
+        }
+
+    # Create extraction job (reuse existing extraction infrastructure)
+    job_id = str(uuid.uuid4())
+    job = ExtractionJob(
+        job_id=job_id,
+        status="pending",
+        created_at=datetime.now().isoformat(),
+        total_videos=plan.total_extractions,
+        processed_videos=0,
+        current_frame=0,
+        total_frames=0,
+        stages=[s.feature_type for s in plan.steps],
+        stage_index=0,
+        stage_statuses={},
+        successful=[],
+        failed=[],
+        stage_errors={},
+        input_path=name,
+        output_root=str(output_path),
+    )
+    with _jobs_lock:
+        jobs[job_id] = job
+
+    add_server_log(
+        "INFO",
+        f"Created feature extraction job {job_id} for {plan.total_extractions} extractions",
+        "features",
+    )
+
+    # TODO: Actually run extraction in background
+    # This would integrate with the existing extraction pipeline
+
+    return {
+        "job_id": job_id,
+        "status": "created",
+        "plan": plan.to_dict(),
+    }
+
+
+@app.post("/api/features/detect-patterns")
+async def detect_naming_patterns(
+    path: str = Query(..., description="Path to feature directory"),
+) -> list[NamingPatternDetectionModel]:
+    """
+    Detect naming patterns in a feature directory.
+
+    Scans the directory and attempts to identify common naming conventions.
+    """
+    from vltk.data.feature_discovery import detect_naming_pattern
+
+    validated_path = validate_path(path)
+
+    if not validated_path.is_dir():
+        raise HTTPException(400, f"Path is not a directory: {path}")
+
+    patterns = detect_naming_pattern(validated_path)
+
+    return [
+        NamingPatternDetectionModel(
+            pattern=p["pattern"],
+            example=p["example"],
+            count=p["count"],
+        )
+        for p in patterns
+    ]
+
+
+# ============================================================================
 # Health and Info Endpoints
 # ============================================================================
 
 
 @app.get("/api/health")
-async def health_check():
-    """Health check endpoint."""
+@rate_limit("1000/minute")
+async def health_check(request: Request):
+    """Health check endpoint. Rate limited to 1000 requests per minute."""
     add_server_log("DEBUG", "Health check", "health")
     return {"status": "healthy", "timestamp": datetime.now().isoformat()}
 
@@ -4045,6 +4773,81 @@ async def get_api_info():
             "poses": "/api/poses/load",
             "segments": "/api/segments/load",
             "datasets": "/api/datasets/list",
+        },
+    }
+
+
+# ============================================================================
+# Job Cleanup
+# ============================================================================
+
+
+@app.on_event("startup")
+async def start_job_cleanup_task():
+    """Start the background task for periodic job cleanup."""
+
+    async def periodic_cleanup():
+        """Periodically clean up old jobs to prevent unbounded memory growth."""
+        while True:
+            await asyncio.sleep(JOB_CLEANUP_INTERVAL_SECONDS)
+            try:
+                removed = cleanup_old_jobs()
+                if removed > 0:
+                    _job_cleanup_logger.info(f"Cleaned up {removed} old jobs")
+            except Exception as e:
+                _job_cleanup_logger.error(f"Job cleanup failed: {e}")
+
+    asyncio.create_task(periodic_cleanup())
+
+
+@app.post("/api/admin/cleanup-jobs")
+async def trigger_job_cleanup():
+    """
+    Manually trigger job cleanup.
+
+    This endpoint removes:
+    - Completed/failed/cancelled jobs older than JOB_TTL_HOURS (default: 24 hours)
+    - Excess jobs when the total exceeds MAX_JOBS (default: 1000)
+
+    Returns:
+        JSON with number of jobs removed and remaining job count.
+    """
+    removed = cleanup_old_jobs()
+    with _jobs_lock:
+        remaining = len(jobs)
+    return {
+        "removed": removed,
+        "remaining": remaining,
+        "ttl_hours": JOB_TTL_HOURS,
+        "max_jobs": MAX_JOBS,
+    }
+
+
+@app.get("/api/admin/job-stats")
+async def get_job_stats():
+    """
+    Get statistics about current job storage.
+
+    Returns:
+        JSON with job counts by status, total log entries, and configuration.
+    """
+    with _jobs_lock:
+        total_jobs = len(jobs)
+        status_counts = {}
+        for job in jobs.values():
+            status_counts[job.status] = status_counts.get(job.status, 0) + 1
+
+    with _logs_lock:
+        total_log_entries = sum(len(logs) for logs in job_logs.values())
+
+    return {
+        "total_jobs": total_jobs,
+        "status_counts": status_counts,
+        "total_log_entries": total_log_entries,
+        "config": {
+            "ttl_hours": JOB_TTL_HOURS,
+            "max_jobs": MAX_JOBS,
+            "cleanup_interval_seconds": JOB_CLEANUP_INTERVAL_SECONDS,
         },
     }
 

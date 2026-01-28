@@ -49,6 +49,15 @@ analysis = ["scikit-learn>=1.3.0", "umap-learn>=0.5.0", "hdbscan>=0.8.0"]
 # Visualization
 vis = ["matplotlib>=3.7.0", "opencv-python>=4.8.0"]
 
+# Web API
+api = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.25.0",
+    "pydantic>=2.5.0",
+    "python-multipart>=0.0.6",
+    "slowapi>=0.1.9",  # Rate limiting (optional but recommended)
+]
+
 # Development
 dev = [
     "pytest>=7.0.0",
@@ -58,11 +67,20 @@ dev = [
     "mypy>=1.0.0",
 ]
 
+# Documentation
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.24.0",
+    "pymdown-extensions>=10.0",
+]
+
 # All optional deps (except dev)
-all = ["vltk[mediapipe,torch,data,metrics,analysis,vis]"]
+all = ["vltk[mediapipe,torch,data,metrics,analysis,vis,api]"]
 
 [project.scripts]
 vltk = "vltk.cli:main"
+vltk-api = "vltk.api.main:app"
 
 [project.urls]
 Repository = "https://github.com/yourusername/vltk"
@@ -80,12 +98,38 @@ target-version = ["py310"]
 
 [tool.ruff]
 line-length = 100
+# Exclude external vendored code
+exclude = ["vltk/extraction/wilor_deps"]
+
+[tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP"]
+ignore = [
+    "N803",  # Argument name should be lowercase (allow P, T, N for math/ML)
+    "N806",  # Variable in function should be lowercase (allow T, N, C, H, W, B for tensor shapes)
+    "N812",  # Lowercase imported as non-lowercase (allow F = functional)
+    "N817",  # CamelCase imported as acronym (allow CN = CfgNode)
+    "N818",  # Exception name should end with Error (allow legacy names)
+    "E402",  # Module level import not at top (intentional for optional/lazy imports)
+    "E741",  # Ambiguous variable name (allow I for identity matrix in math)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Allow unused imports in __init__.py files (re-exports)
+"__init__.py" = ["F401"]
+# Allow unused imports in test files for availability checks
+"tests/*.py" = ["F401"]
+# Allow unused imports for feature detection
+"vltk/data/formats.py" = ["F401"]
+# Allow long lines for citation strings in dataset loaders
+"vltk/data/datasets/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.10"
-warn_return_any = true
+warn_return_any = false  # Too noisy with numpy/scipy
 warn_unused_ignores = true
+ignore_missing_imports = true
+# Exclude external vendored code
+exclude = ["vltk/extraction/wilor_deps"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -9,45 +9,47 @@ from __future__ import annotations
 
 import csv
 import json
+import logging
 import re
-from datetime import datetime
-from pathlib import Path
-from typing import Union, Optional, List, Dict, Any, Iterator, Callable
+from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+logger = logging.getLogger(__name__)
 
 from vltk.data.core import Sample, Segment, SegmentList
 from vltk.io.annotations import (
-    SCHEMA_VERSION,
-    TIER_GLOSS,
-    TIER_GLOSS_RH,
-    TIER_GLOSS_LH,
-    TIER_MOUTHING,
-    TIER_TRANSLATION,
     TIER_CAPTION,
+    TIER_GLOSS,
+    TIER_GLOSS_LH,
+    TIER_GLOSS_RH,
+    TIER_MOUTHING,
     TIER_SUBTITLE,
+    TIER_TRANSLATION,
     write_unified_annotation,
-    write_manifest,
 )
 
-
 # Registry of converters
-CONVERTERS: Dict[str, Callable] = {}
+CONVERTERS: dict[str, Callable] = {}
 
 
 def register_converter(name: str):
     """Decorator to register a converter function."""
+
     def decorator(func):
         CONVERTERS[name] = func
         return func
+
     return decorator
 
 
-def get_converter(name: str) -> Optional[Callable]:
+def get_converter(name: str) -> Callable | None:
     """Get a converter function by name."""
     return CONVERTERS.get(name)
 
 
-def list_converters() -> List[str]:
+def list_converters() -> list[str]:
     """List all registered converter names."""
     return list(CONVERTERS.keys())
 
@@ -68,15 +70,15 @@ BSLCP_TIER_MAPPING = {
 
 @register_converter("elan")
 def convert_elan(
-    eaf_path: Union[str, Path],
-    output_path: Union[str, Path],
+    eaf_path: str | Path,
+    output_path: str | Path,
     dataset: str,
-    sample_id: Optional[str] = None,
-    split: Optional[str] = None,
-    signer_id: Optional[str] = None,
-    video_relative_path: Optional[str] = None,
-    tier_mapping: Optional[Dict[str, str]] = None,
-    gloss_tiers: Optional[List[str]] = None,
+    sample_id: str | None = None,
+    split: str | None = None,
+    signer_id: str | None = None,
+    video_relative_path: str | None = None,
+    tier_mapping: dict[str, str] | None = None,
+    gloss_tiers: list[str] | None = None,
 ) -> Path:
     """
     Convert an ELAN .eaf file to unified annotation format.
@@ -95,7 +97,7 @@ def convert_elan(
     Returns:
         Path to output file
     """
-    from vltk.io.elan import read_eaf, get_eaf_metadata
+    from vltk.io.elan import get_eaf_metadata, read_eaf
 
     eaf_path = Path(eaf_path)
 
@@ -131,10 +133,7 @@ def convert_elan(
         # Default: use right-hand and left-hand gloss tiers
         gloss_tiers = [TIER_GLOSS_RH, TIER_GLOSS_LH, TIER_GLOSS]
 
-    gloss_segments = [
-        s for s in mapped_segments
-        if s.tier in gloss_tiers and s.label
-    ]
+    gloss_segments = [s for s in mapped_segments if s.tier in gloss_tiers and s.label]
     if gloss_segments:
         # Sort by start time and extract labels
         gloss_segments.sort(key=lambda s: s.start)
@@ -173,13 +172,14 @@ def convert_elan(
 # WLASL JSON Converter
 # =============================================================================
 
+
 @register_converter("wlasl_json")
 def convert_wlasl_json(
-    json_path: Union[str, Path],
-    output_dir: Union[str, Path],
+    json_path: str | Path,
+    output_dir: str | Path,
     dataset: str = "wlasl",
-    split_mapping: Optional[Dict[str, str]] = None,
-) -> List[Path]:
+    split_mapping: dict[str, str] | None = None,
+) -> list[Path]:
     """
     Convert WLASL JSON annotations to unified format.
 
@@ -198,7 +198,7 @@ def convert_wlasl_json(
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(json_path, "r", encoding="utf-8") as f:
+    with open(json_path, encoding="utf-8") as f:
         data = json.load(f)
 
     output_files = []
@@ -274,12 +274,13 @@ def convert_wlasl_json(
 # MS-ASL JSON Converter
 # =============================================================================
 
+
 @register_converter("msasl_json")
 def convert_msasl_json(
-    json_path: Union[str, Path],
-    output_dir: Union[str, Path],
+    json_path: str | Path,
+    output_dir: str | Path,
     dataset: str = "ms_asl",
-) -> List[Path]:
+) -> list[Path]:
     """
     Convert MS-ASL JSON annotations to unified format.
 
@@ -297,7 +298,7 @@ def convert_msasl_json(
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(json_path, "r", encoding="utf-8") as f:
+    with open(json_path, encoding="utf-8") as f:
         data = json.load(f)
 
     output_files = []
@@ -355,12 +356,13 @@ def convert_msasl_json(
 # ASLDict/BSLDict JSON Converter
 # =============================================================================
 
+
 @register_converter("asldict_json")
 def convert_asldict_json(
-    json_path: Union[str, Path],
-    output_dir: Union[str, Path],
+    json_path: str | Path,
+    output_dir: str | Path,
     dataset: str = "asldict",
-) -> List[Path]:
+) -> list[Path]:
     """
     Convert ASLDict/BSLDict JSON to unified format.
 
@@ -378,7 +380,7 @@ def convert_asldict_json(
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(json_path, "r", encoding="utf-8") as f:
+    with open(json_path, encoding="utf-8") as f:
         data = json.load(f)
 
     output_files = []
@@ -428,13 +430,14 @@ def convert_asldict_json(
 # How2Sign CSV Converter
 # =============================================================================
 
+
 @register_converter("how2sign_csv")
 def convert_how2sign_csv(
-    csv_path: Union[str, Path],
-    output_dir: Union[str, Path],
+    csv_path: str | Path,
+    output_dir: str | Path,
     dataset: str = "how2sign",
-    split: Optional[str] = None,
-) -> List[Path]:
+    split: str | None = None,
+) -> list[Path]:
     """
     Convert How2Sign CSV annotations to unified format.
 
@@ -466,7 +469,7 @@ def convert_how2sign_csv(
 
     output_files = []
 
-    with open(csv_path, "r", encoding="utf-8") as f:
+    with open(csv_path, encoding="utf-8") as f:
         # Detect delimiter
         sample = f.read(4096)
         f.seek(0)
@@ -502,8 +505,14 @@ def convert_how2sign_csv(
                         )
                     )
                     duration_sec = end_sec
-            except (ValueError, TypeError):
-                pass
+            except (ValueError, TypeError) as e:
+                logger.debug(
+                    "Could not parse timing for sample %s: %s (start=%r, end=%r)",
+                    sample_id,
+                    e,
+                    start,
+                    end,
+                )
 
             sample = Sample(
                 id=sample_id,
@@ -540,13 +549,14 @@ def convert_how2sign_csv(
 # ASL Citizen CSV Converter
 # =============================================================================
 
+
 @register_converter("asl_citizen_csv")
 def convert_asl_citizen_csv(
-    csv_path: Union[str, Path],
-    output_dir: Union[str, Path],
+    csv_path: str | Path,
+    output_dir: str | Path,
     dataset: str = "asl_citizen",
-    split: Optional[str] = None,
-) -> List[Path]:
+    split: str | None = None,
+) -> list[Path]:
     """
     Convert ASL Citizen CSV annotations to unified format.
 
@@ -575,7 +585,7 @@ def convert_asl_citizen_csv(
 
     output_files = []
 
-    with open(csv_path, "r", encoding="utf-8") as f:
+    with open(csv_path, encoding="utf-8") as f:
         reader = csv.DictReader(f)
 
         for row in reader:
@@ -584,7 +594,11 @@ def convert_asl_citizen_csv(
             gloss = row.get("gloss", row.get("label", row.get("word", "")))
             signer_id = row.get("signer_id", row.get("participant_id", ""))
 
-            sample_id = _sanitize_filename(video_id) if video_id else _sanitize_filename(f"{gloss}_{signer_id}")
+            sample_id = (
+                _sanitize_filename(video_id)
+                if video_id
+                else _sanitize_filename(f"{gloss}_{signer_id}")
+            )
 
             sample = Sample(
                 id=sample_id,
@@ -592,7 +606,9 @@ def convert_asl_citizen_csv(
                 signer_id=signer_id if signer_id else None,
                 dataset=dataset,
                 split=split,
-                metadata={k: v for k, v in row.items() if k not in {"video_id", "gloss", "signer_id"}},
+                metadata={
+                    k: v for k, v in row.items() if k not in {"video_id", "gloss", "signer_id"}
+                },
             )
 
             video_relative = f"videos/{video_id}.mp4" if video_id else None
@@ -611,31 +627,146 @@ def convert_asl_citizen_csv(
 
 
 # =============================================================================
-# BOBSL Converter (TSV + VTT)
+# BOBSL Converter (TSV + VTT + Mouthings + Dict Spottings)
 # =============================================================================
+
+
+def _load_bobsl_mouthings_json(mouthings_path: Path) -> dict[str, list[dict]]:
+    """
+    Load BOBSL mouthings from JSON format.
+
+    The mouthings.json has structure:
+    {
+        "train": {
+            "word": {
+                "names": ["video_id1", ...],      # Video IDs
+                "global_times": [501.276, ...],   # Center time in seconds
+                "probs": [0.93872, ...]           # Confidence scores
+            },
+            ...
+        },
+        "val": { ... },
+        "public_test": { ... }
+    }
+
+    Returns dict mapping video_id -> list of mouthing segments
+    """
+    import json
+
+    mouthings_by_video: dict[str, list[dict]] = {}
+
+    with open(mouthings_path) as f:
+        data = json.load(f)
+
+    # Estimated duration for mouthing segments (center +/- half)
+    MOUTHING_HALF_DURATION = 0.25  # 0.5 second total
+
+    # Process all splits
+    for split_name in ["train", "val", "public_test", "test"]:
+        split_data = data.get(split_name, {})
+        if not split_data:
+            continue
+
+        for word, word_data in split_data.items():
+            names = word_data.get("names", [])
+            times = word_data.get("global_times", [])
+            probs = word_data.get("probs", [])
+
+            # All lists should be same length
+            for video_id, center_time, prob in zip(names, times, probs):
+                if video_id not in mouthings_by_video:
+                    mouthings_by_video[video_id] = []
+
+                mouthings_by_video[video_id].append({
+                    "label": word,
+                    "start": max(0, center_time - MOUTHING_HALF_DURATION),
+                    "end": center_time + MOUTHING_HALF_DURATION,
+                    "confidence": prob,
+                    "split": split_name,
+                })
+
+    # Sort each video's mouthings by start time
+    for video_id in mouthings_by_video:
+        mouthings_by_video[video_id].sort(key=lambda x: x["start"])
+
+    return mouthings_by_video
+
+
+def _load_bobsl_dict_spottings_json(spottings_path: Path) -> dict[str, list[dict]]:
+    """
+    Load BOBSL dictionary sign spottings from JSON format.
+
+    Similar structure to mouthings but for sign spottings from dictionary.
+
+    Returns dict mapping video_id -> list of gloss segments
+    """
+    import json
+
+    spottings_by_video: dict[str, list[dict]] = {}
+
+    with open(spottings_path) as f:
+        data = json.load(f)
+
+    # Sign duration estimate (slightly longer than mouthings)
+    SIGN_HALF_DURATION = 0.4  # 0.8 second total
+
+    # Process all splits
+    for split_name in ["train", "val", "public_test", "test"]:
+        split_data = data.get(split_name, {})
+        if not split_data:
+            continue
+
+        for gloss, gloss_data in split_data.items():
+            names = gloss_data.get("names", [])
+            times = gloss_data.get("global_times", [])
+            probs = gloss_data.get("probs", [])
+
+            for video_id, center_time, prob in zip(names, times, probs):
+                if video_id not in spottings_by_video:
+                    spottings_by_video[video_id] = []
+
+                spottings_by_video[video_id].append({
+                    "label": gloss.upper(),  # Normalize glosses to uppercase
+                    "start": max(0, center_time - SIGN_HALF_DURATION),
+                    "end": center_time + SIGN_HALF_DURATION,
+                    "confidence": prob,
+                    "split": split_name,
+                })
+
+    # Sort by start time
+    for video_id in spottings_by_video:
+        spottings_by_video[video_id].sort(key=lambda x: x["start"])
+
+    return spottings_by_video
+
 
 @register_converter("bobsl")
 def convert_bobsl(
-    metadata_path: Union[str, Path],
-    subtitles_dir: Union[str, Path],
-    output_dir: Union[str, Path],
+    metadata_path: str | Path,
+    subtitles_dir: str | Path,
+    output_dir: str | Path,
     dataset: str = "bobsl",
-    mouthings_path: Optional[Union[str, Path]] = None,
-) -> List[Path]:
+    mouthings_path: str | Path | None = None,
+    dict_spottings_path: str | Path | None = None,
+    min_confidence: float = 0.0,
+) -> list[Path]:
     """
     Convert BOBSL annotations to unified format.
 
     BOBSL uses:
     - TSV/JSON for video metadata
-    - VTT files for subtitles
-    - Optional pickle files for mouthing annotations
+    - VTT files for subtitles (English translations)
+    - JSON file for mouthing annotations (detected mouth shapes)
+    - JSON file for dictionary sign spottings (detected signs)
 
     Args:
         metadata_path: Path to metadata file (TSV or JSON with video list)
         subtitles_dir: Directory containing .vtt subtitle files
         output_dir: Output directory
         dataset: Dataset name
-        mouthings_path: Optional path to mouthings pickle file
+        mouthings_path: Optional path to mouthings.json file
+        dict_spottings_path: Optional path to dict_spottings.json file
+        min_confidence: Minimum confidence threshold for mouthings/spottings (0.0-1.0)
 
     Returns:
         List of output file paths
@@ -645,14 +776,19 @@ def convert_bobsl(
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Load mouthings if provided
-    mouthings: Dict[str, Any] = {}
+    # Load mouthings if provided (JSON format)
+    mouthings_by_video: dict[str, list[dict]] = {}
     if mouthings_path:
-        import pickle
         mouthings_path = Path(mouthings_path)
-        if mouthings_path.exists():
-            with open(mouthings_path, "rb") as f:
-                mouthings = pickle.load(f)
+        if mouthings_path.exists() and mouthings_path.suffix == ".json":
+            mouthings_by_video = _load_bobsl_mouthings_json(mouthings_path)
+
+    # Load dict spottings if provided (JSON format)
+    spottings_by_video: dict[str, list[dict]] = {}
+    if dict_spottings_path:
+        dict_spottings_path = Path(dict_spottings_path)
+        if dict_spottings_path.exists() and dict_spottings_path.suffix == ".json":
+            spottings_by_video = _load_bobsl_dict_spottings_json(dict_spottings_path)
 
     output_files = []
 
@@ -663,33 +799,57 @@ def convert_bobsl(
         video_id = vtt_path.stem
         sample_id = _sanitize_filename(video_id)
 
-        # Parse VTT
+        # Parse VTT subtitles
         segments = _parse_vtt(vtt_path, tier=TIER_SUBTITLE)
 
-        # Add mouthings if available
-        if video_id in mouthings:
-            mouth_data = mouthings[video_id]
-            if isinstance(mouth_data, list):
-                for m in mouth_data:
-                    if isinstance(m, dict) and "start" in m and "end" in m:
-                        segments.append(
-                            Segment(
-                                start=m["start"],
-                                end=m["end"],
-                                label=m.get("label", m.get("text", "")),
-                                tier=TIER_MOUTHING,
-                            )
+        # Add mouthings for this video
+        if video_id in mouthings_by_video:
+            for m in mouthings_by_video[video_id]:
+                if m.get("confidence", 1.0) >= min_confidence:
+                    segments.append(
+                        Segment(
+                            start=m["start"],
+                            end=m["end"],
+                            label=m["label"],
+                            tier=TIER_MOUTHING,
+                            confidence=m.get("confidence"),
                         )
+                    )
+
+        # Add dict spottings (as gloss tier) for this video
+        if video_id in spottings_by_video:
+            for s in spottings_by_video[video_id]:
+                if s.get("confidence", 1.0) >= min_confidence:
+                    segments.append(
+                        Segment(
+                            start=s["start"],
+                            end=s["end"],
+                            label=s["label"],
+                            tier=TIER_GLOSS,  # Sign spottings are glosses
+                            confidence=s.get("confidence"),
+                        )
+                    )
+
+        # Sort all segments by start time
+        segments.sort(key=lambda seg: (seg.start, seg.tier))
 
         # Calculate duration
         duration_sec = None
         if segments:
-            duration_sec = max(s.end for s in segments)
+            duration_sec = max(seg.end for seg in segments)
+
+        # Determine split from mouthings/spottings metadata
+        split = None
+        if video_id in mouthings_by_video and mouthings_by_video[video_id]:
+            split = mouthings_by_video[video_id][0].get("split")
+        elif video_id in spottings_by_video and spottings_by_video[video_id]:
+            split = spottings_by_video[video_id][0].get("split")
 
         sample = Sample(
             id=sample_id,
             segments=SegmentList(segments) if segments else None,
             dataset=dataset,
+            split=split,
             metadata={"video_id": video_id},
         )
 
@@ -713,12 +873,13 @@ def convert_bobsl(
 # CSL-Daily JSON Converter
 # =============================================================================
 
+
 @register_converter("csl_daily_json")
 def convert_csl_daily_json(
-    json_path: Union[str, Path],
-    output_dir: Union[str, Path],
+    json_path: str | Path,
+    output_dir: str | Path,
     dataset: str = "csl_daily",
-) -> List[Path]:
+) -> list[Path]:
     """
     Convert CSL-Daily JSON annotations to unified format.
 
@@ -734,7 +895,7 @@ def convert_csl_daily_json(
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    with open(json_path, "r", encoding="utf-8") as f:
+    with open(json_path, encoding="utf-8") as f:
         data = json.load(f)
 
     output_files = []
@@ -787,13 +948,14 @@ def convert_csl_daily_json(
 # VTT/SRT Subtitle Converter
 # =============================================================================
 
+
 @register_converter("vtt")
 def convert_vtt(
-    vtt_path: Union[str, Path],
-    output_path: Union[str, Path],
+    vtt_path: str | Path,
+    output_path: str | Path,
     dataset: str,
-    sample_id: Optional[str] = None,
-    split: Optional[str] = None,
+    sample_id: str | None = None,
+    split: str | None = None,
     tier: str = TIER_SUBTITLE,
 ) -> Path:
     """
@@ -843,12 +1005,12 @@ def convert_vtt(
 
 
 def convert_vtt_directory(
-    vtt_dir: Union[str, Path],
-    output_dir: Union[str, Path],
+    vtt_dir: str | Path,
+    output_dir: str | Path,
     dataset: str,
-    split: Optional[str] = None,
+    split: str | None = None,
     tier: str = TIER_SUBTITLE,
-) -> List[Path]:
+) -> list[Path]:
     """
     Convert all VTT/SRT files in a directory to unified format.
 
@@ -889,12 +1051,13 @@ def convert_vtt_directory(
 # BSLZone Converter
 # =============================================================================
 
+
 @register_converter("bslzone")
 def convert_bslzone(
-    data_dir: Union[str, Path],
-    output_dir: Union[str, Path],
+    data_dir: str | Path,
+    output_dir: str | Path,
     dataset: str = "bslzone",
-) -> List[Path]:
+) -> list[Path]:
     """
     Convert BSLZone annotations to unified format.
 
@@ -958,13 +1121,14 @@ def convert_bslzone(
 # Phoenix CSV Converter
 # =============================================================================
 
+
 @register_converter("phoenix_csv")
 def convert_phoenix_csv(
-    csv_path: Union[str, Path],
-    output_dir: Union[str, Path],
+    csv_path: str | Path,
+    output_dir: str | Path,
     dataset: str = "phoenix",
-    split: Optional[str] = None,
-) -> List[Path]:
+    split: str | None = None,
+) -> list[Path]:
     """
     Convert Phoenix-2014 CSV annotations to unified format.
 
@@ -993,7 +1157,7 @@ def convert_phoenix_csv(
 
     output_files = []
 
-    with open(csv_path, "r", encoding="utf-8") as f:
+    with open(csv_path, encoding="utf-8") as f:
         reader = csv.DictReader(f, delimiter="|")
 
         for row in reader:
@@ -1015,8 +1179,19 @@ def convert_phoenix_csv(
                 dataset=dataset,
                 split=split,
                 metadata={
-                    k: v for k, v in row.items()
-                    if k not in {"id", "name", "annotation", "orth", "translation", "de", "speaker", "signer"}
+                    k: v
+                    for k, v in row.items()
+                    if k
+                    not in {
+                        "id",
+                        "name",
+                        "annotation",
+                        "orth",
+                        "translation",
+                        "de",
+                        "speaker",
+                        "signer",
+                    }
                 },
             )
 
@@ -1041,13 +1216,14 @@ def convert_phoenix_csv(
 # YTSL-25 TSV Converter
 # =============================================================================
 
+
 @register_converter("ytsl_tsv")
 def convert_ytsl_tsv(
-    tsv_path: Union[str, Path],
-    output_dir: Union[str, Path],
+    tsv_path: str | Path,
+    output_dir: str | Path,
     dataset: str = "ytsl_25",
-    split: Optional[str] = None,
-) -> List[Path]:
+    split: str | None = None,
+) -> list[Path]:
     """
     Convert YTSL-25 TSV annotations to unified format.
 
@@ -1066,7 +1242,7 @@ def convert_ytsl_tsv(
 
     output_files = []
 
-    with open(tsv_path, "r", encoding="utf-8") as f:
+    with open(tsv_path, encoding="utf-8") as f:
         reader = csv.DictReader(f, delimiter="\t")
 
         for row in reader:
@@ -1087,7 +1263,12 @@ def convert_ytsl_tsv(
                 metadata={
                     "video_id": video_id,
                     "language": language,
-                    **{k: v for k, v in row.items() if k not in {"video_id", "id", "caption", "text", "subtitle", "language", "lang"}},
+                    **{
+                        k: v
+                        for k, v in row.items()
+                        if k
+                        not in {"video_id", "id", "caption", "text", "subtitle", "language", "lang"}
+                    },
                 },
             )
 
@@ -1107,8 +1288,143 @@ def convert_ytsl_tsv(
 
 
 # =============================================================================
+# YouTube-ASL JSON Caption Converter
+# =============================================================================
+
+
+@register_converter("youtube_asl_json")
+def convert_youtube_asl_json(
+    json_path: str | Path,
+    output_path: str | Path,
+    dataset: str = "yt_asl",
+    sample_id: str | None = None,
+    split: str | None = None,
+) -> Path:
+    """
+    Convert a YouTube-ASL JSON caption file to unified format.
+
+    YouTube-ASL uses a custom JSON format:
+    [{"text": "...", "start": 0.22, "duration": 2.08}, ...]
+
+    Args:
+        json_path: Path to JSON caption file
+        output_path: Output JSON file path
+        dataset: Dataset name
+        sample_id: Sample ID (defaults to filename stem)
+        split: Data split
+
+    Returns:
+        Path to output file
+    """
+    json_path = Path(json_path)
+    output_path = Path(output_path)
+
+    if sample_id is None:
+        sample_id = json_path.stem
+
+    with open(json_path, encoding="utf-8") as f:
+        captions = json.load(f)
+
+    # Convert captions to segments
+    segments = []
+    for cap in captions:
+        start = cap.get("start", 0)
+        duration = cap.get("duration", 0)
+        end = start + duration
+        text = cap.get("text", "")
+
+        if text:
+            segments.append(
+                Segment(
+                    start=start,
+                    end=end,
+                    label=text,
+                    tier=TIER_CAPTION,
+                )
+            )
+
+    # Calculate duration
+    duration_sec = None
+    if segments:
+        duration_sec = max(s.end for s in segments)
+
+    # Build full text
+    text = " ".join(cap.get("text", "") for cap in captions)
+
+    sample = Sample(
+        id=sample_id,
+        segments=SegmentList(segments) if segments else None,
+        text=text if text else None,
+        dataset=dataset,
+        split=split,
+    )
+
+    return write_unified_annotation(
+        sample,
+        output_path,
+        source_format="youtube_asl_json",
+        source_path=str(json_path),
+        duration_sec=duration_sec,
+    )
+
+
+def convert_youtube_asl_directory(
+    captions_dir: str | Path,
+    output_dir: str | Path,
+    dataset: str = "yt_asl",
+    split: str | None = None,
+) -> list[Path]:
+    """
+    Convert all YouTube-ASL caption files in a directory.
+
+    Args:
+        captions_dir: Directory containing JSON caption files
+        output_dir: Output directory
+        dataset: Dataset name
+        split: Data split
+
+    Returns:
+        List of output file paths
+    """
+    captions_dir = Path(captions_dir)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_files = []
+
+    for json_file in sorted(captions_dir.glob("*.json")):
+        sample_id = _sanitize_filename(json_file.stem)
+        output_path = output_dir / f"{sample_id}.json"
+
+        try:
+            convert_youtube_asl_json(
+                json_file,
+                output_path,
+                dataset=dataset,
+                sample_id=sample_id,
+                split=split,
+            )
+            output_files.append(output_path)
+        except (json.JSONDecodeError, KeyError, ValueError) as e:
+            logger.warning(
+                "Failed to convert YouTube-ASL JSON file %s: %s",
+                json_file.name,
+                e,
+            )
+        except OSError as e:
+            logger.warning(
+                "IO error converting YouTube-ASL JSON file %s: %s",
+                json_file.name,
+                e,
+            )
+
+    return output_files
+
+
+# =============================================================================
 # Helper Functions
 # =============================================================================
+
 
 def _sanitize_filename(name: str) -> str:
     """Sanitize a string for use as a filename."""
@@ -1122,23 +1438,24 @@ def _sanitize_filename(name: str) -> str:
     return name or "unknown"
 
 
-def _parse_vtt(path: Path, tier: str = TIER_SUBTITLE) -> List[Segment]:
+def _parse_vtt(path: Path, tier: str = TIER_SUBTITLE) -> list[Segment]:
     """Parse a VTT or SRT subtitle file into segments."""
     segments = []
 
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         content = f.read()
 
     # Detect format
     is_srt = path.suffix.lower() == ".srt" or not content.startswith("WEBVTT")
 
-    # Parse timecodes
+    # Parse timecodes - regex for HH:MM:SS,mmm --> HH:MM:SS,mmm format
+    timecode = r"(\d{2}:\d{2}:\d{2}[,\.]\d{3})"
     if is_srt:
         # SRT format: 00:00:01,000 --> 00:00:04,000
-        pattern = r"(\d{2}:\d{2}:\d{2}[,\.]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,\.]\d{3})\s*\n(.+?)(?=\n\n|\n\d+\n|\Z)"
+        pattern = rf"{timecode}\s*-->\s*{timecode}\s*\n(.+?)(?=\n\n|\n\d+\n|\Z)"
     else:
         # VTT format: 00:00:01.000 --> 00:00:04.000
-        pattern = r"(\d{2}:\d{2}:\d{2}[,\.]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,\.]\d{3})\s*\n(.+?)(?=\n\n|\Z)"
+        pattern = rf"{timecode}\s*-->\s*{timecode}\s*\n(.+?)(?=\n\n|\Z)"
 
     matches = re.findall(pattern, content, re.DOTALL)
 
@@ -1166,7 +1483,7 @@ def _parse_vtt(path: Path, tier: str = TIER_SUBTITLE) -> List[Segment]:
     return segments
 
 
-def _parse_timecode(timecode: str) -> Optional[float]:
+def _parse_timecode(timecode: str) -> float | None:
     """Parse a timecode string to seconds."""
     # Handle both , and . as decimal separator
     timecode = timecode.replace(",", ".")
@@ -1175,12 +1492,7 @@ def _parse_timecode(timecode: str) -> Optional[float]:
     match = re.match(r"(\d+):(\d+):(\d+)\.(\d+)", timecode)
     if match:
         hours, minutes, seconds, millis = match.groups()
-        return (
-            int(hours) * 3600
-            + int(minutes) * 60
-            + int(seconds)
-            + int(millis) / 1000
-        )
+        return int(hours) * 3600 + int(minutes) * 60 + int(seconds) + int(millis) / 1000
 
     # Try MM:SS.mmm format
     match = re.match(r"(\d+):(\d+)\.(\d+)", timecode)
@@ -1191,11 +1503,11 @@ def _parse_timecode(timecode: str) -> Optional[float]:
     return None
 
 
-def _parse_scene_list(path: Path) -> List[Segment]:
+def _parse_scene_list(path: Path) -> list[Segment]:
     """Parse a scene list text file into segments."""
     segments = []
 
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -1224,22 +1536,24 @@ def _parse_scene_list(path: Path) -> List[Segment]:
 # Batch Conversion
 # =============================================================================
 
+
 @dataclass
 class ConversionResult:
     """Result of a conversion operation."""
+
     dataset: str
     source_format: str
     files_created: int
     output_dir: Path
-    errors: List[str]
+    errors: list[str]
     duration_sec: float
 
 
 def convert_dataset(
     dataset: str,
-    source_dir: Union[str, Path],
-    output_dir: Union[str, Path],
-    source_format: Optional[str] = None,
+    source_dir: str | Path,
+    output_dir: str | Path,
+    source_format: str | None = None,
     **kwargs,
 ) -> ConversionResult:
     """
@@ -1337,9 +1651,21 @@ def convert_dataset(
             files_created = len(output_files)
 
         elif source_format == "bobsl":
+            # BOBSL needs metadata, subtitles dir, and optional mouthings/spottings
+            metadata_path = source_dir / "metadata_public_episodes.tsv"
+            if not metadata_path.exists():
+                metadata_path = source_dir / "metadata.json"
+
+            # Use subtitles_dir from kwargs, or default location
+            subtitles_dir = kwargs.pop("subtitles_dir", None)
+            if subtitles_dir is None:
+                subtitles_dir = source_dir / "subtitles" / "audio-aligned"
+                if not subtitles_dir.exists():
+                    subtitles_dir = source_dir / "subtitles" / "raw"
+
             output_files = convert_bobsl(
-                source_dir / "metadata.json",
-                source_dir / "subtitles" / "raw",
+                metadata_path,
+                subtitles_dir,
                 output_dir,
                 dataset=dataset,
                 **kwargs,
@@ -1368,7 +1694,7 @@ def convert_dataset(
     )
 
 
-def _detect_format(source_dir: Path) -> Optional[str]:
+def _detect_format(source_dir: Path) -> str | None:
     """Auto-detect annotation format from directory contents."""
     # Check for ELAN files
     if list(source_dir.glob("**/*.eaf")):
@@ -1382,7 +1708,7 @@ def _detect_format(source_dir: Path) -> Optional[str]:
     json_files = list(source_dir.glob("*.json"))
     if json_files:
         # Try to detect JSON type from content
-        with open(json_files[0], "r", encoding="utf-8") as f:
+        with open(json_files[0], encoding="utf-8") as f:
             try:
                 data = json.load(f)
                 if isinstance(data, list) and data:
@@ -1401,7 +1727,7 @@ def _detect_format(source_dir: Path) -> Optional[str]:
     csv_files = list(source_dir.glob("**/*.csv"))
     if csv_files:
         # Check column names
-        with open(csv_files[0], "r", encoding="utf-8") as f:
+        with open(csv_files[0], encoding="utf-8") as f:
             header = f.readline().upper()
             if "SENTENCE" in header or "REALIGNED" in header:
                 return "how2sign_csv"

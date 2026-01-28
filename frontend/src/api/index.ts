@@ -16,20 +16,76 @@ import { apiLogger } from '@/lib/logger'
 
 const API_BASE = '/api'
 
-async function fetchAPI<T>(endpoint: string, options?: RequestInit): Promise<T> {
-  const method = options?.method || 'GET'
+// Default timeout for API requests (30 seconds)
+export const DEFAULT_API_TIMEOUT = 30000
+
+// Extended timeout for long-running operations (5 minutes)
+export const EXTENDED_API_TIMEOUT = 300000
+
+/**
+ * Custom error class for timeout errors
+ */
+export class ApiTimeoutError extends Error {
+  constructor(endpoint: string, timeout: number) {
+    super(`Request to ${endpoint} timed out after ${timeout}ms`)
+    this.name = 'ApiTimeoutError'
+  }
+}
+
+/**
+ * Fetch with timeout support using AbortController
+ */
+async function fetchWithTimeout(
+  url: string,
+  options: RequestInit = {},
+  timeout: number = DEFAULT_API_TIMEOUT
+): Promise<Response> {
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), timeout)
+
+  try {
+    const response = await fetch(url, {
+      ...options,
+      signal: controller.signal,
+    })
+    clearTimeout(timeoutId)
+    return response
+  } catch (error) {
+    clearTimeout(timeoutId)
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new ApiTimeoutError(url, timeout)
+    }
+    throw error
+  }
+}
+
+interface FetchAPIOptions extends RequestInit {
+  /** Request timeout in milliseconds. Defaults to DEFAULT_API_TIMEOUT (30s) */
+  timeout?: number
+}
+
+async function fetchAPI<T>(
+  endpoint: string,
+  options?: FetchAPIOptions
+): Promise<T> {
+  const { timeout = DEFAULT_API_TIMEOUT, ...fetchOptions } = options || {}
+  const method = fetchOptions?.method || 'GET'
   const startTime = performance.now()
 
   // Log the request
-  apiLogger.request(endpoint, method, options?.body ? { hasBody: true } : undefined)
+  apiLogger.request(endpoint, method, fetchOptions?.body ? { hasBody: true } : undefined)
 
   try {
-    const response = await fetch(`${API_BASE}${endpoint}`, {
-      headers: {
-        'Content-Type': 'application/json',
+    const response = await fetchWithTimeout(
+      `${API_BASE}${endpoint}`,
+      {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        ...fetchOptions,
       },
-      ...options,
-    })
+      timeout
+    )
 
     const duration = Math.round(performance.now() - startTime)
 
@@ -45,6 +101,10 @@ async function fetchAPI<T>(endpoint: string, options?: RequestInit): Promise<T> 
     return data
   } catch (error) {
     const duration = Math.round(performance.now() - startTime)
+    if (error instanceof ApiTimeoutError) {
+      apiLogger.error(endpoint, error, { duration, timeout: true })
+      throw new Error(`Request timed out. The server took too long to respond. Please try again.`)
+    }
     if (error instanceof Error && !error.message.startsWith('API error')) {
       apiLogger.error(endpoint, error, { duration })
     }
@@ -562,13 +622,28 @@ export interface UploadResponse {
 
 export async function uploadFile(
   file: File,
-  onProgress?: (progress: number) => void
+  onProgress?: (progress: number) => void,
+  timeout: number = EXTENDED_API_TIMEOUT // 5 minutes for uploads
 ): Promise<UploadResponse> {
   return new Promise((resolve, reject) => {
     const formData = new FormData()
     formData.append('file', file)
 
     const xhr = new XMLHttpRequest()
+    let timeoutId: ReturnType<typeof setTimeout> | null = null
+
+    // Set up timeout
+    timeoutId = setTimeout(() => {
+      xhr.abort()
+      reject(new Error('Upload timed out. The file may be too large or the connection is slow.'))
+    }, timeout)
+
+    const clearTimeoutHandler = () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId)
+        timeoutId = null
+      }
+    }
 
     xhr.upload.addEventListener('progress', (e) => {
       if (e.lengthComputable && onProgress) {
@@ -578,6 +653,7 @@ export async function uploadFile(
     })
 
     xhr.addEventListener('load', () => {
+      clearTimeoutHandler()
       if (xhr.status >= 200 && xhr.status < 300) {
         try {
           const response = JSON.parse(xhr.responseText)
@@ -596,7 +672,14 @@ export async function uploadFile(
     })
 
     xhr.addEventListener('error', () => {
-      reject(new Error('Upload failed'))
+      clearTimeoutHandler()
+      reject(new Error('Upload failed. Please check your connection and try again.'))
+    })
+
+    xhr.addEventListener('abort', () => {
+      clearTimeoutHandler()
+      // Only reject if not already rejected by timeout
+      // The timeout handler will have already called reject
     })
 
     xhr.open('POST', `${API_BASE}/upload`)
@@ -838,4 +921,154 @@ export async function getConnectedDatasetVideos(
   limit = 1000
 ): Promise<{ dataset: string; videos: Array<{ path: string; name: string; size_mb?: number }>; total_count: number }> {
   return fetchAPI(`/datasets/connections/${encodeURIComponent(name)}/videos?limit=${limit}`)
+}
+
+// ============================================================================
+// Feature Connection API
+// ============================================================================
+
+import type {
+  FeatureSource,
+  FeatureConnectionConfig,
+  FeatureAvailability,
+  FeatureSummary,
+  ExtractionPlan,
+  FeatureScanJob,
+  NamingPatternDetection,
+} from '@/types'
+
+export interface ConnectFeaturesRequest {
+  sources: FeatureSource[]
+}
+
+export interface ScanFeaturesRequest {
+  sample_ids?: string[] | null
+  feature_types?: string[] | null
+}
+
+export interface ExtractFeaturesRequest {
+  target_features: string[]
+  output_path: string
+  sample_ids?: string[] | null
+  mode?: 'fill_missing' | 'overwrite' | 'selected_only'
+}
+
+export interface FeatureAvailabilityResponse {
+  dataset_name: string
+  samples: FeatureAvailability[]
+  total: number
+  offset: number
+  limit: number
+  error?: string
+}
+
+/**
+ * Connect feature sources to a dataset.
+ */
+export async function connectFeatures(
+  datasetName: string,
+  request: ConnectFeaturesRequest
+): Promise<FeatureConnectionConfig> {
+  return fetchAPI(`/datasets/${encodeURIComponent(datasetName)}/features/connect`, {
+    method: 'POST',
+    body: JSON.stringify(request),
+  })
+}
+
+/**
+ * Get the current feature connection config for a dataset.
+ */
+export async function getFeatureConfig(datasetName: string): Promise<FeatureConnectionConfig | null> {
+  return fetchAPI(`/datasets/${encodeURIComponent(datasetName)}/features/config`)
+}
+
+/**
+ * Start a feature scan for a dataset.
+ * Returns a job ID to track progress.
+ */
+export async function startFeatureScan(
+  datasetName: string,
+  request: ScanFeaturesRequest = {}
+): Promise<FeatureScanJob> {
+  return fetchAPI(`/datasets/${encodeURIComponent(datasetName)}/features/scan`, {
+    method: 'POST',
+    body: JSON.stringify(request),
+    timeout: EXTENDED_API_TIMEOUT,  // Scans can take a while
+  })
+}
+
+/**
+ * Get the status of a feature scan job.
+ */
+export async function getFeatureScanStatus(
+  datasetName: string,
+  jobId: string
+): Promise<FeatureScanJob> {
+  return fetchAPI(`/datasets/${encodeURIComponent(datasetName)}/features/scan/${jobId}`)
+}
+
+/**
+ * Get feature availability matrix (paginated).
+ */
+export async function getFeatureAvailability(
+  datasetName: string,
+  offset = 0,
+  limit = 100
+): Promise<FeatureAvailabilityResponse> {
+  return fetchAPI(
+    `/datasets/${encodeURIComponent(datasetName)}/features/availability?offset=${offset}&limit=${limit}`
+  )
+}
+
+/**
+ * Get quick summary of feature availability from cache.
+ */
+export async function getFeatureSummary(datasetName: string): Promise<FeatureSummary> {
+  return fetchAPI(`/datasets/${encodeURIComponent(datasetName)}/features/summary`)
+}
+
+/**
+ * Get all feature file paths for a specific sample.
+ */
+export async function getSampleFeatures(
+  datasetName: string,
+  sampleId: string
+): Promise<Record<string, string>> {
+  return fetchAPI(
+    `/datasets/${encodeURIComponent(datasetName)}/samples/${encodeURIComponent(sampleId)}/features`
+  )
+}
+
+/**
+ * Preview extraction plan (dry-run).
+ * Shows dependency resolution and step ordering without executing.
+ */
+export async function getExtractionPlan(
+  datasetName: string,
+  targetFeatures: string[]
+): Promise<ExtractionPlan> {
+  const features = targetFeatures.join(',')
+  return fetchAPI(
+    `/datasets/${encodeURIComponent(datasetName)}/features/extract/plan?target_features=${encodeURIComponent(features)}`
+  )
+}
+
+/**
+ * Start feature extraction for missing features.
+ */
+export async function startFeatureExtraction(
+  datasetName: string,
+  request: ExtractFeaturesRequest
+): Promise<{ job_id: string; status: string; plan: ExtractionPlan }> {
+  return fetchAPI(`/datasets/${encodeURIComponent(datasetName)}/features/extract`, {
+    method: 'POST',
+    body: JSON.stringify(request),
+  })
+}
+
+/**
+ * Detect naming patterns in a feature directory.
+ */
+export async function detectNamingPatterns(path: string): Promise<NamingPatternDetection[]> {
+  return fetchAPI(`/features/detect-patterns?path=${encodeURIComponent(path)}`)
 }

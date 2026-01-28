@@ -337,6 +337,30 @@ class WiLoRExtractor(PoseExtractor):
             fps=fps,
         )
 
+    def close(self) -> None:
+        """Release resources and GPU memory."""
+        if hasattr(self, "_processor") and self._processor is not None:
+            del self._processor
+            self._processor = None
+        self._initialized = False
+        # Clear CUDA cache if torch is available
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        except ImportError:
+            pass
+
+    def __enter__(self):
+        """Context manager entry."""
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        """Context manager exit - release resources."""
+        self.close()
+        return False
+
 
 # Convenience function
 def extract_wilor(
@@ -361,5 +385,5 @@ def extract_wilor(
         checkpoint_path=checkpoint_path,
         detector_path=detector_path,
     )
-    extractor = WiLoRExtractor(config)
-    return extractor.extract_from_video(video_path, output_path)
+    with WiLoRExtractor(config) as extractor:
+        return extractor.extract_from_video(video_path, output_path)

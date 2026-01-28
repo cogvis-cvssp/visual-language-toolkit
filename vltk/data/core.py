@@ -7,10 +7,15 @@ All loaders convert to these formats; all tools expect these formats.
 
 from __future__ import annotations
 
+import logging
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional, Union, List, Dict, Any, Iterator
+from typing import Any
+
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -39,16 +44,59 @@ class PoseSequence:
     data: np.ndarray  # (T, N, C)
     fps: float
     format: str
-    confidence: Optional[np.ndarray] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    confidence: np.ndarray | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
+        # Validate fps
+        if not isinstance(self.fps, (int, float)):
+            raise TypeError(f"fps must be a number, got {type(self.fps).__name__}")
+        if self.fps <= 0:
+            raise ValueError(f"fps must be positive, got {self.fps}")
+        if not np.isfinite(self.fps):
+            raise ValueError(f"fps must be finite, got {self.fps}")
+
+        # Validate data array
+        if not isinstance(self.data, np.ndarray):
+            raise TypeError(f"data must be a numpy array, got {type(self.data).__name__}")
+
         if self.data.ndim == 2:
             # Assume (T, N*C) -> try to reshape
             # This is a fallback; specific formats should handle properly
-            pass
+            logger.debug(
+                "PoseSequence received 2D data with shape %s; expected 3D (T, N, C)",
+                self.data.shape,
+            )
         elif self.data.ndim != 3:
             raise ValueError(f"Expected 2D or 3D array, got shape {self.data.shape}")
+
+        # Check for NaN values in pose data
+        if np.any(np.isnan(self.data)):
+            nan_count = np.sum(np.isnan(self.data))
+            total_elements = self.data.size
+            nan_ratio = nan_count / total_elements
+            logger.warning(
+                "PoseSequence data contains %d NaN values (%.1f%% of data)",
+                nan_count,
+                nan_ratio * 100,
+            )
+
+        # Validate confidence if provided
+        if self.confidence is not None:
+            if not isinstance(self.confidence, np.ndarray):
+                raise TypeError(
+                    f"confidence must be a numpy array, got {type(self.confidence).__name__}"
+                )
+            # Check confidence values are in valid range
+            if self.confidence.size > 0:
+                min_conf = np.nanmin(self.confidence)
+                max_conf = np.nanmax(self.confidence)
+                if min_conf < 0 or max_conf > 1:
+                    logger.warning(
+                        "Confidence values outside expected [0, 1] range: min=%.3f, max=%.3f",
+                        min_conf,
+                        max_conf,
+                    )
 
     @property
     def num_frames(self) -> int:
@@ -122,7 +170,7 @@ class PoseSequence:
     @classmethod
     def load(
         cls,
-        path: Union[str, Path],
+        path: str | Path,
         format: str,
         fps: float,
         **kwargs,
@@ -143,7 +191,7 @@ class PoseSequence:
 
         return load_poses(path, format=format, fps=fps, **kwargs)
 
-    def save(self, path: Union[str, Path], **kwargs):
+    def save(self, path: str | Path, **kwargs):
         """Save poses to file."""
         from vltk.data.formats import save_poses
 
@@ -191,14 +239,43 @@ class Segment:
 
     start: float
     end: float
-    label: Optional[str] = None
-    confidence: Optional[float] = None
+    label: str | None = None
+    confidence: float | None = None
     tier: str = "default"
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
+        # Validate start and end times
+        if not isinstance(self.start, (int, float)):
+            raise TypeError(f"start must be a number, got {type(self.start).__name__}")
+        if not isinstance(self.end, (int, float)):
+            raise TypeError(f"end must be a number, got {type(self.end).__name__}")
+
+        if not np.isfinite(self.start):
+            raise ValueError(f"start must be finite, got {self.start}")
+        # Note: end can be inf to represent "until end of video" when duration unknown
+        if np.isnan(self.end):
+            raise ValueError(f"end must not be NaN, got {self.end}")
+
+        if self.start < 0:
+            raise ValueError(f"start must be non-negative, got {self.start}")
+
         if self.end < self.start:
             raise ValueError(f"end ({self.end}) must be >= start ({self.start})")
+
+        # Validate confidence if provided
+        if self.confidence is not None:
+            if not isinstance(self.confidence, (int, float)):
+                raise TypeError(
+                    f"confidence must be a number, got {type(self.confidence).__name__}"
+                )
+            if not np.isfinite(self.confidence):
+                raise ValueError(f"confidence must be finite, got {self.confidence}")
+            if self.confidence < 0 or self.confidence > 1:
+                logger.warning(
+                    "Segment confidence outside expected [0, 1] range: %.3f",
+                    self.confidence,
+                )
 
     @property
     def duration(self) -> float:
@@ -216,7 +293,7 @@ class Segment:
         """Check if a time point is within this segment."""
         return self.start <= time <= self.end
 
-    def intersection(self, other: Segment) -> Optional[Segment]:
+    def intersection(self, other: Segment) -> Segment | None:
         """Return overlapping region, or None if no overlap."""
         if not self.overlaps(other):
             return None
@@ -266,7 +343,7 @@ class SegmentList:
         >>> segments.to_elan("output.eaf", video_path="source.mp4")
     """
 
-    segments: List[Segment] = field(default_factory=list)
+    segments: list[Segment] = field(default_factory=list)
 
     def __len__(self) -> int:
         return len(self.segments)
@@ -274,7 +351,7 @@ class SegmentList:
     def __iter__(self) -> Iterator[Segment]:
         return iter(self.segments)
 
-    def __getitem__(self, idx: Union[int, slice]) -> Union[Segment, "SegmentList"]:
+    def __getitem__(self, idx: int | slice) -> Segment | SegmentList:
         if isinstance(idx, slice):
             return SegmentList(self.segments[idx])
         return self.segments[idx]
@@ -282,36 +359,38 @@ class SegmentList:
     def append(self, segment: Segment):
         self.segments.append(segment)
 
-    def extend(self, segments: List[Segment]):
+    def extend(self, segments: list[Segment]):
         self.segments.extend(segments)
 
     def sort(self, key=None, reverse: bool = False):
         """Sort segments in place."""
         if key is None:
-            key = lambda s: s.start
+
+            def key(s):
+                return s.start
+
         self.segments.sort(key=key, reverse=reverse)
 
-    def sorted(self, key=None, reverse: bool = False) -> "SegmentList":
+    def sorted(self, key=None, reverse: bool = False) -> SegmentList:
         """Return a new sorted SegmentList."""
         if key is None:
-            key = lambda s: s.start
+
+            def key(s):
+                return s.start
+
         return SegmentList(sorted(self.segments, key=key, reverse=reverse))
 
-    def filter_by_tier(self, tier: str) -> "SegmentList":
+    def filter_by_tier(self, tier: str) -> SegmentList:
         """Return segments from a specific tier."""
         return SegmentList([s for s in self.segments if s.tier == tier])
 
-    def filter_by_confidence(self, min_confidence: float) -> "SegmentList":
+    def filter_by_confidence(self, min_confidence: float) -> SegmentList:
         """Return segments above confidence threshold."""
         return SegmentList(
-            [
-                s
-                for s in self.segments
-                if s.confidence is None or s.confidence >= min_confidence
-            ]
+            [s for s in self.segments if s.confidence is None or s.confidence >= min_confidence]
         )
 
-    def filter_by_label(self, labels: Union[str, List[str]]) -> "SegmentList":
+    def filter_by_label(self, labels: str | list[str]) -> SegmentList:
         """Return segments with specific label(s)."""
         if isinstance(labels, str):
             labels = [labels]
@@ -319,24 +398,22 @@ class SegmentList:
 
     def filter_by_duration(
         self, min_duration: float = 0.0, max_duration: float = float("inf")
-    ) -> "SegmentList":
+    ) -> SegmentList:
         """Return segments within duration range."""
-        return SegmentList(
-            [s for s in self.segments if min_duration <= s.duration <= max_duration]
-        )
+        return SegmentList([s for s in self.segments if min_duration <= s.duration <= max_duration])
 
     @property
-    def tiers(self) -> List[str]:
+    def tiers(self) -> list[str]:
         """List of unique tier names."""
         return list(sorted(set(s.tier for s in self.segments)))
 
     @property
-    def labels(self) -> List[Optional[str]]:
+    def labels(self) -> list[str | None]:
         """List of labels in order."""
         return [s.label for s in self.segments]
 
     @property
-    def unique_labels(self) -> List[str]:
+    def unique_labels(self) -> list[str]:
         """List of unique labels (excluding None)."""
         return list(sorted(set(s.label for s in self.segments if s.label is not None)))
 
@@ -356,8 +433,8 @@ class SegmentList:
 
     def to_elan(
         self,
-        output_path: Union[str, Path],
-        video_path: Optional[Union[str, Path]] = None,
+        output_path: str | Path,
+        video_path: str | Path | None = None,
         **kwargs,
     ):
         """Export to ELAN .eaf file."""
@@ -366,7 +443,7 @@ class SegmentList:
         write_eaf(self, output_path, video_path=video_path, **kwargs)
 
     @classmethod
-    def from_elan(cls, eaf_path: Union[str, Path], **kwargs) -> "SegmentList":
+    def from_elan(cls, eaf_path: str | Path, **kwargs) -> SegmentList:
         """Load from ELAN .eaf file."""
         from vltk.io.elan import read_eaf
 
@@ -417,15 +494,15 @@ class Sample:
     """
 
     id: str
-    video_path: Optional[Path] = None
-    poses: Optional[PoseSequence] = None
-    segments: Optional[SegmentList] = None
-    glosses: Optional[List[str]] = None
-    text: Optional[str] = None
-    signer_id: Optional[str] = None
-    dataset: Optional[str] = None
-    split: Optional[str] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    video_path: Path | None = None
+    poses: PoseSequence | None = None
+    segments: SegmentList | None = None
+    glosses: list[str] | None = None
+    text: str | None = None
+    signer_id: str | None = None
+    dataset: str | None = None
+    split: str | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     def has_poses(self) -> bool:
         return self.poses is not None
@@ -440,7 +517,7 @@ class Sample:
         return self.text is not None and len(self.text) > 0
 
     @property
-    def duration(self) -> Optional[float]:
+    def duration(self) -> float | None:
         """Duration from poses or segments."""
         if self.poses is not None:
             return self.poses.duration

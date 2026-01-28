@@ -108,16 +108,32 @@ class NLFExtractor(PoseExtractor):
         try:
             import sys
 
-            nlf_path = Path("/home/ef0036/Projects/signmunculusisambard/NLF_SIF")
-            if nlf_path.exists():
-                sys.path.insert(0, str(nlf_path))
+            from vltk.config import get_nlf_root
+
+            # Check environment variable first, then fallback to common locations
+            nlf_root = get_nlf_root()
+            nlf_paths = []
+            if nlf_root:
+                nlf_paths.append(nlf_root / "NLF_SIF")
+                nlf_paths.append(nlf_root)
+            # Fallback to common locations
+            nlf_paths.extend([
+                Path.home() / "Projects" / "signmunculusisambard" / "NLF_SIF",
+                Path.home() / "Projects" / "NLF_SIF",
+            ])
+
+            for nlf_path in nlf_paths:
+                if nlf_path.exists():
+                    sys.path.insert(0, str(nlf_path))
+                    break
 
             from nlf_processor import NLFConfig as NLFProcessorConfig
             from nlf_processor import NLFProcessorOptimized
         except ImportError:
             raise ImportError(
-                "NLF processor not found. Ensure signmunculusisambard "
-                "is available at /home/ef0036/Projects/signmunculusisambard"
+                "NLF processor not found. Set VLTK_NLF_ROOT environment variable "
+                "to the signmunculusisambard installation directory, or install "
+                "NLF to ~/Projects/signmunculusisambard"
             )
 
         # Create processor config
@@ -365,6 +381,30 @@ class NLFExtractor(PoseExtractor):
 
         return results.get("smplx", {})
 
+    def close(self) -> None:
+        """Release resources and GPU memory."""
+        if hasattr(self, "_processor") and self._processor is not None:
+            del self._processor
+            self._processor = None
+        self._initialized = False
+        # Clear CUDA cache if torch is available
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        except ImportError:
+            pass
+
+    def __enter__(self):
+        """Context manager entry."""
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        """Context manager exit - release resources."""
+        self.close()
+        return False
+
 
 # Convenience function
 def extract_nlf(
@@ -389,5 +429,5 @@ def extract_nlf(
         model_path=model_path,
         smplx_path=smplx_path,
     )
-    extractor = NLFExtractor(config)
-    return extractor.extract_from_video(video_path, output_path)
+    with NLFExtractor(config) as extractor:
+        return extractor.extract_from_video(video_path, output_path)
