@@ -16,16 +16,22 @@ Usage:
     result = extractor.extract_from_video("video.mp4")
 """
 
-from dataclasses import dataclass, field
+from __future__ import annotations
+
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional, Dict, Any, Union, List
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    import torch
+
 import numpy as np
 
 from vltk.data.core import PoseSequence
 from vltk.extraction.base import (
-    PoseExtractor,
     ExtractionConfig,
     ExtractionResult,
+    PoseExtractor,
     get_video_info,
 )
 
@@ -33,10 +39,11 @@ from vltk.extraction.base import (
 @dataclass
 class NLFConfig(ExtractionConfig):
     """NLF-specific configuration."""
+
     # Model paths
-    model_path: Optional[str] = None
-    smplx_path: Optional[str] = None
-    detector_path: Optional[str] = None
+    model_path: str | None = None
+    smplx_path: str | None = None
+    detector_path: str | None = None
 
     # Processing parameters
     detection_confidence: float = 0.05
@@ -51,6 +58,15 @@ class NLFConfig(ExtractionConfig):
     use_amp: bool = True
     use_gpu_decode: bool = True
 
+    def __post_init__(self):
+        """Resolve bundled weights for any unset paths."""
+        from vltk.extraction.weights import get_weight_path
+
+        if self.detector_path is None:
+            bundled = get_weight_path("nlf_detector")
+            if bundled:
+                self.detector_path = str(bundled)
+
 
 class NLFExtractor(PoseExtractor):
     """
@@ -60,7 +76,7 @@ class NLFExtractor(PoseExtractor):
     SMPLX parameters including shape and pose.
     """
 
-    def __init__(self, config: Optional[NLFConfig] = None):
+    def __init__(self, config: NLFConfig | None = None):
         super().__init__(config or NLFConfig())
         self.config: NLFConfig = self.config
         self._processor = None
@@ -85,18 +101,19 @@ class NLFExtractor(PoseExtractor):
 
         if model_path is None:
             raise ValueError(
-                "NLF model_path required. "
-                "Set via NLFConfig or load_model(model_path=...)"
+                "NLF model_path required. " "Set via NLFConfig or load_model(model_path=...)"
             )
 
         # Try to import from signmunculusisambard
         try:
             import sys
+
             nlf_path = Path("/home/ef0036/Projects/signmunculusisambard/NLF_SIF")
             if nlf_path.exists():
                 sys.path.insert(0, str(nlf_path))
 
-            from nlf_processor import NLFProcessorOptimized, NLFConfig as NLFProcessorConfig
+            from nlf_processor import NLFConfig as NLFProcessorConfig
+            from nlf_processor import NLFProcessorOptimized
         except ImportError:
             raise ImportError(
                 "NLF processor not found. Ensure signmunculusisambard "
@@ -112,14 +129,15 @@ class NLFExtractor(PoseExtractor):
 
         # Initialize processor
         import torch
+
         device = torch.device(self.config.device)
         self._processor = NLFProcessorOptimized(nlf_config, device)
         self._initialized = True
 
     def extract_from_video(
         self,
-        video_path: Union[str, Path],
-        output_path: Optional[Union[str, Path]] = None,
+        video_path: str | Path,
+        output_path: str | Path | None = None,
     ) -> ExtractionResult:
         """Extract full-body poses from video."""
         if not self._initialized:
@@ -136,6 +154,7 @@ class NLFExtractor(PoseExtractor):
                 frames = self._decode_video_gpu(video_path)
             else:
                 from vltk.extraction.base import read_video_frames
+
                 frames = read_video_frames(video_path)
                 frames = torch.from_numpy(frames).to(self.config.device)
 
@@ -154,7 +173,7 @@ class NLFExtractor(PoseExtractor):
                     "source_video": str(video_path),
                     "video_info": info,
                     "extractor": self.name,
-                }
+                },
             )
 
             if output_path is not None:
@@ -168,10 +187,11 @@ class NLFExtractor(PoseExtractor):
                 fps=info.get("fps", 25.0),
             )
 
-    def _decode_video_gpu(self, video_path: Path) -> "torch.Tensor":
+    def _decode_video_gpu(self, video_path: Path) -> torch.Tensor:
         """Decode video using GPU acceleration."""
         try:
             import decord
+
             decord.bridge.set_bridge("torch")
 
             vr = decord.VideoReader(
@@ -183,15 +203,16 @@ class NLFExtractor(PoseExtractor):
 
         except Exception:
             # Fallback to CPU decoding
-            from vltk.extraction.base import read_video_frames
             import torch
+
+            from vltk.extraction.base import read_video_frames
 
             frames = read_video_frames(video_path)
             return torch.from_numpy(frames).to(self.config.device)
 
     def _results_to_poses(
         self,
-        results: Dict[str, Any],
+        results: dict[str, Any],
         fps: float,
         num_frames: int,
     ) -> PoseSequence:
@@ -227,39 +248,60 @@ class NLFExtractor(PoseExtractor):
                 "sparse_results": {
                     "num_detections": len(joints3d),
                     "frame_idx": frame_idx,
-                }
-            }
+                },
+            },
         )
+
+    def _get_compression_kwargs(self, compress: bool) -> dict:
+        """Get HDF5 compression kwargs compatible with h5py.create_dataset."""
+        if not compress:
+            return {}
+        try:
+            import hdf5plugin
+
+            lz4_filter = hdf5plugin.LZ4()
+            return {
+                "compression": lz4_filter.filter_id,
+                "compression_opts": lz4_filter.filter_options,
+            }
+        except (ImportError, AttributeError):
+            # Fallback to gzip if hdf5plugin not available
+            return {"compression": "gzip", "compression_opts": 4}
 
     def _save_nlf_results(
         self,
-        results: Dict[str, Any],
+        results: dict[str, Any],
         output_path: Path,
-        video_info: Dict[str, Any],
+        video_info: dict[str, Any],
     ) -> None:
         """Save NLF results in native H5 format."""
         try:
             import h5py
-            import hdf5plugin
         except ImportError:
-            raise ImportError("h5py and hdf5plugin required for saving")
+            raise ImportError("h5py required for saving")
 
         output_path = Path(output_path)
-        compress_kwargs = hdf5plugin.LZ4() if self.config.compress else {}
+        compression_kwargs = self._get_compression_kwargs(self.config.compress)
 
         with h5py.File(output_path, "w") as f:
             # Save main arrays
-            for key in ["joints3d", "joints2d", "joint_uncertainties",
-                       "img_idx", "frame_idx", "boxes"]:
+            for key in [
+                "joints3d",
+                "joints2d",
+                "joint_uncertainties",
+                "img_idx",
+                "frame_idx",
+                "boxes",
+            ]:
                 if key in results and results[key] is not None:
-                    f.create_dataset(key, data=results[key], **compress_kwargs)
+                    f.create_dataset(key, data=results[key], **compression_kwargs)
 
             # Save SMPLX parameters
             if "smplx" in results:
                 grp = f.create_group("smplx")
                 for key, value in results["smplx"].items():
                     if isinstance(value, np.ndarray):
-                        grp.create_dataset(key, data=value, **compress_kwargs)
+                        grp.create_dataset(key, data=value, **compression_kwargs)
 
             # Metadata
             f.attrs["fps"] = video_info["fps"]
@@ -276,6 +318,7 @@ class NLFExtractor(PoseExtractor):
             self.load_model()
 
         import torch
+
         frames_tensor = torch.from_numpy(frames).to(self.config.device)
 
         results = self._processor.process_frames(frames_tensor, base_frame_idx=0)
@@ -290,8 +333,8 @@ class NLFExtractor(PoseExtractor):
 
     def get_smplx_params(
         self,
-        video_path: Union[str, Path],
-    ) -> Dict[str, np.ndarray]:
+        video_path: str | Path,
+    ) -> dict[str, np.ndarray]:
         """
         Extract full SMPLX parameters (not just keypoints).
 
@@ -314,6 +357,7 @@ class NLFExtractor(PoseExtractor):
             frames = self._decode_video_gpu(video_path)
         else:
             from vltk.extraction.base import read_video_frames
+
             frames = read_video_frames(video_path)
             frames = torch.from_numpy(frames).to(self.config.device)
 
@@ -324,10 +368,10 @@ class NLFExtractor(PoseExtractor):
 
 # Convenience function
 def extract_nlf(
-    video_path: Union[str, Path],
+    video_path: str | Path,
     model_path: str,
-    output_path: Optional[Union[str, Path]] = None,
-    smplx_path: Optional[str] = None,
+    output_path: str | Path | None = None,
+    smplx_path: str | None = None,
 ) -> ExtractionResult:
     """
     Quick extraction using NLF.

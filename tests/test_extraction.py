@@ -2,8 +2,6 @@
 
 import numpy as np
 import pytest
-import tempfile
-from pathlib import Path
 
 from vltk.data.core import PoseSequence
 
@@ -12,6 +10,7 @@ def _check_mediapipe_available():
     """Check if MediaPipe is installed."""
     try:
         import mediapipe
+
         return True
     except ImportError:
         return False
@@ -95,10 +94,7 @@ class TestMediaPipeExtractor:
         assert extractor.output_format == "mediapipe"
         assert not extractor.is_initialized
 
-    @pytest.mark.skipif(
-        not _check_mediapipe_available(),
-        reason="MediaPipe not installed"
-    )
+    @pytest.mark.skipif(not _check_mediapipe_available(), reason="MediaPipe not installed")
     def test_extractor_load_model(self):
         """Test loading MediaPipe model."""
         from vltk.extraction.mediapipe import MediaPipeExtractor
@@ -109,13 +105,10 @@ class TestMediaPipeExtractor:
         assert extractor.is_initialized
         extractor.close()
 
-    @pytest.mark.skipif(
-        not _check_mediapipe_available(),
-        reason="MediaPipe not installed"
-    )
+    @pytest.mark.skipif(not _check_mediapipe_available(), reason="MediaPipe not installed")
     def test_extract_from_frames(self):
         """Test extraction from numpy frames."""
-        from vltk.extraction.mediapipe import MediaPipeExtractor, MediaPipeConfig
+        from vltk.extraction.mediapipe import MediaPipeConfig, MediaPipeExtractor
 
         # Create dummy frames
         frames = np.random.randint(0, 255, (10, 480, 640, 3), dtype=np.uint8)
@@ -163,14 +156,20 @@ class TestWiLoRExtractor:
         assert extractor.output_format == "wilor"
         assert not extractor.is_initialized
 
-    def test_load_requires_checkpoint(self):
-        """Test that load_model requires checkpoint path."""
-        from vltk.extraction.wilor import WiLoRExtractor
+    def test_bundled_weights_resolved(self):
+        """Test that bundled weights are automatically resolved."""
+        from vltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
+        from vltk.extraction.weights import get_weight_path
 
-        extractor = WiLoRExtractor()
+        # Config should auto-resolve bundled weights
+        config = WiLoRConfig()
+        assert config.checkpoint_path is not None, "Checkpoint should be auto-resolved"
+        assert config.detector_path is not None, "Detector should be auto-resolved"
 
-        with pytest.raises(ValueError, match="checkpoint_path required"):
-            extractor.load_model()
+        # Verify paths match bundled weights
+        bundled_checkpoint = get_weight_path("wilor_checkpoint")
+        if bundled_checkpoint:
+            assert config.checkpoint_path == str(bundled_checkpoint)
 
 
 class TestNLFExtractor:
@@ -238,18 +237,24 @@ class TestPoseUplifter:
 
         # Create simple 2D observations from 2 cameras
         # Camera 1: looking down Z axis
-        P1 = np.array([
-            [1, 0, 0, 0],
-            [0, 1, 0, 0],
-            [0, 0, 1, 0],
-        ], dtype=np.float32)
+        P1 = np.array(
+            [
+                [1, 0, 0, 0],
+                [0, 1, 0, 0],
+                [0, 0, 1, 0],
+            ],
+            dtype=np.float32,
+        )
 
         # Camera 2: rotated 90 degrees around Y
-        P2 = np.array([
-            [0, 0, -1, 5],
-            [0, 1, 0, 0],
-            [1, 0, 0, 0],
-        ], dtype=np.float32)
+        P2 = np.array(
+            [
+                [0, 0, -1, 5],
+                [0, 1, 0, 0],
+                [1, 0, 0, 0],
+            ],
+            dtype=np.float32,
+        )
 
         camera_matrices = np.stack([P1, P2])
 
@@ -284,10 +289,13 @@ class TestPoseUplifter:
         uplifter = PoseUplifter()
 
         # Create simple 2D poses
-        poses_2d = np.array([
-            [[100, 200], [150, 250], [200, 300]],
-            [[110, 210], [160, 260], [210, 310]],
-        ], dtype=np.float32)
+        poses_2d = np.array(
+            [
+                [[100, 200], [150, 250], [200, 300]],
+                [[110, 210], [160, 260], [210, 310]],
+            ],
+            dtype=np.float32,
+        )
 
         normalized = uplifter._normalize_poses_2d(poses_2d)
 

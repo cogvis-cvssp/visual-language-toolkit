@@ -20,16 +20,22 @@ Usage:
     result = extractor.extract_from_video("video.mp4")
 """
 
-from dataclasses import dataclass, field
+from __future__ import annotations
+
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional, Dict, Any, Union, List
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    import torch
+
 import numpy as np
 
 from vltk.data.core import PoseSequence
 from vltk.extraction.base import (
-    PoseExtractor,
     ExtractionConfig,
     ExtractionResult,
+    PoseExtractor,
     get_video_info,
 )
 
@@ -37,10 +43,11 @@ from vltk.extraction.base import (
 @dataclass
 class WiLoRConfig(ExtractionConfig):
     """WiLoR-specific configuration."""
+
     # Model paths
-    checkpoint_path: Optional[str] = None
-    config_path: Optional[str] = None
-    detector_path: Optional[str] = None
+    checkpoint_path: str | None = None
+    config_path: str | None = None
+    detector_path: str | None = None
 
     # Processing parameters
     rescale_factor: float = 2.0
@@ -53,6 +60,25 @@ class WiLoRConfig(ExtractionConfig):
     use_amp: bool = True
     use_gpu_decode: bool = True
 
+    def __post_init__(self):
+        """Resolve bundled weights for any unset paths."""
+        from vltk.extraction.weights import get_weight_path
+
+        if self.checkpoint_path is None:
+            bundled = get_weight_path("wilor_checkpoint")
+            if bundled:
+                self.checkpoint_path = str(bundled)
+
+        if self.detector_path is None:
+            bundled = get_weight_path("wilor_detector")
+            if bundled:
+                self.detector_path = str(bundled)
+
+        if self.config_path is None:
+            bundled = get_weight_path("wilor_config")
+            if bundled:
+                self.config_path = str(bundled)
+
 
 class WiLoRExtractor(PoseExtractor):
     """
@@ -62,7 +88,7 @@ class WiLoRExtractor(PoseExtractor):
     Uses YOLO for hand detection and WiLoR for pose estimation.
     """
 
-    def __init__(self, config: Optional[WiLoRConfig] = None):
+    def __init__(self, config: WiLoRConfig | None = None):
         super().__init__(config or WiLoRConfig())
         self.config: WiLoRConfig = self.config
         self._processor = None
@@ -91,18 +117,19 @@ class WiLoRExtractor(PoseExtractor):
                 "Set via WiLoRConfig or load_model(checkpoint_path=...)"
             )
 
-        # Try to import from signmunculusisambard
+        # Import from local wilor_deps
         try:
             import sys
-            wilor_path = Path("/home/ef0036/Projects/signmunculusisambard/Wilor_SIF")
-            if wilor_path.exists():
-                sys.path.insert(0, str(wilor_path))
 
-            from wilor_processor import WiLORProcessorOptimized, WiLORConfig
-        except ImportError:
+            wilor_deps_path = Path(__file__).parent / "wilor_deps"
+            if str(wilor_deps_path) not in sys.path:
+                sys.path.insert(0, str(wilor_deps_path))
+
+            from wilor_processor import WiLORConfig, WiLORProcessorOptimized
+        except ImportError as e:
             raise ImportError(
-                "WiLoR processor not found. Ensure signmunculusisambard "
-                "is available at /home/ef0036/Projects/signmunculusisambard"
+                f"WiLoR processor not found: {e}. "
+                "Ensure wilor_deps is present in vltk/extraction/"
             )
 
         # Create processor config
@@ -114,14 +141,15 @@ class WiLoRExtractor(PoseExtractor):
 
         # Initialize processor
         import torch
+
         device = torch.device(self.config.device)
         self._processor = WiLORProcessorOptimized(wilor_config, device)
         self._initialized = True
 
     def extract_from_video(
         self,
-        video_path: Union[str, Path],
-        output_path: Optional[Union[str, Path]] = None,
+        video_path: str | Path,
+        output_path: str | Path | None = None,
     ) -> ExtractionResult:
         """Extract hand poses from video using GPU pipeline."""
         if not self._initialized:
@@ -138,6 +166,7 @@ class WiLoRExtractor(PoseExtractor):
                 frames = self._decode_video_gpu(video_path)
             else:
                 from vltk.extraction.base import read_video_frames
+
                 frames = read_video_frames(video_path)
                 frames = torch.from_numpy(frames).to(self.config.device)
 
@@ -156,7 +185,7 @@ class WiLoRExtractor(PoseExtractor):
                     "source_video": str(video_path),
                     "video_info": info,
                     "extractor": self.name,
-                }
+                },
             )
 
             if output_path is not None:
@@ -170,10 +199,11 @@ class WiLoRExtractor(PoseExtractor):
                 fps=info.get("fps", 25.0),
             )
 
-    def _decode_video_gpu(self, video_path: Path) -> "torch.Tensor":
+    def _decode_video_gpu(self, video_path: Path) -> torch.Tensor:
         """Decode video using GPU acceleration."""
         try:
             import decord
+
             decord.bridge.set_bridge("torch")
 
             vr = decord.VideoReader(
@@ -185,15 +215,16 @@ class WiLoRExtractor(PoseExtractor):
 
         except Exception:
             # Fallback to CPU decoding
-            from vltk.extraction.base import read_video_frames
             import torch
+
+            from vltk.extraction.base import read_video_frames
 
             frames = read_video_frames(video_path)
             return torch.from_numpy(frames).to(self.config.device)
 
     def _results_to_poses(
         self,
-        results: Dict[str, Any],
+        results: dict[str, Any],
         fps: float,
         num_frames: int,
     ) -> PoseSequence:
@@ -210,7 +241,6 @@ class WiLoRExtractor(PoseExtractor):
         confidence = np.zeros((num_frames, 42), dtype=np.float32)
 
         # Fill in detected poses
-        detection_idx = 0
         for frame in range(num_frames):
             if frame < len(frame_idx):
                 start_idx, count = frame_idx[frame]
@@ -219,8 +249,8 @@ class WiLoRExtractor(PoseExtractor):
                     if det_idx < len(kpts_3d):
                         is_right = right[det_idx] if det_idx < len(right) else True
                         offset = 21 if is_right else 0
-                        data[frame, offset:offset+21] = kpts_3d[det_idx]
-                        confidence[frame, offset:offset+21] = 1.0
+                        data[frame, offset : offset + 21] = kpts_3d[det_idx]
+                        confidence[frame, offset : offset + 21] = 1.0
 
         return PoseSequence(
             data=data,
@@ -233,41 +263,51 @@ class WiLoRExtractor(PoseExtractor):
                 "sparse_results": {
                     "num_detections": len(kpts_3d),
                     "frame_idx": frame_idx,
-                }
-            }
+                },
+            },
         )
+
+    def _get_compression_kwargs(self, compress: bool) -> dict:
+        """Get HDF5 compression kwargs compatible with h5py.create_dataset."""
+        if not compress:
+            return {}
+        try:
+            import hdf5plugin
+
+            lz4_filter = hdf5plugin.LZ4()
+            return {
+                "compression": lz4_filter.filter_id,
+                "compression_opts": lz4_filter.filter_options,
+            }
+        except (ImportError, AttributeError):
+            # Fallback to gzip if hdf5plugin not available
+            return {"compression": "gzip", "compression_opts": 4}
 
     def _save_wilor_results(
         self,
-        results: Dict[str, Any],
+        results: dict[str, Any],
         output_path: Path,
-        video_info: Dict[str, Any],
+        video_info: dict[str, Any],
     ) -> None:
         """Save WiLoR results in native H5 format."""
         try:
             import h5py
-            import hdf5plugin
         except ImportError:
-            raise ImportError("h5py and hdf5plugin required for saving")
+            raise ImportError("h5py required for saving")
 
         output_path = Path(output_path)
+        compression_kwargs = self._get_compression_kwargs(self.config.compress)
+
         with h5py.File(output_path, "w") as f:
             # Save detection data
             for key, value in results.items():
                 if isinstance(value, np.ndarray):
-                    f.create_dataset(
-                        key,
-                        data=value,
-                        **hdf5plugin.LZ4() if self.config.compress else {}
-                    )
+                    f.create_dataset(key, data=value, **compression_kwargs)
                 elif isinstance(value, dict):
                     grp = f.create_group(key)
                     for k, v in value.items():
                         if isinstance(v, np.ndarray):
-                            grp.create_dataset(
-                                k, data=v,
-                                **hdf5plugin.LZ4() if self.config.compress else {}
-                            )
+                            grp.create_dataset(k, data=v, **compression_kwargs)
 
             # Metadata
             f.attrs["fps"] = video_info["fps"]
@@ -284,6 +324,7 @@ class WiLoRExtractor(PoseExtractor):
             self.load_model()
 
         import torch
+
         frames_tensor = torch.from_numpy(frames).to(self.config.device)
 
         results = self._processor.process_frames(frames_tensor, base_frame_idx=0)
@@ -299,10 +340,10 @@ class WiLoRExtractor(PoseExtractor):
 
 # Convenience function
 def extract_wilor(
-    video_path: Union[str, Path],
+    video_path: str | Path,
     checkpoint_path: str,
-    output_path: Optional[Union[str, Path]] = None,
-    detector_path: Optional[str] = None,
+    output_path: str | Path | None = None,
+    detector_path: str | None = None,
 ) -> ExtractionResult:
     """
     Quick extraction using WiLoR.

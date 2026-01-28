@@ -1,0 +1,520 @@
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+import type { Segment, ExtractionJob, VideoInfo, SampleInfo } from '@/types'
+
+// ============================================================================
+// Type Definitions
+// ============================================================================
+
+// Data source types
+export type DataSourceType = 'none' | 'dataset' | 'local' | 'uploaded'
+
+export interface DataSource {
+  type: DataSourceType
+  datasetId?: string
+  datasetName?: string
+  rootPath?: string
+  videos: VideoInfo[]
+  samples?: SampleInfo[]
+}
+
+export interface ExtractionPaths {
+  wilorCheckpoint?: string
+  wilorDetector?: string
+  nlfCheckpoint?: string
+  mediapipeModelPath?: string
+}
+
+export interface ExtractedFeatures {
+  videoPath: string
+  mediapipe?: string
+  wilor?: string
+  nlf?: string
+  segments?: string
+}
+
+export interface ApiHealthStatus {
+  status: string
+  timestamp: string
+}
+
+// Recent item tracking
+export interface RecentItem {
+  type: 'video' | 'features' | 'dataset' | 'directory'
+  path: string
+  name: string
+  timestamp: number
+  datasetId?: string
+}
+
+// Workspace context - tracks what the user is currently working with
+export interface WorkspaceContext {
+  type: 'dataset' | 'directory' | 'none'
+  name: string
+  path?: string
+  datasetId?: string
+  lastAccessed: number
+}
+
+// Notification with navigation
+export interface AppNotification {
+  id: string
+  type: 'info' | 'success' | 'warning' | 'error'
+  message: string
+  title?: string
+  action?: {
+    label: string
+    path: string
+    params?: Record<string, string>
+  }
+  persistent?: boolean
+  timestamp: number
+}
+
+interface AppState {
+  // ============================================================================
+  // UI State
+  // ============================================================================
+
+  // Theme
+  theme: 'light' | 'dark'
+  setTheme: (theme: 'light' | 'dark') => void
+  toggleTheme: () => void
+
+  // Sidebar
+  sidebarCollapsed: boolean
+  setSidebarCollapsed: (collapsed: boolean) => void
+
+  // ============================================================================
+  // Workspace Context State
+  // ============================================================================
+
+  // Current workspace context - what the user is working with
+  workspaceContext: WorkspaceContext
+  setWorkspaceContext: (context: WorkspaceContext) => void
+  clearWorkspaceContext: () => void
+
+  // Recent items history (persisted)
+  recentItems: RecentItem[]
+  addRecentItem: (item: Omit<RecentItem, 'timestamp'>) => void
+  clearRecentItems: () => void
+
+  // Recent output directories (persisted)
+  recentOutputPaths: string[]
+  addRecentOutputPath: (path: string) => void
+
+  // ============================================================================
+  // Data Source State
+  // ============================================================================
+
+  // Data Source - the primary source of data for the session
+  dataSource: DataSource
+  setDataSource: (source: DataSource) => void
+  clearDataSource: () => void
+
+  // ============================================================================
+  // Extraction State
+  // ============================================================================
+
+  // Extraction checkpoint paths
+  extractionPaths: ExtractionPaths
+  setExtractionPaths: (paths: Partial<ExtractionPaths>) => void
+
+  // Output path for extractions
+  outputPath: string
+  setOutputPath: (path: string) => void
+
+  // Extracted features tracking
+  extractedFeatures: ExtractedFeatures[]
+  addExtractedFeatures: (features: ExtractedFeatures) => void
+  getExtractedFeatures: (videoPath: string) => ExtractedFeatures | undefined
+
+  // Extraction jobs
+  activeExtractionJobs: ExtractionJob[]
+  addExtractionJob: (job: ExtractionJob) => void
+  updateExtractionJob: (job: ExtractionJob) => void
+  removeExtractionJob: (jobId: string) => void
+
+  // ============================================================================
+  // Viewer State
+  // ============================================================================
+
+  // Current project/session
+  currentVideoPath?: string
+  setCurrentVideoPath: (path?: string) => void
+
+  currentPosePath?: string
+  setCurrentPosePath: (path?: string) => void
+
+  currentSegmentsPath?: string
+  setCurrentSegmentsPath: (path?: string) => void
+
+  // Playback state
+  currentTime: number
+  setCurrentTime: (time: number) => void
+
+  isPlaying: boolean
+  setIsPlaying: (playing: boolean) => void
+
+  // Viewer settings
+  showPoseOverlay: boolean
+  setShowPoseOverlay: (show: boolean) => void
+
+  showSegments: boolean
+  setShowSegments: (show: boolean) => void
+
+  poseViewMode: '2d' | '3d' | 'mesh'
+  setPoseViewMode: (mode: '2d' | '3d' | 'mesh') => void
+
+  // Timeline
+  timelineZoom: number
+  setTimelineZoom: (zoom: number) => void
+
+  // ============================================================================
+  // Selection State
+  // ============================================================================
+
+  selectedSegment?: Segment
+  setSelectedSegment: (segment?: Segment) => void
+
+  selectedVideoFiles: VideoInfo[]
+  setSelectedVideoFiles: (files: VideoInfo[]) => void
+  toggleVideoSelection: (file: VideoInfo) => void
+
+  // ============================================================================
+  // Analysis State
+  // ============================================================================
+
+  // Selected dataset for analysis operations
+  selectedAnalysisDataset: string | null
+  setSelectedAnalysisDataset: (dataset: string | null) => void
+
+  // API health status
+  apiHealthStatus: ApiHealthStatus | null
+  setApiHealthStatus: (status: ApiHealthStatus | null) => void
+
+  // ============================================================================
+  // Notification State (Enhanced)
+  // ============================================================================
+
+  notifications: AppNotification[]
+  notificationHistory: AppNotification[]  // Persisted history for review
+  addNotification: (
+    type: 'info' | 'success' | 'warning' | 'error',
+    message: string,
+    options?: {
+      title?: string
+      action?: { label: string; path: string; params?: Record<string, string> }
+      persistent?: boolean
+    }
+  ) => string
+  removeNotification: (id: string) => void
+  clearNotifications: () => void
+  clearNotificationHistory: () => void
+
+  // ============================================================================
+  // Navigation State
+  // ============================================================================
+
+  // Pending navigation - used for cross-page state transfer
+  pendingNavigation: {
+    target: string
+    params: Record<string, string>
+  } | null
+  setPendingNavigation: (nav: { target: string; params: Record<string, string> } | null) => void
+
+  // Load sample/video in viewer helper
+  loadInViewer: (videoPath: string, posePath?: string, segmentsPath?: string) => void
+}
+
+const defaultDataSource: DataSource = {
+  type: 'none',
+  videos: [],
+}
+
+const defaultWorkspaceContext: WorkspaceContext = {
+  type: 'none',
+  name: '',
+  lastAccessed: 0,
+}
+
+const MAX_RECENT_ITEMS = 20
+const MAX_RECENT_OUTPUT_PATHS = 10
+
+export const useAppStore = create<AppState>()(
+  persist(
+    (set, get) => ({
+      // Theme
+      theme: 'dark',
+      setTheme: (theme) => set({ theme }),
+      toggleTheme: () => set((state) => ({ theme: state.theme === 'light' ? 'dark' : 'light' })),
+
+      // Sidebar
+      sidebarCollapsed: false,
+      setSidebarCollapsed: (collapsed) => set({ sidebarCollapsed: collapsed }),
+
+      // Workspace Context
+      workspaceContext: defaultWorkspaceContext,
+      setWorkspaceContext: (context) => set({ workspaceContext: { ...context, lastAccessed: Date.now() } }),
+      clearWorkspaceContext: () => set({ workspaceContext: defaultWorkspaceContext }),
+
+      // Recent Items
+      recentItems: [],
+      addRecentItem: (item) => set((state) => {
+        const newItem = { ...item, timestamp: Date.now() }
+        // Remove duplicate if exists
+        const filtered = state.recentItems.filter(
+          (i) => !(i.type === item.type && i.path === item.path)
+        )
+        // Add to front and limit
+        return {
+          recentItems: [newItem, ...filtered].slice(0, MAX_RECENT_ITEMS),
+        }
+      }),
+      clearRecentItems: () => set({ recentItems: [] }),
+
+      // Recent Output Paths
+      recentOutputPaths: [],
+      addRecentOutputPath: (path) => set((state) => {
+        if (!path) return state
+        // Remove duplicate if exists
+        const filtered = state.recentOutputPaths.filter((p) => p !== path)
+        // Add to front and limit
+        return {
+          recentOutputPaths: [path, ...filtered].slice(0, MAX_RECENT_OUTPUT_PATHS),
+        }
+      }),
+
+      // Data Source
+      dataSource: defaultDataSource,
+      setDataSource: (source) => {
+        set({ dataSource: source })
+        // Also update workspace context when data source changes
+        if (source.type === 'dataset' && source.datasetName) {
+          get().setWorkspaceContext({
+            type: 'dataset',
+            name: source.datasetName,
+            datasetId: source.datasetId,
+            path: source.rootPath,
+            lastAccessed: Date.now(),
+          })
+          get().addRecentItem({
+            type: 'dataset',
+            path: source.rootPath || '',
+            name: source.datasetName,
+            datasetId: source.datasetId,
+          })
+        } else if (source.type === 'local' && source.rootPath) {
+          get().setWorkspaceContext({
+            type: 'directory',
+            name: source.rootPath.split('/').pop() || source.rootPath,
+            path: source.rootPath,
+            lastAccessed: Date.now(),
+          })
+          get().addRecentItem({
+            type: 'directory',
+            path: source.rootPath,
+            name: source.rootPath.split('/').pop() || source.rootPath,
+          })
+        }
+      },
+      clearDataSource: () => set({
+        dataSource: defaultDataSource,
+        selectedVideoFiles: [],
+        extractedFeatures: [],
+      }),
+
+      // Extraction paths
+      extractionPaths: {},
+      setExtractionPaths: (paths) => set((state) => ({
+        extractionPaths: { ...state.extractionPaths, ...paths },
+      })),
+
+      // Output path
+      outputPath: '',
+      setOutputPath: (path) => {
+        set({ outputPath: path })
+        // Track recent output paths
+        if (path) {
+          get().addRecentOutputPath(path)
+        }
+      },
+
+      // Extracted features
+      extractedFeatures: [],
+      addExtractedFeatures: (features) => set((state) => {
+        const existing = state.extractedFeatures.findIndex(f => f.videoPath === features.videoPath)
+        if (existing >= 0) {
+          const updated = [...state.extractedFeatures]
+          updated[existing] = { ...updated[existing], ...features }
+          return { extractedFeatures: updated }
+        }
+        return { extractedFeatures: [...state.extractedFeatures, features] }
+      }),
+      getExtractedFeatures: (videoPath) => {
+        return get().extractedFeatures.find(f => f.videoPath === videoPath)
+      },
+
+      // Current paths
+      currentVideoPath: undefined,
+      setCurrentVideoPath: (path) => {
+        set({ currentVideoPath: path })
+        // Track recent videos
+        if (path) {
+          get().addRecentItem({
+            type: 'video',
+            path,
+            name: path.split('/').pop() || path,
+          })
+        }
+      },
+
+      currentPosePath: undefined,
+      setCurrentPosePath: (path) => set({ currentPosePath: path }),
+
+      currentSegmentsPath: undefined,
+      setCurrentSegmentsPath: (path) => set({ currentSegmentsPath: path }),
+
+      // Playback
+      currentTime: 0,
+      setCurrentTime: (time) => set({ currentTime: time }),
+
+      isPlaying: false,
+      setIsPlaying: (playing) => set({ isPlaying: playing }),
+
+      // Selection
+      selectedSegment: undefined,
+      setSelectedSegment: (segment) => set({ selectedSegment: segment }),
+
+      selectedVideoFiles: [],
+      setSelectedVideoFiles: (files) => set({ selectedVideoFiles: files }),
+      toggleVideoSelection: (file) =>
+        set((state) => {
+          const exists = state.selectedVideoFiles.some((f) => f.path === file.path)
+          if (exists) {
+            return {
+              selectedVideoFiles: state.selectedVideoFiles.filter((f) => f.path !== file.path),
+            }
+          }
+          return {
+            selectedVideoFiles: [...state.selectedVideoFiles, file],
+          }
+        }),
+
+      // Extraction jobs
+      activeExtractionJobs: [],
+      addExtractionJob: (job) =>
+        set((state) => ({
+          activeExtractionJobs: [...state.activeExtractionJobs, job],
+        })),
+      updateExtractionJob: (job) =>
+        set((state) => ({
+          activeExtractionJobs: state.activeExtractionJobs.map((j) =>
+            j.job_id === job.job_id ? job : j
+          ),
+        })),
+      removeExtractionJob: (jobId) =>
+        set((state) => ({
+          activeExtractionJobs: state.activeExtractionJobs.filter((j) => j.job_id !== jobId),
+        })),
+
+      // Viewer settings
+      showPoseOverlay: true,
+      setShowPoseOverlay: (show) => set({ showPoseOverlay: show }),
+
+      showSegments: true,
+      setShowSegments: (show) => set({ showSegments: show }),
+
+      poseViewMode: '2d',
+      setPoseViewMode: (mode) => set({ poseViewMode: mode }),
+
+      // Timeline
+      timelineZoom: 1,
+      setTimelineZoom: (zoom) => set({ timelineZoom: zoom }),
+
+      // Analysis
+      selectedAnalysisDataset: null,
+      setSelectedAnalysisDataset: (dataset) => set({ selectedAnalysisDataset: dataset }),
+
+      apiHealthStatus: null,
+      setApiHealthStatus: (status) => set({ apiHealthStatus: status }),
+
+      // Enhanced Notifications with navigation actions and history
+      notifications: [],
+      notificationHistory: [],
+      addNotification: (type, message, options) => {
+        const id = Date.now().toString()
+        const notification = {
+          id,
+          type,
+          message,
+          title: options?.title,
+          action: options?.action,
+          persistent: options?.persistent,
+          timestamp: Date.now(),
+        }
+        set((state) => ({
+          notifications: [...state.notifications, notification],
+          // Add to history (keep last 100)
+          notificationHistory: [notification, ...state.notificationHistory].slice(0, 100),
+        }))
+        return id
+      },
+      removeNotification: (id) =>
+        set((state) => ({
+          notifications: state.notifications.filter((n) => n.id !== id),
+        })),
+      clearNotifications: () => set({ notifications: [] }),
+      clearNotificationHistory: () => set({ notificationHistory: [] }),
+
+      // Navigation State
+      pendingNavigation: null,
+      setPendingNavigation: (nav) => set({ pendingNavigation: nav }),
+
+      // Helper to load content in viewer
+      loadInViewer: (videoPath, posePath, segmentsPath) => {
+        set({
+          currentVideoPath: videoPath,
+          currentPosePath: posePath,
+          currentSegmentsPath: segmentsPath,
+          pendingNavigation: {
+            target: '/viewer',
+            params: {
+              video: videoPath,
+              ...(posePath ? { poses: posePath } : {}),
+              ...(segmentsPath ? { segments: segmentsPath } : {}),
+            },
+          },
+        })
+        // Track recent video
+        get().addRecentItem({
+          type: 'video',
+          path: videoPath,
+          name: videoPath.split('/').pop() || videoPath,
+        })
+      },
+    }),
+    {
+      name: 'vltk-storage',
+      partialize: (state) => ({
+        theme: state.theme,
+        sidebarCollapsed: state.sidebarCollapsed,
+        extractionPaths: state.extractionPaths,
+        outputPath: state.outputPath,
+        recentOutputPaths: state.recentOutputPaths,
+        selectedAnalysisDataset: state.selectedAnalysisDataset,
+        recentItems: state.recentItems,
+        workspaceContext: state.workspaceContext,
+        // Persist the last data source for quick resumption
+        dataSource: state.dataSource.type !== 'none' ? {
+          type: state.dataSource.type,
+          datasetId: state.dataSource.datasetId,
+          datasetName: state.dataSource.datasetName,
+          rootPath: state.dataSource.rootPath,
+          // Don't persist videos array - too large
+          videos: [],
+        } : state.dataSource,
+      }),
+    }
+  )
+)
