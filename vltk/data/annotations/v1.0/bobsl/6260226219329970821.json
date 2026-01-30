@@ -1,0 +1,5633 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "6260226219329970821",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/6260226219329970821.mp4",
+  "duration_sec": 3508.635,
+  "segments": [
+    {
+      "start": 5.405,
+      "end": 8.965,
+      "label": "The first years of a young animal's life are the most crucial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 10.275,
+      "end": 12.715,
+      "label": "So, if they grow up without their mothers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 12.715,
+      "end": 15.475,
+      "label": "these animals are going to need help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 15.475,
+      "end": 18.385,
+      "label": "Good morning, hello, darling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 18.385,
+      "end": 22.655,
+      "label": "We're going to meet baby animals whose only hope of survival",
+      "tier": "subtitle"
+    },
+    {
+      "start": 22.655,
+      "end": 26.125,
+      "label": "lies with some very dedicated people...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 26.125,
+      "end": 27.955,
+      "label": "What a clever girl.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.955,
+      "end": 27.995,
+      "label": "..and find out what it takes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.995,
+      "end": 32.035,
+      "label": "to get them back into the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 32.035,
+      "end": 35.225,
+      "label": "This is about salvation for some little guys",
+      "tier": "subtitle"
+    },
+    {
+      "start": 35.225,
+      "end": 38.125,
+      "label": "who've been through hell, who've been through trauma,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.125,
+      "end": 39.865,
+      "label": "who deserve a second chance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 39.865,
+      "end": 42.155,
+      "label": "Hey, dude. Ahh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.155,
+      "end": 45.955,
+      "label": "'I'm biologist Patrick Aryee and I'm in Central America,'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 45.955,
+      "end": 49.615,
+      "label": "home to exotic and rare wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 49.615,
+      "end": 52.845,
+      "label": "'Here, I'll be visiting centres where the wildlife",
+      "tier": "subtitle"
+    },
+    {
+      "start": 52.845,
+      "end": 54.955,
+      "label": "'gets incredible specialist care.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 54.955,
+      "end": 58.425,
+      "label": "That is remarkable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 58.425,
+      "end": 60.915,
+      "label": "'And I'm zoologist Lucy Cooke'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.915,
+      "end": 62.785,
+      "label": "and I'm in Southern Africa,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 62.785,
+      "end": 66.345,
+      "label": "home to some of the most iconic animals in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 67.665,
+      "end": 69.915,
+      "label": "'I'll be helping out at rescue centres",
+      "tier": "subtitle"
+    },
+    {
+      "start": 69.915,
+      "end": 73.895,
+      "label": "'devoted to rehabilitation and release.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 73.895,
+      "end": 76.335,
+      "label": "You're going to become a wild cheetah one day, aren't you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.335,
+      "end": 78.115,
+      "label": "if you carry on being this good?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 78.115,
+      "end": 80.315,
+      "label": "MONKEY COOS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 80.315,
+      "end": 82.755,
+      "label": "'In this programme, I'm meeting Santino,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 82.755,
+      "end": 85.005,
+      "label": "'an orphaned howler monkey...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 85.005,
+      "end": 87.255,
+      "label": "You going to jump off? Muy bien.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.475,
+      "end": 90.815,
+      "label": "'..who must find his place in a troop...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 90.815,
+      "end": 92.605,
+      "label": "I've got myself a little friend already.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.605,
+      "end": 96.255,
+      "label": "'..to stand a chance of making it back to his jungle home.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 98.465,
+      "end": 100.475,
+      "label": "Oh, she's up straightaway.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 100.475,
+      "end": 103.105,
+      "label": "'And I'll be helping Shelley the cheetah",
+      "tier": "subtitle"
+    },
+    {
+      "start": 103.105,
+      "end": 105.915,
+      "label": "'learn to hunt at high speed...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 105.915,
+      "end": 109.335,
+      "label": "She's like an athlete scoping the course before the big race",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.335,
+      "end": 112.335,
+      "label": "'..so she can be released into the wild.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.395,
+      "end": 118.335,
+      "label": "Join us as we follow these miracle orphans...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.335,
+      "end": 121.245,
+      "label": "..through their most crucial moments.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 121.245,
+      "end": 124.285,
+      "label": "..on their long journeys back to the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.185,
+      "end": 138.305,
+      "label": "Costa Rica in Central America lies between the Pacific Ocean",
+      "tier": "subtitle"
+    },
+    {
+      "start": 138.305,
+      "end": 139.855,
+      "label": "and the Caribbean Sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 142.005,
+      "end": 144.685,
+      "label": "The interior is covered in rich jungles,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.685,
+      "end": 147.405,
+      "label": "bustling with exotic species of wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.605,
+      "end": 154.525,
+      "label": "I've come to the Caribbean coast,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 154.525,
+      "end": 158.375,
+      "label": "where rainforest meets white sand beaches.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 158.375,
+      "end": 160.195,
+      "label": "It attracts surfers and holiday-makers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 160.195,
+      "end": 163.575,
+      "label": "from across the globe, but even here in paradise,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 163.575,
+      "end": 164.695,
+      "label": "some of Costa Rica's",
+      "tier": "subtitle"
+    },
+    {
+      "start": 164.695,
+      "end": 166.805,
+      "label": "most iconic animals still need help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.555,
+      "end": 174.965,
+      "label": "This is Santino, an orphaned baby howler monkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 177.775,
+      "end": 180.215,
+      "label": "They get their name from having one of the loudest calls",
+      "tier": "subtitle"
+    },
+    {
+      "start": 180.215,
+      "end": 182.185,
+      "label": "in the animal kingdom...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 182.185,
+      "end": 185.135,
+      "label": "SANTINO COOS SOFTLY ..when they're fully grown that is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 186.875,
+      "end": 190.015,
+      "label": "Santino is being cared for at the Jaguar Rescue Center",
+      "tier": "subtitle"
+    },
+    {
+      "start": 191.415,
+      "end": 195.545,
+      "label": "Named after the rare big cat, this wildlife project",
+      "tier": "subtitle"
+    },
+    {
+      "start": 195.545,
+      "end": 200.275,
+      "label": "cares for around 180 injured mammals, reptiles and birds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 206.095,
+      "end": 208.715,
+      "label": "In charge of Santino's rehabilitation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 208.715,
+      "end": 211.295,
+      "label": "is dedicated Costa Rican Dexter Miller.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.175,
+      "end": 216.635,
+      "label": "He spent the last five years providing specialist care",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.635,
+      "end": 218.095,
+      "label": "to orphaned monkeys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.625,
+      "end": 223.205,
+      "label": "'The feeling is that we help them to have'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.205,
+      "end": 225.215,
+      "label": "that chance to go back out into the wild",
+      "tier": "subtitle"
+    },
+    {
+      "start": 225.215,
+      "end": 227.045,
+      "label": "and live as wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 228.405,
+      "end": 230.425,
+      "label": "Hey, Dexter. Hey, man, how are you, Patrick?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 230.425,
+      "end": 232.345,
+      "label": "How you doing, you all right? I'm good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 232.345,
+      "end": 234.925,
+      "label": "Where was Santino found before he came to the centre?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.925,
+      "end": 238.855,
+      "label": "He came here to the Jaguar Rescue Center last December.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 240.075,
+      "end": 243.645,
+      "label": "Santino was found with some kids, they had him as a pet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.645,
+      "end": 244.905,
+      "label": "When he was about a week old,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.905,
+      "end": 247.535,
+      "label": "maybe a couple days old... Yeah, he was really...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 247.535,
+      "end": 250.115,
+      "label": "So, he must have been tiny. Tiny little guy, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 250.115,
+      "end": 252.735,
+      "label": "Just with the eyes, a tiny bit open.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.095,
+      "end": 257.615,
+      "label": "It's not known what happened to Santino's mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 257.615,
+      "end": 261.085,
+      "label": "It was a very big challenge because normally whenever they come in",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.085,
+      "end": 265.815,
+      "label": "as such a small baby, a very small percentage of them would survive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.695,
+      "end": 270.785,
+      "label": "They get sick very quickly, you know, their immune system",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.785,
+      "end": 272.565,
+      "label": "is not that strong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.975,
+      "end": 276.315,
+      "label": "'But after seven months of intensive care,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 276.315,
+      "end": 281.005,
+      "label": "'Santino is now ready to begin his journey back to the wild.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.225,
+      "end": 287.095,
+      "label": "What's the next step for him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 287.095,
+      "end": 290.475,
+      "label": "The next step for Santino is to start to learn",
+      "tier": "subtitle"
+    },
+    {
+      "start": 290.475,
+      "end": 292.395,
+      "label": "to become an independent little boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.395,
+      "end": 294.695,
+      "label": "Start growing up and climbing on trees",
+      "tier": "subtitle"
+    },
+    {
+      "start": 294.695,
+      "end": 296.615,
+      "label": "and moving around with other monkeys,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.615,
+      "end": 298.305,
+      "label": "learning to be in the jungle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 298.305,
+      "end": 300.835,
+      "label": "So, it's like he's kind of graduating to high school...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.835,
+      "end": 303.555,
+      "label": "Right, exactly. ..and you're going to help him, you know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.555,
+      "end": 306.695,
+      "label": "in his first couple of days or weeks to be a monkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.695,
+      "end": 308.845,
+      "label": "Exactly. SANTINO COOS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 310.345,
+      "end": 315.135,
+      "label": "'The most important skill for any monkey to master is climbing.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.775,
+      "end": 321.225,
+      "label": "Now, just watch Santino... jumping and balancing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 321.225,
+      "end": 323.995,
+      "label": "Now, just in the same way that human babies need to learn",
+      "tier": "subtitle"
+    },
+    {
+      "start": 323.995,
+      "end": 327.455,
+      "label": "how to walk, Santino here needs to learn how to climb.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 327.455,
+      "end": 329.615,
+      "label": "Now, you wouldn't really think that of monkeys,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 329.615,
+      "end": 332.145,
+      "label": "you would've thought they'd be able to do this naturally,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.145,
+      "end": 334.585,
+      "label": "but they have to learn, they have to learn their limits,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 334.585,
+      "end": 337.395,
+      "label": "test out their bodies and find out what they can do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.395,
+      "end": 339.085,
+      "label": "You going to jump off?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.085,
+      "end": 341.195,
+      "label": "Muy bien.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 344.575,
+      "end": 346.825,
+      "label": "If you watch him carefully, everything that he does,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 346.825,
+      "end": 349.495,
+      "label": "every move he makes, look at that tail,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.495,
+      "end": 351.645,
+      "label": "it's always wrapped around something,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 351.645,
+      "end": 355.775,
+      "label": "either around Dexter's hand or around one of the branches",
+      "tier": "subtitle"
+    },
+    {
+      "start": 355.775,
+      "end": 358.915,
+      "label": "and that is really important for howler monkeys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 358.915,
+      "end": 362.755,
+      "label": "It acts as a fifth limb, it allows him to hang from the branches",
+      "tier": "subtitle"
+    },
+    {
+      "start": 362.755,
+      "end": 365.005,
+      "label": "and either play or search for fruit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 366.225,
+      "end": 371.055,
+      "label": "Hello, hello, you going to jump on me? Hey-hey-hey. Watch him jump.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 371.055,
+      "end": 374.855,
+      "label": "Look at his tail wrapped round my neck, whilst he's stretching out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.855,
+      "end": 380.155,
+      "label": "he's testing his limits. And that tail, look, perfect example.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.155,
+      "end": 384.885,
+      "label": "It acts as a balancing aid, but also acts like a safety rope.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.885,
+      "end": 386.995,
+      "label": "Santino, corre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.215,
+      "end": 391.635,
+      "label": "And it's really incredible to think that Santino's just at the start",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.635,
+      "end": 394.635,
+      "label": "of his journey and with any luck,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 394.635,
+      "end": 396.745,
+      "label": "he's going to be released into the wild...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.745,
+      "end": 398.295,
+      "label": "MONKEYS HOWL LOUDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 398.295,
+      "end": 401.105,
+      "label": "..doing exactly what those wild howler monkeys are doing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.985,
+      "end": 405.085,
+      "label": "HOWLER MONKEY HOWLS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 405.085,
+      "end": 408.275,
+      "label": "'This wild troop lives in the jungle around the centre",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.275,
+      "end": 408.315,
+      "label": "'and their calls keep rival troops",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.315,
+      "end": 411.845,
+      "label": "off their patch.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 413.905,
+      "end": 415.445,
+      "label": "I can see one over there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 415.445,
+      "end": 417.845,
+      "label": "HOWLER MONKEYS HOWL LOUDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 417.845,
+      "end": 421.545,
+      "label": "It's really funny that really loud noise",
+      "tier": "subtitle"
+    },
+    {
+      "start": 421.545,
+      "end": 424.305,
+      "label": "comes from such a small monkey,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 424.305,
+      "end": 426.655,
+      "label": "but the key to the way they make that sound...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 426.655,
+      "end": 429.885,
+      "label": "HOWLER MONKEYS HOWL LOUDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 429.885,
+      "end": 432.705,
+      "label": "..comes from a very special bone in their voice box",
+      "tier": "subtitle"
+    },
+    {
+      "start": 432.705,
+      "end": 435.795,
+      "label": "and that allows them to make a really deep sounding howl,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 435.795,
+      "end": 438.985,
+      "label": "but also one that resonates at really low frequency,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 438.985,
+      "end": 442.265,
+      "label": "so it travels really long distances, up to three miles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 444.135,
+      "end": 445.925,
+      "label": "HOWLER MONKEY HOWLS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.925,
+      "end": 448.455,
+      "label": "'If Santino is going to survive when he's released,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 448.455,
+      "end": 451.455,
+      "label": "'he must become part of a troop like this one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 451.455,
+      "end": 455.583,
+      "label": "'These tight-knit families offer knowledge and protection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 455.583,
+      "end": 458.023,
+      "label": "'But first, orphan and hand-raised,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 458.023,
+      "end": 461.863,
+      "label": "'Santino needs to learn how to interact with other monkeys.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 463.973,
+      "end": 465.613,
+      "label": "Check out Maky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 465.613,
+      "end": 467.353,
+      "label": "Hola, Maky?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 467.353,
+      "end": 470.063,
+      "label": "Dexter hopes this pair of rescued adults",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.063,
+      "end": 472.273,
+      "label": "could be a gentle introduction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.273,
+      "end": 477.003,
+      "label": "The reason why they're so good with babies is Maky's totally blind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.003,
+      "end": 478.363,
+      "label": "He's very gentle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 478.363,
+      "end": 481.413,
+      "label": "His attitude or behaviour or personality",
+      "tier": "subtitle"
+    },
+    {
+      "start": 481.413,
+      "end": 484.223,
+      "label": "mainly is being very gentle with the babies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.223,
+      "end": 487.413,
+      "label": "And Leggings, she's really good with babies because she was a mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.413,
+      "end": 490.643,
+      "label": "She's a completely wild monkey that came here to the centre",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.643,
+      "end": 492.243,
+      "label": "about almost a year ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 492.243,
+      "end": 495.053,
+      "label": "And then one of the trees that they jump on, a branch,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 495.053,
+      "end": 496.643,
+      "label": "it break down and she fall down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.643,
+      "end": 499.883,
+      "label": "Leggings had her leg broken in three pieces.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.883,
+      "end": 502.973,
+      "label": "We managed to be able to do a surgery for her,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 502.973,
+      "end": 505.693,
+      "label": "but it got infected, so we had to amputate her leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.293,
+      "end": 509.633,
+      "label": "At the moment that she fall, she had a baby with her,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 509.633,
+      "end": 513.053,
+      "label": "the baby got all the impact when it fall and the baby died.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 517.743,
+      "end": 521.683,
+      "label": "The pair can't survive on their own, but they play an important role",
+      "tier": "subtitle"
+    },
+    {
+      "start": 521.683,
+      "end": 526.223,
+      "label": "helping babies like Santino on their journey back to the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.123,
+      "end": 534.663,
+      "label": "This is the first time Santino will have met fully-grown howler monkeys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.663,
+      "end": 539.403,
+      "label": "Adults are territorial and there is a risk they may not accept him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 542.263,
+      "end": 544.603,
+      "label": "MONKEYS COO",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.603,
+      "end": 547.463,
+      "label": "See, that little noise right there, that was interaction noise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 547.463,
+      "end": 547.503,
+      "label": "That was talking to each other,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 547.503,
+      "end": 549.853,
+      "label": "saying hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.933,
+      "end": 555.293,
+      "label": "Maky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 556.983,
+      "end": 561.013,
+      "label": "If Maky would be more territorial or didn't like Santino,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 561.013,
+      "end": 563.683,
+      "label": "he would be pushing him away or attacking him,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.683,
+      "end": 566.773,
+      "label": "which mean he would be biting him most of the times.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 566.773,
+      "end": 569.873,
+      "label": "But Santino has to learn that in a troop,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 569.873,
+      "end": 573.523,
+      "label": "he needs to know his place and wait his turn,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.523,
+      "end": 576.433,
+      "label": "especially when it comes to food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 579.103,
+      "end": 581.403,
+      "label": "SANTINO COOS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.403,
+      "end": 583.933,
+      "label": "You see that little move right there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 585.243,
+      "end": 587.733,
+      "label": "Maky is the alpha male right now inside here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 587.733,
+      "end": 590.593,
+      "label": "So, the little baby has to know how to approach his food as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 590.593,
+      "end": 593.403,
+      "label": "He has to know when to approach him and when he finished eating,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 593.403,
+      "end": 595.513,
+      "label": "they can go and eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.513,
+      "end": 599.733,
+      "label": "Santino doesn't want to get on the wrong side of alpha male Maky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 599.733,
+      "end": 603.203,
+      "label": "HE CALLS OUT TO MONKEY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.203,
+      "end": 605.173,
+      "label": "Aqui. Subete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 605.173,
+      "end": 609.153,
+      "label": "Primates have complex relationships and like us,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 609.153,
+      "end": 610.893,
+      "label": "they make bitter enemies...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.893,
+      "end": 613.093,
+      "label": "MONKEYS COO",
+      "tier": "subtitle"
+    },
+    {
+      "start": 615.063,
+      "end": 617.593,
+      "label": "..but also form friendships.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.593,
+      "end": 619.983,
+      "label": "It's a happy noise. MONKEYS COO",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.953,
+      "end": 624.813,
+      "label": "Maky is welcoming Santino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.813,
+      "end": 627.203,
+      "label": "This is the first time that they've been together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 627.203,
+      "end": 631.703,
+      "label": "first time that they have had so much contact with each other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 631.703,
+      "end": 634.613,
+      "label": "Santino, he needs to learn how to interact with other monkeys",
+      "tier": "subtitle"
+    },
+    {
+      "start": 634.613,
+      "end": 636.533,
+      "label": "to learn different little noises,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 636.533,
+      "end": 639.153,
+      "label": "to get accepted by other monkeys in the wild,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 639.153,
+      "end": 643.043,
+      "label": "and just start a wild life in the best and safest way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 644.173,
+      "end": 649.563,
+      "label": "Santino's first contact with adult howlers has been a success.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 649.563,
+      "end": 653.223,
+      "label": "Look at him, hanging around, looking happy today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 653.223,
+      "end": 656.973,
+      "label": "They've given Santino the confidence to move to the next challenge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.983,
+      "end": 660.913,
+      "label": "Santini.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.913,
+      "end": 664.373,
+      "label": "Dexter's going to introduce him to the centre's big troop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 664.373,
+      "end": 668.223,
+      "label": "They're an unconventional mix of different species,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 668.223,
+      "end": 672.633,
+      "label": "all rescued, but they're much wilder than Maky and Leggings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 672.633,
+      "end": 675.253,
+      "label": "They're very big and powerful, they're teenagers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 675.253,
+      "end": 676.703,
+      "label": "so they play very rough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.303,
+      "end": 681.633,
+      "label": "These monkeys will teach Santino how to be a part",
+      "tier": "subtitle"
+    },
+    {
+      "start": 681.633,
+      "end": 684.583,
+      "label": "of a fully functioning troop,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 684.583,
+      "end": 686.363,
+      "label": "but as the youngest and smallest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 686.363,
+      "end": 690.063,
+      "label": "Dexter's not sure if Santino will be able to hold his own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 694.523,
+      "end": 698.833,
+      "label": "Over 7,500 miles to the east, I'm in Africa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 703.563,
+      "end": 704.693,
+      "label": "The southern tip",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.693,
+      "end": 706.193,
+      "label": "of this vast continent",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.193,
+      "end": 708.533,
+      "label": "is home to dramatic scenery,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 708.533,
+      "end": 712.613,
+      "label": "populated by the planet's most recognisable beasts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 712.613,
+      "end": 716.033,
+      "label": "But as humans encroach into these wild spaces,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.033,
+      "end": 720.633,
+      "label": "some of these animals are being pushed to the edge of existence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 722.603,
+      "end": 726.163,
+      "label": "Now I'm in South Africa to meet the world's fastest land animal",
+      "tier": "subtitle"
+    },
+    {
+      "start": 726.163,
+      "end": 728.183,
+      "label": "and the people that are working hard",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.183,
+      "end": 731.083,
+      "label": "to ensure its future is filled with hope.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 732.963,
+      "end": 736.573,
+      "label": "'Cheetahs are the most endangered big cat in all of Africa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.323,
+      "end": 744.163,
+      "label": "'I've come to Hoedspruit Endangered Species Centre or HESC'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.163,
+      "end": 745.903,
+      "label": "'to meet Christo Schreiber.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.103,
+      "end": 750.633,
+      "label": "He's passionate about saving cheetahs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 750.633,
+      "end": 754.803,
+      "label": "and runs a project breeding them for reintroduction to the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.713,
+      "end": 761.743,
+      "label": "Cheetahs, in general, are quite a fragile species.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.743,
+      "end": 764.693,
+      "label": "If cheetahs were one day to be wiped off the face of the earth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.693,
+      "end": 767.233,
+      "label": "that would be the greatest shame it could ever be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 768.733,
+      "end": 772.153,
+      "label": "And that's why it's our goal to make sure it doesn't happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 773.323,
+      "end": 774.353,
+      "label": "Wow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 778.013,
+      "end": 781.053,
+      "label": "Look at that, getting chased by cheetahs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 782.233,
+      "end": 783.823,
+      "label": "Come on, keep up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 785.703,
+      "end": 787.853,
+      "label": "'In this 40 hectare park,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.853,
+      "end": 791.043,
+      "label": "'Christo cares for 78 cheetahs.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 792.073,
+      "end": 793.243,
+      "label": "Kom, Mick, kom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.243,
+      "end": 795.873,
+      "label": "'Many of the older cheetahs were hand-raised,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 795.873,
+      "end": 799.953,
+      "label": "'so they're used to human contact, but now the experts here believe",
+      "tier": "subtitle"
+    },
+    {
+      "start": 799.953,
+      "end": 803.093,
+      "label": "'it's better to leave the babies with their mums.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 804.633,
+      "end": 807.213,
+      "label": "The cubs are just a bit hesitant, because they're not too used",
+      "tier": "subtitle"
+    },
+    {
+      "start": 807.213,
+      "end": 809.183,
+      "label": "to people, because they're parent-raised,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 809.183,
+      "end": 812.373,
+      "label": "so it's going to take them some while just to get comfortable. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 819.593,
+      "end": 821.373,
+      "label": "So, how old are these guys?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.373,
+      "end": 823.433,
+      "label": "These ones are about two months old now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.433,
+      "end": 826.013,
+      "label": "They're quite nervous, aren't they? They're nervous of us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 826.053,
+      "end": 828.263,
+      "label": "So, that's that natural instinct, once again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 828.263,
+      "end": 832.533,
+      "label": "anything that's strange is a threat at this young age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 832.533,
+      "end": 836.283,
+      "label": "'Cubs are vulnerable to predators like lions and hyenas,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 836.283,
+      "end": 840.823,
+      "label": "'From the moment they're born, it's a fight for survival.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 840.823,
+      "end": 843.823,
+      "label": "Even when they call their mother, it sounds like a bird chirping",
+      "tier": "subtitle"
+    },
+    {
+      "start": 843.823,
+      "end": 848.233,
+      "label": "and it's just to avoid any attention drawn to them by bigger predators.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 848.233,
+      "end": 850.343,
+      "label": "So that it doesn't sound like a baby cub, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.343,
+      "end": 852.973,
+      "label": "'It's not just the way they communicate that keeps them safe.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 852.973,
+      "end": 855.733,
+      "label": "CUBS TWEET",
+      "tier": "subtitle"
+    },
+    {
+      "start": 855.733,
+      "end": 858.223,
+      "label": "So, that silver hair they've got on their back,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 858.223,
+      "end": 859.813,
+      "label": "that will fall off eventually.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.813,
+      "end": 863.093,
+      "label": "Now, the theory behind that is to mimic a honey badger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 863.093,
+      "end": 864.503,
+      "label": "Oh, really?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 864.503,
+      "end": 867.223,
+      "label": "Because most predators and animals are afraid of honey badgers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 867.223,
+      "end": 869.943,
+      "label": "just because they're so tough, so if they run in the grass,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 869.943,
+      "end": 872.373,
+      "label": "you'll just see that white patch on their back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 872.373,
+      "end": 874.763,
+      "label": "and in theory that would mimic a honey badger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.033,
+      "end": 878.423,
+      "label": "Honey badgers are no bigger than a small dog",
+      "tier": "subtitle"
+    },
+    {
+      "start": 878.423,
+      "end": 883.443,
+      "label": "but make it into the record books as the world's most fearless animal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 883.443,
+      "end": 886.533,
+      "label": "Even lions have been known to give them a wide berth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.893,
+      "end": 890.663,
+      "label": "I love the fact that that adaptation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 890.663,
+      "end": 895.343,
+      "label": "that makes them look so cute to us, actually makes them look really hard",
+      "tier": "subtitle"
+    },
+    {
+      "start": 895.343,
+      "end": 898.163,
+      "label": "and dangerous to other animals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.163,
+      "end": 900.643,
+      "label": "And everything's got a purpose. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.733,
+      "end": 907.253,
+      "label": "But no adaptation can save cheetahs from their biggest threat...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.283,
+      "end": 909.313,
+      "label": "..humans.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 914.143,
+      "end": 917.943,
+      "label": "At the end of the last century, there were 100,000 cheetahs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.923,
+      "end": 921.453,
+      "label": "They thrived on the African plains,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 921.453,
+      "end": 924.923,
+      "label": "but as wild grassland has been turned into farmland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 924.923,
+      "end": 928.913,
+      "label": "all of Africa's predators have been squeezed into smaller spaces",
+      "tier": "subtitle"
+    },
+    {
+      "start": 928.913,
+      "end": 931.913,
+      "label": "and become easy targets for poachers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 933.783,
+      "end": 938.003,
+      "label": "Cheetahs also can't compete with larger hunters like lions and hyenas",
+      "tier": "subtitle"
+    },
+    {
+      "start": 938.003,
+      "end": 942.173,
+      "label": "for food, so their numbers have crashed by 90%.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 943.353,
+      "end": 947.143,
+      "label": "Most cubs never make it to their second birthday.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.143,
+      "end": 950.663,
+      "label": "It's why this breeding project is so important.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 955.163,
+      "end": 958.262,
+      "label": "SHE WHISPERS: Oh, there she is. Wow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 959.392,
+      "end": 963.512,
+      "label": "I've come to meet Shelley, Christo's biggest hope for the future -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.512,
+      "end": 967.542,
+      "label": "a female cheetah who could soon be released back to the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 970.262,
+      "end": 972.322,
+      "label": "So, this is Shelley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.322,
+      "end": 975.322,
+      "label": "Wow! She's so beautiful!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 975.322,
+      "end": 977.952,
+      "label": "How old is she? She's now three years old.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 977.952,
+      "end": 981.282,
+      "label": "Three years old? So, in cheetah years that's what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 981.282,
+      "end": 984.932,
+      "label": "Well, she's on the borderline of fully mature and still teenager.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 984.932,
+      "end": 988.262,
+      "label": "OK, she's a sort of young adolescent. Young adolescent, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 988.262,
+      "end": 989.812,
+      "label": "SHE PURRS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 989.812,
+      "end": 993.612,
+      "label": "'Shelley was hand-raised after being rejected by her mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 993.612,
+      "end": 997.082,
+      "label": "'Her bond with Christo is very strong.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.082,
+      "end": 1000.222,
+      "label": "She's a lot more placid than I thought she'd be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1000.222,
+      "end": 1002.562,
+      "label": "I didn't think I'd be able to get this close to her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.562,
+      "end": 1004.482,
+      "label": "At the end of the day, it's still a wild animal",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1004.482,
+      "end": 1006.452,
+      "label": "and even though you can take them from the wild,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.452,
+      "end": 1008.422,
+      "label": "you'll never be able to take the wild from them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1008.422,
+      "end": 1009.872,
+      "label": "I think people sometimes forget",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.872,
+      "end": 1012.592,
+      "label": "that you still need to respect that wildness in them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1012.592,
+      "end": 1015.692,
+      "label": "And what are your hopes for Shelley? Well, for Shelley,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1015.692,
+      "end": 1020.192,
+      "label": "my hopes would be that she returns back to the wild where she belongs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1020.192,
+      "end": 1022.012,
+      "label": "'But before Shelley can be released,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1022.012,
+      "end": 1025.672,
+      "label": "'she has one very important skill to master...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1025.672,
+      "end": 1026.752,
+      "label": "'hunting.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1028.112,
+      "end": 1031.392,
+      "label": "Seeing Shelley so relaxed like this around me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.392,
+      "end": 1034.722,
+      "label": "it's easy to forget that she's got wild instincts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1034.722,
+      "end": 1038.142,
+      "label": "But Christo assures me she definitely has",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.142,
+      "end": 1041.982,
+      "label": "and he's got quite a fun way to demonstrate that behaviour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1044.702,
+      "end": 1046.862,
+      "label": "So, what have you got in there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1046.862,
+      "end": 1049.022,
+      "label": "A few footballs for Shelley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.022,
+      "end": 1050.422,
+      "label": "A-ha.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1050.462,
+      "end": 1052.672,
+      "label": "She likes a game of football, does she? She does.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1052.672,
+      "end": 1054.452,
+      "label": "I'm guessing that it's not a very long game.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1054.452,
+      "end": 1057.172,
+      "label": "No, the ball doesn't last that long. SHE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.172,
+      "end": 1059.472,
+      "label": "As soon as she sees us fiddling around here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1059.472,
+      "end": 1061.722,
+      "label": "she'll come and investigate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1061.722,
+      "end": 1064.862,
+      "label": "She looks like she couldn't be more relaxed, so let's see whether...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1066.922,
+      "end": 1068.472,
+      "label": "..she fancies a game of football.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1070.632,
+      "end": 1073.772,
+      "label": "Oh, she's up, straightaway. Oh, my word!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.972,
+      "end": 1083.192,
+      "label": "'Play in predators is an important way to develop hunting skills.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.782,
+      "end": 1086.572,
+      "label": "She's definitely interested in it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1086.572,
+      "end": 1088.492,
+      "label": "Trying to figure out why it's not moving.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.492,
+      "end": 1091.582,
+      "label": "She sort of whacked it, got it down as if it was her prey",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.582,
+      "end": 1096.042,
+      "label": "and now she's trying to work out how to suffocate it. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1096.042,
+      "end": 1097.632,
+      "label": "Can't seem to find a neck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.112,
+      "end": 1102.792,
+      "label": "Looks like fun, doesn't it, throwing a football to a cheetah,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1102.792,
+      "end": 1104.432,
+      "label": "but why is this important?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.472,
+      "end": 1106.402,
+      "label": "Well, you can see as the ball was running down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.402,
+      "end": 1108.362,
+      "label": "she immediately started swiping at it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1110.192,
+      "end": 1113.852,
+      "label": "Cheetahs have a unique hunting strategy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1113.852,
+      "end": 1117.652,
+      "label": "To avoid competition with the other big cats that stalk at night,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1117.652,
+      "end": 1121.262,
+      "label": "they hunt almost exclusively during the day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1121.262,
+      "end": 1125.662,
+      "label": "Their prey can see them coming, so it's a flat-out race,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1125.662,
+      "end": 1128.332,
+      "label": "only the fastest will survive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.602,
+      "end": 1131.662,
+      "label": "She instinctively knows if she wants to grab it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.662,
+      "end": 1134.662,
+      "label": "she needs to use her dewclaw to... Right. ..get hold of it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.832,
+      "end": 1138.692,
+      "label": "The dewclaw is a cheetahs secret weapon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.812,
+      "end": 1141.412,
+      "label": "They don't have brute strength,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1141.412,
+      "end": 1146.342,
+      "label": "so they snag running prey to execute a perfectly-timed trip.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1149.292,
+      "end": 1152.052,
+      "label": "So, that's her tool, tool of the trade.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1152.052,
+      "end": 1155.432,
+      "label": "And then she goes in, locks them down and goes for the jugular.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1155.432,
+      "end": 1157.452,
+      "label": "Goes for the jugular, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1157.452,
+      "end": 1158.432,
+      "label": "Ooh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1159.652,
+      "end": 1162.562,
+      "label": "'In the wild, it takes a young cheetah over a year",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1162.562,
+      "end": 1165.792,
+      "label": "'watching their mum to master the timing and precision",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1165.792,
+      "end": 1167.902,
+      "label": "'of a high-speed hunt.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1167.902,
+      "end": 1171.422,
+      "label": "So, you can see that Shelley's got all the right instincts,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1171.422,
+      "end": 1174.132,
+      "label": "but she's going to need to hunt more than just footballs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1174.132,
+      "end": 1176.242,
+      "label": "if she's going to survive in the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1177.652,
+      "end": 1179.902,
+      "label": "To hone Shelley's hunting skills,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1179.902,
+      "end": 1185.102,
+      "label": "Christo is designing a challenge to test her speed and acceleration.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1185.102,
+      "end": 1187.782,
+      "label": "It will be the most important indication yet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.782,
+      "end": 1190.492,
+      "label": "of whether she's on course to be released.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1196.122,
+      "end": 1201.142,
+      "label": "Costa Rica is in the tropics and the wet season is just starting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1216.842,
+      "end": 1221.012,
+      "label": "But rain or shine, work at the centre must continue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1224.532,
+      "end": 1228.652,
+      "label": "With all this rain, Santino has started feeling under the weather.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.502,
+      "end": 1234.142,
+      "label": "We think he have a cold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1235.872,
+      "end": 1238.592,
+      "label": "In some ways, it's really good for him to start exploring",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1238.592,
+      "end": 1240.232,
+      "label": "and getting a little bit wet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1240.232,
+      "end": 1242.622,
+      "label": "In the jungle, it's going to rain on him all the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.622,
+      "end": 1246.942,
+      "label": "They don't really like the rain, known of the howler monkeys,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1246.942,
+      "end": 1251.442,
+      "label": "they don't like the rain, they just try to hide as much as they can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.442,
+      "end": 1252.982,
+      "label": "SANTINO MURMURS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1255.942,
+      "end": 1259.082,
+      "label": "Even a common cold in a monkey as young as Santino,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1259.082,
+      "end": 1262.732,
+      "label": "who may have a weak immune system, could turn serious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.812,
+      "end": 1270.422,
+      "label": "Dexter is taking Santino for a checkup with the centre's vet,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1270.422,
+      "end": 1271.922,
+      "label": "Fernando Alegre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.002,
+      "end": 1274.552,
+      "label": "SANTINO SNEEZES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1276.562,
+      "end": 1280.082,
+      "label": "I will try to listen to his lungs. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1280.082,
+      "end": 1283.362,
+      "label": "I hope he will be calm with you and he will not notice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1285.472,
+      "end": 1286.642,
+      "label": "Santini.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1288.802,
+      "end": 1293.162,
+      "label": "Like most youngsters, Santino doesn't like visiting the doctor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1293.162,
+      "end": 1295.452,
+      "label": "SANTINO CHATTERS SOFTLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1295.452,
+      "end": 1298.362,
+      "label": "SANTINO CHATTERS ANIMATEDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1300.002,
+      "end": 1304.642,
+      "label": "Right now a little bit scared, a little bit nervous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.642,
+      "end": 1306.802,
+      "label": "So just trying to calm him down a bit now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1306.802,
+      "end": 1309.142,
+      "label": "Me, in particular, that I always go with injections,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1309.142,
+      "end": 1310.832,
+      "label": "so they all hate me, the babies!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1310.832,
+      "end": 1313.362,
+      "label": "In nature, it's different, but...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1313.362,
+      "end": 1315.942,
+      "label": "It's important Santino takes his medicine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.052,
+      "end": 1320.772,
+      "label": "That's it. You know he hates us, he hates that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.772,
+      "end": 1322.832,
+      "label": "HE CHATTERS ANXIOUSLY I know that you don't like it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1322.832,
+      "end": 1324.432,
+      "label": "IN SPANISH:",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1326.072,
+      "end": 1328.132,
+      "label": "This medicine was like a syrup for the lungs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.132,
+      "end": 1329.682,
+      "label": "and the coughing, to improve it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.852,
+      "end": 1333.522,
+      "label": "It's OK. He's not even in pain or anything,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1333.522,
+      "end": 1336.242,
+      "label": "he's just complaining about whatever we do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1336.242,
+      "end": 1337.692,
+      "label": "In addition to cough medicine...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1337.692,
+      "end": 1341.352,
+      "label": "HE CHATTERS ..Fernando has prescribed rest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1348.992,
+      "end": 1352.362,
+      "label": "While Santino takes some quiet time to recover,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1352.362,
+      "end": 1354.992,
+      "label": "'I'm taking the opportunity to meet the troop",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1354.992,
+      "end": 1357.242,
+      "label": "'that could soon be his new family.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1358.412,
+      "end": 1361.372,
+      "label": "I've heard, however, that things can get a little bit hectic",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.372,
+      "end": 1364.552,
+      "label": "inside this enclosure, so I'm going in with some treats",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.552,
+      "end": 1367.322,
+      "label": "to try and keep them happy and occupied.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.742,
+      "end": 1373.832,
+      "label": "'Dexter's been preparing some natural snacks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1373.832,
+      "end": 1376.842,
+      "label": "'not only to feed the monkeys but also to develop",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.842,
+      "end": 1379.692,
+      "label": "'problem-solving skills for their return to the wild.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1379.692,
+      "end": 1381.522,
+      "label": "Now, we're going to tie this up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1381.522,
+      "end": 1383.682,
+      "label": "So, what we're going to try to do is make this big box",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1383.682,
+      "end": 1385.182,
+      "label": "of a lot of candy, pretty much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1385.182,
+      "end": 1388.552,
+      "label": "So, it will make their imagination go further.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1388.552,
+      "end": 1390.572,
+      "label": "'We've sealed the treats in a box,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1390.572,
+      "end": 1393.662,
+      "label": "'so the monkeys first challenge will be breaking in.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1393.662,
+      "end": 1394.882,
+      "label": "Let's go meet the monkeys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1401.022,
+      "end": 1402.812,
+      "label": "Welcome to the monkey home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1402.812,
+      "end": 1405.812,
+      "label": "This is where all the craziness happens, right here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1412.182,
+      "end": 1415.792,
+      "label": "Hello! I've got myself a little friend already.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1415.792,
+      "end": 1417.812,
+      "label": "'All of the rescued monkeys in this troop",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1417.812,
+      "end": 1420.622,
+      "label": "'are recovering from a traumatic start in life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.652,
+      "end": 1424.932,
+      "label": "'In the wild, different species wouldn't normally mix",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1424.932,
+      "end": 1429.532,
+      "label": "'but here they pull together to form a troop similar to any other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1431.312,
+      "end": 1433.892,
+      "label": "'They're so inquisitive...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.892,
+      "end": 1435.482,
+      "label": "'and really social.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.932,
+      "end": 1436.972,
+      "label": "'And they're soon working together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.972,
+      "end": 1440.072,
+      "label": "to get the treats.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.622,
+      "end": 1447.622,
+      "label": "It's exactly what you might expect to see, you know, out in the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1447.622,
+      "end": 1450.112,
+      "label": "They've got to forage for food,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1450.112,
+      "end": 1452.872,
+      "label": "they've got to know their place with the other monkeys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1452.872,
+      "end": 1456.062,
+      "label": "Again, like learning different social dynamics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1456.062,
+      "end": 1459.342,
+      "label": "'Santino's biggest challenge will be finding his place",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1459.342,
+      "end": 1461.452,
+      "label": "'in the complicated hierarchy.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.452,
+      "end": 1464.592,
+      "label": "Now, one of the spider monkeys has found one of our stuffed bananas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1464.592,
+      "end": 1466.282,
+      "label": "This is Nerea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.282,
+      "end": 1468.862,
+      "label": "Nerea is the biggest spider monkey we have here in the centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.862,
+      "end": 1470.872,
+      "label": "Pretty much full grown right now, as you can see",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1470.872,
+      "end": 1473.972,
+      "label": "and a really, really clever monkey and very smart as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1473.972,
+      "end": 1476.642,
+      "label": "'Nerea is the troop's alpha monkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1476.642,
+      "end": 1481.002,
+      "label": "'In the wild, an alpha protects and rules over the others.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1481.002,
+      "end": 1484.092,
+      "label": "'In many species, it's the strongest male",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1484.092,
+      "end": 1489.112,
+      "label": "'but in this unusual troop, female Nerea has taken on the role.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1489.112,
+      "end": 1491.502,
+      "label": "There's no other big monkeys, no alpha males around here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1491.502,
+      "end": 1494.832,
+      "label": "that control her, so she's the one that makes sure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1494.832,
+      "end": 1496.842,
+      "label": "she gets the first share.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1497.922,
+      "end": 1501.582,
+      "label": "'Next in the hierarchy are the white-faced capuchins.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1501.582,
+      "end": 1504.622,
+      "label": "'They have one of the largest brains relative to their size",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1504.622,
+      "end": 1505.892,
+      "label": "'of any monkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.892,
+      "end": 1509.502,
+      "label": "'In the wild, they use their intelligence to hunt insects",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1509.502,
+      "end": 1511.002,
+      "label": "'and even small mammals.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1511.002,
+      "end": 1512.452,
+      "label": "Hey!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1512.452,
+      "end": 1515.412,
+      "label": "Ah! Don't put your fingers in my mouth! No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.412,
+      "end": 1518.742,
+      "label": "'At the bottom of the pecking order are the howler monkeys,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1518.742,
+      "end": 1520.752,
+      "label": "'like Santino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1520.752,
+      "end": 1524.132,
+      "label": "'These gentle leaf-eaters have a low-energy diet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1524.132,
+      "end": 1526.522,
+      "label": "'and live life at a slower pace.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.162,
+      "end": 1530.882,
+      "label": "'But they could be Santino's greatest allies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1533.692,
+      "end": 1537.722,
+      "label": "'Whatever the species, it's important to keep them stimulated",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1537.722,
+      "end": 1540.302,
+      "label": "'and we have a special treat in store.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1550.422,
+      "end": 1553.572,
+      "label": "You know, it's this curiosity that makes monkeys so intelligent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.572,
+      "end": 1555.822,
+      "label": "They always want to find out what's going on",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.822,
+      "end": 1557.182,
+      "label": "and that allows them to learn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1574.332,
+      "end": 1576.772,
+      "label": "Aww! Look at that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.102,
+      "end": 1582.442,
+      "label": "They're so curious, just like children.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1595.391,
+      "end": 1597.361,
+      "label": "There you go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1598.721,
+      "end": 1600.171,
+      "label": "HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.171,
+      "end": 1604.481,
+      "label": "This is a really inquisitive and boisterous troop",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1604.481,
+      "end": 1606.641,
+      "label": "and they are going to be Santino's new family.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1606.641,
+      "end": 1609.031,
+      "label": "And just like any family, they're going to have their ups,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1609.031,
+      "end": 1610.481,
+      "label": "they're going to have their downs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.481,
+      "end": 1612.921,
+      "label": "but ultimately, they look out for each other",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1612.921,
+      "end": 1615.311,
+      "label": "and that's exactly what they're going to do for Santino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.721,
+      "end": 1620.001,
+      "label": "Little Santino will need to be feeling 100%",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1620.001,
+      "end": 1622.761,
+      "label": "before he can hold his own in the troop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1622.761,
+      "end": 1625.481,
+      "label": "But thankfully, he's in the right place",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1625.481,
+      "end": 1628.341,
+      "label": "being given incredible specialist care.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.341,
+      "end": 1630.731,
+      "label": "In a few days, he should be strong again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1633.121,
+      "end": 1637.251,
+      "label": "Almost every day, animals in need of help arrive at the centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1641.521,
+      "end": 1645.451,
+      "label": "This morning, a very unexpected patient has been brought in",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.451,
+      "end": 1646.531,
+      "label": "by the coastguard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.411,
+      "end": 1651.971,
+      "label": "This is a green sea turtle, a male, that just came in -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1651.971,
+      "end": 1654.921,
+      "label": "harpooned by some hunters.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1656.331,
+      "end": 1659.751,
+      "label": "This is the first time a green turtle has ever arrived",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1659.751,
+      "end": 1660.781,
+      "label": "at the centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1664.671,
+      "end": 1668.801,
+      "label": "But by chance, Fernando's an expert in caring for them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1668.801,
+      "end": 1671.561,
+      "label": "For many years before coming here, it was my former job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1671.561,
+      "end": 1674.191,
+      "label": "I've been working with sea turtles many years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1676.111,
+      "end": 1678.881,
+      "label": "Green turtles are hunted for their meat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1678.881,
+      "end": 1681.881,
+      "label": "and this one was tied up in the boot of a poacher's car.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1684.601,
+      "end": 1688.581,
+      "label": "They did these knots on the flippers not to allow the movement.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1689.711,
+      "end": 1692.241,
+      "label": "They want them alive for a while until they kill them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1692.241,
+      "end": 1696.971,
+      "label": "Fortunately, the police and the coastguards got them in time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1696.971,
+      "end": 1698.051,
+      "label": "and brought here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1699.321,
+      "end": 1702.691,
+      "label": "But it's suffered a potentially fatal injury from a harpoon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1703.861,
+      "end": 1706.961,
+      "label": "The wound is pretty deep in this direction",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1706.961,
+      "end": 1710.151,
+      "label": "and the lungs, they are over the animal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1710.151,
+      "end": 1713.051,
+      "label": "Now, I am waiting a minute for him to breathe",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1713.051,
+      "end": 1716.571,
+      "label": "and see if there could be perforation through the lungs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1717.691,
+      "end": 1720.461,
+      "label": "Feel him very, very weak...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1720.461,
+      "end": 1722.471,
+      "label": "very weak.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1722.471,
+      "end": 1727.071,
+      "label": "For now, the turtle must stay at the centre in a makeshift pool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1727.071,
+      "end": 1731.051,
+      "label": "Harpoon wounds need to be sealed to keep out dirt and water",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1731.051,
+      "end": 1732.691,
+      "label": "that could cause infection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1734.241,
+      "end": 1737.101,
+      "label": "We have to do what we can with the materials we have here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1737.101,
+      "end": 1741.041,
+      "label": "It's not possible to get anything you wish",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1741.041,
+      "end": 1743.191,
+      "label": "and this product is perfect for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1743.191,
+      "end": 1746.051,
+      "label": "A temporary solution is bathroom sealant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1746.051,
+      "end": 1748.821,
+      "label": "Basically, we are improvising.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1748.821,
+      "end": 1752.521,
+      "label": "Once we've finished sealing that, you see how he floats,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1752.521,
+      "end": 1756.841,
+      "label": "try to guess if the lungs are more or less affected",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1756.841,
+      "end": 1760.961,
+      "label": "and we will see if maybe we are able to release him in the sea or not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1760.961,
+      "end": 1764.661,
+      "label": "We have to keep him until he will be much more healthy inside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1765.931,
+      "end": 1769.771,
+      "label": "Fernando will keep this turtle under close observation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1769.771,
+      "end": 1773.571,
+      "label": "It's an experimental procedure but if the seal holds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1773.571,
+      "end": 1773.611,
+      "label": "there's a good chance the turtle can",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1773.611,
+      "end": 1776.431,
+      "label": "be released.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1778.121,
+      "end": 1780.601,
+      "label": "The next few days will be critical.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1791.951,
+      "end": 1795.091,
+      "label": "'In South Africa, I'm en route to see Shelley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1795.091,
+      "end": 1798.741,
+      "label": "'Today, Christo is going to put her through her paces.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1800.011,
+      "end": 1802.401,
+      "label": "Of all of the cheetahs here at HESC,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1802.401,
+      "end": 1805.921,
+      "label": "Christo tells me that Shelley is actually the fastest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1805.921,
+      "end": 1809.711,
+      "label": "but if she's going to be a wild cheetah one day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1809.711,
+      "end": 1812.431,
+      "label": "she needs to still hone those hunting skills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1812.431,
+      "end": 1814.641,
+      "label": "and that's what we're off to do this morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1821.951,
+      "end": 1825.751,
+      "label": "So, what is this strange contraption, Christo?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1825.751,
+      "end": 1829.031,
+      "label": "This is the lure that we use for the cheetahs just to get some exercise",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1829.031,
+      "end": 1833.251,
+      "label": "and just to help them develop their natural hunting skills, basically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1833.251,
+      "end": 1835.871,
+      "label": "This is like a portable cheetah gym? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1835.871,
+      "end": 1837.891,
+      "label": "THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1837.891,
+      "end": 1840.331,
+      "label": "Make sure this thing is bolted down...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1841.591,
+      "end": 1845.011,
+      "label": "..cos if she catches it, the whole thing might fly away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1847.121,
+      "end": 1848.861,
+      "label": "Good?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1848.861,
+      "end": 1853.361,
+      "label": "'This electric lure will test Shelley's speed and acceleration.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1854.711,
+      "end": 1857.531,
+      "label": "And what kind of a speed is she going to reach?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1857.531,
+      "end": 1860.301,
+      "label": "She goes up to about 60, 70kph.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1860.301,
+      "end": 1863.161,
+      "label": "Whoa! That's pretty fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1864.281,
+      "end": 1868.731,
+      "label": "So, this is a really important part of her learning",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1868.731,
+      "end": 1870.051,
+      "label": "how to be a wild cheetah then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1870.051,
+      "end": 1873.561,
+      "label": "In this way, she exercises reaching full speed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1873.561,
+      "end": 1875.301,
+      "label": "sticking close to the prey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1875.301,
+      "end": 1878.061,
+      "label": "So, this is the best way that we can teach her",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1878.061,
+      "end": 1880.311,
+      "label": "how to be as wild as possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1880.311,
+      "end": 1883.971,
+      "label": "'Cheetahs are hard-wired to react to movement.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1883.971,
+      "end": 1887.391,
+      "label": "'As soon as the lure goes, Shelley will give chase.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1887.391,
+      "end": 1889.971,
+      "label": "Right, and then this... Do you want me to test it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1889.971,
+      "end": 1891.471,
+      "label": "You can test it if you want to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1891.471,
+      "end": 1894.521,
+      "label": "Ooh! MOTOR WHIRS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1894.521,
+      "end": 1897.241,
+      "label": "She's never going to go that fast, is she? Slow down. Slow down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1897.241,
+      "end": 1900.751,
+      "label": "In a way, this is just a very elaborate version",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1900.751,
+      "end": 1903.051,
+      "label": "of when you play with your kitten at home... Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1903.051,
+      "end": 1906.051,
+      "label": "..and you drag along something and it goes along like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1906.051,
+      "end": 1909.941,
+      "label": "This is just a sort of... A faster... ..a faster version.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1911.811,
+      "end": 1914.161,
+      "label": "This is the most enrichment that she would be able to get",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1914.161,
+      "end": 1915.891,
+      "label": "in this environment. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1918.521,
+      "end": 1922.971,
+      "label": "It's taken Christo three years of unwavering dedication",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1922.971,
+      "end": 1925.221,
+      "label": "to get Shelley to this point.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1925.221,
+      "end": 1930.101,
+      "label": "Not every cheetah here develops good enough wild skills to be released,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1930.101,
+      "end": 1932.491,
+      "label": "but Christo has high hopes for her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1933.521,
+      "end": 1937.551,
+      "label": "She's the best runner that we've got here at the facility.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1937.551,
+      "end": 1939.191,
+      "label": "Even though she was hand-raised,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1939.191,
+      "end": 1942.661,
+      "label": "she's still got so much wildness left in her",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1942.661,
+      "end": 1946.081,
+      "label": "that you can especially see when it comes to the lure,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1946.081,
+      "end": 1946.121,
+      "label": "when she just immediately focuses in",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1946.121,
+      "end": 1948.381,
+      "label": "on that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1948.381,
+      "end": 1950.491,
+      "label": "and goes into hunting mode almost.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1950.491,
+      "end": 1953.021,
+      "label": "To see that excitement...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1953.021,
+      "end": 1954.801,
+      "label": "She can't wait for that to happen",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1954.801,
+      "end": 1956.861,
+      "label": "and you don't see that with all the cheetahs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1957.991,
+      "end": 1960.571,
+      "label": "A lot rides on how she performs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1967.081,
+      "end": 1969.191,
+      "label": "SHE PURRS That purr that she's making",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.191,
+      "end": 1971.401,
+      "label": "right now, is that pleasure? Is that anticipation?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1971.401,
+      "end": 1974.401,
+      "label": "Yeah, it's the same as your house cat, that contentment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1974.401,
+      "end": 1976.831,
+      "label": "So, we can know that she's relaxed and content and happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1976.831,
+      "end": 1981.191,
+      "label": "Cos she knows she's about to play her favourite game and get a treat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1981.191,
+      "end": 1983.441,
+      "label": "Yeah, she's ready to rock and roll, isn't she?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1984.521,
+      "end": 1986.211,
+      "label": "OK. Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1987.851,
+      "end": 1991.371,
+      "label": "'Cheetahs can accelerate from zero to 60mph",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1991.371,
+      "end": 1993.291,
+      "label": "'in less than three seconds...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1994.461,
+      "end": 1996.201,
+      "label": "She's so fast!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1997.741,
+      "end": 2000.321,
+      "label": "'..rivalling the fastest sports car.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2003.841,
+      "end": 2007.541,
+      "label": "'Propelling Shelley forward are fast-twitch muscle fibres,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2007.541,
+      "end": 2011.521,
+      "label": "'generating four times more explosive power than a human's.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2015.181,
+      "end": 2018.99,
+      "label": "'A flexible spine and long, spindly legs produce a stride",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2018.99,
+      "end": 2023.86,
+      "label": "'of up to 8m, half of which is spent in the air.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2025.88,
+      "end": 2030.61,
+      "label": "Amazing. It is just incredible that they can reach that speed so fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2036.56,
+      "end": 2038.72,
+      "label": "If you would like to give her a reward afterwards,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2038.72,
+      "end": 2041.06,
+      "label": "you can just put it down right... And this is to simulate",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2041.06,
+      "end": 2043.64,
+      "label": "what would happen in the wild cos if she was chasing an animal",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2043.64,
+      "end": 2046.08,
+      "label": "in the wild, she'd get to eat afterwards? Precisely, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2046.08,
+      "end": 2048.85,
+      "label": "There you go. You deserve that, madam.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2052.27,
+      "end": 2056.11,
+      "label": "'But this incredible physical feat takes its toll.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2056.11,
+      "end": 2057.8,
+      "label": "SHELLEY PANTS HEAVILY You can hear",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2057.8,
+      "end": 2061.03,
+      "label": "from that heavy breathing that she's tired.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2061.03,
+      "end": 2064.27,
+      "label": "'Shelley's breathing and heart rate has more than doubled",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2064.27,
+      "end": 2066.43,
+      "label": "'as she tries to recover.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2066.43,
+      "end": 2068.16,
+      "label": "Cheetahs are in danger of overheating,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2068.16,
+      "end": 2069.52,
+      "label": "that's the big problem for them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2069.52,
+      "end": 2074.58,
+      "label": "They can't run at that massive speed for very long distances.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2074.58,
+      "end": 2077.91,
+      "label": "Most of the hunts last less than a minute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2079.27,
+      "end": 2081.43,
+      "label": "'To get the hunt right when it counts,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2081.43,
+      "end": 2085.51,
+      "label": "'Shelley needs to master more than a straight drag race.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2085.51,
+      "end": 2090.52,
+      "label": "To catch a zigzagging antelope, she will have to corner at high speed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2091.74,
+      "end": 2095.63,
+      "label": "And tomorrow, that's exactly what Christo has in store.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2098.12,
+      "end": 2099.57,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2112.18,
+      "end": 2114.01,
+      "label": "At the Jaguar Rescue Center,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2114.01,
+      "end": 2116.91,
+      "label": "Santino hasn't quite got over his cold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2120.29,
+      "end": 2123.01,
+      "label": "And he's not up to hanging out with the big troop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2125.02,
+      "end": 2126.57,
+      "label": "To build his immune system,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2126.57,
+      "end": 2130.51,
+      "label": "Dexter is making sure he's getting a perfectly-balanced diet...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2133.79,
+      "end": 2136.13,
+      "label": "..which needs to include wild food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2136.13,
+      "end": 2137.91,
+      "label": "So, whereabouts are we going, Dexter?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2137.91,
+      "end": 2140.68,
+      "label": "We'll go straight up front. Up that way? Yeah. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2142.37,
+      "end": 2145.88,
+      "label": "'Leaves make up over half a howler monkey's diet,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2145.88,
+      "end": 2150.71,
+      "label": "'so I've joined Dexter to forage in the forest just outside the centre.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2152.45,
+      "end": 2154.56,
+      "label": "I'm going to see if I can help you out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2154.56,
+      "end": 2157.7,
+      "label": "There we go then. This is a gancho. Gancho?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2157.7,
+      "end": 2159.57,
+      "label": "Gancho, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2159.57,
+      "end": 2162.43,
+      "label": "'Dexter has a special tool for collecting leaves",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2162.43,
+      "end": 2165.15,
+      "label": "'only monkeys could normally reach.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2165.15,
+      "end": 2168.06,
+      "label": "So, kind of, either...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2168.06,
+      "end": 2169.89,
+      "label": "Hit it or either hook it and pull it down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2169.89,
+      "end": 2173.5,
+      "label": "Hit it or hook it? OK. Gosh, wow. Then pull it down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2173.5,
+      "end": 2176.35,
+      "label": "'This isn't quite as easy as it looks.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2176.35,
+      "end": 2179.07,
+      "label": "How often do you have to come out looking for...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2180.15,
+      "end": 2183.2,
+      "label": "..for leaves for the monkeys? Every day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2186.15,
+      "end": 2187.56,
+      "label": "Every day, my friend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2200.08,
+      "end": 2201.9,
+      "label": "That's totally easy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2201.9,
+      "end": 2204.29,
+      "label": "Every morning just go out, have a little walk,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2204.29,
+      "end": 2206.59,
+      "label": "go and find some leaves, no problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2208.65,
+      "end": 2211.0,
+      "label": "What we're doing here is really important for Santino",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2211.0,
+      "end": 2215.08,
+      "label": "because howler monkeys will eat over 50 types of leaves out in the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2216.48,
+      "end": 2219.58,
+      "label": "They also supplement that with fruit, as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2219.58,
+      "end": 2221.12,
+      "label": "But... HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2221.12,
+      "end": 2223.19,
+      "label": "..I think the hook's stuck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2223.19,
+      "end": 2224.78,
+      "label": "Dexter!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2224.78,
+      "end": 2226.09,
+      "label": "You've got to push up hard again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2227.26,
+      "end": 2230.5,
+      "label": "'To get all the vitamins and minerals a growing monkey needs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2230.5,
+      "end": 2233.64,
+      "label": "'it's important Santino gets a varied selection.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2235.61,
+      "end": 2237.25,
+      "label": "There you go. Perfect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2239.08,
+      "end": 2241.09,
+      "label": "Right. That's quite a job right there, huh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2241.09,
+      "end": 2242.92,
+      "label": "PATRICK LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2242.92,
+      "end": 2245.22,
+      "label": "Yeah, man. Perfect!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2247.09,
+      "end": 2251.08,
+      "label": "Nice. Very good! Very good! Well, I'll take these.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2251.08,
+      "end": 2254.31,
+      "label": "And I'll take this. You can take the hook, I'm done with that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2258.02,
+      "end": 2259.0,
+      "label": "'Back at the centre,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2259.0,
+      "end": 2262.33,
+      "label": "'Santino is waiting for his lunch in the nursery",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2262.33,
+      "end": 2265.0,
+      "label": "'but convincing a baby monkey to eat his greens",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2265.0,
+      "end": 2267.35,
+      "label": "'takes all of Dexter's experience.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2268.42,
+      "end": 2271.47,
+      "label": "Dexter, other than giving Santino the right kind of leaves,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2271.47,
+      "end": 2274.71,
+      "label": "how else can you encourage him to eat the right type of food?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2274.71,
+      "end": 2278.17,
+      "label": "One of the ways is that we pretend to be eating the same thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2278.17,
+      "end": 2280.24,
+      "label": "Pretend to eat leaves? Exactly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2280.24,
+      "end": 2282.44,
+      "label": "It's a kind of fun way to do it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2282.44,
+      "end": 2284.46,
+      "label": "Santino tries to do the same.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2284.46,
+      "end": 2287.74,
+      "label": "Santino, mmmm!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2287.74,
+      "end": 2290.55,
+      "label": "There you go, you see. There we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2290.55,
+      "end": 2293.27,
+      "label": "Monkey see, monkey do. Exactly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2295.71,
+      "end": 2300.07,
+      "label": "'With his new superfood diet, Santino should be back on schedule",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2300.07,
+      "end": 2303.35,
+      "label": "'to spend time with the big troop in just a day or two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2304.57,
+      "end": 2306.3,
+      "label": "They're also eating their lunch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2307.89,
+      "end": 2311.65,
+      "label": "Howler monkeys can sleep up to 15 hours a day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2315.35,
+      "end": 2319.05,
+      "label": "And all the troop are trying to take a siesta with Encar,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2319.05,
+      "end": 2320.55,
+      "label": "the centre's owner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2328.66,
+      "end": 2331.43,
+      "label": "TELEPHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2331.43,
+      "end": 2332.41,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2333.54,
+      "end": 2335.55,
+      "label": "IN SPANISH:",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2346.43,
+      "end": 2348.82,
+      "label": "We got a call.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2348.82,
+      "end": 2352.34,
+      "label": "A woman say that on the beach...in front of the beach in Playa Grande",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2352.34,
+      "end": 2354.59,
+      "label": "there is a monkey that is not able to climb in the tree",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2354.59,
+      "end": 2357.3,
+      "label": "because one leg looks broken.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2359.18,
+      "end": 2362.32,
+      "label": "With a monkey in trouble, a rescue team heads out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2362.32,
+      "end": 2366.16,
+      "label": "led by Fernando the vet and Dexter. OK, let's go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2373.01,
+      "end": 2376.52,
+      "label": "The monkey's been spotted by locals on the edge of the beach.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2383.65,
+      "end": 2388.9,
+      "label": "It's an adult howler, but it's too high up in the canopy to reach.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2388.9,
+      "end": 2391.43,
+      "label": "Fernando decides to use a tranquillising dart,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2391.43,
+      "end": 2394.06,
+      "label": "so it will fall asleep and drop out of the tree.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2396.78,
+      "end": 2401.42,
+      "label": "We see that the monkey has a broken leg and he cannot move very fast,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2401.42,
+      "end": 2404.56,
+      "label": "so hopefully it will not be very difficult.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2411.78,
+      "end": 2415.34,
+      "label": "But Fernando's confidence doesn't last long.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2415.34,
+      "end": 2419.89,
+      "label": "He may be a monkey expert, but he's not an expert climber.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2419.89,
+      "end": 2421.57,
+      "label": "IN SPANISH:",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2426.59,
+      "end": 2429.22,
+      "label": "That's better for him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2429.22,
+      "end": 2432.92,
+      "label": "Dexter, on the other hand, grew up playing and climbing trees,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2432.92,
+      "end": 2435.83,
+      "label": "so he's confident he can get within a few metres,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2435.83,
+      "end": 2437.51,
+      "label": "close enough to take a shot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2451.06,
+      "end": 2455.42,
+      "label": "Sure enough, Dexter shins up the 6m climb with ease.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2462.45,
+      "end": 2466.39,
+      "label": "In spite of its injury, the monkey's climbed even higher.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2467.51,
+      "end": 2470.0,
+      "label": "Dexter needs to take his shot quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2476.47,
+      "end": 2478.48,
+      "label": "HE BLOWS DART",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2483.45,
+      "end": 2485.38,
+      "label": "He managed to put the dart in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2485.38,
+      "end": 2489.22,
+      "label": "We're going to wait until he will fall down and be ready for that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2490.77,
+      "end": 2492.88,
+      "label": "It's now a waiting game.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2492.88,
+      "end": 2494.14,
+      "label": "When the monkey falls,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2494.14,
+      "end": 2498.64,
+      "label": "Fernando needs to catch it in a blanket or the fall could be fatal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2509.15,
+      "end": 2511.59,
+      "label": "The monkey is falling asleep...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2513.79,
+      "end": 2517.12,
+      "label": "..but one hand is locked tight around a branch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2526.59,
+      "end": 2528.18,
+      "label": "Wow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2535.68,
+      "end": 2538.21,
+      "label": "I cannot see exactly the problem yet,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2538.21,
+      "end": 2540.6,
+      "label": "we have to examine further at the centre,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2540.6,
+      "end": 2544.21,
+      "label": "but for sure this leg has a problem, probably in the hip.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2547.21,
+      "end": 2549.51,
+      "label": "Fernando heads back to the clinic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2549.51,
+      "end": 2552.14,
+      "label": "If this howler monkey will ever climb again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2552.14,
+      "end": 2554.01,
+      "label": "he needs to fix her leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2556.5,
+      "end": 2558.42,
+      "label": "He's just starting to wake up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2560.01,
+      "end": 2562.03,
+      "label": "It doesn't have anything broken, fortunately,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2562.03,
+      "end": 2565.5,
+      "label": "but it has probably muscle damage",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2565.5,
+      "end": 2569.06,
+      "label": "and maybe something else going on in the right leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2572.25,
+      "end": 2574.78,
+      "label": "'Now she's used to her surroundings,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.78,
+      "end": 2579.04,
+      "label": "'Fernando has allowed me to see how the patient is recovering.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2581.39,
+      "end": 2584.9,
+      "label": "How are you going to help her leg get better?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2584.9,
+      "end": 2587.11,
+      "label": "Are you going to do any physiotherapy on her?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2587.11,
+      "end": 2589.5,
+      "label": "Basically, stabilise the animal",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2589.5,
+      "end": 2592.03,
+      "label": "to make sure that she has everything that the body needs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2592.03,
+      "end": 2596.53,
+      "label": "And later, if we see that it's not totally recovered,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2596.53,
+      "end": 2596.57,
+      "label": "then we can think in some other",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2596.57,
+      "end": 2599.67,
+      "label": "treatments like physiotherapy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2599.67,
+      "end": 2601.03,
+      "label": "and so on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2601.03,
+      "end": 2602.58,
+      "label": "With baby monkeys that are rescued,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2602.58,
+      "end": 2605.2,
+      "label": "they need a lot of time, care and dedication",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2605.2,
+      "end": 2607.97,
+      "label": "to gain all the skills they need to survive in the wild,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2607.97,
+      "end": 2610.12,
+      "label": "whereas with adults, they already have this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2610.12,
+      "end": 2614.25,
+      "label": "So, the main thing is to get them fed and strong and healthy again",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2614.25,
+      "end": 2616.5,
+      "label": "and back out into the wild as quickly as possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2618.19,
+      "end": 2620.44,
+      "label": "'With a good prognosis for her leg,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2620.44,
+      "end": 2622.83,
+      "label": "'Fernando will hopefully release this female",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2622.83,
+      "end": 2626.11,
+      "label": "'to a safe patch of forest in about two months.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2636.75,
+      "end": 2639.75,
+      "label": "At the endangered species centre in Africa,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2639.75,
+      "end": 2643.03,
+      "label": "Christo is putting the finishing touches to the lure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2643.03,
+      "end": 2646.41,
+      "label": "that will test Shelley's true hunting skills.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2647.53,
+      "end": 2650.77,
+      "label": "So, what's special about today's course?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2650.77,
+      "end": 2652.83,
+      "label": "Today, we're going to change the course",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2652.83,
+      "end": 2655.64,
+      "label": "so that she'll have to make four sharp corners...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2655.64,
+      "end": 2659.11,
+      "label": "A-ha. ..instead of just running up and down in a straight line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2659.11,
+      "end": 2662.39,
+      "label": "And also there's some obstacles that will be in her way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2662.39,
+      "end": 2665.96,
+      "label": "and she'll have to adjust herself to keep on track with...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2665.96,
+      "end": 2668.02,
+      "label": "..of the prey, basically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2668.02,
+      "end": 2671.02,
+      "label": "Because, obviously, an antelope's not going to be running",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2671.02,
+      "end": 2674.68,
+      "label": "in a nice, neat, straight line, it's going to be dodging and weaving",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2674.68,
+      "end": 2675.99,
+      "label": "trying to get away from her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2675.99,
+      "end": 2679.36,
+      "label": "Then she'll have to be able to adapt to every situation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2679.36,
+      "end": 2684.19,
+      "label": "Is there a time that we need her to make in order to...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2684.19,
+      "end": 2687.0,
+      "label": "Well, I'm hoping for between ten and 15 seconds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2687.0,
+      "end": 2689.54,
+      "label": "So, if she makes it then it means that she's keeping up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2689.54,
+      "end": 2691.88,
+      "label": "and overtaking an antelope?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2691.88,
+      "end": 2694.41,
+      "label": "Hopefully, yeah. Yeah, OK. All right, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2694.41,
+      "end": 2697.13,
+      "label": "Well, that's a bit of a challenge for Shelley, isn't it? OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2699.15,
+      "end": 2703.88,
+      "label": "Are we measuring out a specific length for this course?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2703.88,
+      "end": 2707.3,
+      "label": "Well, the course length would be about 180m... Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2707.3,
+      "end": 2710.35,
+      "label": "..and the average hunt is about 190m.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2710.35,
+      "end": 2713.77,
+      "label": "OK. Gosh, it's quick, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2713.77,
+      "end": 2720.15,
+      "label": "'180m in 15 seconds and Shelley will be navigating 90-degree turns,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2720.15,
+      "end": 2724.79,
+      "label": "'uneven ground and keeping the lure locked in her sights.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2724.79,
+      "end": 2726.94,
+      "label": "'Getting this right will be the difference",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2726.94,
+      "end": 2730.84,
+      "label": "'between survival and starvation in the wild.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2734.02,
+      "end": 2736.41,
+      "label": "She's so focused the moment she comes out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2736.41,
+      "end": 2741.48,
+      "label": "she's like an athlete scoping the course before the big race.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2743.45,
+      "end": 2746.68,
+      "label": "Cheetahs favour hunting during the cool morning hours",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2746.68,
+      "end": 2749.54,
+      "label": "when visibility is at its best.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2750.95,
+      "end": 2752.96,
+      "label": "The black teardrops beneath their eyes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2752.96,
+      "end": 2755.54,
+      "label": "may help absorb glare from the sun,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2755.54,
+      "end": 2758.96,
+      "label": "whilst the back of their eye is packed with nerve cells",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2758.96,
+      "end": 2762.67,
+      "label": "that allow super sharp wide-angle vision.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2771.53,
+      "end": 2777.25,
+      "label": "No pressure, Shelley, but we're expecting this in ten to 15 seconds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2778.42,
+      "end": 2781.65,
+      "label": "Three, two, one...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2784.6,
+      "end": 2787.65,
+      "label": "'Shelley's claws are like the spikes on a running shoe,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2787.65,
+      "end": 2790.04,
+      "label": "'digging into the ground to give traction.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2793.7,
+      "end": 2795.62,
+      "label": "I like the way she's using that tail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2798.39,
+      "end": 2799.98,
+      "label": "Second corner perfect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2802.79,
+      "end": 2804.72,
+      "label": "In a hot pursuit in the wild,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2804.72,
+      "end": 2808.89,
+      "label": "their long muscular tail acts as a counterbalance",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2808.89,
+      "end": 2813.39,
+      "label": "so cheetahs don't spin out when making sharp turns at high speed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2814.75,
+      "end": 2817.89,
+      "label": "'Shelley's cornering brilliantly...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2817.89,
+      "end": 2820.19,
+      "label": "Yeah, she's totally on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2820.19,
+      "end": 2822.44,
+      "label": "'..but has she kept up with an antelope?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2827.59,
+      "end": 2833.03,
+      "label": "That's amazing! 15.5 and that's the first time she's done this course",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2833.03,
+      "end": 2836.41,
+      "label": "and she's managed to do it in such a fast time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2836.41,
+      "end": 2838.98,
+      "label": "That is a really good sign.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2838.98,
+      "end": 2841.98,
+      "label": "Star pupil. She is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2841.98,
+      "end": 2845.64,
+      "label": "'Shelley can still go faster, but she's on course.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2845.64,
+      "end": 2847.42,
+      "label": "We need to build that stamina up as well,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2847.42,
+      "end": 2850.37,
+      "label": "so the more she does it the more stamina she's got and the more...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2850.37,
+      "end": 2853.0,
+      "label": "the longer she can go out on a hunt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2853.0,
+      "end": 2856.94,
+      "label": "In terms of her path to the wild... One step closer to rehabilitation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2856.94,
+      "end": 2859.61,
+      "label": "Yeah. I will keep doing this until she's the correct age",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2859.61,
+      "end": 2861.39,
+      "label": "to be released.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2861.39,
+      "end": 2865.05,
+      "label": "Before that, obviously, we'll minimise human contact,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2865.05,
+      "end": 2868.09,
+      "label": "put her in a big enclosure where there would be live prey available",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2868.09,
+      "end": 2869.74,
+      "label": "and then take it from there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2869.74,
+      "end": 2871.42,
+      "label": "And minimising human contact,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2871.42,
+      "end": 2874.14,
+      "label": "that means less of you interacting with her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2874.14,
+      "end": 2875.97,
+      "label": "How do you feel about that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2875.97,
+      "end": 2880.0,
+      "label": "Well, I feel good about it and to see them in a natural habitat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2880.0,
+      "end": 2883.89,
+      "label": "as they should be is more fulfilling at the end of the day. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2886.71,
+      "end": 2889.89,
+      "label": "'She may have started life as a hand-raised cheetah,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2889.89,
+      "end": 2894.02,
+      "label": "'but with Christo's help she is destined for much more.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2895.33,
+      "end": 2897.82,
+      "label": "You're going to become a wild cheetah one day, aren't you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2897.82,
+      "end": 2899.46,
+      "label": "if you carry on being this good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2902.83,
+      "end": 2904.89,
+      "label": "'She could be the latest of over",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2904.89,
+      "end": 2906.82,
+      "label": "'40 cheetahs HESC have raised",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2906.82,
+      "end": 2910.66,
+      "label": "'and successfully released back on to the African plains.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2914.36,
+      "end": 2919.29,
+      "label": "It's so fantastic that Shelley performed so well today",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2919.29,
+      "end": 2923.55,
+      "label": "because each one of these hurdles brings her one step closer",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2923.55,
+      "end": 2925.61,
+      "label": "to a life in the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2925.61,
+      "end": 2928.9,
+      "label": "And that is not just good news for her,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2928.9,
+      "end": 2932.32,
+      "label": "but for the future of her entire species.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2944.69,
+      "end": 2949.15,
+      "label": "In Costa Rica, it's a big day for little Santino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2950.88,
+      "end": 2954.63,
+      "label": "Santino! Corre! Corre!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2954.63,
+      "end": 2958.9,
+      "label": "His cold has gone and he'll be spending time with the big troop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2958.9,
+      "end": 2962.74,
+      "label": "I do get worried because sometimes he can either be really good...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2963.82,
+      "end": 2965.18,
+      "label": "..or really bad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2965.18,
+      "end": 2966.96,
+      "label": "Some of the monkeys, the bigger ones,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2966.96,
+      "end": 2970.1,
+      "label": "they would bully the little one for a very long time and very strong,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2970.1,
+      "end": 2973.1,
+      "label": "so something that can be a worry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2975.12,
+      "end": 2979.43,
+      "label": "Dexter's decided that Santino will join them on their daily excursion",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2979.43,
+      "end": 2980.93,
+      "label": "out into the forest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2982.62,
+      "end": 2986.74,
+      "label": "Here he can gradually get to know them in their natural habitat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2986.74,
+      "end": 2989.04,
+      "label": "HOWLER MONKEYS CALL OUT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2995.37,
+      "end": 2998.65,
+      "label": "Another patient is also making an important journey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2999.96,
+      "end": 3002.92,
+      "label": "The harpooned green turtle is heading to the sea",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3002.92,
+      "end": 3006.9,
+      "label": "where Fernando will find out how it swims with its newly-sealed shell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3014.82,
+      "end": 3016.89,
+      "label": "The seal worked very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3016.89,
+      "end": 3020.87,
+      "label": "It's totally waterproof and, yeah, this part is very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3022.79,
+      "end": 3024.95,
+      "label": "But there's a problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3024.95,
+      "end": 3030.06,
+      "label": "The turtle is too buoyant and is stuck bobbing on the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3030.06,
+      "end": 3032.21,
+      "label": "It's a case of trapped wind",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3032.21,
+      "end": 3035.78,
+      "label": "caused by an infection or blockage in its gut.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3035.78,
+      "end": 3037.32,
+      "label": "We're trying to...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3037.32,
+      "end": 3043.61,
+      "label": "I'm pushing him down, so the air he has in the back of the body",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3043.61,
+      "end": 3045.34,
+      "label": "moves a little bit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3045.34,
+      "end": 3048.86,
+      "label": "Fortunately, there seems to be a simple solution.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3048.86,
+      "end": 3050.97,
+      "label": "Yeah, he just needs to fart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3052.79,
+      "end": 3055.47,
+      "label": "This obstruction should clear with time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3055.47,
+      "end": 3058.19,
+      "label": "and once the shell is given a permanent seal,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3058.19,
+      "end": 3060.76,
+      "label": "the turtle can return to the deep ocean",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3060.76,
+      "end": 3064.33,
+      "label": "where it could live to over 80 years old.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3064.33,
+      "end": 3068.59,
+      "label": "It's very important to save every one of these individuals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3068.59,
+      "end": 3071.17,
+      "label": "because unfortunately, they are very in danger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3071.17,
+      "end": 3072.86,
+      "label": "There are just a few left in the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3072.86,
+      "end": 3074.87,
+      "label": "and we're very lucky to be in one of the places",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3074.87,
+      "end": 3076.28,
+      "label": "where they naturally nest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3085.14,
+      "end": 3089.31,
+      "label": "'I've joined Dexter and Santino in the forest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3089.31,
+      "end": 3091.33,
+      "label": "'a kilometre from the centre.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3093.95,
+      "end": 3096.815,
+      "label": "This is a really important time for Santino,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3096.815,
+      "end": 3100.515,
+      "label": "it could be a really major step on his journey into the wild",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3100.515,
+      "end": 3105.065,
+      "label": "because with any luck, he is going to be accepted into the big troop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3107.645,
+      "end": 3111.065,
+      "label": "'Every day, this wild patch of forest becomes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3111.065,
+      "end": 3112.565,
+      "label": "the troop's playground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3113.555,
+      "end": 3116.265,
+      "label": "'There are no fences or cages here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3116.265,
+      "end": 3118.705,
+      "label": "'they can learn and socialise freely",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3118.705,
+      "end": 3121.335,
+      "label": "'under the watchful eye of their baby-sitters.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3123.165,
+      "end": 3124.805,
+      "label": "We're completely surrounded.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3126.065,
+      "end": 3128.735,
+      "label": "It takes a while to notice where they all are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3130.095,
+      "end": 3134.035,
+      "label": "We've got one over there. One, two, three...four.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3134.035,
+      "end": 3135.345,
+      "label": "Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3138.345,
+      "end": 3141.535,
+      "label": "You know what, it's really nice seeing this troop",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3141.535,
+      "end": 3144.535,
+      "label": "out in the wild just like normal monkeys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3146.415,
+      "end": 3149.925,
+      "label": "'Dexter finds a quiet spot for Santino to explore.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3151.195,
+      "end": 3155.135,
+      "label": "So, Dexter, this is Santino's big moment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3155.135,
+      "end": 3159.355,
+      "label": "he's finally away from the centre, in the forest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3159.355,
+      "end": 3163.285,
+      "label": "How do you think he's going to get along with the rest of the troop?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3163.285,
+      "end": 3165.065,
+      "label": "Well, my friend, right now for Santino...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3166.385,
+      "end": 3168.865,
+      "label": "..I think he's going to be pretty well, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3168.865,
+      "end": 3171.495,
+      "label": "They've seen him around a little bit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3171.495,
+      "end": 3174.775,
+      "label": "'It's not long before Nerea, the troop's alpha monkey,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3174.775,
+      "end": 3177.075,
+      "label": "'comes to check out Santino.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3177.075,
+      "end": 3178.995,
+      "label": "Here we go, the first one coming around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3178.995,
+      "end": 3180.635,
+      "label": "This is Nerea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3180.635,
+      "end": 3183.115,
+      "label": "Nerea? Yeah. Nerea the spider monkey,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3183.115,
+      "end": 3186.495,
+      "label": "they're the most biggest monkey we have in the country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3186.495,
+      "end": 3188.785,
+      "label": "She's the bully one, she's watching Santino right now",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3188.785,
+      "end": 3188.825,
+      "label": "to try to go and pull him by the",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3188.825,
+      "end": 3191.505,
+      "label": "tail, try to pick him up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3191.505,
+      "end": 3194.325,
+      "label": "and do all kinds of crazy things with him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3194.325,
+      "end": 3198.685,
+      "label": "'For these initial meetings, Dexter needs to protect Santino",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3198.685,
+      "end": 3200.225,
+      "label": "'just like his mum would have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3200.225,
+      "end": 3203.935,
+      "label": "'and make sure he doesn't become totally overwhelmed by the troop.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3205.755,
+      "end": 3208.945,
+      "label": "He needs to be close to them and he needs to learn from them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3208.945,
+      "end": 3211.245,
+      "label": "and be very safe into the jungle with them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3211.245,
+      "end": 3213.965,
+      "label": "so I try to let them know, \"Don't bother him.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3213.965,
+      "end": 3216.115,
+      "label": "But for now he still needs me to protect him",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3216.115,
+      "end": 3218.605,
+      "label": "from these bully monkeys that we have here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3220.715,
+      "end": 3223.665,
+      "label": "'And with the confidence Dexter has instilled in him,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3223.665,
+      "end": 3226.905,
+      "label": "'Santino is taking everything in his stride.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3226.905,
+      "end": 3228.875,
+      "label": "Look at him going higher and higher.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3228.875,
+      "end": 3231.635,
+      "label": "How do you feel when you see him acting like this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3232.765,
+      "end": 3234.875,
+      "label": "It's an amazing feeling, I can't really explain,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3234.875,
+      "end": 3237.305,
+      "label": "there's no words to explain this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3237.305,
+      "end": 3239.985,
+      "label": "Later, we're going to start spending more time into the jungle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3239.985,
+      "end": 3244.805,
+      "label": "and then eventually and hopefully, he will be going back out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3244.805,
+      "end": 3246.165,
+      "label": "into the forest on his own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3246.165,
+      "end": 3248.655,
+      "label": "One day, he will just decide to take off and, you know what,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3248.655,
+      "end": 3251.985,
+      "label": "I need to start my family and that's when he will decide to go",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3251.985,
+      "end": 3255.305,
+      "label": "and that will be the point of being ready to go back into the forest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3261.495,
+      "end": 3261.535,
+      "label": "'But for Santino to succeed out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3261.535,
+      "end": 3264.215,
+      "label": "here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3264.215,
+      "end": 3267.165,
+      "label": "'he needs to find an ally in the troop -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3267.165,
+      "end": 3269.325,
+      "label": "'one of his own kind to learn from.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3271.625,
+      "end": 3276.545,
+      "label": "This is amazing, the howler monkeys are coming to say hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3276.545,
+      "end": 3279.545,
+      "label": "You can see that the troop are taking it really nice and slow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3279.545,
+      "end": 3281.655,
+      "label": "They're just kind of getting to know each other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3282.685,
+      "end": 3285.125,
+      "label": "And the more time that Santino spends with the troop,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3285.125,
+      "end": 3288.215,
+      "label": "the more confident he's going to be and the more relaxed he'll be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3288.215,
+      "end": 3292.535,
+      "label": "and the more likely he's going to be able to bond with the troop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3292.535,
+      "end": 3297.875,
+      "label": "Dexter, how important is this type of interaction for Santino?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3297.875,
+      "end": 3302.375,
+      "label": "He never had it before and the only way for him to socialise",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3302.375,
+      "end": 3305.515,
+      "label": "with these monkeys is to have this kind of interaction with them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3305.515,
+      "end": 3309.125,
+      "label": "So, it's a very important step for him to learn to be a monkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3309.125,
+      "end": 3311.755,
+      "label": "There you go, you can see him getting closer to the little baby",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3311.755,
+      "end": 3313.395,
+      "label": "as well, right here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3313.395,
+      "end": 3316.065,
+      "label": "So, he's going to make them friends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3316.065,
+      "end": 3318.075,
+      "label": "Acting like a real howler monkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3319.345,
+      "end": 3321.365,
+      "label": "It's a very happy feeling, my friend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3321.365,
+      "end": 3323.795,
+      "label": "It's a really, really good feeling, a very joyous feeling",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3323.795,
+      "end": 3326.705,
+      "label": "because you know he's doing what a monkey is supposed to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3326.705,
+      "end": 3329.095,
+      "label": "MONKEYS CHATTER LOUDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3330.365,
+      "end": 3332.425,
+      "label": "Hello! HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3334.485,
+      "end": 3337.155,
+      "label": "Hello. We humans cannot teach them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3337.155,
+      "end": 3340.485,
+      "label": "We try to do it the best way we can, but then it's up to Santino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3341.845,
+      "end": 3344.615,
+      "label": "'When Santino has learned everything he needs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3344.615,
+      "end": 3346.395,
+      "label": "'he'll remain in this forest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3346.395,
+      "end": 3350.005,
+      "label": "'and could one day lead his own wild troop.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3351.555,
+      "end": 3354.405,
+      "label": "And we can see right here Santino beginning to be more independent,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3354.405,
+      "end": 3358.165,
+      "label": "trying out trees and leaves and he wants to go further.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3359.375,
+      "end": 3361.205,
+      "label": "So, the work...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3361.205,
+      "end": 3362.565,
+      "label": "well done, I think.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3377.845,
+      "end": 3380.425,
+      "label": "'Until Santino decides to leave,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3380.425,
+      "end": 3384.835,
+      "label": "'he can take comfort knowing Dexter will be there to keep him safe.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3386.895,
+      "end": 3389.755,
+      "label": "It's an incredible story that's only possible",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3389.755,
+      "end": 3392.335,
+      "label": "because of all the people here that give up their lives",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3392.335,
+      "end": 3394.815,
+      "label": "to give Santino back his.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3407.195,
+      "end": 3411.835,
+      "label": "Since I last saw Santino, he now goes into the forest every day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3411.835,
+      "end": 3414.555,
+      "label": "and has been accepted as part of the troop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3416.615,
+      "end": 3418.535,
+      "label": "Shelley is getting faster",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3418.535,
+      "end": 3422.385,
+      "label": "and working at improving her personal best.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3422.385,
+      "end": 3425.995,
+      "label": "And the turtle's embarrassing problem worked itself out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3425.995,
+      "end": 3428.145,
+      "label": "and he's back swimming in the ocean.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3429.605,
+      "end": 3433.115,
+      "label": "'Next time, I'll be with Mangee, the baby rhino,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3433.115,
+      "end": 3436.915,
+      "label": "'who after a traumatic start to life has to master the skills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3436.915,
+      "end": 3440.195,
+      "label": "'he will need to return to the African savanna.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3440.195,
+      "end": 3441.885,
+      "label": "Look at these guys!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3441.885,
+      "end": 3443.805,
+      "label": "They are ready to be wild rhinos.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3445.115,
+      "end": 3448.775,
+      "label": "'And I'll be helping Mandy, the orphaned tapir,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3448.775,
+      "end": 3450.885,
+      "label": "'to rediscover her wild side,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3450.885,
+      "end": 3453.365,
+      "label": "'so she can be introduced to her own kind.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3483.325,
+      "end": 3484.495,
+      "label": "THEY CHANT: Yes, we can!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3484.495,
+      "end": 3487.265,
+      "label": "You and I, we're going to change this country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3487.265,
+      "end": 3488.575,
+      "label": "Let's go get 'em.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3488.575,
+      "end": 3491.715,
+      "label": "You run and, hopefully, win elected office.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3491.715,
+      "end": 3494.055,
+      "label": "Not just for the sake of being something",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3494.055,
+      "end": 3495.705,
+      "label": "but for the sake of doing something.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3495.705,
+      "end": 3499.595,
+      "label": "I knew that seven presidents had tried, seven presidents had failed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3499.595,
+      "end": 3502.595,
+      "label": "He said, \"I am President of the United States",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3502.595,
+      "end": 3505.635,
+      "label": "\"and I can't make anything happen.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3505.635,
+      "end": 3508.635,
+      "label": "A BBC Two exclusive with the President and his team.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "6260226219329970821"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/6260226219329970821.vtt",
+    "converted_at": "2026-01-28T11:09:54.442765+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JQfDQaUWpZY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JQfDQaUWpZY.mp4",
+  "glosses": [
+    "squealer"
+  ],
+  "metadata": {
+    "word": "squealer",
+    "entry_word": "informer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JQfDQaUWpZY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/squealer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.468063+00:00Z"
+  }
+}

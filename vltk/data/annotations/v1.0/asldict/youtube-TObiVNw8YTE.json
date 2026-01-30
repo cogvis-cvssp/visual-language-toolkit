@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TObiVNw8YTE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TObiVNw8YTE.mp4",
+  "glosses": [
+    "desperation"
+  ],
+  "metadata": {
+    "word": "desperation",
+    "entry_word": "despair",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TObiVNw8YTE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/desperation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.274907+00:00Z"
+  }
+}

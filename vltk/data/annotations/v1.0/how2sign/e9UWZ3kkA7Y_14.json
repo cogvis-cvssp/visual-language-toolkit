@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e9UWZ3kkA7Y_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e9UWZ3kkA7Y-8-rgb_front.mp4",
+  "duration_sec": 90.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.18,
+      "end": 90.07,
+      "label": "Underneath the wind, and stop and make your forward cast.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Underneath the wind, and stop and make your forward cast.",
+  "metadata": {
+    "video_id": "e9UWZ3kkA7Y",
+    "sentence_id": "e9UWZ3kkA7Y_14",
+    "video_name": "e9UWZ3kkA7Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.347536+00:00Z"
+  }
+}

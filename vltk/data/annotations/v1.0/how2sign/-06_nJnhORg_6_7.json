@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-06_nJnhORg_6_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-06_nJnhORg-5-rgb_front.mp4",
+  "duration_sec": 98.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 87.92,
+      "end": 98.35,
+      "label": "And...and that makes it tough for me, I don't...I don't like to do that at all. So that's probably the hardest part, is, if I don't start my day right.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And...and that makes it tough for me, I don't...I don't like to do that at all. So that's probably the hardest part, is, if I don't start my day right.",
+  "metadata": {
+    "video_id": "-06_nJnhORg",
+    "sentence_id": "-06_nJnhORg_6_7",
+    "video_name": "-06_nJnhORg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.025683+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aNME-T1NzK8_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aNME-T1NzK8-8-rgb_front.mp4",
+  "duration_sec": 77.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.6,
+      "end": 77.62,
+      "label": "So the closed stance, you want to, you can practice, you can use yardsticks or golf clubs, or I've seen some people, they've built a little device so they can keep the club.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So the closed stance, you want to, you can practice, you can use yardsticks or golf clubs, or I've seen some people, they've built a little device so they can keep the club.",
+  "metadata": {
+    "video_id": "aNME-T1NzK8",
+    "sentence_id": "aNME-T1NzK8_11",
+    "video_name": "aNME-T1NzK8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.473888+00:00Z"
+  }
+}

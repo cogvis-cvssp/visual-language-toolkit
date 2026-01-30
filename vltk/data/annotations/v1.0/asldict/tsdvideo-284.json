@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-284",
+  "dataset": "asldict",
+  "video_relative_path": "videos/284.mp4",
+  "glosses": [
+    "improper fractions"
+  ],
+  "metadata": {
+    "word": "improper fractions",
+    "entry_word": "improper fractions",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/284.mp4",
+    "word_page_link": "https://www.signasl.org/sign/improper-fractions"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.592054+00:00Z"
+  }
+}

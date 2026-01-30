@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "03EzcoSP2pc_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/03EzcoSP2pc-8-rgb_front.mp4",
+  "duration_sec": 71.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 66.31,
+      "end": 71.82,
+      "label": "You get one of these kicks when a penalty or a foul occurs inside the goalie box.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You get one of these kicks when a penalty or a foul occurs inside the goalie box.",
+  "metadata": {
+    "video_id": "03EzcoSP2pc",
+    "sentence_id": "03EzcoSP2pc_8",
+    "video_name": "03EzcoSP2pc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.601656+00:00Z"
+  }
+}

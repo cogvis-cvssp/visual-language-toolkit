@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FeiXGQ4f1xY_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FeiXGQ4f1xY-9-rgb_front.mp4",
+  "duration_sec": 81.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.68,
+      "end": 81.05,
+      "label": "You can have a hard time getting the snow hook out of it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can have a hard time getting the snow hook out of it.",
+  "metadata": {
+    "video_id": "FeiXGQ4f1xY",
+    "sentence_id": "FeiXGQ4f1xY_9",
+    "video_name": "FeiXGQ4f1xY-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.280256+00:00Z"
+  }
+}

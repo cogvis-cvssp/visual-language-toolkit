@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-all%20(in%20the%20list)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/all%20(in%20the%20list).mp4",
+  "glosses": [
+    "all in the list"
+  ],
+  "metadata": {
+    "word": "all in the list",
+    "entry_word": "all (in the list)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/all%20(in%20the%20list).mp4",
+    "word_page_link": "https://www.signasl.org/sign/all-in-the-list"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.582123+00:00Z"
+  }
+}

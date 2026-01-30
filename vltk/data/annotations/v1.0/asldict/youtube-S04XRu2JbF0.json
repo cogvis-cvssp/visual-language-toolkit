@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-S04XRu2JbF0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/S04XRu2JbF0.mp4",
+  "glosses": [
+    "hike up"
+  ],
+  "metadata": {
+    "word": "hike up",
+    "entry_word": "hike",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/S04XRu2JbF0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hike-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.029656+00:00Z"
+  }
+}

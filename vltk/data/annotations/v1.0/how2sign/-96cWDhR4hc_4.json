@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-96cWDhR4hc_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-96cWDhR4hc-5-rgb_front.mp4",
+  "duration_sec": 83.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.45,
+      "end": 83.07,
+      "label": "We're going to staple all the way down the edge and put those staples fairly close.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to staple all the way down the edge and put those staples fairly close.",
+  "metadata": {
+    "video_id": "-96cWDhR4hc",
+    "sentence_id": "-96cWDhR4hc_4",
+    "video_name": "-96cWDhR4hc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.143923+00:00Z"
+  }
+}

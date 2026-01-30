@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-medium",
+  "dataset": "asldict",
+  "video_relative_path": "videos/medium.mp4",
+  "glosses": [
+    "medium"
+  ],
+  "metadata": {
+    "word": "medium",
+    "entry_word": "medium",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/medium.mp4",
+    "word_page_link": "https://www.signasl.org/sign/medium"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.359843+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qXGr3jF-CwY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qXGr3jF-CwY.mp4",
+  "glosses": [
+    "overcrowd"
+  ],
+  "metadata": {
+    "word": "overcrowd",
+    "entry_word": "overcrowd",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qXGr3jF-CwY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/overcrowd"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.853284+00:00Z"
+  }
+}

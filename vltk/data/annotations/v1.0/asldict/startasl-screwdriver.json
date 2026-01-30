@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-screwdriver",
+  "dataset": "asldict",
+  "video_relative_path": "videos/screwdriver.mp4",
+  "glosses": [
+    "screwdriver"
+  ],
+  "metadata": {
+    "word": "screwdriver",
+    "entry_word": "screwdriver",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/screwdriver.mp4",
+    "word_page_link": "https://www.signasl.org/sign/screwdriver"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.404330+00:00Z"
+  }
+}

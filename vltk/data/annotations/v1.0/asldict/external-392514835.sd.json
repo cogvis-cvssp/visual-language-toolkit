@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392514835.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392514835.sd.mp4?s=b39a43c24e8722097bc6985b67c5ce0e312b5650&profile_id=164",
+  "glosses": [
+    "thudmp4"
+  ],
+  "metadata": {
+    "word": "thudmp4",
+    "entry_word": "Thud.Mp4",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392514835.sd.mp4?s=b39a43c24e8722097bc6985b67c5ce0e312b5650&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thudmp4"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.557687+00:00Z"
+  }
+}

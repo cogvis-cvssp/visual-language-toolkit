@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5OWZ5xA51zQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5OWZ5xA51zQ.mp4",
+  "glosses": [
+    "pump"
+  ],
+  "metadata": {
+    "word": "pump",
+    "entry_word": "pump",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5OWZ5xA51zQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pump"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.169422+00:00Z"
+  }
+}

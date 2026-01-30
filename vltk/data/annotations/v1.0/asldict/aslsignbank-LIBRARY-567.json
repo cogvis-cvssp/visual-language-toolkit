@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-LIBRARY-567",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LIBRARY-567.mp4",
+  "glosses": [
+    "library"
+  ],
+  "metadata": {
+    "word": "library",
+    "entry_word": "library",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/LIBRARY-567.mp4",
+    "word_page_link": "https://www.signasl.org/sign/library"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.679765+00:00Z"
+  }
+}

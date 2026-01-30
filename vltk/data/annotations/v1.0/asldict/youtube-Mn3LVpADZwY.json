@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Mn3LVpADZwY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Mn3LVpADZwY.mp4",
+  "glosses": [
+    "happily ever after"
+  ],
+  "metadata": {
+    "word": "happily ever after",
+    "entry_word": "happily ever after",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Mn3LVpADZwY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/happily-ever-after"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.707268+00:00Z"
+  }
+}

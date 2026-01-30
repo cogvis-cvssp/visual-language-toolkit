@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Eh4cZxdMMc8_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Eh4cZxdMMc8-8-rgb_front.mp4",
+  "duration_sec": 143.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 123.08,
+      "end": 143.97,
+      "label": "So, as some of the flour is inside your mixture of butter and your sugar and your eggs, you're ready to put your mixer on the off position and get the other ingredients, which is chocolate chips, inside your dough.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, as some of the flour is inside your mixture of butter and your sugar and your eggs, you're ready to put your mixer on the off position and get the other ingredients, which is chocolate chips, inside your dough.",
+  "metadata": {
+    "video_id": "Eh4cZxdMMc8",
+    "sentence_id": "Eh4cZxdMMc8_22",
+    "video_name": "Eh4cZxdMMc8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.105173+00:00Z"
+  }
+}

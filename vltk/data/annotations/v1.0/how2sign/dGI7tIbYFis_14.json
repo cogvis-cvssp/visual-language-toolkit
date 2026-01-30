@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dGI7tIbYFis_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dGI7tIbYFis-5-rgb_front.mp4",
+  "duration_sec": 87.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.03,
+      "end": 87.34,
+      "label": "But always remember, baseball's a very simple game every kid can play.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But always remember, baseball's a very simple game every kid can play.",
+  "metadata": {
+    "video_id": "dGI7tIbYFis",
+    "sentence_id": "dGI7tIbYFis_14",
+    "video_name": "dGI7tIbYFis-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.192076+00:00Z"
+  }
+}

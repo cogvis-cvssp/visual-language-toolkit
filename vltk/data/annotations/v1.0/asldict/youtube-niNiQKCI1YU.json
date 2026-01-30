@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-niNiQKCI1YU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/niNiQKCI1YU.mp4",
+  "glosses": [
+    "run"
+  ],
+  "metadata": {
+    "word": "run",
+    "entry_word": "run",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/niNiQKCI1YU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/run"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.162979+00:00Z"
+  }
+}

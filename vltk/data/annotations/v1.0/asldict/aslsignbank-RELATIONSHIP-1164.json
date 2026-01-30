@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-RELATIONSHIP-1164",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RELATIONSHIP-1164.mp4",
+  "glosses": [
+    "connexion"
+  ],
+  "metadata": {
+    "word": "connexion",
+    "entry_word": "association",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/RELATIONSHIP-1164.mp4",
+    "word_page_link": "https://www.signasl.org/sign/connexion"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.139632+00:00Z"
+  }
+}

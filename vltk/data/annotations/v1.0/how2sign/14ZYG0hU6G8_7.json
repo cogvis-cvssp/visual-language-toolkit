@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14ZYG0hU6G8_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14ZYG0hU6G8-8-rgb_front.mp4",
+  "duration_sec": 44.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.29,
+      "end": 44.73,
+      "label": "Which is a very thick conditioner that will help fill in any dry areas of her hair.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Which is a very thick conditioner that will help fill in any dry areas of her hair.",
+  "metadata": {
+    "video_id": "14ZYG0hU6G8",
+    "sentence_id": "14ZYG0hU6G8_7",
+    "video_name": "14ZYG0hU6G8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.450443+00:00Z"
+  }
+}

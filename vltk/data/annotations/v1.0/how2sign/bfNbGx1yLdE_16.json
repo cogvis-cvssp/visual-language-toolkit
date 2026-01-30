@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bfNbGx1yLdE_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bfNbGx1yLdE-4-rgb_front.mp4",
+  "duration_sec": 93.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 82.06,
+      "end": 93.25,
+      "label": "So, if you're trying to re-touch some roots, you don't want to bring that, I wouldn't want to bring that brown all the way up, or I wouldn't want to bring this lightener all the way down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, if you're trying to re-touch some roots, you don't want to bring that, I wouldn't want to bring that brown all the way up, or I wouldn't want to bring this lightener all the way down.",
+  "metadata": {
+    "video_id": "bfNbGx1yLdE",
+    "sentence_id": "bfNbGx1yLdE_16",
+    "video_name": "bfNbGx1yLdE-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.806453+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yK0l5a0H_OY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yK0l5a0H_OY.mp4",
+  "glosses": [
+    "two people looking at each other romantically"
+  ],
+  "metadata": {
+    "word": "two people looking at each other romantically",
+    "entry_word": "two people looking at each other romantically",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yK0l5a0H_OY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/two-people-looking-at-each-other-romantically"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.142562+00:00Z"
+  }
+}

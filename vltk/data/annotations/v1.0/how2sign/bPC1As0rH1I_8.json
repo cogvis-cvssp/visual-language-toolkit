@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bPC1As0rH1I_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bPC1As0rH1I-8-rgb_front.mp4",
+  "duration_sec": 41.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.61,
+      "end": 41.46,
+      "label": "Grab one of your brand new brake pads and slide it in there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Grab one of your brand new brake pads and slide it in there.",
+  "metadata": {
+    "video_id": "bPC1As0rH1I",
+    "sentence_id": "bPC1As0rH1I_8",
+    "video_name": "bPC1As0rH1I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.730494+00:00Z"
+  }
+}

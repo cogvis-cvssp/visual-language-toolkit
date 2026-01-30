@@ -16,25 +16,33 @@ Usage:
     poses_3d = uplifter.uplift_sequence(poses_2d, method="mlp")
 """
 
-from dataclasses import dataclass, field
+from __future__ import annotations
+
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional, Dict, Any, Union, List, Tuple
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    import torch
+
 import numpy as np
 
 from vltk.data.core import PoseSequence
+from vltk.exceptions import ConfigurationError, ValidationError
 
 
 @dataclass
 class UpliftConfig:
     """Configuration for 2D to 3D uplift."""
+
     # Method: "mlp", "triangulation", "ik"
     method: str = "mlp"
 
     # MLP model path (for method="mlp")
-    mlp_model_path: Optional[str] = None
+    mlp_model_path: str | None = None
 
     # Camera parameters (for triangulation)
-    camera_matrices: Optional[np.ndarray] = None  # (num_cams, 3, 4)
+    camera_matrices: np.ndarray | None = None  # (num_cams, 3, 4)
 
     # IK optimization parameters
     ik_iterations: int = 100
@@ -57,16 +65,16 @@ class PoseUplifter:
     - IK: Inverse kinematics with anatomical constraints
     """
 
-    def __init__(self, config: Optional[UpliftConfig] = None):
+    def __init__(self, config: UpliftConfig | None = None):
         self.config = config or UpliftConfig()
         self._mlp_model = None
         self._skeleton = None
 
     def uplift_sequence(
         self,
-        poses_2d: Union[PoseSequence, np.ndarray],
-        camera_matrices: Optional[np.ndarray] = None,
-        method: Optional[str] = None,
+        poses_2d: PoseSequence | np.ndarray,
+        camera_matrices: np.ndarray | None = None,
+        method: str | None = None,
     ) -> PoseSequence:
         """
         Convert 2D poses to 3D.
@@ -98,12 +106,14 @@ class PoseUplifter:
             if camera_matrices is None:
                 camera_matrices = self.config.camera_matrices
             if camera_matrices is None:
-                raise ValueError("Camera matrices required for triangulation")
+                raise ConfigurationError("Camera matrices required for triangulation")
             data_3d = self._uplift_triangulation(data_2d, camera_matrices)
         elif method == "ik":
             data_3d = self._uplift_ik(data_2d)
         else:
-            raise ValueError(f"Unknown uplift method: {method}")
+            raise ConfigurationError(
+                f"Unknown uplift method: {method}. Valid methods: mlp, triangulation, ik"
+            )
 
         return PoseSequence(
             data=data_3d,
@@ -113,7 +123,7 @@ class PoseUplifter:
             metadata={
                 "uplift_method": method,
                 "source_format": pose_format,
-            }
+            },
         )
 
     def _uplift_mlp(self, poses_2d: np.ndarray) -> np.ndarray:
@@ -128,6 +138,7 @@ class PoseUplifter:
 
         # Predict depth
         import torch
+
         with torch.no_grad():
             poses_tensor = torch.from_numpy(poses_normalized).float()
             poses_tensor = poses_tensor.to(self.config.device)
@@ -145,25 +156,57 @@ class PoseUplifter:
     def _load_mlp_model(self) -> None:
         """Load MLP depth estimation model."""
         if self.config.mlp_model_path is None:
-            # Try to find default model
-            default_path = Path("/home/ef0036/Projects/ik_solver/models/depth_mlp.pt")
-            if not default_path.exists():
-                raise ValueError(
-                    "MLP model path required. "
-                    "Set via UpliftConfig.mlp_model_path"
+            from vltk.config import get_ik_solver_root
+
+            # Check environment variable first, then fallback to common locations
+            ik_root = get_ik_solver_root()
+            model_paths = []
+            if ik_root:
+                model_paths.append(ik_root / "models" / "depth_mlp.pt")
+            # Fallback to common locations
+            model_paths.extend(
+                [
+                    Path.home() / "Projects" / "ik_solver" / "models" / "depth_mlp.pt",
+                ]
+            )
+
+            for default_path in model_paths:
+                if default_path.exists():
+                    self.config.mlp_model_path = str(default_path)
+                    break
+
+            if self.config.mlp_model_path is None:
+                raise ConfigurationError(
+                    "MLP model path required. Set via UpliftConfig.mlp_model_path "
+                    "or VLTK_IK_SOLVER_ROOT environment variable"
                 )
-            self.config.mlp_model_path = str(default_path)
 
         import torch
 
         # Try loading from ik_solver
         try:
             import sys
-            ik_path = Path("/home/ef0036/Projects/ik_solver")
-            if ik_path.exists():
-                sys.path.insert(0, str(ik_path))
+
+            from vltk.config import get_ik_solver_root
+
+            ik_root = get_ik_solver_root()
+            ik_paths = []
+            if ik_root:
+                ik_paths.append(ik_root)
+            # Fallback to common locations
+            ik_paths.extend(
+                [
+                    Path.home() / "Projects" / "ik_solver",
+                ]
+            )
+
+            for ik_path in ik_paths:
+                if ik_path.exists():
+                    sys.path.insert(0, str(ik_path))
+                    break
 
             from mlp_model import DepthMLP
+
             self._mlp_model = DepthMLP.load(self.config.mlp_model_path)
         except ImportError:
             # Fallback: load as generic TorchScript
@@ -179,15 +222,14 @@ class PoseUplifter:
     ) -> np.ndarray:
         """Uplift using multi-view triangulation."""
         T, N, _ = poses_2d.shape
-        num_cams = camera_matrices.shape[0]
+        camera_matrices.shape[0]
 
         if poses_2d.ndim == 4:
             # Multiple camera views: (T, num_cams, N, 2)
             multi_view_poses = poses_2d
         else:
-            raise ValueError(
-                "Triangulation requires multi-view 2D poses "
-                "with shape (T, num_cams, N, 2)"
+            raise ValidationError(
+                "Triangulation requires multi-view 2D poses with shape (T, num_cams, N, 2)"
             )
 
         poses_3d = np.zeros((T, N, 3), dtype=np.float32)
@@ -198,9 +240,7 @@ class PoseUplifter:
                 points_2d = multi_view_poses[t, :, n, :]  # (num_cams, 2)
 
                 # Triangulate
-                point_3d = self._triangulate_point(
-                    points_2d, camera_matrices
-                )
+                point_3d = self._triangulate_point(points_2d, camera_matrices)
                 poses_3d[t, n] = point_3d
 
         return poses_3d
@@ -229,8 +269,8 @@ class PoseUplifter:
 
         for i in range(num_cams):
             x, y = points_2d[i]
-            A[2*i] = x * P[i, 2] - P[i, 0]
-            A[2*i + 1] = y * P[i, 2] - P[i, 1]
+            A[2 * i] = x * P[i, 2] - P[i, 0]
+            A[2 * i + 1] = y * P[i, 2] - P[i, 1]
 
         # SVD solution: X is last column of V
         _, _, Vt = np.linalg.svd(A)
@@ -292,11 +332,27 @@ class PoseUplifter:
         # Try to load from ik_solver
         try:
             import sys
-            ik_path = Path("/home/ef0036/Projects/ik_solver")
-            if ik_path.exists():
-                sys.path.insert(0, str(ik_path))
+
+            from vltk.config import get_ik_solver_root
+
+            ik_root = get_ik_solver_root()
+            ik_paths = []
+            if ik_root:
+                ik_paths.append(ik_root)
+            # Fallback to common locations
+            ik_paths.extend(
+                [
+                    Path.home() / "Projects" / "ik_solver",
+                ]
+            )
+
+            for ik_path in ik_paths:
+                if ik_path.exists():
+                    sys.path.insert(0, str(ik_path))
+                    break
 
             from skeleton import Skeleton
+
             self._skeleton = Skeleton.from_num_keypoints(num_keypoints)
             return
         except ImportError:
@@ -305,18 +361,49 @@ class PoseUplifter:
         # Fallback: create simple kinematic chain
         self._skeleton = self._create_simple_skeleton(num_keypoints)
 
-    def _create_simple_skeleton(self, num_keypoints: int) -> Dict[str, Any]:
+    def _create_simple_skeleton(self, num_keypoints: int) -> dict[str, Any]:
         """Create a simple skeleton definition."""
         # Basic parent-child relationships for common formats
         if num_keypoints == 33:
             # MediaPipe body
-            parents = [-1, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 5, 6,
-                      11, 12, 13, 14, 15, 16, 15, 16, 15, 16, 11, 12,
-                      23, 24, 25, 26, 27, 28, 27, 28]
+            parents = [
+                -1,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                5,
+                6,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                15,
+                16,
+                15,
+                16,
+                11,
+                12,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                27,
+                28,
+            ]
         elif num_keypoints == 21:
             # Hand keypoints
-            parents = [-1, 0, 1, 2, 3, 0, 5, 6, 7, 0, 9, 10, 11,
-                      0, 13, 14, 15, 0, 17, 18, 19]
+            parents = [-1, 0, 1, 2, 3, 0, 5, 6, 7, 0, 9, 10, 11, 0, 13, 14, 15, 0, 17, 18, 19]
         else:
             # Generic chain
             parents = [-1] + list(range(num_keypoints - 1))
@@ -332,7 +419,7 @@ class PoseUplifter:
 
         # Center on hip/root
         root_idx = 0
-        root = poses[:, root_idx:root_idx+1, :]
+        root = poses[:, root_idx : root_idx + 1, :]
         poses = poses - root
 
         # Scale by torso height
@@ -341,7 +428,7 @@ class PoseUplifter:
 
         return poses
 
-    def _initialize_angles(self, poses_2d: "torch.Tensor") -> "torch.Tensor":
+    def _initialize_angles(self, poses_2d: torch.Tensor) -> torch.Tensor:
         """Initialize joint angles from 2D poses."""
         import torch
 
@@ -354,7 +441,7 @@ class PoseUplifter:
 
         return angles
 
-    def _forward_kinematics(self, angles: "torch.Tensor") -> "torch.Tensor":
+    def _forward_kinematics(self, angles: torch.Tensor) -> torch.Tensor:
         """Compute 3D poses from joint angles."""
         import torch
 
@@ -374,26 +461,29 @@ class PoseUplifter:
             parent = parents[i]
             if parent >= 0:
                 # Get rotation angles
-                rot = angles[:, angle_idx*3:(angle_idx+1)*3]
+                rot = angles[:, angle_idx * 3 : (angle_idx + 1) * 3]
                 angle_idx += 1
 
                 # Simple rotation (could use proper rotation matrices)
                 bone_length = 0.1  # Default bone length
-                offset = torch.stack([
-                    bone_length * torch.cos(rot[:, 0]) * torch.cos(rot[:, 1]),
-                    bone_length * torch.sin(rot[:, 0]) * torch.cos(rot[:, 1]),
-                    bone_length * torch.sin(rot[:, 1]),
-                ], dim=-1)
+                offset = torch.stack(
+                    [
+                        bone_length * torch.cos(rot[:, 0]) * torch.cos(rot[:, 1]),
+                        bone_length * torch.sin(rot[:, 0]) * torch.cos(rot[:, 1]),
+                        bone_length * torch.sin(rot[:, 1]),
+                    ],
+                    dim=-1,
+                )
 
                 positions[:, i] = positions[:, parent] + offset
 
         return positions
 
-    def _project_to_2d(self, poses_3d: "torch.Tensor") -> "torch.Tensor":
+    def _project_to_2d(self, poses_3d: torch.Tensor) -> torch.Tensor:
         """Project 3D poses to 2D (orthographic)."""
         return poses_3d[:, :, :2]
 
-    def _bone_length_loss(self, poses_3d: "torch.Tensor") -> "torch.Tensor":
+    def _bone_length_loss(self, poses_3d: torch.Tensor) -> torch.Tensor:
         """Compute bone length consistency loss."""
         import torch
 
@@ -411,18 +501,18 @@ class PoseUplifter:
 
         return loss
 
-    def _angle_constraint_loss(self, angles: "torch.Tensor") -> "torch.Tensor":
+    def _angle_constraint_loss(self, angles: torch.Tensor) -> torch.Tensor:
         """Compute joint angle constraint loss."""
         import torch
 
         # Simple constraint: keep angles within reasonable range
         max_angle = np.pi / 2
         violation = torch.relu(torch.abs(angles) - max_angle)
-        return torch.mean(violation ** 2)
+        return torch.mean(violation**2)
 
 
 def uplift_poses(
-    poses_2d: Union[PoseSequence, np.ndarray],
+    poses_2d: PoseSequence | np.ndarray,
     method: str = "mlp",
     **kwargs,
 ) -> PoseSequence:

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4ChFh4LdxVg_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4ChFh4LdxVg-8-rgb_front.mp4",
+  "duration_sec": 37.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.29,
+      "end": 37.5,
+      "label": "Cause, believe it not there, you can take your boat out, raise sails and you can sail all over the bay, but where you're going to run into difficulties is when you're coming back and docking the boat, or leaving the dock.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Cause, believe it not there, you can take your boat out, raise sails and you can sail all over the bay, but where you're going to run into difficulties is when you're coming back and docking the boat, or leaving the dock.",
+  "metadata": {
+    "video_id": "4ChFh4LdxVg",
+    "sentence_id": "4ChFh4LdxVg_3",
+    "video_name": "4ChFh4LdxVg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.932472+00:00Z"
+  }
+}

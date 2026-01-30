@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-IgRdz02_aMM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IgRdz02_aMM.mp4",
+  "glosses": [
+    "faceless"
+  ],
+  "metadata": {
+    "word": "faceless",
+    "entry_word": "faceless",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/IgRdz02_aMM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/faceless"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.775546+00:00Z"
+  }
+}

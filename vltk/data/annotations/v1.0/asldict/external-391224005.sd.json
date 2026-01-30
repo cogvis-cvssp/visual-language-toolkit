@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391224005.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391224005.sd.mp4?s=40067bf09ab1e71f69b36afbf4dd7ae91a42d578&profile_id=164",
+  "glosses": [
+    "busy"
+  ],
+  "metadata": {
+    "word": "busy",
+    "entry_word": "Busy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391224005.sd.mp4?s=40067bf09ab1e71f69b36afbf4dd7ae91a42d578&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/busy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.810788+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-4rA84P-9QMQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/4rA84P-9QMQ.mp4",
+  "glosses": [
+    "duh"
+  ],
+  "metadata": {
+    "word": "duh",
+    "entry_word": "duh",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/4rA84P-9QMQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/duh"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.988201+00:00Z"
+  }
+}

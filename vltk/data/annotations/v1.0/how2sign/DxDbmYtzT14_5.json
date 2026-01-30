@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DxDbmYtzT14_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DxDbmYtzT14-8-rgb_front.mp4",
+  "duration_sec": 48.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.05,
+      "end": 48.78,
+      "label": "The tiger was use as a more of a bone-crushing, breaking, pinning to the ground type of technique.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The tiger was use as a more of a bone-crushing, breaking, pinning to the ground type of technique.",
+  "metadata": {
+    "video_id": "DxDbmYtzT14",
+    "sentence_id": "DxDbmYtzT14_5",
+    "video_name": "DxDbmYtzT14-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.901791+00:00Z"
+  }
+}

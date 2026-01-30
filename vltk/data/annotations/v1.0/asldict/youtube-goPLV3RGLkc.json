@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-goPLV3RGLkc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/goPLV3RGLkc.mp4",
+  "glosses": [
+    "both of us"
+  ],
+  "metadata": {
+    "word": "both of us",
+    "entry_word": "both of us",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/goPLV3RGLkc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/both-of-us"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.387882+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0xpGR4qCpD0_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0xpGR4qCpD0-5-rgb_front.mp4",
+  "duration_sec": 67.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.16,
+      "end": 67.15,
+      "label": "So the first thing you want to do is to hop into the pool, start running back and forth so that we can really get that cardio vascular system up and going.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So the first thing you want to do is to hop into the pool, start running back and forth so that we can really get that cardio vascular system up and going.",
+  "metadata": {
+    "video_id": "0xpGR4qCpD0",
+    "sentence_id": "0xpGR4qCpD0_9",
+    "video_name": "0xpGR4qCpD0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.215994+00:00Z"
+  }
+}

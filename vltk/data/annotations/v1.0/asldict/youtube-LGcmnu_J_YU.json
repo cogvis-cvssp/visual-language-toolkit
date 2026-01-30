@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LGcmnu_J_YU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LGcmnu_J_YU.mp4",
+  "glosses": [
+    "stay in bed"
+  ],
+  "metadata": {
+    "word": "stay in bed",
+    "entry_word": "stay in bed",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LGcmnu_J_YU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stay-in-bed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.581572+00:00Z"
+  }
+}

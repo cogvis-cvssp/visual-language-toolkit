@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1rR7qTEfD-4_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1rR7qTEfD-4-8-rgb_front.mp4",
+  "duration_sec": 38.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.71,
+      "end": 38.69,
+      "label": "Part of the reason we soak is to get rid of the foam but we are also going to remove any foam.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Part of the reason we soak is to get rid of the foam but we are also going to remove any foam.",
+  "metadata": {
+    "video_id": "1rR7qTEfD-4",
+    "sentence_id": "1rR7qTEfD-4_4",
+    "video_name": "1rR7qTEfD-4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.975207+00:00Z"
+  }
+}

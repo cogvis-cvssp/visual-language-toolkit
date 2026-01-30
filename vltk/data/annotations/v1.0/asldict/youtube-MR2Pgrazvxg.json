@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MR2Pgrazvxg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MR2Pgrazvxg.mp4",
+  "glosses": [
+    "voluntary"
+  ],
+  "metadata": {
+    "word": "voluntary",
+    "entry_word": "voluntaries",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MR2Pgrazvxg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/voluntary"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.835631+00:00Z"
+  }
+}

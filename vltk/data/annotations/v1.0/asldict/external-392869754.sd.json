@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392869754.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392869754.sd.mp4?s=3fb3eb02ee944a53878cf0777c6fb9d612216e96&profile_id=164",
+  "glosses": [
+    "roach cannabis"
+  ],
+  "metadata": {
+    "word": "roach cannabis",
+    "entry_word": "Roach (Cannabis)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392869754.sd.mp4?s=3fb3eb02ee944a53878cf0777c6fb9d612216e96&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/roach-cannabis"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.042102+00:00Z"
+  }
+}

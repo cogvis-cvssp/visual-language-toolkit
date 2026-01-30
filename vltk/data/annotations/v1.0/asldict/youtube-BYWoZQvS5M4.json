@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BYWoZQvS5M4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BYWoZQvS5M4.mp4",
+  "glosses": [
+    "castles in the air sky"
+  ],
+  "metadata": {
+    "word": "castles in the air sky",
+    "entry_word": "castles in the air, sky",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BYWoZQvS5M4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/castles-in-the-air-sky"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.160509+00:00Z"
+  }
+}

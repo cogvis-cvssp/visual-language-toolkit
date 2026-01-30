@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MnGJmYNF0lc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MnGJmYNF0lc.mp4",
+  "glosses": [
+    "spent"
+  ],
+  "metadata": {
+    "word": "spent",
+    "entry_word": "spent",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MnGJmYNF0lc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spent"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.334374+00:00Z"
+  }
+}

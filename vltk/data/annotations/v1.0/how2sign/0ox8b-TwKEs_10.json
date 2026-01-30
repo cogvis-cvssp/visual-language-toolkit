@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0ox8b-TwKEs_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0ox8b-TwKEs-5-rgb_front.mp4",
+  "duration_sec": 107.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 102.62,
+      "end": 107.89,
+      "label": "Maybe instead of taking it yourself, you can hand it to the person that's having the phobia or the problem.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Maybe instead of taking it yourself, you can hand it to the person that's having the phobia or the problem.",
+  "metadata": {
+    "video_id": "0ox8b-TwKEs",
+    "sentence_id": "0ox8b-TwKEs_10",
+    "video_name": "0ox8b-TwKEs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.007558+00:00Z"
+  }
+}

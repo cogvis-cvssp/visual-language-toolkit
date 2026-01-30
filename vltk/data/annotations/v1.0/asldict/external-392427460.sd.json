@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392427460.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392427460.sd.mp4?s=a8d9c41705d5c811bc97e0dedc9a23139ca1eb1d&profile_id=164",
+  "glosses": [
+    "property"
+  ],
+  "metadata": {
+    "word": "property",
+    "entry_word": "Property",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392427460.sd.mp4?s=a8d9c41705d5c811bc97e0dedc9a23139ca1eb1d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/property"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.059044+00:00Z"
+  }
+}

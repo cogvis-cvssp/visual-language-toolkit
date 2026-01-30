@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-rlFp25zvtIM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rlFp25zvtIM.mp4",
+  "glosses": [
+    "juvenile"
+  ],
+  "metadata": {
+    "word": "juvenile",
+    "entry_word": "juvenile",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/rlFp25zvtIM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/juvenile"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.276359+00:00Z"
+  }
+}

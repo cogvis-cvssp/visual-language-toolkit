@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fjRJV5nKgQY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fjRJV5nKgQY.mp4",
+  "glosses": [
+    "driver"
+  ],
+  "metadata": {
+    "word": "driver",
+    "entry_word": "driver",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fjRJV5nKgQY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/driver"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.914352+00:00Z"
+  }
+}

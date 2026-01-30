@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1-9KdWON_R0_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1-9KdWON_R0-5-rgb_front.mp4",
+  "duration_sec": 99.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 90.77,
+      "end": 99.71,
+      "label": "With these skills you are going to become a better climber outdoors, safer and more knowledgeable.",
+      "tier": "translation"
+    }
+  ],
+  "text": "With these skills you are going to become a better climber outdoors, safer and more knowledgeable.",
+  "metadata": {
+    "video_id": "1-9KdWON_R0",
+    "sentence_id": "1-9KdWON_R0_9",
+    "video_name": "1-9KdWON_R0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.278115+00:00Z"
+  }
+}

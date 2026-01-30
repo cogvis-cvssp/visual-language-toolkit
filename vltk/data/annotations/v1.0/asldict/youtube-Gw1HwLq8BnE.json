@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Gw1HwLq8BnE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Gw1HwLq8BnE.mp4",
+  "glosses": [
+    "handheld"
+  ],
+  "metadata": {
+    "word": "handheld",
+    "entry_word": "handheld",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Gw1HwLq8BnE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/handheld"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.667215+00:00Z"
+  }
+}

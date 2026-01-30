@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0H0_rY2_6wQ_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0H0_rY2_6wQ-5-rgb_front.mp4",
+  "duration_sec": 103.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.4,
+      "end": 103.9,
+      "label": "If you wanted the project to be drawn out over a couple hours, or break it up into a few days this is really the step that can help you do that, by giving them more opportunities to make some type of decoration on the kite.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you wanted the project to be drawn out over a couple hours, or break it up into a few days this is really the step that can help you do that, by giving them more opportunities to make some type of decoration on the kite.",
+  "metadata": {
+    "video_id": "0H0_rY2_6wQ",
+    "sentence_id": "0H0_rY2_6wQ_6",
+    "video_name": "0H0_rY2_6wQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.916199+00:00Z"
+  }
+}

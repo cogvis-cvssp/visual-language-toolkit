@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0t94zPbIPTw_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0t94zPbIPTw-8-rgb_front.mp4",
+  "duration_sec": 70.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.33,
+      "end": 70.9,
+      "label": "Put it in here, gonna wrap it up, gonna add just a little more olive oil, real simple and put it here and what you're gonna do then is just open up your oven.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Put it in here, gonna wrap it up, gonna add just a little more olive oil, real simple and put it here and what you're gonna do then is just open up your oven.",
+  "metadata": {
+    "video_id": "0t94zPbIPTw",
+    "sentence_id": "0t94zPbIPTw_9",
+    "video_name": "0t94zPbIPTw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.101736+00:00Z"
+  }
+}

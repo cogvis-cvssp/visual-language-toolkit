@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "10i-zHo6pdw_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/10i-zHo6pdw-8-rgb_front.mp4",
+  "duration_sec": 50.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.94,
+      "end": 50.66,
+      "label": "But then there's some of us who get a little bit lazy and don't always wipe it down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But then there's some of us who get a little bit lazy and don't always wipe it down.",
+  "metadata": {
+    "video_id": "10i-zHo6pdw",
+    "sentence_id": "10i-zHo6pdw_5",
+    "video_name": "10i-zHo6pdw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.321901+00:00Z"
+  }
+}

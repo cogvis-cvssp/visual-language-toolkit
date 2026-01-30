@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bCpx9dkhBgc_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bCpx9dkhBgc-5-rgb_front.mp4",
+  "duration_sec": 64.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.09,
+      "end": 64.31,
+      "label": "And if you take a look at the picture here, if you turn it to the left it is going to leave the screw out further.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And if you take a look at the picture here, if you turn it to the left it is going to leave the screw out further.",
+  "metadata": {
+    "video_id": "bCpx9dkhBgc",
+    "sentence_id": "bCpx9dkhBgc_7",
+    "video_name": "bCpx9dkhBgc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.676393+00:00Z"
+  }
+}

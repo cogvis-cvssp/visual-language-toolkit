@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1eA1cI1yI7w_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1eA1cI1yI7w-8-rgb_front.mp4",
+  "duration_sec": 56.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 49.41,
+      "end": 56.22,
+      "label": "If you're done bleeding the brakes, the fluid level in a master cylinder is going to be relatively depleted.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're done bleeding the brakes, the fluid level in a master cylinder is going to be relatively depleted.",
+  "metadata": {
+    "video_id": "1eA1cI1yI7w",
+    "sentence_id": "1eA1cI1yI7w_10",
+    "video_name": "1eA1cI1yI7w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.548754+00:00Z"
+  }
+}

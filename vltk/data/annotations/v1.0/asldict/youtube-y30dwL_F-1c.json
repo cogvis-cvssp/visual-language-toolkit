@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-y30dwL_F-1c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/y30dwL_F-1c.mp4",
+  "glosses": [
+    "stuffier"
+  ],
+  "metadata": {
+    "word": "stuffier",
+    "entry_word": "stuffier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/y30dwL_F-1c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stuffier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.858461+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-CtWAhfREEc_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-CtWAhfREEc-8-rgb_front.mp4",
+  "duration_sec": 34.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.53,
+      "end": 34.0,
+      "label": "It's a form of entertainment that helps people really relax.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's a form of entertainment that helps people really relax.",
+  "metadata": {
+    "video_id": "-CtWAhfREEc",
+    "sentence_id": "-CtWAhfREEc_6",
+    "video_name": "-CtWAhfREEc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.257791+00:00Z"
+  }
+}

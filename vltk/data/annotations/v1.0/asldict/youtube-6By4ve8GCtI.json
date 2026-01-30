@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6By4ve8GCtI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6By4ve8GCtI.mp4",
+  "glosses": [
+    "far"
+  ],
+  "metadata": {
+    "word": "far",
+    "entry_word": "far",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6By4ve8GCtI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/far"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.865661+00:00Z"
+  }
+}

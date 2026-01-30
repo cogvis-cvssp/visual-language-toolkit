@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-1063",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1063.mp4",
+  "glosses": [
+    "rights"
+  ],
+  "metadata": {
+    "word": "rights",
+    "entry_word": "right",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/1063.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rights"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.006516+00:00Z"
+  }
+}

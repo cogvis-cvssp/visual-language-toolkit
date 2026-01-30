@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392018927.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392018927.sd.mp4?s=de3d23d424b17830124a9ba1694a5b045b62ecda&profile_id=164",
+  "glosses": [
+    "every sunday"
+  ],
+  "metadata": {
+    "word": "every sunday",
+    "entry_word": "Every Sunday",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392018927.sd.mp4?s=de3d23d424b17830124a9ba1694a5b045b62ecda&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/every-sunday"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.554063+00:00Z"
+  }
+}

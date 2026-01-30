@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0HObK-sd2ds_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0HObK-sd2ds-5-rgb_front.mp4",
+  "duration_sec": 16.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.08,
+      "end": 16.45,
+      "label": "Things you want to think about is you want a nice size mirror.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Things you want to think about is you want a nice size mirror.",
+  "metadata": {
+    "video_id": "0HObK-sd2ds",
+    "sentence_id": "0HObK-sd2ds_3",
+    "video_name": "0HObK-sd2ds-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.929661+00:00Z"
+  }
+}

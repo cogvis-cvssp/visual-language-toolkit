@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ca1_W8LZUmA_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ca1_W8LZUmA-5-rgb_front.mp4",
+  "duration_sec": 43.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.63,
+      "end": 43.97,
+      "label": "And you want to do that 4, 5, 6 times, allowing your lips to flutter.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you want to do that 4, 5, 6 times, allowing your lips to flutter.",
+  "metadata": {
+    "video_id": "ca1_W8LZUmA",
+    "sentence_id": "ca1_W8LZUmA_4",
+    "video_name": "ca1_W8LZUmA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.060550+00:00Z"
+  }
+}

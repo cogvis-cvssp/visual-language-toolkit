@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392379858.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392379858.sd.mp4?s=ff496b0b719d40d57f0b397fa2799dc90758b191&profile_id=164",
+  "glosses": [
+    "namesake"
+  ],
+  "metadata": {
+    "word": "namesake",
+    "entry_word": "Namesake",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392379858.sd.mp4?s=ff496b0b719d40d57f0b397fa2799dc90758b191&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/namesake"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.070206+00:00Z"
+  }
+}

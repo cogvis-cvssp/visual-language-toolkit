@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "10d1oeViKYw_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/10d1oeViKYw-5-rgb_front.mp4",
+  "duration_sec": 107.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.86,
+      "end": 107.61,
+      "label": "Now if you feel like you still want more of a challenge, bring your hands in, on your toes, and go out to the side, together.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now if you feel like you still want more of a challenge, bring your hands in, on your toes, and go out to the side, together.",
+  "metadata": {
+    "video_id": "10d1oeViKYw",
+    "sentence_id": "10d1oeViKYw_24",
+    "video_name": "10d1oeViKYw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.318251+00:00Z"
+  }
+}

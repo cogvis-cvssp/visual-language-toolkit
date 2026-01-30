@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E5DPRjL6agA_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E5DPRjL6agA-8-rgb_front.mp4",
+  "duration_sec": 15.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.71,
+      "end": 15.73,
+      "label": "What you are going to want to do when you start waxing is you are going to want to take your iron and hold it above the snowboard and touch it with your bar of wax and your wax will begin to drip off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What you are going to want to do when you start waxing is you are going to want to take your iron and hold it above the snowboard and touch it with your bar of wax and your wax will begin to drip off.",
+  "metadata": {
+    "video_id": "E5DPRjL6agA",
+    "sentence_id": "E5DPRjL6agA_1",
+    "video_name": "E5DPRjL6agA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.946196+00:00Z"
+  }
+}

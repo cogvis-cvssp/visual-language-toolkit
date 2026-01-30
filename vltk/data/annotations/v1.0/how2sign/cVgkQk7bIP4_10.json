@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cVgkQk7bIP4_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cVgkQk7bIP4-5-rgb_front.mp4",
+  "duration_sec": 67.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 60.92,
+      "end": 67.92,
+      "label": "She told me my dog responds me, she comes to me, but she respects my husband more.",
+      "tier": "translation"
+    }
+  ],
+  "text": "She told me my dog responds me, she comes to me, but she respects my husband more.",
+  "metadata": {
+    "video_id": "cVgkQk7bIP4",
+    "sentence_id": "cVgkQk7bIP4_10",
+    "video_name": "cVgkQk7bIP4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.039670+00:00Z"
+  }
+}

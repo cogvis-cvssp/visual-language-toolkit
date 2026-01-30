@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-WATER-1414",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WATER-1414.mp4",
+  "glosses": [
+    "liquid"
+  ],
+  "metadata": {
+    "word": "liquid",
+    "entry_word": "liquid",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/WATER-1414.mp4",
+    "word_page_link": "https://www.signasl.org/sign/liquid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.793370+00:00Z"
+  }
+}

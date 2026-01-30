@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392281555.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392281555.sd.mp4?s=e9ad58d8eac31ec6ecd0c7dd0731e2596ff2e95c&profile_id=164",
+  "glosses": [
+    "mainstream"
+  ],
+  "metadata": {
+    "word": "mainstream",
+    "entry_word": "Mainstream",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392281555.sd.mp4?s=e9ad58d8eac31ec6ecd0c7dd0731e2596ff2e95c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/mainstream"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.095778+00:00Z"
+  }
+}

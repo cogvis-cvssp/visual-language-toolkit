@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fvyDE8T9trM_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fvyDE8T9trM-5-rgb_front.mp4",
+  "duration_sec": 104.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 94.87,
+      "end": 104.46,
+      "label": "It's not a question of whether you're going to serve, because you are, it's a question when is it more convenient for you to serve.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's not a question of whether you're going to serve, because you are, it's a question when is it more convenient for you to serve.",
+  "metadata": {
+    "video_id": "fvyDE8T9trM",
+    "sentence_id": "fvyDE8T9trM_7",
+    "video_name": "fvyDE8T9trM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.635044+00:00Z"
+  }
+}

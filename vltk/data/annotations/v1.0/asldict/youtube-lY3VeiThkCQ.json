@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lY3VeiThkCQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lY3VeiThkCQ.mp4",
+  "glosses": [
+    "blazes"
+  ],
+  "metadata": {
+    "word": "blazes",
+    "entry_word": "blazes",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lY3VeiThkCQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/blazes"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.074757+00:00Z"
+  }
+}

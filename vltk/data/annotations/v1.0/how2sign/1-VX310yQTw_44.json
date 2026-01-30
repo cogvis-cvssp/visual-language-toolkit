@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1-VX310yQTw_44",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1-VX310yQTw-1-rgb_front.mp4",
+  "duration_sec": 173.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 166.64,
+      "end": 173.38,
+      "label": "After I shoot, I'm keeping my head down and keeping my body down that way I'm not affecting by making any sudden movements.",
+      "tier": "translation"
+    }
+  ],
+  "text": "After I shoot, I'm keeping my head down and keeping my body down that way I'm not affecting by making any sudden movements.",
+  "metadata": {
+    "video_id": "1-VX310yQTw",
+    "sentence_id": "1-VX310yQTw_44",
+    "video_name": "1-VX310yQTw-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.289449+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5T4P9SM0_ck_33",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5T4P9SM0_ck-5-rgb_front.mp4",
+  "duration_sec": 89.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.49,
+      "end": 89.72,
+      "label": "Good.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Good.",
+  "metadata": {
+    "video_id": "5T4P9SM0_ck",
+    "sentence_id": "5T4P9SM0_ck_33",
+    "video_name": "5T4P9SM0_ck-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.086579+00:00Z"
+  }
+}

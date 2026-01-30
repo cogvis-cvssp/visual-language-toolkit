@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-stones2",
+  "dataset": "asldict",
+  "video_relative_path": "videos/stones2.mp4",
+  "glosses": [
+    "stones"
+  ],
+  "metadata": {
+    "word": "stones",
+    "entry_word": "stones",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/stones2.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stones"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.752580+00:00Z"
+  }
+}

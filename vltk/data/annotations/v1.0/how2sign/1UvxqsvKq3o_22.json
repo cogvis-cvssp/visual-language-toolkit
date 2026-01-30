@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1UvxqsvKq3o_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1UvxqsvKq3o-5-rgb_front.mp4",
+  "duration_sec": 167.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 163.9,
+      "end": 167.84,
+      "label": "The next one, and then the next one, just like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The next one, and then the next one, just like that.",
+  "metadata": {
+    "video_id": "1UvxqsvKq3o",
+    "sentence_id": "1UvxqsvKq3o_22",
+    "video_name": "1UvxqsvKq3o-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.226426+00:00Z"
+  }
+}

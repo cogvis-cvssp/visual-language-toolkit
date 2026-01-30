@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14vF1lPQCgc_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14vF1lPQCgc-8-rgb_front.mp4",
+  "duration_sec": 54.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.69,
+      "end": 54.96,
+      "label": "When you hold the string nice and taut the needle will go right through easily.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When you hold the string nice and taut the needle will go right through easily.",
+  "metadata": {
+    "video_id": "14vF1lPQCgc",
+    "sentence_id": "14vF1lPQCgc_8",
+    "video_name": "14vF1lPQCgc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.481712+00:00Z"
+  }
+}

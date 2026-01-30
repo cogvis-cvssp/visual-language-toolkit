@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2-5R15AFLs8_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2-5R15AFLs8-8-rgb_front.mp4",
+  "duration_sec": 88.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.39,
+      "end": 88.2,
+      "label": "And if you would like to add another orange peel on top, feel free to do so.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And if you would like to add another orange peel on top, feel free to do so.",
+  "metadata": {
+    "video_id": "2-5R15AFLs8",
+    "sentence_id": "2-5R15AFLs8_14",
+    "video_name": "2-5R15AFLs8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.111410+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392867270.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392867270.sd.mp4?s=e37bb1a6edeaafcf328015ee88a338f42c1b76f9&profile_id=164",
+  "glosses": [
+    "meridian"
+  ],
+  "metadata": {
+    "word": "meridian",
+    "entry_word": "Longitude",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392867270.sd.mp4?s=e37bb1a6edeaafcf328015ee88a338f42c1b76f9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/meridian"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.420860+00:00Z"
+  }
+}

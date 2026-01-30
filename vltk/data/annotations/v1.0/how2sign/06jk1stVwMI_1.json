@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "06jk1stVwMI_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/06jk1stVwMI-5-rgb_front.mp4",
+  "duration_sec": 11.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.61,
+      "end": 11.61,
+      "label": "As long as it's still comfortable for you to be lying on your back.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As long as it's still comfortable for you to be lying on your back.",
+  "metadata": {
+    "video_id": "06jk1stVwMI",
+    "sentence_id": "06jk1stVwMI_1",
+    "video_name": "06jk1stVwMI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.672725+00:00Z"
+  }
+}

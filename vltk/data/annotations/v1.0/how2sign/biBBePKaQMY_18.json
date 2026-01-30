@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "biBBePKaQMY_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/biBBePKaQMY-4-rgb_front.mp4",
+  "duration_sec": 82.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.19,
+      "end": 82.59,
+      "label": "OK, some people have filters, sanitizers and other things that's going to kill that bacteria.",
+      "tier": "translation"
+    }
+  ],
+  "text": "OK, some people have filters, sanitizers and other things that's going to kill that bacteria.",
+  "metadata": {
+    "video_id": "biBBePKaQMY",
+    "sentence_id": "biBBePKaQMY_18",
+    "video_name": "biBBePKaQMY-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.823536+00:00Z"
+  }
+}

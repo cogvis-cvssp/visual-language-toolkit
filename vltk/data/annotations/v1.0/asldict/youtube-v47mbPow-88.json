@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-v47mbPow-88",
+  "dataset": "asldict",
+  "video_relative_path": "videos/v47mbPow-88.mp4",
+  "glosses": [
+    "four of us"
+  ],
+  "metadata": {
+    "word": "four of us",
+    "entry_word": "four of us",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/v47mbPow-88.mp4",
+    "word_page_link": "https://www.signasl.org/sign/four-of-us"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.488266+00:00Z"
+  }
+}

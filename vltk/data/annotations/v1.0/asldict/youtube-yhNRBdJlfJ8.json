@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yhNRBdJlfJ8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yhNRBdJlfJ8.mp4",
+  "glosses": [
+    "address"
+  ],
+  "metadata": {
+    "word": "address",
+    "entry_word": "address",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yhNRBdJlfJ8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/address"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.300520+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-broom",
+  "dataset": "asldict",
+  "video_relative_path": "videos/broom.mp4",
+  "glosses": [
+    "sweep"
+  ],
+  "metadata": {
+    "word": "sweep",
+    "entry_word": "broom",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/broom.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sweep"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.091091+00:00Z"
+  }
+}

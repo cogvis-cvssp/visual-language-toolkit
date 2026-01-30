@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cH27PiYX6gI_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cH27PiYX6gI-9-rgb_front.mp4",
+  "duration_sec": 68.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.56,
+      "end": 68.72,
+      "label": "What you do not want to do, is go back and forth, or go up like this, because that will actually cause your gums to kind of swell, if you're going back and forth,and it will also cause your gums to recede,and then you'll start to become, having sensitive teeth, so you want to go in a circular motion.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What you do not want to do, is go back and forth, or go up like this, because that will actually cause your gums to kind of swell, if you're going back and forth,and it will also cause your gums to recede,and then you'll start to become, having sensitive teeth, so you want to go in a circular motion.",
+  "metadata": {
+    "video_id": "cH27PiYX6gI",
+    "sentence_id": "cH27PiYX6gI_11",
+    "video_name": "cH27PiYX6gI-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.983623+00:00Z"
+  }
+}

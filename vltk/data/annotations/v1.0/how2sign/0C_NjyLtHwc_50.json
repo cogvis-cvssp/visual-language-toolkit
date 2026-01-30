@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0C_NjyLtHwc_50",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0C_NjyLtHwc-8-rgb_front.mp4",
+  "duration_sec": 163.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 158.45,
+      "end": 163.55,
+      "label": "I like to do maybe three or four runs through it before I tie it off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I like to do maybe three or four runs through it before I tie it off.",
+  "metadata": {
+    "video_id": "0C_NjyLtHwc",
+    "sentence_id": "0C_NjyLtHwc_50",
+    "video_name": "0C_NjyLtHwc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.807806+00:00Z"
+  }
+}

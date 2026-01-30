@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wl4KeUgFhtM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wl4KeUgFhtM.mp4",
+  "glosses": [
+    "windsurf"
+  ],
+  "metadata": {
+    "word": "windsurf",
+    "entry_word": "windsurf",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wl4KeUgFhtM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/windsurf"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.182481+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lcqEidAgTZM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lcqEidAgTZM.mp4",
+  "glosses": [
+    "relay"
+  ],
+  "metadata": {
+    "word": "relay",
+    "entry_word": "relay",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lcqEidAgTZM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/relay"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.689843+00:00Z"
+  }
+}

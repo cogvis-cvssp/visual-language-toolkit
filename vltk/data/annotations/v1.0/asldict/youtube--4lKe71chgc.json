@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--4lKe71chgc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-4lKe71chgc.mp4",
+  "glosses": [
+    "bittersweet"
+  ],
+  "metadata": {
+    "word": "bittersweet",
+    "entry_word": "bittersweet",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-4lKe71chgc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bittersweet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.025611+00:00Z"
+  }
+}

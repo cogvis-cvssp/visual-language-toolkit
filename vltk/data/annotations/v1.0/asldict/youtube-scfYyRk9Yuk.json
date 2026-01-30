@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-scfYyRk9Yuk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/scfYyRk9Yuk.mp4",
+  "glosses": [
+    "between a rock and a hard placebetween the devil and the deep blue sea"
+  ],
+  "metadata": {
+    "word": "between a rock and a hard placebetween the devil and the deep blue sea",
+    "entry_word": "between a rock and a hard place,between the devil and the deep blue sea",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/scfYyRk9Yuk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/between-a-rock-and-a-hard-placebetween-the-devil-and-the-deep-blue-sea"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.920618+00:00Z"
+  }
+}

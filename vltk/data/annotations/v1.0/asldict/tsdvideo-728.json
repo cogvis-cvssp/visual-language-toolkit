@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-728",
+  "dataset": "asldict",
+  "video_relative_path": "videos/728.mp4",
+  "glosses": [
+    "troy ounce"
+  ],
+  "metadata": {
+    "word": "troy ounce",
+    "entry_word": "ounce",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/728.mp4",
+    "word_page_link": "https://www.signasl.org/sign/troy-ounce"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.997273+00:00Z"
+  }
+}

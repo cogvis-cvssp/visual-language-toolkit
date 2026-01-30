@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-independent_clause",
+  "dataset": "asldict",
+  "video_relative_path": "videos/independent_clause.mp4",
+  "glosses": [
+    "main clause"
+  ],
+  "metadata": {
+    "word": "main clause",
+    "entry_word": "independent clause",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/independent_clause.mp4",
+    "word_page_link": "https://www.signasl.org/sign/main-clause"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.091502+00:00Z"
+  }
+}

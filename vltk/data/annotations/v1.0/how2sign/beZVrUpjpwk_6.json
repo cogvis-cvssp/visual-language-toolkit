@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "beZVrUpjpwk_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/beZVrUpjpwk-8-rgb_front.mp4",
+  "duration_sec": 45.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.07,
+      "end": 45.72,
+      "label": "If I took their shoulders and drew lines off their shoulders, they are facing right to the basket.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If I took their shoulders and drew lines off their shoulders, they are facing right to the basket.",
+  "metadata": {
+    "video_id": "beZVrUpjpwk",
+    "sentence_id": "beZVrUpjpwk_6",
+    "video_name": "beZVrUpjpwk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.797072+00:00Z"
+  }
+}

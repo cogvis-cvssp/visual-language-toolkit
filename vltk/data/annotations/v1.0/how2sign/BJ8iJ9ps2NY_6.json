@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BJ8iJ9ps2NY_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BJ8iJ9ps2NY-8-rgb_front.mp4",
+  "duration_sec": 99.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.07,
+      "end": 99.57,
+      "label": "Thatâs really important and weâre going to talk about that in segments after this, but the multiple listing service is really the main place where Realtors and their clients go to look for properties, thatâs pretty much the place to market your home on the internet, the Multiple Listing Service.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Thatâs really important and weâre going to talk about that in segments after this, but the multiple listing service is really the main place where Realtors and their clients go to look for properties, thatâs pretty much the place to market your home on the internet, the Multiple Listing Service.",
+  "metadata": {
+    "video_id": "BJ8iJ9ps2NY",
+    "sentence_id": "BJ8iJ9ps2NY_6",
+    "video_name": "BJ8iJ9ps2NY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.235945+00:00Z"
+  }
+}

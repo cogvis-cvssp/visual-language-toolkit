@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ydeBb_rJejg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ydeBb_rJejg.mp4",
+  "glosses": [
+    "facing"
+  ],
+  "metadata": {
+    "word": "facing",
+    "entry_word": "facing",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ydeBb_rJejg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/facing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.780813+00:00Z"
+  }
+}

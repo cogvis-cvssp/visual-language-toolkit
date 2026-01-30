@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DDbXcFzIXH4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DDbXcFzIXH4-8-rgb_front.mp4",
+  "duration_sec": 16.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.59,
+      "end": 16.46,
+      "label": "This is just like on a regular button down the front oxford shirt that has cuffs, boring old plain shirt that a man would wear with a tie.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is just like on a regular button down the front oxford shirt that has cuffs, boring old plain shirt that a man would wear with a tie.",
+  "metadata": {
+    "video_id": "DDbXcFzIXH4",
+    "sentence_id": "DDbXcFzIXH4_1",
+    "video_name": "DDbXcFzIXH4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.688564+00:00Z"
+  }
+}

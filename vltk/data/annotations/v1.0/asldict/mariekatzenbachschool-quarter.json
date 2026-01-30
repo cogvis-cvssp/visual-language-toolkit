@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-quarter",
+  "dataset": "asldict",
+  "video_relative_path": "videos/quarter.mp4",
+  "glosses": [
+    "twenty five percent"
+  ],
+  "metadata": {
+    "word": "twenty five percent",
+    "entry_word": "quarter",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/quarter.mp4",
+    "word_page_link": "https://www.signasl.org/sign/twenty-five-percent"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.110978+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aSjHu-I75bE_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aSjHu-I75bE-5-rgb_front.mp4",
+  "duration_sec": 41.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.17,
+      "end": 41.23,
+      "label": "Reading isn't just taught in a text book or just by reading to your child.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Reading isn't just taught in a text book or just by reading to your child.",
+  "metadata": {
+    "video_id": "aSjHu-I75bE",
+    "sentence_id": "aSjHu-I75bE_3",
+    "video_name": "aSjHu-I75bE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.509501+00:00Z"
+  }
+}

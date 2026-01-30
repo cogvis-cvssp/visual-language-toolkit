@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392413754.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392413754.sd.mp4?s=4df3976950bec2f70e2f63bca80807975f58b94e&profile_id=164",
+  "glosses": [
+    "pioneer"
+  ],
+  "metadata": {
+    "word": "pioneer",
+    "entry_word": "Pioneer",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392413754.sd.mp4?s=4df3976950bec2f70e2f63bca80807975f58b94e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pioneer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.424162+00:00Z"
+  }
+}

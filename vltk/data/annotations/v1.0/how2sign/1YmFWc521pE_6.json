@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1YmFWc521pE_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1YmFWc521pE-8-rgb_front.mp4",
+  "duration_sec": 63.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.41,
+      "end": 63.12,
+      "label": "What the staff needs to remember that they're trying to further the organization, they're taking a day to day needy greedy work of the group and making it happen.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What the staff needs to remember that they're trying to further the organization, they're taking a day to day needy greedy work of the group and making it happen.",
+  "metadata": {
+    "video_id": "1YmFWc521pE",
+    "sentence_id": "1YmFWc521pE_6",
+    "video_name": "1YmFWc521pE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.337521+00:00Z"
+  }
+}

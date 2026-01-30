@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-O2Rd6_HaGWQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/O2Rd6_HaGWQ.mp4",
+  "glosses": [
+    "smart"
+  ],
+  "metadata": {
+    "word": "smart",
+    "entry_word": "impertinent",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/O2Rd6_HaGWQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/smart"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.044018+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aCc-DzPTDo4_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aCc-DzPTDo4-5-rgb_front.mp4",
+  "duration_sec": 123.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 121.01,
+      "end": 123.26,
+      "label": "So, you can always cut off the greenery.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, you can always cut off the greenery.",
+  "metadata": {
+    "video_id": "aCc-DzPTDo4",
+    "sentence_id": "aCc-DzPTDo4_12",
+    "video_name": "aCc-DzPTDo4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.422049+00:00Z"
+  }
+}

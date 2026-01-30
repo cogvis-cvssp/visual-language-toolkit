@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "15bYoBr7BWs_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/15bYoBr7BWs-8-rgb_front.mp4",
+  "duration_sec": 69.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.43,
+      "end": 69.27,
+      "label": "We're going to take out these old cobwebs that are up in the eaves, that kind of thing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to take out these old cobwebs that are up in the eaves, that kind of thing.",
+  "metadata": {
+    "video_id": "15bYoBr7BWs",
+    "sentence_id": "15bYoBr7BWs_18",
+    "video_name": "15bYoBr7BWs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.509696+00:00Z"
+  }
+}

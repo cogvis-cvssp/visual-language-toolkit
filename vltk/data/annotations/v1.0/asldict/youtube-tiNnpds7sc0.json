@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tiNnpds7sc0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tiNnpds7sc0.mp4",
+  "glosses": [
+    "ambulance"
+  ],
+  "metadata": {
+    "word": "ambulance",
+    "entry_word": "ambulance",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tiNnpds7sc0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ambulance"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.671878+00:00Z"
+  }
+}

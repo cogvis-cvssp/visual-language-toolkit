@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5hIy4xbwFrw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5hIy4xbwFrw.mp4",
+  "glosses": [
+    "shut"
+  ],
+  "metadata": {
+    "word": "shut",
+    "entry_word": "close",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5hIy4xbwFrw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shut"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.806953+00:00Z"
+  }
+}

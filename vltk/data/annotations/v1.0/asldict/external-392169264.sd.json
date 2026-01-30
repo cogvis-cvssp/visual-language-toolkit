@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392169264.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392169264.sd.mp4?s=d317eb5c706f384a76f24bd8ee0d12aad39d95d6&profile_id=164",
+  "glosses": [
+    "headshaking"
+  ],
+  "metadata": {
+    "word": "headshaking",
+    "entry_word": "Headshake",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392169264.sd.mp4?s=d317eb5c706f384a76f24bd8ee0d12aad39d95d6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/headshaking"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.826901+00:00Z"
+  }
+}

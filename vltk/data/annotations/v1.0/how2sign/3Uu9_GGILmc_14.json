@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Uu9_GGILmc_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Uu9_GGILmc-8-rgb_front.mp4",
+  "duration_sec": 59.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.15,
+      "end": 59.44,
+      "label": "You want to kind of keep it concentrated toward the end.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to kind of keep it concentrated toward the end.",
+  "metadata": {
+    "video_id": "3Uu9_GGILmc",
+    "sentence_id": "3Uu9_GGILmc_14",
+    "video_name": "3Uu9_GGILmc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.692983+00:00Z"
+  }
+}

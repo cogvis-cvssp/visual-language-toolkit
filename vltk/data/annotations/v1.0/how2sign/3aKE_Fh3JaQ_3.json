@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3aKE_Fh3JaQ_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3aKE_Fh3JaQ-8-rgb_front.mp4",
+  "duration_sec": 29.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.59,
+      "end": 29.44,
+      "label": "We're going to start with the basic beginner forehand grip.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to start with the basic beginner forehand grip.",
+  "metadata": {
+    "video_id": "3aKE_Fh3JaQ",
+    "sentence_id": "3aKE_Fh3JaQ_3",
+    "video_name": "3aKE_Fh3JaQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.714931+00:00Z"
+  }
+}

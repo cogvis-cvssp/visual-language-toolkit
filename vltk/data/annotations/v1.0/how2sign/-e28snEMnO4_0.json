@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-e28snEMnO4_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-e28snEMnO4-5-rgb_front.mp4",
+  "duration_sec": 6.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.33,
+      "end": 6.12,
+      "label": "When you're designing stuff, remember that functionality, always comes in to play.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When you're designing stuff, remember that functionality, always comes in to play.",
+  "metadata": {
+    "video_id": "-e28snEMnO4",
+    "sentence_id": "-e28snEMnO4_0",
+    "video_name": "-e28snEMnO4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.395569+00:00Z"
+  }
+}

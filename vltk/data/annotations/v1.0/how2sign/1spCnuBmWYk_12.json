@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1spCnuBmWYk_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1spCnuBmWYk-8-rgb_front.mp4",
+  "duration_sec": 67.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.51,
+      "end": 67.86,
+      "label": "Be sure that all of the buckets are either up out of baby's reach or that your child is secured out away from the kitchen if you're cleaning.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Be sure that all of the buckets are either up out of baby's reach or that your child is secured out away from the kitchen if you're cleaning.",
+  "metadata": {
+    "video_id": "1spCnuBmWYk",
+    "sentence_id": "1spCnuBmWYk_12",
+    "video_name": "1spCnuBmWYk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.033925+00:00Z"
+  }
+}

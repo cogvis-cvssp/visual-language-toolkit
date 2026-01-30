@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392512479.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392512479.sd.mp4?s=266357a666df72bbd7e2c2329a7dcb237eb0211a&profile_id=164",
+  "glosses": [
+    "thousand"
+  ],
+  "metadata": {
+    "word": "thousand",
+    "entry_word": "Thousand",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392512479.sd.mp4?s=266357a666df72bbd7e2c2329a7dcb237eb0211a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thousand"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.507972+00:00Z"
+  }
+}

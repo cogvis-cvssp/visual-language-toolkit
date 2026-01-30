@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1SKkAQIN7tY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1SKkAQIN7tY.mp4",
+  "glosses": [
+    "grow apart grow away from"
+  ],
+  "metadata": {
+    "word": "grow apart grow away from",
+    "entry_word": "grow apart, grow away from",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1SKkAQIN7tY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/grow-apart-grow-away-from"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.521779+00:00Z"
+  }
+}

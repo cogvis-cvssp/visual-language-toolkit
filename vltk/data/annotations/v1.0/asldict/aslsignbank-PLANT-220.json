@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-PLANT-220",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PLANT-220.mp4",
+  "glosses": [
+    "plant life"
+  ],
+  "metadata": {
+    "word": "plant life",
+    "entry_word": "plant",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/PLANT-220.mp4",
+    "word_page_link": "https://www.signasl.org/sign/plant-life"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.502731+00:00Z"
+  }
+}

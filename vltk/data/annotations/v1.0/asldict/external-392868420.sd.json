@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392868420.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392868420.sd.mp4?s=2536562969d3f52e948ab2d02594ed2777653f2d&profile_id=164",
+  "glosses": [
+    "spending money"
+  ],
+  "metadata": {
+    "word": "spending money",
+    "entry_word": "Pocket Money",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392868420.sd.mp4?s=2536562969d3f52e948ab2d02594ed2777653f2d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/spending-money"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.333033+00:00Z"
+  }
+}

@@ -1,0 +1,3485 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5129558040617440365",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5129558040617440365.mp4",
+  "duration_sec": 3519.171,
+  "segments": [
+    {
+      "start": 16.981,
+      "end": 22.561,
+      "label": "Three centuries ago, the great English scientist Sir Isaac Newton wrote:",
+      "tier": "subtitle"
+    },
+    {
+      "start": 23.541,
+      "end": 27.621,
+      "label": "\"I seem to have been only like a boy playing on the sea shore",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.621,
+      "end": 32.841,
+      "label": "\"whilst the great ocean of truth lay all undiscovered before me.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 39.831,
+      "end": 44.841,
+      "label": "Today, once again, we are like children playing on the sea shore,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 44.841,
+      "end": 49.061,
+      "label": "but the great ocean of truth is no longer undiscovered.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.541,
+      "end": 62.371,
+      "label": "We have unlocked the secrets of matter - the atom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 62.371,
+      "end": 67.581,
+      "label": "We have unravelled the molecule of life - DNA.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 67.581,
+      "end": 73.671,
+      "label": "And we have created a form of artificial intelligence - the computer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 77.091,
+      "end": 81.921,
+      "label": "The discovery of the fundamental laws of nature in the 20th century",
+      "tier": "subtitle"
+    },
+    {
+      "start": 81.921,
+      "end": 86.371,
+      "label": "will open up unparalleled possibilities for the 21st.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 86.371,
+      "end": 89.981,
+      "label": "We are making the historic transition",
+      "tier": "subtitle"
+    },
+    {
+      "start": 89.981,
+      "end": 94.901,
+      "label": "from the age of scientific discovery to the age of scientific mastery",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.901,
+      "end": 100.901,
+      "label": "in which we will be able to manipulate and mould nature almost to our wishes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 103.111,
+      "end": 110.091,
+      "label": "I will show you just how rapidly and radically science is transforming our lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 111.361,
+      "end": 116.371,
+      "label": "I believe this will confront us with profound challenges and choices,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 116.371,
+      "end": 120.361,
+      "label": "so profound that we have to start to address them today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.361,
+      "end": 150.221,
+      "label": "In the coming decades, we'll see how we are becoming masters of intelligence,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.221,
+      "end": 156.641,
+      "label": "how science will allow us to create and manipulate intelligence almost at will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.641,
+      "end": 162.221,
+      "label": "This mastery of intelligence will enable us to design new worlds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 162.221,
+      "end": 164.651,
+      "label": "but this is just the first step.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 164.651,
+      "end": 170.891,
+      "label": "From mastering machine intelligence, we'll move to creating intelligent machines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.891,
+      "end": 175.951,
+      "label": "Welcome, Dr Kaku. Glad to be here, Asimo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 175.951,
+      "end": 179.511,
+      "label": "And, ultimately, we will redesign our own minds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.671,
+      "end": 187.111,
+      "label": "Driving all this is the exponential growth of computing power.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 189.121,
+      "end": 192.361,
+      "label": "This is the old IBM 1401.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 192.361,
+      "end": 196.431,
+      "label": "Back in the 1960s, it was state of the art.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.431,
+      "end": 201.781,
+      "label": "It was an engineering marvel. It filled up an entire room, it weighed four tons,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 201.781,
+      "end": 206.141,
+      "label": "and in today's money it would cost about £1 million.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 206.141,
+      "end": 211.761,
+      "label": "The old 1401 could perform just over 4,000 calculations per second.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 211.761,
+      "end": 214.581,
+      "label": "This is a mobile phone of today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 214.581,
+      "end": 217.011,
+      "label": "It costs about £50,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 217.011,
+      "end": 220.531,
+      "label": "it has a microchip the size of your fingernail,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.531,
+      "end": 224.791,
+      "label": "and it can do about one billion calculations per second.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 224.791,
+      "end": 228.541,
+      "label": "That's 300,000 times faster than the old 1401.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 232.951,
+      "end": 239.001,
+      "label": "The exponential growth of computer power will profoundly reshape all of human civilisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.001,
+      "end": 245.001,
+      "label": "By 2020, a chip with today's processing power will cost about a penny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 245.001,
+      "end": 249.361,
+      "label": "That's the cost of scrap paper that we simply throw away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 249.361,
+      "end": 255.401,
+      "label": "And children will wonder how could we possibly have lived in a world that was dumb?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 257.371,
+      "end": 262.531,
+      "label": "Our world is already much smarter than 10 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 262.531,
+      "end": 267.031,
+      "label": "And as computing power doubles every 18 months,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.031,
+      "end": 271.291,
+      "label": "it's propelling us toward a very different future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.761,
+      "end": 279.361,
+      "label": "I'm sitting in this car, but I'm not steering.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 279.361,
+      "end": 285.831,
+      "label": "My foot is not on the accelerator, I'm not driving at all. The car is driving itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 297.401,
+      "end": 301.481,
+      "label": "This car uses GPS systems and laser sensors",
+      "tier": "subtitle"
+    },
+    {
+      "start": 301.481,
+      "end": 306.261,
+      "label": "to find its way and avoid obstacles, completely autonomously.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 307.251,
+      "end": 313.861,
+      "label": "And all this achieved with the processing power of just eight desktop computers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.141,
+      "end": 337.391,
+      "label": "Very soon, not just our cars, but our roads will also be smart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.391,
+      "end": 343.951,
+      "label": "Built-in microchips will manage traffic and what once seemed a futuristic fantasy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 343.951,
+      "end": 345.971,
+      "label": "will soon become reality.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.971,
+      "end": 348.451,
+      "label": "The city of tomorrow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 348.451,
+      "end": 351.081,
+      "label": "Vehicles, electronically paced,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 351.081,
+      "end": 355.721,
+      "label": "travel routes remarkably safe, swift and efficient.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 358.251,
+      "end": 363.921,
+      "label": "I believe that in the future the very words \"traffic accident\", \"traffic jam\",",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.921,
+      "end": 368.931,
+      "label": "will be something that disappears from the English language.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 368.931,
+      "end": 373.341,
+      "label": "By 2020, intelligence will be everywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 373.341,
+      "end": 378.121,
+      "label": "Not just in a car or the roads, but practically in every object.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 381.681,
+      "end": 385.531,
+      "label": "Scientists call it ubiquitous computing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 387.451,
+      "end": 393.121,
+      "label": "What's ahead is pretty inevitable if you look at the last three decades.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 393.121,
+      "end": 396.921,
+      "label": "The '80s, the decade of the microprocessor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.921,
+      "end": 401.751,
+      "label": "symbolised by the personal computer. That's when we built our computers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 401.751,
+      "end": 407.791,
+      "label": "The '90s, the decade of networks and communications, symbolised by the World Wide Web,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 407.791,
+      "end": 412.581,
+      "label": "was when we connected our computers together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 412.581,
+      "end": 417.451,
+      "label": "In this decade, it's computing that's everywhere, connected to everything,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 417.451,
+      "end": 422.141,
+      "label": "and embedded in everything. You'll know ubiquitous computing has arrived",
+      "tier": "subtitle"
+    },
+    {
+      "start": 422.141,
+      "end": 427.111,
+      "label": "when you realise computers have become invisible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.111,
+      "end": 433.151,
+      "label": "Already we have computers in our phones, TV sets, stereos, wristwatches and dishwashers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 433.151,
+      "end": 439.531,
+      "label": "but in the future computers will move even deeper into the very fabric of our lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 441.781,
+      "end": 446.611,
+      "label": "In just a few years, basic microchips will be so cheap",
+      "tier": "subtitle"
+    },
+    {
+      "start": 446.611,
+      "end": 452.371,
+      "label": "they could be built into every product we buy - an invisible, intelligent network",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.371,
+      "end": 456.971,
+      "label": "hidden in our walls, our furniture, even our clothing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 461.001,
+      "end": 468.921,
+      "label": "Wearable computers will continuously monitor our health. It's like having a personalised doctor on call,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.921,
+      "end": 470.701,
+      "label": "24 hours a day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.701,
+      "end": 477.261,
+      "label": "In case of an emergency, like a heart attack, your clothing will upload your entire medical history,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.261,
+      "end": 483.221,
+      "label": "locate your position and call for an ambulance, all while you are unconscious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.861,
+      "end": 492.451,
+      "label": "We will be reliant on computers and networks to a degree we've never imagined.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 492.451,
+      "end": 497.421,
+      "label": "We'll all be a little like Blanche DuBois in Streetcar Named Desire,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 497.421,
+      "end": 500.931,
+      "label": "where she says, \"I have always relied upon the kindness of strangers.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 500.931,
+      "end": 506.981,
+      "label": "In this case, the strangers will be machines toiling away in complete anonymity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 506.981,
+      "end": 510.361,
+      "label": "You won't even know they exist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 515.511,
+      "end": 519.541,
+      "label": "You see this aspirin pill? Looks pretty ordinary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 519.541,
+      "end": 525.591,
+      "label": "But, believe it or not, in the future, this could have the power of a PC and a video camera",
+      "tier": "subtitle"
+    },
+    {
+      "start": 525.591,
+      "end": 529.721,
+      "label": "and it could photograph all your internal organs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 529.721,
+      "end": 534.311,
+      "label": "It's sort of like swallowing an entire medical laboratory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.471,
+      "end": 543.921,
+      "label": "So, in the future, computers could monitor your health from the outside and the inside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 545.701,
+      "end": 553.251,
+      "label": "'But perhaps the biggest impact will come when ubiquitous intelligence combines with another technology -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.251,
+      "end": 555.541,
+      "label": "'the internet.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 557.281,
+      "end": 563.701,
+      "label": "In the future, the internet will be everywhere, including your sunglasses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.701,
+      "end": 568.291,
+      "label": "It will be projected from the glasses into your retina.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 569.281,
+      "end": 574.481,
+      "label": "Or you will use the lens of your glasses as a movie screen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 574.481,
+      "end": 580.621,
+      "label": "In other words, your eyeglasses could be your future home entertainment centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.931,
+      "end": 586.251,
+      "label": "Your glasses will provide you with a constant flow of information.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 586.251,
+      "end": 591.871,
+      "label": "They'll recognise people's faces and download their personal profiles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 601.901,
+      "end": 607.481,
+      "label": "500 years ago, the mass distribution of books set off an intellectual explosion",
+      "tier": "subtitle"
+    },
+    {
+      "start": 607.481,
+      "end": 610.111,
+      "label": "with the coming of the Renaissance,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.111,
+      "end": 616.151,
+      "label": "but today, with the internet and ubiquitous computing, it's an even greater revolution.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 616.151,
+      "end": 621.451,
+      "label": "First, it's global. It's not just for the elites, it's for everyone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.451,
+      "end": 624.641,
+      "label": "Second, it's interactive. Ideas get dissected.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.641,
+      "end": 627.971,
+      "label": "This is democracy in action.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 630.171,
+      "end": 638.171,
+      "label": "This revolution is just the first stage in our mastery of machine intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.921,
+      "end": 648.431,
+      "label": "'And it's changing not just our ideas, but our relationships with each other.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 652.001,
+      "end": 657.951,
+      "label": "So here I am, dancing in a virtual world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.001,
+      "end": 660.781,
+      "label": "My dancing partners are real,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.781,
+      "end": 668.041,
+      "label": "but they're located several hundred miles from here, so I'm dancing with a virtual three-dimensional image,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 668.041,
+      "end": 671.401,
+      "label": "transmitted to me in real time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 671.401,
+      "end": 675.901,
+      "label": "Simultaneously, my image is being transmitted to them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.111,
+      "end": 682.141,
+      "label": "'This new technology is called tele-immersion.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 693.501,
+      "end": 700.231,
+      "label": "Three-dimensional technologies like tele-immersion have virtually limitless possibilities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.231,
+      "end": 706.371,
+      "label": "They could be the evolutionary successor of the telephone and might even reduce air travel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.371,
+      "end": 710.831,
+      "label": "Now, at the present time, the technology is in its early stages,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 710.831,
+      "end": 716.361,
+      "label": "but imagine in the future having an entire business conference in a virtual world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.361,
+      "end": 722.831,
+      "label": "Imagine celebrating a virtual Christmas party with friends and relatives in a virtual living room,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 722.831,
+      "end": 725.451,
+      "label": "even if thousands of miles away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 725.451,
+      "end": 731.501,
+      "label": "Imagine a virtual television programme, as if you are sitting right there in the audience",
+      "tier": "subtitle"
+    },
+    {
+      "start": 731.501,
+      "end": 737.871,
+      "label": "or right there, running on the playing field of an exciting football game.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 741.531,
+      "end": 747.581,
+      "label": "'And what makes this a credible scenario is the unprecedented growth we are already seeing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 747.581,
+      "end": 750.201,
+      "label": "'in online communication.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 750.201,
+      "end": 756.201,
+      "label": "'Facebook, MySpace and instant messaging are moving into the mainstream.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.541,
+      "end": 766.181,
+      "label": "'And with virtual reality, it goes one step further.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 771.111,
+      "end": 775.141,
+      "label": "'We can create virtual worlds and virtual selves -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 775.141,
+      "end": 779.971,
+      "label": "'avatars who are not limited by real-world constraints.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.391,
+      "end": 787.471,
+      "label": "Online games like Second Life allow us to create worlds",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.471,
+      "end": 793.891,
+      "label": "where everything and anything is possible. These are worlds of endless self-reinvention,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.891,
+      "end": 796.001,
+      "label": "where we can change our shape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.001,
+      "end": 801.251,
+      "label": "our sex, and even our species.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 809.401,
+      "end": 811.891,
+      "label": "'As for my avatar,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.891,
+      "end": 814.651,
+      "label": "'I decided to lose a few years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 819.111,
+      "end": 824.921,
+      "label": "'This is not just escapist entertainment - people actually live in these worlds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.921,
+      "end": 827.541,
+      "label": "'They even fall in love.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.541,
+      "end": 834.621,
+      "label": "I chose a plot of land near a nice-looking build and it turned out it was his.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 834.621,
+      "end": 841.751,
+      "label": "Chris had built something very unconventional, very curvy, very futuristic. That appealed to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.751,
+      "end": 847.981,
+      "label": "It also happened to be in a lovely setting. A nice, green area with streams running through it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 847.981,
+      "end": 852.621,
+      "label": "I'd scripted a brain to control the house, tint windows, lock the door,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 852.621,
+      "end": 857.871,
+      "label": "even make a swimming pool appear from underground when I wanted it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 857.871,
+      "end": 863.501,
+      "label": "Elaine used to pop over on the pretence to say hi to Brain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 878.031,
+      "end": 882.201,
+      "label": "The first time we ever went out, we did have a date,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.201,
+      "end": 888.251,
+      "label": "it was on a secluded, romantic island in Second Life. Yeah. We hung out and chatted",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.251,
+      "end": 893.781,
+      "label": "and acted silly. Six months after their first meeting in the virtual world,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 893.781,
+      "end": 898.511,
+      "label": "Alayne Wartell and Chris Edwards got married. For real.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.511,
+      "end": 902.641,
+      "label": "Second Life has changed my life in a lot of ways.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 902.641,
+      "end": 908.081,
+      "label": "I live in England now instead of the United States, I met my husband,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.081,
+      "end": 910.281,
+      "label": "and I have a new career.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 910.281,
+      "end": 916.281,
+      "label": "Alayne earns real money selling virtual products in a virtual world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 921.391,
+      "end": 924.111,
+      "label": "'My main business is accessories.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 924.111,
+      "end": 929.361,
+      "label": "'I make jewellery and shoes and handbags and things for avatars.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 929.361,
+      "end": 934.561,
+      "label": "'How you look is a really important part of being there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 934.561,
+      "end": 937.001,
+      "label": "'so I do make a living.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.001,
+      "end": 941.031,
+      "label": "In fact, I make more than I ever did in my previous career.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 941.031,
+      "end": 945.721,
+      "label": "That's amazing to me, that it's come that far. It's really wonderful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 953.871,
+      "end": 957.901,
+      "label": "'I'm surprised how quickly I'm getting drawn into this world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 962.681,
+      "end": 970.931,
+      "label": "'In just four years, Second Life has grown from a few thousand enthusiasts to more than 5 million.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 979.511,
+      "end": 985.611,
+      "label": "'By 2020, there will be an entire three-dimensional universe in cyberspace",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.611,
+      "end": 992.171,
+      "label": "'with virtual countries and governments, schools and universities, property and stocks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 992.171,
+      "end": 994.751,
+      "label": "'and virtual families and friends.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 996.151,
+      "end": 1002.671,
+      "label": "Virtual reality is going to become more and more like real reality, but have the advantage",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.671,
+      "end": 1009.471,
+      "label": "that I can share a virtual reality environment with someone else hundreds of miles apart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.471,
+      "end": 1014.581,
+      "label": "We can be other people and change environments quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1014.581,
+      "end": 1018.561,
+      "label": "It has a lot of advantages over real reality.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1018.561,
+      "end": 1025.401,
+      "label": "I think in 10 years things like Second Life will be as prevalent as email is now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1026.531,
+      "end": 1032.291,
+      "label": "And virtual worlds will become a similar way for people to get together, collaborate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1032.291,
+      "end": 1038.721,
+      "label": "I can see in the future that it's going to be so much more capable than it is today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.721,
+      "end": 1041.251,
+      "label": "And I'm going to love it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1046.451,
+      "end": 1053.151,
+      "label": "When I was a child, we read about a fictional character called Walter Mitty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1053.151,
+      "end": 1057.611,
+      "label": "By daytime, he was a typical middle class boring individual,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.611,
+      "end": 1062.621,
+      "label": "but at night he had very fierce fantasies living out wild dreams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.621,
+      "end": 1068.671,
+      "label": "In some sense, all of us are Walter Mittys, but with Second Life and virtual reality,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.671,
+      "end": 1071.111,
+      "label": "we can live out our fantasies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.141,
+      "end": 1084.701,
+      "label": "And in the future, the lines between our virtual fantasies and the physical reality",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.701,
+      "end": 1087.231,
+      "label": "will increasingly blur.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1087.231,
+      "end": 1093.471,
+      "label": "One notion is that virtual reality interfaces might be integrated into the human body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1093.471,
+      "end": 1099.561,
+      "label": "We can have a display built in to layers within the eye or into the optic tract somewhere",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1099.561,
+      "end": 1102.371,
+      "label": "or indeed into the brain itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.901,
+      "end": 1109.311,
+      "label": "But these possibilities raise some rather disturbing questions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1109.311,
+      "end": 1116.581,
+      "label": "What happens if we assume so many different identities that we begin to lose our own sense of identity?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1116.581,
+      "end": 1122.621,
+      "label": "What happens if we begin to prefer virtual social networks over our real social networks?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1122.621,
+      "end": 1128.621,
+      "label": "And the family - will the family suffer if we spend more time with our virtual family",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1128.621,
+      "end": 1130.731,
+      "label": "than our real one?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.671,
+      "end": 1139.171,
+      "label": "If you have more than one avatar, more than one personality,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.171,
+      "end": 1143.251,
+      "label": "it could impact very much on how you see yourself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1143.251,
+      "end": 1147.281,
+      "label": "Human beings have always had multiple personalities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.281,
+      "end": 1152.111,
+      "label": "I'm different as a daughter to as a sister, to as a friend...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1152.111,
+      "end": 1158.761,
+      "label": "We all adapt to the context of the time and the place that we are, with the group of people that we are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.761,
+      "end": 1166.641,
+      "label": "Different people bring out different things in you. But it may be in these avatar worlds it's magnified tenfold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1166.641,
+      "end": 1169.591,
+      "label": "What can I do for you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1172.501,
+      "end": 1179.111,
+      "label": "Already more than 30 million people worldwide spend an average of 20 hours per week in virtual worlds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1181.031,
+      "end": 1187.781,
+      "label": "Some, like Sarah Rogers, actually prefer virtual communication to socialising in the physical world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.781,
+      "end": 1193.921,
+      "label": "In real life, I'm quite a shy person, but if you asked any of my online friends",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1193.921,
+      "end": 1197.951,
+      "label": "if I was shy, they would say absolutely not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1197.951,
+      "end": 1200.481,
+      "label": "I am able to talk freely,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.481,
+      "end": 1204.931,
+      "label": "just because I have the time to think about what I'm saying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1204.931,
+      "end": 1212.531,
+      "label": "It's quite liberating because I feel like I'm more myself when I'm not under social pressures.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1213.931,
+      "end": 1218.151,
+      "label": "In real life, Sarah Rogers is a history student.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1218.151,
+      "end": 1224.581,
+      "label": "In the multi-player online game World of Warcraft she is an undead priest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1224.581,
+      "end": 1229.871,
+      "label": "The online games do compete for my time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1229.871,
+      "end": 1235.031,
+      "label": "Some days it can be sort of six hours, eight hours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1237.611,
+      "end": 1242.531,
+      "label": "However, it's always more exciting to go and slay some monster",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.531,
+      "end": 1245.391,
+      "label": "than read about history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1247.361,
+      "end": 1251.761,
+      "label": "You can be a dragon slayer or the princess or whatever,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.761,
+      "end": 1257.391,
+      "label": "but you don't have body language, you don't have pheromones, inner thoughts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1257.391,
+      "end": 1261.981,
+      "label": "It might be in the future we go, \"Eugh! Real life conversation?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1261.981,
+      "end": 1266.531,
+      "label": "\"I couldn't do that! I'd much rather have this sanitised interaction.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.531,
+      "end": 1273.001,
+      "label": "It might be, in the end, a little bit like that that we become used to not having real conversations.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.001,
+      "end": 1275.251,
+      "label": "There's some evidence of that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1276.041,
+      "end": 1279.471,
+      "label": "You don't see people face to face",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1279.471,
+      "end": 1284.291,
+      "label": "so you can tell them anything and you don't feel embarrassed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1284.291,
+      "end": 1291.281,
+      "label": "In a way, you actually get closer to people than you would in real life and you form stronger bonds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1301.681,
+      "end": 1306.701,
+      "label": "Just as the advent of language gave us an ability to conceive the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1306.701,
+      "end": 1309.931,
+      "label": "with a vast array of references and precision,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1309.931,
+      "end": 1315.421,
+      "label": "the ability to create and share simulated content in virtual worlds",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1315.421,
+      "end": 1320.671,
+      "label": "is going to help people conceive of a multitude of aspects of reality",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.671,
+      "end": 1324.371,
+      "label": "that we just don't really consider today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1329.111,
+      "end": 1334.121,
+      "label": "Virtual reality and ubiquitous computing are only the first stage",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.121,
+      "end": 1338.291,
+      "label": "of our mastery of artificial intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1343.501,
+      "end": 1350.341,
+      "label": "As we move further into the 21st century, artificial intelligence will revolutionise our lives",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1350.341,
+      "end": 1352.921,
+      "label": "even more radically",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1352.921,
+      "end": 1359.531,
+      "label": "It will result in an evolutionary leap that will profoundly challenge the human condition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1360.891,
+      "end": 1366.891,
+      "label": "In the latter half of the 21st century, we will enter a whole new realm of mastery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1366.891,
+      "end": 1373.541,
+      "label": "We will move from being creators of machine intelligence to being creators of intelligent machines,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1373.541,
+      "end": 1379.501,
+      "label": "machines that begin to rival human intelligence or perhaps even exceed it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1382.731,
+      "end": 1389.531,
+      "label": "And this could mean that a long-held futuristic dream may eventually come true -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1390.931,
+      "end": 1396.091,
+      "label": "machines that could fulfil our every whim.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.451,
+      "end": 1408.141,
+      "label": "Already large parts of our lives, our society, our economy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.141,
+      "end": 1413.421,
+      "label": "are run by machines with specialised artificial intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1413.421,
+      "end": 1418.451,
+      "label": "There are already hundreds of examples of what I call narrow AI.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.451,
+      "end": 1422.471,
+      "label": "Basically, programs that are operating at human levels,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1422.471,
+      "end": 1428.181,
+      "label": "doing what humans used to do and doing them, generally, better, for specific task.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1430.481,
+      "end": 1436.431,
+      "label": "Flying and landing aeroplanes, guiding weapons, making billions of dollars of financial decisions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.431,
+      "end": 1441.031,
+      "label": "I could give hundreds of examples. This used to require humans.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.031,
+      "end": 1449.141,
+      "label": "Machines now do it faster, more accurately. And the narrowness is gradually getting less narrow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1454.481,
+      "end": 1458.141,
+      "label": "And, due to the explosion of computing power,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1458.141,
+      "end": 1463.481,
+      "label": "more and more machines are now being designed to think for themselves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1467.331,
+      "end": 1471.921,
+      "label": "Like these modular robots, called superbots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1473.511,
+      "end": 1478.431,
+      "label": "Every module, if needed, can become a brain to control others.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1478.431,
+      "end": 1482.841,
+      "label": "And they can detect where they are in the body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1484.531,
+      "end": 1490.811,
+      "label": "Basically, they use their infrared and they have six-way communication with their neighbours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1490.811,
+      "end": 1497.091,
+      "label": "They would say, \"Do I have a neighbour on my right-hand side? On my left-hand side?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1497.091,
+      "end": 1502.291,
+      "label": "If it detects it's in the arm, it will perform like an arm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1502.291,
+      "end": 1507.461,
+      "label": "If it detects it's in the leg, it will perform as a leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1507.461,
+      "end": 1509.991,
+      "label": "These are just prototypes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1509.991,
+      "end": 1516.041,
+      "label": "The next generation of superbots will be able to assess their environment independently",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1516.041,
+      "end": 1520.631,
+      "label": "and decide for themselves which shape would be best.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1522.371,
+      "end": 1528.601,
+      "label": "It will change its shape to become a snake in order to go through a very narrow place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.601,
+      "end": 1535.351,
+      "label": "or change the shape to have legs to grab things and climb down certain things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1535.351,
+      "end": 1539.801,
+      "label": "Eventually they'll perform different tasks in different environments.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1539.801,
+      "end": 1544.211,
+      "label": "That's our grand goal for this project.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1546.511,
+      "end": 1553.541,
+      "label": "Up to now, robots' ability to think and act autonomously has been limited by two major hurdles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.541,
+      "end": 1556.841,
+      "label": "The first is pattern recognition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1556.841,
+      "end": 1562.841,
+      "label": "Robots can see - better than us - but they don't understand what they are seeing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1562.841,
+      "end": 1567.621,
+      "label": "They can't recognise objects very well. The second is more important.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1567.621,
+      "end": 1575.211,
+      "label": "Robots can hear - much better than us - but they don't necessarily understand what they are hearing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1576.531,
+      "end": 1579.761,
+      "label": "Yet this may be about to change.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1583.141,
+      "end": 1589.511,
+      "label": "'Here at the Massachusetts Institute of Technology, researchers have recently made a breakthrough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.511,
+      "end": 1594.571,
+      "label": "'They have created a machine with object recognition skills,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1594.571,
+      "end": 1598.651,
+      "label": "'by combining computer science with neuroscience.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.341,
+      "end": 1607.001,
+      "label": "Our work has been motivated mainly by trying to understand the neuroscience of the brain,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.001,
+      "end": 1609.391,
+      "label": "how the brain works.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1609.391,
+      "end": 1613.841,
+      "label": "If you understand the part of intelligence works,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.841,
+      "end": 1616.321,
+      "label": "you can recreate it in machines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.321,
+      "end": 1624.291,
+      "label": "The MIT team designed a computer that emulates the way the brain processes visual information.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.041,
+      "end": 1634.421,
+      "label": "The machine was then shown hundreds of sample images of common objects, like buildings, vehicles,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1634.421,
+      "end": 1637.001,
+      "label": "animals or plants.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1640.561,
+      "end": 1646.281,
+      "label": "Afterwards, the machine was shown images of street scenes that contained those objects.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.011,
+      "end": 1652.841,
+      "label": "The question was whether it would recognise them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1654.711,
+      "end": 1662.641,
+      "label": "The results were astounding. The computer succeeded in finding 78% of the objects.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1664.281,
+      "end": 1668.361,
+      "label": "It did surprisingly well, I should say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1668.361,
+      "end": 1671.591,
+      "label": "Much better than I would have thought.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1671.591,
+      "end": 1678.201,
+      "label": "Intelligence is the ability to learn to recognise objects in difficult situations.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1678.201,
+      "end": 1680.681,
+      "label": "I'm excited about this discovery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1685.001,
+      "end": 1688.791,
+      "label": "But how does the computer compare to human abilities?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1690.861,
+      "end": 1695.781,
+      "label": "This computer program and I are going head-to-head in a contest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1695.781,
+      "end": 1698.401,
+      "label": "It's going to be man versus machine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1698.401,
+      "end": 1704.451,
+      "label": "Both of us are going to be flashed a picture so fast you can barely see it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1704.451,
+      "end": 1711.061,
+      "label": "and we have to decide whether or not there's an animal in that picture - Immediate Object Recognition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1711.061,
+      "end": 1713.921,
+      "label": "Most computers do horribly at this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1715.981,
+      "end": 1721.371,
+      "label": "'A picture is flashed up onscreen for just a fiftieth of a second.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1721.371,
+      "end": 1727.791,
+      "label": "'I then have to decide whether there is or isn't an animal present. The computer does the same.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1731.311,
+      "end": 1735.951,
+      "label": "'And then the picture is revealed, along with our answers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1738.711,
+      "end": 1741.481,
+      "label": "'Let's see who comes out on top.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1762.621,
+      "end": 1767.541,
+      "label": "'I get the impression that the computer has got the better of me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1770.871,
+      "end": 1773.591,
+      "label": "'And, in fact, it has.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1777.151,
+      "end": 1783.761,
+      "label": "It's rather ingenious. This computer can mimic the way the human brain processes information.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1783.761,
+      "end": 1786.391,
+      "label": "And look - it beat me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1794.541,
+      "end": 1799.461,
+      "label": "'Research into artificial intelligence is at a turning point.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1799.461,
+      "end": 1807.531,
+      "label": "'In the coming decades, machines will gradually approach human level intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1808.701,
+      "end": 1813.861,
+      "label": "'What kind of relationship will we develop with intelligent machines?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1813.861,
+      "end": 1819.861,
+      "label": "'To find out, I've travelled to the country my family came from - Japan.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1822.531,
+      "end": 1826.931,
+      "label": "My parents grew up in the Shinto and Buddhist tradition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1826.931,
+      "end": 1832.041,
+      "label": "In Shintoism, there are gods and spirits which inhabit all things,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1832.041,
+      "end": 1836.401,
+      "label": "even inanimate things like machines and even robots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1836.401,
+      "end": 1842.451,
+      "label": "And in Buddhism, the emphasis is on harmony, not conflict, not domination,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1842.451,
+      "end": 1846.531,
+      "label": "but living in harmony with the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1846.531,
+      "end": 1852.481,
+      "label": "'So the Japanese people conceive robots as friends, companions and even confidants.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1852.481,
+      "end": 1857.361,
+      "label": "Welcome, Dr Kaku. Glad to meet you, Asimo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1857.361,
+      "end": 1861.251,
+      "label": "I'll show you to the table. My pleasure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1861.251,
+      "end": 1868.651,
+      "label": "'It's no surprise that the most advanced humanoid robot, Asimo, has been developed here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1868.651,
+      "end": 1872.031,
+      "label": "'in Japan.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1872.031,
+      "end": 1875.731,
+      "label": "Thank you for making time to visit us. No problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1875.731,
+      "end": 1878.401,
+      "label": "I'll bring you something to drink.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1878.401,
+      "end": 1883.041,
+      "label": "'While Asimo can recognise obstacles and pre-registered faces,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1883.041,
+      "end": 1889.751,
+      "label": "'most of what it says and does is pre-programmed.' Please take a seat. OK, I will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1893.681,
+      "end": 1895.931,
+      "label": "Please excuse me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1895.931,
+      "end": 1902.731,
+      "label": "'And yet Asimo has one very important skill - it can walk and move like a human.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1904.931,
+      "end": 1907.371,
+      "label": "I start walking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1914.031,
+      "end": 1918.671,
+      "label": "We take it for granted that we can walk. We don't even think about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1918.671,
+      "end": 1923.071,
+      "label": "In fact, it's an extremely complex task.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1932.541,
+      "end": 1937.231,
+      "label": "It took the engineers at Honda 20 years of research",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1937.231,
+      "end": 1941.361,
+      "label": "to achieve Asimo's human-like movements.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1950.361,
+      "end": 1954.531,
+      "label": "Asimo is one of the most advanced robots in the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1954.531,
+      "end": 1959.401,
+      "label": "when it comes to walking, when it comes to running and mobility.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1959.401,
+      "end": 1965.031,
+      "label": "Things that were once considered impossible, Asimo can do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1965.031,
+      "end": 1971.311,
+      "label": "So Asimo is an engineering marvel. Five or ten years ago, a robot that could walk with this sophistication",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1971.311,
+      "end": 1974.211,
+      "label": "was beyond reach.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1975.951,
+      "end": 1981.341,
+      "label": "'Because Asimo's looks and moves are so strikingly similar to a human,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1981.341,
+      "end": 1985.041,
+      "label": "'I don't see in it just a machine.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1985.041,
+      "end": 1988.651,
+      "label": "I came for a delivery. Thank you. I brought you orange juice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1990.061,
+      "end": 1993.251,
+      "label": "'I know Asimo is a machine...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1993.251,
+      "end": 1999.671,
+      "label": "Thank you so much. '..but I find myself relating to it as though it was a real person.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1999.671,
+      "end": 2003.931,
+      "label": "'We tend to anthropomorphise things closest to us.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2003.931,
+      "end": 2007.961,
+      "label": "For example, recently my wife and I bought a Roomba,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2007.961,
+      "end": 2013.821,
+      "label": "one of these robot vacuum cleaners that cleans your floor automatically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2013.821,
+      "end": 2018.651,
+      "label": "My wife's attitude toward the machine began to change with time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2018.651,
+      "end": 2025.031,
+      "label": "All of a sudden, she began to call it an affectionate name and say, \"Don't work it so hard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2025.031,
+      "end": 2031.071,
+      "label": "\"Let the poor thing rest. Give it a break,\" as if it were a real person,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2031.071,
+      "end": 2035.011,
+      "label": "some kind of pet or even a baby.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2037.501,
+      "end": 2042.321,
+      "label": "'The more lifelike the machine, the more we develop an emotional bond.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2045.561,
+      "end": 2050.111,
+      "label": "'And the more we will tend to interact with it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2052.781,
+      "end": 2058.591,
+      "label": "'Yet what will happen when, increasingly, the machines interact with us?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2061.591,
+      "end": 2064.591,
+      "label": "MUSIC: \"Surfin' USA\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2064.591,
+      "end": 2072.041,
+      "label": "'These children are visiting the world's largest robot museum in the Japanese city of Nagoya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2072.041,
+      "end": 2079.071,
+      "label": "'Some of the robots on display here are specially designed to foster an emotional bond with humans.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2085.921,
+      "end": 2090.421,
+      "label": "This is the Sony Aibo. In other words, robo-pet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2090.421,
+      "end": 2094.401,
+      "label": "The Sony Aibo can register about six different emotions,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2094.401,
+      "end": 2097.961,
+      "label": "like hunger, distress, pain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2097.961,
+      "end": 2102.651,
+      "label": "When you want to pet the dog, it registers pleasure. Pet its back,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2102.651,
+      "end": 2105.841,
+      "label": "tickle its ears or its chin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2108.141,
+      "end": 2112.921,
+      "label": "And when it runs out of electricity, it shows that it's hungry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2116.531,
+      "end": 2120.181,
+      "label": "The children here clearly love toys like Aibo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2120.181,
+      "end": 2126.001,
+      "label": "Their reaction gives an insight into our future relationship with robots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2126.001,
+      "end": 2131.711,
+      "label": "I showed some Australian children of a robot called Curio, which means curiosity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2131.711,
+      "end": 2134.201,
+      "label": "This Curio is amazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2137.151,
+      "end": 2142.731,
+      "label": "Not only can it walk up and down stairs, sit down, right itself and so on,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2142.731,
+      "end": 2148.361,
+      "label": "but it can process conversations and respond as if it has emotions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2148.361,
+      "end": 2154.871,
+      "label": "When I asked the eight-year-old children, \"Would you rather have your best friend",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2154.871,
+      "end": 2162.651,
+      "label": "\"or have Curio as your best friend?\" the best friend was dumped immediately in favour of Curio!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2167.761,
+      "end": 2169.781,
+      "label": "APPLAUSE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2169.781,
+      "end": 2174.841,
+      "label": "Some of your closest friends might not be humans at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2174.841,
+      "end": 2182.341,
+      "label": "You may become emotionally attached to a pet robot or to an artificial intelligence out on the web.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2182.341,
+      "end": 2188.371,
+      "label": "You'll know that it's not really intelligent, but you've gotten a habit of sharing your secrets to it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2188.371,
+      "end": 2195.171,
+      "label": "and it listens so well and so much better than your friend that you'll be dependent on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2202.531,
+      "end": 2207.921,
+      "label": "'But what if these robots did not just act as though they had emotions?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2210.071,
+      "end": 2214.951,
+      "label": "'What if they did really feel pain and pleasure, sadness and joy?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2218.841,
+      "end": 2221.231,
+      "label": "Nice or nasty?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2222.281,
+      "end": 2226.671,
+      "label": "Nasty. Because you were meant to register pain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2226.671,
+      "end": 2229.291,
+      "label": "I'm not going to hurt you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2233.061,
+      "end": 2235.341,
+      "label": "Nasty or nice?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2236.321,
+      "end": 2237.961,
+      "label": "Nice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2239.461,
+      "end": 2246.031,
+      "label": "'Traditionally, emotions have been seen as the antithesis of intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2246.031,
+      "end": 2252.501,
+      "label": "'But scientists are beginning to understand that emotions are critical for higher intelligence.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2252.501,
+      "end": 2257.091,
+      "label": "Scientists have been hesitant to want to work on emotion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2257.091,
+      "end": 2262.761,
+      "label": "Scientists think of themselves as very rational, unemotional beings",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2262.761,
+      "end": 2268.621,
+      "label": "and yet what scientists often forget is that we are guided in what we choose to focus on",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2268.621,
+      "end": 2271.251,
+      "label": "by the mechanisms of emotion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2271.251,
+      "end": 2275.891,
+      "label": "So we came along about a decade ago and started saying, \"This matters.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2275.891,
+      "end": 2283.431,
+      "label": "We have to understand how emotion influences intelligence so we may emulate it in machines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2283.431,
+      "end": 2287.511,
+      "label": "Don't you care?! Care? No, why should I care?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2287.511,
+      "end": 2291.681,
+      "label": "'Emotional intelligence is the cutting edge of human intelligence.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2291.681,
+      "end": 2296.041,
+      "label": "You wouldn't care about someone in pain? We do not feel pain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2297.261,
+      "end": 2303.261,
+      "label": "Being jealous, expressing a loving sentiment, getting the joke. These are very complex behaviours,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2303.261,
+      "end": 2306.451,
+      "label": "our most intelligent behaviour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2306.451,
+      "end": 2311.891,
+      "label": "Pardon me for breathing, which I never do anyway.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2311.891,
+      "end": 2315.311,
+      "label": "Oh, God, I'm so depressed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2315.311,
+      "end": 2320.931,
+      "label": "Neuroscientists have found something absolutely essential about the human brain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2320.931,
+      "end": 2327.031,
+      "label": "In patients that suffer brain damage, the front part of the brain, the thinking part,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2327.031,
+      "end": 2331.201,
+      "label": "cannot communicate well with the part that governs emotions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2331.201,
+      "end": 2339.031,
+      "label": "These people are paralysed by indecision. They can't evaluate what's important and what's not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2339.031,
+      "end": 2345.641,
+      "label": "In the future, we want robots to tell the difference between right and wrong, good and bad,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2345.641,
+      "end": 2351.121,
+      "label": "important and not important, and for that emotions are the key.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2353.141,
+      "end": 2357.821,
+      "label": "'So, inevitably, for robots to be really useful to us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2357.821,
+      "end": 2362.231,
+      "label": "'they will have to be emotional beings.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2362.231,
+      "end": 2368.891,
+      "label": "\"Let's build robots with genuine people personalities,\" they said.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2368.891,
+      "end": 2371.891,
+      "label": "So they tried it out with me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2371.891,
+      "end": 2376.901,
+      "label": "'And these emotional, intelligent beings will learn and develop,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2376.901,
+      "end": 2380.461,
+      "label": "'becoming more and more independent of humans.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2382.061,
+      "end": 2384.541,
+      "label": "I'm not getting you down, am I?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2384.541,
+      "end": 2391.061,
+      "label": "The government here in Tokyo is considering the world's first set of laws",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2391.061,
+      "end": 2396.071,
+      "label": "to regulate and redefine the role of robots in society.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2396.071,
+      "end": 2403.251,
+      "label": "This is going to be increasingly important as robots begin to assume more and more human characteristics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2405.121,
+      "end": 2409.531,
+      "label": "You can't predict what will happen",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2409.531,
+      "end": 2415.201,
+      "label": "because in a short time the machine might develop and learn and invent and test new ideas",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2416.321,
+      "end": 2424.341,
+      "label": "in such variety that the next day you wouldn't understand what it's doing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2424.341,
+      "end": 2429.681,
+      "label": "And it would be too busy to bother trying to explain it to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2429.681,
+      "end": 2437.141,
+      "label": "'As machines evolve both their intelligence and their ability to navigate our world,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2437.141,
+      "end": 2439.761,
+      "label": "'they may outgrow human control.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2442.431,
+      "end": 2447.311,
+      "label": "I think there's a very good chance machines will be smarter than us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2447.311,
+      "end": 2449.891,
+      "label": "We're going to lose this brain race.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2449.891,
+      "end": 2452.511,
+      "label": "There are two scenarios here -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2452.511,
+      "end": 2459.961,
+      "label": "the optimistic scenario is that these new superhuman machines are very gentle and treat us like pets",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2459.961,
+      "end": 2466.011,
+      "label": "and the pessimistic scenario is that they're not very gentle and they treat us like food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2466.011,
+      "end": 2469.111,
+      "label": "Me, I hope for the first scenario.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2470.141,
+      "end": 2472.531,
+      "label": "They're coming towards us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2474.311,
+      "end": 2478.531,
+      "label": "What...what is it? I don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2478.531,
+      "end": 2485.511,
+      "label": "'Robots developing their own agenda and turning against humans is a staple of science fiction.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2490.251,
+      "end": 2495.681,
+      "label": "Whenever Hollywood shows you humans coming in conflict with AIs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2495.681,
+      "end": 2498.361,
+      "label": "sides are roughly evenly balanced.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2498.361,
+      "end": 2501.821,
+      "label": "'Hollywood can only show you movies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2501.821,
+      "end": 2506.041,
+      "label": "'where the good guys have a fighting chance.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2506.041,
+      "end": 2510.031,
+      "label": "Goliath versus David is a story. Goliath versus a fruit fly is not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2514.251,
+      "end": 2520.341,
+      "label": "Without you, what could he do? There's no limit to what he could do. He could destroy the Earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2520.341,
+      "end": 2523.061,
+      "label": "Some people think it's hopeless,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2523.061,
+      "end": 2530.181,
+      "label": "it's only a matter of time before machines become smarter than us and put us in zoos behind bars.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2530.181,
+      "end": 2535.061,
+      "label": "I don't think it's that clear at all. We'll be able to choose",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2535.061,
+      "end": 2540.071,
+      "label": "the level of advancement of the intelligence of our robots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2540.071,
+      "end": 2545.041,
+      "label": "Why don't you keep out? Don't talk to me like that. I created you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2545.041,
+      "end": 2549.361,
+      "label": "We do have a choice in how we create artificial intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2549.361,
+      "end": 2555.501,
+      "label": "You've got to be very sure either that that mind is never going to want to self-improve",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2555.501,
+      "end": 2560.791,
+      "label": "or to want to do anything that destroys intelligent life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2560.791,
+      "end": 2563.421,
+      "label": "Treat that gun as if it's loaded.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2563.421,
+      "end": 2568.621,
+      "label": "You can't beat us, Dr Fleming! Am I likely to get hurt? Yes!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2568.621,
+      "end": 2574.481,
+      "label": "What we do with people is put them through lots of experiments and tests and challenges",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.481,
+      "end": 2580.761,
+      "label": "before they are promoted to the next level, to see if they are trustworthy and resilient and able to function.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2580.761,
+      "end": 2588.211,
+      "label": "Similarly, as machines get very complex and less predictable, and harder to anticipate their behaviour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2588.211,
+      "end": 2594.211,
+      "label": "we will have to put them through many more tests and trials to prove that they are trustworthy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2594.211,
+      "end": 2596.891,
+      "label": "in more complex situations.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2599.041,
+      "end": 2605.651,
+      "label": "I believe it's ultimately up to us what kind of intelligent machines we'll create.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2605.651,
+      "end": 2610.571,
+      "label": "We will decide what relationship we'll develop with them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2613.111,
+      "end": 2617.561,
+      "label": "And we'll have another even more critical choice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2617.561,
+      "end": 2622.571,
+      "label": "We'll be able to choose the level of our own intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2623.891,
+      "end": 2626.981,
+      "label": "As machines become more intelligent,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2626.981,
+      "end": 2633.591,
+      "label": "we'll be able to enhance our own cognitive and intellectual capabilities. Here's the irony -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2633.591,
+      "end": 2640.431,
+      "label": "as machines become more like humans, humans might become more like machines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2640.431,
+      "end": 2647.511,
+      "label": "And that may represent the highest stage in a mastery of intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2651.501,
+      "end": 2658.011,
+      "label": "Merging our minds with machines may sound like science fiction, but it's already happening.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2658.011,
+      "end": 2663.261,
+      "label": "At the Cleveland Clinic in Ohio, neurosurgeons implant electrodes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2663.261,
+      "end": 2669.541,
+      "label": "into the brains of chronically depressed patients. The technique is called deep brain stimulation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2669.541,
+      "end": 2673.951,
+      "label": "or DBS and it's normally used for Parkinson's patients.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2674.931,
+      "end": 2680.041,
+      "label": "Deep brain stimulation or a \"brain pacemaker\" involves",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2680.041,
+      "end": 2682.861,
+      "label": "implanting a tiny electrical wire",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2682.861,
+      "end": 2691.531,
+      "label": "in different parts of the brain. This emits tiny electrical signals that regulate abnormal brain activity",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2691.531,
+      "end": 2696.451,
+      "label": "and rewires the brain to help these patients' quality of life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2696.451,
+      "end": 2703.061,
+      "label": "Diane is one of the first depression patients to be treated with a brain implant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2706.531,
+      "end": 2710.041,
+      "label": "I suffered from depression for 20 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2710.041,
+      "end": 2714.961,
+      "label": "My world had sort of shrunk to my living room and my bedroom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2714.961,
+      "end": 2719.371,
+      "label": "It just felt like I was carrying a ton on my shoulders.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2719.371,
+      "end": 2723.821,
+      "label": "And even the thought of having to do anything that took energy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2723.821,
+      "end": 2730.111,
+      "label": "was so exhausting to me that I couldn't do it then. So...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2730.111,
+      "end": 2734.841,
+      "label": "It was just sort of a very dark... shrunken world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2737.231,
+      "end": 2741.681,
+      "label": "Diane was desperate to find a cure for her condition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2744.821,
+      "end": 2748.811,
+      "label": "I tried very many medications -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2748.811,
+      "end": 2754.531,
+      "label": "MAOI inhibitors, SSRI medications, anti-psychotics,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2754.531,
+      "end": 2758.981,
+      "label": "anti-depressives, electro-convulsive therapy...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2758.981,
+      "end": 2763.671,
+      "label": "And all of those things just made me withdraw more and more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2764.701,
+      "end": 2766.711,
+      "label": "See the nose?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2766.711,
+      "end": 2771.361,
+      "label": "Rezai's team uses the latest in MRI scanning technology",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2771.361,
+      "end": 2776.511,
+      "label": "to locate specific areas of the brain for treatment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2776.511,
+      "end": 2778.951,
+      "label": "See here Diane's brain scan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2778.951,
+      "end": 2785.001,
+      "label": "These computerised systems allow you to navigate different parts of her brain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2785.001,
+      "end": 2787.341,
+      "label": "to find the target area.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2787.341,
+      "end": 2793.341,
+      "label": "Microscopic robots are used to guide the implants through the brain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2794.321,
+      "end": 2799.571,
+      "label": "These tiny micro-robots allow us to start from the top of the head",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2799.571,
+      "end": 2805.571,
+      "label": "to a point that is 8-10 centimetres deep in her brain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2806.141,
+      "end": 2808.811,
+      "label": "The operation would last five hours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2816.031,
+      "end": 2821.231,
+      "label": "After three hours, the electrodes were placed into position.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2823.481,
+      "end": 2827.511,
+      "label": "They woke me up from the anaesthesia so I could respond.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2827.511,
+      "end": 2834.171,
+      "label": "And they turned it on and all of a sudden it was like, \"How are you feeling?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2834.171,
+      "end": 2836.611,
+      "label": "How are you feeling?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2836.611,
+      "end": 2841.341,
+      "label": "I'm starting to smile. I feel happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2841.341,
+      "end": 2846.361,
+      "label": "Suddenly I was just grinning from ear to ear, giggling a little bit",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2846.361,
+      "end": 2850.251,
+      "label": "and I said, \"Yeah, I like this! This is OK.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2851.281,
+      "end": 2856.111,
+      "label": "You know, it's how I used to feel when I would go to work",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2857.091,
+      "end": 2858.781,
+      "label": "and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2858.781,
+      "end": 2864.591,
+      "label": "you know, have good weekends and do things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2866.231,
+      "end": 2872.841,
+      "label": "But I just haven't felt like that for so long that... It's been how many years?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2873.961,
+      "end": 2877.861,
+      "label": "Well, since...really '88.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2877.861,
+      "end": 2880.671,
+      "label": "For me it was instantaneous",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2880.671,
+      "end": 2882.681,
+      "label": "to feel SO good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2884.141,
+      "end": 2887.321,
+      "label": "You just don't want it to stop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2887.321,
+      "end": 2892.391,
+      "label": "So let me show you the X-rays. You can see here these wires",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2892.391,
+      "end": 2898.951,
+      "label": "that are implanted in the mood parts of the brain to improve the mood and energy and anxiety.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2898.951,
+      "end": 2904.531,
+      "label": "These tunnel from the top of the head down here, down the neck, to the chest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2904.531,
+      "end": 2907.111,
+      "label": "and to the pacemaker battery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2908.141,
+      "end": 2915.361,
+      "label": "After her recovery, the process of fine-tuning the settings of Diane's brain pacemaker began.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2915.361,
+      "end": 2918.071,
+      "label": "We'll start on the left side. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2922.111,
+      "end": 2925.391,
+      "label": "'That's a real rollercoaster ride!'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2925.391,
+      "end": 2930.401,
+      "label": "They switch it one way and almost instantaneously you're crying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2930.401,
+      "end": 2933.031,
+      "label": "I don't feel good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2934.201,
+      "end": 2937.151,
+      "label": "Things just seem darker and heavier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2944.611,
+      "end": 2950.751,
+      "label": "And then they, you know, turned that off and maybe switch it to another parameter",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2950.751,
+      "end": 2953.321,
+      "label": "and then you're feeling better.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2953.321,
+      "end": 2958.201,
+      "label": "So I did that for four or five hours, three days in a row.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2963.291,
+      "end": 2968.211,
+      "label": "Mm, I think I feel a little lighter, a little brighter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2973.091,
+      "end": 2975.571,
+      "label": "Feel better?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2975.571,
+      "end": 2980.321,
+      "label": "It's definitely better? Yes. No doubt, huh? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2982.511,
+      "end": 2986.921,
+      "label": "Definitely lighter and brighter. Definitely? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2989.321,
+      "end": 2993.291,
+      "label": "My face feels so relaxed. Does it? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2994.931,
+      "end": 3001.731,
+      "label": "'On the fourth day, we found a setting that I just was... a whole new person.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3001.731,
+      "end": 3005.761,
+      "label": "It's the difference between night and day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3005.761,
+      "end": 3007.781,
+      "label": "In my life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3013.791,
+      "end": 3020.161,
+      "label": "Brain implants have the potential to treat a wide range of conditions in the very near future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3021.571,
+      "end": 3025.051,
+      "label": "The use of brain pacemakers will be more and more common,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3025.051,
+      "end": 3027.711,
+      "label": "for patients with severe epilepsy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3027.711,
+      "end": 3031.321,
+      "label": "for patients with Tourette's syndrome,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3031.321,
+      "end": 3037.601,
+      "label": "and one of the next frontiers will be in the realm of patients with severe acquired brain injury,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3037.601,
+      "end": 3041.691,
+      "label": "such as stroke, and patients with autism",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3041.691,
+      "end": 3049.081,
+      "label": "and Alzheimer's, down the line. It's going to affect many neurological and psychiatric conditions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3054.101,
+      "end": 3058.081,
+      "label": "'But implants could do more than simply repair the brain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3059.441,
+      "end": 3065.071,
+      "label": "'Soon microchips could begin to augment and improve it.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3065.541,
+      "end": 3069.921,
+      "label": "Some scientists predict that in the future we'll have a memory chip.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3069.921,
+      "end": 3075.781,
+      "label": "We'll be able to file away and store memories and vastly improve our memory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3075.781,
+      "end": 3081.591,
+      "label": "Maybe one day we'll have a vision chip which could help victims of strokes and accidents",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3081.591,
+      "end": 3086.181,
+      "label": "and some scientists predict that we could even have a thinking chip",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3086.181,
+      "end": 3090.541,
+      "label": "that could vastly enhance our cognitive and intellectual skills.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3095.601,
+      "end": 3100.671,
+      "label": "When you go out to the late 2020s, almost everybody will have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3100.671,
+      "end": 3106.671,
+      "label": "some amount of non-biological intelligence inside their brains. It will happen very gradually,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3106.671,
+      "end": 3111.591,
+      "label": "and as it gradually becomes more sophisticated,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3111.591,
+      "end": 3117.641,
+      "label": "you'll enter the 2040s and the non-biological machine portion of our intelligence could be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3117.641,
+      "end": 3124.241,
+      "label": "vastly more powerful than the biological portion. Biological intelligence will be trivial then,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3124.241,
+      "end": 3128.891,
+      "label": "and ultimately that is really where the action is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3129.871,
+      "end": 3132.451,
+      "label": "We, as a species,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3132.451,
+      "end": 3138.491,
+      "label": "are starting to put our information-processing technology inside our bodies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3138.491,
+      "end": 3142.531,
+      "label": "And our technologies are becoming more biological.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3142.531,
+      "end": 3147.351,
+      "label": "In next 50 years we'll see robots with more biological components",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.351,
+      "end": 3151.431,
+      "label": "and people with more electronic components.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3151.431,
+      "end": 3157.671,
+      "label": "So where are the people going to be and where are the robots going to be in 50 or 100 years?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3157.671,
+      "end": 3159.871,
+      "label": "It's an interesting question.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3162.961,
+      "end": 3166.391,
+      "label": "We are at the dawn of a new era",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3166.391,
+      "end": 3173.041,
+      "label": "in which we might, literally, be able to change our mind with the push of a button.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3175.531,
+      "end": 3180.171,
+      "label": "The proof of principle already exists.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3180.171,
+      "end": 3186.211,
+      "label": "A team at the University of Southern California is working on an implant to replace the hippocampus,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3186.211,
+      "end": 3190.671,
+      "label": "the part of the brain that is instrumental for storing memories.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3190.671,
+      "end": 3197.091,
+      "label": "People whose hippocampus has been damaged in an accident may remember things from before the accident,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3197.091,
+      "end": 3203.141,
+      "label": "but have trouble forming new memories. In a groundbreaking move,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3203.141,
+      "end": 3207.401,
+      "label": "scientists hope to correct this by inserting computer chips",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3207.401,
+      "end": 3213.121,
+      "label": "directly linked to the nerves of the brain. I started 30 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3213.121,
+      "end": 3217.761,
+      "label": "I was involved in early microprocessor development.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3217.761,
+      "end": 3220.241,
+      "label": "I'm a physicist by training,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3220.241,
+      "end": 3224.321,
+      "label": "and I never really anticipated becoming a neuroscientist",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3224.321,
+      "end": 3229.341,
+      "label": "or taking these and translating them into a biological system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3232.531,
+      "end": 3238.761,
+      "label": "First, the team recorded the electrical responses of the hippocampus of rats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3244.011,
+      "end": 3248.841,
+      "label": "Then they designed a computer chip which mimicked these responses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3252.541,
+      "end": 3256.811,
+      "label": "The chip was tested by interfacing it with the brains of rats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3258.731,
+      "end": 3263.791,
+      "label": "You can improve the response of the rats by about 50 or 70%,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3263.791,
+      "end": 3268.201,
+      "label": "so we do see an improvement in the rats' performance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3271.531,
+      "end": 3275.981,
+      "label": "The next step will be to develop the chip for humans.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3275.981,
+      "end": 3280.011,
+      "label": "By replacing the damaged hippocampus of a human,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3280.011,
+      "end": 3285.031,
+      "label": "the scientists aim to treat Alzheimer's and epilepsy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3286.621,
+      "end": 3291.311,
+      "label": "It's very exciting work and it's very fulfilling",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3291.311,
+      "end": 3295.341,
+      "label": "if you think eventually you might impact people's lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3304.431,
+      "end": 3310.291,
+      "label": "Currently, brain implants are only used to treat certain medical conditions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3310.291,
+      "end": 3314.741,
+      "label": "The very idea of having electrodes sticking out of our heads,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3314.741,
+      "end": 3321.401,
+      "label": "well, that's repulsive to some people, even if they can enhance our memory and our intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3321.401,
+      "end": 3325.391,
+      "label": "But in the future, we just might get used to it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3325.391,
+      "end": 3331.391,
+      "label": "and this technology could become totally safe, reliable and unnoticeable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3332.141,
+      "end": 3338.181,
+      "label": "But this raises an even deeper question. Precisely how many of our natural body parts",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3338.181,
+      "end": 3344.601,
+      "label": "can we replace with artificial ones before we begin to lose our sense of being human?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3349.811,
+      "end": 3352.391,
+      "label": "We'll replace ourselves",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3352.391,
+      "end": 3357.401,
+      "label": "by beings that are like us in some respect and not in others.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3357.401,
+      "end": 3363.261,
+      "label": "They'll be able to learn a thousand times faster and live a thousand times longer",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3363.261,
+      "end": 3369.491,
+      "label": "and these little changes will make such large changes that it's hard to imagine what will happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3373.101,
+      "end": 3376.991,
+      "label": "One of the biggest problems with the 21st century",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3376.991,
+      "end": 3381.821,
+      "label": "is how one deals with a world that is far from a level playing field",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3381.821,
+      "end": 3386.601,
+      "label": "and having some enhanced ability when others have no drinking water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3386.601,
+      "end": 3392.701,
+      "label": "Would that lead us into a world where the colonialism of the 19th century pales",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3392.701,
+      "end": 3399.591,
+      "label": "in significance to the speciation, the differentiation of people into techno-haves and techno-have nots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3402.821,
+      "end": 3408.401,
+      "label": "'All revolutions have winners and losers. This one is no exception.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3408.401,
+      "end": 3412.901,
+      "label": "'But I would say the big losers are the people who say'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3412.901,
+      "end": 3417.401,
+      "label": "they don't want to get involved. They're the ones who will discover",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3417.401,
+      "end": 3422.231,
+      "label": "that being a little bit out of touch will have unpleasant consequences.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3422.231,
+      "end": 3426.591,
+      "label": "This is a revolution where it's not a good idea to be a bystander.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3436.761,
+      "end": 3440.791,
+      "label": "In the past, we were just observers of intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3440.791,
+      "end": 3447.261,
+      "label": "During the Agricultural Revolution, the best we could do was domesticate animals and use their intelligence",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3447.261,
+      "end": 3451.391,
+      "label": "to secure our food supply. During the Industrial Revolution,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3451.391,
+      "end": 3457.811,
+      "label": "we could build adding machines and automated instruments, but that's about it. Now for the first time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3457.811,
+      "end": 3464.421,
+      "label": "in the Information Revolution, we can begin to become masters of intelligence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3465.821,
+      "end": 3470.891,
+      "label": "This mastery will offer us unparalleled freedom and opportunities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3470.891,
+      "end": 3476.651,
+      "label": "It has the potential to enrich our lives more than anything we've seen before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3478.341,
+      "end": 3483.401,
+      "label": "But it also forces us to confront key social issues,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3483.401,
+      "end": 3487.851,
+      "label": "choices that we have to start to address today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3511.531,
+      "end": 3515.561,
+      "label": "Subtitles by Subtext for Red Bee Media Ltd - 2007",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3516.541,
+      "end": 3519.171,
+      "label": "Email us at subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5129558040617440365"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5129558040617440365.vtt",
+    "converted_at": "2026-01-28T11:46:51.070853+00:00Z"
+  }
+}

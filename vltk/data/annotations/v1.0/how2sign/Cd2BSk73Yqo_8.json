@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Cd2BSk73Yqo_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Cd2BSk73Yqo-8-rgb_front.mp4",
+  "duration_sec": 47.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.31,
+      "end": 47.8,
+      "label": "Where here's going to be a more of a blanket area of raised wood that's going to give me one solid image.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Where here's going to be a more of a blanket area of raised wood that's going to give me one solid image.",
+  "metadata": {
+    "video_id": "Cd2BSk73Yqo",
+    "sentence_id": "Cd2BSk73Yqo_8",
+    "video_name": "Cd2BSk73Yqo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.535650+00:00Z"
+  }
+}

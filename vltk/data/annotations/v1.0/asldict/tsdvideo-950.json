@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-950",
+  "dataset": "asldict",
+  "video_relative_path": "videos/950.mp4",
+  "glosses": [
+    "coefficient"
+  ],
+  "metadata": {
+    "word": "coefficient",
+    "entry_word": "coefficient",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/950.mp4",
+    "word_page_link": "https://www.signasl.org/sign/coefficient"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.800552+00:00Z"
+  }
+}

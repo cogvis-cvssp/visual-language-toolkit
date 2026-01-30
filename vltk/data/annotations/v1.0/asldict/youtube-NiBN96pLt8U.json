@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NiBN96pLt8U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NiBN96pLt8U.mp4",
+  "glosses": [
+    "hear"
+  ],
+  "metadata": {
+    "word": "hear",
+    "entry_word": "hear",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NiBN96pLt8U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hear"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.843517+00:00Z"
+  }
+}

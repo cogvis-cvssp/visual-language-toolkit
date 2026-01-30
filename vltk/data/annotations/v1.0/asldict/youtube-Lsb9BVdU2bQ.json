@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Lsb9BVdU2bQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Lsb9BVdU2bQ.mp4",
+  "glosses": [
+    "boathouse"
+  ],
+  "metadata": {
+    "word": "boathouse",
+    "entry_word": "boathouse",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Lsb9BVdU2bQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/boathouse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.256726+00:00Z"
+  }
+}

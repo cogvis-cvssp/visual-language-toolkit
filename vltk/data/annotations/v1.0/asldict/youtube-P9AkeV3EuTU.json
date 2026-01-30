@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-P9AkeV3EuTU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/P9AkeV3EuTU.mp4",
+  "glosses": [
+    "little bird told me"
+  ],
+  "metadata": {
+    "word": "little bird told me",
+    "entry_word": "little bird told me",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/P9AkeV3EuTU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/little-bird-told-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.815974+00:00Z"
+  }
+}

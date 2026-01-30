@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392429811.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392429811.sd.mp4?s=05c4782d7fc4abf2edf36f4113b3d1f0450d565e&profile_id=164",
+  "glosses": [
+    "refer"
+  ],
+  "metadata": {
+    "word": "refer",
+    "entry_word": "Refer",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392429811.sd.mp4?s=05c4782d7fc4abf2edf36f4113b3d1f0450d565e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/refer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.604791+00:00Z"
+  }
+}

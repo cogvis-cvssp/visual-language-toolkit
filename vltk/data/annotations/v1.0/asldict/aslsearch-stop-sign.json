@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-stop-sign",
+  "dataset": "asldict",
+  "video_relative_path": "videos/stop-sign.mp4",
+  "glosses": [
+    "stop sign"
+  ],
+  "metadata": {
+    "word": "stop sign",
+    "entry_word": "stop sign",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/stop-sign.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stop-sign"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.768239+00:00Z"
+  }
+}

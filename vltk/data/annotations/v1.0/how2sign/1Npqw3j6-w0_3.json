@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Npqw3j6-w0_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Npqw3j6-w0-8-rgb_front.mp4",
+  "duration_sec": 21.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.46,
+      "end": 21.37,
+      "label": "We are going to add 3/4 of a cup of sugar, you happen to have an odd size 3/4 cup measuring cup that is always much easier to work with.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We are going to add 3/4 of a cup of sugar, you happen to have an odd size 3/4 cup measuring cup that is always much easier to work with.",
+  "metadata": {
+    "video_id": "1Npqw3j6-w0",
+    "sentence_id": "1Npqw3j6-w0_3",
+    "video_name": "1Npqw3j6-w0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.963722+00:00Z"
+  }
+}

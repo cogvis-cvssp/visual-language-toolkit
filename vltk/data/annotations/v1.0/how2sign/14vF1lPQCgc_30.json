@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14vF1lPQCgc_30",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14vF1lPQCgc-8-rgb_front.mp4",
+  "duration_sec": 192.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 189.99,
+      "end": 192.3,
+      "label": "That should make a good secure knot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That should make a good secure knot.",
+  "metadata": {
+    "video_id": "14vF1lPQCgc",
+    "sentence_id": "14vF1lPQCgc_30",
+    "video_name": "14vF1lPQCgc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.480387+00:00Z"
+  }
+}

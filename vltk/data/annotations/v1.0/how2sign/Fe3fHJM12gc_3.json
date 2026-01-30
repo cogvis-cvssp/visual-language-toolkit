@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fe3fHJM12gc_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fe3fHJM12gc-5-rgb_front.mp4",
+  "duration_sec": 100.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.07,
+      "end": 100.0,
+      "label": "We apply this base paint over the entire image, but just know that you'll still see some of the colors, but it will be less accentuated.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We apply this base paint over the entire image, but just know that you'll still see some of the colors, but it will be less accentuated.",
+  "metadata": {
+    "video_id": "Fe3fHJM12gc",
+    "sentence_id": "Fe3fHJM12gc_3",
+    "video_name": "Fe3fHJM12gc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.278907+00:00Z"
+  }
+}

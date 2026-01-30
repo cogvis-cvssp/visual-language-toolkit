@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392628198.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392628198.sd.mp4?s=7e54e2a3d5e0881ce80bab5d86dedf10a812d304&profile_id=164",
+  "glosses": [
+    "wondrous"
+  ],
+  "metadata": {
+    "word": "wondrous",
+    "entry_word": "Wonderful",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392628198.sd.mp4?s=7e54e2a3d5e0881ce80bab5d86dedf10a812d304&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wondrous"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.241541+00:00Z"
+  }
+}

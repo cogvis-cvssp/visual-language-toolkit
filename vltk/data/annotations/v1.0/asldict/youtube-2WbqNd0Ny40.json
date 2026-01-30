@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2WbqNd0Ny40",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2WbqNd0Ny40.mp4",
+  "glosses": [
+    "noncontributing"
+  ],
+  "metadata": {
+    "word": "noncontributing",
+    "entry_word": "noncontributing",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2WbqNd0Ny40.mp4",
+    "word_page_link": "https://www.signasl.org/sign/noncontributing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.359941+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392638175.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392638175.sd.mp4?s=4464efee042712c41a96549a256d114b03d2abc1&profile_id=164",
+  "glosses": [
+    "Zen Buddhism"
+  ],
+  "metadata": {
+    "word": "Zen Buddhism",
+    "entry_word": "Zen",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392638175.sd.mp4?s=4464efee042712c41a96549a256d114b03d2abc1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/zen-buddhism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.437108+00:00Z"
+  }
+}

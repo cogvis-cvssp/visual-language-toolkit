@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bmBNyPxIU5A_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bmBNyPxIU5A-3-rgb_front.mp4",
+  "duration_sec": 32.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.24,
+      "end": 32.16,
+      "label": "In fact you can get cameras now that will show you things like the horse head nebula on a small telescope, where in years past you had to have a large telescope and be on top of a mountain in some dark remote location.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In fact you can get cameras now that will show you things like the horse head nebula on a small telescope, where in years past you had to have a large telescope and be on top of a mountain in some dark remote location.",
+  "metadata": {
+    "video_id": "bmBNyPxIU5A",
+    "sentence_id": "bmBNyPxIU5A_3",
+    "video_name": "bmBNyPxIU5A-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.837958+00:00Z"
+  }
+}

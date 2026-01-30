@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FC1L5gtPmkU_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FC1L5gtPmkU-8-rgb_front.mp4",
+  "duration_sec": 33.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.57,
+      "end": 33.78,
+      "label": "Caffeine becomes a fall back just as refined sugar does.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Caffeine becomes a fall back just as refined sugar does.",
+  "metadata": {
+    "video_id": "FC1L5gtPmkU",
+    "sentence_id": "FC1L5gtPmkU_5",
+    "video_name": "FC1L5gtPmkU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.209511+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ah-PM4tolJ4_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ah-PM4tolJ4-5-rgb_front.mp4",
+  "duration_sec": 114.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 102.03,
+      "end": 114.35,
+      "label": "So after we've done this a couple times all I'm simply going to do is paint 3 good coats of really whatever color you want.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So after we've done this a couple times all I'm simply going to do is paint 3 good coats of really whatever color you want.",
+  "metadata": {
+    "video_id": "ah-PM4tolJ4",
+    "sentence_id": "ah-PM4tolJ4_21",
+    "video_name": "ah-PM4tolJ4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.539727+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cqxNhz_2IC0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cqxNhz_2IC0.mp4",
+  "glosses": [
+    "streak"
+  ],
+  "metadata": {
+    "word": "streak",
+    "entry_word": "streak",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cqxNhz_2IC0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/streak"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.802698+00:00Z"
+  }
+}

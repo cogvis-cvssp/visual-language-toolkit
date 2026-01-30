@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1rR7qTEfD-4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1rR7qTEfD-4-8-rgb_front.mp4",
+  "duration_sec": 10.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.24,
+      "end": 10.9,
+      "label": "Today we are going to talk about cooking the macrobiotic way.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Today we are going to talk about cooking the macrobiotic way.",
+  "metadata": {
+    "video_id": "1rR7qTEfD-4",
+    "sentence_id": "1rR7qTEfD-4_1",
+    "video_name": "1rR7qTEfD-4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.974612+00:00Z"
+  }
+}

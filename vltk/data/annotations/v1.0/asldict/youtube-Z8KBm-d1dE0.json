@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Z8KBm-d1dE0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Z8KBm-d1dE0.mp4",
+  "glosses": [
+    "soap up"
+  ],
+  "metadata": {
+    "word": "soap up",
+    "entry_word": "soap up",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Z8KBm-d1dE0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/soap-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.139047+00:00Z"
+  }
+}

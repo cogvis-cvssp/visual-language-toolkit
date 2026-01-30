@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0reLP4Ynpnk_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0reLP4Ynpnk-5-rgb_front.mp4",
+  "duration_sec": 30.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.52,
+      "end": 30.01,
+      "label": "Now it's a finer leaf plant than some of your oreganos, and it's one of course that tends to be a little more prostrate, tends to be used in baskets, or sometimes larger containers, where it can kind of spill over the side of the container.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now it's a finer leaf plant than some of your oreganos, and it's one of course that tends to be a little more prostrate, tends to be used in baskets, or sometimes larger containers, where it can kind of spill over the side of the container.",
+  "metadata": {
+    "video_id": "0reLP4Ynpnk",
+    "sentence_id": "0reLP4Ynpnk_3",
+    "video_name": "0reLP4Ynpnk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.054014+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-y7azHvoDfqY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/y7azHvoDfqY.mp4",
+  "glosses": [
+    "tablecloth"
+  ],
+  "metadata": {
+    "word": "tablecloth",
+    "entry_word": "tablecloth",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/y7azHvoDfqY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tablecloth"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.162061+00:00Z"
+  }
+}

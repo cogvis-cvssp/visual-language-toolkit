@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wlZQ8XK_Eh4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wlZQ8XK_Eh4.mp4",
+  "glosses": [
+    "everyone looks at me"
+  ],
+  "metadata": {
+    "word": "everyone looks at me",
+    "entry_word": "everyone looks at me",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wlZQ8XK_Eh4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/everyone-looks-at-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.551086+00:00Z"
+  }
+}

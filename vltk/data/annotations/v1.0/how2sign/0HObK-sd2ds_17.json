@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0HObK-sd2ds_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0HObK-sd2ds-5-rgb_front.mp4",
+  "duration_sec": 205.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 172.69,
+      "end": 205.55,
+      "label": "You want to be sure if you have a rug in your bathroom or wherever you have little throw rugs that they have a rubber gripper on them for the guests or a family member is not going to slide so just go into your powder room and see if there is everything in it that you need to be able to wash your face, wash your hands, go to the bathroom and just have fun decorating your room.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to be sure if you have a rug in your bathroom or wherever you have little throw rugs that they have a rubber gripper on them for the guests or a family member is not going to slide so just go into your powder room and see if there is everything in it that you need to be able to wash your face, wash your hands, go to the bathroom and just have fun decorating your room.",
+  "metadata": {
+    "video_id": "0HObK-sd2ds",
+    "sentence_id": "0HObK-sd2ds_17",
+    "video_name": "0HObK-sd2ds-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.929020+00:00Z"
+  }
+}

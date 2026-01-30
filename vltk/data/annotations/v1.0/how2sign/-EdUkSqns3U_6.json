@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-EdUkSqns3U_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-EdUkSqns3U-3-rgb_front.mp4",
+  "duration_sec": 72.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.07,
+      "end": 72.64,
+      "label": "So, if I want combinations that add up to thirteen, at this point all I have are a three plus one of the tens.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, if I want combinations that add up to thirteen, at this point all I have are a three plus one of the tens.",
+  "metadata": {
+    "video_id": "-EdUkSqns3U",
+    "sentence_id": "-EdUkSqns3U_6",
+    "video_name": "-EdUkSqns3U-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.271080+00:00Z"
+  }
+}

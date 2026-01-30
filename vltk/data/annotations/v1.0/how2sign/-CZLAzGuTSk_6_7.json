@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-CZLAzGuTSk_6_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-CZLAzGuTSk-8-rgb_front.mp4",
+  "duration_sec": 71.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.47,
+      "end": 71.67,
+      "label": "We have one in Santa Rosa, Marin, Sacramento, Chico, Sacramento, Reno, Stockton, Fresno and Southern California. Each individual manager within the area is able to take the product, analyze zone market, be store specific with what they want to do in terms of the products, the distribution, the communication with the store and be able to really maximize our relationship with the store and be sure we have the best product going out to the stores.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We have one in Santa Rosa, Marin, Sacramento, Chico, Sacramento, Reno, Stockton, Fresno and Southern California. Each individual manager within the area is able to take the product, analyze zone market, be store specific with what they want to do in terms of the products, the distribution, the communication with the store and be able to really maximize our relationship with the store and be sure we have the best product going out to the stores.",
+  "metadata": {
+    "video_id": "-CZLAzGuTSk",
+    "sentence_id": "-CZLAzGuTSk_6_7",
+    "video_name": "-CZLAzGuTSk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.247296+00:00Z"
+  }
+}

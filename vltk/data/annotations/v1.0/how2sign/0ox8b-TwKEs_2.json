@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0ox8b-TwKEs_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0ox8b-TwKEs-5-rgb_front.mp4",
+  "duration_sec": 25.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.81,
+      "end": 25.5,
+      "label": "Now if you type in phobia, you're going to get a lot of hits, so you want to try to narrow it down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now if you type in phobia, you're going to get a lot of hits, so you want to try to narrow it down.",
+  "metadata": {
+    "video_id": "0ox8b-TwKEs",
+    "sentence_id": "0ox8b-TwKEs_2",
+    "video_name": "0ox8b-TwKEs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.007972+00:00Z"
+  }
+}

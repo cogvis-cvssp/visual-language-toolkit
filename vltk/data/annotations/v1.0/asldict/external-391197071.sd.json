@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391197071.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391197071.sd.mp4?s=62d25b13ef6d04fa7569ec42aab0578ad2bbd668&profile_id=164",
+  "glosses": [
+    "beak bird"
+  ],
+  "metadata": {
+    "word": "beak bird",
+    "entry_word": "Beak (Bird)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391197071.sd.mp4?s=62d25b13ef6d04fa7569ec42aab0578ad2bbd668&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/beak-bird"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.715189+00:00Z"
+  }
+}

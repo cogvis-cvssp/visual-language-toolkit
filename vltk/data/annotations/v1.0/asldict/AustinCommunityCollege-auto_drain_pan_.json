@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-auto_drain_pan_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/auto_drain_pan_.mp4",
+  "glosses": [
+    "drain pan"
+  ],
+  "metadata": {
+    "word": "drain pan",
+    "entry_word": "Drain pan",
+    "entry_source": "Austin Community College (Automotive)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/auto_drain_pan_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/drain-pan"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.821374+00:00Z"
+  }
+}

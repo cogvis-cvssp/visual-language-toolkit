@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7JLD6K9ygWc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7JLD6K9ygWc.mp4",
+  "glosses": [
+    "Silver State"
+  ],
+  "metadata": {
+    "word": "Silver State",
+    "entry_word": "nevada",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7JLD6K9ygWc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/silver-state"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.864386+00:00Z"
+  }
+}

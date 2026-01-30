@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-class",
+  "dataset": "asldict",
+  "video_relative_path": "videos/class.mp4",
+  "glosses": [
+    "grade"
+  ],
+  "metadata": {
+    "word": "grade",
+    "entry_word": "class",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/class.mp4",
+    "word_page_link": "https://www.signasl.org/sign/grade"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.316545+00:00Z"
+  }
+}

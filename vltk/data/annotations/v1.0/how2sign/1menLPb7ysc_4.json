@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1menLPb7ysc_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1menLPb7ysc-11-rgb_front.mp4",
+  "duration_sec": 54.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.76,
+      "end": 54.8,
+      "label": "Either by your chest or a lower by your waist and make sure your shoulder blades touch back.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Either by your chest or a lower by your waist and make sure your shoulder blades touch back.",
+  "metadata": {
+    "video_id": "1menLPb7ysc",
+    "sentence_id": "1menLPb7ysc_4",
+    "video_name": "1menLPb7ysc-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.845221+00:00Z"
+  }
+}

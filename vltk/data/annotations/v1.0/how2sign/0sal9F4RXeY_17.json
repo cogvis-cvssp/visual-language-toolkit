@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sal9F4RXeY_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sal9F4RXeY-8-rgb_front.mp4",
+  "duration_sec": 137.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 133.5,
+      "end": 137.25,
+      "label": "So you just go from one side over to the other side and pull it taut but don't buckle it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you just go from one side over to the other side and pull it taut but don't buckle it.",
+  "metadata": {
+    "video_id": "0sal9F4RXeY",
+    "sentence_id": "0sal9F4RXeY_17",
+    "video_name": "0sal9F4RXeY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.074932+00:00Z"
+  }
+}

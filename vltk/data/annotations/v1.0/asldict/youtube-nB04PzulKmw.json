@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-nB04PzulKmw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nB04PzulKmw.mp4",
+  "glosses": [
+    "half life"
+  ],
+  "metadata": {
+    "word": "half life",
+    "entry_word": "half-life",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/nB04PzulKmw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/half-life"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.633293+00:00Z"
+  }
+}

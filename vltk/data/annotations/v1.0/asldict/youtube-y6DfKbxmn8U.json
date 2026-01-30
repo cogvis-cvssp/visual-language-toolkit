@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-y6DfKbxmn8U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/y6DfKbxmn8U.mp4",
+  "glosses": [
+    "lexicon"
+  ],
+  "metadata": {
+    "word": "lexicon",
+    "entry_word": "dictionaries",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/y6DfKbxmn8U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lexicon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.671597+00:00Z"
+  }
+}

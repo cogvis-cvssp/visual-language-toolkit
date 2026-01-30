@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UiO_X0rs9qg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UiO_X0rs9qg.mp4",
+  "glosses": [
+    "uncrowded"
+  ],
+  "metadata": {
+    "word": "uncrowded",
+    "entry_word": "uncrowded",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UiO_X0rs9qg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/uncrowded"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.267434+00:00Z"
+  }
+}

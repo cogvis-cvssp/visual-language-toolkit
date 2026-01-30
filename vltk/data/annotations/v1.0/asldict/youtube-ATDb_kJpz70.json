@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ATDb_kJpz70",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ATDb_kJpz70.mp4",
+  "glosses": [
+    "got it"
+  ],
+  "metadata": {
+    "word": "got it",
+    "entry_word": "got it",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ATDb_kJpz70.mp4",
+    "word_page_link": "https://www.signasl.org/sign/got-it"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.286224+00:00Z"
+  }
+}

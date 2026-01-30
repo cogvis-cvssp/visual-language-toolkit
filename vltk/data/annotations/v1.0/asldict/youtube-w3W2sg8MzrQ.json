@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-w3W2sg8MzrQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/w3W2sg8MzrQ.mp4",
+  "glosses": [
+    "univalve"
+  ],
+  "metadata": {
+    "word": "univalve",
+    "entry_word": "gastropod",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/w3W2sg8MzrQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/univalve"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.421028+00:00Z"
+  }
+}

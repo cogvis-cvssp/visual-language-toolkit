@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fH5XOSfcoIk_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fH5XOSfcoIk-5-rgb_front.mp4",
+  "duration_sec": 66.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.77,
+      "end": 66.51,
+      "label": "Additionally, you look for various sorts of wear or wash, such as an acid wash jean or perhaps a non prewash jean.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Additionally, you look for various sorts of wear or wash, such as an acid wash jean or perhaps a non prewash jean.",
+  "metadata": {
+    "video_id": "fH5XOSfcoIk",
+    "sentence_id": "fH5XOSfcoIk_9",
+    "video_name": "fH5XOSfcoIk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.608982+00:00Z"
+  }
+}

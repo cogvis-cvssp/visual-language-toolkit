@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391931476.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391931476.sd.mp4?s=917f0b55bb92fa7cfead022e0a7ad45becf03a07&profile_id=164",
+  "glosses": [
+    "show me"
+  ],
+  "metadata": {
+    "word": "show me",
+    "entry_word": "show me",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391931476.sd.mp4?s=917f0b55bb92fa7cfead022e0a7ad45becf03a07&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/show-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.788655+00:00Z"
+  }
+}

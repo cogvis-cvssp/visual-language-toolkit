@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392440491.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392440491.sd.mp4?s=1d1b0fd60aacb8fb2b2324e652c4d7d55dda8316&profile_id=164",
+  "glosses": [
+    "residential school"
+  ],
+  "metadata": {
+    "word": "residential school",
+    "entry_word": "Residential School",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392440491.sd.mp4?s=1d1b0fd60aacb8fb2b2324e652c4d7d55dda8316&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/residential-school"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.857899+00:00Z"
+  }
+}

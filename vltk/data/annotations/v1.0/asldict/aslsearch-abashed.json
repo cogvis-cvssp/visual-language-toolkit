@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-abashed",
+  "dataset": "asldict",
+  "video_relative_path": "videos/abashed.mp4",
+  "glosses": [
+    "embarrassed"
+  ],
+  "metadata": {
+    "word": "embarrassed",
+    "entry_word": "abashed",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/abashed.mp4",
+    "word_page_link": "https://www.signasl.org/sign/embarrassed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.240063+00:00Z"
+  }
+}

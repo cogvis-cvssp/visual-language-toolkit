@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392746362.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392746362.sd.mp4?s=176522f47e1021c02af362d3ab7ca7f598e63a4e&profile_id=164",
+  "glosses": [
+    "red in the face"
+  ],
+  "metadata": {
+    "word": "red in the face",
+    "entry_word": "Red In The Face",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392746362.sd.mp4?s=176522f47e1021c02af362d3ab7ca7f598e63a4e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/red-in-the-face"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.584396+00:00Z"
+  }
+}

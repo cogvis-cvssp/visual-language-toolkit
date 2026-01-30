@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-geTY-BPY1fM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/geTY-BPY1fM.mp4",
+  "glosses": [
+    "equalitarian"
+  ],
+  "metadata": {
+    "word": "equalitarian",
+    "entry_word": "egalitarian",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/geTY-BPY1fM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/equalitarian"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.433288+00:00Z"
+  }
+}

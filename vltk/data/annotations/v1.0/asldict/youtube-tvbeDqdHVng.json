@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tvbeDqdHVng",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tvbeDqdHVng.mp4",
+  "glosses": [
+    "ducky duckier duckiest"
+  ],
+  "metadata": {
+    "word": "ducky duckier duckiest",
+    "entry_word": "ducky, duckier, duckiest",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tvbeDqdHVng.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ducky-duckier-duckiest"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.979656+00:00Z"
+  }
+}

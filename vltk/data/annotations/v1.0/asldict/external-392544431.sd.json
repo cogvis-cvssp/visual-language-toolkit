@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392544431.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392544431.sd.mp4?s=20fbd8a995498417d30c21ea2f2c1e9c0830f999&profile_id=164",
+  "glosses": [
+    "uncomfortable"
+  ],
+  "metadata": {
+    "word": "uncomfortable",
+    "entry_word": "Uncomfortable",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392544431.sd.mp4?s=20fbd8a995498417d30c21ea2f2c1e9c0830f999&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/uncomfortable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.248009+00:00Z"
+  }
+}

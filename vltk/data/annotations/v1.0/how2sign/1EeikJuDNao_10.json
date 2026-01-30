@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1EeikJuDNao_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1EeikJuDNao-5-rgb_front.mp4",
+  "duration_sec": 94.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.78,
+      "end": 94.4,
+      "label": "And you need four millimeter, five millimeter crystals depending on, the size is really a question of taste.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you need four millimeter, five millimeter crystals depending on, the size is really a question of taste.",
+  "metadata": {
+    "video_id": "1EeikJuDNao",
+    "sentence_id": "1EeikJuDNao_10",
+    "video_name": "1EeikJuDNao-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.790633+00:00Z"
+  }
+}

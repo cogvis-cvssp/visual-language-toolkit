@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-elec_PIE_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/elec_PIE_.mp4",
+  "glosses": [
+    "pie formula"
+  ],
+  "metadata": {
+    "word": "pie formula",
+    "entry_word": "PIE formula",
+    "entry_source": "Austin Community College (Electrical)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/elec_PIE_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pie-formula"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.373639+00:00Z"
+  }
+}

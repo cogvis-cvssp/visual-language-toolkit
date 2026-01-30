@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bfNbGx1yLdE_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bfNbGx1yLdE-4-rgb_front.mp4",
+  "duration_sec": 79.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.38,
+      "end": 79.73,
+      "label": "When you are coloring, you want to make sure that any time you color and you're retouching anything, you don't want to bring that color back over, it's called overlapping.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When you are coloring, you want to make sure that any time you color and you're retouching anything, you don't want to bring that color back over, it's called overlapping.",
+  "metadata": {
+    "video_id": "bfNbGx1yLdE",
+    "sentence_id": "bfNbGx1yLdE_14",
+    "video_name": "bfNbGx1yLdE-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.806002+00:00Z"
+  }
+}

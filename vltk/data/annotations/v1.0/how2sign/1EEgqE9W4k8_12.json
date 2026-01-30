@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1EEgqE9W4k8_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1EEgqE9W4k8-3-rgb_front.mp4",
+  "duration_sec": 68.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.12,
+      "end": 68.01,
+      "label": "Make sure that you clear a space and it's nice and comfortable with room for you to hoop around your waist, as well as taking it up and over your head.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make sure that you clear a space and it's nice and comfortable with room for you to hoop around your waist, as well as taking it up and over your head.",
+  "metadata": {
+    "video_id": "1EEgqE9W4k8",
+    "sentence_id": "1EEgqE9W4k8_12",
+    "video_name": "1EEgqE9W4k8-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.765246+00:00Z"
+  }
+}

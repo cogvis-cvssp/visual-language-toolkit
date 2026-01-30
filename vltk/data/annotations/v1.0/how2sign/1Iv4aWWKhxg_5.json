@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Iv4aWWKhxg_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Iv4aWWKhxg-5-rgb_front.mp4",
+  "duration_sec": 72.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.92,
+      "end": 72.34,
+      "label": "Registering your print does become significantly more important when you are doing multicolored prints or you're doing, you want lines to match up perfectly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Registering your print does become significantly more important when you are doing multicolored prints or you're doing, you want lines to match up perfectly.",
+  "metadata": {
+    "video_id": "1Iv4aWWKhxg",
+    "sentence_id": "1Iv4aWWKhxg_5",
+    "video_name": "1Iv4aWWKhxg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.893898+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Klw2OYcfoE_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Klw2OYcfoE-5-rgb_front.mp4",
+  "duration_sec": 143.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 139.7,
+      "end": 143.01,
+      "label": "Hamstrings is definitely a problem.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hamstrings is definitely a problem.",
+  "metadata": {
+    "video_id": "0Klw2OYcfoE",
+    "sentence_id": "0Klw2OYcfoE_15",
+    "video_name": "0Klw2OYcfoE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.988614+00:00Z"
+  }
+}

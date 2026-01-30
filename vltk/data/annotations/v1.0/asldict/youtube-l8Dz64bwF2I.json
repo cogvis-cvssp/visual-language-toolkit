@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-l8Dz64bwF2I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/l8Dz64bwF2I.mp4",
+  "glosses": [
+    "initiative"
+  ],
+  "metadata": {
+    "word": "initiative",
+    "entry_word": "initiative",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/l8Dz64bwF2I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/initiative"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.816251+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OExk_h-rtDg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OExk_h-rtDg.mp4",
+  "glosses": [
+    "ratification"
+  ],
+  "metadata": {
+    "word": "ratification",
+    "entry_word": "ratification",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OExk_h-rtDg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ratification"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.419965+00:00Z"
+  }
+}

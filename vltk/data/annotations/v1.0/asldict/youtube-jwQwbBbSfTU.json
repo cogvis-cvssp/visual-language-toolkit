@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jwQwbBbSfTU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jwQwbBbSfTU.mp4",
+  "glosses": [
+    "storage locker"
+  ],
+  "metadata": {
+    "word": "storage locker",
+    "entry_word": "locker",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jwQwbBbSfTU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/storage-locker"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.769741+00:00Z"
+  }
+}

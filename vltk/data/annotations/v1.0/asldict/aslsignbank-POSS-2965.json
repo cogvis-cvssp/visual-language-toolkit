@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-POSS-2965",
+  "dataset": "asldict",
+  "video_relative_path": "videos/POSS-2965.mp4",
+  "glosses": [
+    "poss"
+  ],
+  "metadata": {
+    "word": "poss",
+    "entry_word": "POSS",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/POSS-2965.mp4",
+    "word_page_link": "https://www.signasl.org/sign/poss"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.714739+00:00Z"
+  }
+}

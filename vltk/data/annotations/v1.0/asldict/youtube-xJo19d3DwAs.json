@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xJo19d3DwAs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xJo19d3DwAs.mp4",
+  "glosses": [
+    "gesundheit"
+  ],
+  "metadata": {
+    "word": "gesundheit",
+    "entry_word": "bless you",
+    "entry_source": "Obscure ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xJo19d3DwAs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gesundheit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.844063+00:00Z"
+  }
+}

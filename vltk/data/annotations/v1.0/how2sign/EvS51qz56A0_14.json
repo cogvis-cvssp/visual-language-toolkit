@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EvS51qz56A0_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EvS51qz56A0-8-rgb_front.mp4",
+  "duration_sec": 58.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.49,
+      "end": 58.76,
+      "label": "Make notes of times.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make notes of times.",
+  "metadata": {
+    "video_id": "EvS51qz56A0",
+    "sentence_id": "EvS51qz56A0_14",
+    "video_name": "EvS51qz56A0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.153063+00:00Z"
+  }
+}

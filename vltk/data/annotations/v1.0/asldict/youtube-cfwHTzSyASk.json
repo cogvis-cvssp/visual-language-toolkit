@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cfwHTzSyASk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cfwHTzSyASk.mp4",
+  "glosses": [
+    "four months"
+  ],
+  "metadata": {
+    "word": "four months",
+    "entry_word": "four months",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cfwHTzSyASk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/four-months"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.487106+00:00Z"
+  }
+}

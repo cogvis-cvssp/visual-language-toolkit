@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1p2yqU9kWnw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1p2yqU9kWnw-8-rgb_front.mp4",
+  "duration_sec": 30.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.56,
+      "end": 30.09,
+      "label": "The other thing we have here is we have perfumes, and perfumes are actually kind of similar.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The other thing we have here is we have perfumes, and perfumes are actually kind of similar.",
+  "metadata": {
+    "video_id": "1p2yqU9kWnw",
+    "sentence_id": "1p2yqU9kWnw_4",
+    "video_name": "1p2yqU9kWnw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.909351+00:00Z"
+  }
+}

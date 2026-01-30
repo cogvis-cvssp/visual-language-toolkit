@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1lkC3y2g5do_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1lkC3y2g5do-8-rgb_front.mp4",
+  "duration_sec": 35.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.48,
+      "end": 35.27,
+      "label": "This is very common mistake, so basically what happens is, when you ollie up, as you're headed upward, your back truck, especially this part of your truck, right here, is going to hook up, on the top of the surface, and hang, and cause you to get thrown forward.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is very common mistake, so basically what happens is, when you ollie up, as you're headed upward, your back truck, especially this part of your truck, right here, is going to hook up, on the top of the surface, and hang, and cause you to get thrown forward.",
+  "metadata": {
+    "video_id": "1lkC3y2g5do",
+    "sentence_id": "1lkC3y2g5do_2",
+    "video_name": "1lkC3y2g5do-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.801226+00:00Z"
+  }
+}

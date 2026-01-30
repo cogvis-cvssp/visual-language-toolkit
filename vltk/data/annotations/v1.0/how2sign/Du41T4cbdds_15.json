@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Du41T4cbdds_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Du41T4cbdds-5-rgb_front.mp4",
+  "duration_sec": 147.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 136.59,
+      "end": 147.84,
+      "label": "You also want to make sure that you don't spill, if you spill any, make sure you clean it off all painted surfaces because it will destroy the paint.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You also want to make sure that you don't spill, if you spill any, make sure you clean it off all painted surfaces because it will destroy the paint.",
+  "metadata": {
+    "video_id": "Du41T4cbdds",
+    "sentence_id": "Du41T4cbdds_15",
+    "video_name": "Du41T4cbdds-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.884878+00:00Z"
+  }
+}

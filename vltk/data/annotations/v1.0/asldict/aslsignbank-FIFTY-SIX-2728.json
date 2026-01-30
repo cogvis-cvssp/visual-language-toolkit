@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-FIFTY-SIX-2728",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FIFTY-SIX-2728.mp4",
+  "glosses": [
+    "fifty six"
+  ],
+  "metadata": {
+    "word": "fifty six",
+    "entry_word": "56",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/FIFTY-SIX-2728.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fifty-six"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.048397+00:00Z"
+  }
+}

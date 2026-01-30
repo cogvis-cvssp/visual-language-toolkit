@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395747186.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395747186.sd.mp4?s=c0340afc254aa73b3dbd599739d8ad599b98b9d8&profile_id=164",
+  "glosses": [
+    "selection"
+  ],
+  "metadata": {
+    "word": "selection",
+    "entry_word": "Choice",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395747186.sd.mp4?s=c0340afc254aa73b3dbd599739d8ad599b98b9d8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/selection"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.501075+00:00Z"
+  }
+}

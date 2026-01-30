@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cH9SbtBbEEY_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cH9SbtBbEEY-8-rgb_front.mp4",
+  "duration_sec": 84.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.02,
+      "end": 84.73,
+      "label": "If I go direct he is going to clock me as I come in and I don't want that to happen so I go about it indirectly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If I go direct he is going to clock me as I come in and I don't want that to happen so I go about it indirectly.",
+  "metadata": {
+    "video_id": "cH9SbtBbEEY",
+    "sentence_id": "cH9SbtBbEEY_10",
+    "video_name": "cH9SbtBbEEY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.986105+00:00Z"
+  }
+}

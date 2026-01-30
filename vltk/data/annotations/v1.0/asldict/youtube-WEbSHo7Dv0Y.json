@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WEbSHo7Dv0Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WEbSHo7Dv0Y.mp4",
+  "glosses": [
+    "consumer"
+  ],
+  "metadata": {
+    "word": "consumer",
+    "entry_word": "consumer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WEbSHo7Dv0Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/consumer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.187444+00:00Z"
+  }
+}

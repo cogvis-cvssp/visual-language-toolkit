@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cNLpx_e0_kk_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cNLpx_e0_kk-5-rgb_front.mp4",
+  "duration_sec": 85.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.53,
+      "end": 85.81,
+      "label": "You're not doing an inferior job as a comic storyteller to use that and to allow yourself to get inside the comic character's head.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You're not doing an inferior job as a comic storyteller to use that and to allow yourself to get inside the comic character's head.",
+  "metadata": {
+    "video_id": "cNLpx_e0_kk",
+    "sentence_id": "cNLpx_e0_kk_13",
+    "video_name": "cNLpx_e0_kk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.997536+00:00Z"
+  }
+}

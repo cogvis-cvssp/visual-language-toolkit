@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eJ_G_kOahj0_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eJ_G_kOahj0-3-rgb_front.mp4",
+  "duration_sec": 17.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.95,
+      "end": 17.73,
+      "label": "Conversely you want to know how to use it cause you don't want to have a rope in the river while someone is swimming down there and not knowing it or paddling down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Conversely you want to know how to use it cause you don't want to have a rope in the river while someone is swimming down there and not knowing it or paddling down.",
+  "metadata": {
+    "video_id": "eJ_G_kOahj0",
+    "sentence_id": "eJ_G_kOahj0_1",
+    "video_name": "eJ_G_kOahj0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.409789+00:00Z"
+  }
+}

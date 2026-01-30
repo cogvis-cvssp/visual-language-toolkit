@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-T13F4jSilQk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/T13F4jSilQk.mp4",
+  "glosses": [
+    "mold shape"
+  ],
+  "metadata": {
+    "word": "mold shape",
+    "entry_word": "mold-shape",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/T13F4jSilQk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mold-shape"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.665104+00:00Z"
+  }
+}

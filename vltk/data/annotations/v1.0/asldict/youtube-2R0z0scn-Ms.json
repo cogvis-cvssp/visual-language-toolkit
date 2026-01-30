@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2R0z0scn-Ms",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2R0z0scn-Ms.mp4",
+  "glosses": [
+    "he throws to me"
+  ],
+  "metadata": {
+    "word": "he throws to me",
+    "entry_word": "he throws to me",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2R0z0scn-Ms.mp4",
+    "word_page_link": "https://www.signasl.org/sign/he-throws-to-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.992594+00:00Z"
+  }
+}

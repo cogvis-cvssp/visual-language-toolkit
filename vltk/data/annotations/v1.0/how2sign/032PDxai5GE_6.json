@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "032PDxai5GE_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/032PDxai5GE-8-rgb_front.mp4",
+  "duration_sec": 34.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.1,
+      "end": 34.2,
+      "label": "Notice that my hands aren't split open like so just here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Notice that my hands aren't split open like so just here.",
+  "metadata": {
+    "video_id": "032PDxai5GE",
+    "sentence_id": "032PDxai5GE_6",
+    "video_name": "032PDxai5GE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.590740+00:00Z"
+  }
+}

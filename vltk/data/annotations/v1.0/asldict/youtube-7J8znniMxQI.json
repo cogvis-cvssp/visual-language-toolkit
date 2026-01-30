@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7J8znniMxQI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7J8znniMxQI.mp4",
+  "glosses": [
+    "reconvene"
+  ],
+  "metadata": {
+    "word": "reconvene",
+    "entry_word": "reconvene",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7J8znniMxQI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reconvene"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.542574+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391931318.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391931318.sd.mp4?s=7f8a2a34b65c6c786a70d1430ae04f05b87bde14&profile_id=164",
+  "glosses": [
+    "hallucinating"
+  ],
+  "metadata": {
+    "word": "hallucinating",
+    "entry_word": "delirious",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391931318.sd.mp4?s=7f8a2a34b65c6c786a70d1430ae04f05b87bde14&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hallucinating"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.646985+00:00Z"
+  }
+}

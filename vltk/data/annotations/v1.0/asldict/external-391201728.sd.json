@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391201728.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391201728.sd.mp4?s=515373b59dc1e52028cfa701791848d278762f95&profile_id=164",
+  "glosses": [
+    "bilingual"
+  ],
+  "metadata": {
+    "word": "bilingual",
+    "entry_word": "Bilingual",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391201728.sd.mp4?s=515373b59dc1e52028cfa701791848d278762f95&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/bilingual"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.967299+00:00Z"
+  }
+}

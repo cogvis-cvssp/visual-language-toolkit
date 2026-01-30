@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EEMLjP2s3Sg_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EEMLjP2s3Sg-11-rgb_front.mp4",
+  "duration_sec": 31.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.24,
+      "end": 31.4,
+      "label": "If it's stuck anywhere from underneath non commercial surface and it would be hard to get off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If it's stuck anywhere from underneath non commercial surface and it would be hard to get off.",
+  "metadata": {
+    "video_id": "EEMLjP2s3Sg",
+    "sentence_id": "EEMLjP2s3Sg_2",
+    "video_name": "EEMLjP2s3Sg-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.982379+00:00Z"
+  }
+}

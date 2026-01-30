@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FSEbzZjZg0A_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FSEbzZjZg0A-5-rgb_front.mp4",
+  "duration_sec": 76.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.57,
+      "end": 76.43,
+      "label": "Again, when your jump kicking, you're goal is to get your kicks head or above, that's the reason you're jumping to kick higher.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Again, when your jump kicking, you're goal is to get your kicks head or above, that's the reason you're jumping to kick higher.",
+  "metadata": {
+    "video_id": "FSEbzZjZg0A",
+    "sentence_id": "FSEbzZjZg0A_10",
+    "video_name": "FSEbzZjZg0A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.238153+00:00Z"
+  }
+}

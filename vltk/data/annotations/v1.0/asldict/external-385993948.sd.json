@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-385993948.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/385993948.sd.mp4?s=89a820cb73b71af4a4f4a35f4290b6c3b51f2feb&profile_id=164&oauth2_token_id=1269733722",
+  "glosses": [
+    "step family"
+  ],
+  "metadata": {
+    "word": "step family",
+    "entry_word": "Step Family",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/385993948.sd.mp4?s=89a820cb73b71af4a4f4a35f4290b6c3b51f2feb&profile_id=164&oauth2_token_id=1269733722",
+    "word_page_link": "https://www.signasl.org/sign/step-family"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.604654+00:00Z"
+  }
+}

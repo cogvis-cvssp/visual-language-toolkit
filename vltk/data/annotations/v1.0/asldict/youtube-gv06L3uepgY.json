@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gv06L3uepgY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gv06L3uepgY.mp4",
+  "glosses": [
+    "service"
+  ],
+  "metadata": {
+    "word": "service",
+    "entry_word": "serve (volleyball)",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gv06L3uepgY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/service"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.586292+00:00Z"
+  }
+}

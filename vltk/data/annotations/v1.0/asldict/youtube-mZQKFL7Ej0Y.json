@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mZQKFL7Ej0Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mZQKFL7Ej0Y.mp4",
+  "glosses": [
+    "mans man"
+  ],
+  "metadata": {
+    "word": "mans man",
+    "entry_word": "man's man",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mZQKFL7Ej0Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mans-man"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.193694+00:00Z"
+  }
+}

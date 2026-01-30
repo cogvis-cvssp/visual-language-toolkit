@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3PNHgu8nVWA_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3PNHgu8nVWA-5-rgb_front.mp4",
+  "duration_sec": 64.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.54,
+      "end": 64.14,
+      "label": "And sports massage is generally related to athletes, or weekend warriors, or people who kinda like workout, and then they might have problems affiliated with their workout, or maybe joint issues.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And sports massage is generally related to athletes, or weekend warriors, or people who kinda like workout, and then they might have problems affiliated with their workout, or maybe joint issues.",
+  "metadata": {
+    "video_id": "3PNHgu8nVWA",
+    "sentence_id": "3PNHgu8nVWA_8",
+    "video_name": "3PNHgu8nVWA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.657394+00:00Z"
+  }
+}

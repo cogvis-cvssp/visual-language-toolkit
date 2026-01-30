@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391205371.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391205371.sd.mp4?s=0dd8c8d0726523dea646d46376994a8f85179b3a&profile_id=164",
+  "glosses": [
+    "pulley block"
+  ],
+  "metadata": {
+    "word": "pulley block",
+    "entry_word": "Block",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391205371.sd.mp4?s=0dd8c8d0726523dea646d46376994a8f85179b3a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pulley-block"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.152738+00:00Z"
+  }
+}

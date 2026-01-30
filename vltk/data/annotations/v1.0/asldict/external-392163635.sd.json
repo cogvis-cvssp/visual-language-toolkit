@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392163635.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392163635.sd.mp4?s=c45be084032e61666e46251a63a5e03ea96123b5&profile_id=164",
+  "glosses": [
+    "handpick"
+  ],
+  "metadata": {
+    "word": "handpick",
+    "entry_word": "Hand Pick",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392163635.sd.mp4?s=c45be084032e61666e46251a63a5e03ea96123b5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/handpick"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.680843+00:00Z"
+  }
+}

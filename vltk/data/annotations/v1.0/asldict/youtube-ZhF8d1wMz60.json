@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZhF8d1wMz60",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZhF8d1wMz60.mp4",
+  "glosses": [
+    "underway"
+  ],
+  "metadata": {
+    "word": "underway",
+    "entry_word": "underway",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZhF8d1wMz60.mp4",
+    "word_page_link": "https://www.signasl.org/sign/underway"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.315980+00:00Z"
+  }
+}

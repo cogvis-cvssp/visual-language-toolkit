@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1UEZfuSvYuA_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1UEZfuSvYuA-5-rgb_front.mp4",
+  "duration_sec": 42.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.03,
+      "end": 42.67,
+      "label": "So, as Zach right here is playing the top of our zone he has to realize who is out here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, as Zach right here is playing the top of our zone he has to realize who is out here.",
+  "metadata": {
+    "video_id": "1UEZfuSvYuA",
+    "sentence_id": "1UEZfuSvYuA_5",
+    "video_name": "1UEZfuSvYuA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.192096+00:00Z"
+  }
+}

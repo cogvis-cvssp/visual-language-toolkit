@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aI092VEhmRU_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aI092VEhmRU-8-rgb_front.mp4",
+  "duration_sec": 70.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.09,
+      "end": 70.74,
+      "label": "But at least every one hundred hours or once a year you'll want to change that out for a clean filter.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But at least every one hundred hours or once a year you'll want to change that out for a clean filter.",
+  "metadata": {
+    "video_id": "aI092VEhmRU",
+    "sentence_id": "aI092VEhmRU_9",
+    "video_name": "aI092VEhmRU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.465243+00:00Z"
+  }
+}

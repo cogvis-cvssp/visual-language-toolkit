@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DGKsqNpFqs_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DGKsqNpFqs-5-rgb_front.mp4",
+  "duration_sec": 65.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.36,
+      "end": 65.48,
+      "label": "Jump at the same time to the center, land on your toes, jump further across, land on your toes, then return back to center.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Jump at the same time to the center, land on your toes, jump further across, land on your toes, then return back to center.",
+  "metadata": {
+    "video_id": "1DGKsqNpFqs",
+    "sentence_id": "1DGKsqNpFqs_8",
+    "video_name": "1DGKsqNpFqs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.725766+00:00Z"
+  }
+}

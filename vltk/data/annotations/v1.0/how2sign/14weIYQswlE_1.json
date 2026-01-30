@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14weIYQswlE_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14weIYQswlE-8-rgb_front.mp4",
+  "duration_sec": 11.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.4,
+      "end": 11.1,
+      "label": "We're on the third count of eight, counts one through four where we're going to hit the floor and then pop it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're on the third count of eight, counts one through four where we're going to hit the floor and then pop it.",
+  "metadata": {
+    "video_id": "14weIYQswlE",
+    "sentence_id": "14weIYQswlE_1",
+    "video_name": "14weIYQswlE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.482353+00:00Z"
+  }
+}

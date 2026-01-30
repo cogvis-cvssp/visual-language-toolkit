@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BLcZqXebayU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BLcZqXebayU.mp4",
+  "glosses": [
+    "took the paper bag off his head"
+  ],
+  "metadata": {
+    "word": "took the paper bag off his head",
+    "entry_word": "took the paper bag off his head",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BLcZqXebayU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/took-the-paper-bag-off-his-head"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.735405+00:00Z"
+  }
+}

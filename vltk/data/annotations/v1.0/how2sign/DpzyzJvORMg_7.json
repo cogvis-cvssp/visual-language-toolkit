@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DpzyzJvORMg_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DpzyzJvORMg-3-rgb_front.mp4",
+  "duration_sec": 37.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.78,
+      "end": 37.61,
+      "label": "Wash with lukewarm water and pat dry.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Wash with lukewarm water and pat dry.",
+  "metadata": {
+    "video_id": "DpzyzJvORMg",
+    "sentence_id": "DpzyzJvORMg_7",
+    "video_name": "DpzyzJvORMg-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.874301+00:00Z"
+  }
+}

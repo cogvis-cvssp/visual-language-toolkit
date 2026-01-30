@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MdJicXG7Dr8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MdJicXG7Dr8.mp4",
+  "glosses": [
+    "woodpecker"
+  ],
+  "metadata": {
+    "word": "woodpecker",
+    "entry_word": "woodpecker",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MdJicXG7Dr8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/woodpecker"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.247772+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-yes",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yes.mp4",
+  "glosses": [
+    "yes"
+  ],
+  "metadata": {
+    "word": "yes",
+    "entry_word": "yes",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/yes.mp4",
+    "word_page_link": "https://www.signasl.org/sign/yes"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.379059+00:00Z"
+  }
+}

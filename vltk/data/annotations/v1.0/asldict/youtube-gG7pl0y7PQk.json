@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gG7pl0y7PQk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gG7pl0y7PQk.mp4",
+  "glosses": [
+    "substitute"
+  ],
+  "metadata": {
+    "word": "substitute",
+    "entry_word": "fill in",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gG7pl0y7PQk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/substitute"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.916322+00:00Z"
+  }
+}

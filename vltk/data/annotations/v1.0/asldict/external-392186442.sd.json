@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392186442.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392186442.sd.mp4?s=fc5a90ea5a5648f52aa1c937c1e6e2fe1603d912&profile_id=164",
+  "glosses": [
+    "huggle"
+  ],
+  "metadata": {
+    "word": "huggle",
+    "entry_word": "Huggle",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392186442.sd.mp4?s=fc5a90ea5a5648f52aa1c937c1e6e2fe1603d912&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/huggle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.312336+00:00Z"
+  }
+}

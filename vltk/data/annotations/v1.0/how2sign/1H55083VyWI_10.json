@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1H55083VyWI_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1H55083VyWI-8-rgb_front.mp4",
+  "duration_sec": 88.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.68,
+      "end": 88.13,
+      "label": "What I want to do is just slowly lower the vehicle on to that jack so the jacks could--or the jack stand so the jack stand's carrying the load.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What I want to do is just slowly lower the vehicle on to that jack so the jacks could--or the jack stand so the jack stand's carrying the load.",
+  "metadata": {
+    "video_id": "1H55083VyWI",
+    "sentence_id": "1H55083VyWI_10",
+    "video_name": "1H55083VyWI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.851926+00:00Z"
+  }
+}

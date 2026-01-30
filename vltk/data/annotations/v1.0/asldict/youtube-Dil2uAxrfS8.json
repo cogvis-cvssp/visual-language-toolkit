@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Dil2uAxrfS8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Dil2uAxrfS8.mp4",
+  "glosses": [
+    "surfriding"
+  ],
+  "metadata": {
+    "word": "surfriding",
+    "entry_word": "surfing",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Dil2uAxrfS8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/surfriding"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.037775+00:00Z"
+  }
+}

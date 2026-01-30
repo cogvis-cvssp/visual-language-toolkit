@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dwxB_OaeAAg_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dwxB_OaeAAg-8-rgb_front.mp4",
+  "duration_sec": 41.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.97,
+      "end": 41.53,
+      "label": "And oolong tea, it's also recommended with, you can use this because oolong tea imparts flavors of aroma of orchids and lilac and these teapots will absorb that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And oolong tea, it's also recommended with, you can use this because oolong tea imparts flavors of aroma of orchids and lilac and these teapots will absorb that.",
+  "metadata": {
+    "video_id": "dwxB_OaeAAg",
+    "sentence_id": "dwxB_OaeAAg_4",
+    "video_name": "dwxB_OaeAAg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.324177+00:00Z"
+  }
+}

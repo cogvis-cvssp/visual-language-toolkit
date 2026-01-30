@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-1431",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1431.mp4",
+  "glosses": [
+    "taq"
+  ],
+  "metadata": {
+    "word": "taq",
+    "entry_word": "Taq",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/1431.mp4",
+    "word_page_link": "https://www.signasl.org/sign/taq"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.264604+00:00Z"
+  }
+}

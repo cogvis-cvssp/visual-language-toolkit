@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oVStambfYDY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oVStambfYDY.mp4",
+  "glosses": [
+    "duskier"
+  ],
+  "metadata": {
+    "word": "duskier",
+    "entry_word": "duskier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oVStambfYDY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/duskier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.015783+00:00Z"
+  }
+}

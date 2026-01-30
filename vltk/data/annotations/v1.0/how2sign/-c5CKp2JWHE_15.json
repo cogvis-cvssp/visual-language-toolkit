@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-c5CKp2JWHE_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-c5CKp2JWHE-5-rgb_front.mp4",
+  "duration_sec": 98.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 96.33,
+      "end": 98.18,
+      "label": "Let's do that one more time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Let's do that one more time.",
+  "metadata": {
+    "video_id": "-c5CKp2JWHE",
+    "sentence_id": "-c5CKp2JWHE_15",
+    "video_name": "-c5CKp2JWHE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.345886+00:00Z"
+  }
+}

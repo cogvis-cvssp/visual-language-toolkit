@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395727905.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395727905.sd.mp4?s=c6facd24fbb69478babd2f80c1e753a8bc7c4f8f&profile_id=164",
+  "glosses": [
+    "oxen"
+  ],
+  "metadata": {
+    "word": "oxen",
+    "entry_word": "Cattle",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395727905.sd.mp4?s=c6facd24fbb69478babd2f80c1e753a8bc7c4f8f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/oxen"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.901084+00:00Z"
+  }
+}

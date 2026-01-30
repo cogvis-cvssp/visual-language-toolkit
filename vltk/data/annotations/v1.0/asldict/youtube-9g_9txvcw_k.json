@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-9g_9txvcw_k",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9g_9txvcw_k.mp4",
+  "glosses": [
+    "heave"
+  ],
+  "metadata": {
+    "word": "heave",
+    "entry_word": "heave",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/9g_9txvcw_k.mp4",
+    "word_page_link": "https://www.signasl.org/sign/heave"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.881926+00:00Z"
+  }
+}

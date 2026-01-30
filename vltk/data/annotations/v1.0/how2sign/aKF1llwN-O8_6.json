@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aKF1llwN-O8_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aKF1llwN-O8-8-rgb_front.mp4",
+  "duration_sec": 66.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.56,
+      "end": 66.93,
+      "label": "There is a lot that can be done, and it is a great way to give back to the trail.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There is a lot that can be done, and it is a great way to give back to the trail.",
+  "metadata": {
+    "video_id": "aKF1llwN-O8",
+    "sentence_id": "aKF1llwN-O8_6",
+    "video_name": "aKF1llwN-O8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.469598+00:00Z"
+  }
+}

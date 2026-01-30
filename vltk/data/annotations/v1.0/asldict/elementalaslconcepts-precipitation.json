@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-precipitation",
+  "dataset": "asldict",
+  "video_relative_path": "videos/precipitation.mp4",
+  "glosses": [
+    "precipitation"
+  ],
+  "metadata": {
+    "word": "precipitation",
+    "entry_word": "rain",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/precipitation.mp4",
+    "word_page_link": "https://www.signasl.org/sign/precipitation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.805520+00:00Z"
+  }
+}

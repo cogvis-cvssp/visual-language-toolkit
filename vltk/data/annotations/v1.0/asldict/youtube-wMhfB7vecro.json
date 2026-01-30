@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wMhfB7vecro",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wMhfB7vecro.mp4",
+  "glosses": [
+    "slow"
+  ],
+  "metadata": {
+    "word": "slow",
+    "entry_word": "slow",
+    "entry_source": "Scott Spethman",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wMhfB7vecro.mp4",
+    "word_page_link": "https://www.signasl.org/sign/slow"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.018076+00:00Z"
+  }
+}

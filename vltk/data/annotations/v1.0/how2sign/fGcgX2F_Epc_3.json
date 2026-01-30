@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fGcgX2F_Epc_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fGcgX2F_Epc-3-rgb_front.mp4",
+  "duration_sec": 30.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.27,
+      "end": 30.81,
+      "label": "You are going to have to go online, a lot of places in Florida or in California have very durable nets, outdoor volleyball nets that can be used on a day to day basis.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You are going to have to go online, a lot of places in Florida or in California have very durable nets, outdoor volleyball nets that can be used on a day to day basis.",
+  "metadata": {
+    "video_id": "fGcgX2F_Epc",
+    "sentence_id": "fGcgX2F_Epc_3",
+    "video_name": "fGcgX2F_Epc-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.604185+00:00Z"
+  }
+}

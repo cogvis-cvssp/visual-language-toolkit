@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MeqhHkMa_AU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MeqhHkMa_AU.mp4",
+  "glosses": [
+    "forgot"
+  ],
+  "metadata": {
+    "word": "forgot",
+    "entry_word": "forgot",
+    "entry_source": "Scott Spethman",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MeqhHkMa_AU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/forgot"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.419721+00:00Z"
+  }
+}

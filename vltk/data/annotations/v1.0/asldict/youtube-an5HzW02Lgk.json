@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-an5HzW02Lgk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/an5HzW02Lgk.mp4",
+  "glosses": [
+    "toying"
+  ],
+  "metadata": {
+    "word": "toying",
+    "entry_word": "make advances",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/an5HzW02Lgk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/toying"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.808777+00:00Z"
+  }
+}

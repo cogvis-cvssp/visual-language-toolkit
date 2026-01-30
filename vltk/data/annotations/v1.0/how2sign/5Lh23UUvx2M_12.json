@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5Lh23UUvx2M_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5Lh23UUvx2M-8-rgb_front.mp4",
+  "duration_sec": 56.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.61,
+      "end": 56.4,
+      "label": "Each time you get your trick you're going to be ten; if you called four it's ten times four.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Each time you get your trick you're going to be ten; if you called four it's ten times four.",
+  "metadata": {
+    "video_id": "5Lh23UUvx2M",
+    "sentence_id": "5Lh23UUvx2M_12",
+    "video_name": "5Lh23UUvx2M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.060748+00:00Z"
+  }
+}

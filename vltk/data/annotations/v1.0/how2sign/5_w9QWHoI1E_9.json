@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5_w9QWHoI1E_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5_w9QWHoI1E-8-rgb_front.mp4",
+  "duration_sec": 79.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.69,
+      "end": 79.15,
+      "label": "Five to three or eight to five, therein, lies the golden rectangle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Five to three or eight to five, therein, lies the golden rectangle.",
+  "metadata": {
+    "video_id": "5_w9QWHoI1E",
+    "sentence_id": "5_w9QWHoI1E_9",
+    "video_name": "5_w9QWHoI1E-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.118553+00:00Z"
+  }
+}

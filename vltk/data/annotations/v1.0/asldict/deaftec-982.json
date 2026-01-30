@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-982",
+  "dataset": "asldict",
+  "video_relative_path": "videos/982.mp4",
+  "glosses": [
+    "gateway"
+  ],
+  "metadata": {
+    "word": "gateway",
+    "entry_word": "Gateway",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/982.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gateway"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.767920+00:00Z"
+  }
+}

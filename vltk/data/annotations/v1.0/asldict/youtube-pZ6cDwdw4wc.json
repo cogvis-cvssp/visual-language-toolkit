@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pZ6cDwdw4wc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pZ6cDwdw4wc.mp4",
+  "glosses": [
+    "thready"
+  ],
+  "metadata": {
+    "word": "thready",
+    "entry_word": "threadlike",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pZ6cDwdw4wc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thready"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.514353+00:00Z"
+  }
+}

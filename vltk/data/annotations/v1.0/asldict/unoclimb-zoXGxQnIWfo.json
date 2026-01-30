@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-zoXGxQnIWfo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zoXGxQnIWfo.mp4",
+  "glosses": [
+    "assessment"
+  ],
+  "metadata": {
+    "word": "assessment",
+    "entry_word": "Assessment",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/zoXGxQnIWfo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/assessment"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.178114+00:00Z"
+  }
+}

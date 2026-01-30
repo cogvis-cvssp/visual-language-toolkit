@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-KNtVBPKLyiw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KNtVBPKLyiw.mp4",
+  "glosses": [
+    "handler job"
+  ],
+  "metadata": {
+    "word": "handler job",
+    "entry_word": "handler-job",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/KNtVBPKLyiw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/handler-job"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.674918+00:00Z"
+  }
+}

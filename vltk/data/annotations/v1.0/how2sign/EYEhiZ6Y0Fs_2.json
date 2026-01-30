@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EYEhiZ6Y0Fs_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EYEhiZ6Y0Fs-5-rgb_front.mp4",
+  "duration_sec": 45.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.27,
+      "end": 45.78,
+      "label": "For example there is no reason you canât find an old mirror and cut it up into pieces that kind of get integrated into your design because a mirror is about the same thickness as the glass that we use in stained glass and you can prepare those pieces of mirror with lead cane or with copper foil and integrate little pieces of mirror into your design.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For example there is no reason you canât find an old mirror and cut it up into pieces that kind of get integrated into your design because a mirror is about the same thickness as the glass that we use in stained glass and you can prepare those pieces of mirror with lead cane or with copper foil and integrate little pieces of mirror into your design.",
+  "metadata": {
+    "video_id": "EYEhiZ6Y0Fs",
+    "sentence_id": "EYEhiZ6Y0Fs_2",
+    "video_name": "EYEhiZ6Y0Fs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.067277+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Ve6jGdkdRY_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Ve6jGdkdRY-5-rgb_front.mp4",
+  "duration_sec": 24.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.02,
+      "end": 24.03,
+      "label": "Now you may be familiar with the traditional bra a and belt, which usually goes on over a big, full skirt.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now you may be familiar with the traditional bra a and belt, which usually goes on over a big, full skirt.",
+  "metadata": {
+    "video_id": "1Ve6jGdkdRY",
+    "sentence_id": "1Ve6jGdkdRY_3",
+    "video_name": "1Ve6jGdkdRY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.245773+00:00Z"
+  }
+}

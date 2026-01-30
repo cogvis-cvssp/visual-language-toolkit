@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395767679.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395767679.sd.mp4?s=b72cd7f9ce956189b2d547e51ff50c47f3cbfff9&profile_id=164",
+  "glosses": [
+    "clock"
+  ],
+  "metadata": {
+    "word": "clock",
+    "entry_word": "Clock",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395767679.sd.mp4?s=b72cd7f9ce956189b2d547e51ff50c47f3cbfff9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/clock"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.705881+00:00Z"
+  }
+}

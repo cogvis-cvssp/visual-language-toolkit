@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5R7WAN7akyg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5R7WAN7akyg.mp4",
+  "glosses": [
+    "go potty"
+  ],
+  "metadata": {
+    "word": "go potty",
+    "entry_word": "go potty",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5R7WAN7akyg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/go-potty"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.271437+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6T0QuuJ73Q0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6T0QuuJ73Q0.mp4",
+  "glosses": [
+    "unsighted"
+  ],
+  "metadata": {
+    "word": "unsighted",
+    "entry_word": "blind",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6T0QuuJ73Q0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unsighted"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.514037+00:00Z"
+  }
+}

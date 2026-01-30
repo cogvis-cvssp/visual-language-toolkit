@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ucIC33sjQKU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ucIC33sjQKU.mp4",
+  "glosses": [
+    "heard many things"
+  ],
+  "metadata": {
+    "word": "heard many things",
+    "entry_word": "heard many things",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ucIC33sjQKU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/heard-many-things"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.844241+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "08UdcMPnTyU_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/08UdcMPnTyU-5-rgb_front.mp4",
+  "duration_sec": 61.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.89,
+      "end": 61.12,
+      "label": "We are going to bring it down slightly on the diagonal and our goal is to inhale and exhale and draw that elbow right up to the side to where we feel contraction back here, we don't want to feel the shoulder try to compress to the ear, we want to leave that nice and flat so inhale and boom right there, put it right back here, control it down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We are going to bring it down slightly on the diagonal and our goal is to inhale and exhale and draw that elbow right up to the side to where we feel contraction back here, we don't want to feel the shoulder try to compress to the ear, we want to leave that nice and flat so inhale and boom right there, put it right back here, control it down.",
+  "metadata": {
+    "video_id": "08UdcMPnTyU",
+    "sentence_id": "08UdcMPnTyU_3",
+    "video_name": "08UdcMPnTyU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.733776+00:00Z"
+  }
+}

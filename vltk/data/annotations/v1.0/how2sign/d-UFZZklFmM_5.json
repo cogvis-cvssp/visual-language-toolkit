@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "d-UFZZklFmM_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/d-UFZZklFmM-5-rgb_front.mp4",
+  "duration_sec": 46.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.65,
+      "end": 46.71,
+      "label": "I like putting some more media on the back of the photocopy as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I like putting some more media on the back of the photocopy as well.",
+  "metadata": {
+    "video_id": "d-UFZZklFmM",
+    "sentence_id": "d-UFZZklFmM_5",
+    "video_name": "d-UFZZklFmM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.155239+00:00Z"
+  }
+}

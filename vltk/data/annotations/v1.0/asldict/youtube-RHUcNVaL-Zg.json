@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RHUcNVaL-Zg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RHUcNVaL-Zg.mp4",
+  "glosses": [
+    "spreadable"
+  ],
+  "metadata": {
+    "word": "spreadable",
+    "entry_word": "spreadable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RHUcNVaL-Zg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spreadable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.420908+00:00Z"
+  }
+}

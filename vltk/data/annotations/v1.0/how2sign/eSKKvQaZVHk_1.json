@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eSKKvQaZVHk_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eSKKvQaZVHk-5-rgb_front.mp4",
+  "duration_sec": 31.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.04,
+      "end": 31.97,
+      "label": "Now we can lower the vehicle slightly so that the weight of the vehicle would be held by the jack stands and also by the jack.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now we can lower the vehicle slightly so that the weight of the vehicle would be held by the jack stands and also by the jack.",
+  "metadata": {
+    "video_id": "eSKKvQaZVHk",
+    "sentence_id": "eSKKvQaZVHk_1",
+    "video_name": "eSKKvQaZVHk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.443776+00:00Z"
+  }
+}

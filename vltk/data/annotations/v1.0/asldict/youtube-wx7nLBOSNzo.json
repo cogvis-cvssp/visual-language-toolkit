@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wx7nLBOSNzo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wx7nLBOSNzo.mp4",
+  "glosses": [
+    "phosphorescence"
+  ],
+  "metadata": {
+    "word": "phosphorescence",
+    "entry_word": "Phosphorescence",
+    "entry_source": "Quantum ASL (Physics)",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wx7nLBOSNzo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/phosphorescence"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.312678+00:00Z"
+  }
+}

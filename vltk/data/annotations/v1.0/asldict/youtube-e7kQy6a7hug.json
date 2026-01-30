@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-e7kQy6a7hug",
+  "dataset": "asldict",
+  "video_relative_path": "videos/e7kQy6a7hug.mp4",
+  "glosses": [
+    "fingernail"
+  ],
+  "metadata": {
+    "word": "fingernail",
+    "entry_word": "fingernail",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/e7kQy6a7hug.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fingernail"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.112870+00:00Z"
+  }
+}

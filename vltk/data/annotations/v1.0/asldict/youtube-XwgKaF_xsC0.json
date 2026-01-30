@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XwgKaF_xsC0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XwgKaF_xsC0.mp4",
+  "glosses": [
+    "remigrate"
+  ],
+  "metadata": {
+    "word": "remigrate",
+    "entry_word": "remigrate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XwgKaF_xsC0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/remigrate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.729619+00:00Z"
+  }
+}

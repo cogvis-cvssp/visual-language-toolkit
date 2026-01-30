@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DbTAwqof0M_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DbTAwqof0M-5-rgb_front.mp4",
+  "duration_sec": 93.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.88,
+      "end": 93.26,
+      "label": "With longer hair it takes a bit more work because you're really got a bit further way to stretch to separate your hair all the way out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "With longer hair it takes a bit more work because you're really got a bit further way to stretch to separate your hair all the way out.",
+  "metadata": {
+    "video_id": "1DbTAwqof0M",
+    "sentence_id": "1DbTAwqof0M_7",
+    "video_name": "1DbTAwqof0M-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.741919+00:00Z"
+  }
+}

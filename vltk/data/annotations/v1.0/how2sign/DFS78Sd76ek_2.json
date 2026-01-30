@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DFS78Sd76ek_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DFS78Sd76ek-4-rgb_front.mp4",
+  "duration_sec": 17.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.23,
+      "end": 17.41,
+      "label": "For instance this guy, he's been sitting here, he's not moving.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For instance this guy, he's been sitting here, he's not moving.",
+  "metadata": {
+    "video_id": "DFS78Sd76ek",
+    "sentence_id": "DFS78Sd76ek_2",
+    "video_name": "DFS78Sd76ek-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.701183+00:00Z"
+  }
+}

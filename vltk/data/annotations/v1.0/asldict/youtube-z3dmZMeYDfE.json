@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-z3dmZMeYDfE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/z3dmZMeYDfE.mp4",
+  "glosses": [
+    "ice chest"
+  ],
+  "metadata": {
+    "word": "ice chest",
+    "entry_word": "cooler",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/z3dmZMeYDfE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ice-chest"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.423380+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslbricks-wrap",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wrap.mp4",
+  "glosses": [
+    "wrap up"
+  ],
+  "metadata": {
+    "word": "wrap up",
+    "entry_word": "wrap",
+    "entry_source": "ASL Bricks",
+    "video_link": "https://media.signbsl.com/videos/asl/aslbricks/mp4/wrap.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wrap-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.311895+00:00Z"
+  }
+}

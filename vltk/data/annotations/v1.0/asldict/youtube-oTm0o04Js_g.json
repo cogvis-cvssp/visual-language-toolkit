@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oTm0o04Js_g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oTm0o04Js_g.mp4",
+  "glosses": [
+    "nontenured"
+  ],
+  "metadata": {
+    "word": "nontenured",
+    "entry_word": "nontenured",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oTm0o04Js_g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nontenured"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.403864+00:00Z"
+  }
+}

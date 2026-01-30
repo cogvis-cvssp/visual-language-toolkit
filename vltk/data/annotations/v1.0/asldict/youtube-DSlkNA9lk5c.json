@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-DSlkNA9lk5c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DSlkNA9lk5c.mp4",
+  "glosses": [
+    "Biro"
+  ],
+  "metadata": {
+    "word": "Biro",
+    "entry_word": "ballpoint pen",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/DSlkNA9lk5c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/biro"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.006514+00:00Z"
+  }
+}

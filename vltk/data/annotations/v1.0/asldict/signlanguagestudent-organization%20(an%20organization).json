@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-organization%20(an%20organization)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/organization%20(an%20organization).mp4",
+  "glosses": [
+    "organization an organization"
+  ],
+  "metadata": {
+    "word": "organization an organization",
+    "entry_word": "organization (an organization)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/organization%20(an%20organization).mp4",
+    "word_page_link": "https://www.signasl.org/sign/organization-an-organization"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.769693+00:00Z"
+  }
+}

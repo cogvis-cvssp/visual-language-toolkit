@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-parachute",
+  "dataset": "asldict",
+  "video_relative_path": "videos/parachute.mp4",
+  "glosses": [
+    "parachute"
+  ],
+  "metadata": {
+    "word": "parachute",
+    "entry_word": "parachute",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/parachute.mp4",
+    "word_page_link": "https://www.signasl.org/sign/parachute"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.998297+00:00Z"
+  }
+}

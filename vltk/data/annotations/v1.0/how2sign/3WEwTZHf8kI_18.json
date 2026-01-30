@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3WEwTZHf8kI_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3WEwTZHf8kI-5-rgb_front.mp4",
+  "duration_sec": 95.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 87.62,
+      "end": 95.92,
+      "label": "And if you're in love with him, you're going to make it very easy for yourself by not asking your friends.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And if you're in love with him, you're going to make it very easy for yourself by not asking your friends.",
+  "metadata": {
+    "video_id": "3WEwTZHf8kI",
+    "sentence_id": "3WEwTZHf8kI_18",
+    "video_name": "3WEwTZHf8kI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.704022+00:00Z"
+  }
+}

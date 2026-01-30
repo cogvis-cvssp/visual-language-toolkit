@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-westward_expansion",
+  "dataset": "asldict",
+  "video_relative_path": "videos/westward_expansion.mp4",
+  "glosses": [
+    "westward expansion"
+  ],
+  "metadata": {
+    "word": "westward expansion",
+    "entry_word": "westward expansion",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/westward_expansion.mp4",
+    "word_page_link": "https://www.signasl.org/sign/westward-expansion"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.049945+00:00Z"
+  }
+}

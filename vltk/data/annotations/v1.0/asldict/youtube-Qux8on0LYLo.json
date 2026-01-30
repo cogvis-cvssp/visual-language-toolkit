@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Qux8on0LYLo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Qux8on0LYLo.mp4",
+  "glosses": [
+    "measure"
+  ],
+  "metadata": {
+    "word": "measure",
+    "entry_word": "bill",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Qux8on0LYLo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/measure"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.326061+00:00Z"
+  }
+}

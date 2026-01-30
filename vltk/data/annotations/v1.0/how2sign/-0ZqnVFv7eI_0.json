@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0ZqnVFv7eI_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0ZqnVFv7eI-5-rgb_front.mp4",
+  "duration_sec": 6.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.56,
+      "end": 6.21,
+      "label": "This is Robert Stewart, with Hill13.com.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is Robert Stewart, with Hill13.com.",
+  "metadata": {
+    "video_id": "-0ZqnVFv7eI",
+    "sentence_id": "-0ZqnVFv7eI_0",
+    "video_name": "-0ZqnVFv7eI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.038306+00:00Z"
+  }
+}

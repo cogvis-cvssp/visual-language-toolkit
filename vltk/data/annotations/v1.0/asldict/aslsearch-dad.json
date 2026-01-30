@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-dad",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dad.mp4",
+  "glosses": [
+    "pop"
+  ],
+  "metadata": {
+    "word": "pop",
+    "entry_word": "dad",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/dad.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pop"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.672307+00:00Z"
+  }
+}

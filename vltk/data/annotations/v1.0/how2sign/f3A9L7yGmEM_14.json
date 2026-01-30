@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f3A9L7yGmEM_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f3A9L7yGmEM-3-rgb_front.mp4",
+  "duration_sec": 90.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.22,
+      "end": 90.28,
+      "label": "You control the distance by how far you take your hands and the club back and how fast you swing your arms on a forward swing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You control the distance by how far you take your hands and the club back and how fast you swing your arms on a forward swing.",
+  "metadata": {
+    "video_id": "f3A9L7yGmEM",
+    "sentence_id": "f3A9L7yGmEM_14",
+    "video_name": "f3A9L7yGmEM-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.541283+00:00Z"
+  }
+}

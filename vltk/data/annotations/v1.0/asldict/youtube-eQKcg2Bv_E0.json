@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-eQKcg2Bv_E0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eQKcg2Bv_E0.mp4",
+  "glosses": [
+    "medieval"
+  ],
+  "metadata": {
+    "word": "medieval",
+    "entry_word": "mediaeval",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/eQKcg2Bv_E0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/medieval"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.355693+00:00Z"
+  }
+}

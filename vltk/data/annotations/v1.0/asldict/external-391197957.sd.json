@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391197957.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391197957.sd.mp4?s=1c755567613a4bc814b2c254f010351a8a761f17&profile_id=164",
+  "glosses": [
+    "sleeping room"
+  ],
+  "metadata": {
+    "word": "sleeping room",
+    "entry_word": "Bedroom",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391197957.sd.mp4?s=1c755567613a4bc814b2c254f010351a8a761f17&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sleeping-room"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.976053+00:00Z"
+  }
+}

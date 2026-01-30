@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-x-Jzo-8yUJs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/x-Jzo-8yUJs.mp4",
+  "glosses": [
+    "Portuguese man of war"
+  ],
+  "metadata": {
+    "word": "Portuguese man of war",
+    "entry_word": "jellyfish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/x-Jzo-8yUJs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/portuguese-man-of-war"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.702943+00:00Z"
+  }
+}

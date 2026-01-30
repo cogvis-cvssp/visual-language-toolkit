@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cYTNoYFqyc0_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cYTNoYFqyc0-8-rgb_front.mp4",
+  "duration_sec": 29.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.04,
+      "end": 29.15,
+      "label": "In this game if you hit top spin you are going to drive it in to the tin and you are going to lose a lot of points.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this game if you hit top spin you are going to drive it in to the tin and you are going to lose a lot of points.",
+  "metadata": {
+    "video_id": "cYTNoYFqyc0",
+    "sentence_id": "cYTNoYFqyc0_5",
+    "video_name": "cYTNoYFqyc0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.047391+00:00Z"
+  }
+}

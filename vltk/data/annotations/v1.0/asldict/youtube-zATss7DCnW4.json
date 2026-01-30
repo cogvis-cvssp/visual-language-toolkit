@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zATss7DCnW4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zATss7DCnW4.mp4",
+  "glosses": [
+    "Principality of Andorra"
+  ],
+  "metadata": {
+    "word": "Principality of Andorra",
+    "entry_word": "Andorra",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zATss7DCnW4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/principality-of-andorra"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.938600+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2BP6cFqrR-k",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2BP6cFqrR-k.mp4",
+  "glosses": [
+    "large cup"
+  ],
+  "metadata": {
+    "word": "large cup",
+    "entry_word": "large cup",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2BP6cFqrR-k.mp4",
+    "word_page_link": "https://www.signasl.org/sign/large-cup"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.477479+00:00Z"
+  }
+}

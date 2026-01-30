@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aGpGS2MOGgQ_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aGpGS2MOGgQ-8-rgb_front.mp4",
+  "duration_sec": 19.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.39,
+      "end": 19.91,
+      "label": "There's a neat little rule in Hearts that involves a sort of, managing your opponent's hand a bit, in that, the first deal, the first hand of a game of Hearts, each player picks three cards to pass to their left.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's a neat little rule in Hearts that involves a sort of, managing your opponent's hand a bit, in that, the first deal, the first hand of a game of Hearts, each player picks three cards to pass to their left.",
+  "metadata": {
+    "video_id": "aGpGS2MOGgQ",
+    "sentence_id": "aGpGS2MOGgQ_0",
+    "video_name": "aGpGS2MOGgQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.457100+00:00Z"
+  }
+}

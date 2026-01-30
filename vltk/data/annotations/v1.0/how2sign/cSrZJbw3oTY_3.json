@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cSrZJbw3oTY_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cSrZJbw3oTY-5-rgb_front.mp4",
+  "duration_sec": 85.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 69.65,
+      "end": 85.28,
+      "label": "As I said, you can use any release command, but get your dog in tune to the same word so they know it's acceptable to eat, smell or chew something upon that release command.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As I said, you can use any release command, but get your dog in tune to the same word so they know it's acceptable to eat, smell or chew something upon that release command.",
+  "metadata": {
+    "video_id": "cSrZJbw3oTY",
+    "sentence_id": "cSrZJbw3oTY_3",
+    "video_name": "cSrZJbw3oTY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.032756+00:00Z"
+  }
+}

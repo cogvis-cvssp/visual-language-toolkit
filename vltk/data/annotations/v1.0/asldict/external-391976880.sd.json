@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391976880.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391976880.sd.mp4?s=03d0181b57da369c1f28d38c3e763eeda342fe31&profile_id=164",
+  "glosses": [
+    "soil"
+  ],
+  "metadata": {
+    "word": "soil",
+    "entry_word": "dirt",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391976880.sd.mp4?s=03d0181b57da369c1f28d38c3e763eeda342fe31&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/soil"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.174313+00:00Z"
+  }
+}

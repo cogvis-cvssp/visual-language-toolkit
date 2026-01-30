@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QIqvK5N0Uog",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QIqvK5N0Uog.mp4",
+  "glosses": [
+    "flophouse"
+  ],
+  "metadata": {
+    "word": "flophouse",
+    "entry_word": "dosshouse",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QIqvK5N0Uog.mp4",
+    "word_page_link": "https://www.signasl.org/sign/flophouse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.274770+00:00Z"
+  }
+}

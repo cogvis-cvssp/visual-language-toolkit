@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bSr7V1-5eUI_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bSr7V1-5eUI-8-rgb_front.mp4",
+  "duration_sec": 56.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.8,
+      "end": 56.98,
+      "label": "These are all important, especially if you?re putting together a community fish tank.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are all important, especially if you?re putting together a community fish tank.",
+  "metadata": {
+    "video_id": "bSr7V1-5eUI",
+    "sentence_id": "bSr7V1-5eUI_12",
+    "video_name": "bSr7V1-5eUI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.735678+00:00Z"
+  }
+}

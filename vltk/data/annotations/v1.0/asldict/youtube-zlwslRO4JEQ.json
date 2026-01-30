@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zlwslRO4JEQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zlwslRO4JEQ.mp4",
+  "glosses": [
+    "Litany"
+  ],
+  "metadata": {
+    "word": "Litany",
+    "entry_word": "litanies",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zlwslRO4JEQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/litany"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.803981+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "b-KLhKET2d4_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/b-KLhKET2d4-2-rgb_front.mp4",
+  "duration_sec": 185.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 167.17,
+      "end": 185.25,
+      "label": "the best thing to do is turn them right side out again, give them a good shake, and hand them over something, you know, you can use as long as it doesn't, can't rust, you can use whatever you like.",
+      "tier": "translation"
+    }
+  ],
+  "text": "the best thing to do is turn them right side out again, give them a good shake, and hand them over something, you know, you can use as long as it doesn't, can't rust, you can use whatever you like.",
+  "metadata": {
+    "video_id": "b-KLhKET2d4",
+    "sentence_id": "b-KLhKET2d4_19",
+    "video_name": "b-KLhKET2d4-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.616301+00:00Z"
+  }
+}

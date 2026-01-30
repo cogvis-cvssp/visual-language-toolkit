@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392193199.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392193199.sd.mp4?s=42700fda6fb014af197457b7e001f8a1c77b3c09&profile_id=164",
+  "glosses": [
+    "light"
+  ],
+  "metadata": {
+    "word": "light",
+    "entry_word": "Illumination",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392193199.sd.mp4?s=42700fda6fb014af197457b7e001f8a1c77b3c09&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/light"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.709544+00:00Z"
+  }
+}

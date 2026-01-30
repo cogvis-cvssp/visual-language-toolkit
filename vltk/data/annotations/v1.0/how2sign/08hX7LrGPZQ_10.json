@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "08hX7LrGPZQ_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/08hX7LrGPZQ-5-rgb_front.mp4",
+  "duration_sec": 151.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 117.3,
+      "end": 151.88,
+      "label": "So you can just see the difference between the two sides of her face, lighter coverage, fuller coverage.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you can just see the difference between the two sides of her face, lighter coverage, fuller coverage.",
+  "metadata": {
+    "video_id": "08hX7LrGPZQ",
+    "sentence_id": "08hX7LrGPZQ_10",
+    "video_name": "08hX7LrGPZQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.734908+00:00Z"
+  }
+}

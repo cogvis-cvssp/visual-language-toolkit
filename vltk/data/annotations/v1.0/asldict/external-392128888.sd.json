@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392128888.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392128888.sd.mp4?s=4780a02bad5b888a4ea6e913c6caeef4dc4f9058&profile_id=164",
+  "glosses": [
+    "thrive"
+  ],
+  "metadata": {
+    "word": "thrive",
+    "entry_word": "flourish",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392128888.sd.mp4?s=4780a02bad5b888a4ea6e913c6caeef4dc4f9058&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thrive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.534290+00:00Z"
+  }
+}

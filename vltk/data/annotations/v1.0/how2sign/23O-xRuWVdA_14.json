@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23O-xRuWVdA_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23O-xRuWVdA-5-rgb_front.mp4",
+  "duration_sec": 135.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 115.7,
+      "end": 135.33,
+      "label": "As you move in deeper into the pre-competitive period, or even into the race season, you can do more intensive speed work intervals such as three-by-threes, three repeats of three minutes, typically with equal amounts of rest.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you move in deeper into the pre-competitive period, or even into the race season, you can do more intensive speed work intervals such as three-by-threes, three repeats of three minutes, typically with equal amounts of rest.",
+  "metadata": {
+    "video_id": "23O-xRuWVdA",
+    "sentence_id": "23O-xRuWVdA_14",
+    "video_name": "23O-xRuWVdA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.228892+00:00Z"
+  }
+}

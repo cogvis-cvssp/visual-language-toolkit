@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392876921.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392876921.sd.mp4?s=16fd761d59b7a13c9df3ed8d15a89a930f3d6e79&profile_id=164",
+  "glosses": [
+    "write"
+  ],
+  "metadata": {
+    "word": "write",
+    "entry_word": "Write",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392876921.sd.mp4?s=16fd761d59b7a13c9df3ed8d15a89a930f3d6e79&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/write"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.328650+00:00Z"
+  }
+}

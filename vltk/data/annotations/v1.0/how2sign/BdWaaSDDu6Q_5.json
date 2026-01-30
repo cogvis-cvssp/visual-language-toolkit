@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BdWaaSDDu6Q_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BdWaaSDDu6Q-8-rgb_front.mp4",
+  "duration_sec": 35.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.0,
+      "end": 35.28,
+      "label": "Now what that is, is a specific type of tool steel that holds up very well to grinding.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now what that is, is a specific type of tool steel that holds up very well to grinding.",
+  "metadata": {
+    "video_id": "BdWaaSDDu6Q",
+    "sentence_id": "BdWaaSDDu6Q_5",
+    "video_name": "BdWaaSDDu6Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.328612+00:00Z"
+  }
+}

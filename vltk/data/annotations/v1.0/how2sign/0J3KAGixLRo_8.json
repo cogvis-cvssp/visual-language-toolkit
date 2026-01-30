@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0J3KAGixLRo_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0J3KAGixLRo-5-rgb_front.mp4",
+  "duration_sec": 59.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.61,
+      "end": 59.39,
+      "label": "So now a 720 was invented by a martial artist for a competition and just--it's a really showy kick, but it can be also be very powerful.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So now a 720 was invented by a martial artist for a competition and just--it's a really showy kick, but it can be also be very powerful.",
+  "metadata": {
+    "video_id": "0J3KAGixLRo",
+    "sentence_id": "0J3KAGixLRo_8",
+    "video_name": "0J3KAGixLRo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.969552+00:00Z"
+  }
+}

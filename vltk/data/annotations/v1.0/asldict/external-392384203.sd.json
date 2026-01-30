@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392384203.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392384203.sd.mp4?s=ec28bcc21111ccb5b637d444dc4bbd1b34876569&profile_id=164",
+  "glosses": [
+    "resister"
+  ],
+  "metadata": {
+    "word": "resister",
+    "entry_word": "Opponent",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392384203.sd.mp4?s=ec28bcc21111ccb5b637d444dc4bbd1b34876569&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/resister"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.869275+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hwBWrAjO12w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hwBWrAjO12w.mp4",
+  "glosses": [
+    "unpitying"
+  ],
+  "metadata": {
+    "word": "unpitying",
+    "entry_word": "remorseless",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hwBWrAjO12w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unpitying"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.466218+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-bedspread",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bedspread.mp4",
+  "glosses": [
+    "spread"
+  ],
+  "metadata": {
+    "word": "spread",
+    "entry_word": "bedspread",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/bedspread.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spread"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.420617+00:00Z"
+  }
+}

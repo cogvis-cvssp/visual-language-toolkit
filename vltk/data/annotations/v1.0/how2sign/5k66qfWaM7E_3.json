@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5k66qfWaM7E_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5k66qfWaM7E-8-rgb_front.mp4",
+  "duration_sec": 44.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.16,
+      "end": 44.34,
+      "label": "Make sure that you're putting the strips one after the other in the right consecutive order, otherwise it gets a little--the finished product won't work, and it gets a little confusing if you--if you don't take note as you're putting in the images.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make sure that you're putting the strips one after the other in the right consecutive order, otherwise it gets a little--the finished product won't work, and it gets a little confusing if you--if you don't take note as you're putting in the images.",
+  "metadata": {
+    "video_id": "5k66qfWaM7E",
+    "sentence_id": "5k66qfWaM7E_3",
+    "video_name": "5k66qfWaM7E-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.154715+00:00Z"
+  }
+}

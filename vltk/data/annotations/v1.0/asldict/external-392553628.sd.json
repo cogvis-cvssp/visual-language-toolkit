@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392553628.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392553628.sd.mp4?s=d0258fb5124cc1e965b26a09e63f77975ced6219&profile_id=164",
+  "glosses": [
+    "troubleshooting"
+  ],
+  "metadata": {
+    "word": "troubleshooting",
+    "entry_word": "Troubleshooting",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392553628.sd.mp4?s=d0258fb5124cc1e965b26a09e63f77975ced6219&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/troubleshooting"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.989899+00:00Z"
+  }
+}

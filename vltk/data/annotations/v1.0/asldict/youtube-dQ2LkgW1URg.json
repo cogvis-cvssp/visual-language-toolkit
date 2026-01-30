@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-dQ2LkgW1URg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dQ2LkgW1URg.mp4",
+  "glosses": [
+    "unfit"
+  ],
+  "metadata": {
+    "word": "unfit",
+    "entry_word": "indispose",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/dQ2LkgW1URg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unfit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.362396+00:00Z"
+  }
+}

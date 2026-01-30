@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Bf5CyPGOpW8_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Bf5CyPGOpW8-4-rgb_front.mp4",
+  "duration_sec": 158.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 155.63,
+      "end": 158.75,
+      "label": "So I'm scrolling up here through larger numbers for aperture.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So I'm scrolling up here through larger numbers for aperture.",
+  "metadata": {
+    "video_id": "Bf5CyPGOpW8",
+    "sentence_id": "Bf5CyPGOpW8_12",
+    "video_name": "Bf5CyPGOpW8-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.332323+00:00Z"
+  }
+}

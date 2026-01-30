@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Vq0q2VWUzGQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Vq0q2VWUzGQ.mp4",
+  "glosses": [
+    "incremental"
+  ],
+  "metadata": {
+    "word": "incremental",
+    "entry_word": "incremental",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Vq0q2VWUzGQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/incremental"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.661657+00:00Z"
+  }
+}

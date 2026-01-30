@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DQudsojO17s_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DQudsojO17s-8-rgb_front.mp4",
+  "duration_sec": 53.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 52.61,
+      "end": 53.34,
+      "label": "Drip down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Drip down.",
+  "metadata": {
+    "video_id": "DQudsojO17s",
+    "sentence_id": "DQudsojO17s_18",
+    "video_name": "DQudsojO17s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.752409+00:00Z"
+  }
+}

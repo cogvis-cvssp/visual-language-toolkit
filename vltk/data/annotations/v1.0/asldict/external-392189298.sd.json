@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392189298.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392189298.sd.mp4?s=fd7ad048a898bcf12283868c8a4dc4df2f3fbd7b&profile_id=164",
+  "glosses": [
+    "refrigerator"
+  ],
+  "metadata": {
+    "word": "refrigerator",
+    "entry_word": "Icebox",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392189298.sd.mp4?s=fd7ad048a898bcf12283868c8a4dc4df2f3fbd7b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/refrigerator"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.625930+00:00Z"
+  }
+}

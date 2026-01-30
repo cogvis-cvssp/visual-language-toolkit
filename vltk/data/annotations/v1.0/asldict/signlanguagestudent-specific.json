@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-specific",
+  "dataset": "asldict",
+  "video_relative_path": "videos/specific.mp4",
+  "glosses": [
+    "specific"
+  ],
+  "metadata": {
+    "word": "specific",
+    "entry_word": "specific",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/specific.mp4",
+    "word_page_link": "https://www.signasl.org/sign/specific"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.305489+00:00Z"
+  }
+}

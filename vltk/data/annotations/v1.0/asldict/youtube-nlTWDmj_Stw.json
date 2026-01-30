@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-nlTWDmj_Stw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nlTWDmj_Stw.mp4",
+  "glosses": [
+    "polluter"
+  ],
+  "metadata": {
+    "word": "polluter",
+    "entry_word": "defiler",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/nlTWDmj_Stw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/polluter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.650727+00:00Z"
+  }
+}

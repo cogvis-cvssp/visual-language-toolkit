@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Eq8tHs0zGA_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Eq8tHs0zGA-5-rgb_front.mp4",
+  "duration_sec": 149.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 139.52,
+      "end": 149.6,
+      "label": "Now I would suggest doing 3 sets of 10 on each side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now I would suggest doing 3 sets of 10 on each side.",
+  "metadata": {
+    "video_id": "1Eq8tHs0zGA",
+    "sentence_id": "1Eq8tHs0zGA_12",
+    "video_name": "1Eq8tHs0zGA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.806074+00:00Z"
+  }
+}

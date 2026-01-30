@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392385430.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392385430.sd.mp4?s=c7276f4d5a6e42e167f4778cf13fac556f98195c&profile_id=164",
+  "glosses": [
+    "orlando florida"
+  ],
+  "metadata": {
+    "word": "orlando florida",
+    "entry_word": "Orlando Florida",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392385430.sd.mp4?s=c7276f4d5a6e42e167f4778cf13fac556f98195c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/orlando-florida"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.777249+00:00Z"
+  }
+}

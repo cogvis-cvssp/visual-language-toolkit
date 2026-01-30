@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pNq9qUHfgww",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pNq9qUHfgww.mp4",
+  "glosses": [
+    "braille"
+  ],
+  "metadata": {
+    "word": "braille",
+    "entry_word": "braille",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pNq9qUHfgww.mp4",
+    "word_page_link": "https://www.signasl.org/sign/braille"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.451270+00:00Z"
+  }
+}

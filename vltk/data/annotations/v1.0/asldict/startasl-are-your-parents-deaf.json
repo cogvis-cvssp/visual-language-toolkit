@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-are-your-parents-deaf",
+  "dataset": "asldict",
+  "video_relative_path": "videos/are-your-parents-deaf.mp4",
+  "glosses": [
+    "are your parents deaf"
+  ],
+  "metadata": {
+    "word": "are your parents deaf",
+    "entry_word": "are your parents deaf",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/are-your-parents-deaf.mp4",
+    "word_page_link": "https://www.signasl.org/sign/are-your-parents-deaf"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.041240+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OVOo8KTMrNI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OVOo8KTMrNI.mp4",
+  "glosses": [
+    "half dollar"
+  ],
+  "metadata": {
+    "word": "half dollar",
+    "entry_word": "half dollar",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OVOo8KTMrNI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/half-dollar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.630822+00:00Z"
+  }
+}

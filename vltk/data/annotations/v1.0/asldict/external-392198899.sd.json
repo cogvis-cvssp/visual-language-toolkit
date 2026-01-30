@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392198899.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392198899.sd.mp4?s=8121b3e259def02b253a3eaf2eea4738f07dd08f&profile_id=164",
+  "glosses": [
+    "Republic of India"
+  ],
+  "metadata": {
+    "word": "Republic of India",
+    "entry_word": "India",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392198899.sd.mp4?s=8121b3e259def02b253a3eaf2eea4738f07dd08f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-india"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.815605+00:00Z"
+  }
+}

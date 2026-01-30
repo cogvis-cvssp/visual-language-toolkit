@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0CrEEBjBSTM_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0CrEEBjBSTM-3-rgb_front.mp4",
+  "duration_sec": 42.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.66,
+      "end": 42.76,
+      "label": "Because, newsstands don't take kindly to people tearing out their samples on the street.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Because, newsstands don't take kindly to people tearing out their samples on the street.",
+  "metadata": {
+    "video_id": "0CrEEBjBSTM",
+    "sentence_id": "0CrEEBjBSTM_9",
+    "video_name": "0CrEEBjBSTM-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.821407+00:00Z"
+  }
+}

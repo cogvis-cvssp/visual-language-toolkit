@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lHoqqTp8rO0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lHoqqTp8rO0.mp4",
+  "glosses": [
+    "he or she feeds me"
+  ],
+  "metadata": {
+    "word": "he or she feeds me",
+    "entry_word": "he or she feeds me",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lHoqqTp8rO0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/he-or-she-feeds-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.969228+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1UE7-4mORi0_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1UE7-4mORi0-5-rgb_front.mp4",
+  "duration_sec": 39.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.3,
+      "end": 39.41,
+      "label": "I want it to be clear.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I want it to be clear.",
+  "metadata": {
+    "video_id": "1UE7-4mORi0",
+    "sentence_id": "1UE7-4mORi0_7",
+    "video_name": "1UE7-4mORi0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.189214+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392161084.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392161084.sd.mp4?s=dd142a1822c5ea4510e14d312e7f017def27028b&profile_id=164",
+  "glosses": [
+    "gun control"
+  ],
+  "metadata": {
+    "word": "gun control",
+    "entry_word": "Gun Control",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392161084.sd.mp4?s=dd142a1822c5ea4510e14d312e7f017def27028b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/gun-control"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.571852+00:00Z"
+  }
+}

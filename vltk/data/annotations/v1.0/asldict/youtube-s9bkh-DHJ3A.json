@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-s9bkh-DHJ3A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/s9bkh-DHJ3A.mp4",
+  "glosses": [
+    "medical examination"
+  ],
+  "metadata": {
+    "word": "medical examination",
+    "entry_word": "checkup",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/s9bkh-DHJ3A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/medical-examination"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.347573+00:00Z"
+  }
+}

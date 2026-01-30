@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yZ25J4cowko",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yZ25J4cowko.mp4",
+  "glosses": [
+    "sprint"
+  ],
+  "metadata": {
+    "word": "sprint",
+    "entry_word": "sprint",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yZ25J4cowko.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sprint"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.441253+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-S5nM7B8JX5g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/S5nM7B8JX5g.mp4",
+  "glosses": [
+    "call around look for"
+  ],
+  "metadata": {
+    "word": "call around look for",
+    "entry_word": "call around look for",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/S5nM7B8JX5g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/call-around-look-for"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.910621+00:00Z"
+  }
+}

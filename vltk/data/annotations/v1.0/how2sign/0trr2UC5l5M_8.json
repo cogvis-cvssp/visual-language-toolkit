@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0trr2UC5l5M_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0trr2UC5l5M-11-rgb_front.mp4",
+  "duration_sec": 104.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 101.66,
+      "end": 104.93,
+      "label": "And turn the heat down to a moderate heat for ten minutes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And turn the heat down to a moderate heat for ten minutes.",
+  "metadata": {
+    "video_id": "0trr2UC5l5M",
+    "sentence_id": "0trr2UC5l5M_8",
+    "video_name": "0trr2UC5l5M-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.124290+00:00Z"
+  }
+}

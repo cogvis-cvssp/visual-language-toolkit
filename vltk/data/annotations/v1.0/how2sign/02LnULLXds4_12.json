@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "02LnULLXds4_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/02LnULLXds4-8-rgb_front.mp4",
+  "duration_sec": 45.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.64,
+      "end": 45.41,
+      "label": "I'm just going to show you again a dark pink here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm just going to show you again a dark pink here.",
+  "metadata": {
+    "video_id": "02LnULLXds4",
+    "sentence_id": "02LnULLXds4_12",
+    "video_name": "02LnULLXds4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.560148+00:00Z"
+  }
+}

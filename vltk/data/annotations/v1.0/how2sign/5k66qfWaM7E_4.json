@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5k66qfWaM7E_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5k66qfWaM7E-8-rgb_front.mp4",
+  "duration_sec": 69.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.66,
+      "end": 69.48,
+      "label": "One of the signs that you should look for when completing the interchanging of the strips, is that you've started with one image, the first image, and you've actually ended with the last piece being from the second image.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One of the signs that you should look for when completing the interchanging of the strips, is that you've started with one image, the first image, and you've actually ended with the last piece being from the second image.",
+  "metadata": {
+    "video_id": "5k66qfWaM7E",
+    "sentence_id": "5k66qfWaM7E_4",
+    "video_name": "5k66qfWaM7E-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.154940+00:00Z"
+  }
+}

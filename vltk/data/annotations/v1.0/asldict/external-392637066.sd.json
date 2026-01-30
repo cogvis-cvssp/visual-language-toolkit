@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392637066.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392637066.sd.mp4?s=982200bb8a1e2e6d8cd08e38d64e49a26e5708d0&profile_id=164",
+  "glosses": [
+    "yearlong"
+  ],
+  "metadata": {
+    "word": "yearlong",
+    "entry_word": "Yearlong",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392637066.sd.mp4?s=982200bb8a1e2e6d8cd08e38d64e49a26e5708d0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/yearlong"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.366816+00:00Z"
+  }
+}

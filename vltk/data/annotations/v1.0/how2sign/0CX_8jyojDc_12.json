@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0CX_8jyojDc_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0CX_8jyojDc-8-rgb_front.mp4",
+  "duration_sec": 91.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.81,
+      "end": 91.28,
+      "label": "I'm just going to follow this around to the back section of his head and then when I get ready to do this next corner then next side I'm going to start on this side and then come to the front and I'm gong to work my way back.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm just going to follow this around to the back section of his head and then when I get ready to do this next corner then next side I'm going to start on this side and then come to the front and I'm gong to work my way back.",
+  "metadata": {
+    "video_id": "0CX_8jyojDc",
+    "sentence_id": "0CX_8jyojDc_12",
+    "video_name": "0CX_8jyojDc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.798123+00:00Z"
+  }
+}

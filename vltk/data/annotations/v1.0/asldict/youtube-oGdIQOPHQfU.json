@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oGdIQOPHQfU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oGdIQOPHQfU.mp4",
+  "glosses": [
+    "wise man"
+  ],
+  "metadata": {
+    "word": "wise man",
+    "entry_word": "mentor",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oGdIQOPHQfU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wise-man"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.205520+00:00Z"
+  }
+}

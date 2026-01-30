@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qnq_e6p-ALY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qnq_e6p-ALY.mp4",
+  "glosses": [
+    "oppose"
+  ],
+  "metadata": {
+    "word": "oppose",
+    "entry_word": "counterbalance",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qnq_e6p-ALY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/oppose"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.724024+00:00Z"
+  }
+}

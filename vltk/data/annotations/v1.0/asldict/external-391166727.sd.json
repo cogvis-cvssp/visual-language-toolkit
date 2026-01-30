@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391166727.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391166727.sd.mp4?s=7d9423d9d4ac943af6660ae7c16f2f97598a96ce&profile_id=164",
+  "glosses": [
+    "apology"
+  ],
+  "metadata": {
+    "word": "apology",
+    "entry_word": "Apology",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391166727.sd.mp4?s=7d9423d9d4ac943af6660ae7c16f2f97598a96ce&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/apology"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.921351+00:00Z"
+  }
+}

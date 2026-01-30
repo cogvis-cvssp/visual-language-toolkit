@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TZkl7S6S4sQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TZkl7S6S4sQ.mp4",
+  "glosses": [
+    "tush"
+  ],
+  "metadata": {
+    "word": "tush",
+    "entry_word": "rear",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TZkl7S6S4sQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tush"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.087579+00:00Z"
+  }
+}

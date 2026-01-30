@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-stout",
+  "dataset": "asldict",
+  "video_relative_path": "videos/stout.mp4",
+  "glosses": [
+    "stout"
+  ],
+  "metadata": {
+    "word": "stout",
+    "entry_word": "stout",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/stout.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stout"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.778963+00:00Z"
+  }
+}

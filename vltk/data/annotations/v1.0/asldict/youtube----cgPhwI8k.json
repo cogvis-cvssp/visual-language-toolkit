@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube----cgPhwI8k",
+  "dataset": "asldict",
+  "video_relative_path": "videos/---cgPhwI8k.mp4",
+  "glosses": [
+    "snowfall"
+  ],
+  "metadata": {
+    "word": "snowfall",
+    "entry_word": "snow",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/---cgPhwI8k.mp4",
+    "word_page_link": "https://www.signasl.org/sign/snowfall"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.120158+00:00Z"
+  }
+}

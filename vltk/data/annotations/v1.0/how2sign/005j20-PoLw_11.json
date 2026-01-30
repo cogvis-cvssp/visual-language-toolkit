@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "005j20-PoLw_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/005j20-PoLw-5-rgb_front.mp4",
+  "duration_sec": 156.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 146.95,
+      "end": 156.45,
+      "label": "And then you want to get it off the wheel head; we're going to set it up then we're going to put some ears on it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then you want to get it off the wheel head; we're going to set it up then we're going to put some ears on it.",
+  "metadata": {
+    "video_id": "005j20-PoLw",
+    "sentence_id": "005j20-PoLw_11",
+    "video_name": "005j20-PoLw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.501254+00:00Z"
+  }
+}

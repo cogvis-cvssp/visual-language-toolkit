@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2qYc4PAW72o_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2qYc4PAW72o-8-rgb_front.mp4",
+  "duration_sec": 67.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.5,
+      "end": 67.6,
+      "label": "He's either now got the option if he turns and no defenders on him, or if they just close out like this, he can either shoot it, he can drive it, or he can pass to the additional players.",
+      "tier": "translation"
+    }
+  ],
+  "text": "He's either now got the option if he turns and no defenders on him, or if they just close out like this, he can either shoot it, he can drive it, or he can pass to the additional players.",
+  "metadata": {
+    "video_id": "2qYc4PAW72o",
+    "sentence_id": "2qYc4PAW72o_11",
+    "video_name": "2qYc4PAW72o-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.490382+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BUrqXtTa46Y_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BUrqXtTa46Y-8-rgb_front.mp4",
+  "duration_sec": 50.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.95,
+      "end": 50.02,
+      "label": "Or you can just go down to the local league office and pick it up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Or you can just go down to the local league office and pick it up.",
+  "metadata": {
+    "video_id": "BUrqXtTa46Y",
+    "sentence_id": "BUrqXtTa46Y_7",
+    "video_name": "BUrqXtTa46Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.294068+00:00Z"
+  }
+}

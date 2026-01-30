@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fy64LazcBA4_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fy64LazcBA4-5-rgb_front.mp4",
+  "duration_sec": 199.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 179.53,
+      "end": 199.68,
+      "label": "A silicone based product or some sort of palm aid will help coat over that cuticle and prevent moisture from ruining your perfectly straight hair that you set and that is how to straighten curly hair.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A silicone based product or some sort of palm aid will help coat over that cuticle and prevent moisture from ruining your perfectly straight hair that you set and that is how to straighten curly hair.",
+  "metadata": {
+    "video_id": "fy64LazcBA4",
+    "sentence_id": "fy64LazcBA4_20",
+    "video_name": "fy64LazcBA4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.645911+00:00Z"
+  }
+}

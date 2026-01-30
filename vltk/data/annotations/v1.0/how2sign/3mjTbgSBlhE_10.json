@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3mjTbgSBlhE_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3mjTbgSBlhE-5-rgb_front.mp4",
+  "duration_sec": 53.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.03,
+      "end": 53.15,
+      "label": "There's fused glass, which means it's made in a kiln, and you actually fuse the glass together and create your own glass, make bowls, plates, platters.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's fused glass, which means it's made in a kiln, and you actually fuse the glass together and create your own glass, make bowls, plates, platters.",
+  "metadata": {
+    "video_id": "3mjTbgSBlhE",
+    "sentence_id": "3mjTbgSBlhE_10",
+    "video_name": "3mjTbgSBlhE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.753596+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-4DmdwCcVtbs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/4DmdwCcVtbs.mp4",
+  "glosses": [
+    "anglicize"
+  ],
+  "metadata": {
+    "word": "anglicize",
+    "entry_word": "anglicise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/4DmdwCcVtbs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/anglicize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.766157+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ER9YIeOTAkA_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ER9YIeOTAkA-5-rgb_front.mp4",
+  "duration_sec": 98.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 90.51,
+      "end": 98.25,
+      "label": "She had her own big garden, chickens running around, it was amazing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "She had her own big garden, chickens running around, it was amazing.",
+  "metadata": {
+    "video_id": "ER9YIeOTAkA",
+    "sentence_id": "ER9YIeOTAkA_10",
+    "video_name": "ER9YIeOTAkA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.038900+00:00Z"
+  }
+}

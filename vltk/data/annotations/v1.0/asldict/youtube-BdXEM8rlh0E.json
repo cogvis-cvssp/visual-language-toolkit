@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BdXEM8rlh0E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BdXEM8rlh0E.mp4",
+  "glosses": [
+    "spore"
+  ],
+  "metadata": {
+    "word": "spore",
+    "entry_word": "spore",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BdXEM8rlh0E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spore"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.397872+00:00Z"
+  }
+}

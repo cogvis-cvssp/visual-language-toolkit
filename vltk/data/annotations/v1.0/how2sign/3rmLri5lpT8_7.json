@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3rmLri5lpT8_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3rmLri5lpT8-5-rgb_front.mp4",
+  "duration_sec": 98.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.42,
+      "end": 98.11,
+      "label": "And so if the weight's off by a little bit, your canoe will start leaning a lot and it just creates sort of a more dangerous situation.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And so if the weight's off by a little bit, your canoe will start leaning a lot and it just creates sort of a more dangerous situation.",
+  "metadata": {
+    "video_id": "3rmLri5lpT8",
+    "sentence_id": "3rmLri5lpT8_7",
+    "video_name": "3rmLri5lpT8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.786519+00:00Z"
+  }
+}

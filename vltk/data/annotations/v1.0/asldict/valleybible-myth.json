@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-myth",
+  "dataset": "asldict",
+  "video_relative_path": "videos/myth.mp4",
+  "glosses": [
+    "myth"
+  ],
+  "metadata": {
+    "word": "myth",
+    "entry_word": "myth",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/myth.mp4",
+    "word_page_link": "https://www.signasl.org/sign/myth"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.043764+00:00Z"
+  }
+}

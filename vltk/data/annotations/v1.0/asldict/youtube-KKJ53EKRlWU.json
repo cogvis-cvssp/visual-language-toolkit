@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-KKJ53EKRlWU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KKJ53EKRlWU.mp4",
+  "glosses": [
+    "horse"
+  ],
+  "metadata": {
+    "word": "horse",
+    "entry_word": "horse",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/KKJ53EKRlWU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/horse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.230487+00:00Z"
+  }
+}

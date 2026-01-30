@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0wf7V55xjvQ_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0wf7V55xjvQ-8-rgb_front.mp4",
+  "duration_sec": 140.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 132.75,
+      "end": 140.37,
+      "label": "If you've got a lotion that's heavy in fragrances it's going to burn because it's going to have alcohol in it so it's going to hurt.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you've got a lotion that's heavy in fragrances it's going to burn because it's going to have alcohol in it so it's going to hurt.",
+  "metadata": {
+    "video_id": "0wf7V55xjvQ",
+    "sentence_id": "0wf7V55xjvQ_20",
+    "video_name": "0wf7V55xjvQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.185448+00:00Z"
+  }
+}

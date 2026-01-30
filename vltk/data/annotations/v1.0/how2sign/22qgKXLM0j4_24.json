@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "22qgKXLM0j4_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/22qgKXLM0j4-5-rgb_front.mp4",
+  "duration_sec": 159.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 152.59,
+      "end": 159.16,
+      "label": "So this is about the consistency that I'm looking for.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So this is about the consistency that I'm looking for.",
+  "metadata": {
+    "video_id": "22qgKXLM0j4",
+    "sentence_id": "22qgKXLM0j4_24",
+    "video_name": "22qgKXLM0j4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.209224+00:00Z"
+  }
+}

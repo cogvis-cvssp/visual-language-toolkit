@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LPQs0dyELRs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LPQs0dyELRs.mp4",
+  "glosses": [
+    "regalia"
+  ],
+  "metadata": {
+    "word": "regalia",
+    "entry_word": "regalia",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LPQs0dyELRs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/regalia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.634137+00:00Z"
+  }
+}

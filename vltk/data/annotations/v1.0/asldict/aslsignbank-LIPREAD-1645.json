@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-LIPREAD-1645",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LIPREAD-1645.mp4",
+  "glosses": [
+    "speech read"
+  ],
+  "metadata": {
+    "word": "speech read",
+    "entry_word": "lipread",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/LIPREAD-1645.mp4",
+    "word_page_link": "https://www.signasl.org/sign/speech-read"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.323717+00:00Z"
+  }
+}

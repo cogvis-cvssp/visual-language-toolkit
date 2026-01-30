@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-U_kY0ZvVmUs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/U_kY0ZvVmUs.mp4",
+  "glosses": [
+    "please"
+  ],
+  "metadata": {
+    "word": "please",
+    "entry_word": "please",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/U_kY0ZvVmUs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/please"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.545636+00:00Z"
+  }
+}

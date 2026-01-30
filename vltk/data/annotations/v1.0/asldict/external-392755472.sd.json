@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392755472.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392755472.sd.mp4?s=23880c184ea4805bd1508219f06e01d656f62a64&profile_id=164",
+  "glosses": [
+    "three months ago"
+  ],
+  "metadata": {
+    "word": "three months ago",
+    "entry_word": "Three Months Ago",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392755472.sd.mp4?s=23880c184ea4805bd1508219f06e01d656f62a64&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/three-months-ago"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.524366+00:00Z"
+  }
+}

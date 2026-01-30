@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WJ4fb0rRZ_I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WJ4fb0rRZ_I.mp4",
+  "glosses": [
+    "whelp"
+  ],
+  "metadata": {
+    "word": "whelp",
+    "entry_word": "pup",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WJ4fb0rRZ_I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/whelp"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.074909+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fm3GUFEh5LM_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fm3GUFEh5LM-8-rgb_front.mp4",
+  "duration_sec": 62.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.31,
+      "end": 62.43,
+      "label": "You don't want to get tired arms and have it down here by the floor; up here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You don't want to get tired arms and have it down here by the floor; up here.",
+  "metadata": {
+    "video_id": "Fm3GUFEh5LM",
+    "sentence_id": "Fm3GUFEh5LM_8",
+    "video_name": "Fm3GUFEh5LM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.298188+00:00Z"
+  }
+}

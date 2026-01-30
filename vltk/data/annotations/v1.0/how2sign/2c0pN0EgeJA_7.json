@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2c0pN0EgeJA_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2c0pN0EgeJA-5-rgb_front.mp4",
+  "duration_sec": 106.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.94,
+      "end": 106.57,
+      "label": "Now, now that that is connected, (as you can see there), we're going to get the glass hot and gradually we're going to pull out towards the front of the pendant, (a little bit of twisting with my right hand there), now we're going to heat the rod and try and arc it backwards into the bail.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, now that that is connected, (as you can see there), we're going to get the glass hot and gradually we're going to pull out towards the front of the pendant, (a little bit of twisting with my right hand there), now we're going to heat the rod and try and arc it backwards into the bail.",
+  "metadata": {
+    "video_id": "2c0pN0EgeJA",
+    "sentence_id": "2c0pN0EgeJA_7",
+    "video_name": "2c0pN0EgeJA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.425575+00:00Z"
+  }
+}

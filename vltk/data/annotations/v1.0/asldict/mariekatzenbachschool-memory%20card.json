@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-memory%20card",
+  "dataset": "asldict",
+  "video_relative_path": "videos/memory%20card.mp4",
+  "glosses": [
+    "memory card"
+  ],
+  "metadata": {
+    "word": "memory card",
+    "entry_word": "memory card",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/memory%20card.mp4",
+    "word_page_link": "https://www.signasl.org/sign/memory-card"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.386440+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391976153.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391976153.sd.mp4?s=b3440e37a09ce3fca97b4a47159052c23b814818&profile_id=164",
+  "glosses": [
+    "straggle"
+  ],
+  "metadata": {
+    "word": "straggle",
+    "entry_word": "Digress",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391976153.sd.mp4?s=b3440e37a09ce3fca97b4a47159052c23b814818&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/straggle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.782171+00:00Z"
+  }
+}

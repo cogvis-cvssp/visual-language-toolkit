@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-4VW8GFM19Ws",
+  "dataset": "asldict",
+  "video_relative_path": "videos/4VW8GFM19Ws.mp4",
+  "glosses": [
+    "individualize"
+  ],
+  "metadata": {
+    "word": "individualize",
+    "entry_word": "individualise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/4VW8GFM19Ws.mp4",
+    "word_page_link": "https://www.signasl.org/sign/individualize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.711951+00:00Z"
+  }
+}

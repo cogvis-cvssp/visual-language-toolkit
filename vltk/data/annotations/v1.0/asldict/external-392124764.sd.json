@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392124764.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392124764.sd.mp4?s=b9340389e8101d09bd8ec4926df3812e413319de&profile_id=164",
+  "glosses": [
+    "further"
+  ],
+  "metadata": {
+    "word": "further",
+    "entry_word": "farther",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392124764.sd.mp4?s=b9340389e8101d09bd8ec4926df3812e413319de&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/further"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.682356+00:00Z"
+  }
+}

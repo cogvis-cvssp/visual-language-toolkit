@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sIZINMi6jM_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sIZINMi6jM-8-rgb_front.mp4",
+  "duration_sec": 145.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 134.34,
+      "end": 145.87,
+      "label": "And then push in to your feet, take your hands to your hips, lift half way up, draw the shoulder blades into the back and lift with your heart to rise up standing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then push in to your feet, take your hands to your hips, lift half way up, draw the shoulder blades into the back and lift with your heart to rise up standing.",
+  "metadata": {
+    "video_id": "0sIZINMi6jM",
+    "sentence_id": "0sIZINMi6jM_14",
+    "video_name": "0sIZINMi6jM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.062317+00:00Z"
+  }
+}

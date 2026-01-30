@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-385993994.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/385993994.sd.mp4?s=cc56e71c7c19b6a22cea94627cb0ba7e08e5f9fe&profile_id=164&oauth2_token_id=1269733722",
+  "glosses": [
+    "stepfather"
+  ],
+  "metadata": {
+    "word": "stepfather",
+    "entry_word": "Step Father",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/385993994.sd.mp4?s=cc56e71c7c19b6a22cea94627cb0ba7e08e5f9fe&profile_id=164&oauth2_token_id=1269733722",
+    "word_page_link": "https://www.signasl.org/sign/stepfather"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.605570+00:00Z"
+  }
+}

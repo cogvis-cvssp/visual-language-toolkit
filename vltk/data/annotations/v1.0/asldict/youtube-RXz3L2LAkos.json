@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RXz3L2LAkos",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RXz3L2LAkos.mp4",
+  "glosses": [
+    "unsounded"
+  ],
+  "metadata": {
+    "word": "unsounded",
+    "entry_word": "unplumbed",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RXz3L2LAkos.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unsounded"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.520789+00:00Z"
+  }
+}

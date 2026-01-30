@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3wgn9rc8-v8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3wgn9rc8-v8.mp4",
+  "glosses": [
+    "unprofitable"
+  ],
+  "metadata": {
+    "word": "unprofitable",
+    "entry_word": "unprofitable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3wgn9rc8-v8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unprofitable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.474463+00:00Z"
+  }
+}

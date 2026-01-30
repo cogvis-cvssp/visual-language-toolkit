@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1zQf384LX3M_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1zQf384LX3M-8-rgb_front.mp4",
+  "duration_sec": 74.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 69.11,
+      "end": 74.16,
+      "label": "Get both shoulders even and away from your ears and then slowly twist the waist right back facing that wall.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Get both shoulders even and away from your ears and then slowly twist the waist right back facing that wall.",
+  "metadata": {
+    "video_id": "1zQf384LX3M",
+    "sentence_id": "1zQf384LX3M_13",
+    "video_name": "1zQf384LX3M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.099257+00:00Z"
+  }
+}

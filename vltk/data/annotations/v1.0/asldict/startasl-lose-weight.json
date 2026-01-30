@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-lose-weight",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lose-weight.mp4",
+  "glosses": [
+    "thin"
+  ],
+  "metadata": {
+    "word": "thin",
+    "entry_word": "lose weight",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/lose-weight.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thin"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.462177+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2ZOSvpNBx5M_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2ZOSvpNBx5M-3-rgb_front.mp4",
+  "duration_sec": 49.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.4,
+      "end": 49.91,
+      "label": "But also, you have this bucket of water so that if something happens, you have a bunch of water here that you can use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But also, you have this bucket of water so that if something happens, you have a bunch of water here that you can use.",
+  "metadata": {
+    "video_id": "2ZOSvpNBx5M",
+    "sentence_id": "2ZOSvpNBx5M_7",
+    "video_name": "2ZOSvpNBx5M-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.398561+00:00Z"
+  }
+}

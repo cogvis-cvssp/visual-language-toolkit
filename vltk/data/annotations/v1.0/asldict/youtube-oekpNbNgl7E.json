@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oekpNbNgl7E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oekpNbNgl7E.mp4",
+  "glosses": [
+    "solar"
+  ],
+  "metadata": {
+    "word": "solar",
+    "entry_word": "solar",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oekpNbNgl7E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/solar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.177451+00:00Z"
+  }
+}

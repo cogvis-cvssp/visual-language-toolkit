@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ch8DtxId3Ng_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ch8DtxId3Ng-5-rgb_front.mp4",
+  "duration_sec": 125.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 117.45,
+      "end": 125.87,
+      "label": "You want it to come down to the old collar that would make it proportionally to the lamp.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want it to come down to the old collar that would make it proportionally to the lamp.",
+  "metadata": {
+    "video_id": "ch8DtxId3Ng",
+    "sentence_id": "ch8DtxId3Ng_8",
+    "video_name": "ch8DtxId3Ng-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.096843+00:00Z"
+  }
+}

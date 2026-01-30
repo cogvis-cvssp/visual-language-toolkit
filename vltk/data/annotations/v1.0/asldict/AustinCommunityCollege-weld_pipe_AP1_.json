@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_pipe_AP1_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_pipe_AP1_.mp4",
+  "glosses": [
+    "pipe ap1 low pressure"
+  ],
+  "metadata": {
+    "word": "pipe ap1 low pressure",
+    "entry_word": "Pipe - AP1 (Low Pressure)",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_pipe_AP1_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pipe-ap1-low-pressure"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.427055+00:00Z"
+  }
+}

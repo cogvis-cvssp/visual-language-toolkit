@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "achHLgzoXMk_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/achHLgzoXMk-8-rgb_front.mp4",
+  "duration_sec": 132.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 127.63,
+      "end": 132.01,
+      "label": "So this is my original sculpture that I used to get the eight inch doll.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So this is my original sculpture that I used to get the eight inch doll.",
+  "metadata": {
+    "video_id": "achHLgzoXMk",
+    "sentence_id": "achHLgzoXMk_13",
+    "video_name": "achHLgzoXMk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.526389+00:00Z"
+  }
+}

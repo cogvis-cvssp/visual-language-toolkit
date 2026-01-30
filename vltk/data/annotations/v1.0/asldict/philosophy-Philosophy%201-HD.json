@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "philosophy-Philosophy%201-HD",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Philosophy%201-HD.mp4",
+  "glosses": [
+    "philosophy"
+  ],
+  "metadata": {
+    "word": "philosophy",
+    "entry_word": "Philosophy",
+    "entry_source": "ASL Philosophy Resource",
+    "video_link": "https://media.signbsl.com/videos/asl/philosophy/mp4/Philosophy%201-HD.mp4",
+    "word_page_link": "https://www.signasl.org/sign/philosophy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.301466+00:00Z"
+  }
+}

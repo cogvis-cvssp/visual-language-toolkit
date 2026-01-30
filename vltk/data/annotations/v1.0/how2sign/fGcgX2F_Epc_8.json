@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fGcgX2F_Epc_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fGcgX2F_Epc-3-rgb_front.mp4",
+  "duration_sec": 69.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.22,
+      "end": 69.56,
+      "label": "AVP is the association of volleyball professionals.",
+      "tier": "translation"
+    }
+  ],
+  "text": "AVP is the association of volleyball professionals.",
+  "metadata": {
+    "video_id": "fGcgX2F_Epc",
+    "sentence_id": "fGcgX2F_Epc_8",
+    "video_name": "fGcgX2F_Epc-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.605062+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391197505.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391197505.sd.mp4?s=952a5477dc0009283d80a927c3d1554c6308a708&profile_id=164",
+  "glosses": [
+    "beat strike"
+  ],
+  "metadata": {
+    "word": "beat strike",
+    "entry_word": "Beat (Strike)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391197505.sd.mp4?s=952a5477dc0009283d80a927c3d1554c6308a708&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/beat-strike"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.752984+00:00Z"
+  }
+}

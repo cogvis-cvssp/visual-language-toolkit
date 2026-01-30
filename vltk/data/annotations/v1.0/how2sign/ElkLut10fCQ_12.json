@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ElkLut10fCQ_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ElkLut10fCQ-8-rgb_front.mp4",
+  "duration_sec": 77.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.33,
+      "end": 77.98,
+      "label": "Maybe wear the punch mitts and actually get a good count on a number of punches.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Maybe wear the punch mitts and actually get a good count on a number of punches.",
+  "metadata": {
+    "video_id": "ElkLut10fCQ",
+    "sentence_id": "ElkLut10fCQ_12",
+    "video_name": "ElkLut10fCQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.118980+00:00Z"
+  }
+}

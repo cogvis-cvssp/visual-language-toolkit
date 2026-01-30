@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1PmWOoJTEiw_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1PmWOoJTEiw-8-rgb_front.mp4",
+  "duration_sec": 38.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.31,
+      "end": 38.67,
+      "label": "If it's thrown over the top of you then you can cradle it behind you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If it's thrown over the top of you then you can cradle it behind you.",
+  "metadata": {
+    "video_id": "1PmWOoJTEiw",
+    "sentence_id": "1PmWOoJTEiw_7",
+    "video_name": "1PmWOoJTEiw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.020684+00:00Z"
+  }
+}

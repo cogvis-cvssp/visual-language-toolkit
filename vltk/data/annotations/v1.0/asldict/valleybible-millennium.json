@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-millennium",
+  "dataset": "asldict",
+  "video_relative_path": "videos/millennium.mp4",
+  "glosses": [
+    "millennium"
+  ],
+  "metadata": {
+    "word": "millennium",
+    "entry_word": "millennium",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/millennium.mp4",
+    "word_page_link": "https://www.signasl.org/sign/millennium"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.514566+00:00Z"
+  }
+}

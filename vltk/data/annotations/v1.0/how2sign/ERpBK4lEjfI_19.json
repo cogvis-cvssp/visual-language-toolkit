@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ERpBK4lEjfI_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ERpBK4lEjfI-8-rgb_front.mp4",
+  "duration_sec": 98.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.56,
+      "end": 98.22,
+      "label": "Then, you'll notice up here, we've got these two log in screens there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then, you'll notice up here, we've got these two log in screens there.",
+  "metadata": {
+    "video_id": "ERpBK4lEjfI",
+    "sentence_id": "ERpBK4lEjfI_19",
+    "video_name": "ERpBK4lEjfI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.043481+00:00Z"
+  }
+}

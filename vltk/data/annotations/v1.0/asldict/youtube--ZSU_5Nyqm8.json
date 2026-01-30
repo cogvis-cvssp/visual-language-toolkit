@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--ZSU_5Nyqm8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-ZSU_5Nyqm8.mp4",
+  "glosses": [
+    "start out"
+  ],
+  "metadata": {
+    "word": "start out",
+    "entry_word": "start",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-ZSU_5Nyqm8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/start-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.553247+00:00Z"
+  }
+}

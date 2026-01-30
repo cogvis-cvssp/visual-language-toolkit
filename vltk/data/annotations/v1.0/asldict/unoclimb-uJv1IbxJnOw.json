@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-uJv1IbxJnOw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uJv1IbxJnOw.mp4",
+  "glosses": [
+    "provoked"
+  ],
+  "metadata": {
+    "word": "provoked",
+    "entry_word": "Aggravated",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/uJv1IbxJnOw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/provoked"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.099780+00:00Z"
+  }
+}

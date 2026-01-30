@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1gjp23WV368_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1gjp23WV368-8-rgb_front.mp4",
+  "duration_sec": 44.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.52,
+      "end": 44.14,
+      "label": "Here we're in asynch, we'll make a triple throw out of our left hand and keep all other throws the same, and it puts you into synch.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Here we're in asynch, we'll make a triple throw out of our left hand and keep all other throws the same, and it puts you into synch.",
+  "metadata": {
+    "video_id": "1gjp23WV368",
+    "sentence_id": "1gjp23WV368_5",
+    "video_name": "1gjp23WV368-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.646043+00:00Z"
+  }
+}

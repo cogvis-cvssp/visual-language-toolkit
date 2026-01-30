@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ffrQoEBN2oo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ffrQoEBN2oo.mp4",
+  "glosses": [
+    "make out like a bandit"
+  ],
+  "metadata": {
+    "word": "make out like a bandit",
+    "entry_word": "make out like a bandit",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ffrQoEBN2oo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/make-out-like-a-bandit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.123435+00:00Z"
+  }
+}

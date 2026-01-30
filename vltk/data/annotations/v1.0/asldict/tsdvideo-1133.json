@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-1133",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1133.mp4",
+  "glosses": [
+    "tree diagram"
+  ],
+  "metadata": {
+    "word": "tree diagram",
+    "entry_word": "tree diagram",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/1133.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tree-diagram"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.926174+00:00Z"
+  }
+}

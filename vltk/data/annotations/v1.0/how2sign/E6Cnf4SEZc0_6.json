@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E6Cnf4SEZc0_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E6Cnf4SEZc0-8-rgb_front.mp4",
+  "duration_sec": 32.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.71,
+      "end": 32.89,
+      "label": "And so the tool that you're going to need is what's called a long-line.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And so the tool that you're going to need is what's called a long-line.",
+  "metadata": {
+    "video_id": "E6Cnf4SEZc0",
+    "sentence_id": "E6Cnf4SEZc0_6",
+    "video_name": "E6Cnf4SEZc0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.953186+00:00Z"
+  }
+}

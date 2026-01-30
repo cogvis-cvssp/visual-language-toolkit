@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-319",
+  "dataset": "asldict",
+  "video_relative_path": "videos/319.mp4",
+  "glosses": [
+    "underrate"
+  ],
+  "metadata": {
+    "word": "underrate",
+    "entry_word": "underestimate",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/319.mp4",
+    "word_page_link": "https://www.signasl.org/sign/underrate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.301145+00:00Z"
+  }
+}

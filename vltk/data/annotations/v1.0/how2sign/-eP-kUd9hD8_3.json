@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-eP-kUd9hD8_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-eP-kUd9hD8-5-rgb_front.mp4",
+  "duration_sec": 49.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.7,
+      "end": 49.9,
+      "label": "Now, then you produce this magnetic field right in here, and thus you have the attraction.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, then you produce this magnetic field right in here, and thus you have the attraction.",
+  "metadata": {
+    "video_id": "-eP-kUd9hD8",
+    "sentence_id": "-eP-kUd9hD8_3",
+    "video_name": "-eP-kUd9hD8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.409144+00:00Z"
+  }
+}

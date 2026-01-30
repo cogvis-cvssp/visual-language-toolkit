@@ -20,6 +20,8 @@ import os
 from pathlib import Path
 from typing import TypedDict
 
+from vltk.exceptions import ModelNotFoundError
+
 # Weights directory relative to this module
 WEIGHTS_DIR = Path(__file__).parent.parent / "weights"
 
@@ -28,7 +30,10 @@ ENV_OVERRIDES = {
     "wilor_checkpoint": "VLTK_WILOR_CHECKPOINT",
     "wilor_detector": "VLTK_WILOR_DETECTOR",
     "wilor_config": "VLTK_WILOR_CONFIG",
+    "nlf_model": "VLTK_NLF_MODEL",
+    "nlf_smplx": "VLTK_NLF_SMPLX",
     "nlf_detector": "VLTK_NLF_DETECTOR",
+    "signrep_checkpoint": "VLTK_SIGNREP_CHECKPOINT",
     "segmentor": "VLTK_SEGMENTOR_CHECKPOINT",
 }
 
@@ -37,7 +42,10 @@ WEIGHT_PATHS = {
     "wilor_checkpoint": WEIGHTS_DIR / "wilor" / "wilor_final.ckpt",
     "wilor_detector": WEIGHTS_DIR / "wilor" / "detector.pt",
     "wilor_config": WEIGHTS_DIR / "wilor" / "model_config.yaml",
+    "nlf_model": WEIGHTS_DIR / "nlf" / "nlf_l_multi_0.3.2.torchscript",
+    "nlf_smplx": WEIGHTS_DIR / "nlf" / "SMPLX_NEUTRAL.npz",
     "nlf_detector": WEIGHTS_DIR / "nlf" / "yolov8x.pt",
+    "signrep_checkpoint": WEIGHTS_DIR / "signrep" / "ckpt.pt",
     "segmentor": WEIGHTS_DIR / "segmentor" / "segmentor.ckpt",
 }
 
@@ -46,7 +54,10 @@ WEIGHT_DESCRIPTIONS = {
     "wilor_checkpoint": "WiLoR hand pose model checkpoint",
     "wilor_detector": "YOLO hand detector for WiLoR",
     "wilor_config": "WiLoR model configuration",
+    "nlf_model": "NLF SMPLX pose estimation model (TorchScript)",
+    "nlf_smplx": "SMPLX body model neutral shape",
     "nlf_detector": "YOLOv8 body detector for NLF",
+    "signrep_checkpoint": "SignRep video embedding model checkpoint",
     "segmentor": "Sign segmentation model checkpoint",
 }
 
@@ -179,9 +190,9 @@ def ensure_weights_available(required: list[str]) -> dict[str, Path]:
 
     if missing:
         missing_str = ", ".join(missing)
-        raise FileNotFoundError(
-            f"Required weights not found: {missing_str}. "
-            f"Set environment variables or ensure weights are in {WEIGHTS_DIR}"
+        raise ModelNotFoundError(
+            missing_str,
+            path=str(WEIGHTS_DIR),
         )
 
     return paths

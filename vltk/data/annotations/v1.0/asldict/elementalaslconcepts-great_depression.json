@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-great_depression",
+  "dataset": "asldict",
+  "video_relative_path": "videos/great_depression.mp4",
+  "glosses": [
+    "Great Depression"
+  ],
+  "metadata": {
+    "word": "Great Depression",
+    "entry_word": "great depression",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/great_depression.mp4",
+    "word_page_link": "https://www.signasl.org/sign/great-depression"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.427843+00:00Z"
+  }
+}

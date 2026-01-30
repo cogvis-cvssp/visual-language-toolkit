@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391992707.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391992707.sd.mp4?s=2f7cf2a4f344de15832ab5dd33e18e17ed2bd6dd&profile_id=164",
+  "glosses": [
+    "dubai uae"
+  ],
+  "metadata": {
+    "word": "dubai uae",
+    "entry_word": "Dubai, UAE",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391992707.sd.mp4?s=2f7cf2a4f344de15832ab5dd33e18e17ed2bd6dd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/dubai-uae"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.970864+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1PeVdIwiq0_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1PeVdIwiq0-8-rgb_front.mp4",
+  "duration_sec": 16.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.61,
+      "end": 16.26,
+      "label": "Its easy to buy a new car, 'cause they'll either tell you yes you can buy it for that, or no you can't.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Its easy to buy a new car, 'cause they'll either tell you yes you can buy it for that, or no you can't.",
+  "metadata": {
+    "video_id": "-1PeVdIwiq0",
+    "sentence_id": "-1PeVdIwiq0_3",
+    "video_name": "-1PeVdIwiq0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.057015+00:00Z"
+  }
+}

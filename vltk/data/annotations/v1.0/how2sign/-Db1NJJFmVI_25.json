@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-Db1NJJFmVI_25",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-Db1NJJFmVI-8-rgb_front.mp4",
+  "duration_sec": 68.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.25,
+      "end": 68.41,
+      "label": "So again from here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So again from here.",
+  "metadata": {
+    "video_id": "-Db1NJJFmVI",
+    "sentence_id": "-Db1NJJFmVI_25",
+    "video_name": "-Db1NJJFmVI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.263166+00:00Z"
+  }
+}

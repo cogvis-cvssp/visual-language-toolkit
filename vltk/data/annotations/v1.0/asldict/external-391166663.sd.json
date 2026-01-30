@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391166663.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391166663.sd.mp4?s=d9b82202c55dbda31ab9d346482cd074d31d4c06&profile_id=164",
+  "glosses": [
+    "aperture"
+  ],
+  "metadata": {
+    "word": "aperture",
+    "entry_word": "Aperture",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391166663.sd.mp4?s=d9b82202c55dbda31ab9d346482cd074d31d4c06&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/aperture"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.910888+00:00Z"
+  }
+}

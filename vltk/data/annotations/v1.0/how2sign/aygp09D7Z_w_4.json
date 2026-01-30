@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aygp09D7Z_w_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aygp09D7Z_w-5-rgb_front.mp4",
+  "duration_sec": 31.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.71,
+      "end": 31.12,
+      "label": "Now again, we're going to talk about some of the things, some of the common mistakes that people do.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now again, we're going to talk about some of the things, some of the common mistakes that people do.",
+  "metadata": {
+    "video_id": "aygp09D7Z_w",
+    "sentence_id": "aygp09D7Z_w_4",
+    "video_name": "aygp09D7Z_w-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.600728+00:00Z"
+  }
+}

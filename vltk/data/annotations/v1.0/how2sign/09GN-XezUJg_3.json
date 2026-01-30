@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "09GN-XezUJg_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/09GN-XezUJg-8-rgb_front.mp4",
+  "duration_sec": 21.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.92,
+      "end": 21.31,
+      "label": "But also, as opposed to any other job, let's say, the tutor gets to make his own hours a little bit more than most other people.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But also, as opposed to any other job, let's say, the tutor gets to make his own hours a little bit more than most other people.",
+  "metadata": {
+    "video_id": "09GN-XezUJg",
+    "sentence_id": "09GN-XezUJg_3",
+    "video_name": "09GN-XezUJg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.751222+00:00Z"
+  }
+}

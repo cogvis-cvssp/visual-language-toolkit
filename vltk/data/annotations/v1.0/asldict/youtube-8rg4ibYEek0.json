@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-8rg4ibYEek0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/8rg4ibYEek0.mp4",
+  "glosses": [
+    "written report"
+  ],
+  "metadata": {
+    "word": "written report",
+    "entry_word": "report",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/8rg4ibYEek0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/written-report"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.336572+00:00Z"
+  }
+}

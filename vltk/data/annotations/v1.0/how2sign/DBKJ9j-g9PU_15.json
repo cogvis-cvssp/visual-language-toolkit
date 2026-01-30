@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DBKJ9j-g9PU_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DBKJ9j-g9PU-8-rgb_front.mp4",
+  "duration_sec": 151.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 147.02,
+      "end": 151.97,
+      "label": "It's a good way to check your exposure settings and look at some of the detail on your image.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's a good way to check your exposure settings and look at some of the detail on your image.",
+  "metadata": {
+    "video_id": "DBKJ9j-g9PU",
+    "sentence_id": "DBKJ9j-g9PU_15",
+    "video_name": "DBKJ9j-g9PU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.680380+00:00Z"
+  }
+}

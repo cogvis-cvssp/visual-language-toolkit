@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bcM7xvycZAs_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bcM7xvycZAs-8-rgb_front.mp4",
+  "duration_sec": 36.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.77,
+      "end": 36.17,
+      "label": "Some people have real problems with things in their mouth so you can kind of stimulate this gag reflex.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some people have real problems with things in their mouth so you can kind of stimulate this gag reflex.",
+  "metadata": {
+    "video_id": "bcM7xvycZAs",
+    "sentence_id": "bcM7xvycZAs_6",
+    "video_name": "bcM7xvycZAs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.786073+00:00Z"
+  }
+}

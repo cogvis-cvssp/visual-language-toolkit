@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5luHDO0IMx4_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5luHDO0IMx4-5-rgb_front.mp4",
+  "duration_sec": 91.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.83,
+      "end": 91.74,
+      "label": "So again we're going to take some hay and just loosely pull it through all the way around and I'm covering up these safety pins that I used to secure my head of my scarecrow to my body and that's the effect you're going for.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So again we're going to take some hay and just loosely pull it through all the way around and I'm covering up these safety pins that I used to secure my head of my scarecrow to my body and that's the effect you're going for.",
+  "metadata": {
+    "video_id": "5luHDO0IMx4",
+    "sentence_id": "5luHDO0IMx4_5",
+    "video_name": "5luHDO0IMx4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.159117+00:00Z"
+  }
+}

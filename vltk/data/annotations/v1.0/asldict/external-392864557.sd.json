@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392864557.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392864557.sd.mp4?s=3ac3a9c2b7860c757f5f9a2aca4f344f6414f141&profile_id=164",
+  "glosses": [
+    "wrestling"
+  ],
+  "metadata": {
+    "word": "wrestling",
+    "entry_word": "grapple",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392864557.sd.mp4?s=3ac3a9c2b7860c757f5f9a2aca4f344f6414f141&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wrestling"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.318210+00:00Z"
+  }
+}

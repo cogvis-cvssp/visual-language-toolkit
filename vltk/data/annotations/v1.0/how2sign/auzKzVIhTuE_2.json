@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "auzKzVIhTuE_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/auzKzVIhTuE-5-rgb_front.mp4",
+  "duration_sec": 23.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.58,
+      "end": 23.07,
+      "label": "However, you might think you're funny, because you're a little intoxicated.",
+      "tier": "translation"
+    }
+  ],
+  "text": "However, you might think you're funny, because you're a little intoxicated.",
+  "metadata": {
+    "video_id": "auzKzVIhTuE",
+    "sentence_id": "auzKzVIhTuE_2",
+    "video_name": "auzKzVIhTuE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.592133+00:00Z"
+  }
+}

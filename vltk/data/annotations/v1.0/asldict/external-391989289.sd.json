@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391989289.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391989289.sd.mp4?s=f6360e60288eca829a26410389d7168392d2fb87&profile_id=164",
+  "glosses": [
+    "driving license"
+  ],
+  "metadata": {
+    "word": "driving license",
+    "entry_word": "Driver's License",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391989289.sd.mp4?s=f6360e60288eca829a26410389d7168392d2fb87&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/driving-license"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.921635+00:00Z"
+  }
+}

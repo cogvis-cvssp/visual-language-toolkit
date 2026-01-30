@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eGLS5AY_TEw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eGLS5AY_TEw-8-rgb_front.mp4",
+  "duration_sec": 45.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.66,
+      "end": 45.54,
+      "label": "So when you're doing it, as you continue to do it, this is a drill that as most of these ball handling drills will do; your forearm, you'll start to feel, if you're doing them like you're supposed to be doing them, you'll start to feel a tightening in your forearm after doing them continuously and over and over and over.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So when you're doing it, as you continue to do it, this is a drill that as most of these ball handling drills will do; your forearm, you'll start to feel, if you're doing them like you're supposed to be doing them, you'll start to feel a tightening in your forearm after doing them continuously and over and over and over.",
+  "metadata": {
+    "video_id": "eGLS5AY_TEw",
+    "sentence_id": "eGLS5AY_TEw_4",
+    "video_name": "eGLS5AY_TEw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.390441+00:00Z"
+  }
+}

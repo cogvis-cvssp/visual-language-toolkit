@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-DxEq2fMqi7c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DxEq2fMqi7c.mp4",
+  "glosses": [
+    "seven years ago"
+  ],
+  "metadata": {
+    "word": "seven years ago",
+    "entry_word": "seven years ago",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/DxEq2fMqi7c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/seven-years-ago"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.643224+00:00Z"
+  }
+}

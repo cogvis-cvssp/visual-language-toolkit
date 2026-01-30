@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392141657.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392141657.sd.mp4?s=09565752aef2ed51a87d6e50fec7ce848c3c5817&profile_id=164",
+  "glosses": [
+    "Thomas Hopkins Gallaudet"
+  ],
+  "metadata": {
+    "word": "Thomas Hopkins Gallaudet",
+    "entry_word": "Gallaudet",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392141657.sd.mp4?s=09565752aef2ed51a87d6e50fec7ce848c3c5817&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thomas-hopkins-gallaudet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.497709+00:00Z"
+  }
+}

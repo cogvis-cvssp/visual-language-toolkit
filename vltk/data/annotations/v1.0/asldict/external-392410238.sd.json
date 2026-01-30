@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392410238.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392410238.sd.mp4?s=60720cec1a15777a608315d7624509b7cb89b245&profile_id=164",
+  "glosses": [
+    "piece"
+  ],
+  "metadata": {
+    "word": "piece",
+    "entry_word": "piece",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392410238.sd.mp4?s=60720cec1a15777a608315d7624509b7cb89b245&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/piece"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.368922+00:00Z"
+  }
+}

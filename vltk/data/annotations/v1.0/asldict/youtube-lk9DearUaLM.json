@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lk9DearUaLM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lk9DearUaLM.mp4",
+  "glosses": [
+    "depressurize"
+  ],
+  "metadata": {
+    "word": "depressurize",
+    "entry_word": "depressurise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lk9DearUaLM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/depressurize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.234723+00:00Z"
+  }
+}

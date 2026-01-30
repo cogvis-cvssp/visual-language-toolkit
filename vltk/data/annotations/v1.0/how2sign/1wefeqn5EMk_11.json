@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1wefeqn5EMk_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1wefeqn5EMk-8-rgb_front.mp4",
+  "duration_sec": 78.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.54,
+      "end": 78.49,
+      "label": "We'll move this over to the side and we'll take just a little bit of our rosemary and we'll chop it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We'll move this over to the side and we'll take just a little bit of our rosemary and we'll chop it.",
+  "metadata": {
+    "video_id": "1wefeqn5EMk",
+    "sentence_id": "1wefeqn5EMk_11",
+    "video_name": "1wefeqn5EMk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.065042+00:00Z"
+  }
+}

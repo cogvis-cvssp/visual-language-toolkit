@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E9l9MijxduM_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E9l9MijxduM-5-rgb_front.mp4",
+  "duration_sec": 83.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.78,
+      "end": 83.61,
+      "label": "The other thing I can't do is as I'm going up I can't hold his hands down from catching the ball.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The other thing I can't do is as I'm going up I can't hold his hands down from catching the ball.",
+  "metadata": {
+    "video_id": "E9l9MijxduM",
+    "sentence_id": "E9l9MijxduM_15",
+    "video_name": "E9l9MijxduM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.958406+00:00Z"
+  }
+}

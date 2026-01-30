@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392141588.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392141588.sd.mp4?s=d26442d27e108da8395c943c121d7ad678b8ed2f&profile_id=164",
+  "glosses": [
+    "gain"
+  ],
+  "metadata": {
+    "word": "gain",
+    "entry_word": "gain",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392141588.sd.mp4?s=d26442d27e108da8395c943c121d7ad678b8ed2f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/gain"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.712210+00:00Z"
+  }
+}

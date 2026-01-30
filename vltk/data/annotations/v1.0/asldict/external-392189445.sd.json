@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392189445.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392189445.sd.mp4?s=80a75ba12d6e7354b7f08cd1dbe9a72635da76e9&profile_id=164",
+  "glosses": [
+    "iconoclasm"
+  ],
+  "metadata": {
+    "word": "iconoclasm",
+    "entry_word": "Iconoclasm",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392189445.sd.mp4?s=80a75ba12d6e7354b7f08cd1dbe9a72635da76e9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/iconoclasm"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.435541+00:00Z"
+  }
+}

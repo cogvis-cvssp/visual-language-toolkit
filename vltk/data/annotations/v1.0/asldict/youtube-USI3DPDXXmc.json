@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-USI3DPDXXmc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/USI3DPDXXmc.mp4",
+  "glosses": [
+    "proposition"
+  ],
+  "metadata": {
+    "word": "proposition",
+    "entry_word": "proposition",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/USI3DPDXXmc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/proposition"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.069407+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-SMcDEavURdY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SMcDEavURdY.mp4",
+  "glosses": [
+    "construct object built from various parts"
+  ],
+  "metadata": {
+    "word": "construct object built from various parts",
+    "entry_word": "construct-object built from various parts",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/SMcDEavURdY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/construct-object-built-from-various-parts"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.182434+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-inflate",
+  "dataset": "asldict",
+  "video_relative_path": "videos/inflate.mp4",
+  "glosses": [
+    "inflate"
+  ],
+  "metadata": {
+    "word": "inflate",
+    "entry_word": "inflate",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/inflate.mp4",
+    "word_page_link": "https://www.signasl.org/sign/inflate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.774839+00:00Z"
+  }
+}

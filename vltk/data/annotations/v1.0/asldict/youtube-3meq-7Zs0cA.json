@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3meq-7Zs0cA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3meq-7Zs0cA.mp4",
+  "glosses": [
+    "imply"
+  ],
+  "metadata": {
+    "word": "imply",
+    "entry_word": "imply",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3meq-7Zs0cA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/imply"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.573707+00:00Z"
+  }
+}

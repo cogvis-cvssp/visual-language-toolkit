@@ -1,0 +1,300 @@
+"""
+Shared pytest fixtures for VLTK tests.
+
+Provides common test data and utilities used across multiple test modules.
+"""
+
+import json
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+
+@pytest.fixture
+def sample_poses():
+    """Generate random pose data for testing (T, N, C format)."""
+    return np.random.randn(100, 21, 3).astype(np.float32)
+
+
+@pytest.fixture
+def sample_poses_large():
+    """Generate larger pose data for performance testing."""
+    return np.random.randn(1000, 33, 3).astype(np.float32)
+
+
+@pytest.fixture
+def sample_poses_with_nan():
+    """Generate pose data with some NaN values for edge case testing."""
+    data = np.random.randn(100, 21, 3).astype(np.float32)
+    data[10:15] = np.nan  # NaN frames
+    return data
+
+
+@pytest.fixture
+def sample_poses_with_zeros():
+    """Generate pose data with zero frames (missing detections)."""
+    data = np.random.randn(100, 21, 3).astype(np.float32)
+    data[20:30] = 0  # Gap of 10 frames
+    return data
+
+
+@pytest.fixture
+def sample_segments():
+    """Create test segments."""
+    from vltk.data.core import Segment, SegmentList
+
+    return SegmentList(
+        [
+            Segment(start=0.0, end=1.0, label="HELLO", tier="gloss"),
+            Segment(start=1.5, end=2.5, label="WORLD", tier="gloss"),
+            Segment(start=3.0, end=4.0, label="TEST", tier="gloss"),
+        ]
+    )
+
+
+@pytest.fixture
+def sample_segments_multi_tier():
+    """Create test segments with multiple tiers."""
+    from vltk.data.core import Segment, SegmentList
+
+    return SegmentList(
+        [
+            Segment(start=0.0, end=1.0, label="HELLO", tier="gloss-rh"),
+            Segment(start=0.5, end=1.5, label="WAVE", tier="gloss-lh"),
+            Segment(start=0.0, end=3.0, label="Hello there", tier="translation"),
+            Segment(start=1.5, end=2.5, label="WORLD", tier="gloss-rh"),
+        ]
+    )
+
+
+@pytest.fixture
+def temp_h5_file(tmp_path, sample_poses):
+    """Create a temporary H5 file with pose data for testing."""
+    import h5py
+
+    path = tmp_path / "test_poses.h5"
+    with h5py.File(path, "w") as f:
+        f.create_dataset("poses", data=sample_poses)
+        f.attrs["fps"] = 25.0
+        f.attrs["format"] = "test"
+        f.attrs["num_frames"] = sample_poses.shape[0]
+        f.attrs["num_keypoints"] = sample_poses.shape[1]
+        f.attrs["num_coords"] = sample_poses.shape[2]
+
+        # Create frame_idx for compatibility
+        num_frames = sample_poses.shape[0]
+        frame_idx = np.stack(
+            [
+                np.arange(num_frames),
+                np.ones(num_frames, dtype=np.int32),
+            ],
+            axis=1,
+        )
+        f.create_dataset("frame_idx", data=frame_idx)
+
+    return path
+
+
+@pytest.fixture
+def temp_elan_file(tmp_path, sample_segments):
+    """Create a temporary ELAN .eaf file for testing."""
+    from vltk.io.elan import write_eaf
+
+    path = tmp_path / "test.eaf"
+    write_eaf(sample_segments, path)
+    return path
+
+
+@pytest.fixture
+def temp_json_segments(tmp_path):
+    """Create a temporary JSON file with segments for CLI testing."""
+    path = tmp_path / "segments.json"
+    data = [
+        {"start": 0.0, "end": 1.0, "label": "HELLO"},
+        {"start": 1.5, "end": 2.5, "label": "WORLD"},
+    ]
+    with open(path, "w") as f:
+        json.dump(data, f)
+    return path
+
+
+@pytest.fixture
+def temp_predictions_file(tmp_path):
+    """Create a temporary predictions text file."""
+    path = tmp_path / "predictions.txt"
+    content = "hello world\nhow are you\nthis is a test\n"
+    path.write_text(content)
+    return path
+
+
+@pytest.fixture
+def temp_references_file(tmp_path):
+    """Create a temporary references text file."""
+    path = tmp_path / "references.txt"
+    content = "hello there\nhow are you doing\nthis is a test\n"
+    path.write_text(content)
+    return path
+
+
+@pytest.fixture
+def sample_body_poses():
+    """Generate random body pose data for feature computation."""
+    # MediaPipe body has 33 keypoints
+    return np.random.randn(100, 33, 3).astype(np.float32)
+
+
+@pytest.fixture
+def sample_hand_poses():
+    """Generate random hand pose data for feature computation."""
+    # 21 keypoints per hand
+    return np.random.randn(100, 21, 3).astype(np.float32)
+
+
+@pytest.fixture
+def sample_mano_params():
+    """Generate random MANO hand pose parameters."""
+    return {
+        "hand_pose": np.random.randn(100, 15, 3, 3).astype(np.float32),
+        "global_orient": np.random.randn(100, 1, 3, 3).astype(np.float32),
+    }
+
+
+@pytest.fixture
+def sample_unified_annotation():
+    """Create a sample unified annotation dict."""
+    return {
+        "schema_version": "1.0.0",
+        "sample_id": "test_sample_001",
+        "dataset": "test_dataset",
+        "split": "train",
+        "signer_id": "signer_01",
+        "segments": [
+            {"start": 0.0, "end": 1.0, "label": "HELLO", "tier": "gloss"},
+            {"start": 1.5, "end": 2.5, "label": "WORLD", "tier": "gloss"},
+        ],
+        "glosses": ["HELLO", "WORLD"],
+        "text": "Hello world",
+        "duration_sec": 3.0,
+        "fps": 25.0,
+    }
+
+
+@pytest.fixture
+def temp_unified_annotation_file(tmp_path, sample_unified_annotation):
+    """Create a temporary unified annotation JSON file."""
+    path = tmp_path / "test_sample_001.json"
+    with open(path, "w") as f:
+        json.dump(sample_unified_annotation, f, indent=2)
+    return path
+
+
+@pytest.fixture
+def temp_wlasl_json(tmp_path):
+    """Create a temporary WLASL-style JSON file."""
+    path = tmp_path / "wlasl.json"
+    data = [
+        {
+            "gloss": "HELLO",
+            "instances": [
+                {
+                    "video_id": "001",
+                    "split": "train",
+                    "frame_start": 0,
+                    "frame_end": 25,
+                    "fps": 25,
+                    "signer_id": "signer_01",
+                },
+                {
+                    "video_id": "002",
+                    "split": "test",
+                    "frame_start": 10,
+                    "frame_end": 50,
+                    "fps": 30,
+                    "signer_id": "signer_02",
+                },
+            ],
+        },
+        {
+            "gloss": "WORLD",
+            "instances": [
+                {
+                    "video_id": "003",
+                    "split": "train",
+                    "frame_start": 5,
+                    "frame_end": 30,
+                    "fps": 25,
+                },
+            ],
+        },
+    ]
+    with open(path, "w") as f:
+        json.dump(data, f)
+    return path
+
+
+@pytest.fixture
+def temp_how2sign_csv(tmp_path):
+    """Create a temporary How2Sign-style CSV file."""
+    path = tmp_path / "how2sign_train.csv"
+    content = """VIDEO_ID\tVIDEO_NAME\tSENTENCE_ID\tSENTENCE_NAME\tSTART_REALIGNED\tEND_REALIGNED\tSENTENCE
+vid001\tvideo_001\tsent001\tsentence_001\t0.0\t2.5\tHello world
+vid002\tvideo_002\tsent002\tsentence_002\t1.0\t3.5\tHow are you
+"""
+    path.write_text(content)
+    return path
+
+
+@pytest.fixture
+def temp_vtt_file(tmp_path):
+    """Create a temporary VTT subtitle file."""
+    path = tmp_path / "test.vtt"
+    content = """WEBVTT
+
+00:00:00.000 --> 00:00:02.500
+Hello world
+
+00:00:03.000 --> 00:00:05.000
+How are you
+
+00:00:06.000 --> 00:00:08.000
+This is a test
+"""
+    path.write_text(content)
+    return path
+
+
+@pytest.fixture
+def sample_pose_sequence():
+    """Create a PoseSequence instance for testing."""
+    from vltk.data.core import PoseSequence
+
+    data = np.random.randn(100, 21, 3).astype(np.float32)
+    return PoseSequence(data=data, fps=25.0, format="test")
+
+
+@pytest.fixture
+def sample_sample():
+    """Create a Sample instance for testing."""
+    from vltk.data.core import PoseSequence, Sample, Segment, SegmentList
+
+    data = np.random.randn(100, 21, 3).astype(np.float32)
+    poses = PoseSequence(data=data, fps=25.0, format="test")
+    segments = SegmentList(
+        [
+            Segment(start=0.0, end=1.0, label="HELLO"),
+            Segment(start=1.5, end=2.5, label="WORLD"),
+        ]
+    )
+
+    return Sample(
+        id="test_001",
+        poses=poses,
+        segments=segments,
+        glosses=["HELLO", "WORLD"],
+        text="Hello world",
+        signer_id="signer_01",
+        dataset="test",
+        split="train",
+    )

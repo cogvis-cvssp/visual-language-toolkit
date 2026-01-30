@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3C3mfkMNy-Y_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3C3mfkMNy-Y-8-rgb_front.mp4",
+  "duration_sec": 83.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.59,
+      "end": 83.96,
+      "label": "Then we're going to season this up this is about a pound of ground beef too so depending on how many your going to be making this for this is probably going to feed around 10 people easily, you can start to hear that sizzle come up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then we're going to season this up this is about a pound of ground beef too so depending on how many your going to be making this for this is probably going to feed around 10 people easily, you can start to hear that sizzle come up.",
+  "metadata": {
+    "video_id": "3C3mfkMNy-Y",
+    "sentence_id": "3C3mfkMNy-Y_5",
+    "video_name": "3C3mfkMNy-Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.576058+00:00Z"
+  }
+}

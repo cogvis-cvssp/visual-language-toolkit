@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-help-her",
+  "dataset": "asldict",
+  "video_relative_path": "videos/help-her.mp4",
+  "glosses": [
+    "help her"
+  ],
+  "metadata": {
+    "word": "help her",
+    "entry_word": "help her",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/help-her.mp4",
+    "word_page_link": "https://www.signasl.org/sign/help-her"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.958716+00:00Z"
+  }
+}

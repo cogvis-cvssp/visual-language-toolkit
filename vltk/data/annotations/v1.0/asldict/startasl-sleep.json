@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-sleep",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sleep.mp4",
+  "glosses": [
+    "slumber"
+  ],
+  "metadata": {
+    "word": "slumber",
+    "entry_word": "sleep",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/sleep.mp4",
+    "word_page_link": "https://www.signasl.org/sign/slumber"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.026520+00:00Z"
+  }
+}

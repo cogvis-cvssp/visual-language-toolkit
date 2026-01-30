@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392208855.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392208855.sd.mp4?s=6348399db97e291ee1258586d4c76e8c2f9cd5eb&profile_id=164",
+  "glosses": [
+    "infer"
+  ],
+  "metadata": {
+    "word": "infer",
+    "entry_word": "Infer",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392208855.sd.mp4?s=6348399db97e291ee1258586d4c76e8c2f9cd5eb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/infer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.759540+00:00Z"
+  }
+}

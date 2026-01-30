@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1miDA8brjnI_7_8_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1miDA8brjnI-11-rgb_front.mp4",
+  "duration_sec": 92.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.62,
+      "end": 92.47,
+      "label": "And, what did he do? He made sure that the place of most contrast was around Jesus. He also managed to do this, to some degree with color, and again, this is much harder to tell because Leonardo used paint experimental way of putting paint on as a fresco technique, that did not work and started falling off as soon as he finished it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, what did he do? He made sure that the place of most contrast was around Jesus. He also managed to do this, to some degree with color, and again, this is much harder to tell because Leonardo used paint experimental way of putting paint on as a fresco technique, that did not work and started falling off as soon as he finished it.",
+  "metadata": {
+    "video_id": "1miDA8brjnI",
+    "sentence_id": "1miDA8brjnI_7_8_9",
+    "video_name": "1miDA8brjnI-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.848282+00:00Z"
+  }
+}

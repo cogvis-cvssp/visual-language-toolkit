@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-F8wNvnNQNs_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-F8wNvnNQNs-8-rgb_front.mp4",
+  "duration_sec": 16.79,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.84,
+      "end": 16.79,
+      "label": "So just slowly spin your wheel and press down to broaden that base and give it a lot of pressure to hold it on to the top of the pot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So just slowly spin your wheel and press down to broaden that base and give it a lot of pressure to hold it on to the top of the pot.",
+  "metadata": {
+    "video_id": "-F8wNvnNQNs",
+    "sentence_id": "-F8wNvnNQNs_1",
+    "video_name": "-F8wNvnNQNs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.285061+00:00Z"
+  }
+}

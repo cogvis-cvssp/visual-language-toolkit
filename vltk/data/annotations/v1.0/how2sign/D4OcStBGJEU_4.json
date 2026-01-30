@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D4OcStBGJEU_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D4OcStBGJEU-8-rgb_front.mp4",
+  "duration_sec": 15.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.96,
+      "end": 15.17,
+      "label": "A towel so your beads donât fly away.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A towel so your beads donât fly away.",
+  "metadata": {
+    "video_id": "D4OcStBGJEU",
+    "sentence_id": "D4OcStBGJEU_4",
+    "video_name": "D4OcStBGJEU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.654191+00:00Z"
+  }
+}

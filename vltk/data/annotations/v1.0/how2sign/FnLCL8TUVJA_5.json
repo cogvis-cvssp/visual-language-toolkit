@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FnLCL8TUVJA_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FnLCL8TUVJA-8-rgb_front.mp4",
+  "duration_sec": 27.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.05,
+      "end": 27.49,
+      "label": "I want you to wind it up and what you're going to do is you're going to hold it as if you're doing a forward pass.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I want you to wind it up and what you're going to do is you're going to hold it as if you're doing a forward pass.",
+  "metadata": {
+    "video_id": "FnLCL8TUVJA",
+    "sentence_id": "FnLCL8TUVJA_5",
+    "video_name": "FnLCL8TUVJA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.304605+00:00Z"
+  }
+}

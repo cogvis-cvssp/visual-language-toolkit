@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2fTOklTjdMM_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2fTOklTjdMM-1-rgb_front.mp4",
+  "duration_sec": 104.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 98.42,
+      "end": 104.06,
+      "label": "And, you'll recognize a greenish color to the copper wire strands.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, you'll recognize a greenish color to the copper wire strands.",
+  "metadata": {
+    "video_id": "2fTOklTjdMM",
+    "sentence_id": "2fTOklTjdMM_19",
+    "video_name": "2fTOklTjdMM-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.433421+00:00Z"
+  }
+}

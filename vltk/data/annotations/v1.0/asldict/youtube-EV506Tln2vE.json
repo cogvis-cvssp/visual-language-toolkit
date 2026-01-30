@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EV506Tln2vE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EV506Tln2vE.mp4",
+  "glosses": [
+    "disrepair"
+  ],
+  "metadata": {
+    "word": "disrepair",
+    "entry_word": "disrepair",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EV506Tln2vE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/disrepair"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.579268+00:00Z"
+  }
+}

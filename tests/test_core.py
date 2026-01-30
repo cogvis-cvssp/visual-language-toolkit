@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from vltk.data.core import PoseSequence, Segment, SegmentList, Sample
+from vltk.data.core import PoseSequence, Sample, Segment, SegmentList
 
 
 class TestPoseSequence:
@@ -41,9 +41,7 @@ class TestPoseSequence:
         """Test PoseSequence with confidence scores."""
         data = np.random.randn(100, 21, 3).astype(np.float32)
         confidence = np.random.rand(100, 21).astype(np.float32)
-        poses = PoseSequence(
-            data=data, fps=25.0, format="test", confidence=confidence
-        )
+        poses = PoseSequence(data=data, fps=25.0, format="test", confidence=confidence)
 
         assert poses.confidence is not None
         assert poses.confidence.shape == (100, 21)

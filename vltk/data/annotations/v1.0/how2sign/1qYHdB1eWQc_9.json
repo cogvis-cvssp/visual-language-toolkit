@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1qYHdB1eWQc_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1qYHdB1eWQc-8-rgb_front.mp4",
+  "duration_sec": 56.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.36,
+      "end": 56.96,
+      "label": "This Tim Mee point we can use that to quit smoking.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This Tim Mee point we can use that to quit smoking.",
+  "metadata": {
+    "video_id": "1qYHdB1eWQc",
+    "sentence_id": "1qYHdB1eWQc_9",
+    "video_name": "1qYHdB1eWQc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.961855+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-Bz0BNwqAE4_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-Bz0BNwqAE4-5-rgb_front.mp4",
+  "duration_sec": 85.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.86,
+      "end": 85.6,
+      "label": "They're--they differ in thickness and size.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They're--they differ in thickness and size.",
+  "metadata": {
+    "video_id": "-Bz0BNwqAE4",
+    "sentence_id": "-Bz0BNwqAE4_11",
+    "video_name": "-Bz0BNwqAE4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.233802+00:00Z"
+  }
+}

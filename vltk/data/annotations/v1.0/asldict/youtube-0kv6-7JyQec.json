@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-0kv6-7JyQec",
+  "dataset": "asldict",
+  "video_relative_path": "videos/0kv6-7JyQec.mp4",
+  "glosses": [
+    "squeaker"
+  ],
+  "metadata": {
+    "word": "squeaker",
+    "entry_word": "close call",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/0kv6-7JyQec.mp4",
+    "word_page_link": "https://www.signasl.org/sign/squeaker"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.464916+00:00Z"
+  }
+}

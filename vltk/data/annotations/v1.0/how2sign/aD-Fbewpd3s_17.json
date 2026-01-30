@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aD-Fbewpd3s_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aD-Fbewpd3s-8-rgb_front.mp4",
+  "duration_sec": 46.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.79,
+      "end": 46.26,
+      "label": "Bring it in and come down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Bring it in and come down.",
+  "metadata": {
+    "video_id": "aD-Fbewpd3s",
+    "sentence_id": "aD-Fbewpd3s_17",
+    "video_name": "aD-Fbewpd3s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.428609+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1yFEO-of5B0_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1yFEO-of5B0-8-rgb_front.mp4",
+  "duration_sec": 61.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.89,
+      "end": 61.11,
+      "label": "And always bring a thermos full of real hot coffee or soup.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And always bring a thermos full of real hot coffee or soup.",
+  "metadata": {
+    "video_id": "1yFEO-of5B0",
+    "sentence_id": "1yFEO-of5B0_13",
+    "video_name": "1yFEO-of5B0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.079131+00:00Z"
+  }
+}

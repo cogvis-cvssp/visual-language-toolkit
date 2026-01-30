@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hN1cj_e7fcU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hN1cj_e7fcU.mp4",
+  "glosses": [
+    "Jews"
+  ],
+  "metadata": {
+    "word": "Jews",
+    "entry_word": "Jew",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hN1cj_e7fcU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/jews"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.180422+00:00Z"
+  }
+}

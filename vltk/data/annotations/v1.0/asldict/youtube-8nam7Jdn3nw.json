@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-8nam7Jdn3nw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/8nam7Jdn3nw.mp4",
+  "glosses": [
+    "plainclothes"
+  ],
+  "metadata": {
+    "word": "plainclothes",
+    "entry_word": "plainclothes",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/8nam7Jdn3nw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/plainclothes"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.484964+00:00Z"
+  }
+}

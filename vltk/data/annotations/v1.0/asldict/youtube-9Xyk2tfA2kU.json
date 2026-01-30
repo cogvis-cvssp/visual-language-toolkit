@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-9Xyk2tfA2kU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9Xyk2tfA2kU.mp4",
+  "glosses": [
+    "breasts"
+  ],
+  "metadata": {
+    "word": "breasts",
+    "entry_word": "chest",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/9Xyk2tfA2kU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/breasts"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.538883+00:00Z"
+  }
+}

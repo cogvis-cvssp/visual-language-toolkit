@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Cssfh2Ujyxw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Cssfh2Ujyxw-5-rgb_front.mp4",
+  "duration_sec": 44.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.94,
+      "end": 44.11,
+      "label": "You also want to check for any specific regulations that the golf course may have, as far as dress code, wearing proper golf attire, collared shirts, pants, and what types of shoes you need to wear.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You also want to check for any specific regulations that the golf course may have, as far as dress code, wearing proper golf attire, collared shirts, pants, and what types of shoes you need to wear.",
+  "metadata": {
+    "video_id": "Cssfh2Ujyxw",
+    "sentence_id": "Cssfh2Ujyxw_4",
+    "video_name": "Cssfh2Ujyxw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.602472+00:00Z"
+  }
+}

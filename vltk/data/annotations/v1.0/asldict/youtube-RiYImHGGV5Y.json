@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RiYImHGGV5Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RiYImHGGV5Y.mp4",
+  "glosses": [
+    "matriculate"
+  ],
+  "metadata": {
+    "word": "matriculate",
+    "entry_word": "matriculate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RiYImHGGV5Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/matriculate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.288750+00:00Z"
+  }
+}

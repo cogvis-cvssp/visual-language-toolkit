@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BsiR_MleDvc_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BsiR_MleDvc-5-rgb_front.mp4",
+  "duration_sec": 74.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 60.88,
+      "end": 74.89,
+      "label": "So that if you do get a big fish the fish is able to take line easily without breaking your line but at the same time it's not so easy that you can't not set the hook on the fish.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that if you do get a big fish the fish is able to take line easily without breaking your line but at the same time it's not so easy that you can't not set the hook on the fish.",
+  "metadata": {
+    "video_id": "BsiR_MleDvc",
+    "sentence_id": "BsiR_MleDvc_7",
+    "video_name": "BsiR_MleDvc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.384475+00:00Z"
+  }
+}

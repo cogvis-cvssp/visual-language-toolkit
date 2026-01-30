@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1eulcDdoVQ_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1eulcDdoVQ-5-rgb_front.mp4",
+  "duration_sec": 90.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.43,
+      "end": 90.37,
+      "label": "And then of course we go to the smoked salmon canape, with some creme fraiche which is very creamy, and then the saltiness of the fish, and the nice nutty flavor and texture of the--this so-called \"European bread\"\"--which you can then take a little lemon juice to.\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then of course we go to the smoked salmon canape, with some creme fraiche which is very creamy, and then the saltiness of the fish, and the nice nutty flavor and texture of the--this so-called \"European bread\"\"--which you can then take a little lemon juice to.\"",
+  "metadata": {
+    "video_id": "-1eulcDdoVQ",
+    "sentence_id": "-1eulcDdoVQ_5",
+    "video_name": "-1eulcDdoVQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.067193+00:00Z"
+  }
+}

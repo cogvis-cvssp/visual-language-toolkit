@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392141528.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392141528.sd.mp4?s=9467750383d4c930fa43ee7bf7ccae1147c90eec&profile_id=164",
+  "glosses": [
+    "ill tempered"
+  ],
+  "metadata": {
+    "word": "ill tempered",
+    "entry_word": "Fussy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392141528.sd.mp4?s=9467750383d4c930fa43ee7bf7ccae1147c90eec&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/ill-tempered"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.489765+00:00Z"
+  }
+}

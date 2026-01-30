@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392127615.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392127615.sd.mp4?s=55f4bcea1d8163fd0b5b09ba455505cc6ec7a174&profile_id=164",
+  "glosses": [
+    "reparation"
+  ],
+  "metadata": {
+    "word": "reparation",
+    "entry_word": "repair",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392127615.sd.mp4?s=55f4bcea1d8163fd0b5b09ba455505cc6ec7a174&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/reparation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.766552+00:00Z"
+  }
+}

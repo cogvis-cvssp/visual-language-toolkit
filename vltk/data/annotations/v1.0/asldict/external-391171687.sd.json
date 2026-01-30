@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391171687.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391171687.sd.mp4?s=ae5e69d9cd84bd172603e4a4657fe6fa92bcdf9a&profile_id=164",
+  "glosses": [
+    "help"
+  ],
+  "metadata": {
+    "word": "help",
+    "entry_word": "Assist",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391171687.sd.mp4?s=ae5e69d9cd84bd172603e4a4657fe6fa92bcdf9a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/help"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.953656+00:00Z"
+  }
+}

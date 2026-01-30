@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0-_hOoXzsWw_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0-_hOoXzsWw-5-rgb_front.mp4",
+  "duration_sec": 66.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.98,
+      "end": 66.18,
+      "label": "So as I start pushing, if I start pushing too hard, he's not able to root and he feels himself resisting, he tells me, back off a little bit.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So as I start pushing, if I start pushing too hard, he's not able to root and he feels himself resisting, he tells me, back off a little bit.",
+  "metadata": {
+    "video_id": "0-_hOoXzsWw",
+    "sentence_id": "0-_hOoXzsWw_8",
+    "video_name": "0-_hOoXzsWw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.475480+00:00Z"
+  }
+}

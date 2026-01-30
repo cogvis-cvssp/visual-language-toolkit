@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FTuTLRq7014_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FTuTLRq7014-8-rgb_front.mp4",
+  "duration_sec": 66.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.06,
+      "end": 66.59,
+      "label": "It's going to hold you in place better, and it's going to keep your whole body in better condition.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's going to hold you in place better, and it's going to keep your whole body in better condition.",
+  "metadata": {
+    "video_id": "FTuTLRq7014",
+    "sentence_id": "FTuTLRq7014_11",
+    "video_name": "FTuTLRq7014-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.247138+00:00Z"
+  }
+}

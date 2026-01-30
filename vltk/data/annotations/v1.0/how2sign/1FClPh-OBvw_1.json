@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1FClPh-OBvw_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1FClPh-OBvw-5-rgb_front.mp4",
+  "duration_sec": 25.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.55,
+      "end": 25.4,
+      "label": "Okay, some of the accessories that come with a bi-fold door, of course, are the handle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Okay, some of the accessories that come with a bi-fold door, of course, are the handle.",
+  "metadata": {
+    "video_id": "1FClPh-OBvw",
+    "sentence_id": "1FClPh-OBvw_1",
+    "video_name": "1FClPh-OBvw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.821427+00:00Z"
+  }
+}

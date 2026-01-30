@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FuY84v7zanQ_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FuY84v7zanQ-8-rgb_front.mp4",
+  "duration_sec": 115.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 107.55,
+      "end": 115.5,
+      "label": "Just about an inch on each side, because don't forget, that the rubber that's around this wire insulates this.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just about an inch on each side, because don't forget, that the rubber that's around this wire insulates this.",
+  "metadata": {
+    "video_id": "FuY84v7zanQ",
+    "sentence_id": "FuY84v7zanQ_22",
+    "video_name": "FuY84v7zanQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.314888+00:00Z"
+  }
+}

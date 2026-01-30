@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "02CpakICRL4_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/02CpakICRL4-8-rgb_front.mp4",
+  "duration_sec": 83.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.81,
+      "end": 83.98,
+      "label": "Using a pass catch we can get set up for the cross body throw for the pass catch just step aside and as it's passing you grab it on the back side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Using a pass catch we can get set up for the cross body throw for the pass catch just step aside and as it's passing you grab it on the back side.",
+  "metadata": {
+    "video_id": "02CpakICRL4",
+    "sentence_id": "02CpakICRL4_7",
+    "video_name": "02CpakICRL4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.558867+00:00Z"
+  }
+}

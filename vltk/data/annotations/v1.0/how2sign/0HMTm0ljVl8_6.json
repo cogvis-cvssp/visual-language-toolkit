@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0HMTm0ljVl8_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0HMTm0ljVl8-5-rgb_front.mp4",
+  "duration_sec": 61.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.3,
+      "end": 61.98,
+      "label": "So you can really balance that out just by using a really good hydrator which is an oil-free, water-base moisturizer that's going to balance the oil and water content in the skin and help kind of keep that oily skin in check.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you can really balance that out just by using a really good hydrator which is an oil-free, water-base moisturizer that's going to balance the oil and water content in the skin and help kind of keep that oily skin in check.",
+  "metadata": {
+    "video_id": "0HMTm0ljVl8",
+    "sentence_id": "0HMTm0ljVl8_6",
+    "video_name": "0HMTm0ljVl8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.926290+00:00Z"
+  }
+}

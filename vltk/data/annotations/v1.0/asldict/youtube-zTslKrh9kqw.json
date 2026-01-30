@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zTslKrh9kqw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zTslKrh9kqw.mp4",
+  "glosses": [
+    "began with"
+  ],
+  "metadata": {
+    "word": "began with",
+    "entry_word": "began with",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zTslKrh9kqw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/began-with"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.806028+00:00Z"
+  }
+}

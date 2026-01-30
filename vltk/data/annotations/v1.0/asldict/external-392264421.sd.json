@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392264421.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392264421.sd.mp4?s=ec2fbd8f9cff25ad0aad5d7e11594e27280dca6d&profile_id=164",
+  "glosses": [
+    "liquid"
+  ],
+  "metadata": {
+    "word": "liquid",
+    "entry_word": "Liquid",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392264421.sd.mp4?s=ec2fbd8f9cff25ad0aad5d7e11594e27280dca6d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/liquid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.793532+00:00Z"
+  }
+}

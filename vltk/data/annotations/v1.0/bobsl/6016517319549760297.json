@@ -1,0 +1,4289 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "6016517319549760297",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/6016517319549760297.mp4",
+  "duration_sec": 2679.978,
+  "segments": [
+    {
+      "start": 8.271,
+      "end": 10.701,
+      "label": "From the Highlands of Scotland...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 10.701,
+      "end": 13.141,
+      "label": "to the coast of Cornwall...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 13.141,
+      "end": 16.801,
+      "label": "the Great British countryside is spectacular.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 18.251,
+      "end": 20.551,
+      "label": "But we work and play in it...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 20.551,
+      "end": 22.281,
+      "label": "at our peril.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 22.281,
+      "end": 23.451,
+      "label": "SIREN WAILS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 23.451,
+      "end": 25.471,
+      "label": "And when things go wrong...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 25.471,
+      "end": 28.521,
+      "label": "the emergency services race to the rescue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 28.521,
+      "end": 31.751,
+      "label": "He's come off and he's got his leg trapped underneath him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 32.881,
+      "end": 34.381,
+      "label": "SIREN WAILS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 34.421,
+      "end": 36.351,
+      "label": "Ah, man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.351,
+      "end": 38.831,
+      "label": "Oh, this is a nightmare.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.831,
+      "end": 41.271,
+      "label": "Going hundreds of miles against the clock...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.399,
+      "end": 44.319,
+      "label": "..battling the elements...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 44.319,
+      "end": 46.239,
+      "label": "and braving the waves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 46.239,
+      "end": 47.979,
+      "label": "HE CRIES OUT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 49.199,
+      "end": 51.349,
+      "label": "From the Welsh Valleys...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 51.349,
+      "end": 52.949,
+      "label": "to winding country roads...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 54.209,
+      "end": 56.599,
+      "label": "..we'll be right at the heart of the action.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.729,
+      "end": 59.599,
+      "label": "With police fighting crime...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 59.599,
+      "end": 63.069,
+      "label": "I am tinkering on seizing the vehicle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 63.069,
+      "end": 66.679,
+      "label": "..paramedics saving lives...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 66.679,
+      "end": 68.139,
+      "label": "BABY CRIES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 68.139,
+      "end": 71.319,
+      "label": "..and lifeguards patrolling the seas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 71.319,
+      "end": 74.649,
+      "label": "We're there as the emergency services pull together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 74.649,
+      "end": 79.429,
+      "label": "to pick up, patch up and protect the public.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 79.429,
+      "end": 82.339,
+      "label": "This is Countryside 999.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 101.279,
+      "end": 105.399,
+      "label": "Coming up, the race is on to rescue a mud-bound treasure hunter",
+      "tier": "subtitle"
+    },
+    {
+      "start": 105.399,
+      "end": 107.559,
+      "label": "on the Pembrokeshire coast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 107.559,
+      "end": 109.479,
+      "label": "Go across to the, er... to the point there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 111.299,
+      "end": 114.589,
+      "label": "In Dumfriesshire, a harvester comes head-to-head with a car",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.589,
+      "end": 115.949,
+      "label": "on a country road.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 119.799,
+      "end": 123.549,
+      "label": "And, in Cornwall, a surfer's had a battle with her board.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.549,
+      "end": 125.279,
+      "label": "Ooh, that's impressive!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.199,
+      "end": 135.589,
+      "label": "The beauty and remoteness of the countryside",
+      "tier": "subtitle"
+    },
+    {
+      "start": 135.589,
+      "end": 137.189,
+      "label": "are what draws people to it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 138.549,
+      "end": 140.659,
+      "label": "But it can have a dark side.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 142.479,
+      "end": 143.699,
+      "label": "Out in the wilds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 143.699,
+      "end": 147.129,
+      "label": "outdoor pursuits can quickly turn into dramatic rescues.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 151.949,
+      "end": 155.049,
+      "label": "One of the reasons why our rural emergency services",
+      "tier": "subtitle"
+    },
+    {
+      "start": 155.049,
+      "end": 157.199,
+      "label": "are on call every day of the year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.329,
+      "end": 174.409,
+      "label": "Our glorious coastline is one of the jewels in the British crown -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 174.409,
+      "end": 178.209,
+      "label": "nearly 20,000 miles of coves, harbours, and beaches.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.769,
+      "end": 185.889,
+      "label": "It's a honeypot for tourists but it's also a hive of industry -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 185.889,
+      "end": 189.129,
+      "label": "and fishermen and fun-lovers alike can get into trouble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 193.069,
+      "end": 196.069,
+      "label": "Milford Haven is the largest port in Wales",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.069,
+      "end": 198.179,
+      "label": "and the third largest in the UK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 201.829,
+      "end": 206.659,
+      "label": "Its busy waterway is home to Dyfed-Powys Police Marine Unit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 208.069,
+      "end": 212.009,
+      "label": "Marine Skipper Paul Hunt leads a four-strong crew.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 212.009,
+      "end": 215.149,
+      "label": "He's an old hand at patrolling the waters of West Wales.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.549,
+      "end": 219.739,
+      "label": "We carry out a patrol of Milford Haven waterway...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.959,
+      "end": 223.729,
+      "label": "..basically from this area all the way out to sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.729,
+      "end": 227.429,
+      "label": "The main role is protection of infrastructure,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 227.429,
+      "end": 230.939,
+      "label": "and the industry in the Haven, and the communities alongside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 235.119,
+      "end": 238.299,
+      "label": "But when they're not patrolling tankers and oil refineries,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.299,
+      "end": 240.549,
+      "label": "they're often helping people in trouble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.159,
+      "end": 247.959,
+      "label": "Today, Paul and his team have received an urgent call.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 247.959,
+      "end": 251.809,
+      "label": "A man is stuck in tidal mud flats, and the sea is coming in fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 260.809,
+      "end": 262.919,
+      "label": "Tom has been metal-detecting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 262.919,
+      "end": 266.899,
+      "label": "But he's ventured out too far onto the treacherous flats",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.899,
+      "end": 269.339,
+      "label": "and is now trapped in thick mud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.509,
+      "end": 273.089,
+      "label": "Go across to the, er... to the point there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 278.989,
+      "end": 281.199,
+      "label": "The sea has reached Tom's feet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 281.199,
+      "end": 282.929,
+      "label": "And it's still rising.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.039,
+      "end": 287.099,
+      "label": "The fire brigade are already there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 288.459,
+      "end": 291.699,
+      "label": "But the mud is so soft they can't reach Tom by land.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.359,
+      "end": 296.709,
+      "label": "Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 302.339,
+      "end": 305.619,
+      "label": "Paul thinks they may be able to wade over to him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 305.619,
+      "end": 308.529,
+      "label": "Can you get a throw line out? Just in case he needs to throw it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 308.529,
+      "end": 310.359,
+      "label": "There is a little bit of a river there",
+      "tier": "subtitle"
+    },
+    {
+      "start": 310.359,
+      "end": 313.119,
+      "label": "and hopefully that'll be hard ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.479,
+      "end": 323.669,
+      "label": "But the last thing they want is to get stuck as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 323.669,
+      "end": 325.589,
+      "label": "Do you want to give that to...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 325.589,
+      "end": 326.619,
+      "label": "Do you want this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.759,
+      "end": 334.499,
+      "label": "It's just too dangerous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.169,
+      "end": 339.749,
+      "label": "And they can't get the boat any closer, either -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.749,
+      "end": 341.479,
+      "label": "the water is too shallow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.089,
+      "end": 346.549,
+      "label": "Two feet, soft mud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 350.529,
+      "end": 351.889,
+      "label": "Two feet, soft mud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 354.279,
+      "end": 355.409,
+      "label": "One foot, hard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 360.939,
+      "end": 363.839,
+      "label": "They need to come up with a new plan, pronto.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 376.079,
+      "end": 378.989,
+      "label": "It's high summer in the South-West of Scotland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 378.989,
+      "end": 380.859,
+      "label": "which means it's harvest time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.639,
+      "end": 384.519,
+      "label": "The tourists might be on holiday",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.519,
+      "end": 387.849,
+      "label": "but the farmers are busy making hay while the sun shines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 390.749,
+      "end": 393.329,
+      "label": "The crops are gathered by vast harvesters -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 393.329,
+      "end": 395.209,
+      "label": "fantastic pieces of kit",
+      "tier": "subtitle"
+    },
+    {
+      "start": 395.209,
+      "end": 398.349,
+      "label": "but a nightmare to get stuck behind on a country road.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.409,
+      "end": 402.469,
+      "label": "Although there are more vehicles in cities,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.469,
+      "end": 405.659,
+      "label": "you're more likely to have a serious accident on a rural road",
+      "tier": "subtitle"
+    },
+    {
+      "start": 405.659,
+      "end": 408.139,
+      "label": "than you are in Central London",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.139,
+      "end": 410.819,
+      "label": "SIREN WAILS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 410.819,
+      "end": 413.769,
+      "label": "Dealing with road traffic collisions is a major part of the job",
+      "tier": "subtitle"
+    },
+    {
+      "start": 413.769,
+      "end": 418.367,
+      "label": "for Paramedics like local lad John West and colleague Michael Harmjanz.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.817,
+      "end": 421.557,
+      "label": "Today, the pair have been called out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 421.557,
+      "end": 423.717,
+      "label": "to an accident involving a harvester.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 424.837,
+      "end": 427.227,
+      "label": "But finding your way round rural roads",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.227,
+      "end": 430.277,
+      "label": "can be like searching for a needle in a haystack.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 430.277,
+      "end": 433.607,
+      "label": "The GPS tells us to go this way,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 433.607,
+      "end": 436.177,
+      "label": "but the update we received from the dispatcher",
+      "tier": "subtitle"
+    },
+    {
+      "start": 436.177,
+      "end": 438.667,
+      "label": "said it's on the Loch Arthur Road, which is this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 438.667,
+      "end": 442.087,
+      "label": "So we're trying the Loch Arthur Road and I asked for an update.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 444.147,
+      "end": 445.787,
+      "label": "So you might have to turn back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.787,
+      "end": 445.827,
+      "label": "but this is the road",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.827,
+      "end": 448.937,
+      "label": "we've been given by voice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.357,
+      "end": 453.947,
+      "label": "5015, receiving.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 465.947,
+      "end": 468.107,
+      "label": "Drumburn?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.107,
+      "end": 469.657,
+      "label": "I ken where Drumburn is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 469.657,
+      "end": 471.337,
+      "label": "John grew up in Dumfries",
+      "tier": "subtitle"
+    },
+    {
+      "start": 471.337,
+      "end": 474.247,
+      "label": "and his local knowledge is better than any GPS.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 475.517,
+      "end": 477.767,
+      "label": "Drumburn Farm, Drumburn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.767,
+      "end": 480.477,
+      "label": "Big straight bit of road, Michael. Aye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.477,
+      "end": 481.887,
+      "label": "But then it narrows.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 483.527,
+      "end": 484.797,
+      "label": "Change of plan, Charlie!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 488.737,
+      "end": 491.357,
+      "label": "The confusion could have cost them five minutes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.777,
+      "end": 498.017,
+      "label": "But now John's got them on the right track,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 498.017,
+      "end": 500.827,
+      "label": "they're getting close to the scene of the accident.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 501.907,
+      "end": 503.877,
+      "label": "GPS: 'Cancelling main function.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.997,
+      "end": 510.207,
+      "label": "'Cancelling main function.' There you go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.687,
+      "end": 515.167,
+      "label": "Michael said it was there. All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 515.167,
+      "end": 516.817,
+      "label": "There's the car, Michael.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.597,
+      "end": 534.107,
+      "label": "A young woman on her way to work came up against a harvester.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.267,
+      "end": 539.597,
+      "label": "The car hit the verge and somersaulted, hitting a tree.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 540.767,
+      "end": 543.207,
+      "label": "Miraculously, she was able to crawl free.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.327,
+      "end": 545.877,
+      "label": "Do you want to lie down or sit up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 547.237,
+      "end": 549.297,
+      "label": "Michael and John talk to Katie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 550.897,
+      "end": 554.267,
+      "label": "She appears to have got away with no serious injuries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 558.297,
+      "end": 561.017,
+      "label": "Where the young lady met the harvester this morning",
+      "tier": "subtitle"
+    },
+    {
+      "start": 561.017,
+      "end": 565.187,
+      "label": "is probably the narrowest piece of road on the Southerness Road.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.187,
+      "end": 568.797,
+      "label": "And it was also right on the brow of a hill,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.797,
+      "end": 570.817,
+      "label": "and right on the apex of a corner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 576.397,
+      "end": 578.407,
+      "label": "The Fire Brigade clear up the debris",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.407,
+      "end": 581.317,
+      "label": "to get the traffic flowing as quickly as possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 583.897,
+      "end": 586.147,
+      "label": "It's been a narrow escape for Katie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 586.147,
+      "end": 588.587,
+      "label": "The combination of heavy-duty farm machinery",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.587,
+      "end": 591.487,
+      "label": "and winding rural roads can be lethal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 594.347,
+      "end": 598.337,
+      "label": "This type of weather, the farmers are busy trying to make a living,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 598.337,
+      "end": 600.487,
+      "label": "moving machinery from field to field,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 600.487,
+      "end": 602.697,
+      "label": "and sometimes it's big machinery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 602.697,
+      "end": 606.117,
+      "label": "It's a beautiful morning this morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 606.117,
+      "end": 611.367,
+      "label": "Nice, dry road conditions, maybe a wee bit more speed than normal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 611.367,
+      "end": 614.457,
+      "label": "It's... Different seasons bring different accidents.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 616.897,
+      "end": 619.197,
+      "label": "John and Michael have done what they can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.067,
+      "end": 624.447,
+      "label": "Later in the programme, John helps a painter and decorator",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.447,
+      "end": 626.977,
+      "label": "who fell and head-butted a wall",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.567,
+      "end": 629.887,
+      "label": "Aye. It was...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 629.887,
+      "end": 631.477,
+      "label": "Keep it still the noo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 638.747,
+      "end": 641.467,
+      "label": "Back in Pembrokeshire, the marine police",
+      "tier": "subtitle"
+    },
+    {
+      "start": 641.467,
+      "end": 644.507,
+      "label": "are trying to rescue a treasure hunter stuck in the mud flats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 644.507,
+      "end": 645.817,
+      "label": "Two feet, soft mud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.277,
+      "end": 651.827,
+      "label": "They can't get any closer to Tom and the tide is rising fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 653.507,
+      "end": 654.777,
+      "label": "One foot, hard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 656.417,
+      "end": 657.967,
+      "label": "But help is at hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 662.467,
+      "end": 667.107,
+      "label": "A group of teenage boys offer up their lightweight dinghy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.387,
+      "end": 678.167,
+      "label": "One of the lads, Sam, stays on board to give Marine Skipper Paul a hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 681.117,
+      "end": 683.047,
+      "label": "RADIO CHATTER",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.827,
+      "end": 689.697,
+      "label": "And the dinghy makes light work",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.697,
+      "end": 693.827,
+      "label": "of getting Tom out of his sticky predicament.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 693.827,
+      "end": 696.917,
+      "label": "The gentleman was obviously very, very tired.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 696.917,
+      "end": 700.337,
+      "label": "Um... He was wet from the mud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.337,
+      "end": 703.807,
+      "label": "Er, the pressure in his legs has been restricted",
+      "tier": "subtitle"
+    },
+    {
+      "start": 703.807,
+      "end": 706.247,
+      "label": "and he'd been working hard so he'd been sweating.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.247,
+      "end": 709.947,
+      "label": "It was quite a potentially dangerous situation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 711.967,
+      "end": 714.737,
+      "label": "On board the police boat, Tom's safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 714.737,
+      "end": 716.987,
+      "label": "But he could well have hidden injuries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.747,
+      "end": 731.417,
+      "label": "It's no inconvenience, OK? Honest, I really am...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 731.417,
+      "end": 734.187,
+      "label": "You've been there for a while. Let them just check you. No problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.187,
+      "end": 736.957,
+      "label": "Now I'm out, I'm all right. I really am, honestly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 736.957,
+      "end": 738.497,
+      "label": "One of the things we look at is,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 738.497,
+      "end": 740.517,
+      "label": "um, there's been a lot of pressure on your legs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.517,
+      "end": 742.487,
+      "label": "which has restricted the blood flow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 742.487,
+      "end": 744.877,
+      "label": "And you've been working hard...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.877,
+      "end": 748.157,
+      "label": "'When you're in anything that compresses your limbs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.157,
+      "end": 751.207,
+      "label": "'it means there's less blood flow around the extremities,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 751.207,
+      "end": 753.827,
+      "label": "'it means that most of your blood is pooled in the core,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 753.827,
+      "end": 757.017,
+      "label": "'that's fine until the pressure's released,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.017,
+      "end": 758.937,
+      "label": "'so all of the blood that was in your core'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 758.937,
+      "end": 760.857,
+      "label": "disperses around your body,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 760.857,
+      "end": 765.457,
+      "label": "which means your core pressure drops dramatically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 765.457,
+      "end": 769.017,
+      "label": "And, um...people have died from going into shock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.687,
+      "end": 784.257,
+      "label": "The day started with a little light treasure hunting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 784.257,
+      "end": 786.647,
+      "label": "Just we're out metal detecting,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 786.687,
+      "end": 789.737,
+      "label": "with the Pembrokeshire Metal Detecting Club,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.737,
+      "end": 791.707,
+      "label": "and I'm walking down the far side,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 791.707,
+      "end": 794.897,
+      "label": "and it's firm, like, you know, no problem,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 794.897,
+      "end": 797.237,
+      "label": "and then I must have stepped off the firm part",
+      "tier": "subtitle"
+    },
+    {
+      "start": 797.237,
+      "end": 800.197,
+      "label": "and just sunk, up to my knees in the mud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 800.197,
+      "end": 802.817,
+      "label": "And you are trapped, you can't pull out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 802.817,
+      "end": 805.347,
+      "label": "You know, it really sucks you in and you can't...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.387,
+      "end": 808.537,
+      "label": "You know, when you try pull one out, the other one's sinking lower.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 808.537,
+      "end": 810.407,
+      "label": "So you've just got to stand there and wait.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 810.407,
+      "end": 812.057,
+      "label": "If you haven't got this sort of help,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.057,
+      "end": 813.647,
+      "label": "I don't know how you'd get out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 813.647,
+      "end": 815.757,
+      "label": "You know, you can't get out yourself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.117,
+      "end": 825.317,
+      "label": "Do you want me to get out? Yeah, just stand there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 825.317,
+      "end": 827.097,
+      "label": "You all right? Yeah, fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.097,
+      "end": 828.507,
+      "label": "OK, good man. Ah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 828.507,
+      "end": 830.847,
+      "label": "Sit down. Sit on the floor's probably best.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.847,
+      "end": 832.677,
+      "label": "Sit on the floor? Yeah, please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 835.867,
+      "end": 837.557,
+      "label": "Back there, sir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 837.557,
+      "end": 840.087,
+      "label": "They'll all be happier with that. All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.727,
+      "end": 843.647,
+      "label": "I don't know what's happened with my machine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 843.647,
+      "end": 845.897,
+      "label": "because you're not supposed to get them wet and that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 845.897,
+      "end": 847.537,
+      "label": "I fell in the water with it. Oh, right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 847.537,
+      "end": 849.277,
+      "label": "So I could've wrecked it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 849.277,
+      "end": 851.527,
+      "label": "Well, um... You're OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 851.527,
+      "end": 854.387,
+      "label": "Yeah. Oh, yeah. I can always replace the machine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 855.697,
+      "end": 858.317,
+      "label": "Yeah. I'll see if we can get that off the boat now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 858.317,
+      "end": 863.337,
+      "label": "Tom's safe now, but Britain's tidal mud flats can be treacherous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 863.337,
+      "end": 865.917,
+      "label": "The problem was, where he was stuck,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.917,
+      "end": 869.057,
+      "label": "there's probably a seven-metre tidal range today,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 869.057,
+      "end": 871.677,
+      "label": "so we had to get him out fairly quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.677,
+      "end": 874.727,
+      "label": "Is it the gentleman there with the hat on? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 874.727,
+      "end": 876.79,
+      "label": "You might want a winch to drag him back up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.79,
+      "end": 878.71,
+      "label": "Now it's over to the paramedics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.0,
+      "end": 883.78,
+      "label": "Just for the balance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 883.78,
+      "end": 886.12,
+      "label": "You feeling all right? Yes, fine. Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 886.12,
+      "end": 887.34,
+      "label": "This is very steep, mind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.34,
+      "end": 889.87,
+      "label": "'It's very hard to walk in the mud. Once you stop moving,'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 889.87,
+      "end": 893.86,
+      "label": "you can sink in and it causes all sorts of problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 893.86,
+      "end": 898.45,
+      "label": "You think you can move, you may get a yard and that's it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.45,
+      "end": 900.09,
+      "label": "As that gentleman found out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.84,
+      "end": 911.67,
+      "label": "Later, in Pembrokeshire, a couple of holiday-makers are locked out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 911.67,
+      "end": 913.64,
+      "label": "but also locked in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 913.64,
+      "end": 915.93,
+      "label": "So, where's the keys then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 915.93,
+      "end": 918.0,
+      "label": "In the door! In the door.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 920.25,
+      "end": 923.48,
+      "label": "Paramedics John and Michael rescue a biker boy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 923.48,
+      "end": 926.3,
+      "label": "who's fallen down a rabbit hole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 926.3,
+      "end": 929.39,
+      "label": "Right, so, silly question, where are you sore?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 929.39,
+      "end": 934.45,
+      "label": "But first, in Penzance, a surfer comes to blows with her board.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 934.45,
+      "end": 937.97,
+      "label": "Were you knocked out? A little bit, like a split-second.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.97,
+      "end": 940.12,
+      "label": "Dazed, or...? Yeah. Yeah, OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.77,
+      "end": 951.19,
+      "label": "From the Pembrokeshire coast to the Cornish coast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.19,
+      "end": 952.73,
+      "label": "The pristine beaches here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 952.73,
+      "end": 955.73,
+      "label": "are a magnet for those in search of a perfect wave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 962.63,
+      "end": 964.74,
+      "label": "West Cornwall Hospital in Penzance",
+      "tier": "subtitle"
+    },
+    {
+      "start": 964.74,
+      "end": 967.64,
+      "label": "is in one of the most remote parts of the country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.63,
+      "end": 972.38,
+      "label": "Its GPs and nurses have been trained in frontline medicine,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.38,
+      "end": 975.0,
+      "label": "and it's the first port of call in an emergency.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.36,
+      "end": 978.52,
+      "label": "Can you feel that? No. No?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 978.52,
+      "end": 980.39,
+      "label": "If you can just pop your finger on there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.39,
+      "end": 984.33,
+      "label": "I'm just going to put another layer on cos it's leaking a little bit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 984.33,
+      "end": 987.57,
+      "label": "Have you got the pink key, please?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.57,
+      "end": 990.89,
+      "label": "Staff Nurse Dorinda Phillips has worked at West Cornwall",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.89,
+      "end": 993.19,
+      "label": "for over 20 years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 993.19,
+      "end": 996.43,
+      "label": "so she's an old hand at the kind of accidents that happen here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 999.0,
+      "end": 1001.35,
+      "label": "ALARM PINGS Ah! Is Buddy making the alarm go?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.04,
+      "end": 1006.27,
+      "label": "21-year-old surfer Buddy has come into the hospital",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.27,
+      "end": 1008.05,
+      "label": "with her friend, Jen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1008.05,
+      "end": 1011.24,
+      "label": "She's had a battle with her board and come off worse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1012.27,
+      "end": 1014.19,
+      "label": "My name's Dorinda. What happened?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1014.19,
+      "end": 1017.57,
+      "label": "Er, I went for a surf and I came off my board.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1017.57,
+      "end": 1019.35,
+      "label": "One of the fins hit me in the...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.35,
+      "end": 1019.39,
+      "label": "It struck you in the face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.39,
+      "end": 1021.74,
+      "label": "Yeah, in the lip. Um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.9,
+      "end": 1025.54,
+      "label": "Ooh, that's impressive!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1025.54,
+      "end": 1029.15,
+      "label": "So I got out straightaway, ran over to the lifeguards,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1029.15,
+      "end": 1031.44,
+      "label": "and I know them all and they just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.44,
+      "end": 1033.6,
+      "label": "They cleaned it up for me and gave me this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.6,
+      "end": 1036.27,
+      "label": "Good waves? Yeah, I just told my boyfriend",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1036.27,
+      "end": 1038.57,
+      "label": "I'm taking him to Bali for a present,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.57,
+      "end": 1040.87,
+      "label": "so we thought we'd go for a surf. SHE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.87,
+      "end": 1042.88,
+      "label": "And then this happened. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.88,
+      "end": 1045.93,
+      "label": "But it's not just her face Dorinda's concerned about.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1047.52,
+      "end": 1048.93,
+      "label": "Were you knocked out?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1048.93,
+      "end": 1052.26,
+      "label": "Um, a little bit. Like a split-second.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1052.26,
+      "end": 1054.04,
+      "label": "Dazed, or...? Yeah. Yeah, OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1054.04,
+      "end": 1056.2,
+      "label": "Do you feel sick or have you been sick?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.2,
+      "end": 1057.55,
+      "label": "No, I'm just a bit shaken.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.55,
+      "end": 1059.15,
+      "label": "All right, my darling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1059.15,
+      "end": 1061.82,
+      "label": "We'll just write that down. One second.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1061.82,
+      "end": 1064.21,
+      "label": "Anything that's...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.21,
+      "end": 1067.68,
+      "label": "Even a facial injury is classed as a head injury,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1067.68,
+      "end": 1071.2,
+      "label": "so anything above the neck would be...would be...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.2,
+      "end": 1074.24,
+      "label": "sort of grouped under a head injury.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.24,
+      "end": 1079.4,
+      "label": "So we always have to check whether they were knocked out or dizzy or...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1079.4,
+      "end": 1081.98,
+      "label": "Right, shall we go into a cubicle?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1081.98,
+      "end": 1084.93,
+      "label": "Thank you. That's all right, sweetheart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.93,
+      "end": 1088.78,
+      "label": "We'll go down this way. This way, darling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.78,
+      "end": 1091.59,
+      "label": "Surfing injuries are common in this neck of the woods.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.59,
+      "end": 1094.87,
+      "label": "Dorinda needs to take a closer look.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1094.87,
+      "end": 1098.71,
+      "label": "You all right up there, darling? Yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1098.71,
+      "end": 1100.64,
+      "label": "That's it. Make yourself comfy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.64,
+      "end": 1101.9,
+      "label": "Sorry, I've got loads of sand...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1101.9,
+      "end": 1105.04,
+      "label": "Don't worry, a seasonal hazard. We don't mind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.5,
+      "end": 1109.87,
+      "label": "Buddy has a deep cut to her upper lip.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1109.87,
+      "end": 1114.04,
+      "label": "It's actually just gone through a tiny bit,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.04,
+      "end": 1115.87,
+      "label": "just the border of your lip.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1115.87,
+      "end": 1118.22,
+      "label": "But it may be... You look like Harry Potter!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1118.22,
+      "end": 1120.7,
+      "label": "Oh, great(!) That's what I said! Did you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.7,
+      "end": 1121.92,
+      "label": "THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1123.32,
+      "end": 1124.87,
+      "label": "When the lip is involved,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1124.87,
+      "end": 1128.2,
+      "label": "the border of your lip is called the vermilion border,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1128.2,
+      "end": 1130.73,
+      "label": "and it's really important, if it's sutured,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1130.73,
+      "end": 1133.12,
+      "label": "that it's sutured correctly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1133.12,
+      "end": 1135.19,
+      "label": "so you don't... you're not left with a ridge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.19,
+      "end": 1137.48,
+      "label": "You know it has to be lined up correctly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1137.48,
+      "end": 1140.2,
+      "label": "otherwise they have not such a pretty smile.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1143.62,
+      "end": 1146.44,
+      "label": "It's going to sting a little bit, probably.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1152.67,
+      "end": 1154.64,
+      "label": "Obviously going to need stitches.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.64,
+      "end": 1156.56,
+      "label": "You realise that, don't you? Mm-hm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.56,
+      "end": 1157.83,
+      "label": "Sorry, my darling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1159.23,
+      "end": 1164.58,
+      "label": "Urgent Care GP Dr Patrick Farrell gives Buddy the once-over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1164.58,
+      "end": 1167.67,
+      "label": "How'd you do it? Surfing. Uh-huh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1170.06,
+      "end": 1172.55,
+      "label": "Can I just have a look at the damage? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1174.8,
+      "end": 1178.69,
+      "label": "Having had a good look at it, I think you'd probably be better off",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1178.69,
+      "end": 1180.61,
+      "label": "going up the road, I'm afraid, to Treliske,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1180.61,
+      "end": 1184.5,
+      "label": "which is to see the maxfac surgeons, which are the facial surgeons,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1184.5,
+      "end": 1188.25,
+      "label": "cos you'll end up with probably a better cosmetic result...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1188.25,
+      "end": 1191.2,
+      "label": "Bad news. She'll have to make the 30-mile journey",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1191.2,
+      "end": 1193.92,
+      "label": "to a specialist unit in Truro.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1193.92,
+      "end": 1195.89,
+      "label": "Will your friend be able to take you up there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.89,
+      "end": 1198.61,
+      "label": "Yeah, of course, yeah. Good. We'll organise that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.58,
+      "end": 1204.14,
+      "label": "Luckily, her friend, Jen, is on hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1204.14,
+      "end": 1206.77,
+      "label": "It's a long drive from Penzance when you're in pain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1206.77,
+      "end": 1208.5,
+      "label": "SHE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1209.58,
+      "end": 1212.3,
+      "label": "But later, when Buddy's getting stitched up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.3,
+      "end": 1214.69,
+      "label": "someone else hits the deck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1214.69,
+      "end": 1215.86,
+      "label": "CLATTERING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1217.13,
+      "end": 1219.19,
+      "label": "Hello. What you doing down there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1227.21,
+      "end": 1229.55,
+      "label": "Earlier, in Dumfries and Galloway,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1229.55,
+      "end": 1232.04,
+      "label": "paramedics John West and Michael Harmjanz",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.04,
+      "end": 1235.65,
+      "label": "got lost trying to find an accident deep in the countryside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1235.65,
+      "end": 1238.65,
+      "label": "The GPS tells us to go this way,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1238.65,
+      "end": 1241.51,
+      "label": "but the update we received from the dispatcher",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1241.51,
+      "end": 1244.65,
+      "label": "said it's on the Loch Arthur Road, which is this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1244.65,
+      "end": 1248.63,
+      "label": "So we're trying Loch Arthur Road and I asked for an update.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.63,
+      "end": 1250.04,
+      "label": "Left and then down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1252.52,
+      "end": 1255.99,
+      "label": "This time, local boy John is doing all the navigating.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1255.99,
+      "end": 1259.23,
+      "label": "Biggest problem is getting there safely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1259.23,
+      "end": 1262.88,
+      "label": "It's a 999 call and the roads are very wet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.88,
+      "end": 1265.84,
+      "label": "Try and find a route for Michael, where he's going.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1267.34,
+      "end": 1271.09,
+      "label": "A 52-year-old gentleman... Turn right, Michael.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.09,
+      "end": 1274.55,
+      "label": "..has, er, seemingly had a fall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1274.55,
+      "end": 1278.45,
+      "label": "Don't know if he's injured, or the extent of his injuries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1282.15,
+      "end": 1284.96,
+      "label": "According to this, he's still on the ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1284.96,
+      "end": 1286.98,
+      "label": "Bottom of the road, Michael, turn right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1293.45,
+      "end": 1297.85,
+      "label": "Inside, they discover that Kenny has fallen head-first into a wall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1299.54,
+      "end": 1301.74,
+      "label": "He was doing up his son's house as a favour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.87,
+      "end": 1304.56,
+      "label": "Is that his head that hit that, guys?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.56,
+      "end": 1307.37,
+      "label": "Aye. It was in... No, keep it still the noo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1307.37,
+      "end": 1310.56,
+      "label": "How's the neck? Sore. Sore.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1310.56,
+      "end": 1312.67,
+      "label": "Right, how sore? Whereabouts? Is it muscular?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.67,
+      "end": 1315.53,
+      "label": "Aye, it's right in there. Right in there. Right, lie nice and still.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1315.53,
+      "end": 1317.21,
+      "label": "Got a wee collar for him, Michael? Aye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1317.21,
+      "end": 1320.59,
+      "label": "But the question is, WHY did Kenny fall?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.59,
+      "end": 1323.07,
+      "label": "I've had you before. What was it for? Diabetes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1323.07,
+      "end": 1324.25,
+      "label": "Diabetes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1324.25,
+      "end": 1326.45,
+      "label": "So how is it normally now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1326.45,
+      "end": 1328.65,
+      "label": "Is it controlled? Aye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.65,
+      "end": 1331.09,
+      "label": "Get a collar. Could you come round here, son?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.26,
+      "end": 1336.25,
+      "label": "John's priority is to secure Kenny's head with a neck brace.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1336.25,
+      "end": 1340.23,
+      "label": "But he thinks his diabetes could be the reason for him falling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1340.23,
+      "end": 1342.76,
+      "label": "That hole in the wall there is your head? Aye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1345.39,
+      "end": 1349.0,
+      "label": "Let's get your chain off there. Aye. Nae bother, pal. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1349.0,
+      "end": 1351.72,
+      "label": "Right, this isnae designed to be comfy. I thought that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1351.72,
+      "end": 1353.45,
+      "label": "So, because of your diabetes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.45,
+      "end": 1356.64,
+      "label": "what we'll do is we're going to take a wee blood sugar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1356.64,
+      "end": 1360.48,
+      "label": "5.7. 5.7. That's low for me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1360.48,
+      "end": 1362.69,
+      "label": "Is that low? It's usually 13-point-something.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1362.69,
+      "end": 1366.44,
+      "label": "Is that low, low for you? That's low, low for me. I'm usually...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1366.48,
+      "end": 1368.03,
+      "label": "Kenny's low blood sugar levels",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1368.03,
+      "end": 1370.51,
+      "label": "could have been the cause of his blackout.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.51,
+      "end": 1372.95,
+      "label": "But there is another possibility.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1372.95,
+      "end": 1376.09,
+      "label": "I'm taking tablets for taking seizures.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.09,
+      "end": 1378.02,
+      "label": "You have been taking seizures?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.02,
+      "end": 1380.97,
+      "label": "No, I dinnae ken, that's what I'm saying. Right, epileptic?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.97,
+      "end": 1384.58,
+      "label": "I'm taking tablets for that the now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1384.58,
+      "end": 1386.69,
+      "label": "just to see if it is that or no'. Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.69,
+      "end": 1389.55,
+      "label": "Straight down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.55,
+      "end": 1393.16,
+      "label": "Kenny is diabetic and could also have epilepsy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1393.16,
+      "end": 1395.45,
+      "label": "Either could be the cause of his collapse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1395.45,
+      "end": 1399.11,
+      "label": "Grab a hold of the side of this, pal. You grab the other side, mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1400.19,
+      "end": 1402.02,
+      "label": "John must get him to hospital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1402.91,
+      "end": 1405.86,
+      "label": "He needs immediate medical attention for the fall",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1405.86,
+      "end": 1408.956,
+      "label": "but they also need to find out what caused the blackout.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1409.946,
+      "end": 1413.836,
+      "label": "Right, Kenny, are you allergic to anything? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1413.836,
+      "end": 1417.256,
+      "label": "So, diabetes type what? Two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.616,
+      "end": 1424.426,
+      "label": "And high blood pressure. Aye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1425.976,
+      "end": 1428.646,
+      "label": "Well, this is a report form for the observations",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.646,
+      "end": 1431.556,
+      "label": "I've done for Kenny in the house and en route. At the moment it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1431.556,
+      "end": 1434.506,
+      "label": "runs down this and then what we do is we print it out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1434.506,
+      "end": 1436.526,
+      "label": "and it gets handed to the casualty staff",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.526,
+      "end": 1441.726,
+      "label": "so that anybody that then deals with Kenny from his admission",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.726,
+      "end": 1445.106,
+      "label": "to his discharge can actually see what happened at the scene.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1445.106,
+      "end": 1448.006,
+      "label": "What I'm querying, Kenny, is the fact that you've no had",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1448.006,
+      "end": 1451.336,
+      "label": "nothing to eat since tea-time last night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1452.746,
+      "end": 1455.786,
+      "label": "This morning, what's happened is you've no had a breakfast either",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1455.826,
+      "end": 1458.086,
+      "label": "so you've had what they call a wee hypo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1459.026,
+      "end": 1461.506,
+      "label": "Skipping meals can lead to low blood sugar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1462.536,
+      "end": 1464.976,
+      "label": "It might explain the blackout.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1464.976,
+      "end": 1468.496,
+      "label": "And you say your sugar levels are normally 10-13. Aye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.496,
+      "end": 1473.936,
+      "label": "When we got there, it's 5.7, which is normal in your average person,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1473.936,
+      "end": 1477.826,
+      "label": "but for someone that is trying to get diabetes under control...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1479.556,
+      "end": 1482.326,
+      "label": "..it's maybe a wee bit low.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1482.326,
+      "end": 1485.136,
+      "label": "At Dumfries and Galloway Royal Infirmary,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.136,
+      "end": 1490.246,
+      "label": "John hands Kenny over to the doctor on call. Hi, doctor. This is Kenny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1490.246,
+      "end": 1496.666,
+      "label": "Hello there. Kenny is a 52-year-old diabetic-cum-epileptic. Hello, sir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1496.666,
+      "end": 1499.196,
+      "label": "You stay nice and still for us, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.196,
+      "end": 1502.766,
+      "label": "Just going to pull the curtains across, please. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1502.766,
+      "end": 1505.476,
+      "label": "What's the last thing that you are member, sir?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.476,
+      "end": 1507.216,
+      "label": "Dr Hannah Smith will now try",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1507.216,
+      "end": 1509.796,
+      "label": "to shed some light on Kenny's blackout.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1511.106,
+      "end": 1515.236,
+      "label": "John and Michael are still on call. They need to get back on the road.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.236,
+      "end": 1516.586,
+      "label": "Argh-ha-ha.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1516.586,
+      "end": 1519.306,
+      "label": "Later in the programme, they treat a biker boy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1519.306,
+      "end": 1521.696,
+      "label": "who's bunny-hopped into a rabbit hole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1521.696,
+      "end": 1523.296,
+      "label": "Keep sucking because,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1523.296,
+      "end": 1526.106,
+      "label": "I'm no lying to you, it will get a wee bit sore.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1537.496,
+      "end": 1541.246,
+      "label": "The beautiful Pembrokeshire coast is a playground for locals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1541.246,
+      "end": 1542.466,
+      "label": "and tourists alike.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1548.376,
+      "end": 1551.656,
+      "label": "Earlier, the Marine Police Unit in Milford Haven rescued",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1551.656,
+      "end": 1553.996,
+      "label": "a treasure hunter who got stuck in the mud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.266,
+      "end": 1557.326,
+      "label": "OK. They'll all be happier with that. All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1558.736,
+      "end": 1562.066,
+      "label": "Now, their colleagues in Pembroke Dock have been called to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1562.066,
+      "end": 1565.676,
+      "label": "a couple of tourists who've got themselves in a spot of bother.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1566.746,
+      "end": 1569.656,
+      "label": "Taking the call this time is PC Abby Williams",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1569.656,
+      "end": 1571.626,
+      "label": "and her colleague PC Jason Thomas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.596,
+      "end": 1577.016,
+      "label": "We've just had a report that a couple are on a week's holiday",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1577.016,
+      "end": 1580.676,
+      "label": "down here and they're stuck in the conservatory of the property.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.676,
+      "end": 1583.486,
+      "label": "They've said they've got water and things, but obviously they can't",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1583.486,
+      "end": 1586.576,
+      "label": "get out so we're going to go up now and assess the situation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1586.576,
+      "end": 1588.036,
+      "label": "and see what we can do to help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1588.036,
+      "end": 1589.816,
+      "label": "Maybe get some keys through the window",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.816,
+      "end": 1591.456,
+      "label": "or something to open it up for them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1593.796,
+      "end": 1596.986,
+      "label": "The details of the owners are in their vehicle outside",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.986,
+      "end": 1598.816,
+      "label": "so they don't actually have...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1601.536,
+      "end": 1605.096,
+      "label": "..any contact details for the person, I think, who owns the property.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1606.266,
+      "end": 1608.896,
+      "label": "We find it a lot, though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1608.896,
+      "end": 1610.866,
+      "label": "If people don't know what to do,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.866,
+      "end": 1614.476,
+      "label": "they always phone 999 and ask for the police and we sort them out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1618.266,
+      "end": 1620.756,
+      "label": "The Fire Brigade are already on site.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1622.766,
+      "end": 1624.366,
+      "label": "Hiya. Hiya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1625.536,
+      "end": 1630.596,
+      "label": "Hello. You all right? You've got us all called out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1630.596,
+      "end": 1634.016,
+      "label": "Oh, sorry. That's all right. That's all right. It's so embarrassing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1634.016,
+      "end": 1638.616,
+      "label": "We're so sorry. So, where's the keys, then? In the door.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1638.616,
+      "end": 1641.476,
+      "label": "In the door. And it's a Yale lock, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1641.476,
+      "end": 1643.116,
+      "label": "We did try breaking the window",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1643.116,
+      "end": 1645.506,
+      "label": "but we've got nothing hard enough to hit it with. Oh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.506,
+      "end": 1648.456,
+      "label": "Didn't want to damage it, really. If we could get the caretaker out...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.456,
+      "end": 1650.386,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1650.386,
+      "end": 1653.946,
+      "label": "Janice and Chris have been trying to track down the spare keys,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1653.946,
+      "end": 1656.526,
+      "label": "but no-one's answering their phone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1656.526,
+      "end": 1659.146,
+      "label": "So, who is it that you're trying to get hold of now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1659.146,
+      "end": 1660.976,
+      "label": "The key-holder, the caretaker.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1660.976,
+      "end": 1663.456,
+      "label": "And if they don't answer, what's your other option?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1663.456,
+      "end": 1666.836,
+      "label": "Have you got another number? Hello? This is Janice Laws.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1666.836,
+      "end": 1670.916,
+      "label": "We're renting... Hello? We have a bit of a problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1670.916,
+      "end": 1673.676,
+      "label": "We are locked in the conservatory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1673.676,
+      "end": 1676.356,
+      "label": "I've got police here and the Fire Brigade and wonder",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1676.356,
+      "end": 1679.826,
+      "label": "if you'd get back to us as soon as you can. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1679.826,
+      "end": 1681.176,
+      "label": "At last...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1681.176,
+      "end": 1683.006,
+      "label": "OK, lovely. OK, right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1683.006,
+      "end": 1684.326,
+      "label": "..someone's at home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1684.326,
+      "end": 1686.756,
+      "label": "Cheers. What's that? The key-holder's on his way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1686.756,
+      "end": 1688.866,
+      "label": "Where are they travelling from? Do you know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1688.866,
+      "end": 1694.636,
+      "label": "He didn't say. 01432. 01432. Where is that? Just give him a call.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1694.636,
+      "end": 1699.086,
+      "label": "Just to... Can you call him back to see where they're travelling from?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1699.086,
+      "end": 1701.616,
+      "label": "Just so you know. I don't think it is very local",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1701.616,
+      "end": 1704.246,
+      "label": "so you could be waiting quite a while.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1704.246,
+      "end": 1708.276,
+      "label": "They've tracked down the key-holders but they could still be miles away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1708.276,
+      "end": 1710.526,
+      "label": "Can you just check a dialling code",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1710.526,
+      "end": 1712.586,
+      "label": "to see where that relates to, please?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1715.826,
+      "end": 1721.166,
+      "label": "Right, OK. They'd be waiting a while then. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1721.166,
+      "end": 1724.686,
+      "label": "Apparently that relates to Hereford.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1724.686,
+      "end": 1727.876,
+      "label": "I'm just going to try and get hold of the holiday company because the",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1727.876,
+      "end": 1730.826,
+      "label": "key-holder lives in Hereford, which is obviously a couple of hours'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1730.826,
+      "end": 1733.496,
+      "label": "drive away. So we don't believe they're coming from there but,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1733.496,
+      "end": 1734.716,
+      "label": "at this stage, we don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1734.716,
+      "end": 1736.686,
+      "label": "If it's 20 minutes, half an hour, that's fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1736.686,
+      "end": 1739.546,
+      "label": "If it's a couple of hours then the fire service may need to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1739.546,
+      "end": 1740.996,
+      "label": "do something to get them out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1742.916,
+      "end": 1745.966,
+      "label": "It's a hot day and, being stuck in a glasshouse,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1745.966,
+      "end": 1748.126,
+      "label": "it's only going to get hotter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1748.126,
+      "end": 1751.876,
+      "label": "Oh, hello. It's PC Williams calling from Dyfed-Powys police.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1751.876,
+      "end": 1754.826,
+      "label": "Apparently, you said somebody is en route cos they've locked",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1754.826,
+      "end": 1757.826,
+      "label": "themselves out of the property and they're stuck in the conservatory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1757.826,
+      "end": 1760.216,
+      "label": "Can you just inform us where they are travelling from",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1760.216,
+      "end": 1763.126,
+      "label": "cos obviously the key-holder on their paper is to Hereford.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1764.676,
+      "end": 1766.126,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1766.126,
+      "end": 1768.846,
+      "label": "There is a window round the front with the beading loose",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1768.846,
+      "end": 1773.716,
+      "label": "so we can get the glass out if needs be. Have you got a screwdriver?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1773.716,
+      "end": 1778.736,
+      "label": "Yeah. Do you want some bottles of water in? We'll get some for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1778.736,
+      "end": 1782.346,
+      "label": "Well, give us a screwdriver and we'll break that one. OK. Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1784.686,
+      "end": 1787.316,
+      "label": "Just when Abby's about to nail it...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1787.316,
+      "end": 1790.316,
+      "label": "Oh, they live in Penarth so they're on their way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1790.316,
+      "end": 1791.906,
+      "label": "Yeah, that's great. Got them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1791.906,
+      "end": 1793.356,
+      "label": "..the keys arrive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1793.356,
+      "end": 1795.186,
+      "label": "Cheers. Bye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1795.186,
+      "end": 1801.046,
+      "label": "Hot but not too bothered, Janice and Chris are freed from the sweatbox.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1801.046,
+      "end": 1804.566,
+      "label": "Wahey! Yeah, you're in. Now let us out of this one!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1809.396,
+      "end": 1812.256,
+      "label": "Right. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1812.256,
+      "end": 1815.156,
+      "label": "I'm so embarrassed. Thank you. That's OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1818.156,
+      "end": 1820.176,
+      "label": "Well, we were just going out over to Pembroke",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1820.176,
+      "end": 1822.186,
+      "label": "and as Chris shut the door, he realised",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1822.186,
+      "end": 1825.046,
+      "label": "the keys were inside rather than outside of the lock so...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1825.046,
+      "end": 1827.676,
+      "label": "You know what it's like, the minute you slam the door, you know",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1827.676,
+      "end": 1830.816,
+      "label": "you've done it and we'd locked that one to be safety conscious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1830.816,
+      "end": 1833.906,
+      "label": "A bit too safety conscious, unfortunately, weren't we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1835.456,
+      "end": 1836.956,
+      "label": "Good result.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1836.956,
+      "end": 1840.146,
+      "label": "Luckily they didn't have to wait too long, only half an hour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1840.146,
+      "end": 1843.006,
+      "label": "They could have dehydrated or anything, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1843.006,
+      "end": 1845.766,
+      "label": "But, no, the key-holder lives locally so it's all resolved.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1845.766,
+      "end": 1847.416,
+      "label": "So happy, happy days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1864.426,
+      "end": 1868.646,
+      "label": "Earlier, in Cornwall, Buddy had a run-in with a surfboard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1868.646,
+      "end": 1870.286,
+      "label": "Oh, that's impressive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1871.696,
+      "end": 1875.066,
+      "label": "She was seen by medics at the Urgent Care Centre in Penzance,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1875.066,
+      "end": 1879.056,
+      "label": "who sent her to the facial injuries specialist in Truro, 30 miles away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1882.996,
+      "end": 1886.136,
+      "label": "Buddy is being seen by surgeon Saleh al Dallal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1891.146,
+      "end": 1894.146,
+      "label": "Right, OK, so this is what we're going to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1894.146,
+      "end": 1898.646,
+      "label": "Just going to clean the wound and stitch it up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1898.646,
+      "end": 1900.806,
+      "label": "All I need to do is numb you up, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1900.806,
+      "end": 1905.256,
+      "label": "A couple of little pricks around the area, OK, just to numb it up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1905.256,
+      "end": 1910.416,
+      "label": "and then scrub it for you. You will be numb so you'll not feel it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1910.416,
+      "end": 1912.856,
+      "label": "And then stitch it up for you. All right? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1914.776,
+      "end": 1918.106,
+      "label": "Will it scar, do you think? There is a risk of scarring as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1918.106,
+      "end": 1922.836,
+      "label": "Yeah, we can't predict it. OK? All right? OK, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1925.976,
+      "end": 1927.946,
+      "label": "You look really scared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1933.056,
+      "end": 1936.616,
+      "label": "Buddy's putting on a brave face, but she has to brace herself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1941.546,
+      "end": 1944.406,
+      "label": "Jen tries to give her friend some support.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1944.406,
+      "end": 1945.476,
+      "label": "You all right? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1949.466,
+      "end": 1952.086,
+      "label": "That's one there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1952.086,
+      "end": 1953.736,
+      "label": "But it's all a bit too much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1955.516,
+      "end": 1957.856,
+      "label": "JEN GROANS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1957.856,
+      "end": 1959.876,
+      "label": "Can I just ask for some help? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1961.986,
+      "end": 1964.936,
+      "label": "You all right? NURSE: Hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1964.936,
+      "end": 1964.976,
+      "label": "What are you doing down there? Did",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1964.976,
+      "end": 1969.906,
+      "label": "you have funny turn? Yeah. Oh, dear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.906,
+      "end": 1972.906,
+      "label": "What are we going to do with you? Shall we see if we can sit you up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1972.906,
+      "end": 1975.206,
+      "label": "I just get really low blood pressure. Oh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1976.376,
+      "end": 1977.826,
+      "label": "Sorry. Brilliant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1977.826,
+      "end": 1979.376,
+      "label": "See if you can sit up a little bit",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1979.376,
+      "end": 1984.716,
+      "label": "but let's just do it very slowly, all right? Come on then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1984.716,
+      "end": 1985.986,
+      "label": "OK? Sorry. Don't worry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1985.986,
+      "end": 1988.276,
+      "label": "Stay there for a minute and then what we'll do is get",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1988.276,
+      "end": 1990.206,
+      "label": "you to come over and sit on this other couch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1990.206,
+      "end": 1993.486,
+      "label": "It is quite hot in here. Yeah. I think I just got a bit hot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1993.486,
+      "end": 1996.996,
+      "label": "Don't worry, it happens all the time, sweetheart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1998.036,
+      "end": 2000.186,
+      "label": "Casualty numbers have just doubled.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2004.316,
+      "end": 2006.896,
+      "label": "But that lip isn't going to heal itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2006.896,
+      "end": 2008.346,
+      "label": "I felt useless.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2009.466,
+      "end": 2012.566,
+      "label": "Right, so, I'm going to scrub that with a brush.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2012.566,
+      "end": 2014.016,
+      "label": "You're doing really well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2015.326,
+      "end": 2018.096,
+      "label": "Numb from the injection, Buddy feels no pain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2020.436,
+      "end": 2025.456,
+      "label": "That is such a weird sensation. A weird feeling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2025.456,
+      "end": 2029.256,
+      "label": "Tingling? Or what sort of feeling? No, just when you were scrubbing it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2029.256,
+      "end": 2031.736,
+      "label": "Yeah. I can't feel it. Good. Excellent. Really weird.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2036.046,
+      "end": 2038.016,
+      "label": "It'll take a while to stitch her up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2038.016,
+      "end": 2040.266,
+      "label": "but Buddy's more worried about her pal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2043.036,
+      "end": 2048.336,
+      "label": "You OK, Jen? Yeah, I'm OK. You all right? Mm-hm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2048.336,
+      "end": 2051.336,
+      "label": "I think I need to eat something. Yeah, me too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2052.646,
+      "end": 2055.036,
+      "label": "That really hurt when he was injecting me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2055.036,
+      "end": 2057.376,
+      "label": "I could feel her pain through my hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2058.786,
+      "end": 2062.206,
+      "label": "I'm glad he's not doing it with no pain relief. I'd knock him out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2066.846,
+      "end": 2069.846,
+      "label": "How does it look? What does it look like?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2069.846,
+      "end": 2072.426,
+      "label": "Like you've got a moustache. Really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2072.426,
+      "end": 2075.986,
+      "label": "I can't even smile. It hurts. Oh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2081.616,
+      "end": 2085.136,
+      "label": "Stitched up good and proper, Buddy can now go home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2085.136,
+      "end": 2086.116,
+      "label": "Yeah, thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2087.706,
+      "end": 2093.706,
+      "label": "Safe journey. Thanks. Look after her. I'll look after her. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2093.706,
+      "end": 2096.196,
+      "label": "Thank you. Bye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2102.386,
+      "end": 2106.466,
+      "label": "Almost a month later and Buddy's back at the scene of the wipe-out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2110.776,
+      "end": 2115.556,
+      "label": "This is where I got hit with my surfboard. Just here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2120.666,
+      "end": 2125.356,
+      "label": "I moved 400 miles to live here and to surf, but I've made some",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2125.356,
+      "end": 2129.756,
+      "label": "amazing friends and, yeah, so I live in Cornwall now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2129.756,
+      "end": 2130.746,
+      "label": "That's my home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2133.506,
+      "end": 2135.673,
+      "label": "The hospitals are amazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2135.673,
+      "end": 2138.623,
+      "label": "Lovely nurses that made me feel, you know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2138.623,
+      "end": 2144.013,
+      "label": "really at ease and the doctor who did my stitches was really sweet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2144.013,
+      "end": 2148.933,
+      "label": "He did a really good job so I'm really grateful. And, yeah,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2148.933,
+      "end": 2150.863,
+      "label": "they've got a good team down here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2160.513,
+      "end": 2163.753,
+      "label": "Earlier in the programme, Dumfries paramedics John West",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2163.753,
+      "end": 2166.793,
+      "label": "and Michael Harmjanz helped Kenny, who blacked out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2166.793,
+      "end": 2168.953,
+      "label": "and put his head through the wall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2168.953,
+      "end": 2172.193,
+      "label": "So, that hole in the wall there is your head? Aye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2174.253,
+      "end": 2177.153,
+      "label": "Now the dynamic duo are onto their next rescue mission.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2177.153,
+      "end": 2179.313,
+      "label": "SIRENS WAIL",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2179.313,
+      "end": 2183.813,
+      "label": "It's a local skate park-cum-BMX track where",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2183.813,
+      "end": 2188.083,
+      "label": "a 13-year-old gentleman's knee is pointing the wrong way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2188.083,
+      "end": 2189.723,
+      "label": "Visibly out of place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2193.053,
+      "end": 2195.163,
+      "label": "The incident is only a mile or so away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2198.113,
+      "end": 2201.203,
+      "label": "But even short journeys can be tricky to negotiate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2203.363,
+      "end": 2207.113,
+      "label": "Once again, John's local knowledge comes in handy. As they head",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2207.113,
+      "end": 2211.383,
+      "label": "towards the outskirts of town, he knows exactly where they're going.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2211.383,
+      "end": 2214.803,
+      "label": "Hopefully there's a better path over there, Michael.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2214.803,
+      "end": 2218.743,
+      "label": "13-year-old Scott might be at a skateboarding park",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2218.743,
+      "end": 2220.993,
+      "label": "but he's not fallen off a skateboard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2220.993,
+      "end": 2225.443,
+      "label": "He dislocated his knee when he tripped in a rabbit hole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2225.443,
+      "end": 2229.003,
+      "label": "Right, so, silly question, where are you sore? On my kneecap.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2229.003,
+      "end": 2231.673,
+      "label": "I'm not actually sore, but it's very uncomfortable. Mm-hm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2231.673,
+      "end": 2234.303,
+      "label": "Neck and all that fine? Everything is fine, it's just my knee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2234.303,
+      "end": 2237.493,
+      "label": "So, you went down a hole? This hole where my foot is here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2237.493,
+      "end": 2239.743,
+      "label": "You went down this rabbit hole. It doesn't hurt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2239.743,
+      "end": 2241.613,
+      "label": "I don't think I'll need gas. Hopefully not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2241.613,
+      "end": 2243.683,
+      "label": "Feel me touching you? Aye. Wiggle the toes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2243.683,
+      "end": 2244.993,
+      "label": "PHONE RINGS That's my mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2244.993,
+      "end": 2248.323,
+      "label": "I can't get up to answer it. It's in here. I can't get up to answer it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2248.323,
+      "end": 2249.443,
+      "label": "Oh, right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2249.443,
+      "end": 2254.083,
+      "label": "Scott's mum is trying to phone but John needs to see to his leg first.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2254.083,
+      "end": 2259.153,
+      "label": "Forget your mother the now. Right, Scott, what's with the trousers cut?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2259.153,
+      "end": 2263.413,
+      "label": "That's from ages ago. Well, they're getting cut again. That's fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2263.413,
+      "end": 2268.153,
+      "label": "Argh-ha-ha! Look away. Mind how he said he didn't want the gas?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2268.153,
+      "end": 2269.883,
+      "label": "Yeah, give us some of that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2271.383,
+      "end": 2275.553,
+      "label": "Finally, Scott takes gas and air for the pain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2275.553,
+      "end": 2280.383,
+      "label": "He's not keen, but John knows he's going to need it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2280.383,
+      "end": 2283.243,
+      "label": "Just look away. I'm all right. I'm fine. Put your head down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2283.243,
+      "end": 2285.963,
+      "label": "I don't need that. I'm fine. Honestly. Listen, you're not...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2285.963,
+      "end": 2290.233,
+      "label": "We're going to move it in a minute. And then you're going to be no' fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2290.233,
+      "end": 2292.623,
+      "label": "So what I... Is this going to hurt? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2292.623,
+      "end": 2296.093,
+      "label": "I'd rather you tell me if it's going to hurt. No' if you take the gas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2296.093,
+      "end": 2299.413,
+      "label": "Can I get this? The vacuum splint too, Michael, eh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2299.413,
+      "end": 2301.383,
+      "label": "Right, Scott, keep taking the gas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2301.383,
+      "end": 2303.303,
+      "label": "Obviously, he was in a bit of pain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2303.303,
+      "end": 2306.073,
+      "label": "His leg was in an unnatural position.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2306.073,
+      "end": 2308.743,
+      "label": "When we exposed and examined his knee,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2308.743,
+      "end": 2312.353,
+      "label": "it turned out his knee was pointing the wrong way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2312.353,
+      "end": 2315.023,
+      "label": "The gas and air gets to work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2315.023,
+      "end": 2317.273,
+      "label": "HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2317.273,
+      "end": 2319.343,
+      "label": "Then Scott sees the damage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2319.343,
+      "end": 2323.653,
+      "label": "Whoa! Holy BLEEP, that's my knee! Ssh. Ssh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2323.653,
+      "end": 2327.783,
+      "label": "Ah! Right, listen, I told you no to look at it. I'm sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2328.993,
+      "end": 2333.033,
+      "label": "Scott's just discovered why gas and air is known as laughing gas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2333.033,
+      "end": 2337.243,
+      "label": "'I gave him some laughing gas, Entonox.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2337.243,
+      "end": 2340.993,
+      "label": "It calmed him down, eased the pain dramatically,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2340.993,
+      "end": 2344.143,
+      "label": "to the extent where he was laughing and joking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2344.143,
+      "end": 2345.593,
+      "label": "He thought it was rather funny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2345.593,
+      "end": 2348.073,
+      "label": "And his friends - which is a sign of the times -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2348.073,
+      "end": 2351.263,
+      "label": "were actually taking pictures of it and putting it on Facebook.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2351.263,
+      "end": 2353.043,
+      "label": "So, where do you stay? Where's your mum?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2353.043,
+      "end": 2354.873,
+      "label": "My mum says she's meeting us at hospital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2354.873,
+      "end": 2358.013,
+      "label": "She knows this has happened? Yeah. Will I have to go to an A&E, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2358.013,
+      "end": 2359.933,
+      "label": "Mm-hm. Yeah, right, OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2359.933,
+      "end": 2363.873,
+      "label": "Right. Keep taking the gas. It's quick acting but short lasting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2363.873,
+      "end": 2366.263,
+      "label": "It is. It's great. Is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2366.263,
+      "end": 2368.653,
+      "label": "Keep sucking because, I'm not lying to you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2368.653,
+      "end": 2371.003,
+      "label": "it will get a wee bit sore when we move you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2375.173,
+      "end": 2378.783,
+      "label": "Now John and Michael immobilise Scott's knee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2378.783,
+      "end": 2383.143,
+      "label": "Right, Scott, listen, we're sucking the air out of this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2383.143,
+      "end": 2387.503,
+      "label": "Oh, that's crushed down on my leg. Feel it? Yeah. That's fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2389.423,
+      "end": 2393.223,
+      "label": "I'm a mountain biker. I can feel it. Is it supporting your leg?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2393.223,
+      "end": 2394.903,
+      "label": "A little bit, yeah. I can feel it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2396.313,
+      "end": 2398.703,
+      "label": "Even with his knee held firmly in place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2398.703,
+      "end": 2401.753,
+      "label": "getting him onto the stretcher is still a painful process.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2401.753,
+      "end": 2406.623,
+      "label": "Get your head up, too, son. I'm trying. Sorry. Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2406.623,
+      "end": 2409.393,
+      "label": "That's you. Well done. No, we're no' in, Michael.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2411.973,
+      "end": 2415.673,
+      "label": "It's barely a mile to the hospital. A short ride for more help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2419.983,
+      "end": 2421.863,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2421.863,
+      "end": 2426.593,
+      "label": "That'll probably be my mum again. Is that your mother?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2426.593,
+      "end": 2428.093,
+      "label": "It's in the pocket, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2428.093,
+      "end": 2429.133,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2430.863,
+      "end": 2434.193,
+      "label": "It's Scott's mum again. This time, John answers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2435.883,
+      "end": 2441.273,
+      "label": "He's fine. He's got a probable dislocation to his right knee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2441.273,
+      "end": 2446.003,
+      "label": "But we've got him on the laughing gas. Nae bother.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2446.003,
+      "end": 2448.963,
+      "label": "Bye. Right, OK, that's fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2452.103,
+      "end": 2455.573,
+      "label": "At Dumfries and Galloway Royal Infirmary, John and Michael",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2455.573,
+      "end": 2457.823,
+      "label": "hand Scott over to the A&E medics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2458.993,
+      "end": 2461.053,
+      "label": "Oh, yeah, my knee, it's like...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2461.053,
+      "end": 2463.023,
+      "label": "Keep sucking the gas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2465.363,
+      "end": 2467.333,
+      "label": "One, two, three.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2467.333,
+      "end": 2469.633,
+      "label": "He put his foot down a hole, fell to the ground",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2469.633,
+      "end": 2472.773,
+      "label": "and realised that his knee shouldn't be pointing the way it was.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2472.773,
+      "end": 2474.363,
+      "label": "So the patella is dislocated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2474.363,
+      "end": 2477.133,
+      "label": "He's got movement, feeling and pulse below.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2477.133,
+      "end": 2479.333,
+      "label": "I started him on Entonox...to good effect?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2479.333,
+      "end": 2482.293,
+      "label": "Took the pain from an eight to a, what, two?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2482.293,
+      "end": 2485.663,
+      "label": "Yeah, about a two. Yeah. Wiggle the toes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2485.663,
+      "end": 2489.883,
+      "label": "But just when they're about to check Scott's knee - result.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2489.883,
+      "end": 2492.323,
+      "label": "You'll never guess.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2492.323,
+      "end": 2494.053,
+      "label": "It's back in. Is that back in? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2494.053,
+      "end": 2497.243,
+      "label": "Oh, that looks normal. That's good then, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2497.243,
+      "end": 2500.433,
+      "label": "Which side was sitting at? It was on the right, was it not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2500.433,
+      "end": 2501.793,
+      "label": "It was over here, Scott, was it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2501.793,
+      "end": 2505.023,
+      "label": "Up over here cos I can remember laughing at it, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2506.763,
+      "end": 2509.663,
+      "label": "When we took him to hospital and we were transferring him",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2509.663,
+      "end": 2512.763,
+      "label": "from our bed to the hospital bed, his knee popped back in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2523.733,
+      "end": 2527.663,
+      "label": "A week later and Scott reflects on his bizarre accident.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2528.703,
+      "end": 2532.823,
+      "label": "I remember just dropping my jumper off the bench",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2532.823,
+      "end": 2535.963,
+      "label": "and stepping down to get it and I put my foot in a hole",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2535.963,
+      "end": 2538.358,
+      "label": "and just fell and my knee popped out, basically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2538.358,
+      "end": 2541.028,
+      "label": "Argh-ha-ha! Look away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2541.028,
+      "end": 2543.378,
+      "label": "I was gutted. I'd rather have fell off my bike",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2543.378,
+      "end": 2545.858,
+      "label": "and done it, if I'm honest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2545.858,
+      "end": 2548.298,
+      "label": "It's a bit pathetic, falling off a bench!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2555.378,
+      "end": 2558.798,
+      "label": "It's been all go for the emergency services in rural Britain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2562.598,
+      "end": 2566.808,
+      "label": "Buddy was chasing the waves just a few days after her accident.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2566.808,
+      "end": 2569.528,
+      "label": "And she had a fantastic holiday, surfing in Bali.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.638,
+      "end": 2576.708,
+      "label": "Scott's leg brace and crutches",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2576.708,
+      "end": 2579.708,
+      "label": "meant he was off his bike for the rest of the summer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2579.708,
+      "end": 2581.818,
+      "label": "Not such a laughing matter after all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2585.708,
+      "end": 2589.218,
+      "label": "And stuck-in-the-mud Tom was fine after his ordeal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2589.218,
+      "end": 2590.718,
+      "label": "But one thing's for sure -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2590.718,
+      "end": 2593.718,
+      "label": "he won't be metal detecting on that beach any time soon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2596.908,
+      "end": 2599.998,
+      "label": "Quiet in the countryside? You've got to be kidding!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2632.958,
+      "end": 2637.318,
+      "label": "Mum, Mum, Mum, Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2637.318,
+      "end": 2639.518,
+      "label": "Mum! Mum!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2639.518,
+      "end": 2641.768,
+      "label": "Dad, Dad!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2642.988,
+      "end": 2644.118,
+      "label": "THEY SING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2645.568,
+      "end": 2646.788,
+      "label": "Goodness Gracious Me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2646.788,
+      "end": 2649.788,
+      "label": "Part of the Big Bumper Bank Holiday Comedy 50th Birthday Weekend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2652.308,
+      "end": 2653.068,
+      "label": "A very warm welcome to Earlier,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2653.158,
+      "end": 2656.628,
+      "label": "Let's take a look at the history of BBC TWO - its people...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2659.308,
+      "end": 2660.198,
+      "label": "Goodbye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2660.198,
+      "end": 2661.558,
+      "label": "..its programmes...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2661.558,
+      "end": 2662.958,
+      "label": "A very warm welcome to Earlier,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2662.958,
+      "end": 2664.088,
+      "label": "with me, Jools Holland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2664.088,
+      "end": 2665.068,
+      "label": "Ooh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2665.068,
+      "end": 2667.598,
+      "label": "..its ideas... ..the government right about everything?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2667.598,
+      "end": 2669.758,
+      "label": "..and if this isn't a strictly accurate history...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2669.758,
+      "end": 2671.258,
+      "label": "It's a hob. All right, calm down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2671.258,
+      "end": 2675.238,
+      "label": "..then I'm not a strictly accurate Simon Schama.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2675.238,
+      "end": 2677.068,
+      "label": "'Harry And Paul's Story Of The 2s - part of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2677.068,
+      "end": 2679.978,
+      "label": "'the Big Bumper Bank Holiday Comedy 50th Birthday Weekend.'",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "6016517319549760297"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/6016517319549760297.vtt",
+    "converted_at": "2026-01-28T11:46:05.623165+00:00Z"
+  }
+}

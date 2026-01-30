@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0C6TSfqie_Y_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0C6TSfqie_Y-8-rgb_front.mp4",
+  "duration_sec": 21.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.27,
+      "end": 21.37,
+      "label": "Okay, so we just saved our game because the hardest part of the level is actually the very first part and it's one of the six gang members that we have to take out and his walking toward us here and what we want to do is literally just push him over the rail as he walks pass.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Okay, so we just saved our game because the hardest part of the level is actually the very first part and it's one of the six gang members that we have to take out and his walking toward us here and what we want to do is literally just push him over the rail as he walks pass.",
+  "metadata": {
+    "video_id": "0C6TSfqie_Y",
+    "sentence_id": "0C6TSfqie_Y_1",
+    "video_name": "0C6TSfqie_Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.780475+00:00Z"
+  }
+}

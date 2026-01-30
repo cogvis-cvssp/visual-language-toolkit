@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1TB2EBT2WQI_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1TB2EBT2WQI-5-rgb_front.mp4",
+  "duration_sec": 114.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 112.64,
+      "end": 114.54,
+      "label": "Just like that now.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just like that now.",
+  "metadata": {
+    "video_id": "1TB2EBT2WQI",
+    "sentence_id": "1TB2EBT2WQI_10",
+    "video_name": "1TB2EBT2WQI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.136561+00:00Z"
+  }
+}

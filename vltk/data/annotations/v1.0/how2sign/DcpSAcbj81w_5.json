@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DcpSAcbj81w_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DcpSAcbj81w-5-rgb_front.mp4",
+  "duration_sec": 46.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.32,
+      "end": 46.66,
+      "label": "You know as far as training goes in the beginning we start with a five to six foot leash.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You know as far as training goes in the beginning we start with a five to six foot leash.",
+  "metadata": {
+    "video_id": "DcpSAcbj81w",
+    "sentence_id": "DcpSAcbj81w_5",
+    "video_name": "DcpSAcbj81w-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.828961+00:00Z"
+  }
+}

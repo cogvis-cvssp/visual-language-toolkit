@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VnCxTC1H0Wc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VnCxTC1H0Wc.mp4",
+  "glosses": [
+    "bower"
+  ],
+  "metadata": {
+    "word": "bower",
+    "entry_word": "bower",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VnCxTC1H0Wc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bower"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.422067+00:00Z"
+  }
+}

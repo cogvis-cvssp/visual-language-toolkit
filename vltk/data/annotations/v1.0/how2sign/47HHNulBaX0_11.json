@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "47HHNulBaX0_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/47HHNulBaX0-5-rgb_front.mp4",
+  "duration_sec": 64.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.46,
+      "end": 64.83,
+      "label": "A chord with a one flat three and flat five, was called diminished.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A chord with a one flat three and flat five, was called diminished.",
+  "metadata": {
+    "video_id": "47HHNulBaX0",
+    "sentence_id": "47HHNulBaX0_11",
+    "video_name": "47HHNulBaX0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.878718+00:00Z"
+  }
+}

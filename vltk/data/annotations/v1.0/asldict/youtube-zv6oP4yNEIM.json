@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zv6oP4yNEIM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zv6oP4yNEIM.mp4",
+  "glosses": [
+    "sudden hearing loss"
+  ],
+  "metadata": {
+    "word": "sudden hearing loss",
+    "entry_word": "sudden hearing loss",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zv6oP4yNEIM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sudden-hearing-loss"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.939878+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-Its%20time%20for%20your%20bath",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Its%20time%20for%20your%20bath.mp4",
+  "glosses": [
+    "its time for your bath"
+  ],
+  "metadata": {
+    "word": "its time for your bath",
+    "entry_word": "Its time for your bath",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/Its%20time%20for%20your%20bath.mp4",
+    "word_page_link": "https://www.signasl.org/sign/its-time-for-your-bath"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.092784+00:00Z"
+  }
+}

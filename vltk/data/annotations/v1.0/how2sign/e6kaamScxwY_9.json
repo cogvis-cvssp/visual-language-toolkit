@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e6kaamScxwY_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e6kaamScxwY-8-rgb_front.mp4",
+  "duration_sec": 90.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.14,
+      "end": 90.34,
+      "label": "So that's also something you might want to keep in mind, just to have a uniform image that is copied, and then just have them decorate it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that's also something you might want to keep in mind, just to have a uniform image that is copied, and then just have them decorate it.",
+  "metadata": {
+    "video_id": "e6kaamScxwY",
+    "sentence_id": "e6kaamScxwY_9",
+    "video_name": "e6kaamScxwY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.342253+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392283460.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392283460.sd.mp4?s=da586d19acdd2b450d8b79f8d73ba15a75caceef&profile_id=164",
+  "glosses": [
+    "mandela nelson"
+  ],
+  "metadata": {
+    "word": "mandela nelson",
+    "entry_word": "Mandela Nelson",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392283460.sd.mp4?s=da586d19acdd2b450d8b79f8d73ba15a75caceef&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/mandela-nelson"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.169431+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-1430",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1430.mp4",
+  "glosses": [
+    "substrate"
+  ],
+  "metadata": {
+    "word": "substrate",
+    "entry_word": "Substrate",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/1430.mp4",
+    "word_page_link": "https://www.signasl.org/sign/substrate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.919492+00:00Z"
+  }
+}

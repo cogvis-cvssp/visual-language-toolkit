@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2lxxViTXhMs_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2lxxViTXhMs-5-rgb_front.mp4",
+  "duration_sec": 35.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.25,
+      "end": 35.69,
+      "label": "You may mess up a word here and there, keep going, don't stop in the middle of an audition and proclaim, \"oh I have to do it again.\"\"\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "You may mess up a word here and there, keep going, don't stop in the middle of an audition and proclaim, \"oh I have to do it again.\"\"\"",
+  "metadata": {
+    "video_id": "2lxxViTXhMs",
+    "sentence_id": "2lxxViTXhMs_2",
+    "video_name": "2lxxViTXhMs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.460719+00:00Z"
+  }
+}

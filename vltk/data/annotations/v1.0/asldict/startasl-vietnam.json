@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-vietnam",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vietnam.mp4",
+  "glosses": [
+    "Vietnam"
+  ],
+  "metadata": {
+    "word": "Vietnam",
+    "entry_word": "vietnam",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/vietnam.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vietnam"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.770645+00:00Z"
+  }
+}

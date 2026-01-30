@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "beZVrUpjpwk_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/beZVrUpjpwk-8-rgb_front.mp4",
+  "duration_sec": 78.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.57,
+      "end": 78.68,
+      "label": "If Hunter's up here and he dribbles to the middle, we want him to find the basket, turn, face the basket, get his shoulders squared up and make the shot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If Hunter's up here and he dribbles to the middle, we want him to find the basket, turn, face the basket, get his shoulders squared up and make the shot.",
+  "metadata": {
+    "video_id": "beZVrUpjpwk",
+    "sentence_id": "beZVrUpjpwk_12",
+    "video_name": "beZVrUpjpwk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.795584+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392676761.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392676761.sd.mp4?s=cb786a361232ecfc23e9968b079a5e27be8178a9&profile_id=164",
+  "glosses": [
+    "flashflood"
+  ],
+  "metadata": {
+    "word": "flashflood",
+    "entry_word": "Flash Flood",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392676761.sd.mp4?s=cb786a361232ecfc23e9968b079a5e27be8178a9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/flashflood"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.212968+00:00Z"
+  }
+}

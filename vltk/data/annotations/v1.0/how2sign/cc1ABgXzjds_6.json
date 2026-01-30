@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cc1ABgXzjds_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cc1ABgXzjds-5-rgb_front.mp4",
+  "duration_sec": 74.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.87,
+      "end": 74.1,
+      "label": "And they have a nice heavy feel to them, and are usually not too expensive.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And they have a nice heavy feel to them, and are usually not too expensive.",
+  "metadata": {
+    "video_id": "cc1ABgXzjds",
+    "sentence_id": "cc1ABgXzjds_6",
+    "video_name": "cc1ABgXzjds-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.077036+00:00Z"
+  }
+}

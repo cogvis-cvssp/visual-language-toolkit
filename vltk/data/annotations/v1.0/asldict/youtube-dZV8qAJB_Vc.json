@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-dZV8qAJB_Vc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dZV8qAJB_Vc.mp4",
+  "glosses": [
+    "crowd out push out"
+  ],
+  "metadata": {
+    "word": "crowd out push out",
+    "entry_word": "crowd out, push out",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/dZV8qAJB_Vc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/crowd-out-push-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.600297+00:00Z"
+  }
+}

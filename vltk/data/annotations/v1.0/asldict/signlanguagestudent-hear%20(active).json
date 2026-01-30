@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-hear%20(active)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hear%20(active).mp4",
+  "glosses": [
+    "hear active"
+  ],
+  "metadata": {
+    "word": "hear active",
+    "entry_word": "hear (active)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/hear%20(active).mp4",
+    "word_page_link": "https://www.signasl.org/sign/hear-active"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.843887+00:00Z"
+  }
+}

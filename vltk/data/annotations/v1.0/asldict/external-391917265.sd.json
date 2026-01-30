@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391917265.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391917265.sd.mp4?s=0e18789d7b1cd63050cbb46c4d95ded2873a1bf1&profile_id=164",
+  "glosses": [
+    "unexpressive"
+  ],
+  "metadata": {
+    "word": "unexpressive",
+    "entry_word": "Deadpan",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391917265.sd.mp4?s=0e18789d7b1cd63050cbb46c4d95ded2873a1bf1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/unexpressive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.353678+00:00Z"
+  }
+}

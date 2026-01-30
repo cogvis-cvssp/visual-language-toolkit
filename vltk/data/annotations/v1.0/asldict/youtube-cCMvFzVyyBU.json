@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cCMvFzVyyBU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cCMvFzVyyBU.mp4",
+  "glosses": [
+    "javelin"
+  ],
+  "metadata": {
+    "word": "javelin",
+    "entry_word": "javelin",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cCMvFzVyyBU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/javelin"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.129823+00:00Z"
+  }
+}

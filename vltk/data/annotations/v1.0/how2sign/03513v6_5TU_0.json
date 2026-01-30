@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "03513v6_5TU_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/03513v6_5TU-8-rgb_front.mp4",
+  "duration_sec": 6.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.57,
+      "end": 6.87,
+      "label": "Choosing a saddle can be not only a difficult decision, but one that requires a lot of time and patience in shopping.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Choosing a saddle can be not only a difficult decision, but one that requires a lot of time and patience in shopping.",
+  "metadata": {
+    "video_id": "03513v6_5TU",
+    "sentence_id": "03513v6_5TU_0",
+    "video_name": "03513v6_5TU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.594397+00:00Z"
+  }
+}

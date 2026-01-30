@@ -1,0 +1,5009 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5418615351762286234",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5418615351762286234.mp4",
+  "duration_sec": 3337.727,
+  "segments": [
+    {
+      "start": 15.008,
+      "end": 17.728,
+      "label": "This week I'm heading into the Cairngorms,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 17.728,
+      "end": 21.568,
+      "label": "one of the wildest, most impenetrable landscapes in Britain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 21.568,
+      "end": 26.118,
+      "label": "I'll be beginning here in Chapeltown, heading towards Newtonmore.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 26.118,
+      "end": 30.618,
+      "label": "My route will explore the western edge of the Cairngorms National Park.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 30.618,
+      "end": 33.658,
+      "label": "From Chapeltown, I'll head for Abernethy Forest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 33.658,
+      "end": 36.338,
+      "label": "then take a quick break on the train to Aviemore",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.338,
+      "end": 39.378,
+      "label": "before climbing the great Cairngorm mountain itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 39.378,
+      "end": 43.598,
+      "label": "Then we descend into Newtonmore, where my Highland adventure ends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 43.598,
+      "end": 46.228,
+      "label": "Along the way, I'll be looking back at the best",
+      "tier": "subtitle"
+    },
+    {
+      "start": 46.228,
+      "end": 49.878,
+      "label": "of the BBC's rural programmes from this part of the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 49.878,
+      "end": 52.268,
+      "label": "Welcome to Country Tracks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 54.898,
+      "end": 57.658,
+      "label": "This is Britain's largest National Park,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.658,
+      "end": 60.148,
+      "label": "an area of mighty mountains,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.148,
+      "end": 64.648,
+      "label": "rolling valleys and vast swathes of pine forest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 64.648,
+      "end": 67.458,
+      "label": "Its sheer physical presence is breathtaking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 67.458,
+      "end": 72.658,
+      "label": "Not only an area of outstanding beauty, but an area rich in history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 72.658,
+      "end": 78.288,
+      "label": "This remote area has long been farming country, principally sheep and beef cattle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 78.288,
+      "end": 82.038,
+      "label": "But the area is better known for another industry - whisky distilling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 82.038,
+      "end": 87.428,
+      "label": "At the moment, I'm in the middle of the famous Glenlivet Estate, which covers 90 square miles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 87.428,
+      "end": 93.098,
+      "label": "But in the past, not all the whisky distilled in the area was legal, and smuggling was rife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 93.098,
+      "end": 95.868,
+      "label": "This landscape is perfect for hiding.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 95.868,
+      "end": 100.178,
+      "label": "What better place to conceal a profitable black market than here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 100.178,
+      "end": 104.158,
+      "label": "Back in the late 1700s, times were hard for locals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.158,
+      "end": 108.288,
+      "label": "and many farmers turned to the illegal whisky business to keep them afloat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 108.288,
+      "end": 113.298,
+      "label": "The secluded hills provided many secures sites for producing the illicit spirit,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 113.298,
+      "end": 118.368,
+      "label": "while the many tracks provided routes out of the glen for the spirit to legal market.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.368,
+      "end": 123.708,
+      "label": "I've joined whisky historian and ardent walker Ian Mitchell to find out more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.708,
+      "end": 127.978,
+      "label": "So, just how important was whisky to this area, to this landscape?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.978,
+      "end": 132.338,
+      "label": "Well, in the 18th century, whisky was absolutely essential,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.338,
+      "end": 134.298,
+      "label": "because the landscape is very beautiful,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.298,
+      "end": 136.178,
+      "label": "but it's fairly marginal land,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 136.178,
+      "end": 140.768,
+      "label": "and making a living off of farming here and paying your rent was extremely difficult.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 140.768,
+      "end": 145.038,
+      "label": "What people did here, they turned their grain, particularly their barley,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 145.038,
+      "end": 147.518,
+      "label": "into illegal whisky production.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 147.518,
+      "end": 152.398,
+      "label": "It's been estimated, for example, that by doing that, you could get five to ten times",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.398,
+      "end": 159.008,
+      "label": "the revenue in income from making whisky than from using the grain for food purposes. Why was it illegal?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 159.008,
+      "end": 162.568,
+      "label": "Well, the actual manufacture of whisky wasn't illegal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 162.568,
+      "end": 166.738,
+      "label": "What was illegal was not paying the tax of seven shillings a gallon on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.738,
+      "end": 170.768,
+      "label": "The established whisky manufacturers in the Lowlands, they paid the tax,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.768,
+      "end": 174.378,
+      "label": "but people here avoided paying the tax, therefore the whisky was cheaper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 174.378,
+      "end": 176.768,
+      "label": "Why did the authorities not clamp down on it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.768,
+      "end": 181.088,
+      "label": "Well, there were various reasons. First of all, the landlords who owned this area",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.088,
+      "end": 183.428,
+      "label": "connived at the production of the whisky,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 183.428,
+      "end": 188.728,
+      "label": "because it meant their tenants had money to pay their rents. So, they had a vested interest in the trade.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 188.728,
+      "end": 192.898,
+      "label": "Secondly, this was three or four days' walk away from Aberdeen,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 192.898,
+      "end": 195.428,
+      "label": "where the centres of power and government were,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 195.428,
+      "end": 200.118,
+      "label": "so the remoteness of the area meant it was very difficult to stamp out the illegal trade.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 200.118,
+      "end": 204.478,
+      "label": "And if you think of a distillery today, it's a vast, great building in most cases.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 204.478,
+      "end": 206.908,
+      "label": "Was that the case back then? No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 206.908,
+      "end": 209.908,
+      "label": "Most of these stills - they were called sma' stills -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.908,
+      "end": 213.188,
+      "label": "were the kind of thing that you could have had in your kitchen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.188,
+      "end": 218.908,
+      "label": "They were small scale, very portable, which helped concealment, and could be operated by one person.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.908,
+      "end": 223.508,
+      "label": "These trails that we're on now, these are old whisky-smuggling routes, is that right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.508,
+      "end": 227.208,
+      "label": "Yes. Tell me a bit about this one. Glenlivet, in the 18th century,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 227.208,
+      "end": 231.008,
+      "label": "had about 200 illegal stills. They had probably about 200 tenants.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 231.008,
+      "end": 233.678,
+      "label": "So just about every tenant had an illegal still!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 233.678,
+      "end": 238.128,
+      "label": "Of course, they produced far more whisky than they could consume locally,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.128,
+      "end": 242.628,
+      "label": "so they tended to take it down to the Lowlands in pony convoys,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 242.628,
+      "end": 244.368,
+      "label": "which went for two or three days,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.368,
+      "end": 248.588,
+      "label": "or rather, usually went at night, because it was dark and concealment was easier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 248.588,
+      "end": 251.488,
+      "label": "They went from Glenlivet here, over the Ladder Hills,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 251.488,
+      "end": 254.768,
+      "label": "they went up past Ladderfoot, over the hill,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.768,
+      "end": 256.598,
+      "label": "dropped down into Donside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.598,
+      "end": 261.008,
+      "label": "On Donside, they headed south and eventually came out at the towns in the Lowlands,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.008,
+      "end": 265.978,
+      "label": "where they had agents who took the whisky off them and sold it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 265.978,
+      "end": 269.298,
+      "label": "There was a very famous exciseman called Malcolm Gillespie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 269.298,
+      "end": 272.438,
+      "label": "He was the king of the gougers, the king of the excisemen,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.438,
+      "end": 274.878,
+      "label": "and he devoted his life to stamping out the trade",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.878,
+      "end": 277.408,
+      "label": "and nearly lost his life on many occasions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 277.408,
+      "end": 279.898,
+      "label": "And whisky is still produced here today?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 279.898,
+      "end": 284.298,
+      "label": "There are 30 or 40 distilleries on Speyside. There's one at Chapeltown down there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 284.298,
+      "end": 290.538,
+      "label": "They produce but the contribution in terms of numbers employed to the local economy is quite small.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 290.538,
+      "end": 296.158,
+      "label": "Of course, it's big business, but I doubt many houses around here have an illicit still in the barn today,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.158,
+      "end": 298.738,
+      "label": "that they would have had 150 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 298.738,
+      "end": 302.208,
+      "label": "And if you look around, you can almost feel that history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 302.208,
+      "end": 306.328,
+      "label": "You can imagine all those illegal distilleries around the valleys and hills.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.328,
+      "end": 309.378,
+      "label": "You can imagine it, but 200 years ago, if you'd stood here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 309.378,
+      "end": 312.898,
+      "label": "you could have probably taken a deep sniff and you'd have smelt it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 312.898,
+      "end": 318.898,
+      "label": "This tiny village of Chapeltown and the surrounding Braes of Glenlivet was a hub of smuggling activity,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 318.898,
+      "end": 324.148,
+      "label": "and it's not surprising that the strong arm of the law, and even Malcolm Gillespie,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.148,
+      "end": 326.628,
+      "label": "struggled to reach into such extreme landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 326.628,
+      "end": 330.148,
+      "label": "Today, you're more likely to bump into wildlife than smugglers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 330.148,
+      "end": 333.938,
+      "label": "The Cairngorm National Park is famous for its rich flora and fauna.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 333.938,
+      "end": 337.878,
+      "label": "In fact, it's one of the few places in the world you stand a fair chance",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.878,
+      "end": 343.228,
+      "label": "of hearing the mysterious call of the Highland capercaillie, or even of spotting a nesting osprey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.928,
+      "end": 357.328,
+      "label": "I'm travelling west from this sparse Highland terrain down to Abernethy Forest and the stunning Loch Garten.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 357.328,
+      "end": 362.018,
+      "label": "The Caledonian forest is one of the last primeval forests in the British Isles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 362.018,
+      "end": 365.298,
+      "label": "More than 20 years ago, the late Magnus Magnusson,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.298,
+      "end": 370.548,
+      "label": "chairman of the RSPB at that time, travelled here and shared his love of the Highlands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.548,
+      "end": 375.898,
+      "label": "Abernethy Forest covers more than 30 square miles of native pine forest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 375.898,
+      "end": 381.148,
+      "label": "moorland and mountain on Speyside, not far from Aviemore.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 381.148,
+      "end": 384.098,
+      "label": "Nearly all of this great forest has disappeared now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.098,
+      "end": 388.218,
+      "label": "Like the first Viking farmers in Iceland 1,000 years ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.218,
+      "end": 392.488,
+      "label": "the first Neolithic farmers in Scotland, 5,000 years ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 392.488,
+      "end": 395.818,
+      "label": "felled and burned trees to make room for agriculture",
+      "tier": "subtitle"
+    },
+    {
+      "start": 395.818,
+      "end": 400.038,
+      "label": "and allow their livestock to graze freely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.038,
+      "end": 402.428,
+      "label": "It was the start of a long process of reducing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.428,
+      "end": 406.178,
+      "label": "the natural woodland cover of the land that has gone on to this day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.178,
+      "end": 408.568,
+      "label": "and always in the name of progress.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.568,
+      "end": 410.348,
+      "label": "Or profit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 410.348,
+      "end": 414.098,
+      "label": "When news came that Abernethy Forest was coming on the market,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 414.098,
+      "end": 416.768,
+      "label": "the RSPB didn't hesitate in deciding to buy it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 416.768,
+      "end": 419.908,
+      "label": "Never mind that it was going to cost nearly �2 million,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.908,
+      "end": 422.068,
+      "label": "the RSPB decided to buy it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 422.068,
+      "end": 425.868,
+      "label": "because it was too important NOT to buy it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.868,
+      "end": 429.658,
+      "label": "Only then did we start to worry about how to pay for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 429.658,
+      "end": 435.378,
+      "label": "We were given generous grants of �0.5 million each from the National Heritage Memorial Fund",
+      "tier": "subtitle"
+    },
+    {
+      "start": 435.378,
+      "end": 437.868,
+      "label": "and the Nature Conservancy Council.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 437.868,
+      "end": 441.938,
+      "label": "That made �1 million. For the other �800,000,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 441.938,
+      "end": 446.488,
+      "label": "we went to our members with a special fundraising appeal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 446.488,
+      "end": 451.268,
+      "label": "That was when the members of the RSPB really showed their mettle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 451.268,
+      "end": 455.678,
+      "label": "really showed that they were prepared to put their money where their mouths were.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 455.678,
+      "end": 460.828,
+      "label": "In less than three months, the members triumphantly reached the target, and much, much more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 460.828,
+      "end": 466.178,
+      "label": "It made me very, very proud to be president of such an organisation, I can tell you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 466.178,
+      "end": 469.738,
+      "label": "Roy Dennis is regional officer for the Highlands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 469.738,
+      "end": 475.038,
+      "label": "I asked him what he thought was so important about the purchase of the Abernethy Estate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 475.038,
+      "end": 478.828,
+      "label": "It's because it's the old Caledonian forest, you know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 478.828,
+      "end": 481.408,
+      "label": "The old native pine forest of Scotland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 481.408,
+      "end": 483.328,
+      "label": "one of the finest woods in Britain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 483.328,
+      "end": 484.828,
+      "label": "But it's still under threat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.828,
+      "end": 491.908,
+      "label": "I just looked back over 25 years when I first came to this forest of Abernethy, and in that time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 491.908,
+      "end": 495.048,
+      "label": "looking from the top of the hill over all the woodlands,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 495.048,
+      "end": 500.488,
+      "label": "over half have been turned into plantations, in 25 years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 500.488,
+      "end": 505.078,
+      "label": "so this is really the first opportunity to turn it back, to restore the old forest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 505.078,
+      "end": 507.148,
+      "label": "So it's a major rescue job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.148,
+      "end": 512.348,
+      "label": "What about the specifically birdie aspects from the RSPB point of view?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.348,
+      "end": 516.848,
+      "label": "Oh, five-star birds here. The major one is Scottish crossbill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.848,
+      "end": 521.818,
+      "label": "It's the only bird that occurs in Britain and nowhere else in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 521.818,
+      "end": 524.908,
+      "label": "Crested tit. It's a small bird, the size of the blue tit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 524.908,
+      "end": 530.068,
+      "label": "Then the third one which is special is the massive, great capercaillie,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.068,
+      "end": 535.648,
+      "label": "like a huge turkey, which struts around on the forest floor, feeding on blaeberries",
+      "tier": "subtitle"
+    },
+    {
+      "start": 535.648,
+      "end": 539.628,
+      "label": "and then in winter time, in the tops of the trees eating the pine needles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 539.628,
+      "end": 546.658,
+      "label": "But the future is really what it's all about, because this forest has shrunk down to about 4,000 acres,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 546.658,
+      "end": 550.078,
+      "label": "and it originally used to be about 12,000 acres,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 550.078,
+      "end": 557.068,
+      "label": "so really our major work for the long term is to extend the wood into the tops of the mountains,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 557.068,
+      "end": 560.858,
+      "label": "so that you have a natural tree line at about 2,000ft",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.858,
+      "end": 567.098,
+      "label": "giving way to the scrub birch and willow, and then finally out onto the high mountains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 567.098,
+      "end": 571.408,
+      "label": "Then you'd have the whole array of birds from the low ground to the high ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 571.408,
+      "end": 575.538,
+      "label": "Another great plus for this new Abernethy reserve",
+      "tier": "subtitle"
+    },
+    {
+      "start": 575.538,
+      "end": 579.658,
+      "label": "is that it links up with two other adjacent RSPB reserves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 579.658,
+      "end": 583.458,
+      "label": "On the one side, we have the mountainous area of Upper Glen Avon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 583.458,
+      "end": 590.018,
+      "label": "It's also practically next door to one of our most celebrated sights - Loch Garten here on Speyside,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 590.018,
+      "end": 595.268,
+      "label": "which over the years has become synonymous with one of Scotland's most splendid birds -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.268,
+      "end": 597.428,
+      "label": "the fish-hunting osprey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 597.428,
+      "end": 600.988,
+      "label": "Today, there are something like 50 breeding pairs of ospreys",
+      "tier": "subtitle"
+    },
+    {
+      "start": 600.988,
+      "end": 603.988,
+      "label": "in Scotland, but 30 years ago, there was none.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.988,
+      "end": 610.318,
+      "label": "The osprey had long been gone from the shores, never, it seemed, to return. But return it did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.318,
+      "end": 615.148,
+      "label": "For 29 years now the RSPB has kept a round-the-clock vigil over the nesting site",
+      "tier": "subtitle"
+    },
+    {
+      "start": 615.148,
+      "end": 618.288,
+      "label": "during the breeding season from a forward hide.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 618.288,
+      "end": 624.708,
+      "label": "Meanwhile, well over a million visitors have come to watch and listen from a public viewing hide.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.708,
+      "end": 628.968,
+      "label": "They've seen 51 young reared in this nest alone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.968,
+      "end": 630.708,
+      "label": "And this year was extra special -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 630.708,
+      "end": 634.738,
+      "label": "no fewer than three youngsters hatched and successfully reared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 634.738,
+      "end": 638.538,
+      "label": "'The Operation Osprey warden here at Loch Garten is Hugh Thurgate.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 638.538,
+      "end": 641.908,
+      "label": "We had three eggs laid at the end of April, beginning of May,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 641.908,
+      "end": 645.238,
+      "label": "all of which hatched, which in itself is a good thing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 645.238,
+      "end": 647.958,
+      "label": "and it's not normal for the pair here to do that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.958,
+      "end": 651.898,
+      "label": "They've been laying three eggs but only two have been hatching recently,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 651.898,
+      "end": 654.328,
+      "label": "but this pair got it right. All three hatched.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.328,
+      "end": 656.578,
+      "label": "We have three healthy chicks in the nest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 656.578,
+      "end": 660.188,
+      "label": "Is the osprey more or less secure in Scotland now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.188,
+      "end": 661.828,
+      "label": "They're very well established.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 661.828,
+      "end": 665.488,
+      "label": "It took a long time for the population to get off the ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 665.488,
+      "end": 669.188,
+      "label": "You're talking 50 pairs, and of those 50, perhaps only 40 breed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 669.188,
+      "end": 674.348,
+      "label": "And of the 40 that breed, maybe six or seven have their nest robbed by egg-collectors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 674.348,
+      "end": 679.078,
+      "label": "You're only talking about a population of 30 pairs, so they're still vulnerable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 679.078,
+      "end": 684.888,
+      "label": "Loch Garten is now as well established on the environmental map of Scotland as the osprey itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 684.888,
+      "end": 689.858,
+      "label": "Abernethy Forest is brand new, and there's a lot of work to be done here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.858,
+      "end": 694.218,
+      "label": "I'm sure it's going to come back. I'm sure it's going to work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 694.218,
+      "end": 698.348,
+      "label": "What's marvellous is that people can come and see it, both locals and visitors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 698.348,
+      "end": 700.358,
+      "label": "to hike through these tracks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.358,
+      "end": 704.068,
+      "label": "We don't want to make it all regulated and, you know, \"Walk this way.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.068,
+      "end": 709.268,
+      "label": "We want people to explore and feel that they're walking into the wilderness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.268,
+      "end": 711.708,
+      "label": "because it is such a very special place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 724.548,
+      "end": 728.678,
+      "label": "It seemed the forest was on the verge of something big back in the '80s,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.678,
+      "end": 733.878,
+      "label": "and I'm fascinated to find out about the RSPB's developments today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 737.068,
+      "end": 740.488,
+      "label": "My second companion on this journey is Desmond Dugan,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.488,
+      "end": 744.098,
+      "label": "one of the rangers here in the reserve, and his loyal friend Cara.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.098,
+      "end": 749.628,
+      "label": "They're leading me to one of the very spots where Magnus stood over 20 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 749.628,
+      "end": 752.908,
+      "label": "So, where do you think they were?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 752.908,
+      "end": 756.988,
+      "label": "Well, I've been looking at that DVD that you kindly sent up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 756.988,
+      "end": 760.548,
+      "label": "I think it was on this knoll here. It was a very different place then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 760.548,
+      "end": 763.318,
+      "label": "Obviously, 20 years since that film was made. 21 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 763.318,
+      "end": 767.068,
+      "label": "It's a totally different landscape now. It certainly is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 767.068,
+      "end": 770.348,
+      "label": "There have been some quite dramatic changes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 770.348,
+      "end": 774.468,
+      "label": "We now have a massive 4,200 species of animals and plants that live here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 774.468,
+      "end": 775.738,
+      "label": "So has that gone up since...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 775.738,
+      "end": 779.488,
+      "label": "Well, our own knowledge and various specialists visiting the site -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 779.488,
+      "end": 781.738,
+      "label": "have added all these taxa over the years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 781.738,
+      "end": 785.908,
+      "label": "so it's one of the most diverse, bio-diverse landscapes in the UK now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 785.908,
+      "end": 789.888,
+      "label": "And looking around, I didn't see any trees in that old film. That's right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.888,
+      "end": 795.188,
+      "label": "And I was quite gobsmacked when I actually looked at that video, because this was an open landscape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 795.188,
+      "end": 800.158,
+      "label": "an open moorland landscape, with virtually no seedlings visible at all,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 800.158,
+      "end": 805.688,
+      "label": "and now we have a new woodland, new pine trees, 15, 20 years old, and this is the forest of the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.688,
+      "end": 809.678,
+      "label": "And has the sort of land management changed over that time as well?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 809.678,
+      "end": 811.878,
+      "label": "In the last 21 years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.878,
+      "end": 815.108,
+      "label": "we've followed a definite vision of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.108,
+      "end": 817.688,
+      "label": "maintaining correct grazing pressure,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 817.688,
+      "end": 822.518,
+      "label": "controlling wild fire, to allow the forest to recover. Nature is very, very resilient.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 822.518,
+      "end": 827.858,
+      "label": "Nature will recover if you just give it time and be patient with it, and you can see, just in 21 years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.858,
+      "end": 832.738,
+      "label": "which is a small drop in the ocean, a flash in the pan, really, we have all this woodland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 832.738,
+      "end": 836.628,
+      "label": "We've now got in the region of 500 to 600 hectares of new woodland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 836.628,
+      "end": 840.328,
+      "label": "in the last 21 years, and that's a real good investment for the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 840.328,
+      "end": 844.828,
+      "label": "So, in 20 years' time, when we're both replaced by younger versions of ourselves,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 844.828,
+      "end": 848.388,
+      "label": "what will they see if they're standing here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 848.388,
+      "end": 852.098,
+      "label": "The trees, hopefully, will be three or four times the height,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 852.098,
+      "end": 855.048,
+      "label": "but you can see, this ancient, semi-natural woodland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 855.048,
+      "end": 859.638,
+      "label": "some of these trees are between 300 and 400 years old and they're a real link to the past.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.638,
+      "end": 864.708,
+      "label": "We think about national monuments being Edinburgh Castle or some other historic monuments.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 864.708,
+      "end": 868.738,
+      "label": "This is a living historic monument and it'll be here, we hope, for generations to come.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 868.738,
+      "end": 873.988,
+      "label": "This nature reserve now covers 32,000 acres of mountain ranges, moorland, forest and lochs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 873.988,
+      "end": 880.688,
+      "label": "I couldn't resist a visit to the osprey centre to catch up on those amazing birds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 880.688,
+      "end": 883.778,
+      "label": "Richard... Hello, Ben. How are you doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 883.778,
+      "end": 886.918,
+      "label": "'Richard Thaxton, the centre manager and osprey enthusiast,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 886.918,
+      "end": 889.918,
+      "label": "'is more than happy to show off his feathery friends.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 889.918,
+      "end": 894.938,
+      "label": "So where is the osprey? There's the nest, just there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 894.938,
+      "end": 899.628,
+      "label": "There's a ladder up against the nest. Why is there a ladder there? We had a few issues",
+      "tier": "subtitle"
+    },
+    {
+      "start": 899.628,
+      "end": 902.108,
+      "label": "about three weeks ago when the male came back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 902.108,
+      "end": 905.348,
+      "label": "with fishing line attached to the fish that he'd brought in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 905.348,
+      "end": 909.518,
+      "label": "The fish had a fishing line on it? Yes, and they both had line attached to them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 909.518,
+      "end": 912.988,
+      "label": "and there was line in the nest, so we had to go up to get it out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 912.988,
+      "end": 919.638,
+      "label": "We left the ladder there because they don't mind - so we've left it there for the time being.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 919.638,
+      "end": 925.408,
+      "label": "I can see about two little heads bobbing up and down. There's three. Three chicks. That's fantastic news.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.408,
+      "end": 929.528,
+      "label": "Of course, 20 years or so ago, there were 50 or so breeding pairs?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 929.528,
+      "end": 931.688,
+      "label": "53, yeah. 53.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 931.688,
+      "end": 933.378,
+      "label": "There's now in excess of 200.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 933.378,
+      "end": 935.858,
+      "label": "And why do you think that has worked?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 935.858,
+      "end": 938.388,
+      "label": "Is it the work that you guys have all done here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 938.388,
+      "end": 942.468,
+      "label": "In part, yeah. Raising the profile of the birds - everybody knows the osprey,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 942.468,
+      "end": 947.108,
+      "label": "it's a household name, people take them to their hearts - with a lot of hard work,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.108,
+      "end": 950.388,
+      "label": "and the pairs have increased and we now have about 210 pairs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 950.388,
+      "end": 952.778,
+      "label": "So it's been a great success.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 952.778,
+      "end": 956.438,
+      "label": "So the big question I have is, where are Mum and Dad now then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 956.438,
+      "end": 960.188,
+      "label": "He was in a moment ago. About ten minutes ago, he came in with a fish,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 960.188,
+      "end": 963.938,
+      "label": "and his job is to do just that, just dump it in the nest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.938,
+      "end": 968.348,
+      "label": "The female would normally rip up the fish and give it to the chicks but she's absent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.348,
+      "end": 971.958,
+      "label": "She's probably gone off to fly around, maybe catch her own fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 971.958,
+      "end": 977.808,
+      "label": "The other thing that I can see is what looks like a CCTV camera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 977.808,
+      "end": 980.298,
+      "label": "Yeah, that's right. In the tree opposite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.298,
+      "end": 987.138,
+      "label": "We installed that some years ago now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.138,
+      "end": 991.028,
+      "label": "so people all over the world are watching the Loch Garten ospreys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 991.028,
+      "end": 994.828,
+      "label": "So people all around the world are watching live? Live streaming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.828,
+      "end": 997.968,
+      "label": "And it's almost like a natural soap opera, I imagine?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.968,
+      "end": 1002.798,
+      "label": "Indeed. We've had just about every storyline you care to mention over the years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.798,
+      "end": 1008.238,
+      "label": "from infidelity and threesomes, infanticide... You name it, we've had it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1008.238,
+      "end": 1013.488,
+      "label": "So it beats EastEnders? Absolutely. I'm sure we've got a bigger viewing audience than they have.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1013.488,
+      "end": 1018.408,
+      "label": "You can see why the osprey chose to return to this fantastic location in the '50s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1018.408,
+      "end": 1021.268,
+      "label": "But the area was shaped a long time before that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1021.268,
+      "end": 1025.528,
+      "label": "Around 400 million years ago, two vast continents collided",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1025.528,
+      "end": 1030.028,
+      "label": "as sea levels subsided, creating the UK as we know it today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1030.028,
+      "end": 1035.938,
+      "label": "It was during that enormous collision that this impressive mountain range was born.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1035.938,
+      "end": 1040.248,
+      "label": "And of course, in the geological world, things are always in flux.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.248,
+      "end": 1043.528,
+      "label": "Charlotte Smith braved the drizzle to solve a landscape mystery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.498,
+      "end": 1049.298,
+      "label": "These are known as the Bear's Paw. What's a weird about them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.298,
+      "end": 1052.018,
+      "label": "is that there's no river or stream running into them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1052.018,
+      "end": 1053.608,
+      "label": "So how are they here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.108,
+      "end": 1068.558,
+      "label": "They just look like ordinary ponds, but they have a fascinating history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.558,
+      "end": 1072.078,
+      "label": "They're called kettle holes and they're here because of one thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1072.078,
+      "end": 1073.908,
+      "label": "Which is? Ice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1073.908,
+      "end": 1078.028,
+      "label": "In fact, this whole landscape looks the way it does because of the last Ice Age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.028,
+      "end": 1081.688,
+      "label": "Now that ended about 20,000 years ago, but back then,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1081.688,
+      "end": 1084.498,
+      "label": "this valley would have been filled with the Spey glacier,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.498,
+      "end": 1088.108,
+      "label": "and it would have been grinding along at about 100 metres a year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.108,
+      "end": 1091.018,
+      "label": "It was Scotland's biggest and fastest glacier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.018,
+      "end": 1094.438,
+      "label": "100 metres a year is pretty nippy for a glacier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1094.438,
+      "end": 1097.298,
+      "label": "So everything that we can see is down to this glacier?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1097.298,
+      "end": 1100.768,
+      "label": "That's right. The Spey glacier, which was about a mile thick,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.768,
+      "end": 1103.488,
+      "label": "would have been grinding its way down this valley,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.488,
+      "end": 1109.388,
+      "label": "melting and refreezing at the base, plucking out bits of rock and even grinding some of it down to powder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1109.388,
+      "end": 1114.738,
+      "label": "It's given us this wonderful wide, flat-bottomed valley that we can see here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.738,
+      "end": 1117.128,
+      "label": "But how did it form holes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1117.128,
+      "end": 1120.358,
+      "label": "Well, I'm not going to tell you. But I will show you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.918,
+      "end": 1134.698,
+      "label": "Janet, to me this looks like a dog bowl. No, it's a little bit of Ice-Age Britain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.698,
+      "end": 1140.188,
+      "label": "What happened was, the glaciers melted and retreated and they dumped everything that they were carrying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.188,
+      "end": 1145.058,
+      "label": "So this landscape was covered in rocks, boulders, gravel and soggy, wet clay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1145.058,
+      "end": 1147.828,
+      "label": "That's exactly what we've got in our dog bowl.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.828,
+      "end": 1151.388,
+      "label": "Dotted around on this soggy landscape were great big blocks of ice",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.388,
+      "end": 1154.488,
+      "label": "that were left behind by the melting glacier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.488,
+      "end": 1158.698,
+      "label": "So we're just going to set our mini ice block down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.698,
+      "end": 1160.628,
+      "label": "leave it to do its work,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1160.628,
+      "end": 1164.748,
+      "label": "and in the meantime, I'll show you what else the ice got up to around here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1166.808,
+      "end": 1169.948,
+      "label": "Well, we're right down amongst the kettle holes now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1169.948,
+      "end": 1173.088,
+      "label": "But what I wanted to show you is that crag over there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1173.088,
+      "end": 1176.608,
+      "label": "Where we're walking, this would have been the path of a glacier,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1176.608,
+      "end": 1180.638,
+      "label": "and it was soft rock, so all this has been gouged out by the glacier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1180.638,
+      "end": 1186.778,
+      "label": "It's really hard rock. It stood the test of the ice, and that's why it's standing proud in the landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1186.778,
+      "end": 1189.918,
+      "label": "So if we'd have been here 20,000 years ago, what would it have been like?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1189.918,
+      "end": 1192.028,
+      "label": "A lot worse than it is today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1192.028,
+      "end": 1194.748,
+      "label": "Really? Yes, even on a day like today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1194.748,
+      "end": 1198.078,
+      "label": "It could have been anything down to about minus 80 degrees,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1198.078,
+      "end": 1203.698,
+      "label": "and there could have been 200 mile-an-hour freezing-cold winds blasting their way down the valley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1203.698,
+      "end": 1206.558,
+      "label": "Was that the case across the whole country at the time?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1206.558,
+      "end": 1211.948,
+      "label": "At the peak of the Ice Age, there were glaciers stretching from the North Pole right across Britain,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1211.948,
+      "end": 1215.748,
+      "label": "down to about the line the M4 takes today, but no further than that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1222.128,
+      "end": 1226.528,
+      "label": "Janet, why are we standing nearly to our knees in water?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1226.528,
+      "end": 1230.988,
+      "label": "It is because I wanted to show you there's more to kettle holes than just a hole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1230.988,
+      "end": 1234.168,
+      "label": "Yes. And it's this stuff - peat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1234.168,
+      "end": 1239.328,
+      "label": "It is here because, at the end of the last Ice Age, when the climate started to warm up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.328,
+      "end": 1242.138,
+      "label": "these kettle holes became real oases for vegetation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.138,
+      "end": 1247.488,
+      "label": "You get a big, thick layer of plants building up, and it starts to turn to peat at the base.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1247.488,
+      "end": 1252.028,
+      "label": "The other thing about peat is, it's really good at holding water,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1252.028,
+      "end": 1256.248,
+      "label": "it's like a sponge, and that's why it is so soggy and boggy here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1256.248,
+      "end": 1258.448,
+      "label": "That and the rain. The rain helps as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1258.448,
+      "end": 1261.828,
+      "label": "But the other thing is, peat is really good at preserving things",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1261.828,
+      "end": 1267.448,
+      "label": "and people have found the bones of woolly mammoths in peat around kettle holes like we've got here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1267.448,
+      "end": 1271.338,
+      "label": "I think before we sink, we should go and look at an own mini ice age!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.338,
+      "end": 1273.498,
+      "label": "Janet, come back! I'm stuck!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.498,
+      "end": 1275.838,
+      "label": "Whose idea was this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1275.838,
+      "end": 1277.998,
+      "label": "THEY GIGGLE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1279.408,
+      "end": 1285.218,
+      "label": "Oh, this is great, look. Basically, what's happened here is, our ice block, which was heavy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1285.218,
+      "end": 1287.558,
+      "label": "has sunk down into the soggy landscape",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1287.558,
+      "end": 1292.388,
+      "label": "and it's started to melt and it's filled up a hole with its own water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1292.388,
+      "end": 1295.018,
+      "label": "Fantastic! We got our very own kettle hole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1295.018,
+      "end": 1298.298,
+      "label": "We've made a kettle hole. Why are they called kettle holes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1298.298,
+      "end": 1302.658,
+      "label": "It because they are shaped like those old-fashioned round-bottomed kettles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.658,
+      "end": 1305.658,
+      "label": "that people used to hang on their hobs above the fire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1305.658,
+      "end": 1308.138,
+      "label": "Can you find them everywhere in Britain?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1308.138,
+      "end": 1312.968,
+      "label": "You can find them pretty much all over Britain, and they're real gems in the landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.968,
+      "end": 1316.578,
+      "label": "So you don't have to make your own in a dog bowl? No, you go out and find one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1323.798,
+      "end": 1327.688,
+      "label": "Surrounded by enticing lochs, forests, fields",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1327.688,
+      "end": 1331.438,
+      "label": "and those glacial kettle holes, I'm ploughing on with my journey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.018,
+      "end": 1339.308,
+      "label": "I've left the forest and travelled just a short distance to Broomhill Station near Nethy Bridge,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1339.308,
+      "end": 1341.328,
+      "label": "just in time for my train to Aviemore.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1348.218,
+      "end": 1352.108,
+      "label": "I'm hitching a ride to Aviemore on the Strathspey steam railway",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1352.108,
+      "end": 1354.868,
+      "label": "and I've been promised some pretty good views.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1359.188,
+      "end": 1361.668,
+      "label": "WHISTLE BLOWS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.668,
+      "end": 1364.908,
+      "label": "Broomhill to Aviemore is a ten-mile journey",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.908,
+      "end": 1369.828,
+      "label": "along parts of the original Highland railway, passing by great sweeps of the River Spey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.828,
+      "end": 1375.638,
+      "label": "This railway originally ran in the late 1800s but closed as a route in 1965.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1375.638,
+      "end": 1378.448,
+      "label": "Volunteers worked hard to reopen the line",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.448,
+      "end": 1383.048,
+      "label": "and in the late '70s, trains ran once again from Aviemore to Boat of Garten.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1383.048,
+      "end": 1387.728,
+      "label": "Then in 2002, the route I'm taking today was opened to the public.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1387.728,
+      "end": 1392.798,
+      "label": "Steaming through the Cairngorms is a very comfortable way to explore this rugged region,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.798,
+      "end": 1395.228,
+      "label": "and I'm going to make the most of this luxury,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1395.228,
+      "end": 1399.168,
+      "label": "because I'll be taking a steeper and physical route later in the programme.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1399.168,
+      "end": 1405.588,
+      "label": "But in winter, this wild landscape which surrounds Aviemore offers alternative ways of getting around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1405.588,
+      "end": 1410.228,
+      "label": "Adam Henson came to try one of the most effective - and furry - methods of mountain travel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1424.578,
+      "end": 1427.768,
+      "label": "I've travelled to the heart of Scotland, to the Cairngorms,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1427.768,
+      "end": 1431.838,
+      "label": "and now I'm surrounded by pristine wilderness and snow-capped mountains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1431.838,
+      "end": 1433.998,
+      "label": "This is a place where wolves once roamed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.998,
+      "end": 1437.558,
+      "label": "DOGS HOWL",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1443.798,
+      "end": 1449.328,
+      "label": "There are no wolves here any more, but one dog that does have a lot of similar characteristics to the wolf",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1449.328,
+      "end": 1454.058,
+      "label": "is the husky, but they're not a vicious hunter - they're man's best friend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1454.058,
+      "end": 1457.388,
+      "label": "'Alan Stewart and his family live within the Cairngorm National Park.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1457.388,
+      "end": 1461.368,
+      "label": "'They run 36 sled dogs that sleep in old whisky barrels behind the cottage",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.368,
+      "end": 1463.718,
+      "label": "'and give winter tours to the public.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1463.718,
+      "end": 1467.698,
+      "label": "The type of dogs that I have I can track all the way back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1467.698,
+      "end": 1473.088,
+      "label": "to the Klondike and that's when my sport started, back in the Gold Rush in the early 1900s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1473.088,
+      "end": 1476.138,
+      "label": "Sled dogs have been raced in competitions since 1908,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1476.138,
+      "end": 1478.718,
+      "label": "when a Scotsman Alex \"Scotty\" Allan",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1478.718,
+      "end": 1481.008,
+      "label": "started the All-Alaska Sweepstakes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1481.008,
+      "end": 1488.188,
+      "label": "The nearby Aviemore Rally in Scotland used to take place on sleds, but they haven't had snow for over ten years",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1488.188,
+      "end": 1490.998,
+      "label": "and so the sport has been developed on wheels.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1496.438,
+      "end": 1501.638,
+      "label": "The annual event takes place on a cross-country ski course, although there's little snow to start with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1501.638,
+      "end": 1505.948,
+      "label": "Between two and eight dogs will run at speeds of up to 25 miles an hour",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.948,
+      "end": 1510.448,
+      "label": "around this four-mile course that takes in Loch Morlich.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1511.668,
+      "end": 1515.798,
+      "label": "The teams of dogs arrive in adapted vans for racing every January.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.798,
+      "end": 1521.608,
+      "label": "Attracting 3,000 spectators, the event brings up to �250,000 to the local economy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1521.608,
+      "end": 1526.058,
+      "label": "Judy Wakker, of the Siberian Husky Club, is one of the event organisers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1526.058,
+      "end": 1528.638,
+      "label": "Judy, how long has this event been going for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.638,
+      "end": 1531.728,
+      "label": "This is the 24th year. It started in 1984.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.728,
+      "end": 1534.498,
+      "label": "So next year we've got our 25th anniversary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1534.498,
+      "end": 1540.828,
+      "label": "How have things moved on? The first year, 1984, there were 12 teams, and we've got nearly 200 this year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.828,
+      "end": 1545.608,
+      "label": "What's it like, looking after all these people? There's a team of us. 10 or 12 helpers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1545.608,
+      "end": 1549.258,
+      "label": "The committee runs it and then everyone has to chip in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1549.258,
+      "end": 1551.188,
+      "label": "Everybody has a job to do here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1551.188,
+      "end": 1554.138,
+      "label": "If you want to get into the sport, how do you get a dog?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1554.138,
+      "end": 1556.758,
+      "label": "If you want to race your sled dogs, or work them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1556.758,
+      "end": 1559.998,
+      "label": "go to rallies, to talk to people that have got them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1559.998,
+      "end": 1565.248,
+      "label": "Decide what you want - do you want a Siberian, Malamute or Samoyed - and then go to the breed clubs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1565.248,
+      "end": 1569.368,
+      "label": "You really need to do your homework before you take a sled dog.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1569.368,
+      "end": 1572.188,
+      "label": "They're working dogs - full of energy, full of life -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1572.188,
+      "end": 1577.668,
+      "label": "and you need to be able to give them the right home. You must be able to exercise them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1577.668,
+      "end": 1580.898,
+      "label": "The dogs are desperate to run and are straining at the leash.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.898,
+      "end": 1585.918,
+      "label": "The mushers need plenty of helpers to hang onto them, so they don't just take off down the course.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1585.918,
+      "end": 1587.938,
+      "label": "Whoo-hoo! Go on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.938,
+      "end": 1589.148,
+      "label": "Yay!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.148,
+      "end": 1592.758,
+      "label": "SHOUTS OF ENCOURAGEMENT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1602.088,
+      "end": 1605.648,
+      "label": "Tell me about the sport. What are the different rigs here called?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1605.648,
+      "end": 1608.648,
+      "label": "Obviously, in this country, we don't get much snow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1608.648,
+      "end": 1610.008,
+      "label": "in the UK, generally,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.008,
+      "end": 1612.118,
+      "label": "so we use wheeled rigs in this country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1612.118,
+      "end": 1613.618,
+      "label": "We have got the sled.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.618,
+      "end": 1619.148,
+      "label": "Because these are well-trained dogs, they do it all the time, all we've got to do is give it a tap.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1619.148,
+      "end": 1622.108,
+      "label": "That's it, she'll step in. Oh, dear, I'm not very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1622.108,
+      "end": 1625.898,
+      "label": "Good girl. Good girl. Never let go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1625.898,
+      "end": 1628.248,
+      "label": "And what happens if you let go? They just run?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.248,
+      "end": 1631.998,
+      "label": "They just run. They will go at, without the sled, at 30 mile an hour",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1631.998,
+      "end": 1634.618,
+      "label": "and the dog will disappear in the distance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1634.618,
+      "end": 1638.088,
+      "label": "So if you spill off the back, do they keep going? Yes. I'm afraid so!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1638.088,
+      "end": 1641.088,
+      "label": "Tell me the driving instructions, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1641.088,
+      "end": 1647.368,
+      "label": "\"Whoa\" for stop. When you say \"whoa\", put the brakes on and hopefully you'll come to a halt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1647.368,
+      "end": 1650.138,
+      "label": "Eventually... All right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1650.138,
+      "end": 1652.388,
+      "label": "Turn left is \"haw\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1652.388,
+      "end": 1654.028,
+      "label": "Yeah. To turn right is \"gee\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1655.438,
+      "end": 1657.778,
+      "label": "ADAM CHUCKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1657.778,
+      "end": 1659.748,
+      "label": "Good dogs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1671.748,
+      "end": 1673.898,
+      "label": "Haw... Haw.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1675.588,
+      "end": 1679.478,
+      "label": "Whoa! Whoa! Whoa!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1679.478,
+      "end": 1681.638,
+      "label": "ADAM CHUCKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1681.638,
+      "end": 1683.978,
+      "label": "That's absolutely fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1683.978,
+      "end": 1686.088,
+      "label": "That's so exhilarating.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1686.088,
+      "end": 1690.538,
+      "label": "Man's best friend going at a hell of a speed. Just wonderful fun.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1690.538,
+      "end": 1693.638,
+      "label": "The Shore family are all sled-dog devotees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1693.638,
+      "end": 1697.248,
+      "label": "With 20 dogs and two vans, it's a lot of work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1697.248,
+      "end": 1700.898,
+      "label": "When they're away from home, they bring all the dogs with them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1700.898,
+      "end": 1705.538,
+      "label": "They've got the puppies, the old dogs and the racing dogs. Here we are, pups.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1705.538,
+      "end": 1707.748,
+      "label": "Here we are, pups.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1707.748,
+      "end": 1710.888,
+      "label": "They're all being prepared for the final challenge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1712.148,
+      "end": 1714.118,
+      "label": "Three...two...one...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1714.118,
+      "end": 1719.748,
+      "label": "The snow starts to fall as Kayleigh Shore and the juniors speed around the woodland circuit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1719.748,
+      "end": 1722.608,
+      "label": "With ice on the track, the course can get treacherous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1725.978,
+      "end": 1728.038,
+      "label": "How are you feeling about Kayleigh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1728.328,
+      "end": 1731.788,
+      "label": "As long as she comes in in one piece, that's the main thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1731.788,
+      "end": 1734.088,
+      "label": "SHOUTS OF ENCOURAGEMENT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1736.008,
+      "end": 1737.418,
+      "label": "Well done, Kayleigh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1737.418,
+      "end": 1740.468,
+      "label": "Good girl. Good girl, well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1740.468,
+      "end": 1745.058,
+      "label": "Come here! Who's a good girl? Who's a good girl?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1745.058,
+      "end": 1750.638,
+      "label": "How was that, then, Kayleigh? How did you get on? Yeah, it was good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1750.638,
+      "end": 1753.078,
+      "label": "It went really fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1753.078,
+      "end": 1755.788,
+      "label": "There's a big hill towards the end.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.788,
+      "end": 1757.578,
+      "label": "I feel really tired.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1757.578,
+      "end": 1760.388,
+      "label": "What do you reckon, Grandma? Yes, I'm happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1760.388,
+      "end": 1763.898,
+      "label": "Kayleigh, you're 30 seconds faster than...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1763.898,
+      "end": 1767.368,
+      "label": "DOGS HOWL AND YELP",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1767.368,
+      "end": 1771.078,
+      "label": "Soon Kayleigh's mum, Carrie, is on the adult start line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1771.078,
+      "end": 1775.288,
+      "label": "How many dogs are you running? Four, I've dropped two today. Why's that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1775.288,
+      "end": 1778.248,
+      "label": "I'm not as brave as I thought I was going to be!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1780.868,
+      "end": 1783.168,
+      "label": "How are the nerves? Nervous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1783.168,
+      "end": 1785.278,
+      "label": "Good luck. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1801.308,
+      "end": 1806.088,
+      "label": "The wardens mark the route and help out if the dogs get in a tangle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1806.088,
+      "end": 1808.528,
+      "label": "Go, go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1808.528,
+      "end": 1810.028,
+      "label": "Go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1812.418,
+      "end": 1815.558,
+      "label": "Come on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1815.558,
+      "end": 1817.248,
+      "label": "Good boys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1817.248,
+      "end": 1820.008,
+      "label": "You've got four dogs there, all working in harmony.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1820.008,
+      "end": 1823.668,
+      "label": "We didn't have a tangle, we didn't have any incidents. A good run.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1823.668,
+      "end": 1825.868,
+      "label": "Now they just get a bit of water...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1825.868,
+      "end": 1828.218,
+      "label": "They get a bit of electrolyte and water now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1828.218,
+      "end": 1832.388,
+      "label": "A bit like athletes, really. They are. They are the athletes, it's not me, look at me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1835.198,
+      "end": 1838.528,
+      "label": "It's been great up here in Aviemore and the experience",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1838.528,
+      "end": 1842.278,
+      "label": "of having a go with these sled dogs has been fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1842.278,
+      "end": 1846.498,
+      "label": "Well, I reckon, a team of eight dogs in deep snow would be a real experience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1846.498,
+      "end": 1849.538,
+      "label": "I've got a bit more training to do, maybe one day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1853.108,
+      "end": 1856.008,
+      "label": "It looks like I've got better weather than Adam had",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1856.008,
+      "end": 1860.138,
+      "label": "but I don't have dogs for the next leg of my journey. Oh, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1860.138,
+      "end": 1863.038,
+      "label": "I'll be using my legs as I climb up there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1863.038,
+      "end": 1867.068,
+      "label": "The Cairngorms are home to the highest, coldest and snowiest peaks in the British Isles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1867.068,
+      "end": 1872.278,
+      "label": "Scotland's highest mountains, all except Ben Nevis, are all here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1872.278,
+      "end": 1877.808,
+      "label": "and I'm climbing to the summit of Cairngorm, 1,245 metres above sea level.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1877.808,
+      "end": 1883.338,
+      "label": "Thankfully I've arranged to meet Cairngorm ranger, Nic, to accompany me on my mountain trek.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1883.338,
+      "end": 1886.338,
+      "label": "I assume we're heading up this way. On we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1895.428,
+      "end": 1898.338,
+      "label": "How long have you been the ranger here for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1898.338,
+      "end": 1899.368,
+      "label": "12 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1899.368,
+      "end": 1902.788,
+      "label": "So have you seen a lot of changes in that time?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1902.788,
+      "end": 1907.428,
+      "label": "Oh yes, we used to have a chair lift and we've a railway now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1907.428,
+      "end": 1910.998,
+      "label": "There's quite a lot of environmental improvements that we've done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1910.998,
+      "end": 1915.778,
+      "label": "Putting a railway in, does that not increase the footfall on top of the higher parts of the mountain?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1915.778,
+      "end": 1919.428,
+      "label": "There was a great worry that that was going to happen and there was",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1919.428,
+      "end": 1922.058,
+      "label": "an agreement arrived just as they signed all the documents",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1922.058,
+      "end": 1924.398,
+      "label": "that passengers could travel up and down the railway",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1924.398,
+      "end": 1925.718,
+      "label": "but they couldn't then start",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1925.718,
+      "end": 1929.088,
+      "label": "from the top of the railway to do a walk on the mountain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1929.088,
+      "end": 1933.868,
+      "label": "If they want to walk on the mountain, they're welcome, but they had to start at the base station.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1933.868,
+      "end": 1936.918,
+      "label": "Like we did. Like we did. We're doing it the honest way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1936.918,
+      "end": 1941.228,
+      "label": "Look the views already are absolutely astonishing. A big loch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1941.228,
+      "end": 1943.668,
+      "label": "Loch Morlich in Glenmore in the big glen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1943.668,
+      "end": 1947.698,
+      "label": "Yeah, they're very simple names but a lot of Gaelic names are like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1947.698,
+      "end": 1952.428,
+      "label": "They're very straightforward. Mm-hm. Cairngorm, for instance, Blue Hill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1952.428,
+      "end": 1956.318,
+      "label": "They sound magic because we don't necessarily understand the Gaelic",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1956.318,
+      "end": 1960.068,
+      "label": "but once you understand the Gaelic, it's very straightforward.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1960.068,
+      "end": 1963.778,
+      "label": "I think we should attempt the next part.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1963.778,
+      "end": 1967.198,
+      "label": "The steepest bit is still to come. I'll brace myself, let's go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1967.198,
+      "end": 1968.178,
+      "label": "OK, Ben.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.398,
+      "end": 1973.808,
+      "label": "Even in the height of summer, these mountains still demand the utmost respect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1973.808,
+      "end": 1977.748,
+      "label": "It doesn't pay to get complacent, they're beautiful but treacherous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1977.748,
+      "end": 1982.198,
+      "label": "In the winter months this scenery changes entirely and, traditionally,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1982.198,
+      "end": 1984.958,
+      "label": "most of the visitors who come here in the winter,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1984.958,
+      "end": 1987.258,
+      "label": "are most interested in going downhill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1987.258,
+      "end": 1991.248,
+      "label": "Skiing was brought here from Norway back in the 1800s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1991.248,
+      "end": 1995.138,
+      "label": "For generations it's been a way of life for the people who live here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1995.138,
+      "end": 1998.278,
+      "label": "a passport to the fantastic landscape and an income.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1998.278,
+      "end": 2003.858,
+      "label": "The '60s saw millions of pounds spent developing Aviemore into a full-scale ski resort.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2003.858,
+      "end": 2007.608,
+      "label": "In recent winters, the snow has become increasingly thin on the ground",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2007.608,
+      "end": 2010.978,
+      "label": "but there are still plenty of locals who remember the good times.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2010.978,
+      "end": 2015.948,
+      "label": "# Lazy days and moonlit nights",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2015.948,
+      "end": 2020.818,
+      "label": "# Hazy days when we were so happy. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2030.428,
+      "end": 2034.088,
+      "label": "The earliest written account is about 1886 when, people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2034.088,
+      "end": 2037.978,
+      "label": "out of Glasgow and Edinburgh, skiing on the hills locally.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2037.978,
+      "end": 2041.398,
+      "label": "They were mostly climbers who liked to go to the hills in summertime",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2041.398,
+      "end": 2045.478,
+      "label": "and suddenly realised the great magic of the winter, so they wanted to travel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2045.478,
+      "end": 2050.918,
+      "label": "They went to Norway, where skiing had happened since about the 12th century, and got hold of skis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2050.918,
+      "end": 2053.818,
+      "label": "The sport was actually going uphill",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2053.818,
+      "end": 2058.278,
+      "label": "and then they often sat on the skis to come zooming down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2058.278,
+      "end": 2061.928,
+      "label": "So Scotland really was right on the start of skiing, as a sport.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2061.928,
+      "end": 2065.118,
+      "label": "Downhill, the sport didn't really come until there were",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2065.118,
+      "end": 2067.978,
+      "label": "various developments like using two ski sticks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2067.978,
+      "end": 2070.178,
+      "label": "Up till then they used one ski stick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2070.178,
+      "end": 2073.088,
+      "label": "To slow down, you rode it and pressed it in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2073.088,
+      "end": 2076.598,
+      "label": "By the '20s people were using skis like this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2076.598,
+      "end": 2078.148,
+      "label": "still with no metal edges,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2078.148,
+      "end": 2080.728,
+      "label": "and this was what was being used in the Alps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2080.728,
+      "end": 2084.058,
+      "label": "And on the back of those skis there's seal skin, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2084.058,
+      "end": 2087.478,
+      "label": "Yes, seal skin's what people used right up to quite recently.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2087.478,
+      "end": 2092.118,
+      "label": "The thing about the seal skin is it's made from the face of the seal,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2092.118,
+      "end": 2094.418,
+      "label": "so it only goes in one direction,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2094.418,
+      "end": 2098.118,
+      "label": "so the seal can get out of the hole in the ice - do you know about that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2098.118,
+      "end": 2101.538,
+      "label": "You can go uphill, because there's friction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2101.538,
+      "end": 2105.898,
+      "label": "Downhill it's all silky and doesn't stop you, so you come zooming down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2109.558,
+      "end": 2115.228,
+      "label": "Thomas Cook began to organise tourist trips to Scotland in the mid-1800s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2115.228,
+      "end": 2119.258,
+      "label": "And by the 20th century, a winter tourist boom was born.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2121.038,
+      "end": 2123.998,
+      "label": "Hoteliers in this area only made money in the summertime",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2123.998,
+      "end": 2127.508,
+      "label": "and perhaps the shooting, and nothing ever happened in the winter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2127.508,
+      "end": 2130.648,
+      "label": "So suddenly here was a bonanza they could perhaps get on to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2130.648,
+      "end": 2135.708,
+      "label": "And these people came together and managed to persuade the local authority to pay for a road.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2135.708,
+      "end": 2137.818,
+      "label": "And if there wasn't a road coming here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2137.818,
+      "end": 2140.028,
+      "label": "none of this really would have happened.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2140.028,
+      "end": 2142.508,
+      "label": "No club could have afforded a club, of course.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2142.508,
+      "end": 2145.228,
+      "label": "That's really what brought commerce to Cairngorm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2147.708,
+      "end": 2151.038,
+      "label": "With roads and railways, the foundations were in place",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2151.038,
+      "end": 2154.178,
+      "label": "to turn the area into Scotland's answer to the Alps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2154.178,
+      "end": 2158.588,
+      "label": "Ski lifts were installed across the Cairngorms, then, in the 1960s,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2158.588,
+      "end": 2160.788,
+      "label": "Aviemore saw major development.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2164.348,
+      "end": 2167.488,
+      "label": "Today, alongside Victorian Gothic, you'll find",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2167.488,
+      "end": 2170.068,
+      "label": "buildings like these that went up in the 1960s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2170.068,
+      "end": 2172.178,
+      "label": "They've earned Aviemore a reputation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2172.178,
+      "end": 2174.478,
+      "label": "that it's sometimes wanted to live down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2174.478,
+      "end": 2178.038,
+      "label": "But as you can hear, there's building work going on all around me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2178.038,
+      "end": 2179.728,
+      "label": "This town is having a makeover.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2189.338,
+      "end": 2193.598,
+      "label": "I think the development in the '60s was a development of its time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2193.598,
+      "end": 2195.008,
+      "label": "Things have moved on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2195.008,
+      "end": 2199.038,
+      "label": "Customers' expectations have gone higher in terms of quality.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2199.038,
+      "end": 2202.738,
+      "label": "And so the development that we see today in Aviemore reflects today's",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2202.738,
+      "end": 2206.308,
+      "label": "customers' aspirations and what they want from a holiday.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2206.308,
+      "end": 2207.898,
+      "label": "There's future still in tourism.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2207.898,
+      "end": 2210.198,
+      "label": "It's got a very buoyant future as we move forward.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2210.198,
+      "end": 2212.918,
+      "label": "The development that's taking place with the funicular,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2212.918,
+      "end": 2216.238,
+      "label": "and also at the Aviemore Highland Resort here in the centre of Aviemore,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2216.238,
+      "end": 2220.418,
+      "label": "I think show the confidence the private sector have in the future of tourism in this area.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2220.418,
+      "end": 2223.038,
+      "label": "It's got a future as a 12-month-a-year resort,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2223.038,
+      "end": 2227.398,
+      "label": "and that's what we're concentrating on with our partners and local authorities,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2227.398,
+      "end": 2230.258,
+      "label": "to actually try and bring people here all year round.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2230.258,
+      "end": 2233.448,
+      "label": "Aviemore's fortunes have long been tied to skiing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2233.448,
+      "end": 2237.708,
+      "label": "But less snow means that the town has had to do some serious soul searching.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2237.708,
+      "end": 2241.368,
+      "label": "Many believe it will benefit from the new National Park status.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2241.368,
+      "end": 2244.508,
+      "label": "The challenge ahead is for the area to reinvent itself",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2244.508,
+      "end": 2247.178,
+      "label": "without destroying what draws the visitors in -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2247.178,
+      "end": 2249.478,
+      "label": "its wild and unique mountain landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2255.758,
+      "end": 2258.428,
+      "label": "No skiers here in the glorious summer months.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2258.428,
+      "end": 2262.228,
+      "label": "Instead, a vast expanse of harsh, beautiful landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2271.508,
+      "end": 2274.598,
+      "label": "We're reached a viewpoint about two thirds of the way up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2274.598,
+      "end": 2278.028,
+      "label": "This is where the less active visitors can catch the funicular",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2278.028,
+      "end": 2280.598,
+      "label": "to appreciate the views without the hard work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2280.598,
+      "end": 2282.528,
+      "label": "So how long has that taken us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2282.528,
+      "end": 2285.758,
+      "label": "About hour and a half. That's not too bad, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2285.758,
+      "end": 2288.238,
+      "label": "No, that's very good. Average sort of speed. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2288.238,
+      "end": 2290.628,
+      "label": "And we've obviously got a restaurant up here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2290.628,
+      "end": 2295.318,
+      "label": "There's always been a restaurant here for about 40 years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2295.318,
+      "end": 2297.378,
+      "label": "since the old Ptarmigan building.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2297.378,
+      "end": 2303.848,
+      "label": "So how high are we now? Just under 1,100 metres, about 3,600 feet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2303.848,
+      "end": 2308.168,
+      "label": "So we must already be higher than the highest mountain in England?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2308.168,
+      "end": 2311.168,
+      "label": "Oh, yeah. And Snowdon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2311.168,
+      "end": 2312.708,
+      "label": "And higher than Snowdon?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2312.708,
+      "end": 2314.778,
+      "label": "Wow! And we've got a restaurant here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2314.778,
+      "end": 2318.568,
+      "label": "I think we deserve a drink before we continue to the top.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2318.568,
+      "end": 2320.068,
+      "label": "Shall we? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2321.948,
+      "end": 2325.318,
+      "label": "These mountains and the surrounding towns and villages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2325.318,
+      "end": 2327.148,
+      "label": "attract many tourists like me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2327.148,
+      "end": 2330.528,
+      "label": "But not enough to sustain jobs for all of the local people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2330.528,
+      "end": 2335.208,
+      "label": "This part of Scotland is already the most sparsely populated region of the UK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2335.208,
+      "end": 2337.038,
+      "label": "It's become more so every year",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2337.038,
+      "end": 2340.698,
+      "label": "as a result of the massive outward migration of young people,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2340.698,
+      "end": 2343.928,
+      "label": "who leave to seek employment or further education.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2343.928,
+      "end": 2347.958,
+      "label": "The Cairngorms Ranger Services have piloted a new junior ranger scheme,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2347.958,
+      "end": 2351.518,
+      "label": "which will hopefully encourage young people to not only stay here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2351.518,
+      "end": 2355.368,
+      "label": "but to seek work conserving this incredible landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2355.368,
+      "end": 2358.598,
+      "label": "Nic has left me in the capable hands of two young rangers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2358.598,
+      "end": 2362.068,
+      "label": "Tod and Antonio, who will hopefully guide me to the summit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2362.068,
+      "end": 2363.808,
+      "label": "So you're two junior rangers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2363.808,
+      "end": 2365.588,
+      "label": "What does that mean, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2365.588,
+      "end": 2367.558,
+      "label": "It just means we can take part",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2367.558,
+      "end": 2370.318,
+      "label": "in the activities the rangers do up here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2370.318,
+      "end": 2373.268,
+      "label": "And also, it gives us a chance to pass on information",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2373.268,
+      "end": 2375.478,
+      "label": "and show other people about it as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2375.478,
+      "end": 2380.448,
+      "label": "So showing people like me the great outdoors and climbing to the top of Cairngorm?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2380.448,
+      "end": 2383.818,
+      "label": "Yeah, exactly. So how long have you both been junior rangers for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2383.818,
+      "end": 2387.758,
+      "label": "We started a couple of weeks ago on a week-long course.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2387.758,
+      "end": 2390.988,
+      "label": "From them on we've been doing a follow-on programme of once a month.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2390.988,
+      "end": 2392.918,
+      "label": "Do you reckon 20 minutes to the top?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2392.918,
+      "end": 2396.008,
+      "label": "Yeah, about 20 minutes. Depends how slow you are, though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2396.008,
+      "end": 2398.678,
+      "label": "Oh, how slow I am! I might be holding you boys up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2398.678,
+      "end": 2403.038,
+      "label": "Before we head off, is this something you think you'd like to do in the future?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2403.038,
+      "end": 2407.168,
+      "label": "Yeah, maybe not rangering as such, but definitely in the outdoors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2407.168,
+      "end": 2410.768,
+      "label": "And what about you? I was thinking of becoming a part-time ranger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2410.768,
+      "end": 2413.918,
+      "label": "OK, let's see how good you boys are. Shall we head off?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2413.918,
+      "end": 2417.238,
+      "label": "You've got some water and stuff? Yeah. OK. To the summit!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2434.158,
+      "end": 2437.398,
+      "label": "A little short of breath. You boys are doing really well, though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2437.398,
+      "end": 2440.348,
+      "label": "So what other tasks do you have as junior rangers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2440.348,
+      "end": 2444.898,
+      "label": "We do a lot of maintenance work up here in the mountain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2444.898,
+      "end": 2447.848,
+      "label": "and down by the river a bit as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2447.848,
+      "end": 2450.518,
+      "label": "What does that involve, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2450.518,
+      "end": 2454.178,
+      "label": "We dig out reservoir pits where the grit's built up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2454.178,
+      "end": 2459.008,
+      "label": "clean out the drainage pipes and put up the ropes to stop people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2459.008,
+      "end": 2461.398,
+      "label": "Antonio, any other things you do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2461.398,
+      "end": 2463.878,
+      "label": "Yeah, we take people on guided tours and walks -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2463.878,
+      "end": 2466.088,
+      "label": "basically what we're doing with you now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2466.088,
+      "end": 2468.288,
+      "label": "What do your friends think of what you do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2468.288,
+      "end": 2472.178,
+      "label": "They think I'm nuts, really! Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2472.178,
+      "end": 2475.978,
+      "label": "They just think it's crazy coming up here in bad weather",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2475.978,
+      "end": 2478.878,
+      "label": "and cleaning out pits and putting up ropes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2478.878,
+      "end": 2480.238,
+      "label": "They just think it's nuts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2480.238,
+      "end": 2483.658,
+      "label": "Sometimes you just feel like you're the only person in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2483.658,
+      "end": 2486.948,
+      "label": "That sounds pretty cool to me. Shall we get to the summit?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2486.948,
+      "end": 2488.448,
+      "label": "No worries, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2495.808,
+      "end": 2500.868,
+      "label": "This looks like the cairn that marks the summit. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2500.868,
+      "end": 2502.878,
+      "label": "Excellent. Packs off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2502.878,
+      "end": 2505.268,
+      "label": "Well done, boys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2505.268,
+      "end": 2507.238,
+      "label": "Brilliant. Well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2507.238,
+      "end": 2509.018,
+      "label": "Good job. Really good job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2520.268,
+      "end": 2525.618,
+      "label": "Who'd have thought on one of the warmest days of the year you'd still find snow up here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2525.618,
+      "end": 2530.258,
+      "label": "You know, I've been incredibly lucky, I've travelled the world over the last ten years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2530.258,
+      "end": 2535.368,
+      "label": "And yet some of the most beautiful scenery we have is here in the UK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2535.368,
+      "end": 2536.958,
+      "label": "Astonishing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2548.398,
+      "end": 2551.448,
+      "label": "Time for the long journey back down the mountain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2551.448,
+      "end": 2555.478,
+      "label": "It's amazing how quickly the weather can change in an environment like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2555.478,
+      "end": 2559.788,
+      "label": "That makes it all the more important that you always have the right equipment with you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2559.788,
+      "end": 2563.908,
+      "label": "And if that kit should fail you, you could get into real trouble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2563.908,
+      "end": 2567.098,
+      "label": "Unless, that is, your name is Ray Mears.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2587.628,
+      "end": 2592.698,
+      "label": "Can you believe it? It's July in the Cairngorms and it's snowing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2592.698,
+      "end": 2594.568,
+      "label": "But it's perfect weather to show you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2594.568,
+      "end": 2597.848,
+      "label": "what might happen if one of your bits of equipment failed you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2597.848,
+      "end": 2600.618,
+      "label": "Take, for example, a rucksack.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2600.618,
+      "end": 2603.948,
+      "label": "You might say it's easy - you take your kit, throw it in your tent,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2603.948,
+      "end": 2605.348,
+      "label": "put it over your shoulder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2605.348,
+      "end": 2607.788,
+      "label": "But I've been doing that for the last hour or so,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2607.788,
+      "end": 2609.428,
+      "label": "and I can tell you, it's no joke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2609.428,
+      "end": 2612.008,
+      "label": "One slip and you could fall and kill yourself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2612.008,
+      "end": 2613.788,
+      "label": "The smart thing to do is to stop,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2613.788,
+      "end": 2616.508,
+      "label": "find somewhere where there are some materials,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2616.508,
+      "end": 2619.978,
+      "label": "and make yourself a decent one. That's what we're going to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2623.158,
+      "end": 2625.878,
+      "label": "This is what we need though - willow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2625.878,
+      "end": 2627.288,
+      "label": "To make a rucksack frame,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2627.288,
+      "end": 2630.798,
+      "label": "we need some wood and we need something to tie it together with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2630.798,
+      "end": 2633.658,
+      "label": "The willow's going to provide both of those things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2633.658,
+      "end": 2637.088,
+      "label": "Bend the wood so that the fibres are stretched.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2638.628,
+      "end": 2641.158,
+      "label": "And then cut in like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2641.158,
+      "end": 2644.118,
+      "label": "Cut them off real cleanly and they'll grow back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2645.798,
+      "end": 2649.738,
+      "label": "You're going to need three pieces for the rucksack to make an A-frame shape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2649.738,
+      "end": 2652.318,
+      "label": "Don't want to damage the bark though,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2652.318,
+      "end": 2655.268,
+      "label": "because the bark, we can turn into string.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2655.268,
+      "end": 2660.708,
+      "label": "First thing though is we have to take off the outer bark, the green part.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2660.708,
+      "end": 2663.188,
+      "label": "To do that, we'll just scrape it off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2663.188,
+      "end": 2667.408,
+      "label": "What we'll do now is run the knife down the bark.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2667.408,
+      "end": 2672.708,
+      "label": "Now, we can just pull that straight off like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2675.658,
+      "end": 2677.298,
+      "label": "And this -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2677.298,
+      "end": 2679.228,
+      "label": "it's very strong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2679.228,
+      "end": 2683.158,
+      "label": "We can use this to make string to tie the rucksack together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2683.158,
+      "end": 2686.208,
+      "label": "I'll clean the other bits. It'll take a few minutes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2691.268,
+      "end": 2694.788,
+      "label": "This is what I'm looking for - pine and birch woodland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2699.848,
+      "end": 2702.008,
+      "label": "You can see I've got a root here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2702.008,
+      "end": 2704.538,
+      "label": "that's about maybe just over two metres long.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2704.538,
+      "end": 2708.378,
+      "label": "You have to be careful not to tug on the roots as you're pulling them up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2708.378,
+      "end": 2710.868,
+      "label": "They're a bit brittle when they're fresh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2710.868,
+      "end": 2714.658,
+      "label": "So you just follow them along and dig them up carefully.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2714.658,
+      "end": 2717.048,
+      "label": "If they were all as good as this one,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2717.048,
+      "end": 2721.178,
+      "label": "you could make a good pair of rucksack straps with about 12.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2721.178,
+      "end": 2725.068,
+      "label": "Right, we're going to make an A-frame rucksack.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2725.068,
+      "end": 2727.928,
+      "label": "I've done a little bit of work already.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2727.928,
+      "end": 2730.318,
+      "label": "I've carved the willow sticks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2730.318,
+      "end": 2733.548,
+      "label": "two of them, to an arm's length.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2733.548,
+      "end": 2737.488,
+      "label": "And one of them is from my elbow to my fingertips.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2737.488,
+      "end": 2740.438,
+      "label": "Now, you can just lash these sticks together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2740.438,
+      "end": 2742.268,
+      "label": "but I've made a clever join.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2742.268,
+      "end": 2744.658,
+      "label": "You don't need to worry too much about that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2745.738,
+      "end": 2749.348,
+      "label": "Before we tie it all together though, we should make the straps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2749.348,
+      "end": 2751.178,
+      "label": "For that, we'll use those roots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2751.178,
+      "end": 2754.878,
+      "label": "What we're going to do is plait them together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2754.878,
+      "end": 2759.758,
+      "label": "with a three-strand plait, just like girls do to their hair.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2759.758,
+      "end": 2764.158,
+      "label": "The roots are really quite wiry but the process is very simple.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2764.158,
+      "end": 2768.618,
+      "label": "And in only a few minutes you have a strap forming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2768.618,
+      "end": 2772.318,
+      "label": "We're going to use willow bark to tie the rucksack together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2772.318,
+      "end": 2777.188,
+      "label": "Take one of the straps and pull it against your knife like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2777.188,
+      "end": 2779.908,
+      "label": "And this way you produce lots of pieces",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2779.908,
+      "end": 2782.868,
+      "label": "that can be used to tie the frame together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2782.868,
+      "end": 2784.368,
+      "label": "I think we've got enough now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2785.958,
+      "end": 2791.348,
+      "label": "Take the two long ones, and near the top, lash them together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2791.348,
+      "end": 2795.378,
+      "label": "It doesn't have to be snazzy lashing, just something that works.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2798.708,
+      "end": 2800.208,
+      "label": "You can see how strong it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2802.928,
+      "end": 2805.828,
+      "label": "Good and strong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2805.828,
+      "end": 2808.928,
+      "label": "The straps must be attached really strongly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2808.928,
+      "end": 2811.978,
+      "label": "so I'm going to use a root and bark for that job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2811.978,
+      "end": 2815.728,
+      "label": "The root will take the load better than the bark will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2815.728,
+      "end": 2820.408,
+      "label": "The bark will tie the straps on tighter than the root can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2820.408,
+      "end": 2824.118,
+      "label": "And so together they do the job for us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2824.118,
+      "end": 2829.318,
+      "label": "At the ends of the rucksack straps, I've formed the roots into an eye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2829.318,
+      "end": 2833.868,
+      "label": "And all I have to do now is to slot that onto the bottom of the sack.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2833.868,
+      "end": 2837.288,
+      "label": "And it's finished, ready for the load.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2837.288,
+      "end": 2839.158,
+      "label": "OK, so we've made a frame,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2839.158,
+      "end": 2843.428,
+      "label": "but we need something to tie things onto the frame with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2843.428,
+      "end": 2846.288,
+      "label": "The old stinging nettle is going to be the answer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2846.288,
+      "end": 2849.568,
+      "label": "If you handle a stinging nettle right, it won't sting you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2849.568,
+      "end": 2852.568,
+      "label": "You've got to be bold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2852.568,
+      "end": 2855.518,
+      "label": "If you're too timid with a nettle, it'll sting you badly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2855.518,
+      "end": 2858.568,
+      "label": "We've got to strip this of all the stings and all the leaves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2858.568,
+      "end": 2861.798,
+      "label": "And if we do it quickly and in this direction, they won't hurt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2864.898,
+      "end": 2867.428,
+      "label": "I'm not stung, believe it or not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2867.428,
+      "end": 2870.468,
+      "label": "Now flatten the nettle between your hands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2870.468,
+      "end": 2873.188,
+      "label": "Now, take the nettle in the middle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2873.188,
+      "end": 2878.488,
+      "label": "bend it in half and push so that the pith separates from the fibres.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2878.488,
+      "end": 2882.798,
+      "label": "Put your thumbnail on top and pull, and away comes the pith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2882.798,
+      "end": 2888.048,
+      "label": "These fibres are really strong and we can use those to make good string.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2888.048,
+      "end": 2893.818,
+      "label": "Take one of them, put it on your thigh and round it off by rolling it away from you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2893.818,
+      "end": 2897.468,
+      "label": "Bend it in half, grasp the bit that's bent,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2897.468,
+      "end": 2900.428,
+      "label": "grasp it here with your left hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2900.428,
+      "end": 2902.868,
+      "label": "And with the palm of your right hand,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2902.868,
+      "end": 2907.458,
+      "label": "roll both of these pieces away from you, and we start to get string.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2909.188,
+      "end": 2911.438,
+      "label": "Do you remember this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2911.438,
+      "end": 2913.318,
+      "label": "Well now's the acid test.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2913.318,
+      "end": 2917.958,
+      "label": "We've got a stinging nettle cord and we'll tie it on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2917.958,
+      "end": 2920.818,
+      "label": "There's nothing remarkable about what I'm doing now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2920.818,
+      "end": 2924.238,
+      "label": "If you can tie your shoelaces, you can do this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2926.628,
+      "end": 2927.848,
+      "label": "There we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2927.848,
+      "end": 2933.098,
+      "label": "All I have to do is attach the strap and we're ready.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2933.098,
+      "end": 2934.458,
+      "label": "I'll see you soon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2939.658,
+      "end": 2944.858,
+      "label": "Fortunately my rucksack is still intact. But what a fantastic hike.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2944.858,
+      "end": 2949.218,
+      "label": "It seems incredible that I've just been up the sixth-highest mountain in the UK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2949.218,
+      "end": 2951.188,
+      "label": "Not bad for a morning's walk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2953.398,
+      "end": 2955.788,
+      "label": "After exploring one of the highest peaks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2955.788,
+      "end": 2957.658,
+      "label": "in the Cairngorms National Park",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2957.658,
+      "end": 2959.298,
+      "label": "and descending the mountain,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2959.298,
+      "end": 2961.968,
+      "label": "I've reached my final destination, Newtonmore.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2966.148,
+      "end": 2967.968,
+      "label": "I'm here for a game of shinty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2967.968,
+      "end": 2972.238,
+      "label": "It sounds like the sort of game that involves a pub and a pint to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2972.238,
+      "end": 2975.758,
+      "label": "Dominoes? Skittles, maybe?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2981.798,
+      "end": 2985.268,
+      "label": "Oh dear, I might not be getting much rest after all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2991.788,
+      "end": 2995.208,
+      "label": "Shinty is an ancient game dating back around 2,000 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2995.208,
+      "end": 2996.848,
+      "label": "Thought to have Irish roots,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2996.848,
+      "end": 2999.518,
+      "label": "the game evolved in the Highlands of Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2999.518,
+      "end": 3002.238,
+      "label": "It's been played here in Newtonmore since 1877.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3002.238,
+      "end": 3004.718,
+      "label": "Although shinty isn't internationally known,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3004.718,
+      "end": 3008.518,
+      "label": "it plays an important social role in towns and villages in the Highlands,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3008.518,
+      "end": 3011.148,
+      "label": "where it's more popular than rugby and football.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3011.148,
+      "end": 3014.238,
+      "label": "Similar to hurling, it's a game composed of two teams of 12,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3014.238,
+      "end": 3017.048,
+      "label": "armed with wooden sticks called camans and a small ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3017.048,
+      "end": 3019.488,
+      "label": "The aim, of course, is to get the ball in the net.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3019.488,
+      "end": 3023.098,
+      "label": "I'll put my pride, and possibly my teeth, on the line and give it a go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3027.647,
+      "end": 3029.617,
+      "label": "My journey today has taken me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3029.617,
+      "end": 3032.007,
+      "label": "through the Cairngorms National Park.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3032.007,
+      "end": 3035.387,
+      "label": "Starting out in Chapeltown, I travelled to Abernethy Forest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3035.387,
+      "end": 3038.617,
+      "label": "and boarded a steam train from Nethy Bridge to Aviemore.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3038.617,
+      "end": 3041.947,
+      "label": "After climbing Cairngorm, I've arrived in Newtonmore.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3041.947,
+      "end": 3044.387,
+      "label": "At the local shinty club.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3044.387,
+      "end": 3046.867,
+      "label": "I'm all kitted up and ready to learn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3050.247,
+      "end": 3054.887,
+      "label": "Before I take on the professionals, Norman \"The Brick\" McArthur",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3054.887,
+      "end": 3058.957,
+      "label": "- yes, The Brick! - is going to help me with my ball skills.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3063.087,
+      "end": 3065.527,
+      "label": "OK, Brick, I feel vaguely like a shinty player -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3065.527,
+      "end": 3067.447,
+      "label": "partly because I've stolen a shirt!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3067.447,
+      "end": 3069.507,
+      "label": "So this is the stick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3069.507,
+      "end": 3072.177,
+      "label": "Just talk me through this first.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3072.177,
+      "end": 3075.977,
+      "label": "There's three different areas that you play on the field.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3075.977,
+      "end": 3080.757,
+      "label": "Defender has a deeper stick so you can loft the ball and get it higher.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3080.757,
+      "end": 3082.917,
+      "label": "Midfielder is just a bit like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3082.917,
+      "end": 3085.817,
+      "label": "And then a forward is narrow so you can keep the ball low.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3085.817,
+      "end": 3089.617,
+      "label": "Obviously they want to keep the ball low when they're shooting at goals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3089.617,
+      "end": 3092.197,
+      "label": "So with this, because it's got the kind of cheese wedge,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3092.197,
+      "end": 3094.867,
+      "label": "the ball is going to be lifted above the ground, I imagine?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3094.867,
+      "end": 3097.867,
+      "label": "Yeah. So you're playing both sides.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3097.867,
+      "end": 3101.947,
+      "label": "You can hit the ball with both sides of the stick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3101.947,
+      "end": 3104.807,
+      "label": "And whichever way you turn the stick,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3104.807,
+      "end": 3107.807,
+      "label": "you can get more loft on it or keep it low.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3107.807,
+      "end": 3110.757,
+      "label": "That's the stick, what about the ball? The ball here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3110.757,
+      "end": 3112.447,
+      "label": "Oh, it's quite light actually.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3112.447,
+      "end": 3115.307,
+      "label": "It's not as heavy as a cricket ball or a hockey ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3115.307,
+      "end": 3117.037,
+      "label": "No, it's very light.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3117.037,
+      "end": 3119.427,
+      "label": "Travels a long distance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3119.427,
+      "end": 3124.167,
+      "label": "Leather skin on the outside. It's quite a hard internal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3124.167,
+      "end": 3128.667,
+      "label": "It's plastic on the inside with a weaving around it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3128.667,
+      "end": 3131.197,
+      "label": "That could still give you a black eye, couldn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3131.197,
+      "end": 3132.277,
+      "label": "Oh, definitely, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3132.277,
+      "end": 3134.847,
+      "label": "What sort of skills do I need to be able to play this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3134.847,
+      "end": 3137.337,
+      "label": "First of all, you'll need to learn to hit the ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3140.707,
+      "end": 3144.277,
+      "label": "That was just a practice one. Keep your head down and keep staring at the ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3144.277,
+      "end": 3146.427,
+      "label": "Keep your head down as if you were playing golf.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3146.427,
+      "end": 3148.027,
+      "label": "Perfect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3148.027,
+      "end": 3151.587,
+      "label": "So the thing that still worries me is you say physical contact.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3151.587,
+      "end": 3155.477,
+      "label": "So if I'm dribbling, could that mean someone could rugby-tackle me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3155.477,
+      "end": 3159.037,
+      "label": "No, no, they can't rugby-tackle you. But they can actually...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3159.037,
+      "end": 3162.367,
+      "label": "What they can do is, if you've got the ball...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3162.367,
+      "end": 3163.497,
+      "label": "Shall I practise?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3163.497,
+      "end": 3167.147,
+      "label": "If you're dribbling with it, and I want to come in and take if off you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3167.147,
+      "end": 3168.887,
+      "label": "and I've got to take it off you...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3168.887,
+      "end": 3170.567,
+      "label": "That's why you're called Brick!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3170.567,
+      "end": 3173.477,
+      "label": "I can stand my ground. I'm not getting past you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3173.477,
+      "end": 3175.637,
+      "label": "Yeah, of course you can stand your ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3175.637,
+      "end": 3177.087,
+      "label": "So, obviously...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3177.087,
+      "end": 3179.427,
+      "label": "But you can do it back. Let's try me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3179.427,
+      "end": 3180.927,
+      "label": "So...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3185.847,
+      "end": 3188.147,
+      "label": "Can I do that? Am I allowed?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3188.147,
+      "end": 3189.597,
+      "label": "Am I allowed? No, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3189.597,
+      "end": 3195.087,
+      "label": "So I can't hug you? Some referees in shinty might allow that as a tackle, but it's not a tackle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3195.087,
+      "end": 3197.847,
+      "label": "I see the team have finished their practice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3197.847,
+      "end": 3200.757,
+      "label": "Do you think I could do a little bit of dribbling?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3200.757,
+      "end": 3205.207,
+      "label": "I think you could maybe get involved with a couple of players there and see if you can...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3205.207,
+      "end": 3207.747,
+      "label": "They all look big and fit. They are all very big.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3207.747,
+      "end": 3209.667,
+      "label": "Hopefully they'll play nicely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3209.667,
+      "end": 3211.637,
+      "label": "Give it a go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3211.637,
+      "end": 3213.037,
+      "label": "Sounds ominous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3214.067,
+      "end": 3215.947,
+      "label": "Wish me luck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3253.957,
+      "end": 3255.507,
+      "label": "Do I look hot?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3255.507,
+      "end": 3257.287,
+      "label": "Do I look sweaty?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3257.287,
+      "end": 3260.197,
+      "label": "Do I look like we're being beaten five goals to two?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3261.417,
+      "end": 3264.227,
+      "label": "I'll leave it to the professionals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3264.227,
+      "end": 3267.557,
+      "label": "Well, if I wasn't tired enough after climbing Cairngorm,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3267.557,
+      "end": 3270.737,
+      "label": "that has definitely finished me off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3270.737,
+      "end": 3274.487,
+      "label": "I can't think of a better recipe for a good night's sleep",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3274.487,
+      "end": 3277.677,
+      "label": "than venturing into a Highland wilderness, climbing a Munro,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3277.677,
+      "end": 3280.167,
+      "label": "playing a high-octane Scottish sport,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3280.167,
+      "end": 3282.977,
+      "label": "and breathing the air of the Cairngorms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3282.977,
+      "end": 3286.027,
+      "label": "And you know what? With its shimmering lochs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3286.027,
+      "end": 3288.887,
+      "label": "its primeval forest and its snowy peaks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3288.887,
+      "end": 3291.417,
+      "label": "this really is the stuff of dreams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3297.647,
+      "end": 3300.697,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3300.697,
+      "end": 3303.697,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3315.367,
+      "end": 3318.647,
+      "label": "THEY SING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3318.647,
+      "end": 3319.677,
+      "label": "# Sun is in the sky",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3319.677,
+      "end": 3322.867,
+      "label": "# Oh why, oh why would I wanna be anywhere else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3322.867,
+      "end": 3323.897,
+      "label": "# Sun is in the sky",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3323.897,
+      "end": 3327.927,
+      "label": "# Oh why, oh why would I wanna be anywhere else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3327.927,
+      "end": 3329.097,
+      "label": "# Sun is in the sky",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3329.097,
+      "end": 3331.867,
+      "label": "# Oh why, oh why would I wanna be anywhere else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3331.867,
+      "end": 3334.487,
+      "label": "# Sun is in the sky",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3334.487,
+      "end": 3337.727,
+      "label": "# Oh why, oh why would you wanna be anywhere else? #",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5418615351762286234"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5418615351762286234.vtt",
+    "converted_at": "2026-01-28T11:59:11.661991+00:00Z"
+  }
+}

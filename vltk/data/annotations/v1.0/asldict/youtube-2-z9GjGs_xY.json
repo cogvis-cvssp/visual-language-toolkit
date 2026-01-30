@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2-z9GjGs_xY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2-z9GjGs_xY.mp4",
+  "glosses": [
+    "latish"
+  ],
+  "metadata": {
+    "word": "latish",
+    "entry_word": "latish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2-z9GjGs_xY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/latish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.508657+00:00Z"
+  }
+}

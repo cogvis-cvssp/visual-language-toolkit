@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-gives%20(a%20gift)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gives%20(a%20gift).mp4",
+  "glosses": [
+    "gives a gift"
+  ],
+  "metadata": {
+    "word": "gives a gift",
+    "entry_word": "gives (a gift)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/gives%20(a%20gift).mp4",
+    "word_page_link": "https://www.signasl.org/sign/gives-a-gift"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.057972+00:00Z"
+  }
+}

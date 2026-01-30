@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392645643.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392645643.sd.mp4?s=1721cd37680029b922caabc12e1d5fa58d2e51bf&profile_id=164",
+  "glosses": [
+    "April Fools day"
+  ],
+  "metadata": {
+    "word": "April Fools day",
+    "entry_word": "April Fools Day",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392645643.sd.mp4?s=1721cd37680029b922caabc12e1d5fa58d2e51bf&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/april-fools-day"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.992826+00:00Z"
+  }
+}

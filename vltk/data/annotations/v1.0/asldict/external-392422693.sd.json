@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392422693.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392422693.sd.mp4?s=dc8aa99e3834304d1f26ff41086181ffd65960f1&profile_id=164",
+  "glosses": [
+    "profit margin"
+  ],
+  "metadata": {
+    "word": "profit margin",
+    "entry_word": "Profit Margin",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392422693.sd.mp4?s=dc8aa99e3834304d1f26ff41086181ffd65960f1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/profit-margin"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.996831+00:00Z"
+  }
+}

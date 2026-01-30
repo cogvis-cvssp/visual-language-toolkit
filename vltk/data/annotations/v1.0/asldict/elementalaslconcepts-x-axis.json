@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-x-axis",
+  "dataset": "asldict",
+  "video_relative_path": "videos/x-axis.mp4",
+  "glosses": [
+    "x axis"
+  ],
+  "metadata": {
+    "word": "x axis",
+    "entry_word": "x-axis",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/x-axis.mp4",
+    "word_page_link": "https://www.signasl.org/sign/x-axis"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.345039+00:00Z"
+  }
+}

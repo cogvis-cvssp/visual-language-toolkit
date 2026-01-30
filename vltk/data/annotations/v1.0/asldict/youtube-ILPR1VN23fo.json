@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ILPR1VN23fo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ILPR1VN23fo.mp4",
+  "glosses": [
+    "kangaroo"
+  ],
+  "metadata": {
+    "word": "kangaroo",
+    "entry_word": "kangaroo",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ILPR1VN23fo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/kangaroo"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.280621+00:00Z"
+  }
+}

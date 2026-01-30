@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VehUrS3hyEU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VehUrS3hyEU.mp4",
+  "glosses": [
+    "avow"
+  ],
+  "metadata": {
+    "word": "avow",
+    "entry_word": "avow",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VehUrS3hyEU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/avow"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.374255+00:00Z"
+  }
+}

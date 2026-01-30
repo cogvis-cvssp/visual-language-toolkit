@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ptZJmoPqbfY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ptZJmoPqbfY.mp4",
+  "glosses": [
+    "absolutist"
+  ],
+  "metadata": {
+    "word": "absolutist",
+    "entry_word": "absolutist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ptZJmoPqbfY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/absolutist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.152175+00:00Z"
+  }
+}

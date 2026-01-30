@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-920",
+  "dataset": "asldict",
+  "video_relative_path": "videos/920.mp4",
+  "glosses": [
+    "antivirus"
+  ],
+  "metadata": {
+    "word": "antivirus",
+    "entry_word": "Antivirus",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/920.mp4",
+    "word_page_link": "https://www.signasl.org/sign/antivirus"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.883796+00:00Z"
+  }
+}

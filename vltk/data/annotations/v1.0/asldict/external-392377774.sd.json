@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392377774.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392377774.sd.mp4?s=051893c18da95461dc1ed01b28ce3bb68c8be717&profile_id=164",
+  "glosses": [
+    "millennium"
+  ],
+  "metadata": {
+    "word": "millennium",
+    "entry_word": "Millennium",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392377774.sd.mp4?s=051893c18da95461dc1ed01b28ce3bb68c8be717&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/millennium"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.514707+00:00Z"
+  }
+}

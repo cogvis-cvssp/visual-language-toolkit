@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YPBVp_3Mhl4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YPBVp_3Mhl4.mp4",
+  "glosses": [
+    "tramp"
+  ],
+  "metadata": {
+    "word": "tramp",
+    "entry_word": "bum",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YPBVp_3Mhl4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tramp"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.854790+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Ot-mwXOTuQ_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Ot-mwXOTuQ-8-rgb_front.mp4",
+  "duration_sec": 51.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.31,
+      "end": 51.26,
+      "label": "It is very trying on that center so breath deeply trying to keep the chest up, pretend that there is a nice candle and a flame flickering behind you and you want to lift away from that flame.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It is very trying on that center so breath deeply trying to keep the chest up, pretend that there is a nice candle and a flame flickering behind you and you want to lift away from that flame.",
+  "metadata": {
+    "video_id": "1Ot-mwXOTuQ",
+    "sentence_id": "1Ot-mwXOTuQ_8",
+    "video_name": "1Ot-mwXOTuQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.982207+00:00Z"
+  }
+}

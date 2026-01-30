@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-DRESSER-1278",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DRESSER-1278.mp4",
+  "glosses": [
+    "chifforobe"
+  ],
+  "metadata": {
+    "word": "chifforobe",
+    "entry_word": "chifforobe",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/DRESSER-1278.mp4",
+    "word_page_link": "https://www.signasl.org/sign/chifforobe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.466853+00:00Z"
+  }
+}

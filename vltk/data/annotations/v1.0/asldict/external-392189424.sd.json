@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392189424.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392189424.sd.mp4?s=9bd4667896c03030753d545e33eec0c8d2939528&profile_id=164",
+  "glosses": [
+    "iconic"
+  ],
+  "metadata": {
+    "word": "iconic",
+    "entry_word": "Iconic",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392189424.sd.mp4?s=9bd4667896c03030753d545e33eec0c8d2939528&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/iconic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.435395+00:00Z"
+  }
+}

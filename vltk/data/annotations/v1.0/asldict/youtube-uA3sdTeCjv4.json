@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uA3sdTeCjv4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uA3sdTeCjv4.mp4",
+  "glosses": [
+    "not a big deal"
+  ],
+  "metadata": {
+    "word": "not a big deal",
+    "entry_word": "not a big deal",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uA3sdTeCjv4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/not-a-big-deal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.438962+00:00Z"
+  }
+}

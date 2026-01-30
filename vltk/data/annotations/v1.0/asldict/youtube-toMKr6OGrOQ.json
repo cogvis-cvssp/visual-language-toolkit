@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-toMKr6OGrOQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/toMKr6OGrOQ.mp4",
+  "glosses": [
+    "along with"
+  ],
+  "metadata": {
+    "word": "along with",
+    "entry_word": "along with",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/toMKr6OGrOQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/along-with"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.613663+00:00Z"
+  }
+}

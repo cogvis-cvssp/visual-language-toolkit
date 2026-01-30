@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-freedom",
+  "dataset": "asldict",
+  "video_relative_path": "videos/freedom.mp4",
+  "glosses": [
+    "freedom"
+  ],
+  "metadata": {
+    "word": "freedom",
+    "entry_word": "freedom",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/freedom.mp4",
+    "word_page_link": "https://www.signasl.org/sign/freedom"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.539456+00:00Z"
+  }
+}

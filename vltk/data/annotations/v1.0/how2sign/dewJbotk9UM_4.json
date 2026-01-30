@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dewJbotk9UM_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dewJbotk9UM-8-rgb_front.mp4",
+  "duration_sec": 34.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.37,
+      "end": 34.37,
+      "label": "They kind of fall, there's a lot of different variations, but they kind of fall in two brackets of cable chains and standard chain chains.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They kind of fall, there's a lot of different variations, but they kind of fall in two brackets of cable chains and standard chain chains.",
+  "metadata": {
+    "video_id": "dewJbotk9UM",
+    "sentence_id": "dewJbotk9UM_4",
+    "video_name": "dewJbotk9UM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.263605+00:00Z"
+  }
+}

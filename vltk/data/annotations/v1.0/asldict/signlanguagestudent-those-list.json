@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-those-list",
+  "dataset": "asldict",
+  "video_relative_path": "videos/those-list.mp4",
+  "glosses": [
+    "those list"
+  ],
+  "metadata": {
+    "word": "those list",
+    "entry_word": "those list",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/those-list.mp4",
+    "word_page_link": "https://www.signasl.org/sign/those-list"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.501374+00:00Z"
+  }
+}

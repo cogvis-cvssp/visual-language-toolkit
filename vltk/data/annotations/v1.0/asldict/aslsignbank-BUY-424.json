@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-BUY-424",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BUY-424.mp4",
+  "glosses": [
+    "purchase"
+  ],
+  "metadata": {
+    "word": "purchase",
+    "entry_word": "buy",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/BUY-424.mp4",
+    "word_page_link": "https://www.signasl.org/sign/purchase"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.186180+00:00Z"
+  }
+}

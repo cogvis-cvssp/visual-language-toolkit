@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hfC22JWhkIU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hfC22JWhkIU.mp4",
+  "glosses": [
+    "throw"
+  ],
+  "metadata": {
+    "word": "throw",
+    "entry_word": "confuse",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hfC22JWhkIU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/throw"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.544419+00:00Z"
+  }
+}

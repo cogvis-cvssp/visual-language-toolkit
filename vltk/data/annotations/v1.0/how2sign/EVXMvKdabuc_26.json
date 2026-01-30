@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EVXMvKdabuc_26",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EVXMvKdabuc-1-rgb_front.mp4",
+  "duration_sec": 164.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 148.46,
+      "end": 164.76,
+      "label": "They've got different flavors as well, milk chocolate, dark chocolate and white.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They've got different flavors as well, milk chocolate, dark chocolate and white.",
+  "metadata": {
+    "video_id": "EVXMvKdabuc",
+    "sentence_id": "EVXMvKdabuc_26",
+    "video_name": "EVXMvKdabuc-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.058215+00:00Z"
+  }
+}

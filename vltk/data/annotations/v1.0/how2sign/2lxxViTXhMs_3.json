@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2lxxViTXhMs_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2lxxViTXhMs-5-rgb_front.mp4",
+  "duration_sec": 48.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.73,
+      "end": 48.88,
+      "label": "It doesn't matter, what we're looking for is the flow of the audition, we're looking for the acting in the audition.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It doesn't matter, what we're looking for is the flow of the audition, we're looking for the acting in the audition.",
+  "metadata": {
+    "video_id": "2lxxViTXhMs",
+    "sentence_id": "2lxxViTXhMs_3",
+    "video_name": "2lxxViTXhMs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.461015+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uR6KFrNFSBs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uR6KFrNFSBs.mp4",
+  "glosses": [
+    "mislead"
+  ],
+  "metadata": {
+    "word": "mislead",
+    "entry_word": "mislead",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uR6KFrNFSBs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mislead"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.586586+00:00Z"
+  }
+}

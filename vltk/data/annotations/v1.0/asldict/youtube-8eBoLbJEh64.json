@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-8eBoLbJEh64",
+  "dataset": "asldict",
+  "video_relative_path": "videos/8eBoLbJEh64.mp4",
+  "glosses": [
+    "rue"
+  ],
+  "metadata": {
+    "word": "rue",
+    "entry_word": "repent",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/8eBoLbJEh64.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rue"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.144067+00:00Z"
+  }
+}

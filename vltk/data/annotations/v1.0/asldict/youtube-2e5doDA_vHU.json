@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2e5doDA_vHU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2e5doDA_vHU.mp4",
+  "glosses": [
+    "thicket"
+  ],
+  "metadata": {
+    "word": "thicket",
+    "entry_word": "coppice",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2e5doDA_vHU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thicket"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.457049+00:00Z"
+  }
+}

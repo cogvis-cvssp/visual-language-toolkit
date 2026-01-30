@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ObMcByIZFG8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ObMcByIZFG8.mp4",
+  "glosses": [
+    "spirit"
+  ],
+  "metadata": {
+    "word": "spirit",
+    "entry_word": "spirit",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ObMcByIZFG8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spirit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.366069+00:00Z"
+  }
+}

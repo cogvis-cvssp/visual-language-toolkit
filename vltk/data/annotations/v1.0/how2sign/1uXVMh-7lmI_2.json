@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1uXVMh-7lmI_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1uXVMh-7lmI-8-rgb_front.mp4",
+  "duration_sec": 17.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.15,
+      "end": 17.1,
+      "label": "Now when I garden, I always remember that it's my garden, and your garden is your garden, and it's all about you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now when I garden, I always remember that it's my garden, and your garden is your garden, and it's all about you.",
+  "metadata": {
+    "video_id": "1uXVMh-7lmI",
+    "sentence_id": "1uXVMh-7lmI_2",
+    "video_name": "1uXVMh-7lmI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.059630+00:00Z"
+  }
+}

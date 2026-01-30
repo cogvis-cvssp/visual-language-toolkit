@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cvn7htBA8Xc_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cvn7htBA8Xc-8-rgb_front.mp4",
+  "duration_sec": 26.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.78,
+      "end": 26.55,
+      "label": "As I mentioned, I like to lightly hold the dog's collar, bait them so they know that a command is to follow.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As I mentioned, I like to lightly hold the dog's collar, bait them so they know that a command is to follow.",
+  "metadata": {
+    "video_id": "cvn7htBA8Xc",
+    "sentence_id": "cvn7htBA8Xc_2",
+    "video_name": "cvn7htBA8Xc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.133422+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-9z4HIQlWiKM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9z4HIQlWiKM.mp4",
+  "glosses": [
+    "opalescence"
+  ],
+  "metadata": {
+    "word": "opalescence",
+    "entry_word": "iridescence",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/9z4HIQlWiKM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/opalescence"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.693341+00:00Z"
+  }
+}

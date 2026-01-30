@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11cwpeaDJzc_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11cwpeaDJzc-8-rgb_front.mp4",
+  "duration_sec": 84.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.75,
+      "end": 84.78,
+      "label": "You have to basically you're retraining those TMJ joints to kind of stay propped open and you're providing cushion for them, so the more that you can wear it the better it will be for you in the long run, but yes, every night definitely wear your night guard if you've been prescribed to wear it during driving, every time you get in the car, pop it in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You have to basically you're retraining those TMJ joints to kind of stay propped open and you're providing cushion for them, so the more that you can wear it the better it will be for you in the long run, but yes, every night definitely wear your night guard if you've been prescribed to wear it during driving, every time you get in the car, pop it in.",
+  "metadata": {
+    "video_id": "11cwpeaDJzc",
+    "sentence_id": "11cwpeaDJzc_7",
+    "video_name": "11cwpeaDJzc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.353740+00:00Z"
+  }
+}

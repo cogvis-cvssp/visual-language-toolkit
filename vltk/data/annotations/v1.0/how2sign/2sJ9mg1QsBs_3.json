@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2sJ9mg1QsBs_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2sJ9mg1QsBs-5-rgb_front.mp4",
+  "duration_sec": 44.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.42,
+      "end": 44.93,
+      "label": "It's like a leave in, and the Moroccan Oil Company has a beautiful and brilliant hair styling cream that puts the shine, and it actually treats the hair while you roll or set it, or blow dry it, and it conditions that hair really nicely also.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's like a leave in, and the Moroccan Oil Company has a beautiful and brilliant hair styling cream that puts the shine, and it actually treats the hair while you roll or set it, or blow dry it, and it conditions that hair really nicely also.",
+  "metadata": {
+    "video_id": "2sJ9mg1QsBs",
+    "sentence_id": "2sJ9mg1QsBs_3",
+    "video_name": "2sJ9mg1QsBs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.495676+00:00Z"
+  }
+}

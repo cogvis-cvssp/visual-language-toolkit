@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3leKwl-71Yg_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3leKwl-71Yg-5-rgb_front.mp4",
+  "duration_sec": 101.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.03,
+      "end": 101.44,
+      "label": "You can also find it in a lot of sewing stores, packages of thread that are specifically for hand sewing only and, there all waxed and there all a little thicker.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can also find it in a lot of sewing stores, packages of thread that are specifically for hand sewing only and, there all waxed and there all a little thicker.",
+  "metadata": {
+    "video_id": "3leKwl-71Yg",
+    "sentence_id": "3leKwl-71Yg_5",
+    "video_name": "3leKwl-71Yg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.749684+00:00Z"
+  }
+}

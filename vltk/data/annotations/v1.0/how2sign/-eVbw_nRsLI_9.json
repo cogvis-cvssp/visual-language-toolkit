@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-eVbw_nRsLI_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-eVbw_nRsLI-5-rgb_front.mp4",
+  "duration_sec": 82.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.5,
+      "end": 82.26,
+      "label": "So when I'm on sand I do kind of move my feet a lot because I'm trying to find that perfect balance.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So when I'm on sand I do kind of move my feet a lot because I'm trying to find that perfect balance.",
+  "metadata": {
+    "video_id": "-eVbw_nRsLI",
+    "sentence_id": "-eVbw_nRsLI_9",
+    "video_name": "-eVbw_nRsLI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.415903+00:00Z"
+  }
+}

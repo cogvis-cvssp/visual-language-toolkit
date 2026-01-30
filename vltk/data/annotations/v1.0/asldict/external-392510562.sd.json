@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392510562.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392510562.sd.mp4?s=c53336db44cfed1b4a972128421c25229d840e92&profile_id=164",
+  "glosses": [
+    "thesis"
+  ],
+  "metadata": {
+    "word": "thesis",
+    "entry_word": "Thesis",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392510562.sd.mp4?s=c53336db44cfed1b4a972128421c25229d840e92&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thesis"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.451951+00:00Z"
+  }
+}

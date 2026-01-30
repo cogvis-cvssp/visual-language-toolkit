@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391209629.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391209629.sd.mp4?s=d75bd4c88335e07402bd296cbe5b9bfa6c953db2&profile_id=164",
+  "glosses": [
+    "born"
+  ],
+  "metadata": {
+    "word": "born",
+    "entry_word": "Born",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391209629.sd.mp4?s=d75bd4c88335e07402bd296cbe5b9bfa6c953db2&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/born"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.368680+00:00Z"
+  }
+}

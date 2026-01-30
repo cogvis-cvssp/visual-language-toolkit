@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1oGQA9196jk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1oGQA9196jk.mp4",
+  "glosses": [
+    "ferromagnetic"
+  ],
+  "metadata": {
+    "word": "ferromagnetic",
+    "entry_word": "ferromagnetic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1oGQA9196jk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ferromagnetic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.998278+00:00Z"
+  }
+}

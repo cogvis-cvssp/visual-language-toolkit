@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0HObK-sd2ds_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0HObK-sd2ds-5-rgb_front.mp4",
+  "duration_sec": 22.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.17,
+      "end": 22.9,
+      "label": "You want bright lights so people can come in and check their makeup.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want bright lights so people can come in and check their makeup.",
+  "metadata": {
+    "video_id": "0HObK-sd2ds",
+    "sentence_id": "0HObK-sd2ds_4",
+    "video_name": "0HObK-sd2ds-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.929923+00:00Z"
+  }
+}

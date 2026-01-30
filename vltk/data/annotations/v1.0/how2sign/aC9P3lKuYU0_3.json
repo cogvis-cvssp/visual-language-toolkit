@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aC9P3lKuYU0_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aC9P3lKuYU0-3-rgb_front.mp4",
+  "duration_sec": 24.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.94,
+      "end": 24.86,
+      "label": "Good quality henna is always kept refrigerated and it's fresh and usually dated by the year that it's harvested.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Good quality henna is always kept refrigerated and it's fresh and usually dated by the year that it's harvested.",
+  "metadata": {
+    "video_id": "aC9P3lKuYU0",
+    "sentence_id": "aC9P3lKuYU0_3",
+    "video_name": "aC9P3lKuYU0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.419583+00:00Z"
+  }
+}

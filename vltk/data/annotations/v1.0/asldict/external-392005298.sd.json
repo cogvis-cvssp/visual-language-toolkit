@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392005298.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392005298.sd.mp4?s=d9c0ca2c64cb668300bcd720d2c818099522bd67&profile_id=164",
+  "glosses": [
+    "linesman"
+  ],
+  "metadata": {
+    "word": "linesman",
+    "entry_word": "Electrician",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392005298.sd.mp4?s=d9c0ca2c64cb668300bcd720d2c818099522bd67&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/linesman"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.771048+00:00Z"
+  }
+}

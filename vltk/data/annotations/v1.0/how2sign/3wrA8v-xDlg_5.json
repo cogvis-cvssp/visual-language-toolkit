@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3wrA8v-xDlg_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3wrA8v-xDlg-8-rgb_front.mp4",
+  "duration_sec": 88.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.32,
+      "end": 88.72,
+      "label": "A vest is pretty much literally means that it is going to be the same on both sides so that is why I drew it like this, it is easier to follow.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A vest is pretty much literally means that it is going to be the same on both sides so that is why I drew it like this, it is easier to follow.",
+  "metadata": {
+    "video_id": "3wrA8v-xDlg",
+    "sentence_id": "3wrA8v-xDlg_5",
+    "video_name": "3wrA8v-xDlg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.806789+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "157GUBMm-Yc_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/157GUBMm-Yc-8-rgb_front.mp4",
+  "duration_sec": 67.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.94,
+      "end": 67.39,
+      "label": "Air cooled VTwin motorcycles specifically in hot States, I would recommend running synthetic oils.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Air cooled VTwin motorcycles specifically in hot States, I would recommend running synthetic oils.",
+  "metadata": {
+    "video_id": "157GUBMm-Yc",
+    "sentence_id": "157GUBMm-Yc_6",
+    "video_name": "157GUBMm-Yc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.498831+00:00Z"
+  }
+}

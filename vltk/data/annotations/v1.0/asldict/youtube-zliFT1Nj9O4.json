@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zliFT1Nj9O4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zliFT1Nj9O4.mp4",
+  "glosses": [
+    "tissue"
+  ],
+  "metadata": {
+    "word": "tissue",
+    "entry_word": "tissue",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zliFT1Nj9O4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tissue"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.660244+00:00Z"
+  }
+}

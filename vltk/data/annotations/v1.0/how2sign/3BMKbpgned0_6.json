@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3BMKbpgned0_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3BMKbpgned0-3-rgb_front.mp4",
+  "duration_sec": 43.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.22,
+      "end": 43.63,
+      "label": "Now I'll take my scoring tool again, and score the top of the knob.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now I'll take my scoring tool again, and score the top of the knob.",
+  "metadata": {
+    "video_id": "3BMKbpgned0",
+    "sentence_id": "3BMKbpgned0_6",
+    "video_name": "3BMKbpgned0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.570856+00:00Z"
+  }
+}

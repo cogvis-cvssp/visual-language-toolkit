@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jlsgfwiGBgk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jlsgfwiGBgk.mp4",
+  "glosses": [
+    "instalment"
+  ],
+  "metadata": {
+    "word": "instalment",
+    "entry_word": "installment",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jlsgfwiGBgk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/instalment"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.873386+00:00Z"
+  }
+}

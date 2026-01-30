@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1P0oKY4FNyI_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1P0oKY4FNyI-8-rgb_front.mp4",
+  "duration_sec": 43.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.26,
+      "end": 43.6,
+      "label": "7 goes right between the 2 and the 5.",
+      "tier": "translation"
+    }
+  ],
+  "text": "7 goes right between the 2 and the 5.",
+  "metadata": {
+    "video_id": "1P0oKY4FNyI",
+    "sentence_id": "1P0oKY4FNyI_8",
+    "video_name": "1P0oKY4FNyI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.991290+00:00Z"
+  }
+}

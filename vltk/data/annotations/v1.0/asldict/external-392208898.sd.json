@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392208898.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392208898.sd.mp4?s=e1be63519fbee5509bffcf7e6bd2208d01a55a78&profile_id=164",
+  "glosses": [
+    "subscript"
+  ],
+  "metadata": {
+    "word": "subscript",
+    "entry_word": "Inferior",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392208898.sd.mp4?s=e1be63519fbee5509bffcf7e6bd2208d01a55a78&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/subscript"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.899528+00:00Z"
+  }
+}

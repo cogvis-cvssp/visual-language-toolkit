@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391145513.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391145513.sd.mp4?s=cd4f84b528f3320b78774c08b4ca75bd74885bad&profile_id=164",
+  "glosses": [
+    "snatch"
+  ],
+  "metadata": {
+    "word": "snatch",
+    "entry_word": "Abduct",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391145513.sd.mp4?s=cd4f84b528f3320b78774c08b4ca75bd74885bad&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/snatch"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.095026+00:00Z"
+  }
+}

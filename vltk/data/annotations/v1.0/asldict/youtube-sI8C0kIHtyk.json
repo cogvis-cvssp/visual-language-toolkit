@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sI8C0kIHtyk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sI8C0kIHtyk.mp4",
+  "glosses": [
+    "palisade"
+  ],
+  "metadata": {
+    "word": "palisade",
+    "entry_word": "palisade",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sI8C0kIHtyk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/palisade"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.954158+00:00Z"
+  }
+}

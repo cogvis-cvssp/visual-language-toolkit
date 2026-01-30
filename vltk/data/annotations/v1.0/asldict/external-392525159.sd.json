@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392525159.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392525159.sd.mp4?s=3491809f6109a34b23e0c76a6cb2ba52ee59dafd&profile_id=164",
+  "glosses": [
+    "torch"
+  ],
+  "metadata": {
+    "word": "torch",
+    "entry_word": "Torch",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392525159.sd.mp4?s=3491809f6109a34b23e0c76a6cb2ba52ee59dafd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/torch"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.756033+00:00Z"
+  }
+}

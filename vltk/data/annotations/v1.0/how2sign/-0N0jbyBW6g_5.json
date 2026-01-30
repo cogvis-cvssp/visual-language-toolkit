@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0N0jbyBW6g_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0N0jbyBW6g-5-rgb_front.mp4",
+  "duration_sec": 42.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.92,
+      "end": 42.33,
+      "label": "What the kit incorporates is a fabric background, usually the different colored threads, and a hoop for hooping and taut, to make the fabric taut.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What the kit incorporates is a fabric background, usually the different colored threads, and a hoop for hooping and taut, to make the fabric taut.",
+  "metadata": {
+    "video_id": "-0N0jbyBW6g",
+    "sentence_id": "-0N0jbyBW6g_5",
+    "video_name": "-0N0jbyBW6g-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.037260+00:00Z"
+  }
+}

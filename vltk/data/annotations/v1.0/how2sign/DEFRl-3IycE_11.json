@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DEFRl-3IycE_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DEFRl-3IycE-5-rgb_front.mp4",
+  "duration_sec": 87.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 84.22,
+      "end": 87.54,
+      "label": "It also balances the rest of the look really well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It also balances the rest of the look really well.",
+  "metadata": {
+    "video_id": "DEFRl-3IycE",
+    "sentence_id": "DEFRl-3IycE_11",
+    "video_name": "DEFRl-3IycE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.696553+00:00Z"
+  }
+}

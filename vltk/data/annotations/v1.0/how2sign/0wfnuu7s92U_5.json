@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0wfnuu7s92U_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0wfnuu7s92U-5-rgb_front.mp4",
+  "duration_sec": 81.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 55.56,
+      "end": 81.37,
+      "label": "So, what I've done, in this case, is I've brought a few snacks with me, a couple transportable snacks that I've brought are an apple, a small apple, a small pear, and I've even also brought a couple of healthy protein bars that are balanced in protein and healthy fat and a little bit of carbohydrates.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, what I've done, in this case, is I've brought a few snacks with me, a couple transportable snacks that I've brought are an apple, a small apple, a small pear, and I've even also brought a couple of healthy protein bars that are balanced in protein and healthy fat and a little bit of carbohydrates.",
+  "metadata": {
+    "video_id": "0wfnuu7s92U",
+    "sentence_id": "0wfnuu7s92U_5",
+    "video_name": "0wfnuu7s92U-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.189411+00:00Z"
+  }
+}

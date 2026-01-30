@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391166822.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391166822.sd.mp4?s=0078474f1b51c90eb4848624fa0a1fcee80eccdc&profile_id=164",
+  "glosses": [
+    "seemingly"
+  ],
+  "metadata": {
+    "word": "seemingly",
+    "entry_word": "Apparently",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391166822.sd.mp4?s=0078474f1b51c90eb4848624fa0a1fcee80eccdc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/seemingly"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.487929+00:00Z"
+  }
+}

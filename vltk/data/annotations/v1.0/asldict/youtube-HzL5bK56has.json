@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-HzL5bK56has",
+  "dataset": "asldict",
+  "video_relative_path": "videos/HzL5bK56has.mp4",
+  "glosses": [
+    "ensorcelled"
+  ],
+  "metadata": {
+    "word": "ensorcelled",
+    "entry_word": "bewitched",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/HzL5bK56has.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ensorcelled"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.381538+00:00Z"
+  }
+}

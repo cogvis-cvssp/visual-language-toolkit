@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cbuvayA-dEc_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cbuvayA-dEc-8-rgb_front.mp4",
+  "duration_sec": 34.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.01,
+      "end": 34.25,
+      "label": "So, you want to try to schedule it in your calendar to where you can get may be 1 or 2 hours here, another hour there, to add up to a full 8 hours of sleep.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, you want to try to schedule it in your calendar to where you can get may be 1 or 2 hours here, another hour there, to add up to a full 8 hours of sleep.",
+  "metadata": {
+    "video_id": "cbuvayA-dEc",
+    "sentence_id": "cbuvayA-dEc_2",
+    "video_name": "cbuvayA-dEc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.075778+00:00Z"
+  }
+}

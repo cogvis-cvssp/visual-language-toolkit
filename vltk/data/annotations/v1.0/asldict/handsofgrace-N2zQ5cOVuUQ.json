@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "handsofgrace-N2zQ5cOVuUQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/N2zQ5cOVuUQ.mp4",
+  "glosses": [
+    "guidance"
+  ],
+  "metadata": {
+    "word": "guidance",
+    "entry_word": "Counsel",
+    "entry_source": "Hands of Grace",
+    "video_link": "https://media.signbsl.com/videos/asl/handsofgrace/mp4/N2zQ5cOVuUQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/guidance"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.552404+00:00Z"
+  }
+}

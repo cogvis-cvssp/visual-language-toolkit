@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-vWo4Ktlg9fw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vWo4Ktlg9fw.mp4",
+  "glosses": [
+    "grind"
+  ],
+  "metadata": {
+    "word": "grind",
+    "entry_word": "grind",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/vWo4Ktlg9fw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/grind"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.471807+00:00Z"
+  }
+}

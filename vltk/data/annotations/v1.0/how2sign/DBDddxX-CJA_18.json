@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DBDddxX-CJA_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DBDddxX-CJA-8-rgb_front.mp4",
+  "duration_sec": 165.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 146.99,
+      "end": 165.42,
+      "label": "And, a lot of the good players, what they do is that if they're forced to take this queen earlier then they say okay I took a trick I wasn't counting on and maybe if I can take another one that I'm not counting on and there's an eleven bid on the table, perhaps I can go for a set.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, a lot of the good players, what they do is that if they're forced to take this queen earlier then they say okay I took a trick I wasn't counting on and maybe if I can take another one that I'm not counting on and there's an eleven bid on the table, perhaps I can go for a set.",
+  "metadata": {
+    "video_id": "DBDddxX-CJA",
+    "sentence_id": "DBDddxX-CJA_18",
+    "video_name": "DBDddxX-CJA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.670907+00:00Z"
+  }
+}

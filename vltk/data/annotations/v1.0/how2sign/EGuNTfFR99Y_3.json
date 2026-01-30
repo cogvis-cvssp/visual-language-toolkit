@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EGuNTfFR99Y_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EGuNTfFR99Y-8-rgb_front.mp4",
+  "duration_sec": 32.79,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.16,
+      "end": 32.79,
+      "label": "Now, between the first and third base coaches, there's actually a lot of communication going on, but each individual coach has different responsibilities.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, between the first and third base coaches, there's actually a lot of communication going on, but each individual coach has different responsibilities.",
+  "metadata": {
+    "video_id": "EGuNTfFR99Y",
+    "sentence_id": "EGuNTfFR99Y_3",
+    "video_name": "EGuNTfFR99Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.995782+00:00Z"
+  }
+}

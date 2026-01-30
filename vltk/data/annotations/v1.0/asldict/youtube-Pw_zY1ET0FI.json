@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Pw_zY1ET0FI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Pw_zY1ET0FI.mp4",
+  "glosses": [
+    "skirt"
+  ],
+  "metadata": {
+    "word": "skirt",
+    "entry_word": "SKIRT",
+    "entry_source": "Valencia ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Pw_zY1ET0FI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/skirt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.948005+00:00Z"
+  }
+}

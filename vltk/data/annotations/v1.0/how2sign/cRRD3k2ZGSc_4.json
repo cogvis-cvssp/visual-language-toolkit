@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cRRD3k2ZGSc_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cRRD3k2ZGSc-8-rgb_front.mp4",
+  "duration_sec": 85.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.59,
+      "end": 85.71,
+      "label": "What the steel wool allows you to do is get a really smooth surface as opposed to using a fine sand paper so we'll use the steel wool so in this case if we have put a coat of varnish or urethane or a shellac on this and we are in between coats then we can use the steel wool.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What the steel wool allows you to do is get a really smooth surface as opposed to using a fine sand paper so we'll use the steel wool so in this case if we have put a coat of varnish or urethane or a shellac on this and we are in between coats then we can use the steel wool.",
+  "metadata": {
+    "video_id": "cRRD3k2ZGSc",
+    "sentence_id": "cRRD3k2ZGSc_4",
+    "video_name": "cRRD3k2ZGSc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.024045+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gx5yJAkG2Nk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gx5yJAkG2Nk.mp4",
+  "glosses": [
+    "green beans"
+  ],
+  "metadata": {
+    "word": "green beans",
+    "entry_word": "green bean",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gx5yJAkG2Nk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/green-beans"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.442256+00:00Z"
+  }
+}

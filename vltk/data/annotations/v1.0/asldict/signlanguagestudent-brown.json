@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-brown",
+  "dataset": "asldict",
+  "video_relative_path": "videos/brown.mp4",
+  "glosses": [
+    "dark brown"
+  ],
+  "metadata": {
+    "word": "dark brown",
+    "entry_word": "brown",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/brown.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dark-brown"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.895907+00:00Z"
+  }
+}

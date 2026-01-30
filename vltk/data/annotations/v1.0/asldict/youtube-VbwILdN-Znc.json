@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VbwILdN-Znc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VbwILdN-Znc.mp4",
+  "glosses": [
+    "looseness of the bowels"
+  ],
+  "metadata": {
+    "word": "looseness of the bowels",
+    "entry_word": "diarrhea",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VbwILdN-Znc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/looseness-of-the-bowels"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.932778+00:00Z"
+  }
+}

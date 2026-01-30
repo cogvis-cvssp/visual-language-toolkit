@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-classroom",
+  "dataset": "asldict",
+  "video_relative_path": "videos/classroom.mp4",
+  "glosses": [
+    "schoolroom"
+  ],
+  "metadata": {
+    "word": "schoolroom",
+    "entry_word": "classroom",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/classroom.mp4",
+    "word_page_link": "https://www.signasl.org/sign/schoolroom"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.361112+00:00Z"
+  }
+}

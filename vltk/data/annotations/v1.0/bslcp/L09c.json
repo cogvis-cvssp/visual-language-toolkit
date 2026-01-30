@@ -1,0 +1,7242 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "L09c",
+  "dataset": "bslcp",
+  "duration_sec": 331.725,
+  "segments": [
+    {
+      "start": 1.16,
+      "end": 1.28,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a1"
+      }
+    },
+    {
+      "start": 1.29,
+      "end": 1.88,
+      "label": "DISCUSS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a2"
+      }
+    },
+    {
+      "start": 1.89,
+      "end": 2.32,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a3"
+      }
+    },
+    {
+      "start": 2.33,
+      "end": 2.64,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a4"
+      }
+    },
+    {
+      "start": 2.65,
+      "end": 3.165,
+      "label": "FANTASTIC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a5"
+      }
+    },
+    {
+      "start": 3.175,
+      "end": 3.715,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a6"
+      }
+    },
+    {
+      "start": 3.725,
+      "end": 4.925,
+      "label": "WHEN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a7"
+      }
+    },
+    {
+      "start": 4.935,
+      "end": 6.04,
+      "label": "WEDNESDAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a8"
+      }
+    },
+    {
+      "start": 6.05,
+      "end": 6.195,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a9"
+      }
+    },
+    {
+      "start": 6.205,
+      "end": 6.44,
+      "label": "REGULAR",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a10"
+      }
+    },
+    {
+      "start": 6.45,
+      "end": 6.76,
+      "label": "WORK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a11"
+      }
+    },
+    {
+      "start": 6.77,
+      "end": 7.245,
+      "label": "SEE-HEAR",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a12"
+      }
+    },
+    {
+      "start": 7.255,
+      "end": 7.68,
+      "label": "VIDEO-CAMERA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a13"
+      }
+    },
+    {
+      "start": 7.69,
+      "end": 8.045,
+      "label": "GO-TO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a14"
+      }
+    },
+    {
+      "start": 8.055,
+      "end": 8.72,
+      "label": "DIFFERENT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a15"
+      }
+    },
+    {
+      "start": 8.73,
+      "end": 9.04,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a16"
+      }
+    },
+    {
+      "start": 9.05,
+      "end": 9.36,
+      "label": "WEDNESDAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a17"
+      }
+    },
+    {
+      "start": 9.37,
+      "end": 9.68,
+      "label": "NAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a18"
+      }
+    },
+    {
+      "start": 9.69,
+      "end": 9.79,
+      "label": "WHAT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a19"
+      }
+    },
+    {
+      "start": 9.8,
+      "end": 11.125,
+      "label": "FS:DARBY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a20"
+      }
+    },
+    {
+      "start": 11.135,
+      "end": 11.525,
+      "label": "AND",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a21"
+      }
+    },
+    {
+      "start": 11.535,
+      "end": 12.725,
+      "label": "FS:JOAN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a22"
+      }
+    },
+    {
+      "start": 13.37,
+      "end": 13.96,
+      "label": "TYPICAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a23"
+      }
+    },
+    {
+      "start": 13.97,
+      "end": 14.645,
+      "label": "OLD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a24"
+      }
+    },
+    {
+      "start": 14.655,
+      "end": 15.56,
+      "label": "TYPICAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a25"
+      }
+    },
+    {
+      "start": 15.57,
+      "end": 16.32,
+      "label": "FLOCK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a26"
+      }
+    },
+    {
+      "start": 16.33,
+      "end": 16.485,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a27"
+      }
+    },
+    {
+      "start": 16.495,
+      "end": 16.845,
+      "label": "PLAN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a28"
+      }
+    },
+    {
+      "start": 16.855,
+      "end": 17.205,
+      "label": "WHAT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a29"
+      }
+    },
+    {
+      "start": 17.215,
+      "end": 17.765,
+      "label": "HOLIDAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a30"
+      }
+    },
+    {
+      "start": 17.775,
+      "end": 19.005,
+      "label": "TENT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a31"
+      }
+    },
+    {
+      "start": 19.015,
+      "end": 19.405,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a32"
+      }
+    },
+    {
+      "start": 19.415,
+      "end": 20.645,
+      "label": "FS:HAYLING(HY)(FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a33"
+      }
+    },
+    {
+      "start": 20.655,
+      "end": 22.565,
+      "label": "FS:HAYLING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a34"
+      }
+    },
+    {
+      "start": 22.575,
+      "end": 23.725,
+      "label": "TOWN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a35"
+      }
+    },
+    {
+      "start": 23.735,
+      "end": 24.6,
+      "label": "?PORTSMOUTH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a36"
+      }
+    },
+    {
+      "start": 24.63,
+      "end": 24.775,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a37"
+      }
+    },
+    {
+      "start": 25.055,
+      "end": 25.2,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a38"
+      }
+    },
+    {
+      "start": 25.21,
+      "end": 25.405,
+      "label": "FS:I-ISLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a39"
+      }
+    },
+    {
+      "start": 25.415,
+      "end": 25.965,
+      "label": "WIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a40"
+      }
+    },
+    {
+      "start": 25.975,
+      "end": 26.24,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a41"
+      }
+    },
+    {
+      "start": 26.25,
+      "end": 26.525,
+      "label": "FS:I-ISLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a42"
+      }
+    },
+    {
+      "start": 26.535,
+      "end": 27.24,
+      "label": "WIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a43"
+      }
+    },
+    {
+      "start": 27.25,
+      "end": 27.445,
+      "label": "BUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a44"
+      }
+    },
+    {
+      "start": 27.455,
+      "end": 27.845,
+      "label": "NEXT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a45"
+      }
+    },
+    {
+      "start": 27.855,
+      "end": 27.965,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a46"
+      }
+    },
+    {
+      "start": 27.975,
+      "end": 28.2,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a47"
+      }
+    },
+    {
+      "start": 28.21,
+      "end": 28.485,
+      "label": "WIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a49"
+      }
+    },
+    {
+      "start": 28.495,
+      "end": 28.765,
+      "label": "NEAR",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a50"
+      }
+    },
+    {
+      "start": 28.775,
+      "end": 28.96,
+      "label": "WHERE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a51"
+      }
+    },
+    {
+      "start": 28.97,
+      "end": 30.045,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a52"
+      }
+    },
+    {
+      "start": 30.055,
+      "end": 30.48,
+      "label": "FS:I-ISLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a53"
+      }
+    },
+    {
+      "start": 30.49,
+      "end": 31.085,
+      "label": "WIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a54"
+      }
+    },
+    {
+      "start": 31.205,
+      "end": 32.32,
+      "label": "PORTSMOUTH (FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a55"
+      }
+    },
+    {
+      "start": 32.33,
+      "end": 33.32,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a56"
+      }
+    },
+    {
+      "start": 33.33,
+      "end": 33.485,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a57"
+      }
+    },
+    {
+      "start": 33.495,
+      "end": 33.68,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a58"
+      }
+    },
+    {
+      "start": 33.69,
+      "end": 34.68,
+      "label": "PORTSMOUTH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a59"
+      }
+    },
+    {
+      "start": 34.69,
+      "end": 35.52,
+      "label": "FS:P-PORTSMOUTH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a60"
+      }
+    },
+    {
+      "start": 35.53,
+      "end": 36.005,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a61"
+      }
+    },
+    {
+      "start": 36.015,
+      "end": 36.285,
+      "label": "WIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a62"
+      }
+    },
+    {
+      "start": 36.295,
+      "end": 36.52,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a63"
+      }
+    },
+    {
+      "start": 36.53,
+      "end": 37.885,
+      "label": "FS:S-SOUTHAMPTON",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a64"
+      }
+    },
+    {
+      "start": 39.08,
+      "end": 39.4,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a65"
+      }
+    },
+    {
+      "start": 39.41,
+      "end": 39.96,
+      "label": "KNOW-NOT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a66"
+      }
+    },
+    {
+      "start": 40.25,
+      "end": 40.685,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a67"
+      }
+    },
+    {
+      "start": 40.695,
+      "end": 41.285,
+      "label": "ARRIVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a68"
+      }
+    },
+    {
+      "start": 41.295,
+      "end": 41.92,
+      "label": "SURPRISE04",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a69"
+      }
+    },
+    {
+      "start": 41.93,
+      "end": 42.365,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a70"
+      }
+    },
+    {
+      "start": 42.375,
+      "end": 42.525,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a71"
+      }
+    },
+    {
+      "start": 42.535,
+      "end": 43.08,
+      "label": "FS:M-MICHAEL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a72"
+      }
+    },
+    {
+      "start": 43.09,
+      "end": 44.32,
+      "label": "FS:W-WEBSTER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a73"
+      }
+    },
+    {
+      "start": 44.33,
+      "end": 44.525,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a74"
+      }
+    },
+    {
+      "start": 44.535,
+      "end": 44.76,
+      "label": "FS:D-DANIEL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a75"
+      }
+    },
+    {
+      "start": 44.77,
+      "end": 45.04,
+      "label": "FS:W-WEBSTER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a76"
+      }
+    },
+    {
+      "start": 45.05,
+      "end": 45.56,
+      "label": "FATHER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a77"
+      }
+    },
+    {
+      "start": 45.57,
+      "end": 45.92,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a78"
+      }
+    },
+    {
+      "start": 45.93,
+      "end": 46.405,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a79"
+      }
+    },
+    {
+      "start": 46.415,
+      "end": 46.965,
+      "label": "PLAN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a80"
+      }
+    },
+    {
+      "start": 46.975,
+      "end": 47.12,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a81"
+      }
+    },
+    {
+      "start": 47.13,
+      "end": 47.24,
+      "label": "BEEN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a82"
+      }
+    },
+    {
+      "start": 47.25,
+      "end": 47.725,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a83"
+      }
+    },
+    {
+      "start": 47.735,
+      "end": 48.325,
+      "label": "FLOCK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a84"
+      }
+    },
+    {
+      "start": 48.335,
+      "end": 49.04,
+      "label": "REDUCE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a85"
+      }
+    },
+    {
+      "start": 49.05,
+      "end": 49.485,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a86"
+      }
+    },
+    {
+      "start": 49.495,
+      "end": 50.075,
+      "label": "HUNDRED",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a87"
+      }
+    },
+    {
+      "start": 50.085,
+      "end": 50.445,
+      "label": "START02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a88"
+      }
+    },
+    {
+      "start": 50.455,
+      "end": 50.805,
+      "label": "ONE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a89"
+      }
+    },
+    {
+      "start": 50.815,
+      "end": 51.365,
+      "label": "FS:DAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a90"
+      }
+    },
+    {
+      "start": 51.375,
+      "end": 51.76,
+      "label": "FLOCK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a91"
+      }
+    },
+    {
+      "start": 51.77,
+      "end": 52.045,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a92"
+      }
+    },
+    {
+      "start": 52.055,
+      "end": 52.635,
+      "label": "PT:LOCPL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a93"
+      }
+    },
+    {
+      "start": 52.645,
+      "end": 53.405,
+      "label": "FLOCK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a96"
+      }
+    },
+    {
+      "start": 53.415,
+      "end": 53.64,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a97"
+      }
+    },
+    {
+      "start": 53.65,
+      "end": 54.12,
+      "label": "SIGN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a98"
+      }
+    },
+    {
+      "start": 54.13,
+      "end": 54.96,
+      "label": "BINGO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a99"
+      }
+    },
+    {
+      "start": 54.97,
+      "end": 55.28,
+      "label": "OVER-TIME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a100"
+      }
+    },
+    {
+      "start": 55.29,
+      "end": 55.8,
+      "label": "TYPICAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a101"
+      }
+    },
+    {
+      "start": 55.82,
+      "end": 56.08,
+      "label": "OLD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a102"
+      }
+    },
+    {
+      "start": 56.09,
+      "end": 56.765,
+      "label": "TYPICAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a103"
+      }
+    },
+    {
+      "start": 56.775,
+      "end": 57.0,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a104"
+      }
+    },
+    {
+      "start": 57.01,
+      "end": 57.28,
+      "label": "WHY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a105"
+      }
+    },
+    {
+      "start": 57.29,
+      "end": 57.56,
+      "label": "HAVE-A-LOOK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a106"
+      }
+    },
+    {
+      "start": 57.57,
+      "end": 58.005,
+      "label": "INTERVAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a107"
+      }
+    },
+    {
+      "start": 58.015,
+      "end": 58.28,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a108"
+      }
+    },
+    {
+      "start": 58.29,
+      "end": 58.6,
+      "label": "FIVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a109"
+      }
+    },
+    {
+      "start": 58.61,
+      "end": 59.64,
+      "label": "FS:DAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a110"
+      }
+    },
+    {
+      "start": 59.65,
+      "end": 59.885,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a111"
+      }
+    },
+    {
+      "start": 59.895,
+      "end": 60.205,
+      "label": "GRAB",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a112"
+      }
+    },
+    {
+      "start": 60.215,
+      "end": 60.68,
+      "label": "HOLIDAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a113"
+      }
+    },
+    {
+      "start": 60.69,
+      "end": 61.72,
+      "label": "TENT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a114"
+      }
+    },
+    {
+      "start": 61.73,
+      "end": 61.92,
+      "label": "BUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a115"
+      }
+    },
+    {
+      "start": 61.93,
+      "end": 62.44,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a116"
+      }
+    },
+    {
+      "start": 62.45,
+      "end": 63.16,
+      "label": "G:ERM",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a117"
+      }
+    },
+    {
+      "start": 63.17,
+      "end": 63.48,
+      "label": "FS:P-UNKNOWN(FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a118"
+      }
+    },
+    {
+      "start": 63.49,
+      "end": 64.525,
+      "label": "FS:B-BUTLINS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a119"
+      }
+    },
+    {
+      "start": 64.535,
+      "end": 64.845,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a120"
+      }
+    },
+    {
+      "start": 64.855,
+      "end": 65.16,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a121"
+      }
+    },
+    {
+      "start": 65.17,
+      "end": 65.445,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a122"
+      }
+    },
+    {
+      "start": 65.455,
+      "end": 66.4,
+      "label": "HUNDRED-TWO^FIVE^ZERO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a123"
+      }
+    },
+    {
+      "start": 66.41,
+      "end": 67.16,
+      "label": "BOOKED",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a125"
+      }
+    },
+    {
+      "start": 67.17,
+      "end": 67.845,
+      "label": "SURPRISE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a126"
+      }
+    },
+    {
+      "start": 67.855,
+      "end": 68.765,
+      "label": "BOOKED",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a127"
+      }
+    },
+    {
+      "start": 68.775,
+      "end": 69.36,
+      "label": "REAMS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a128"
+      }
+    },
+    {
+      "start": 69.37,
+      "end": 69.6,
+      "label": "MEANING(FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a129"
+      }
+    },
+    {
+      "start": 69.61,
+      "end": 69.965,
+      "label": "CALL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a130"
+      }
+    },
+    {
+      "start": 69.975,
+      "end": 70.325,
+      "label": "CAN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a131"
+      }
+    },
+    {
+      "start": 70.335,
+      "end": 70.525,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a132"
+      }
+    },
+    {
+      "start": 70.535,
+      "end": 71.045,
+      "label": "FULL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a133"
+      }
+    },
+    {
+      "start": 71.055,
+      "end": 71.8,
+      "label": "FOUR02-HUNDRED",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a134"
+      }
+    },
+    {
+      "start": 71.81,
+      "end": 72.045,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a135"
+      }
+    },
+    {
+      "start": 72.055,
+      "end": 72.645,
+      "label": "BAD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a136"
+      }
+    },
+    {
+      "start": 72.655,
+      "end": 73.32,
+      "label": "HEARING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a137"
+      }
+    },
+    {
+      "start": 73.33,
+      "end": 73.725,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a138"
+      }
+    },
+    {
+      "start": 73.735,
+      "end": 74.28,
+      "label": "HAVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a139"
+      }
+    },
+    {
+      "start": 74.29,
+      "end": 74.485,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a140"
+      }
+    },
+    {
+      "start": 74.495,
+      "end": 74.795,
+      "label": "PRAY(FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a141"
+      }
+    },
+    {
+      "start": 74.805,
+      "end": 75.0,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a142"
+      }
+    },
+    {
+      "start": 75.01,
+      "end": 75.645,
+      "label": "ALRIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a143"
+      }
+    },
+    {
+      "start": 75.655,
+      "end": 75.975,
+      "label": "INFORM",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a144"
+      }
+    },
+    {
+      "start": 75.985,
+      "end": 76.485,
+      "label": "HEARING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a145"
+      }
+    },
+    {
+      "start": 76.495,
+      "end": 77.04,
+      "label": "SORRY02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a146"
+      }
+    },
+    {
+      "start": 77.05,
+      "end": 77.48,
+      "label": "CAN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a147"
+      }
+    },
+    {
+      "start": 77.49,
+      "end": 77.6,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a149"
+      }
+    },
+    {
+      "start": 77.61,
+      "end": 78.56,
+      "label": "DELAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a150"
+      }
+    },
+    {
+      "start": 78.57,
+      "end": 78.995,
+      "label": "HEARING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a151"
+      }
+    },
+    {
+      "start": 79.005,
+      "end": 80.32,
+      "label": "BITTER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a152"
+      }
+    },
+    {
+      "start": 80.33,
+      "end": 80.925,
+      "label": "DEAF",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a153"
+      }
+    },
+    {
+      "start": 80.935,
+      "end": 82.0,
+      "label": "GRAB",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a154"
+      }
+    },
+    {
+      "start": 82.01,
+      "end": 83.04,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a155"
+      }
+    },
+    {
+      "start": 83.05,
+      "end": 83.485,
+      "label": "G:EXCLAMATION",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a156"
+      }
+    },
+    {
+      "start": 83.495,
+      "end": 83.845,
+      "label": "NOTHING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a157"
+      }
+    },
+    {
+      "start": 84.52,
+      "end": 84.88,
+      "label": "OVER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a158"
+      }
+    },
+    {
+      "start": 84.89,
+      "end": 85.4,
+      "label": "AGE-FIVE^ZERO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a159"
+      }
+    },
+    {
+      "start": 86.2,
+      "end": 86.645,
+      "label": "MUST",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a160"
+      }
+    },
+    {
+      "start": 86.655,
+      "end": 86.84,
+      "label": "OVER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a161"
+      }
+    },
+    {
+      "start": 86.85,
+      "end": 87.285,
+      "label": "AGE-FIVE^ZERO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a162"
+      }
+    },
+    {
+      "start": 87.295,
+      "end": 87.52,
+      "label": "G:EXCLAIMATION",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a163"
+      }
+    },
+    {
+      "start": 87.53,
+      "end": 88.205,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a164"
+      }
+    },
+    {
+      "start": 88.215,
+      "end": 88.4,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a165"
+      }
+    },
+    {
+      "start": 88.41,
+      "end": 89.16,
+      "label": "ARRIVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a166"
+      }
+    },
+    {
+      "start": 89.17,
+      "end": 90.407,
+      "label": "SIGN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a167"
+      }
+    },
+    {
+      "start": 90.418,
+      "end": 90.8,
+      "label": "SIGN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a169"
+      }
+    },
+    {
+      "start": 90.81,
+      "end": 91.085,
+      "label": "BUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a170"
+      }
+    },
+    {
+      "start": 91.095,
+      "end": 91.48,
+      "label": "FANTASTIC(FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a171"
+      }
+    },
+    {
+      "start": 91.49,
+      "end": 91.6,
+      "label": "PT:DET",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a172"
+      }
+    },
+    {
+      "start": 91.61,
+      "end": 92.4,
+      "label": "BINGO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a173"
+      }
+    },
+    {
+      "start": 92.41,
+      "end": 92.96,
+      "label": "NO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a174"
+      }
+    },
+    {
+      "start": 92.97,
+      "end": 93.405,
+      "label": "SIGN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a175"
+      }
+    },
+    {
+      "start": 93.415,
+      "end": 93.84,
+      "label": "PT:PRO3PL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a176"
+      }
+    },
+    {
+      "start": 93.85,
+      "end": 95.125,
+      "label": "BINGO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a177"
+      }
+    },
+    {
+      "start": 95.135,
+      "end": 96.23,
+      "label": "SPREAD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a178"
+      }
+    },
+    {
+      "start": 96.24,
+      "end": 96.92,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a535"
+      }
+    },
+    {
+      "start": 96.935,
+      "end": 97.2,
+      "label": "HUNDRED-FOUR02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a179"
+      }
+    },
+    {
+      "start": 97.21,
+      "end": 97.405,
+      "label": "BIG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a180"
+      }
+    },
+    {
+      "start": 97.415,
+      "end": 97.64,
+      "label": "HALL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a181"
+      }
+    },
+    {
+      "start": 97.65,
+      "end": 97.96,
+      "label": "BIG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a182"
+      }
+    },
+    {
+      "start": 98.49,
+      "end": 98.725,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a183"
+      }
+    },
+    {
+      "start": 98.735,
+      "end": 98.885,
+      "label": "PT:POSS3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a184"
+      }
+    },
+    {
+      "start": 98.895,
+      "end": 99.6,
+      "label": "HAPPY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a185"
+      }
+    },
+    {
+      "start": 99.61,
+      "end": 100.36,
+      "label": "POP-SINGER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a186"
+      }
+    },
+    {
+      "start": 100.37,
+      "end": 101.44,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a187"
+      }
+    },
+    {
+      "start": 101.45,
+      "end": 102.0,
+      "label": "LOOK02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a188"
+      }
+    },
+    {
+      "start": 102.01,
+      "end": 102.165,
+      "label": "WHAT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a189"
+      }
+    },
+    {
+      "start": 102.175,
+      "end": 102.4,
+      "label": "ALL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a190"
+      }
+    },
+    {
+      "start": 102.41,
+      "end": 102.56,
+      "label": "WHAT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a191"
+      }
+    },
+    {
+      "start": 102.57,
+      "end": 102.965,
+      "label": "GREY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a192"
+      }
+    },
+    {
+      "start": 102.975,
+      "end": 103.76,
+      "label": "UNIVERSAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a193"
+      }
+    },
+    {
+      "start": 103.77,
+      "end": 104.24,
+      "label": "CLSS:HAIR",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a194"
+      }
+    },
+    {
+      "start": 104.25,
+      "end": 104.685,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a195"
+      }
+    },
+    {
+      "start": 104.695,
+      "end": 104.88,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a196"
+      }
+    },
+    {
+      "start": 104.89,
+      "end": 105.64,
+      "label": "VIDEO-CAMERA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a197"
+      }
+    },
+    {
+      "start": 105.65,
+      "end": 106.114,
+      "label": "PT:BODY-HEAD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a198"
+      }
+    },
+    {
+      "start": 106.13,
+      "end": 106.68,
+      "label": "DSEW(FIST)-AT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a199"
+      }
+    },
+    {
+      "start": 106.69,
+      "end": 107.365,
+      "label": "FLAT-SURFACE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a200"
+      }
+    },
+    {
+      "start": 107.371,
+      "end": 107.68,
+      "label": "GREY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a201"
+      }
+    },
+    {
+      "start": 107.69,
+      "end": 107.92,
+      "label": "FLAT-SURFACE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a202"
+      }
+    },
+    {
+      "start": 107.93,
+      "end": 108.605,
+      "label": "BALD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a203"
+      }
+    },
+    {
+      "start": 108.615,
+      "end": 108.88,
+      "label": "FLAT-SURFACE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a204"
+      }
+    },
+    {
+      "start": 108.89,
+      "end": 109.68,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a205"
+      }
+    },
+    {
+      "start": 109.69,
+      "end": 110.085,
+      "label": "WOW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a206"
+      }
+    },
+    {
+      "start": 110.095,
+      "end": 110.445,
+      "label": "BUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a207"
+      }
+    },
+    {
+      "start": 110.455,
+      "end": 110.565,
+      "label": "PEOPLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a208"
+      }
+    },
+    {
+      "start": 110.575,
+      "end": 111.325,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a209"
+      }
+    },
+    {
+      "start": 111.335,
+      "end": 112.565,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a210"
+      }
+    },
+    {
+      "start": 112.575,
+      "end": 113.0,
+      "label": "SIGN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a211"
+      }
+    },
+    {
+      "start": 113.01,
+      "end": 113.36,
+      "label": "G:HEY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a212"
+      }
+    },
+    {
+      "start": 113.37,
+      "end": 113.52,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a213"
+      }
+    },
+    {
+      "start": 113.53,
+      "end": 113.725,
+      "label": "REMEMBER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a214"
+      }
+    },
+    {
+      "start": 113.735,
+      "end": 114.155,
+      "label": "G:HEY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a215"
+      }
+    },
+    {
+      "start": 114.165,
+      "end": 114.565,
+      "label": "PAST",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a217"
+      }
+    },
+    {
+      "start": 114.575,
+      "end": 115.24,
+      "label": "FS:WAR",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a219"
+      }
+    },
+    {
+      "start": 115.25,
+      "end": 115.485,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a220"
+      }
+    },
+    {
+      "start": 115.495,
+      "end": 115.92,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a221"
+      }
+    },
+    {
+      "start": 115.93,
+      "end": 116.445,
+      "label": "EXPLAIN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a222"
+      }
+    },
+    {
+      "start": 116.455,
+      "end": 117.48,
+      "label": "SIGN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a223"
+      }
+    },
+    {
+      "start": 117.49,
+      "end": 117.725,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a224"
+      }
+    },
+    {
+      "start": 117.735,
+      "end": 118.16,
+      "label": "PT:PRO3PL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a225"
+      }
+    },
+    {
+      "start": 118.17,
+      "end": 119.325,
+      "label": "DIFFERENT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a226"
+      }
+    },
+    {
+      "start": 119.335,
+      "end": 119.485,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a227"
+      }
+    },
+    {
+      "start": 119.495,
+      "end": 119.605,
+      "label": "BEEN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a228"
+      }
+    },
+    {
+      "start": 119.615,
+      "end": 120.005,
+      "label": "SN:BLACKPOOL(BLACK^FS:P-POOL)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a229"
+      }
+    },
+    {
+      "start": 120.015,
+      "end": 120.39,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a231"
+      }
+    },
+    {
+      "start": 120.4,
+      "end": 121.12,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a232"
+      }
+    },
+    {
+      "start": 128.52,
+      "end": 129.365,
+      "label": "WORK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a233"
+      }
+    },
+    {
+      "start": 129.375,
+      "end": 130.205,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a234"
+      }
+    },
+    {
+      "start": 130.44,
+      "end": 130.885,
+      "label": "REALLY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a235"
+      }
+    },
+    {
+      "start": 132.28,
+      "end": 132.52,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a236"
+      }
+    },
+    {
+      "start": 132.53,
+      "end": 132.965,
+      "label": "LIVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a237"
+      }
+    },
+    {
+      "start": 132.975,
+      "end": 133.48,
+      "label": "NORTH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a238"
+      }
+    },
+    {
+      "start": 133.49,
+      "end": 133.925,
+      "label": "LONDON",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a239"
+      }
+    },
+    {
+      "start": 133.935,
+      "end": 134.205,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a240"
+      }
+    },
+    {
+      "start": 134.215,
+      "end": 134.565,
+      "label": "NORTH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a241"
+      }
+    },
+    {
+      "start": 134.575,
+      "end": 134.845,
+      "label": "LONDON",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a242"
+      }
+    },
+    {
+      "start": 134.855,
+      "end": 135.0,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a243"
+      }
+    },
+    {
+      "start": 135.01,
+      "end": 135.6,
+      "label": "FROM-TO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a244"
+      }
+    },
+    {
+      "start": 135.61,
+      "end": 136.635,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a245"
+      }
+    },
+    {
+      "start": 137.56,
+      "end": 137.875,
+      "label": "REALLY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a246"
+      }
+    },
+    {
+      "start": 138.96,
+      "end": 139.205,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a247"
+      }
+    },
+    {
+      "start": 139.215,
+      "end": 139.84,
+      "label": "NOTHING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a248"
+      }
+    },
+    {
+      "start": 152.36,
+      "end": 153.64,
+      "label": "FS:MELA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a249"
+      }
+    },
+    {
+      "start": 153.65,
+      "end": 153.805,
+      "label": "NO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a250"
+      }
+    },
+    {
+      "start": 153.815,
+      "end": 155.12,
+      "label": "FS:GALA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a251"
+      }
+    },
+    {
+      "start": 155.13,
+      "end": 156.005,
+      "label": "FS:MELA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a252"
+      }
+    },
+    {
+      "start": 156.015,
+      "end": 156.2,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a253"
+      }
+    },
+    {
+      "start": 156.21,
+      "end": 156.715,
+      "label": "PARTY02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a254"
+      }
+    },
+    {
+      "start": 157.565,
+      "end": 158.045,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a255"
+      }
+    },
+    {
+      "start": 158.375,
+      "end": 158.8,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a257"
+      }
+    },
+    {
+      "start": 158.81,
+      "end": 159.165,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a258"
+      }
+    },
+    {
+      "start": 159.175,
+      "end": 159.64,
+      "label": "SN:FIFI(KNOCK-FOR-SIX)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a259"
+      }
+    },
+    {
+      "start": 159.65,
+      "end": 160.16,
+      "label": "VIDEO-CAMERA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a261"
+      }
+    },
+    {
+      "start": 160.17,
+      "end": 160.445,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a262"
+      }
+    },
+    {
+      "start": 160.815,
+      "end": 161.28,
+      "label": "BIRMINGHAM",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a263"
+      }
+    },
+    {
+      "start": 161.29,
+      "end": 161.84,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a264"
+      }
+    },
+    {
+      "start": 161.85,
+      "end": 162.285,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a265"
+      }
+    },
+    {
+      "start": 162.295,
+      "end": 163.04,
+      "label": "BIRMINGHAM",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a266"
+      }
+    },
+    {
+      "start": 163.64,
+      "end": 164.84,
+      "label": "AMAZED",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a267"
+      }
+    },
+    {
+      "start": 164.85,
+      "end": 165.245,
+      "label": "PAST",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a268"
+      }
+    },
+    {
+      "start": 165.255,
+      "end": 165.4,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a269"
+      }
+    },
+    {
+      "start": 165.41,
+      "end": 165.56,
+      "label": "BEEN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a270"
+      }
+    },
+    {
+      "start": 165.57,
+      "end": 165.88,
+      "label": "BIRMINGHAM",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a271"
+      }
+    },
+    {
+      "start": 165.89,
+      "end": 166.24,
+      "label": "DEAF-CLUB",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a272"
+      }
+    },
+    {
+      "start": 166.25,
+      "end": 166.765,
+      "label": "PAST",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a273"
+      }
+    },
+    {
+      "start": 166.775,
+      "end": 167.045,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a274"
+      }
+    },
+    {
+      "start": 167.055,
+      "end": 167.28,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a275"
+      }
+    },
+    {
+      "start": 167.29,
+      "end": 167.805,
+      "label": "TRUE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a276"
+      }
+    },
+    {
+      "start": 167.815,
+      "end": 168.325,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a277"
+      }
+    },
+    {
+      "start": 169.245,
+      "end": 171.0,
+      "label": "FS:BID",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a278"
+      }
+    },
+    {
+      "start": 171.01,
+      "end": 171.365,
+      "label": "PAST",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a279"
+      }
+    },
+    {
+      "start": 171.375,
+      "end": 171.8,
+      "label": "GO-IN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a280"
+      }
+    },
+    {
+      "start": 171.81,
+      "end": 172.245,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a281"
+      }
+    },
+    {
+      "start": 172.255,
+      "end": 173.485,
+      "label": "ROOM",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a282"
+      }
+    },
+    {
+      "start": 173.495,
+      "end": 174.6,
+      "label": "FORWARD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a283"
+      }
+    },
+    {
+      "start": 174.615,
+      "end": 175.36,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a284"
+      }
+    },
+    {
+      "start": 175.375,
+      "end": 175.965,
+      "label": "DSEW(CYL)-MOVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a285"
+      }
+    },
+    {
+      "start": 175.975,
+      "end": 176.48,
+      "label": "PUB",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a286"
+      }
+    },
+    {
+      "start": 176.49,
+      "end": 177.16,
+      "label": "OLD^FS:F-FASHIONED",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a287"
+      }
+    },
+    {
+      "start": 177.18,
+      "end": 177.84,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a289"
+      }
+    },
+    {
+      "start": 177.85,
+      "end": 177.965,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a290"
+      }
+    },
+    {
+      "start": 177.975,
+      "end": 178.84,
+      "label": "DEMOLISH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a291"
+      }
+    },
+    {
+      "start": 178.85,
+      "end": 179.765,
+      "label": "EMPTY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a292"
+      }
+    },
+    {
+      "start": 179.775,
+      "end": 180.485,
+      "label": "BUILD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a293"
+      }
+    },
+    {
+      "start": 180.495,
+      "end": 181.4,
+      "label": "NEW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a294"
+      }
+    },
+    {
+      "start": 181.41,
+      "end": 181.72,
+      "label": "DSS(5)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a295"
+      }
+    },
+    {
+      "start": 181.73,
+      "end": 182.12,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a296"
+      }
+    },
+    {
+      "start": 182.13,
+      "end": 182.96,
+      "label": "SN:CANARY-WHARF(FS:C-CANARY^FS:W-WHARF)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a297"
+      }
+    },
+    {
+      "start": 182.97,
+      "end": 183.445,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a299"
+      }
+    },
+    {
+      "start": 183.455,
+      "end": 184.52,
+      "label": "METAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a300"
+      }
+    },
+    {
+      "start": 184.53,
+      "end": 185.645,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a301"
+      }
+    },
+    {
+      "start": 185.655,
+      "end": 186.34,
+      "label": "DSS(5)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a302"
+      }
+    },
+    {
+      "start": 186.35,
+      "end": 186.84,
+      "label": "TOP",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a303"
+      }
+    },
+    {
+      "start": 186.85,
+      "end": 187.245,
+      "label": "RIGHTWARDS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a304"
+      }
+    },
+    {
+      "start": 187.255,
+      "end": 187.92,
+      "label": "DSS(CYL)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a305"
+      }
+    },
+    {
+      "start": 187.93,
+      "end": 188.365,
+      "label": "NOT-HAVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a306"
+      }
+    },
+    {
+      "start": 188.375,
+      "end": 188.835,
+      "label": "FORWARD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a307"
+      }
+    },
+    {
+      "start": 188.845,
+      "end": 189.205,
+      "label": "BACKWARD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a308"
+      }
+    },
+    {
+      "start": 189.215,
+      "end": 189.525,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a309"
+      }
+    },
+    {
+      "start": 189.535,
+      "end": 190.44,
+      "label": "DSS(FLAT)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a310"
+      }
+    },
+    {
+      "start": 190.45,
+      "end": 190.805,
+      "label": "DSS(CYL)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a311"
+      }
+    },
+    {
+      "start": 190.815,
+      "end": 192.005,
+      "label": "DSS(FLAT)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a312"
+      }
+    },
+    {
+      "start": 192.015,
+      "end": 192.845,
+      "label": "DSS(CYL)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a313"
+      }
+    },
+    {
+      "start": 192.855,
+      "end": 193.96,
+      "label": "NEW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a314"
+      }
+    },
+    {
+      "start": 194.325,
+      "end": 194.635,
+      "label": "GO-IN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a315"
+      }
+    },
+    {
+      "start": 195.21,
+      "end": 195.645,
+      "label": "PUB",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a317"
+      }
+    },
+    {
+      "start": 195.655,
+      "end": 195.765,
+      "label": "G:EXCLAMATION",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a318"
+      }
+    },
+    {
+      "start": 195.775,
+      "end": 196.24,
+      "label": "PERFECT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a319"
+      }
+    },
+    {
+      "start": 196.25,
+      "end": 196.965,
+      "label": "NO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a320"
+      }
+    },
+    {
+      "start": 196.975,
+      "end": 197.565,
+      "label": "NEW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a321"
+      }
+    },
+    {
+      "start": 197.575,
+      "end": 198.525,
+      "label": "EMPTY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a322"
+      }
+    },
+    {
+      "start": 198.531,
+      "end": 199.68,
+      "label": "LITTLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a323"
+      }
+    },
+    {
+      "start": 199.69,
+      "end": 201.005,
+      "label": "EMPTY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a324"
+      }
+    },
+    {
+      "start": 201.015,
+      "end": 201.525,
+      "label": "EMPTY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a325"
+      }
+    },
+    {
+      "start": 201.535,
+      "end": 201.885,
+      "label": "BUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a326"
+      }
+    },
+    {
+      "start": 201.895,
+      "end": 202.245,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a327"
+      }
+    },
+    {
+      "start": 202.255,
+      "end": 203.205,
+      "label": "LOVELY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a328"
+      }
+    },
+    {
+      "start": 203.215,
+      "end": 203.755,
+      "label": "UP",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a329"
+      }
+    },
+    {
+      "start": 203.765,
+      "end": 204.36,
+      "label": "TWO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a330"
+      }
+    },
+    {
+      "start": 204.37,
+      "end": 204.96,
+      "label": "UPWARD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a331"
+      }
+    },
+    {
+      "start": 204.97,
+      "end": 205.32,
+      "label": "PT:DET/PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a332"
+      }
+    },
+    {
+      "start": 205.33,
+      "end": 205.88,
+      "label": "HALL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a333"
+      }
+    },
+    {
+      "start": 205.89,
+      "end": 206.605,
+      "label": "MEETING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a334"
+      }
+    },
+    {
+      "start": 206.615,
+      "end": 207.2,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a335"
+      }
+    },
+    {
+      "start": 207.21,
+      "end": 208.16,
+      "label": "FANTASTIC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a336"
+      }
+    },
+    {
+      "start": 211.44,
+      "end": 211.715,
+      "label": "INDECIPHERABLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a337"
+      }
+    },
+    {
+      "start": 211.725,
+      "end": 212.04,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a338"
+      }
+    },
+    {
+      "start": 212.05,
+      "end": 212.245,
+      "label": "G:EXCLAIMATION",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a339"
+      }
+    },
+    {
+      "start": 212.255,
+      "end": 212.68,
+      "label": "FANTASTIC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a340"
+      }
+    },
+    {
+      "start": 212.69,
+      "end": 212.925,
+      "label": "BUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a341"
+      }
+    },
+    {
+      "start": 212.935,
+      "end": 213.765,
+      "label": "BAD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a342"
+      }
+    },
+    {
+      "start": 213.775,
+      "end": 214.24,
+      "label": "ALL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a343"
+      }
+    },
+    {
+      "start": 214.25,
+      "end": 214.79,
+      "label": "DEAF-AND-DUMB",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a344"
+      }
+    },
+    {
+      "start": 214.8,
+      "end": 215.12,
+      "label": "LIVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a345"
+      }
+    },
+    {
+      "start": 215.13,
+      "end": 215.525,
+      "label": "AREA",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a346"
+      }
+    },
+    {
+      "start": 215.535,
+      "end": 216.645,
+      "label": "OBJECT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a347"
+      }
+    },
+    {
+      "start": 217.08,
+      "end": 217.16,
+      "label": "KNOW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a348"
+      }
+    },
+    {
+      "start": 217.17,
+      "end": 217.4,
+      "label": "WHY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a349"
+      }
+    },
+    {
+      "start": 217.41,
+      "end": 217.765,
+      "label": "PT:PROSG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a350"
+      }
+    },
+    {
+      "start": 217.775,
+      "end": 218.2,
+      "label": "CONTROL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a351"
+      }
+    },
+    {
+      "start": 218.21,
+      "end": 218.685,
+      "label": "HEARING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a352"
+      }
+    },
+    {
+      "start": 218.695,
+      "end": 219.36,
+      "label": "CONTROL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a353"
+      }
+    },
+    {
+      "start": 219.37,
+      "end": 219.8,
+      "label": "TRUE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a354"
+      }
+    },
+    {
+      "start": 227.88,
+      "end": 228.525,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a355"
+      }
+    },
+    {
+      "start": 228.88,
+      "end": 229.085,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a356"
+      }
+    },
+    {
+      "start": 238.955,
+      "end": 239.16,
+      "label": "INDECIPHERABLE(BC)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a357"
+      }
+    },
+    {
+      "start": 240.52,
+      "end": 241.365,
+      "label": "DEAF",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a358"
+      }
+    },
+    {
+      "start": 241.375,
+      "end": 242.205,
+      "label": "LOVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a359"
+      }
+    },
+    {
+      "start": 242.215,
+      "end": 243.58,
+      "label": "ANGRY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a360"
+      }
+    },
+    {
+      "start": 243.59,
+      "end": 243.96,
+      "label": "PT:PROSG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a361"
+      }
+    },
+    {
+      "start": 243.97,
+      "end": 244.24,
+      "label": "HEAR",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a362"
+      }
+    },
+    {
+      "start": 244.25,
+      "end": 244.405,
+      "label": "PT:LAST",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a363"
+      }
+    },
+    {
+      "start": 244.415,
+      "end": 244.765,
+      "label": "NETBALL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a364"
+      }
+    },
+    {
+      "start": 244.775,
+      "end": 245.24,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a365"
+      }
+    },
+    {
+      "start": 245.25,
+      "end": 246.92,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a366"
+      }
+    },
+    {
+      "start": 246.93,
+      "end": 247.365,
+      "label": "BAD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a367"
+      }
+    },
+    {
+      "start": 247.375,
+      "end": 247.725,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a368"
+      }
+    },
+    {
+      "start": 247.735,
+      "end": 247.96,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a369"
+      }
+    },
+    {
+      "start": 247.97,
+      "end": 248.56,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a370"
+      }
+    },
+    {
+      "start": 248.57,
+      "end": 248.765,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a371"
+      }
+    },
+    {
+      "start": 248.775,
+      "end": 249.16,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a372"
+      }
+    },
+    {
+      "start": 249.17,
+      "end": 249.645,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a373"
+      }
+    },
+    {
+      "start": 250.605,
+      "end": 250.925,
+      "label": "BAD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a374"
+      }
+    },
+    {
+      "start": 251.55,
+      "end": 252.205,
+      "label": "RIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a375"
+      }
+    },
+    {
+      "start": 253.04,
+      "end": 253.79,
+      "label": "BAD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a376"
+      }
+    },
+    {
+      "start": 254.39,
+      "end": 255.045,
+      "label": "TYPICAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a377"
+      }
+    },
+    {
+      "start": 255.055,
+      "end": 255.885,
+      "label": "DEAF",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a378"
+      }
+    },
+    {
+      "start": 255.895,
+      "end": 256.475,
+      "label": "TYPICAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a379"
+      }
+    },
+    {
+      "start": 258.72,
+      "end": 259.24,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a380"
+      }
+    },
+    {
+      "start": 259.475,
+      "end": 259.755,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a381"
+      }
+    },
+    {
+      "start": 260.36,
+      "end": 260.595,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a382"
+      }
+    },
+    {
+      "start": 260.605,
+      "end": 260.8,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a383"
+      }
+    },
+    {
+      "start": 260.81,
+      "end": 261.045,
+      "label": "NOT-YET",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a384"
+      }
+    },
+    {
+      "start": 261.055,
+      "end": 261.445,
+      "label": "LOOK02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a385"
+      }
+    },
+    {
+      "start": 261.455,
+      "end": 261.725,
+      "label": "SINCE(FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a386"
+      }
+    },
+    {
+      "start": 261.735,
+      "end": 262.485,
+      "label": "FROM-TO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a387"
+      }
+    },
+    {
+      "start": 262.495,
+      "end": 262.68,
+      "label": "NOT-YET",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a388"
+      }
+    },
+    {
+      "start": 262.69,
+      "end": 262.925,
+      "label": "MEET",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a389"
+      }
+    },
+    {
+      "start": 262.935,
+      "end": 263.36,
+      "label": "BROTHER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a390"
+      }
+    },
+    {
+      "start": 263.37,
+      "end": 263.6,
+      "label": "NOT-YET",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a391"
+      }
+    },
+    {
+      "start": 263.61,
+      "end": 263.96,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a392"
+      }
+    },
+    {
+      "start": 263.97,
+      "end": 264.56,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a393"
+      }
+    },
+    {
+      "start": 267.68,
+      "end": 268.08,
+      "label": "OVER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a394"
+      }
+    },
+    {
+      "start": 268.09,
+      "end": 268.2,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a395"
+      }
+    },
+    {
+      "start": 268.21,
+      "end": 268.485,
+      "label": "PREFER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a396"
+      }
+    },
+    {
+      "start": 268.495,
+      "end": 269.12,
+      "label": "NAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a397"
+      }
+    },
+    {
+      "start": 269.13,
+      "end": 269.88,
+      "label": "MOVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a398"
+      }
+    },
+    {
+      "start": 269.89,
+      "end": 270.125,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a399"
+      }
+    },
+    {
+      "start": 270.135,
+      "end": 270.56,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a400"
+      }
+    },
+    {
+      "start": 270.57,
+      "end": 270.88,
+      "label": "RIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a401"
+      }
+    },
+    {
+      "start": 270.89,
+      "end": 271.64,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a402"
+      }
+    },
+    {
+      "start": 271.65,
+      "end": 271.96,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a403"
+      }
+    },
+    {
+      "start": 271.97,
+      "end": 272.44,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a404"
+      }
+    },
+    {
+      "start": 274.4,
+      "end": 274.72,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a405"
+      }
+    },
+    {
+      "start": 279.565,
+      "end": 279.885,
+      "label": "RIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a406"
+      }
+    },
+    {
+      "start": 283.16,
+      "end": 283.405,
+      "label": "RIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a407"
+      }
+    },
+    {
+      "start": 283.415,
+      "end": 283.685,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a408"
+      }
+    },
+    {
+      "start": 286.32,
+      "end": 286.68,
+      "label": "TRUE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a409"
+      }
+    },
+    {
+      "start": 286.69,
+      "end": 287.645,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a410"
+      }
+    },
+    {
+      "start": 287.655,
+      "end": 288.285,
+      "label": "SN:DERING-EMPLOYMENT(FS:D-UNKNOWN(FALSE-START)^ROUND)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a411"
+      }
+    },
+    {
+      "start": 288.295,
+      "end": 289.0,
+      "label": "WORK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a413"
+      }
+    },
+    {
+      "start": 289.01,
+      "end": 289.8,
+      "label": "COMMUNITY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a414"
+      }
+    },
+    {
+      "start": 289.81,
+      "end": 290.52,
+      "label": "RELATIONSHIP",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a415"
+      }
+    },
+    {
+      "start": 290.53,
+      "end": 290.925,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a416"
+      }
+    },
+    {
+      "start": 290.935,
+      "end": 292.765,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a417"
+      }
+    },
+    {
+      "start": 292.775,
+      "end": 294.36,
+      "label": "RIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a418"
+      }
+    },
+    {
+      "start": 294.37,
+      "end": 294.64,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a419"
+      }
+    },
+    {
+      "start": 294.65,
+      "end": 295.005,
+      "label": "RIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a420"
+      }
+    },
+    {
+      "start": 295.015,
+      "end": 295.24,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a421"
+      }
+    },
+    {
+      "start": 295.25,
+      "end": 295.76,
+      "label": "WHY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a422"
+      }
+    },
+    {
+      "start": 295.77,
+      "end": 296.36,
+      "label": "IMPORTANT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a423"
+      }
+    },
+    {
+      "start": 296.37,
+      "end": 297.245,
+      "label": "COMMUNITY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a424"
+      }
+    },
+    {
+      "start": 297.255,
+      "end": 297.805,
+      "label": "GROW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a425"
+      }
+    },
+    {
+      "start": 297.815,
+      "end": 298.2,
+      "label": "GROW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a426"
+      }
+    },
+    {
+      "start": 298.21,
+      "end": 298.48,
+      "label": "RELATIONSHIP",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a427"
+      }
+    },
+    {
+      "start": 298.49,
+      "end": 298.685,
+      "label": "ALL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a428"
+      }
+    },
+    {
+      "start": 298.695,
+      "end": 298.92,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a429"
+      }
+    },
+    {
+      "start": 298.93,
+      "end": 299.16,
+      "label": "THINK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a430"
+      }
+    },
+    {
+      "start": 299.17,
+      "end": 299.28,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a431"
+      }
+    },
+    {
+      "start": 299.29,
+      "end": 299.645,
+      "label": "WHY-NOT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a432"
+      }
+    },
+    {
+      "start": 299.655,
+      "end": 300.36,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a433"
+      }
+    },
+    {
+      "start": 300.37,
+      "end": 300.76,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a434"
+      }
+    },
+    {
+      "start": 300.77,
+      "end": 301.205,
+      "label": "WANT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a435"
+      }
+    },
+    {
+      "start": 301.215,
+      "end": 301.765,
+      "label": "CONTINUE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a436"
+      }
+    },
+    {
+      "start": 301.775,
+      "end": 302.57,
+      "label": "WHAT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a437"
+      }
+    },
+    {
+      "start": 302.58,
+      "end": 303.12,
+      "label": "COUNCIL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a438"
+      }
+    },
+    {
+      "start": 303.13,
+      "end": 303.68,
+      "label": "GROUP",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a439"
+      }
+    },
+    {
+      "start": 303.69,
+      "end": 304.325,
+      "label": "ARGUE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a440"
+      }
+    },
+    {
+      "start": 304.335,
+      "end": 304.605,
+      "label": "CAN-NOT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a441"
+      }
+    },
+    {
+      "start": 304.615,
+      "end": 304.885,
+      "label": "WIN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a442"
+      }
+    },
+    {
+      "start": 304.895,
+      "end": 305.32,
+      "label": "MONEY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a443"
+      }
+    },
+    {
+      "start": 305.33,
+      "end": 305.565,
+      "label": "PAYMENT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a444"
+      }
+    },
+    {
+      "start": 305.575,
+      "end": 305.84,
+      "label": "DEAF-CLUB",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a445"
+      }
+    },
+    {
+      "start": 305.85,
+      "end": 306.085,
+      "label": "PT:DETPL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a446"
+      }
+    },
+    {
+      "start": 306.095,
+      "end": 306.405,
+      "label": "OR",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a447"
+      }
+    },
+    {
+      "start": 306.415,
+      "end": 306.48,
+      "label": "PT:DET",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a448"
+      }
+    },
+    {
+      "start": 306.49,
+      "end": 306.88,
+      "label": "WORK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a449"
+      }
+    },
+    {
+      "start": 306.89,
+      "end": 307.125,
+      "label": "MONEY02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a450"
+      }
+    },
+    {
+      "start": 307.135,
+      "end": 307.885,
+      "label": "PAYMENT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a451"
+      }
+    },
+    {
+      "start": 307.895,
+      "end": 308.605,
+      "label": "OVER-TIME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a452"
+      }
+    },
+    {
+      "start": 308.615,
+      "end": 309.16,
+      "label": "WHY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a453"
+      }
+    },
+    {
+      "start": 309.17,
+      "end": 313.08,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a454"
+      }
+    },
+    {
+      "start": 313.09,
+      "end": 313.325,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a455"
+      }
+    },
+    {
+      "start": 313.335,
+      "end": 313.52,
+      "label": "TITLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a456"
+      }
+    },
+    {
+      "start": 313.53,
+      "end": 314.32,
+      "label": "SERVICE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a457"
+      }
+    },
+    {
+      "start": 314.33,
+      "end": 315.005,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a458"
+      }
+    },
+    {
+      "start": 315.015,
+      "end": 315.605,
+      "label": "PT:PRO3PL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a459"
+      }
+    },
+    {
+      "start": 315.615,
+      "end": 316.04,
+      "label": "SAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a460"
+      }
+    },
+    {
+      "start": 316.05,
+      "end": 316.36,
+      "label": "BUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a461"
+      }
+    },
+    {
+      "start": 316.37,
+      "end": 316.76,
+      "label": "BUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a462"
+      }
+    },
+    {
+      "start": 316.77,
+      "end": 317.085,
+      "label": "SERVICE(FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a463"
+      }
+    },
+    {
+      "start": 317.095,
+      "end": 317.245,
+      "label": "PT:",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a464"
+      }
+    },
+    {
+      "start": 317.255,
+      "end": 317.4,
+      "label": "TITLE (FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a465"
+      }
+    },
+    {
+      "start": 317.41,
+      "end": 318.24,
+      "label": "BUSINESS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a466"
+      }
+    },
+    {
+      "start": 318.25,
+      "end": 318.445,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a467"
+      }
+    },
+    {
+      "start": 318.455,
+      "end": 318.805,
+      "label": "MUST",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a468"
+      }
+    },
+    {
+      "start": 318.815,
+      "end": 319.2,
+      "label": "RESPECT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a469"
+      }
+    },
+    {
+      "start": 319.21,
+      "end": 319.92,
+      "label": "PT:PRO2PL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a470"
+      }
+    },
+    {
+      "start": 319.93,
+      "end": 320.445,
+      "label": "WHY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a471"
+      }
+    },
+    {
+      "start": 320.455,
+      "end": 320.64,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a472"
+      }
+    },
+    {
+      "start": 320.65,
+      "end": 321.005,
+      "label": "LIKE-NOT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a473"
+      }
+    },
+    {
+      "start": 321.015,
+      "end": 321.285,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a474"
+      }
+    },
+    {
+      "start": 321.295,
+      "end": 321.635,
+      "label": "DO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a475"
+      }
+    },
+    {
+      "start": 321.645,
+      "end": 321.925,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a476"
+      }
+    },
+    {
+      "start": 321.935,
+      "end": 322.445,
+      "label": "ESCAPE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a477"
+      }
+    },
+    {
+      "start": 322.455,
+      "end": 322.725,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a478"
+      }
+    },
+    {
+      "start": 322.735,
+      "end": 322.845,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a479"
+      }
+    },
+    {
+      "start": 322.855,
+      "end": 323.365,
+      "label": "DEBT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a480"
+      }
+    },
+    {
+      "start": 323.375,
+      "end": 323.6,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a481"
+      }
+    },
+    {
+      "start": 323.61,
+      "end": 324.12,
+      "label": "WHY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a482"
+      }
+    },
+    {
+      "start": 324.13,
+      "end": 324.845,
+      "label": "BUSINESS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a483"
+      }
+    },
+    {
+      "start": 324.855,
+      "end": 325.32,
+      "label": "IMAGINE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a484"
+      }
+    },
+    {
+      "start": 325.33,
+      "end": 325.8,
+      "label": "LOVELY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a485"
+      }
+    },
+    {
+      "start": 325.81,
+      "end": 326.36,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a486"
+      }
+    },
+    {
+      "start": 326.37,
+      "end": 326.725,
+      "label": "BECAUSE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a487"
+      }
+    },
+    {
+      "start": 326.735,
+      "end": 326.92,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a488"
+      }
+    },
+    {
+      "start": 326.93,
+      "end": 327.23,
+      "label": "LIKE-NOT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a489"
+      }
+    },
+    {
+      "start": 327.24,
+      "end": 327.56,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a490"
+      }
+    },
+    {
+      "start": 327.57,
+      "end": 327.725,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a491"
+      }
+    },
+    {
+      "start": 327.735,
+      "end": 327.885,
+      "label": "NO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a492"
+      }
+    },
+    {
+      "start": 327.895,
+      "end": 328.12,
+      "label": "BUY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a493"
+      }
+    },
+    {
+      "start": 328.13,
+      "end": 328.325,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a494"
+      }
+    },
+    {
+      "start": 328.335,
+      "end": 329.125,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a495"
+      }
+    },
+    {
+      "start": 329.135,
+      "end": 329.32,
+      "label": "NO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a496"
+      }
+    },
+    {
+      "start": 329.33,
+      "end": 329.72,
+      "label": "GO-TO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a497"
+      }
+    },
+    {
+      "start": 329.73,
+      "end": 330.925,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a498"
+      }
+    },
+    {
+      "start": 330.931,
+      "end": 331.205,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a499"
+      }
+    },
+    {
+      "start": 331.215,
+      "end": 331.725,
+      "label": "PT:POSS2SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a500"
+      }
+    },
+    {
+      "start": 1.29,
+      "end": 1.88,
+      "label": "DISCUSS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1050"
+      }
+    },
+    {
+      "start": 2.65,
+      "end": 3.165,
+      "label": "FANTASTIC",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1051"
+      }
+    },
+    {
+      "start": 4.935,
+      "end": 6.04,
+      "label": "WEDNESDAY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1052"
+      }
+    },
+    {
+      "start": 6.205,
+      "end": 6.44,
+      "label": "REGULAR",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1053"
+      }
+    },
+    {
+      "start": 6.45,
+      "end": 6.76,
+      "label": "WORK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1054"
+      }
+    },
+    {
+      "start": 7.255,
+      "end": 7.68,
+      "label": "VIDEO-CAMERA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1055"
+      }
+    },
+    {
+      "start": 7.69,
+      "end": 8.045,
+      "label": "GO-TO",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1056"
+      }
+    },
+    {
+      "start": 8.055,
+      "end": 8.72,
+      "label": "DIFFERENT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1057"
+      }
+    },
+    {
+      "start": 9.05,
+      "end": 9.36,
+      "label": "WEDNESDAY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1058"
+      }
+    },
+    {
+      "start": 9.8,
+      "end": 11.125,
+      "label": "FS:DARBY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1059"
+      }
+    },
+    {
+      "start": 11.535,
+      "end": 12.725,
+      "label": "FS:JOAN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1060"
+      }
+    },
+    {
+      "start": 12.735,
+      "end": 13.0,
+      "label": "HEAR",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a501"
+      }
+    },
+    {
+      "start": 13.01,
+      "end": 13.36,
+      "label": "PT:PRO2SG",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a502"
+      }
+    },
+    {
+      "start": 15.57,
+      "end": 16.32,
+      "label": "FLOCK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1061"
+      }
+    },
+    {
+      "start": 16.495,
+      "end": 16.845,
+      "label": "PLAN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1062"
+      }
+    },
+    {
+      "start": 17.215,
+      "end": 17.765,
+      "label": "HOLIDAY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1063"
+      }
+    },
+    {
+      "start": 17.775,
+      "end": 19.005,
+      "label": "TENT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1064"
+      }
+    },
+    {
+      "start": 19.415,
+      "end": 20.645,
+      "label": "FS:HAYLING(HY)(FALSE-START)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1065"
+      }
+    },
+    {
+      "start": 20.655,
+      "end": 22.565,
+      "label": "FS:HAYLING",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1066"
+      }
+    },
+    {
+      "start": 24.775,
+      "end": 25.045,
+      "label": "TOWN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a503"
+      }
+    },
+    {
+      "start": 25.055,
+      "end": 25.2,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1067"
+      }
+    },
+    {
+      "start": 25.21,
+      "end": 25.405,
+      "label": "FS:I-ISLE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1068"
+      }
+    },
+    {
+      "start": 25.415,
+      "end": 25.965,
+      "label": "WIGHT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1069"
+      }
+    },
+    {
+      "start": 25.975,
+      "end": 26.24,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1070"
+      }
+    },
+    {
+      "start": 26.25,
+      "end": 26.525,
+      "label": "FS:I-ISLE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1071"
+      }
+    },
+    {
+      "start": 26.535,
+      "end": 27.24,
+      "label": "WIGHT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1072"
+      }
+    },
+    {
+      "start": 28.21,
+      "end": 28.485,
+      "label": "WIGHT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1073"
+      }
+    },
+    {
+      "start": 28.495,
+      "end": 28.765,
+      "label": "NEAR",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1074"
+      }
+    },
+    {
+      "start": 30.055,
+      "end": 30.48,
+      "label": "FS:I-ISLE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1075"
+      }
+    },
+    {
+      "start": 30.49,
+      "end": 31.085,
+      "label": "WIGHT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1076"
+      }
+    },
+    {
+      "start": 33.69,
+      "end": 34.68,
+      "label": "PORTSMOUTH",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1077"
+      }
+    },
+    {
+      "start": 34.69,
+      "end": 35.52,
+      "label": "FS:P-PORTSMOUTH",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1078"
+      }
+    },
+    {
+      "start": 36.015,
+      "end": 36.285,
+      "label": "WIGHT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1079"
+      }
+    },
+    {
+      "start": 36.53,
+      "end": 37.885,
+      "label": "FS:S-SOUTHAMPTON",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1080"
+      }
+    },
+    {
+      "start": 39.08,
+      "end": 39.4,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1081"
+      }
+    },
+    {
+      "start": 39.41,
+      "end": 39.96,
+      "label": "KNOW-NOT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1082"
+      }
+    },
+    {
+      "start": 40.695,
+      "end": 41.285,
+      "label": "ARRIVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1083"
+      }
+    },
+    {
+      "start": 42.535,
+      "end": 43.08,
+      "label": "FS:M-MICHAEL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1084"
+      }
+    },
+    {
+      "start": 43.09,
+      "end": 44.32,
+      "label": "FS:W-WEBSTER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1085"
+      }
+    },
+    {
+      "start": 44.535,
+      "end": 44.76,
+      "label": "FS:D-DANIEL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1086"
+      }
+    },
+    {
+      "start": 44.77,
+      "end": 45.04,
+      "label": "FS:W-WEBSTER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1087"
+      }
+    },
+    {
+      "start": 45.05,
+      "end": 45.56,
+      "label": "FATHER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1088"
+      }
+    },
+    {
+      "start": 46.415,
+      "end": 46.965,
+      "label": "PLAN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1089"
+      }
+    },
+    {
+      "start": 47.735,
+      "end": 48.325,
+      "label": "FLOCK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1090"
+      }
+    },
+    {
+      "start": 48.335,
+      "end": 49.04,
+      "label": "REDUCE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1091"
+      }
+    },
+    {
+      "start": 49.05,
+      "end": 49.485,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1092"
+      }
+    },
+    {
+      "start": 50.085,
+      "end": 50.445,
+      "label": "START02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1093"
+      }
+    },
+    {
+      "start": 50.815,
+      "end": 51.365,
+      "label": "FS:DAY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1094"
+      }
+    },
+    {
+      "start": 51.375,
+      "end": 51.76,
+      "label": "FLOCK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1095"
+      }
+    },
+    {
+      "start": 51.77,
+      "end": 52.045,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1096"
+      }
+    },
+    {
+      "start": 52.645,
+      "end": 53.405,
+      "label": "FLOCK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1097"
+      }
+    },
+    {
+      "start": 53.415,
+      "end": 53.64,
+      "label": "PT:",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1098"
+      }
+    },
+    {
+      "start": 53.65,
+      "end": 54.12,
+      "label": "SIGN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1099"
+      }
+    },
+    {
+      "start": 54.13,
+      "end": 54.96,
+      "label": "BINGO",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1100"
+      }
+    },
+    {
+      "start": 54.97,
+      "end": 55.28,
+      "label": "OVER-TIME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1101"
+      }
+    },
+    {
+      "start": 55.29,
+      "end": 55.8,
+      "label": "TYPICAL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1102"
+      }
+    },
+    {
+      "start": 55.82,
+      "end": 56.08,
+      "label": "OLD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1103"
+      }
+    },
+    {
+      "start": 56.09,
+      "end": 56.765,
+      "label": "TYPICAL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1104"
+      }
+    },
+    {
+      "start": 57.57,
+      "end": 58.005,
+      "label": "INTERVAL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1105"
+      }
+    },
+    {
+      "start": 58.015,
+      "end": 58.28,
+      "label": "PT:LOC",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1106"
+      }
+    },
+    {
+      "start": 58.61,
+      "end": 59.64,
+      "label": "FS:DAY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1107"
+      }
+    },
+    {
+      "start": 59.895,
+      "end": 60.205,
+      "label": "GRAB",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1108"
+      }
+    },
+    {
+      "start": 60.215,
+      "end": 60.68,
+      "label": "HOLIDAY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1109"
+      }
+    },
+    {
+      "start": 60.69,
+      "end": 61.72,
+      "label": "TENT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1110"
+      }
+    },
+    {
+      "start": 61.93,
+      "end": 62.44,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1111"
+      }
+    },
+    {
+      "start": 62.45,
+      "end": 63.16,
+      "label": "G:ERM",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1112"
+      }
+    },
+    {
+      "start": 63.17,
+      "end": 63.48,
+      "label": "FS:P-UNKNOWN(FALSE-START)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1113"
+      }
+    },
+    {
+      "start": 63.49,
+      "end": 64.525,
+      "label": "FS:B-BUTLINS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1114"
+      }
+    },
+    {
+      "start": 64.535,
+      "end": 64.845,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1115"
+      }
+    },
+    {
+      "start": 66.41,
+      "end": 67.16,
+      "label": "BOOKED",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1116"
+      }
+    },
+    {
+      "start": 67.855,
+      "end": 68.765,
+      "label": "BOOKED",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1117"
+      }
+    },
+    {
+      "start": 68.775,
+      "end": 69.36,
+      "label": "REAMS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1118"
+      }
+    },
+    {
+      "start": 69.37,
+      "end": 69.6,
+      "label": "MEANING(FALSE-START)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1119"
+      }
+    },
+    {
+      "start": 70.535,
+      "end": 71.045,
+      "label": "FULL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1120"
+      }
+    },
+    {
+      "start": 72.055,
+      "end": 72.645,
+      "label": "BAD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1121"
+      }
+    },
+    {
+      "start": 74.495,
+      "end": 74.795,
+      "label": "PRAY(FALSE-START)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1122"
+      }
+    },
+    {
+      "start": 75.01,
+      "end": 75.645,
+      "label": "ALRIGHT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1123"
+      }
+    },
+    {
+      "start": 77.61,
+      "end": 78.56,
+      "label": "DELAY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1124"
+      }
+    },
+    {
+      "start": 80.935,
+      "end": 82.0,
+      "label": "GRAB",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1125"
+      }
+    },
+    {
+      "start": 83.05,
+      "end": 83.485,
+      "label": "G:EXCLAMATION",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1126"
+      }
+    },
+    {
+      "start": 83.495,
+      "end": 83.845,
+      "label": "NOTHING",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1127"
+      }
+    },
+    {
+      "start": 84.52,
+      "end": 84.88,
+      "label": "OVER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1128"
+      }
+    },
+    {
+      "start": 86.2,
+      "end": 86.645,
+      "label": "MUST",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1129"
+      }
+    },
+    {
+      "start": 86.655,
+      "end": 86.84,
+      "label": "OVER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1130"
+      }
+    },
+    {
+      "start": 87.295,
+      "end": 87.52,
+      "label": "G:EXCLAIMATION",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1131"
+      }
+    },
+    {
+      "start": 87.53,
+      "end": 88.205,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1132"
+      }
+    },
+    {
+      "start": 88.41,
+      "end": 89.16,
+      "label": "ARRIVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1133"
+      }
+    },
+    {
+      "start": 89.17,
+      "end": 90.4,
+      "label": "SIGN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1134"
+      }
+    },
+    {
+      "start": 90.418,
+      "end": 90.8,
+      "label": "SIGN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1135"
+      }
+    },
+    {
+      "start": 90.81,
+      "end": 91.085,
+      "label": "BUT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1136"
+      }
+    },
+    {
+      "start": 91.095,
+      "end": 91.48,
+      "label": "FANTASTIC(FALSE-START)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1137"
+      }
+    },
+    {
+      "start": 91.61,
+      "end": 92.4,
+      "label": "BINGO",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1138"
+      }
+    },
+    {
+      "start": 92.97,
+      "end": 93.405,
+      "label": "SIGN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1139"
+      }
+    },
+    {
+      "start": 93.85,
+      "end": 95.125,
+      "label": "BINGO",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1140"
+      }
+    },
+    {
+      "start": 95.135,
+      "end": 96.23,
+      "label": "SPREAD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1141"
+      }
+    },
+    {
+      "start": 97.21,
+      "end": 97.405,
+      "label": "BIG",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1142"
+      }
+    },
+    {
+      "start": 97.415,
+      "end": 97.64,
+      "label": "HALL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1143"
+      }
+    },
+    {
+      "start": 97.65,
+      "end": 97.96,
+      "label": "BIG",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1144"
+      }
+    },
+    {
+      "start": 97.97,
+      "end": 98.48,
+      "label": "AREA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a504"
+      }
+    },
+    {
+      "start": 98.49,
+      "end": 98.725,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1145"
+      }
+    },
+    {
+      "start": 98.895,
+      "end": 99.6,
+      "label": "HAPPY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1146"
+      }
+    },
+    {
+      "start": 100.37,
+      "end": 101.44,
+      "label": "AREA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1147"
+      }
+    },
+    {
+      "start": 102.57,
+      "end": 102.965,
+      "label": "GREY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1148"
+      }
+    },
+    {
+      "start": 102.975,
+      "end": 103.76,
+      "label": "UNIVERSAL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1149"
+      }
+    },
+    {
+      "start": 103.77,
+      "end": 104.24,
+      "label": "CLSS:HAIR",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1150"
+      }
+    },
+    {
+      "start": 104.89,
+      "end": 105.64,
+      "label": "VIDEO-CAMERA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1151"
+      }
+    },
+    {
+      "start": 105.65,
+      "end": 106.118,
+      "label": "PT:BODY-HEAD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1152"
+      }
+    },
+    {
+      "start": 106.134,
+      "end": 107.365,
+      "label": "DSEW(FIST)-AT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a505"
+      }
+    },
+    {
+      "start": 107.371,
+      "end": 107.68,
+      "label": "GREY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1153"
+      }
+    },
+    {
+      "start": 107.69,
+      "end": 107.92,
+      "label": "FLAT-SURFACE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1154"
+      }
+    },
+    {
+      "start": 108.615,
+      "end": 109.125,
+      "label": "FLAT-SURFACE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a506"
+      }
+    },
+    {
+      "start": 109.69,
+      "end": 110.085,
+      "label": "WOW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1155"
+      }
+    },
+    {
+      "start": 111.335,
+      "end": 112.565,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1156"
+      }
+    },
+    {
+      "start": 112.575,
+      "end": 113.0,
+      "label": "SIGN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1157"
+      }
+    },
+    {
+      "start": 113.01,
+      "end": 113.36,
+      "label": "G:HEY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1158"
+      }
+    },
+    {
+      "start": 114.575,
+      "end": 115.24,
+      "label": "FS:WAR",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1159"
+      }
+    },
+    {
+      "start": 115.93,
+      "end": 116.445,
+      "label": "EXPLAIN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1160"
+      }
+    },
+    {
+      "start": 116.455,
+      "end": 117.48,
+      "label": "SIGN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1161"
+      }
+    },
+    {
+      "start": 117.49,
+      "end": 117.725,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1162"
+      }
+    },
+    {
+      "start": 118.17,
+      "end": 119.325,
+      "label": "DIFFERENT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1163"
+      }
+    },
+    {
+      "start": 119.615,
+      "end": 120.005,
+      "label": "SN:BLACKPOOL(BLACK^FS:P-POOL)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1164"
+      }
+    },
+    {
+      "start": 128.52,
+      "end": 129.365,
+      "label": "WORK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1165"
+      }
+    },
+    {
+      "start": 152.36,
+      "end": 153.64,
+      "label": "FS:MELA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1166"
+      }
+    },
+    {
+      "start": 153.815,
+      "end": 155.12,
+      "label": "FS:GALA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1167"
+      }
+    },
+    {
+      "start": 155.13,
+      "end": 156.005,
+      "label": "FS:MELA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1168"
+      }
+    },
+    {
+      "start": 156.21,
+      "end": 156.715,
+      "label": "PARTY02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1169"
+      }
+    },
+    {
+      "start": 160.455,
+      "end": 160.805,
+      "label": "PT:LOC",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a507"
+      }
+    },
+    {
+      "start": 160.815,
+      "end": 161.28,
+      "label": "BIRMINGHAM",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1170"
+      }
+    },
+    {
+      "start": 162.295,
+      "end": 163.04,
+      "label": "BIRMINGHAM",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1171"
+      }
+    },
+    {
+      "start": 163.64,
+      "end": 164.84,
+      "label": "AMAZED",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1172"
+      }
+    },
+    {
+      "start": 165.57,
+      "end": 165.88,
+      "label": "BIRMINGHAM",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1173"
+      }
+    },
+    {
+      "start": 167.29,
+      "end": 167.805,
+      "label": "TRUE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1174"
+      }
+    },
+    {
+      "start": 169.245,
+      "end": 171.0,
+      "label": "FS:BID",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1175"
+      }
+    },
+    {
+      "start": 171.375,
+      "end": 171.8,
+      "label": "GO-IN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1176"
+      }
+    },
+    {
+      "start": 171.81,
+      "end": 172.245,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1177"
+      }
+    },
+    {
+      "start": 172.255,
+      "end": 173.485,
+      "label": "ROOM",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1178"
+      }
+    },
+    {
+      "start": 173.495,
+      "end": 174.6,
+      "label": "FORWARD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1179"
+      }
+    },
+    {
+      "start": 174.615,
+      "end": 175.36,
+      "label": "PT:LOC",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1180"
+      }
+    },
+    {
+      "start": 175.375,
+      "end": 175.965,
+      "label": "DSEW(CYL)-MOVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1181"
+      }
+    },
+    {
+      "start": 176.49,
+      "end": 177.16,
+      "label": "OLD^FS:F-FASHIONED",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1182"
+      }
+    },
+    {
+      "start": 177.18,
+      "end": 177.84,
+      "label": "AREA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1183"
+      }
+    },
+    {
+      "start": 177.975,
+      "end": 178.84,
+      "label": "DEMOLISH",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1184"
+      }
+    },
+    {
+      "start": 178.85,
+      "end": 179.765,
+      "label": "EMPTY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1185"
+      }
+    },
+    {
+      "start": 179.775,
+      "end": 180.485,
+      "label": "BUILD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1186"
+      }
+    },
+    {
+      "start": 180.495,
+      "end": 181.4,
+      "label": "NEW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1187"
+      }
+    },
+    {
+      "start": 181.41,
+      "end": 181.72,
+      "label": "DSS(5)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1188"
+      }
+    },
+    {
+      "start": 181.73,
+      "end": 182.12,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1189"
+      }
+    },
+    {
+      "start": 182.13,
+      "end": 182.96,
+      "label": "SN:CANARY-WHARF(FS:C-CANARY^FS:W-WHARF)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1190"
+      }
+    },
+    {
+      "start": 184.53,
+      "end": 185.645,
+      "label": "AREA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1191"
+      }
+    },
+    {
+      "start": 185.655,
+      "end": 186.34,
+      "label": "DSS(5)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1192"
+      }
+    },
+    {
+      "start": 186.35,
+      "end": 186.84,
+      "label": "TOP",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1193"
+      }
+    },
+    {
+      "start": 186.85,
+      "end": 189.12,
+      "label": "DSS(5)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a508"
+      }
+    },
+    {
+      "start": 189.215,
+      "end": 189.525,
+      "label": "DSS(FLAT)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1194"
+      }
+    },
+    {
+      "start": 189.535,
+      "end": 190.8,
+      "label": "DSS(FLAT)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a509"
+      }
+    },
+    {
+      "start": 190.815,
+      "end": 192.005,
+      "label": "DSS(GUN)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a510"
+      }
+    },
+    {
+      "start": 192.015,
+      "end": 192.845,
+      "label": "DSS(CYL)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a511"
+      }
+    },
+    {
+      "start": 192.855,
+      "end": 193.96,
+      "label": "NEW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1195"
+      }
+    },
+    {
+      "start": 195.655,
+      "end": 195.765,
+      "label": "G:EXCLAMATION",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1196"
+      }
+    },
+    {
+      "start": 195.775,
+      "end": 196.24,
+      "label": "PERFECT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1197"
+      }
+    },
+    {
+      "start": 196.975,
+      "end": 197.565,
+      "label": "NEW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1198"
+      }
+    },
+    {
+      "start": 197.575,
+      "end": 198.525,
+      "label": "EMPTY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1199"
+      }
+    },
+    {
+      "start": 199.69,
+      "end": 201.005,
+      "label": "EMPTY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1200"
+      }
+    },
+    {
+      "start": 201.015,
+      "end": 201.525,
+      "label": "EMPTY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1201"
+      }
+    },
+    {
+      "start": 201.535,
+      "end": 201.885,
+      "label": "BUT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1202"
+      }
+    },
+    {
+      "start": 201.895,
+      "end": 202.245,
+      "label": "AREA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1203"
+      }
+    },
+    {
+      "start": 205.33,
+      "end": 205.88,
+      "label": "HALL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1204"
+      }
+    },
+    {
+      "start": 205.89,
+      "end": 206.605,
+      "label": "MEETING",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1205"
+      }
+    },
+    {
+      "start": 206.615,
+      "end": 207.2,
+      "label": "AREA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1206"
+      }
+    },
+    {
+      "start": 207.21,
+      "end": 208.16,
+      "label": "FANTASTIC",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1207"
+      }
+    },
+    {
+      "start": 212.05,
+      "end": 212.245,
+      "label": "G:EXCLAIMATION",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1208"
+      }
+    },
+    {
+      "start": 212.255,
+      "end": 212.68,
+      "label": "FANTASTIC",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1209"
+      }
+    },
+    {
+      "start": 212.935,
+      "end": 213.765,
+      "label": "BAD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1210"
+      }
+    },
+    {
+      "start": 215.13,
+      "end": 215.525,
+      "label": "AREA",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1211"
+      }
+    },
+    {
+      "start": 215.535,
+      "end": 216.645,
+      "label": "OBJECT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1212"
+      }
+    },
+    {
+      "start": 217.775,
+      "end": 218.2,
+      "label": "CONTROL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1213"
+      }
+    },
+    {
+      "start": 218.695,
+      "end": 219.36,
+      "label": "CONTROL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1214"
+      }
+    },
+    {
+      "start": 227.88,
+      "end": 228.525,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1215"
+      }
+    },
+    {
+      "start": 228.88,
+      "end": 229.085,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1216"
+      }
+    },
+    {
+      "start": 238.955,
+      "end": 239.16,
+      "label": "INDECIPHERABLE(BC)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1217"
+      }
+    },
+    {
+      "start": 258.72,
+      "end": 259.24,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1218"
+      }
+    },
+    {
+      "start": 259.475,
+      "end": 259.755,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1219"
+      }
+    },
+    {
+      "start": 260.36,
+      "end": 260.595,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1220"
+      }
+    },
+    {
+      "start": 260.81,
+      "end": 261.045,
+      "label": "NOT-YET",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1221"
+      }
+    },
+    {
+      "start": 261.055,
+      "end": 261.445,
+      "label": "LOOK02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1222"
+      }
+    },
+    {
+      "start": 261.455,
+      "end": 261.725,
+      "label": "SINCE(FALSE-START)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1223"
+      }
+    },
+    {
+      "start": 261.735,
+      "end": 262.485,
+      "label": "FROM-TO",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1224"
+      }
+    },
+    {
+      "start": 262.495,
+      "end": 262.68,
+      "label": "NOT-YET",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1225"
+      }
+    },
+    {
+      "start": 262.69,
+      "end": 262.925,
+      "label": "MEET",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1226"
+      }
+    },
+    {
+      "start": 262.935,
+      "end": 263.36,
+      "label": "BROTHER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1227"
+      }
+    },
+    {
+      "start": 263.37,
+      "end": 263.6,
+      "label": "NOT-YET",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1228"
+      }
+    },
+    {
+      "start": 267.68,
+      "end": 268.08,
+      "label": "OVER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1229"
+      }
+    },
+    {
+      "start": 269.89,
+      "end": 270.125,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1230"
+      }
+    },
+    {
+      "start": 270.135,
+      "end": 270.56,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1231"
+      }
+    },
+    {
+      "start": 270.89,
+      "end": 271.64,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1232"
+      }
+    },
+    {
+      "start": 271.65,
+      "end": 271.96,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1233"
+      }
+    },
+    {
+      "start": 271.97,
+      "end": 272.44,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1234"
+      }
+    },
+    {
+      "start": 274.4,
+      "end": 274.72,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1235"
+      }
+    },
+    {
+      "start": 287.655,
+      "end": 288.285,
+      "label": "SN:DERING-EMPLOYMENT(FS:D-UNKNOWN(FALSE-START)^ROUND)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1236"
+      }
+    },
+    {
+      "start": 288.295,
+      "end": 289.0,
+      "label": "WORK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1237"
+      }
+    },
+    {
+      "start": 289.01,
+      "end": 289.8,
+      "label": "COMMUNITY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1238"
+      }
+    },
+    {
+      "start": 289.81,
+      "end": 290.52,
+      "label": "RELATIONSHIP",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1239"
+      }
+    },
+    {
+      "start": 290.53,
+      "end": 290.925,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1240"
+      }
+    },
+    {
+      "start": 295.77,
+      "end": 296.36,
+      "label": "IMPORTANT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1241"
+      }
+    },
+    {
+      "start": 296.37,
+      "end": 297.245,
+      "label": "COMMUNITY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1242"
+      }
+    },
+    {
+      "start": 297.255,
+      "end": 297.805,
+      "label": "GROW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1243"
+      }
+    },
+    {
+      "start": 297.815,
+      "end": 298.2,
+      "label": "GROW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1244"
+      }
+    },
+    {
+      "start": 298.21,
+      "end": 298.48,
+      "label": "RELATIONSHIP",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1245"
+      }
+    },
+    {
+      "start": 298.49,
+      "end": 298.685,
+      "label": "ALL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1246"
+      }
+    },
+    {
+      "start": 299.17,
+      "end": 299.28,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1247"
+      }
+    },
+    {
+      "start": 299.29,
+      "end": 299.645,
+      "label": "WHY-NOT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1248"
+      }
+    },
+    {
+      "start": 301.215,
+      "end": 301.765,
+      "label": "CONTINUE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1249"
+      }
+    },
+    {
+      "start": 303.13,
+      "end": 303.68,
+      "label": "GROUP",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1250"
+      }
+    },
+    {
+      "start": 303.69,
+      "end": 304.325,
+      "label": "ARGUE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1251"
+      }
+    },
+    {
+      "start": 304.895,
+      "end": 305.32,
+      "label": "MONEY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1252"
+      }
+    },
+    {
+      "start": 305.85,
+      "end": 306.085,
+      "label": "PT:DETPL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1253"
+      }
+    },
+    {
+      "start": 306.095,
+      "end": 306.405,
+      "label": "OR",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1254"
+      }
+    },
+    {
+      "start": 306.49,
+      "end": 306.88,
+      "label": "WORK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1255"
+      }
+    },
+    {
+      "start": 307.895,
+      "end": 308.605,
+      "label": "OVER-TIME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1256"
+      }
+    },
+    {
+      "start": 313.335,
+      "end": 313.52,
+      "label": "TITLE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1257"
+      }
+    },
+    {
+      "start": 313.53,
+      "end": 314.32,
+      "label": "SERVICE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1258"
+      }
+    },
+    {
+      "start": 314.33,
+      "end": 315.005,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1259"
+      }
+    },
+    {
+      "start": 315.615,
+      "end": 316.04,
+      "label": "SAME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1260"
+      }
+    },
+    {
+      "start": 316.37,
+      "end": 316.76,
+      "label": "BUT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1261"
+      }
+    },
+    {
+      "start": 316.77,
+      "end": 317.085,
+      "label": "SERVICE(FALSE-START)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1262"
+      }
+    },
+    {
+      "start": 317.255,
+      "end": 317.4,
+      "label": "TITLE (FALSE-START)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1263"
+      }
+    },
+    {
+      "start": 318.455,
+      "end": 318.805,
+      "label": "MUST",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1264"
+      }
+    },
+    {
+      "start": 318.815,
+      "end": 319.2,
+      "label": "RESPECT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1265"
+      }
+    },
+    {
+      "start": 321.295,
+      "end": 321.635,
+      "label": "DO",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1266"
+      }
+    },
+    {
+      "start": 321.935,
+      "end": 322.445,
+      "label": "ESCAPE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1267"
+      }
+    },
+    {
+      "start": 322.455,
+      "end": 322.725,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1268"
+      }
+    },
+    {
+      "start": 322.855,
+      "end": 323.365,
+      "label": "DEBT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1269"
+      }
+    },
+    {
+      "start": 323.375,
+      "end": 323.6,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1270"
+      }
+    },
+    {
+      "start": 324.855,
+      "end": 325.32,
+      "label": "IMAGINE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1271"
+      }
+    },
+    {
+      "start": 326.37,
+      "end": 326.725,
+      "label": "BECAUSE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1272"
+      }
+    },
+    {
+      "start": 327.895,
+      "end": 328.12,
+      "label": "BUY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1273"
+      }
+    },
+    {
+      "start": 331.215,
+      "end": 331.725,
+      "label": "PT:POSS2SG",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a1274"
+      }
+    }
+  ],
+  "glosses": [
+    "GOOD",
+    "DISCUSS",
+    "DISCUSS",
+    "PT:LOC",
+    "PT:PRO1SG",
+    "FANTASTIC",
+    "FANTASTIC",
+    "PT:LOC",
+    "WHEN",
+    "WEDNESDAY",
+    "WEDNESDAY",
+    "PT:PRO1SG",
+    "REGULAR",
+    "REGULAR",
+    "WORK",
+    "WORK",
+    "SEE-HEAR",
+    "VIDEO-CAMERA",
+    "VIDEO-CAMERA",
+    "GO-TO",
+    "GO-TO",
+    "DIFFERENT",
+    "DIFFERENT",
+    "PT:LOC",
+    "WEDNESDAY",
+    "WEDNESDAY",
+    "NAME",
+    "WHAT",
+    "FS:DARBY",
+    "FS:DARBY",
+    "AND",
+    "FS:JOAN",
+    "FS:JOAN",
+    "HEAR",
+    "PT:PRO2SG",
+    "TYPICAL",
+    "OLD",
+    "TYPICAL",
+    "FLOCK",
+    "FLOCK",
+    "PT:PRO3SG",
+    "PLAN",
+    "PLAN",
+    "WHAT",
+    "HOLIDAY",
+    "HOLIDAY",
+    "TENT",
+    "TENT",
+    "PT:LOC",
+    "FS:HAYLING(HY)(FALSE-START)",
+    "FS:HAYLING(HY)(FALSE-START)",
+    "FS:HAYLING",
+    "FS:HAYLING",
+    "TOWN",
+    "?PORTSMOUTH",
+    "PT:LOC",
+    "TOWN",
+    "SAME",
+    "SAME",
+    "FS:I-ISLE",
+    "FS:I-ISLE",
+    "WIGHT",
+    "WIGHT",
+    "SAME",
+    "SAME",
+    "FS:I-ISLE",
+    "FS:I-ISLE",
+    "WIGHT",
+    "WIGHT",
+    "BUT",
+    "NEXT",
+    "PT:LOC",
+    "PT:",
+    "WIGHT",
+    "WIGHT",
+    "NEAR",
+    "NEAR",
+    "WHERE",
+    "PT:",
+    "FS:I-ISLE",
+    "FS:I-ISLE",
+    "WIGHT",
+    "WIGHT",
+    "PORTSMOUTH (FALSE-START)",
+    "PT:",
+    "PT:",
+    "PT:PRO1SG",
+    "PORTSMOUTH",
+    "PORTSMOUTH",
+    "FS:P-PORTSMOUTH",
+    "FS:P-PORTSMOUTH",
+    "PT:",
+    "WIGHT",
+    "WIGHT",
+    "PT:LOC",
+    "FS:S-SOUTHAMPTON",
+    "FS:S-SOUTHAMPTON",
+    "PT:PRO1SG",
+    "PT:PRO1SG",
+    "KNOW-NOT",
+    "KNOW-NOT",
+    "PT:PRO3SG",
+    "ARRIVE",
+    "ARRIVE",
+    "SURPRISE04",
+    "PT:PRO3SG",
+    "PT:",
+    "FS:M-MICHAEL",
+    "FS:M-MICHAEL",
+    "FS:W-WEBSTER",
+    "FS:W-WEBSTER",
+    "PT:",
+    "FS:D-DANIEL",
+    "FS:D-DANIEL",
+    "FS:W-WEBSTER",
+    "FS:W-WEBSTER",
+    "FATHER",
+    "FATHER",
+    "PT:",
+    "PT:PRO3SG",
+    "PLAN",
+    "PLAN",
+    "PT:PRO3SG",
+    "BEEN",
+    "PT:LOC",
+    "FLOCK",
+    "FLOCK",
+    "REDUCE",
+    "REDUCE",
+    "SAME",
+    "SAME",
+    "HUNDRED",
+    "START02",
+    "START02",
+    "ONE",
+    "FS:DAY",
+    "FS:DAY",
+    "FLOCK",
+    "FLOCK",
+    "SAME",
+    "SAME",
+    "PT:LOCPL",
+    "FLOCK",
+    "FLOCK",
+    "PT:",
+    "PT:",
+    "SIGN",
+    "SIGN",
+    "BINGO",
+    "BINGO",
+    "OVER-TIME",
+    "OVER-TIME",
+    "TYPICAL",
+    "TYPICAL",
+    "OLD",
+    "OLD",
+    "TYPICAL",
+    "TYPICAL",
+    "PT:",
+    "WHY",
+    "HAVE-A-LOOK",
+    "INTERVAL",
+    "INTERVAL",
+    "PT:LOC",
+    "PT:LOC",
+    "FIVE",
+    "FS:DAY",
+    "FS:DAY",
+    "PT:PRO3SG",
+    "GRAB",
+    "GRAB",
+    "HOLIDAY",
+    "HOLIDAY",
+    "TENT",
+    "TENT",
+    "BUT",
+    "SAME",
+    "SAME",
+    "G:ERM",
+    "G:ERM",
+    "FS:P-UNKNOWN(FALSE-START)",
+    "FS:P-UNKNOWN(FALSE-START)",
+    "FS:B-BUTLINS",
+    "FS:B-BUTLINS",
+    "SAME",
+    "SAME",
+    "PT:PRO3SG",
+    "PT:",
+    "HUNDRED-TWO^FIVE^ZERO",
+    "BOOKED",
+    "BOOKED",
+    "SURPRISE",
+    "BOOKED",
+    "BOOKED",
+    "REAMS",
+    "REAMS",
+    "MEANING(FALSE-START)",
+    "MEANING(FALSE-START)",
+    "CALL",
+    "CAN",
+    "PT:PRO1SG",
+    "FULL",
+    "FULL",
+    "FOUR02-HUNDRED",
+    "PT:PRO3SG",
+    "BAD",
+    "BAD",
+    "HEARING",
+    "AREA",
+    "HAVE",
+    "PT:PRO3SG",
+    "PRAY(FALSE-START)",
+    "PRAY(FALSE-START)",
+    "PT:PRO3SG",
+    "ALRIGHT",
+    "ALRIGHT",
+    "INFORM",
+    "HEARING",
+    "SORRY02",
+    "CAN",
+    "PT:PRO2SG",
+    "DELAY",
+    "DELAY",
+    "HEARING",
+    "BITTER",
+    "DEAF",
+    "GRAB",
+    "GRAB",
+    "GOOD",
+    "G:EXCLAMATION",
+    "G:EXCLAMATION",
+    "NOTHING",
+    "NOTHING",
+    "OVER",
+    "OVER",
+    "AGE-FIVE^ZERO",
+    "MUST",
+    "MUST",
+    "OVER",
+    "OVER",
+    "AGE-FIVE^ZERO",
+    "G:EXCLAIMATION",
+    "G:EXCLAIMATION",
+    "GOOD",
+    "GOOD",
+    "PT:PRO1SG",
+    "ARRIVE",
+    "ARRIVE",
+    "SIGN",
+    "SIGN",
+    "SIGN",
+    "SIGN",
+    "BUT",
+    "BUT",
+    "FANTASTIC(FALSE-START)",
+    "FANTASTIC(FALSE-START)",
+    "PT:DET",
+    "BINGO",
+    "BINGO",
+    "NO",
+    "SIGN",
+    "SIGN",
+    "PT:PRO3PL",
+    "BINGO",
+    "BINGO",
+    "SPREAD",
+    "SPREAD",
+    "AREA",
+    "HUNDRED-FOUR02",
+    "BIG",
+    "BIG",
+    "HALL",
+    "HALL",
+    "BIG",
+    "BIG",
+    "AREA",
+    "SAME",
+    "SAME",
+    "PT:POSS3SG",
+    "HAPPY",
+    "HAPPY",
+    "POP-SINGER",
+    "AREA",
+    "AREA",
+    "LOOK02",
+    "WHAT",
+    "ALL",
+    "WHAT",
+    "GREY",
+    "GREY",
+    "UNIVERSAL",
+    "UNIVERSAL",
+    "CLSS:HAIR",
+    "CLSS:HAIR",
+    "AREA",
+    "PT:PRO1SG",
+    "VIDEO-CAMERA",
+    "VIDEO-CAMERA",
+    "PT:BODY-HEAD",
+    "PT:BODY-HEAD",
+    "DSEW(FIST)-AT",
+    "DSEW(FIST)-AT",
+    "FLAT-SURFACE",
+    "GREY",
+    "GREY",
+    "FLAT-SURFACE",
+    "FLAT-SURFACE",
+    "BALD",
+    "FLAT-SURFACE",
+    "FLAT-SURFACE",
+    "AREA",
+    "WOW",
+    "WOW",
+    "BUT",
+    "PEOPLE",
+    "AREA",
+    "GOOD",
+    "GOOD",
+    "SIGN",
+    "SIGN",
+    "G:HEY",
+    "G:HEY",
+    "PT:PRO1SG",
+    "REMEMBER",
+    "G:HEY",
+    "PAST",
+    "FS:WAR",
+    "FS:WAR",
+    "PT:PRO1SG",
+    "PT:LOC",
+    "EXPLAIN",
+    "EXPLAIN",
+    "SIGN",
+    "SIGN",
+    "SAME",
+    "SAME",
+    "PT:PRO3PL",
+    "DIFFERENT",
+    "DIFFERENT",
+    "PT:PRO2SG",
+    "BEEN",
+    "SN:BLACKPOOL(BLACK^FS:P-POOL)",
+    "SN:BLACKPOOL(BLACK^FS:P-POOL)",
+    "PT:LOC",
+    "PT:PRO2SG",
+    "WORK",
+    "WORK",
+    "PT:PRO2SG",
+    "REALLY",
+    "PT:PRO2SG",
+    "LIVE",
+    "NORTH",
+    "LONDON",
+    "PT:PRO2SG",
+    "NORTH",
+    "LONDON",
+    "PT:LOC",
+    "FROM-TO",
+    "G:WELL",
+    "REALLY",
+    "G:WELL",
+    "NOTHING",
+    "FS:MELA",
+    "FS:MELA",
+    "NO",
+    "FS:GALA",
+    "FS:GALA",
+    "FS:MELA",
+    "FS:MELA",
+    "PT:PRO3SG",
+    "PARTY02",
+    "PARTY02",
+    "PT:",
+    "PT:LOC",
+    "PT:PRO1SG",
+    "SN:FIFI(KNOCK-FOR-SIX)",
+    "VIDEO-CAMERA",
+    "PT:PRO1SG",
+    "PT:LOC",
+    "BIRMINGHAM",
+    "BIRMINGHAM",
+    "PT:LOC",
+    "PT:",
+    "BIRMINGHAM",
+    "BIRMINGHAM",
+    "AMAZED",
+    "AMAZED",
+    "PAST",
+    "PT:PRO2SG",
+    "BEEN",
+    "BIRMINGHAM",
+    "BIRMINGHAM",
+    "DEAF-CLUB",
+    "PAST",
+    "PT:PRO2SG",
+    "PT:PRO1SG",
+    "TRUE",
+    "TRUE",
+    "G:WELL",
+    "FS:BID",
+    "FS:BID",
+    "PAST",
+    "GO-IN",
+    "GO-IN",
+    "SAME",
+    "SAME",
+    "ROOM",
+    "ROOM",
+    "FORWARD",
+    "FORWARD",
+    "PT:LOC",
+    "PT:LOC",
+    "DSEW(CYL)-MOVE",
+    "DSEW(CYL)-MOVE",
+    "PUB",
+    "OLD^FS:F-FASHIONED",
+    "OLD^FS:F-FASHIONED",
+    "AREA",
+    "AREA",
+    "PT:",
+    "DEMOLISH",
+    "DEMOLISH",
+    "EMPTY",
+    "EMPTY",
+    "BUILD",
+    "BUILD",
+    "NEW",
+    "NEW",
+    "DSS(5)",
+    "DSS(5)",
+    "SAME",
+    "SAME",
+    "SN:CANARY-WHARF(FS:C-CANARY^FS:W-WHARF)",
+    "SN:CANARY-WHARF(FS:C-CANARY^FS:W-WHARF)",
+    "PT:LOC",
+    "METAL",
+    "AREA",
+    "AREA",
+    "DSS(5)",
+    "DSS(5)",
+    "TOP",
+    "TOP",
+    "RIGHTWARDS",
+    "DSS(5)",
+    "DSS(CYL)",
+    "NOT-HAVE",
+    "FORWARD",
+    "BACKWARD",
+    "SAME",
+    "DSS(FLAT)",
+    "DSS(FLAT)",
+    "DSS(FLAT)",
+    "DSS(CYL)",
+    "DSS(FLAT)",
+    "DSS(GUN)",
+    "DSS(CYL)",
+    "DSS(CYL)",
+    "NEW",
+    "NEW",
+    "GO-IN",
+    "PUB",
+    "G:EXCLAMATION",
+    "G:EXCLAMATION",
+    "PERFECT",
+    "PERFECT",
+    "NO",
+    "NEW",
+    "NEW",
+    "EMPTY",
+    "EMPTY",
+    "LITTLE",
+    "EMPTY",
+    "EMPTY",
+    "EMPTY",
+    "EMPTY",
+    "BUT",
+    "BUT",
+    "AREA",
+    "AREA",
+    "LOVELY",
+    "UP",
+    "TWO",
+    "UPWARD",
+    "PT:DET/PT:LOC",
+    "HALL",
+    "HALL",
+    "MEETING",
+    "MEETING",
+    "AREA",
+    "AREA",
+    "FANTASTIC",
+    "FANTASTIC",
+    "INDECIPHERABLE",
+    "PT:PRO3SG",
+    "G:EXCLAIMATION",
+    "G:EXCLAIMATION",
+    "FANTASTIC",
+    "FANTASTIC",
+    "BUT",
+    "BAD",
+    "BAD",
+    "ALL",
+    "DEAF-AND-DUMB",
+    "LIVE",
+    "AREA",
+    "AREA",
+    "OBJECT",
+    "OBJECT",
+    "KNOW",
+    "WHY",
+    "PT:PROSG",
+    "CONTROL",
+    "CONTROL",
+    "HEARING",
+    "CONTROL",
+    "CONTROL",
+    "TRUE",
+    "G:WELL",
+    "G:WELL",
+    "G:WELL",
+    "G:WELL",
+    "INDECIPHERABLE(BC)",
+    "INDECIPHERABLE(BC)",
+    "DEAF",
+    "LOVE",
+    "ANGRY",
+    "PT:PROSG",
+    "HEAR",
+    "PT:LAST",
+    "NETBALL",
+    "PT:LOC",
+    "PT:PRO2SG",
+    "BAD",
+    "G:WELL",
+    "PT:",
+    "G:WELL",
+    "PT:PRO3SG",
+    "PT:PRO1SG",
+    "GOOD",
+    "BAD",
+    "RIGHT",
+    "BAD",
+    "TYPICAL",
+    "DEAF",
+    "TYPICAL",
+    "G:WELL",
+    "G:WELL",
+    "G:WELL",
+    "G:WELL",
+    "G:WELL",
+    "G:WELL",
+    "PT:PRO1SG",
+    "NOT-YET",
+    "NOT-YET",
+    "LOOK02",
+    "LOOK02",
+    "SINCE(FALSE-START)",
+    "SINCE(FALSE-START)",
+    "FROM-TO",
+    "FROM-TO",
+    "NOT-YET",
+    "NOT-YET",
+    "MEET",
+    "MEET",
+    "BROTHER",
+    "BROTHER",
+    "NOT-YET",
+    "NOT-YET",
+    "PT:PRO1SG",
+    "GOOD",
+    "OVER",
+    "OVER",
+    "PT:PRO3SG",
+    "PREFER",
+    "NAME",
+    "MOVE",
+    "PT:PRO1SG",
+    "G:WELL",
+    "G:WELL",
+    "G:WELL",
+    "RIGHT",
+    "G:WELL",
+    "G:WELL",
+    "GOOD",
+    "GOOD",
+    "G:WELL",
+    "G:WELL",
+    "GOOD",
+    "GOOD",
+    "RIGHT",
+    "RIGHT",
+    "G:WELL",
+    "TRUE",
+    "PT:PRO3SG",
+    "SN:DERING-EMPLOYMENT(FS:D-UNKNOWN(FALSE-START)^ROUND)",
+    "SN:DERING-EMPLOYMENT(FS:D-UNKNOWN(FALSE-START)^ROUND)",
+    "WORK",
+    "WORK",
+    "COMMUNITY",
+    "COMMUNITY",
+    "RELATIONSHIP",
+    "RELATIONSHIP",
+    "GOOD",
+    "GOOD",
+    "G:WELL",
+    "RIGHT",
+    "PT:",
+    "RIGHT",
+    "PT:",
+    "WHY",
+    "IMPORTANT",
+    "IMPORTANT",
+    "COMMUNITY",
+    "COMMUNITY",
+    "GROW",
+    "GROW",
+    "GROW",
+    "GROW",
+    "RELATIONSHIP",
+    "RELATIONSHIP",
+    "ALL",
+    "ALL",
+    "PT:PRO1SG",
+    "THINK",
+    "GOOD",
+    "GOOD",
+    "WHY-NOT",
+    "WHY-NOT",
+    "G:WELL",
+    "PT:PRO2SG",
+    "WANT",
+    "CONTINUE",
+    "CONTINUE",
+    "WHAT",
+    "COUNCIL",
+    "GROUP",
+    "GROUP",
+    "ARGUE",
+    "ARGUE",
+    "CAN-NOT",
+    "WIN",
+    "MONEY",
+    "MONEY",
+    "PAYMENT",
+    "DEAF-CLUB",
+    "PT:DETPL",
+    "PT:DETPL",
+    "OR",
+    "OR",
+    "PT:DET",
+    "WORK",
+    "WORK",
+    "MONEY02",
+    "PAYMENT",
+    "OVER-TIME",
+    "OVER-TIME",
+    "WHY",
+    "G:WELL",
+    "PT:PRO3SG",
+    "TITLE",
+    "TITLE",
+    "SERVICE",
+    "SERVICE",
+    "SAME",
+    "SAME",
+    "PT:PRO3PL",
+    "SAME",
+    "SAME",
+    "BUT",
+    "BUT",
+    "BUT",
+    "SERVICE(FALSE-START)",
+    "SERVICE(FALSE-START)",
+    "PT:",
+    "TITLE (FALSE-START)",
+    "TITLE (FALSE-START)",
+    "BUSINESS",
+    "PT:PRO3SG",
+    "MUST",
+    "MUST",
+    "RESPECT",
+    "RESPECT",
+    "PT:PRO2PL",
+    "WHY",
+    "PT:PRO2SG",
+    "LIKE-NOT",
+    "PT:PRO3SG",
+    "DO",
+    "DO",
+    "PT:PRO2SG",
+    "ESCAPE",
+    "ESCAPE",
+    "G:WELL",
+    "G:WELL",
+    "PT:PRO3SG",
+    "DEBT",
+    "DEBT",
+    "G:WELL",
+    "G:WELL",
+    "WHY",
+    "BUSINESS",
+    "IMAGINE",
+    "IMAGINE",
+    "LOVELY",
+    "G:WELL",
+    "BECAUSE",
+    "BECAUSE",
+    "PT:PRO2SG",
+    "LIKE-NOT",
+    "PT:PRO3SG",
+    "PT:PRO2SG",
+    "NO",
+    "BUY",
+    "BUY",
+    "PT:PRO3SG",
+    "G:WELL",
+    "NO",
+    "GO-TO",
+    "G:WELL",
+    "PT:PRO2SG",
+    "PT:POSS2SG",
+    "PT:POSS2SG"
+  ],
+  "metadata": {
+    "elan_tiers": [
+      "RH-IDgloss",
+      "LH-IDgloss"
+    ],
+    "elan_author": ""
+  },
+  "source": {
+    "format": "elan",
+    "path": "/vol/research/datasets/multiview/BSLCP/original_annotations/L09c.eaf",
+    "converted_at": "2026-01-28T11:06:25.933074+00:00Z"
+  }
+}

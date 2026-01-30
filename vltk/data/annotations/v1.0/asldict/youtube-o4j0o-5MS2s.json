@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-o4j0o-5MS2s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/o4j0o-5MS2s.mp4",
+  "glosses": [
+    "whaleboat"
+  ],
+  "metadata": {
+    "word": "whaleboat",
+    "entry_word": "whaleboat",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/o4j0o-5MS2s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/whaleboat"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.055303+00:00Z"
+  }
+}

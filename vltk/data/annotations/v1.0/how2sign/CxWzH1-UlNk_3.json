@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CxWzH1-UlNk_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CxWzH1-UlNk-3-rgb_front.mp4",
+  "duration_sec": 29.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.97,
+      "end": 29.37,
+      "label": "There's obviously like so many different options out there for you, detergent; for your bleach, for you're dryer sheets, for you're fabric softeners.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's obviously like so many different options out there for you, detergent; for your bleach, for you're dryer sheets, for you're fabric softeners.",
+  "metadata": {
+    "video_id": "CxWzH1-UlNk",
+    "sentence_id": "CxWzH1-UlNk_3",
+    "video_name": "CxWzH1-UlNk-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.616935+00:00Z"
+  }
+}

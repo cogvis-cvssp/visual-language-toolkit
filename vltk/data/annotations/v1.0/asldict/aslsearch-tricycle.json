@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-tricycle",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tricycle.mp4",
+  "glosses": [
+    "velocipede"
+  ],
+  "metadata": {
+    "word": "velocipede",
+    "entry_word": "tricycle",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/tricycle.mp4",
+    "word_page_link": "https://www.signasl.org/sign/velocipede"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.693759+00:00Z"
+  }
+}

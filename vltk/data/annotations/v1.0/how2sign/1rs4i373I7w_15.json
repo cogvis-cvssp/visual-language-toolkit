@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1rs4i373I7w_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1rs4i373I7w-8-rgb_front.mp4",
+  "duration_sec": 91.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.83,
+      "end": 91.94,
+      "label": "Start a written plan for each month.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Start a written plan for each month.",
+  "metadata": {
+    "video_id": "1rs4i373I7w",
+    "sentence_id": "1rs4i373I7w_15",
+    "video_name": "1rs4i373I7w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.991906+00:00Z"
+  }
+}

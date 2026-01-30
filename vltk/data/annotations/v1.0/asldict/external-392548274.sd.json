@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392548274.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392548274.sd.mp4?s=a0c30c8d68771f722e454034614eda1d00ff6b18&profile_id=164",
+  "glosses": [
+    "unluckily"
+  ],
+  "metadata": {
+    "word": "unluckily",
+    "entry_word": "Unfortunately",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392548274.sd.mp4?s=a0c30c8d68771f722e454034614eda1d00ff6b18&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/unluckily"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.439558+00:00Z"
+  }
+}

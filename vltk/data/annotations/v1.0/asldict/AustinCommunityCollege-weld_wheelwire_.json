@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_wheelwire_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_wheelwire_.mp4",
+  "glosses": [
+    "wheel wire"
+  ],
+  "metadata": {
+    "word": "wheel wire",
+    "entry_word": "Wheel-Wire",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_wheelwire_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wheel-wire"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.074489+00:00Z"
+  }
+}

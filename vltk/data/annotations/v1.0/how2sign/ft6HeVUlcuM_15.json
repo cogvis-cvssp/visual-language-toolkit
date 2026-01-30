@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ft6HeVUlcuM_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ft6HeVUlcuM-3-rgb_front.mp4",
+  "duration_sec": 126.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 120.63,
+      "end": 126.09,
+      "label": "This fin will often be raised while they are swimming across the bottom and will look like a small sail.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This fin will often be raised while they are swimming across the bottom and will look like a small sail.",
+  "metadata": {
+    "video_id": "ft6HeVUlcuM",
+    "sentence_id": "ft6HeVUlcuM_15",
+    "video_name": "ft6HeVUlcuM-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.628458+00:00Z"
+  }
+}

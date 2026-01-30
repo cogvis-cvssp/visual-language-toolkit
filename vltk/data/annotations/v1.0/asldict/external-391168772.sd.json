@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391168772.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391168772.sd.mp4?s=840526f1ce41cf66475ed0e54ec573bc6d01c266&profile_id=164",
+  "glosses": [
+    "the Argentine"
+  ],
+  "metadata": {
+    "word": "the Argentine",
+    "entry_word": "Argentina",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391168772.sd.mp4?s=840526f1ce41cf66475ed0e54ec573bc6d01c266&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/the-argentine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.420980+00:00Z"
+  }
+}

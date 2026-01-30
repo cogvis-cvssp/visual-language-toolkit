@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RsI_73QuuWc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RsI_73QuuWc.mp4",
+  "glosses": [
+    "growling"
+  ],
+  "metadata": {
+    "word": "growling",
+    "entry_word": "growl",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RsI_73QuuWc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/growling"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.523155+00:00Z"
+  }
+}

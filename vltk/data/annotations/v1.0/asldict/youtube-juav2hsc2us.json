@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-juav2hsc2us",
+  "dataset": "asldict",
+  "video_relative_path": "videos/juav2hsc2us.mp4",
+  "glosses": [
+    "accessorise"
+  ],
+  "metadata": {
+    "word": "accessorise",
+    "entry_word": "accessorise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/juav2hsc2us.mp4",
+    "word_page_link": "https://www.signasl.org/sign/accessorise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.192264+00:00Z"
+  }
+}

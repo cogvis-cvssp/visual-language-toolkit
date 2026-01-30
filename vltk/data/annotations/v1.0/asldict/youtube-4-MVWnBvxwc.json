@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-4-MVWnBvxwc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/4-MVWnBvxwc.mp4",
+  "glosses": [
+    "caseate become cheeselike"
+  ],
+  "metadata": {
+    "word": "caseate become cheeselike",
+    "entry_word": "caseate-become cheeselike",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/4-MVWnBvxwc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/caseate-become-cheeselike"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.139592+00:00Z"
+  }
+}

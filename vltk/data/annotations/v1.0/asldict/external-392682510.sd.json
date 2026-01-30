@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392682510.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392682510.sd.mp4?s=0882ff01c085f8d1ba5e907b6be922b934bead8a&profile_id=164",
+  "glosses": [
+    "i like it"
+  ],
+  "metadata": {
+    "word": "i like it",
+    "entry_word": "I Like It",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392682510.sd.mp4?s=0882ff01c085f8d1ba5e907b6be922b934bead8a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/i-like-it"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.475557+00:00Z"
+  }
+}

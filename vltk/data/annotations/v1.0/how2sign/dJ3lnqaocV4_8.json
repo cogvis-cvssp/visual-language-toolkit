@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dJ3lnqaocV4_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dJ3lnqaocV4-8-rgb_front.mp4",
+  "duration_sec": 42.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.2,
+      "end": 42.24,
+      "label": "Typically, in those areas, if the cut is taken too short, the hair is going to stick straight out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Typically, in those areas, if the cut is taken too short, the hair is going to stick straight out.",
+  "metadata": {
+    "video_id": "dJ3lnqaocV4",
+    "sentence_id": "dJ3lnqaocV4_8",
+    "video_name": "dJ3lnqaocV4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.201384+00:00Z"
+  }
+}

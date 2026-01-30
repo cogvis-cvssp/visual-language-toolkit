@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "077rQK39ycg_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/077rQK39ycg-5-rgb_front.mp4",
+  "duration_sec": 114.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 95.16,
+      "end": 114.38,
+      "label": "And then the next thing we're going to add are our heavier vegetables, like our carrot, our onion and today we're using peppers.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then the next thing we're going to add are our heavier vegetables, like our carrot, our onion and today we're using peppers.",
+  "metadata": {
+    "video_id": "077rQK39ycg",
+    "sentence_id": "077rQK39ycg_17",
+    "video_name": "077rQK39ycg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.693961+00:00Z"
+  }
+}

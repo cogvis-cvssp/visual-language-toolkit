@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c1lkiz9M8xo_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c1lkiz9M8xo-9-rgb_front.mp4",
+  "duration_sec": 82.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.12,
+      "end": 82.74,
+      "label": "Ok, so he grabs, should be more like this, so you're here, one, and then two, and three.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Ok, so he grabs, should be more like this, so you're here, one, and then two, and three.",
+  "metadata": {
+    "video_id": "c1lkiz9M8xo",
+    "sentence_id": "c1lkiz9M8xo_15",
+    "video_name": "c1lkiz9M8xo-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.930359+00:00Z"
+  }
+}

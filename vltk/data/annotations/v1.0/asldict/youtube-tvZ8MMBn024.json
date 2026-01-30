@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tvZ8MMBn024",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tvZ8MMBn024.mp4",
+  "glosses": [
+    "humanistic"
+  ],
+  "metadata": {
+    "word": "humanistic",
+    "entry_word": "humanist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tvZ8MMBn024.mp4",
+    "word_page_link": "https://www.signasl.org/sign/humanistic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.327060+00:00Z"
+  }
+}

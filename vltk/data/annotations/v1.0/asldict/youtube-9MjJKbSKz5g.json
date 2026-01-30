@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-9MjJKbSKz5g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9MjJKbSKz5g.mp4",
+  "glosses": [
+    "syringe"
+  ],
+  "metadata": {
+    "word": "syringe",
+    "entry_word": "syringe",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/9MjJKbSKz5g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/syringe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.151597+00:00Z"
+  }
+}

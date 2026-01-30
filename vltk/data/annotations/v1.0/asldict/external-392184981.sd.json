@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392184981.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392184981.sd.mp4?s=1be0769ecb284a4f163b833c2a9f0fdc3801a87d&profile_id=164",
+  "glosses": [
+    "hooked on"
+  ],
+  "metadata": {
+    "word": "hooked on",
+    "entry_word": "Hooked On",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392184981.sd.mp4?s=1be0769ecb284a4f163b833c2a9f0fdc3801a87d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hooked-on"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.196624+00:00Z"
+  }
+}

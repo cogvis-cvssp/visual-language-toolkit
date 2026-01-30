@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3P7RpM9_h8c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3P7RpM9_h8c.mp4",
+  "glosses": [
+    "dermatological"
+  ],
+  "metadata": {
+    "word": "dermatological",
+    "entry_word": "dermatological",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3P7RpM9_h8c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dermatological"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.245013+00:00Z"
+  }
+}

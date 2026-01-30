@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CUWThEnO-OQ_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CUWThEnO-OQ-5-rgb_front.mp4",
+  "duration_sec": 57.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.09,
+      "end": 57.78,
+      "label": "And since it is camisole inspired, it's going to be a little bit higher, we're not going to go down in between the boobs on this one, like a regular bra, it's more of a shirt, an undershirt.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And since it is camisole inspired, it's going to be a little bit higher, we're not going to go down in between the boobs on this one, like a regular bra, it's more of a shirt, an undershirt.",
+  "metadata": {
+    "video_id": "CUWThEnO-OQ",
+    "sentence_id": "CUWThEnO-OQ_4",
+    "video_name": "CUWThEnO-OQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.511557+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F56XdIDaTVE_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F56XdIDaTVE-5-rgb_front.mp4",
+  "duration_sec": 86.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.95,
+      "end": 86.55,
+      "label": "If I'm defending the ball, and Kyle's trying to throw the ball to that direction, we don't want him to throw with his right hand, because he's going to come through the defense.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If I'm defending the ball, and Kyle's trying to throw the ball to that direction, we don't want him to throw with his right hand, because he's going to come through the defense.",
+  "metadata": {
+    "video_id": "F56XdIDaTVE",
+    "sentence_id": "F56XdIDaTVE_14",
+    "video_name": "F56XdIDaTVE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.191741+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Ft9bREx_G0_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Ft9bREx_G0-8-rgb_front.mp4",
+  "duration_sec": 5.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.03,
+      "end": 5.33,
+      "label": "Now we're going to be talking about contraindications for hot stone massage.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now we're going to be talking about contraindications for hot stone massage.",
+  "metadata": {
+    "video_id": "0Ft9bREx_G0",
+    "sentence_id": "0Ft9bREx_G0_0",
+    "video_name": "0Ft9bREx_G0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.891736+00:00Z"
+  }
+}

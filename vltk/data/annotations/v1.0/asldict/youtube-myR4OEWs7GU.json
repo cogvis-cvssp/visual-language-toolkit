@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-myR4OEWs7GU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/myR4OEWs7GU.mp4",
+  "glosses": [
+    "well kept"
+  ],
+  "metadata": {
+    "word": "well kept",
+    "entry_word": "well kept",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/myR4OEWs7GU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/well-kept"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.033449+00:00Z"
+  }
+}

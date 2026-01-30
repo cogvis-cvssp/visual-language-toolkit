@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-t8Hr0IHghrQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/t8Hr0IHghrQ.mp4",
+  "glosses": [
+    "thank you"
+  ],
+  "metadata": {
+    "word": "thank you",
+    "entry_word": "thank you",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/t8Hr0IHghrQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thank-you"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.416874+00:00Z"
+  }
+}

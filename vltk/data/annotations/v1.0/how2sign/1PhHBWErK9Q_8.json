@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1PhHBWErK9Q_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1PhHBWErK9Q-8-rgb_front.mp4",
+  "duration_sec": 41.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.25,
+      "end": 41.38,
+      "label": "Within one of these nine boxes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Within one of these nine boxes.",
+  "metadata": {
+    "video_id": "1PhHBWErK9Q",
+    "sentence_id": "1PhHBWErK9Q_8",
+    "video_name": "1PhHBWErK9Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.017214+00:00Z"
+  }
+}

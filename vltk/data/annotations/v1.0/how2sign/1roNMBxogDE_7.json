@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1roNMBxogDE_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1roNMBxogDE-8-rgb_front.mp4",
+  "duration_sec": 70.19,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.2,
+      "end": 70.19,
+      "label": "He's using his whole body and I'm not just using my hand and not just trying to make her go places by pushing her around.",
+      "tier": "translation"
+    }
+  ],
+  "text": "He's using his whole body and I'm not just using my hand and not just trying to make her go places by pushing her around.",
+  "metadata": {
+    "video_id": "1roNMBxogDE",
+    "sentence_id": "1roNMBxogDE_7",
+    "video_name": "1roNMBxogDE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.989141+00:00Z"
+  }
+}

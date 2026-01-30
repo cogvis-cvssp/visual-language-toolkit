@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_0-JkwZ9o4Q_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_0-JkwZ9o4Q-5-rgb_front.mp4",
+  "duration_sec": 88.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 82.45,
+      "end": 88.97,
+      "label": "But, if your first roll does not include a six and a five, than it won't matter if you got a four.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But, if your first roll does not include a six and a five, than it won't matter if you got a four.",
+  "metadata": {
+    "video_id": "_0-JkwZ9o4Q",
+    "sentence_id": "_0-JkwZ9o4Q_11",
+    "video_name": "_0-JkwZ9o4Q-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.327418+00:00Z"
+  }
+}

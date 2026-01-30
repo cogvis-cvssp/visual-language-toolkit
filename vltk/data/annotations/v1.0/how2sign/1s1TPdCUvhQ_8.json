@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1s1TPdCUvhQ_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1s1TPdCUvhQ-8-rgb_front.mp4",
+  "duration_sec": 59.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.27,
+      "end": 59.99,
+      "label": "Had there been any windows that we might need to put a board or a door to make sure there's no water seepage underneath doors.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Had there been any windows that we might need to put a board or a door to make sure there's no water seepage underneath doors.",
+  "metadata": {
+    "video_id": "1s1TPdCUvhQ",
+    "sentence_id": "1s1TPdCUvhQ_8",
+    "video_name": "1s1TPdCUvhQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.005519+00:00Z"
+  }
+}

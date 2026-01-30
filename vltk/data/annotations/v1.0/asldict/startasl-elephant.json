@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-elephant",
+  "dataset": "asldict",
+  "video_relative_path": "videos/elephant.mp4",
+  "glosses": [
+    "elephant"
+  ],
+  "metadata": {
+    "word": "elephant",
+    "entry_word": "elephant",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/elephant.mp4",
+    "word_page_link": "https://www.signasl.org/sign/elephant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.213106+00:00Z"
+  }
+}

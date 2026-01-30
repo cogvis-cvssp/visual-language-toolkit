@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-79_7_wwC2BE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/79_7_wwC2BE.mp4",
+  "glosses": [
+    "thresh"
+  ],
+  "metadata": {
+    "word": "thresh",
+    "entry_word": "thresh",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/79_7_wwC2BE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thresh"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.531110+00:00Z"
+  }
+}

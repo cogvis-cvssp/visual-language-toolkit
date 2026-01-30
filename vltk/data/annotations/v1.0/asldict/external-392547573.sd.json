@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392547573.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392547573.sd.mp4?s=526e4beaea5335a4a93b8a91b26b115790b118c9&profile_id=164",
+  "glosses": [
+    "undeveloped"
+  ],
+  "metadata": {
+    "word": "undeveloped",
+    "entry_word": "Undeveloped",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392547573.sd.mp4?s=526e4beaea5335a4a93b8a91b26b115790b118c9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/undeveloped"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.322510+00:00Z"
+  }
+}

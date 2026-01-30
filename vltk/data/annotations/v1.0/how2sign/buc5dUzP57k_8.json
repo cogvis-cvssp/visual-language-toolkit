@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "buc5dUzP57k_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/buc5dUzP57k-3-rgb_front.mp4",
+  "duration_sec": 38.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.37,
+      "end": 38.12,
+      "label": "Or you might take it, you might ask your, whoever you're working for, can I take off Friday?",
+      "tier": "translation"
+    }
+  ],
+  "text": "Or you might take it, you might ask your, whoever you're working for, can I take off Friday?",
+  "metadata": {
+    "video_id": "buc5dUzP57k",
+    "sentence_id": "buc5dUzP57k_8",
+    "video_name": "buc5dUzP57k-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.878675+00:00Z"
+  }
+}

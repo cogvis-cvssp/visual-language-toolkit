@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1_u_51a8M8o_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1_u_51a8M8o-8-rgb_front.mp4",
+  "duration_sec": 25.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.58,
+      "end": 25.87,
+      "label": "Make sure that your horse is comfortable with it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make sure that your horse is comfortable with it.",
+  "metadata": {
+    "video_id": "1_u_51a8M8o",
+    "sentence_id": "1_u_51a8M8o_5",
+    "video_name": "1_u_51a8M8o-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.399625+00:00Z"
+  }
+}

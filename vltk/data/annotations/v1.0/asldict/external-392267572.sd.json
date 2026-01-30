@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392267572.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392267572.sd.mp4?s=63d638872fcaa9914dec993925259a6461bf5fdd&profile_id=164",
+  "glosses": [
+    "lockout"
+  ],
+  "metadata": {
+    "word": "lockout",
+    "entry_word": "Lockout",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392267572.sd.mp4?s=63d638872fcaa9914dec993925259a6461bf5fdd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/lockout"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.866284+00:00Z"
+  }
+}

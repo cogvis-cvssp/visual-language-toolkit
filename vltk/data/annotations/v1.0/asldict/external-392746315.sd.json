@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392746315.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392746315.sd.mp4?s=56784eed3815eb0f3a8f65abe51d2e10ddb655ad&profile_id=164",
+  "glosses": [
+    "red grapes"
+  ],
+  "metadata": {
+    "word": "red grapes",
+    "entry_word": "Red Grapes",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392746315.sd.mp4?s=56784eed3815eb0f3a8f65abe51d2e10ddb655ad&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/red-grapes"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.582272+00:00Z"
+  }
+}

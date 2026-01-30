@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wCB_EDXXGqg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wCB_EDXXGqg.mp4",
+  "glosses": [
+    "condense gas becomes liquid"
+  ],
+  "metadata": {
+    "word": "condense gas becomes liquid",
+    "entry_word": "condense-gas becomes liquid",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wCB_EDXXGqg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/condense-gas-becomes-liquid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.067876+00:00Z"
+  }
+}

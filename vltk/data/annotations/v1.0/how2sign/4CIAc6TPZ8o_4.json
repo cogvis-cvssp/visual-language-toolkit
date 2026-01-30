@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4CIAc6TPZ8o_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4CIAc6TPZ8o-3-rgb_front.mp4",
+  "duration_sec": 50.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.33,
+      "end": 50.6,
+      "label": "And I'd say go ahead and keep rolling these until you have a small handful.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And I'd say go ahead and keep rolling these until you have a small handful.",
+  "metadata": {
+    "video_id": "4CIAc6TPZ8o",
+    "sentence_id": "4CIAc6TPZ8o_4",
+    "video_name": "4CIAc6TPZ8o-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.930331+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391392380.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391392380.sd.mp4?s=f09922b09b074a3d7cbc777d3eb26cf6d92fa68c&profile_id=164",
+  "glosses": [
+    "mix"
+  ],
+  "metadata": {
+    "word": "mix",
+    "entry_word": "Combine",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391392380.sd.mp4?s=f09922b09b074a3d7cbc777d3eb26cf6d92fa68c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/mix"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.621961+00:00Z"
+  }
+}

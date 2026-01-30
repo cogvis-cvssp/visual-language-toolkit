@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_ClrZy5Kkkk_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_ClrZy5Kkkk-5-rgb_front.mp4",
+  "duration_sec": 100.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.85,
+      "end": 100.95,
+      "label": "The shedding is a natural part of being a cat and in fact it's an important part of being a cat if our cat isn't shedding, that tells you that something is going on with your cat that's not right.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The shedding is a natural part of being a cat and in fact it's an important part of being a cat if our cat isn't shedding, that tells you that something is going on with your cat that's not right.",
+  "metadata": {
+    "video_id": "_ClrZy5Kkkk",
+    "sentence_id": "_ClrZy5Kkkk_14",
+    "video_name": "_ClrZy5Kkkk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.348896+00:00Z"
+  }
+}

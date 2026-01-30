@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392001103.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392001103.sd.mp4?s=5e8a6edca6342f88b5f331992cec0617e2c08321&profile_id=164",
+  "glosses": [
+    "United Arab Republic"
+  ],
+  "metadata": {
+    "word": "United Arab Republic",
+    "entry_word": "Egypt",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392001103.sd.mp4?s=5e8a6edca6342f88b5f331992cec0617e2c08321&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/united-arab-republic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.407280+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391913937.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391913937.sd.mp4?s=5bc08fa107ba9af64a38da0345fc79dc91e79cd7&profile_id=164",
+  "glosses": [
+    "crouch squat"
+  ],
+  "metadata": {
+    "word": "crouch squat",
+    "entry_word": "Crouch (Squat)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391913937.sd.mp4?s=5bc08fa107ba9af64a38da0345fc79dc91e79cd7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/crouch-squat"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.597479+00:00Z"
+  }
+}

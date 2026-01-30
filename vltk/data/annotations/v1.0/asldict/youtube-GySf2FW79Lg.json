@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GySf2FW79Lg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GySf2FW79Lg.mp4",
+  "glosses": [
+    "runway"
+  ],
+  "metadata": {
+    "word": "runway",
+    "entry_word": "runway",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GySf2FW79Lg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/runway"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.179054+00:00Z"
+  }
+}

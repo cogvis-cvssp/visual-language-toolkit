@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EPayNV0Nmqk_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EPayNV0Nmqk-5-rgb_front.mp4",
+  "duration_sec": 32.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.3,
+      "end": 32.76,
+      "label": "You want to make certain that compliment you give that man is real and right on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to make certain that compliment you give that man is real and right on.",
+  "metadata": {
+    "video_id": "EPayNV0Nmqk",
+    "sentence_id": "EPayNV0Nmqk_5",
+    "video_name": "EPayNV0Nmqk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.026276+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-aXdsnI-5pKY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aXdsnI-5pKY.mp4",
+  "glosses": [
+    "cross grained"
+  ],
+  "metadata": {
+    "word": "cross grained",
+    "entry_word": "cross-grained",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/aXdsnI-5pKY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cross-grained"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.590263+00:00Z"
+  }
+}

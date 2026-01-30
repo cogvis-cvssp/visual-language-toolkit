@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CTERDLghzFw_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CTERDLghzFw-8-rgb_front.mp4",
+  "duration_sec": 51.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.09,
+      "end": 51.3,
+      "label": "Put the form on the nail, take your acrylic brush, dip it in your liquid and your powder.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Put the form on the nail, take your acrylic brush, dip it in your liquid and your powder.",
+  "metadata": {
+    "video_id": "CTERDLghzFw",
+    "sentence_id": "CTERDLghzFw_6",
+    "video_name": "CTERDLghzFw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.507897+00:00Z"
+  }
+}

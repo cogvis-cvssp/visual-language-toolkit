@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0xh74_xfC5A_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0xh74_xfC5A-5-rgb_front.mp4",
+  "duration_sec": 53.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.5,
+      "end": 53.3,
+      "label": "They have like an entry fee, 50 or 100 bucks or whatever, and they're making a lot of money, now, hundreds or thousands of people send in their film with their $50 or $100.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They have like an entry fee, 50 or 100 bucks or whatever, and they're making a lot of money, now, hundreds or thousands of people send in their film with their $50 or $100.",
+  "metadata": {
+    "video_id": "0xh74_xfC5A",
+    "sentence_id": "0xh74_xfC5A_3",
+    "video_name": "0xh74_xfC5A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.207997+00:00Z"
+  }
+}

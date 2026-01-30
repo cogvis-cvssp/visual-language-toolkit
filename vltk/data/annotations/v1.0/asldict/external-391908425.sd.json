@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391908425.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391908425.sd.mp4?s=fb93558ad8a94c1697717063d2f1ea580f2e8915&profile_id=164",
+  "glosses": [
+    "convert"
+  ],
+  "metadata": {
+    "word": "convert",
+    "entry_word": "Convert",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391908425.sd.mp4?s=fb93558ad8a94c1697717063d2f1ea580f2e8915&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/convert"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.243210+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392543907.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392543907.sd.mp4?s=cb410657842900db5f5d15e2aedecd2884e4ccfc&profile_id=164",
+  "glosses": [
+    "ultrasound"
+  ],
+  "metadata": {
+    "word": "ultrasound",
+    "entry_word": "Ultrasound",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392543907.sd.mp4?s=cb410657842900db5f5d15e2aedecd2884e4ccfc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/ultrasound"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.182180+00:00Z"
+  }
+}

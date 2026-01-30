@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1YKBEpMNuWE_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1YKBEpMNuWE-8-rgb_front.mp4",
+  "duration_sec": 53.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.97,
+      "end": 53.59,
+      "label": "This can end up with you with both of your feet on different sides of the bar, in the middle of the bar or with your feet running into the bar, which is pretty bad.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This can end up with you with both of your feet on different sides of the bar, in the middle of the bar or with your feet running into the bar, which is pretty bad.",
+  "metadata": {
+    "video_id": "1YKBEpMNuWE",
+    "sentence_id": "1YKBEpMNuWE_4",
+    "video_name": "1YKBEpMNuWE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.327185+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392010303.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392010303.sd.mp4?s=ccbc2a2b0cdbc9cb5a7e5ab0933a028e2b4f25c5&profile_id=164",
+  "glosses": [
+    "stick in"
+  ],
+  "metadata": {
+    "word": "stick in",
+    "entry_word": "insert",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392010303.sd.mp4?s=ccbc2a2b0cdbc9cb5a7e5ab0933a028e2b4f25c5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/stick-in"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.709105+00:00Z"
+  }
+}

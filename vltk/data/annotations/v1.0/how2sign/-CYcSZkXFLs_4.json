@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-CYcSZkXFLs_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-CYcSZkXFLs-8-rgb_front.mp4",
+  "duration_sec": 47.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.07,
+      "end": 47.36,
+      "label": "And one of which is topical skin application, and another is actually treating your clothes and the third would be actually doing mosquito netting, insect netting, noseeum mesh, those types of things that you can actually put over your body, over your bed, over your head, your face, your body.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And one of which is topical skin application, and another is actually treating your clothes and the third would be actually doing mosquito netting, insect netting, noseeum mesh, those types of things that you can actually put over your body, over your bed, over your head, your face, your body.",
+  "metadata": {
+    "video_id": "-CYcSZkXFLs",
+    "sentence_id": "-CYcSZkXFLs_4",
+    "video_name": "-CYcSZkXFLs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.245227+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Wd0rrhGtnUM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Wd0rrhGtnUM.mp4",
+  "glosses": [
+    "vague"
+  ],
+  "metadata": {
+    "word": "vague",
+    "entry_word": "obscure",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Wd0rrhGtnUM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vague"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.645853+00:00Z"
+  }
+}

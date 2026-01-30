@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-pool",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pool.mp4",
+  "glosses": [
+    "pool"
+  ],
+  "metadata": {
+    "word": "pool",
+    "entry_word": "pool",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/pool.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pool"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.665886+00:00Z"
+  }
+}

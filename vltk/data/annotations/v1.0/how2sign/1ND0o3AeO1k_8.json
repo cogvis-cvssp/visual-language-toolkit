@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ND0o3AeO1k_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ND0o3AeO1k-5-rgb_front.mp4",
+  "duration_sec": 113.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.13,
+      "end": 113.2,
+      "label": "And what I'm going to zero in on right now is what we call the rustic capitals which is a book hand and actually, even though this is a book hand, these letters were also brushed onto stone to make posters for the public.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And what I'm going to zero in on right now is what we call the rustic capitals which is a book hand and actually, even though this is a book hand, these letters were also brushed onto stone to make posters for the public.",
+  "metadata": {
+    "video_id": "1ND0o3AeO1k",
+    "sentence_id": "1ND0o3AeO1k_8",
+    "video_name": "1ND0o3AeO1k-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.953650+00:00Z"
+  }
+}

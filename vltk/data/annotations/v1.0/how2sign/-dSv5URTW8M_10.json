@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-dSv5URTW8M_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-dSv5URTW8M-5-rgb_front.mp4",
+  "duration_sec": 65.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.93,
+      "end": 65.55,
+      "label": "They are strong enough to step on, like I said, but people think they're too pretty to step on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They are strong enough to step on, like I said, but people think they're too pretty to step on.",
+  "metadata": {
+    "video_id": "-dSv5URTW8M",
+    "sentence_id": "-dSv5URTW8M_10",
+    "video_name": "-dSv5URTW8M-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.376363+00:00Z"
+  }
+}

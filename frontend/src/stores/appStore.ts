@@ -16,6 +16,8 @@ export interface DataSource {
   rootPath?: string
   videos: VideoInfo[]
   samples?: SampleInfo[]
+  /** Flag indicating videos need to be re-fetched (set after persistence restore) */
+  _needsVideoRefresh?: boolean
 }
 
 export interface ExtractionPaths {
@@ -516,13 +518,16 @@ export const useAppStore = create<AppState>()(
         recentItems: state.recentItems,
         workspaceContext: state.workspaceContext,
         // Persist the last data source for quick resumption
+        // Store root path so videos can be re-fetched on reload
         dataSource: state.dataSource.type !== 'none' ? {
           type: state.dataSource.type,
           datasetId: state.dataSource.datasetId,
           datasetName: state.dataSource.datasetName,
           rootPath: state.dataSource.rootPath,
-          // Don't persist videos array - too large
+          // Don't persist videos array - too large, will be re-fetched
           videos: [],
+          // Flag to indicate videos need to be refreshed on app load
+          _needsVideoRefresh: true,
         } : state.dataSource,
       }),
     }

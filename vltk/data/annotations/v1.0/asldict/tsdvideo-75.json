@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-75",
+  "dataset": "asldict",
+  "video_relative_path": "videos/75.mp4",
+  "glosses": [
+    "analogue"
+  ],
+  "metadata": {
+    "word": "analogue",
+    "entry_word": "analog",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/75.mp4",
+    "word_page_link": "https://www.signasl.org/sign/analogue"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.721529+00:00Z"
+  }
+}

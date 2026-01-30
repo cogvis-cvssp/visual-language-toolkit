@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-PREACH-2297",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PREACH-2297.mp4",
+  "glosses": [
+    "prophesy"
+  ],
+  "metadata": {
+    "word": "prophesy",
+    "entry_word": "preach",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/PREACH-2297.mp4",
+    "word_page_link": "https://www.signasl.org/sign/prophesy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.061360+00:00Z"
+  }
+}

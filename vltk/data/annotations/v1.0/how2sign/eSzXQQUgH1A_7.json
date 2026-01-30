@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eSzXQQUgH1A_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eSzXQQUgH1A-5-rgb_front.mp4",
+  "duration_sec": 87.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.89,
+      "end": 87.3,
+      "label": "I don't have any notes, I don't have any guidelines, I don't have any outline, I don't have anything, so I have to respond to feedback in the moment.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I don't have any notes, I don't have any guidelines, I don't have any outline, I don't have anything, so I have to respond to feedback in the moment.",
+  "metadata": {
+    "video_id": "eSzXQQUgH1A",
+    "sentence_id": "eSzXQQUgH1A_7",
+    "video_name": "eSzXQQUgH1A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.448497+00:00Z"
+  }
+}

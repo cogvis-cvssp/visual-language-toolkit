@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Zhtt_ylu6ec",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Zhtt_ylu6ec.mp4",
+  "glosses": [
+    "preparation"
+  ],
+  "metadata": {
+    "word": "preparation",
+    "entry_word": "homework",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Zhtt_ylu6ec.mp4",
+    "word_page_link": "https://www.signasl.org/sign/preparation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.845644+00:00Z"
+  }
+}

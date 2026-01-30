@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5jTzjzuPJ88_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5jTzjzuPJ88-3-rgb_front.mp4",
+  "duration_sec": 13.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.3,
+      "end": 13.6,
+      "label": "In this segment of how to lose your slice and get a hook I'm going to relate hooking to hitting a tennis forehand with top spin.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this segment of how to lose your slice and get a hook I'm going to relate hooking to hitting a tennis forehand with top spin.",
+  "metadata": {
+    "video_id": "5jTzjzuPJ88",
+    "sentence_id": "5jTzjzuPJ88_0",
+    "video_name": "5jTzjzuPJ88-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.147964+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-before%20(in%20front%20of)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/before%20(in%20front%20of).mp4",
+  "glosses": [
+    "before in front of"
+  ],
+  "metadata": {
+    "word": "before in front of",
+    "entry_word": "before (in front of)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/before%20(in%20front%20of).mp4",
+    "word_page_link": "https://www.signasl.org/sign/before-in-front-of"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.800307+00:00Z"
+  }
+}

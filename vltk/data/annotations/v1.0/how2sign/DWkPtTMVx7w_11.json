@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DWkPtTMVx7w_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DWkPtTMVx7w-8-rgb_front.mp4",
+  "duration_sec": 60.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.9,
+      "end": 60.96,
+      "label": "The next thing is once we pick a color, we make sure that we agree on it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The next thing is once we pick a color, we make sure that we agree on it.",
+  "metadata": {
+    "video_id": "DWkPtTMVx7w",
+    "sentence_id": "DWkPtTMVx7w_11",
+    "video_name": "DWkPtTMVx7w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.774733+00:00Z"
+  }
+}

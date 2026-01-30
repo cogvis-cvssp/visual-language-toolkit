@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Db5SUQvNsHc_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Db5SUQvNsHc-1-rgb_front.mp4",
+  "duration_sec": 57.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.38,
+      "end": 57.28,
+      "label": "With Pokemon you build your own deck, use different creatures, different energies and you play with that deck or a different deck you build and that is sort of the difference is that you don't use the same deck of cards and that is one of the reasons it makes it a collectible card game because you collect all these cards to make all these different decks.",
+      "tier": "translation"
+    }
+  ],
+  "text": "With Pokemon you build your own deck, use different creatures, different energies and you play with that deck or a different deck you build and that is sort of the difference is that you don't use the same deck of cards and that is one of the reasons it makes it a collectible card game because you collect all these cards to make all these different decks.",
+  "metadata": {
+    "video_id": "Db5SUQvNsHc",
+    "sentence_id": "Db5SUQvNsHc_8",
+    "video_name": "Db5SUQvNsHc-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.817272+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-u0d6jZ53R4U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/u0d6jZ53R4U.mp4",
+  "glosses": [
+    "realizable"
+  ],
+  "metadata": {
+    "word": "realizable",
+    "entry_word": "realizable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/u0d6jZ53R4U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/realizable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.461191+00:00Z"
+  }
+}

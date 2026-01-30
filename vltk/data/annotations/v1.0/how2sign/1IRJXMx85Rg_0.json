@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1IRJXMx85Rg_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1IRJXMx85Rg-5-rgb_front.mp4",
+  "duration_sec": 6.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.56,
+      "end": 6.55,
+      "label": "ALLYN CHRISTOPHER: Okay, our turbine's properly installed there as well as these bearings.",
+      "tier": "translation"
+    }
+  ],
+  "text": "ALLYN CHRISTOPHER: Okay, our turbine's properly installed there as well as these bearings.",
+  "metadata": {
+    "video_id": "1IRJXMx85Rg",
+    "sentence_id": "1IRJXMx85Rg_0",
+    "video_name": "1IRJXMx85Rg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.879981+00:00Z"
+  }
+}

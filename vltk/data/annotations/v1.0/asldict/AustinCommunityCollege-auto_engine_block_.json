@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-auto_engine_block_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/auto_engine_block_.mp4",
+  "glosses": [
+    "engine block"
+  ],
+  "metadata": {
+    "word": "engine block",
+    "entry_word": "Engine block",
+    "entry_source": "Austin Community College (Automotive)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/auto_engine_block_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/engine-block"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.349715+00:00Z"
+  }
+}

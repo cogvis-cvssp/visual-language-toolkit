@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392142235.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392142235.sd.mp4?s=405f4301406408215aa7d1538e17f796e5f9e280&profile_id=164",
+  "glosses": [
+    "gate"
+  ],
+  "metadata": {
+    "word": "gate",
+    "entry_word": "Gate",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392142235.sd.mp4?s=405f4301406408215aa7d1538e17f796e5f9e280&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/gate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.766640+00:00Z"
+  }
+}

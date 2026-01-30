@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aGITFRfpMJA_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aGITFRfpMJA-8-rgb_front.mp4",
+  "duration_sec": 99.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 92.38,
+      "end": 99.46,
+      "label": "So if I got the head pin up, most of the times I'll throw my strike ball, because that's going to take out the head pin and anything else.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So if I got the head pin up, most of the times I'll throw my strike ball, because that's going to take out the head pin and anything else.",
+  "metadata": {
+    "video_id": "aGITFRfpMJA",
+    "sentence_id": "aGITFRfpMJA_15",
+    "video_name": "aGITFRfpMJA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.452089+00:00Z"
+  }
+}

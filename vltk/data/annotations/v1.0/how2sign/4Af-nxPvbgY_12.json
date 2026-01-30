@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4Af-nxPvbgY_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4Af-nxPvbgY-5-rgb_front.mp4",
+  "duration_sec": 114.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.35,
+      "end": 114.24,
+      "label": "You can see he took more of a deep route and we picked up a lot more yardage than we would if we just ran a quick slant.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can see he took more of a deep route and we picked up a lot more yardage than we would if we just ran a quick slant.",
+  "metadata": {
+    "video_id": "4Af-nxPvbgY",
+    "sentence_id": "4Af-nxPvbgY_12",
+    "video_name": "4Af-nxPvbgY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.916434+00:00Z"
+  }
+}

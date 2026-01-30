@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-How%20are%20you%202",
+  "dataset": "asldict",
+  "video_relative_path": "videos/How%20are%20you%202.mp4",
+  "glosses": [
+    "how are you"
+  ],
+  "metadata": {
+    "word": "how are you",
+    "entry_word": "how are you",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/How%20are%20you%202.mp4",
+    "word_page_link": "https://www.signasl.org/sign/how-are-you"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.281626+00:00Z"
+  }
+}

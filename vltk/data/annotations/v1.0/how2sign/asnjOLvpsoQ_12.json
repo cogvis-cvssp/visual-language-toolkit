@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "asnjOLvpsoQ_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/asnjOLvpsoQ-8-rgb_front.mp4",
+  "duration_sec": 49.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.14,
+      "end": 49.5,
+      "label": "Will determine your course of study.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Will determine your course of study.",
+  "metadata": {
+    "video_id": "asnjOLvpsoQ",
+    "sentence_id": "asnjOLvpsoQ_12",
+    "video_name": "asnjOLvpsoQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.580281+00:00Z"
+  }
+}

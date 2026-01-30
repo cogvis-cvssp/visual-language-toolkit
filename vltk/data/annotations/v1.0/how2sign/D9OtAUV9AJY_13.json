@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D9OtAUV9AJY_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D9OtAUV9AJY-8-rgb_front.mp4",
+  "duration_sec": 83.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.39,
+      "end": 83.11,
+      "label": "So, that is your best tasting vodka drink.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, that is your best tasting vodka drink.",
+  "metadata": {
+    "video_id": "D9OtAUV9AJY",
+    "sentence_id": "D9OtAUV9AJY_13",
+    "video_name": "D9OtAUV9AJY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.658197+00:00Z"
+  }
+}

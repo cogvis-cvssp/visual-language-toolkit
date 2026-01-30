@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D0T7ho08Q3o_27",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D0T7ho08Q3o-2-rgb_front.mp4",
+  "duration_sec": 72.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.35,
+      "end": 72.93,
+      "label": "Even if you're taking tiny steps make sure those toes come together.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Even if you're taking tiny steps make sure those toes come together.",
+  "metadata": {
+    "video_id": "D0T7ho08Q3o",
+    "sentence_id": "D0T7ho08Q3o_27",
+    "video_name": "D0T7ho08Q3o-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.637156+00:00Z"
+  }
+}

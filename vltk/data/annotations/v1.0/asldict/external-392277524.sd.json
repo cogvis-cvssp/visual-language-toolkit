@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392277524.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392277524.sd.mp4?s=b9bea46a4c0e76fd3791155f32c20e0847435ca1&profile_id=164",
+  "glosses": [
+    "stinky"
+  ],
+  "metadata": {
+    "word": "stinky",
+    "entry_word": "Lousy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392277524.sd.mp4?s=b9bea46a4c0e76fd3791155f32c20e0847435ca1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/stinky"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.728515+00:00Z"
+  }
+}

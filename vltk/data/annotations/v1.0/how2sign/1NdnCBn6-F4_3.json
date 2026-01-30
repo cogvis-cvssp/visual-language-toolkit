@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1NdnCBn6-F4_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1NdnCBn6-F4-3-rgb_front.mp4",
+  "duration_sec": 34.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.56,
+      "end": 34.33,
+      "label": "In all of the presentations youâve seen so far, Iâve been casting with a 7 Â½ foot leader which connects the fly line through a thick section at the end of the leader at the fly line, and tapers all the way down through 7 Â½ feet to a thin section that goes to the fly or in this case the yarn fly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In all of the presentations youâve seen so far, Iâve been casting with a 7 Â½ foot leader which connects the fly line through a thick section at the end of the leader at the fly line, and tapers all the way down through 7 Â½ feet to a thin section that goes to the fly or in this case the yarn fly.",
+  "metadata": {
+    "video_id": "1NdnCBn6-F4",
+    "sentence_id": "1NdnCBn6-F4_3",
+    "video_name": "1NdnCBn6-F4-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.960580+00:00Z"
+  }
+}

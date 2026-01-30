@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391987733.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391987733.sd.mp4?s=83baf891e491d7feb48bc74bde94ce2df611579f&profile_id=164",
+  "glosses": [
+    "do not"
+  ],
+  "metadata": {
+    "word": "do not",
+    "entry_word": "Do Not",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391987733.sd.mp4?s=83baf891e491d7feb48bc74bde94ce2df611579f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/do-not"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.712693+00:00Z"
+  }
+}

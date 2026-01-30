@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "03xD5BhCG94_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/03xD5BhCG94-8-rgb_front.mp4",
+  "duration_sec": 47.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.53,
+      "end": 47.09,
+      "label": "And, the reason we do that is that we want to work the back of the leg as opposed to the quadriceps.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, the reason we do that is that we want to work the back of the leg as opposed to the quadriceps.",
+  "metadata": {
+    "video_id": "03xD5BhCG94",
+    "sentence_id": "03xD5BhCG94_8",
+    "video_name": "03xD5BhCG94-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.626553+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "032PDxai5GE_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/032PDxai5GE-8-rgb_front.mp4",
+  "duration_sec": 13.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.94,
+      "end": 13.5,
+      "label": "It's very important that you hold your weapon correctly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's very important that you hold your weapon correctly.",
+  "metadata": {
+    "video_id": "032PDxai5GE",
+    "sentence_id": "032PDxai5GE_1",
+    "video_name": "032PDxai5GE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.588157+00:00Z"
+  }
+}

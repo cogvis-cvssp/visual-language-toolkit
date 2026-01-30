@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1KKlZKlWdTM_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1KKlZKlWdTM-5-rgb_front.mp4",
+  "duration_sec": 78.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.04,
+      "end": 78.87,
+      "label": "Just bring like a little press powder with you, with either a sponge or a travel brush just so you can powder your nose and your forehead and your chin just in case they get a little tiny bit oily.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just bring like a little press powder with you, with either a sponge or a travel brush just so you can powder your nose and your forehead and your chin just in case they get a little tiny bit oily.",
+  "metadata": {
+    "video_id": "1KKlZKlWdTM",
+    "sentence_id": "1KKlZKlWdTM_10",
+    "video_name": "1KKlZKlWdTM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.906299+00:00Z"
+  }
+}

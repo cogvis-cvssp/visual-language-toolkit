@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dtFZRmK3tro_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dtFZRmK3tro-8-rgb_front.mp4",
+  "duration_sec": 49.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.96,
+      "end": 49.18,
+      "label": "And it works the way a normal cycle chain does today, but there are gaps in the chain, and gaps in these teeth.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And it works the way a normal cycle chain does today, but there are gaps in the chain, and gaps in these teeth.",
+  "metadata": {
+    "video_id": "dtFZRmK3tro",
+    "sentence_id": "dtFZRmK3tro_7",
+    "video_name": "dtFZRmK3tro-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.311450+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0yeKUlT9LnU_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0yeKUlT9LnU-5-rgb_front.mp4",
+  "duration_sec": 98.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.33,
+      "end": 98.37,
+      "label": "And those are just some touch drills to do when you warm up for soccer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And those are just some touch drills to do when you warm up for soccer.",
+  "metadata": {
+    "video_id": "0yeKUlT9LnU",
+    "sentence_id": "0yeKUlT9LnU_13",
+    "video_name": "0yeKUlT9LnU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.238700+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392759942.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392759942.sd.mp4?s=3b5d354b820ac4586a670b4a1b3b78ca577df552&profile_id=164",
+  "glosses": [
+    "workout"
+  ],
+  "metadata": {
+    "word": "workout",
+    "entry_word": "workout",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392759942.sd.mp4?s=3b5d354b820ac4586a670b4a1b3b78ca577df552&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/workout"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.277493+00:00Z"
+  }
+}

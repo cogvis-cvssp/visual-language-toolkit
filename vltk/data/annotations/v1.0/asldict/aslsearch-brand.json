@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-brand",
+  "dataset": "asldict",
+  "video_relative_path": "videos/brand.mp4",
+  "glosses": [
+    "trade name"
+  ],
+  "metadata": {
+    "word": "trade name",
+    "entry_word": "brand",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/brand.mp4",
+    "word_page_link": "https://www.signasl.org/sign/trade-name"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.826443+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395766887.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395766887.sd.mp4?s=0c8d9553886dfe4e41f082d44032c17e861483e4&profile_id=164",
+  "glosses": [
+    "clickbait"
+  ],
+  "metadata": {
+    "word": "clickbait",
+    "entry_word": "Clickbait",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395766887.sd.mp4?s=0c8d9553886dfe4e41f082d44032c17e861483e4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/clickbait"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.688269+00:00Z"
+  }
+}

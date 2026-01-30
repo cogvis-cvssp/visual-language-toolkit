@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-once-a-month",
+  "dataset": "asldict",
+  "video_relative_path": "videos/once-a-month.mp4",
+  "glosses": [
+    "once a month"
+  ],
+  "metadata": {
+    "word": "once a month",
+    "entry_word": "once a month",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/once-a-month.mp4",
+    "word_page_link": "https://www.signasl.org/sign/once-a-month"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.652965+00:00Z"
+  }
+}

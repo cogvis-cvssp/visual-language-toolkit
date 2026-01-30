@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-IXtracing-1710",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IXtracing-1710.mp4",
+  "glosses": [
+    "tracing"
+  ],
+  "metadata": {
+    "word": "tracing",
+    "entry_word": "tracing",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/IXtracing-1710.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tracing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.811393+00:00Z"
+  }
+}

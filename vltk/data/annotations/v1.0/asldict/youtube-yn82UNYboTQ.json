@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yn82UNYboTQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yn82UNYboTQ.mp4",
+  "glosses": [
+    "show someone"
+  ],
+  "metadata": {
+    "word": "show someone",
+    "entry_word": "show someone",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yn82UNYboTQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/show-someone"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.790032+00:00Z"
+  }
+}

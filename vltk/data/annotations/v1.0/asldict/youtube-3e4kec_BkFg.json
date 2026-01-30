@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3e4kec_BkFg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3e4kec_BkFg.mp4",
+  "glosses": [
+    "nonpracticing"
+  ],
+  "metadata": {
+    "word": "nonpracticing",
+    "entry_word": "nonpracticing",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3e4kec_BkFg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonpracticing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.391443+00:00Z"
+  }
+}

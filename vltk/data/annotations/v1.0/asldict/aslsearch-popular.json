@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-popular",
+  "dataset": "asldict",
+  "video_relative_path": "videos/popular.mp4",
+  "glosses": [
+    "popular"
+  ],
+  "metadata": {
+    "word": "popular",
+    "entry_word": "popular",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/popular.mp4",
+    "word_page_link": "https://www.signasl.org/sign/popular"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.680888+00:00Z"
+  }
+}

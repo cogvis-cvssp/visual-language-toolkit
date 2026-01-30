@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DcnH1GxziLs_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DcnH1GxziLs-8-rgb_front.mp4",
+  "duration_sec": 76.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.81,
+      "end": 76.71,
+      "label": "Conversely a logo that is destined to be displayed on a solid black background primarily will limit the spot color choices.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Conversely a logo that is destined to be displayed on a solid black background primarily will limit the spot color choices.",
+  "metadata": {
+    "video_id": "DcnH1GxziLs",
+    "sentence_id": "DcnH1GxziLs_9",
+    "video_name": "DcnH1GxziLs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.826969+00:00Z"
+  }
+}

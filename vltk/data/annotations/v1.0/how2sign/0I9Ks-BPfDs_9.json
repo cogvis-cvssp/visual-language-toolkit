@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0I9Ks-BPfDs_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0I9Ks-BPfDs-5-rgb_front.mp4",
+  "duration_sec": 129.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 95.9,
+      "end": 129.69,
+      "label": "Ok, now our drain is hooked up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Ok, now our drain is hooked up.",
+  "metadata": {
+    "video_id": "0I9Ks-BPfDs",
+    "sentence_id": "0I9Ks-BPfDs_9",
+    "video_name": "0I9Ks-BPfDs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.955328+00:00Z"
+  }
+}

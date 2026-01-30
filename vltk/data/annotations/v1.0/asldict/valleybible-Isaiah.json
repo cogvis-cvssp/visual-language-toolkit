@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-Isaiah",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Isaiah.mp4",
+  "glosses": [
+    "Isaiah"
+  ],
+  "metadata": {
+    "word": "Isaiah",
+    "entry_word": "Isaiah",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/Isaiah.mp4",
+    "word_page_link": "https://www.signasl.org/sign/isaiah"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.061664+00:00Z"
+  }
+}

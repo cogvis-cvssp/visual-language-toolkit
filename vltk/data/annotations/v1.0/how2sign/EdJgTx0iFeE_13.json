@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EdJgTx0iFeE_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EdJgTx0iFeE-5-rgb_front.mp4",
+  "duration_sec": 78.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 69.73,
+      "end": 78.83,
+      "label": "When the hoop presses against the right hip, slowly start to turn to your right.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When the hoop presses against the right hip, slowly start to turn to your right.",
+  "metadata": {
+    "video_id": "EdJgTx0iFeE",
+    "sentence_id": "EdJgTx0iFeE_13",
+    "video_name": "EdJgTx0iFeE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.090377+00:00Z"
+  }
+}

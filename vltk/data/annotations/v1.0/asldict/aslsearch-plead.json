@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-plead",
+  "dataset": "asldict",
+  "video_relative_path": "videos/plead.mp4",
+  "glosses": [
+    "plead"
+  ],
+  "metadata": {
+    "word": "plead",
+    "entry_word": "plead",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/plead.mp4",
+    "word_page_link": "https://www.signasl.org/sign/plead"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.542283+00:00Z"
+  }
+}

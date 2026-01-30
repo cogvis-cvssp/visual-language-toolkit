@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392420008.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392420008.sd.mp4?s=cb96d440cf87fa27c9de952557c98447811e5bde&profile_id=164",
+  "glosses": [
+    "printing"
+  ],
+  "metadata": {
+    "word": "printing",
+    "entry_word": "Printing",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392420008.sd.mp4?s=cb96d440cf87fa27c9de952557c98447811e5bde&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/printing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.944694+00:00Z"
+  }
+}

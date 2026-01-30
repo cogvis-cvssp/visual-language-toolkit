@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7c8w7XMrxrs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7c8w7XMrxrs.mp4",
+  "glosses": [
+    "bless your pointy little head"
+  ],
+  "metadata": {
+    "word": "bless your pointy little head",
+    "entry_word": "bless your pointy little head",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7c8w7XMrxrs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bless-your-pointy-little-head"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.088403+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ZReTq9V2RI_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ZReTq9V2RI-8-rgb_front.mp4",
+  "duration_sec": 32.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.88,
+      "end": 32.96,
+      "label": "The first thing we need to do is find the diameter of the circle, here we have the diameter of about 16\" and we're actually looking for the radius.\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "The first thing we need to do is find the diameter of the circle, here we have the diameter of about 16\" and we're actually looking for the radius.\"",
+  "metadata": {
+    "video_id": "1ZReTq9V2RI",
+    "sentence_id": "1ZReTq9V2RI_3",
+    "video_name": "1ZReTq9V2RI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.362577+00:00Z"
+  }
+}

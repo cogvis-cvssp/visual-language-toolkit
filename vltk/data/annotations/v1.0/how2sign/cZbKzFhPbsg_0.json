@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cZbKzFhPbsg_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cZbKzFhPbsg-8-rgb_front.mp4",
+  "duration_sec": 6.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.08,
+      "end": 6.76,
+      "label": "These are also two other common instruments that a dentist uses basically everyday of their career.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are also two other common instruments that a dentist uses basically everyday of their career.",
+  "metadata": {
+    "video_id": "cZbKzFhPbsg",
+    "sentence_id": "cZbKzFhPbsg_0",
+    "video_name": "cZbKzFhPbsg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.051993+00:00Z"
+  }
+}

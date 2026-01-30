@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-rules",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rules.mp4",
+  "glosses": [
+    "rule"
+  ],
+  "metadata": {
+    "word": "rule",
+    "entry_word": "rule",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/rules.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rule"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.149067+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TZR6GhBFAXQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TZR6GhBFAXQ.mp4",
+  "glosses": [
+    "probating"
+  ],
+  "metadata": {
+    "word": "probating",
+    "entry_word": "probating",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TZR6GhBFAXQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/probating"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.966370+00:00Z"
+  }
+}

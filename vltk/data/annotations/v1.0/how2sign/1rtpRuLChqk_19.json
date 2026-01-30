@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1rtpRuLChqk_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1rtpRuLChqk-8-rgb_front.mp4",
+  "duration_sec": 92.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 84.04,
+      "end": 92.63,
+      "label": "The first one to 7 points, you have to win by 2 points, and then you have to switch when you're total points total up to 6.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The first one to 7 points, you have to win by 2 points, and then you have to switch when you're total points total up to 6.",
+  "metadata": {
+    "video_id": "1rtpRuLChqk",
+    "sentence_id": "1rtpRuLChqk_19",
+    "video_name": "1rtpRuLChqk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.997669+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0qdMYkKfZiw_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0qdMYkKfZiw-5-rgb_front.mp4",
+  "duration_sec": 23.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.19,
+      "end": 23.56,
+      "label": "We have our water coming to a boil right here and we want to season this with some salt.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We have our water coming to a boil right here and we want to season this with some salt.",
+  "metadata": {
+    "video_id": "0qdMYkKfZiw",
+    "sentence_id": "0qdMYkKfZiw_2",
+    "video_name": "0qdMYkKfZiw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.044871+00:00Z"
+  }
+}

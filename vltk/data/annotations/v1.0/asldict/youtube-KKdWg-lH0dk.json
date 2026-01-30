@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-KKdWg-lH0dk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KKdWg-lH0dk.mp4",
+  "glosses": [
+    "microbiological"
+  ],
+  "metadata": {
+    "word": "microbiological",
+    "entry_word": "microbiological",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/KKdWg-lH0dk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/microbiological"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.464315+00:00Z"
+  }
+}

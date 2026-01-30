@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391911618.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391911618.sd.mp4?s=aa8c5a0116cff8afd4e863e8e9b6b8be01807bea&profile_id=164",
+  "glosses": [
+    "crayfish"
+  ],
+  "metadata": {
+    "word": "crayfish",
+    "entry_word": "Crawfish",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391911618.sd.mp4?s=aa8c5a0116cff8afd4e863e8e9b6b8be01807bea&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/crayfish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.500162+00:00Z"
+  }
+}

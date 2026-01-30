@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1LjH--6h_rk_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1LjH--6h_rk-5-rgb_front.mp4",
+  "duration_sec": 79.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.37,
+      "end": 79.5,
+      "label": "So if you have a forty-five inch driver and go to forty-eight, there's a chance you're going to gain fifteen yards.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So if you have a forty-five inch driver and go to forty-eight, there's a chance you're going to gain fifteen yards.",
+  "metadata": {
+    "video_id": "1LjH--6h_rk",
+    "sentence_id": "1LjH--6h_rk_11",
+    "video_name": "1LjH--6h_rk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.933868+00:00Z"
+  }
+}

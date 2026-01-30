@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UpCRjejXFmA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UpCRjejXFmA.mp4",
+  "glosses": [
+    "Republic of Poland"
+  ],
+  "metadata": {
+    "word": "Republic of Poland",
+    "entry_word": "poland",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UpCRjejXFmA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-poland"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.826123+00:00Z"
+  }
+}

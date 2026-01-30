@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bo3G_k9XSPY_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bo3G_k9XSPY-8-rgb_front.mp4",
+  "duration_sec": 45.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.42,
+      "end": 45.28,
+      "label": "Let the fish, if the fish wants to fight, this one's not, not fighting real well, but if the fish wants to fight and take out line like this, let it go.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Let the fish, if the fish wants to fight, this one's not, not fighting real well, but if the fish wants to fight and take out line like this, let it go.",
+  "metadata": {
+    "video_id": "bo3G_k9XSPY",
+    "sentence_id": "bo3G_k9XSPY_8",
+    "video_name": "bo3G_k9XSPY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.845696+00:00Z"
+  }
+}

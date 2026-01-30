@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0yRaqY7nTE_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0yRaqY7nTE-5-rgb_front.mp4",
+  "duration_sec": 89.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.08,
+      "end": 89.85,
+      "label": "Now, the best thing to do, again, is to have your title with you, and do not fill it out until you become on site so that we don't have any paperwork issues, and they're not any signatures in the wrong lines.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, the best thing to do, again, is to have your title with you, and do not fill it out until you become on site so that we don't have any paperwork issues, and they're not any signatures in the wrong lines.",
+  "metadata": {
+    "video_id": "-0yRaqY7nTE",
+    "sentence_id": "-0yRaqY7nTE_8",
+    "video_name": "-0yRaqY7nTE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.050872+00:00Z"
+  }
+}

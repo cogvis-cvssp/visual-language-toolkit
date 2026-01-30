@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EiJtSpDvqOo_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EiJtSpDvqOo-4-rgb_front.mp4",
+  "duration_sec": 8.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.7,
+      "end": 8.43,
+      "label": "Hi my name is Lauren and I am here to discuss how to make your hair grow straight.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi my name is Lauren and I am here to discuss how to make your hair grow straight.",
+  "metadata": {
+    "video_id": "EiJtSpDvqOo",
+    "sentence_id": "EiJtSpDvqOo_0",
+    "video_name": "EiJtSpDvqOo-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.111968+00:00Z"
+  }
+}

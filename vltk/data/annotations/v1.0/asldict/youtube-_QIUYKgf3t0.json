@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_QIUYKgf3t0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_QIUYKgf3t0.mp4",
+  "glosses": [
+    "shilling"
+  ],
+  "metadata": {
+    "word": "shilling",
+    "entry_word": "shilling",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_QIUYKgf3t0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shilling"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.711109+00:00Z"
+  }
+}

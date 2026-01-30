@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-o-4dIcv4mcQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/o-4dIcv4mcQ.mp4",
+  "glosses": [
+    "business as usual"
+  ],
+  "metadata": {
+    "word": "business as usual",
+    "entry_word": "business as usual",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/o-4dIcv4mcQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/business-as-usual"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.795461+00:00Z"
+  }
+}

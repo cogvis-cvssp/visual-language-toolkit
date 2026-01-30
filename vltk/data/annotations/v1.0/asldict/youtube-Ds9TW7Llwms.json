@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ds9TW7Llwms",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ds9TW7Llwms.mp4",
+  "glosses": [
+    "geophysics"
+  ],
+  "metadata": {
+    "word": "geophysics",
+    "entry_word": "geophysics",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ds9TW7Llwms.mp4",
+    "word_page_link": "https://www.signasl.org/sign/geophysics"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.834373+00:00Z"
+  }
+}

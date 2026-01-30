@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392144151.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392144151.sd.mp4?s=979e13c1d64605b2183d35e4c5050515b2ddb816&profile_id=164",
+  "glosses": [
+    "glass escalator"
+  ],
+  "metadata": {
+    "word": "glass escalator",
+    "entry_word": "Glass Escalator",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392144151.sd.mp4?s=979e13c1d64605b2183d35e4c5050515b2ddb816&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/glass-escalator"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.081783+00:00Z"
+  }
+}

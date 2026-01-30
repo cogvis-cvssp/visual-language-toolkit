@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392167096.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392167096.sd.mp4?s=9ac3cc135315c63935809ed795a6f94ed3707178&profile_id=164",
+  "glosses": [
+    "poor person"
+  ],
+  "metadata": {
+    "word": "poor person",
+    "entry_word": "Have Not",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392167096.sd.mp4?s=9ac3cc135315c63935809ed795a6f94ed3707178&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/poor-person"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.671221+00:00Z"
+  }
+}

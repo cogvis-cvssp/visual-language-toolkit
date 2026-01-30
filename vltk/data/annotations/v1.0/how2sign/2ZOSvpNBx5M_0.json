@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2ZOSvpNBx5M_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2ZOSvpNBx5M-3-rgb_front.mp4",
+  "duration_sec": 6.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 2.01,
+      "end": 6.03,
+      "label": "The next thing I'm going to talk about is fire safety.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The next thing I'm going to talk about is fire safety.",
+  "metadata": {
+    "video_id": "2ZOSvpNBx5M",
+    "sentence_id": "2ZOSvpNBx5M_0",
+    "video_name": "2ZOSvpNBx5M-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.394900+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392125487.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392125487.sd.mp4?s=6d36322e0c838afaacf2c2ad97d0299d799145b0&profile_id=164",
+  "glosses": [
+    "ferry"
+  ],
+  "metadata": {
+    "word": "ferry",
+    "entry_word": "Ferry",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392125487.sd.mp4?s=6d36322e0c838afaacf2c2ad97d0299d799145b0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/ferry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.998888+00:00Z"
+  }
+}

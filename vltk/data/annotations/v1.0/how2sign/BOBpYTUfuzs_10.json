@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BOBpYTUfuzs_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BOBpYTUfuzs-8-rgb_front.mp4",
+  "duration_sec": 46.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.01,
+      "end": 46.08,
+      "label": "So that's a single tip, you can actually go right and left.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that's a single tip, you can actually go right and left.",
+  "metadata": {
+    "video_id": "BOBpYTUfuzs",
+    "sentence_id": "BOBpYTUfuzs_10",
+    "video_name": "BOBpYTUfuzs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.263044+00:00Z"
+  }
+}

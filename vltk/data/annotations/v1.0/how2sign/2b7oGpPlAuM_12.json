@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2b7oGpPlAuM_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2b7oGpPlAuM-5-rgb_front.mp4",
+  "duration_sec": 94.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.15,
+      "end": 94.57,
+      "label": "Now this also blurt the shiness from the oily skin apart from this it constrict the pores and also remove the dead skin cells from the skin.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now this also blurt the shiness from the oily skin apart from this it constrict the pores and also remove the dead skin cells from the skin.",
+  "metadata": {
+    "video_id": "2b7oGpPlAuM",
+    "sentence_id": "2b7oGpPlAuM_12",
+    "video_name": "2b7oGpPlAuM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.406518+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-I%20am%20happy",
+  "dataset": "asldict",
+  "video_relative_path": "videos/I%20am%20happy.mp4",
+  "glosses": [
+    "I am happy"
+  ],
+  "metadata": {
+    "word": "I am happy",
+    "entry_word": "I am happy",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/I%20am%20happy.mp4",
+    "word_page_link": "https://www.signasl.org/sign/i-am-happy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.415471+00:00Z"
+  }
+}

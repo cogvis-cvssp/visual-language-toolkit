@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0pryZawZCJI_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0pryZawZCJI-5-rgb_front.mp4",
+  "duration_sec": 14.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.74,
+      "end": 14.62,
+      "label": "First you're going to take your ice, you pour it into your glass, you're going to add one ounce of gin, have you jigger handy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First you're going to take your ice, you pour it into your glass, you're going to add one ounce of gin, have you jigger handy.",
+  "metadata": {
+    "video_id": "0pryZawZCJI",
+    "sentence_id": "0pryZawZCJI_1",
+    "video_name": "0pryZawZCJI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.022017+00:00Z"
+  }
+}

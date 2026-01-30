@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-career",
+  "dataset": "asldict",
+  "video_relative_path": "videos/career.mp4",
+  "glosses": [
+    "vocation"
+  ],
+  "metadata": {
+    "word": "vocation",
+    "entry_word": "career",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/career.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vocation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.822655+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392379084.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392379084.sd.mp4?s=d67467bdaafad2ab040a9940ac13720044a728ac&profile_id=164",
+  "glosses": [
+    "nail varnish"
+  ],
+  "metadata": {
+    "word": "nail varnish",
+    "entry_word": "Nailpolish",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392379084.sd.mp4?s=d67467bdaafad2ab040a9940ac13720044a728ac&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/nail-varnish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.060151+00:00Z"
+  }
+}

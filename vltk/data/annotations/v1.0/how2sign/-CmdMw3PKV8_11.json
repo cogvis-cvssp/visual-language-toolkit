@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-CmdMw3PKV8_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-CmdMw3PKV8-8-rgb_front.mp4",
+  "duration_sec": 70.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 58.52,
+      "end": 70.55,
+      "label": "Unfortunately, as cute as these are, you're going to find a lot of the missing rhinestones on there and for this one, the insole's got torn out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Unfortunately, as cute as these are, you're going to find a lot of the missing rhinestones on there and for this one, the insole's got torn out.",
+  "metadata": {
+    "video_id": "-CmdMw3PKV8",
+    "sentence_id": "-CmdMw3PKV8_11",
+    "video_name": "-CmdMw3PKV8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.250301+00:00Z"
+  }
+}

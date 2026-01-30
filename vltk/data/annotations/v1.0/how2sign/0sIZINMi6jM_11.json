@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sIZINMi6jM_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sIZINMi6jM-8-rgb_front.mp4",
+  "duration_sec": 124.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 111.51,
+      "end": 124.23,
+      "label": "Then scoop the tail bone down, bend the right leg more deeply, as the right leg bends lift up through the spine and sweep your arms open to the sky.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then scoop the tail bone down, bend the right leg more deeply, as the right leg bends lift up through the spine and sweep your arms open to the sky.",
+  "metadata": {
+    "video_id": "0sIZINMi6jM",
+    "sentence_id": "0sIZINMi6jM_11",
+    "video_name": "0sIZINMi6jM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.061914+00:00Z"
+  }
+}

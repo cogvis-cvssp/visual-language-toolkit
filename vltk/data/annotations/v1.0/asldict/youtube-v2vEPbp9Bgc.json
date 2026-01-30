@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-v2vEPbp9Bgc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/v2vEPbp9Bgc.mp4",
+  "glosses": [
+    "brotherliness"
+  ],
+  "metadata": {
+    "word": "brotherliness",
+    "entry_word": "brotherliness",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/v2vEPbp9Bgc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/brotherliness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.637891+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Q0Dt9N13JCY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Q0Dt9N13JCY.mp4",
+  "glosses": [
+    "memory"
+  ],
+  "metadata": {
+    "word": "memory",
+    "entry_word": "memory",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Q0Dt9N13JCY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/memory"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.386290+00:00Z"
+  }
+}

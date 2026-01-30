@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EF4dlnqkJ3w_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EF4dlnqkJ3w-8-rgb_front.mp4",
+  "duration_sec": 19.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.96,
+      "end": 19.48,
+      "label": "So again, you have to start with the staggered stance.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So again, you have to start with the staggered stance.",
+  "metadata": {
+    "video_id": "EF4dlnqkJ3w",
+    "sentence_id": "EF4dlnqkJ3w_5",
+    "video_name": "EF4dlnqkJ3w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.990582+00:00Z"
+  }
+}

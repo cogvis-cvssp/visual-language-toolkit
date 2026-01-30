@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DI6T6tbk3r0_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DI6T6tbk3r0-5-rgb_front.mp4",
+  "duration_sec": 146.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 123.63,
+      "end": 146.58,
+      "label": "Then we have double lines, which are the ones that Tracy is pointing on the right side of the area and then it's going to all the way up to the base line and then it's going to go until the end of the white line.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then we have double lines, which are the ones that Tracy is pointing on the right side of the area and then it's going to all the way up to the base line and then it's going to go until the end of the white line.",
+  "metadata": {
+    "video_id": "DI6T6tbk3r0",
+    "sentence_id": "DI6T6tbk3r0_15",
+    "video_name": "DI6T6tbk3r0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.712459+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1uXVMh-7lmI_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1uXVMh-7lmI-8-rgb_front.mp4",
+  "duration_sec": 44.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.4,
+      "end": 44.82,
+      "label": "And so, I like to look on the Internet, onto different websites that give you lots of different ideas on what to plant in your garden, but when it comes down to it, I just collect plants wherever I go, and that's a good rule of thumb.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And so, I like to look on the Internet, onto different websites that give you lots of different ideas on what to plant in your garden, but when it comes down to it, I just collect plants wherever I go, and that's a good rule of thumb.",
+  "metadata": {
+    "video_id": "1uXVMh-7lmI",
+    "sentence_id": "1uXVMh-7lmI_4",
+    "video_name": "1uXVMh-7lmI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.060020+00:00Z"
+  }
+}

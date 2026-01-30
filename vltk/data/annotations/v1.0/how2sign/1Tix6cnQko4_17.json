@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Tix6cnQko4_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Tix6cnQko4-5-rgb_front.mp4",
+  "duration_sec": 84.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.85,
+      "end": 84.64,
+      "label": "Now we can also add a little bit of a chest lift there to contrast the movement down in your feet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now we can also add a little bit of a chest lift there to contrast the movement down in your feet.",
+  "metadata": {
+    "video_id": "1Tix6cnQko4",
+    "sentence_id": "1Tix6cnQko4_17",
+    "video_name": "1Tix6cnQko4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.151358+00:00Z"
+  }
+}

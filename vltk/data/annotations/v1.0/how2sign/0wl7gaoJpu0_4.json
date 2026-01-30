@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0wl7gaoJpu0_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0wl7gaoJpu0-5-rgb_front.mp4",
+  "duration_sec": 83.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.31,
+      "end": 83.91,
+      "label": "It enriches the area and it makes people happier to be here even if theyâre not happy in their regular lives, theyâll be happier because youâre in it and thatâs good and thatâs what a gallery should be.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It enriches the area and it makes people happier to be here even if theyâre not happy in their regular lives, theyâll be happier because youâre in it and thatâs good and thatâs what a gallery should be.",
+  "metadata": {
+    "video_id": "0wl7gaoJpu0",
+    "sentence_id": "0wl7gaoJpu0_4",
+    "video_name": "0wl7gaoJpu0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.194010+00:00Z"
+  }
+}

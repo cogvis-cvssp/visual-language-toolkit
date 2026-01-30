@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3WtmZlJ5YxA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3WtmZlJ5YxA.mp4",
+  "glosses": [
+    "wampum"
+  ],
+  "metadata": {
+    "word": "wampum",
+    "entry_word": "loot",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3WtmZlJ5YxA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wampum"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.891744+00:00Z"
+  }
+}

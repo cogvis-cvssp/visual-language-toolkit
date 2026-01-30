@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2ILB-llpcWw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2ILB-llpcWw.mp4",
+  "glosses": [
+    "token"
+  ],
+  "metadata": {
+    "word": "token",
+    "entry_word": "souvenir",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2ILB-llpcWw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/token"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.703068+00:00Z"
+  }
+}

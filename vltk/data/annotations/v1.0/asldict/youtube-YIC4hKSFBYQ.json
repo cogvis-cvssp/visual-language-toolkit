@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YIC4hKSFBYQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YIC4hKSFBYQ.mp4",
+  "glosses": [
+    "pray"
+  ],
+  "metadata": {
+    "word": "pray",
+    "entry_word": "pray",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YIC4hKSFBYQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pray"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.792362+00:00Z"
+  }
+}

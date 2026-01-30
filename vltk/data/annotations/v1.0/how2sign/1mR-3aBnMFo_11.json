@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mR-3aBnMFo_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mR-3aBnMFo-8-rgb_front.mp4",
+  "duration_sec": 132.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 119.4,
+      "end": 132.04,
+      "label": "This is a tablet form but most of the time, when you have a high temperature and it's associated with vomiting, you probably won't like to swallow tablets, so it's better to buy in these formulations, in tea bags or in food additives.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is a tablet form but most of the time, when you have a high temperature and it's associated with vomiting, you probably won't like to swallow tablets, so it's better to buy in these formulations, in tea bags or in food additives.",
+  "metadata": {
+    "video_id": "1mR-3aBnMFo",
+    "sentence_id": "1mR-3aBnMFo_11",
+    "video_name": "1mR-3aBnMFo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.819447+00:00Z"
+  }
+}

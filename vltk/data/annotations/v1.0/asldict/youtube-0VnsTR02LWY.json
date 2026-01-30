@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-0VnsTR02LWY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/0VnsTR02LWY.mp4",
+  "glosses": [
+    "solute"
+  ],
+  "metadata": {
+    "word": "solute",
+    "entry_word": "solute",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/0VnsTR02LWY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/solute"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.194074+00:00Z"
+  }
+}

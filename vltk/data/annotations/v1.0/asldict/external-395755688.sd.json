@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395755688.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395755688.sd.mp4?s=689a1580263d48778153a71f3457b188024ab3c5&profile_id=164",
+  "glosses": [
+    "second sight"
+  ],
+  "metadata": {
+    "word": "second sight",
+    "entry_word": "Clairvoyance",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395755688.sd.mp4?s=689a1580263d48778153a71f3457b188024ab3c5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/second-sight"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.458521+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZqE6oIF9NZE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZqE6oIF9NZE.mp4",
+  "glosses": [
+    "tang"
+  ],
+  "metadata": {
+    "word": "tang",
+    "entry_word": "smack",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZqE6oIF9NZE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tang"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.250990+00:00Z"
+  }
+}

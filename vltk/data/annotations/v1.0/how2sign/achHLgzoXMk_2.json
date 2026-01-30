@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "achHLgzoXMk_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/achHLgzoXMk-8-rgb_front.mp4",
+  "duration_sec": 32.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.83,
+      "end": 32.12,
+      "label": "In order to get that eight inch doll, you would have to blow this up thirteen percent, and this would be size of your porcelain to get this doll.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In order to get that eight inch doll, you would have to blow this up thirteen percent, and this would be size of your porcelain to get this doll.",
+  "metadata": {
+    "video_id": "achHLgzoXMk",
+    "sentence_id": "achHLgzoXMk_2",
+    "video_name": "achHLgzoXMk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.526583+00:00Z"
+  }
+}

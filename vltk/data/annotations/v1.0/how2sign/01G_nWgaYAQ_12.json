@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "01G_nWgaYAQ_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/01G_nWgaYAQ-3-rgb_front.mp4",
+  "duration_sec": 92.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 84.12,
+      "end": 92.04,
+      "label": "It is important that you don't make this one too tight cause then when they go to flex, it can cut off some circulation.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It is important that you don't make this one too tight cause then when they go to flex, it can cut off some circulation.",
+  "metadata": {
+    "video_id": "01G_nWgaYAQ",
+    "sentence_id": "01G_nWgaYAQ_12",
+    "video_name": "01G_nWgaYAQ-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.537085+00:00Z"
+  }
+}

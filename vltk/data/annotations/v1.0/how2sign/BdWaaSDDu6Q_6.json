@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BdWaaSDDu6Q_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BdWaaSDDu6Q-8-rgb_front.mp4",
+  "duration_sec": 41.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.52,
+      "end": 41.03,
+      "label": "In other words if you blew when you grind it, if you blew the edge, it won't lose it's temper, that's probably the most important thing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In other words if you blew when you grind it, if you blew the edge, it won't lose it's temper, that's probably the most important thing.",
+  "metadata": {
+    "video_id": "BdWaaSDDu6Q",
+    "sentence_id": "BdWaaSDDu6Q_6",
+    "video_name": "BdWaaSDDu6Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.328820+00:00Z"
+  }
+}

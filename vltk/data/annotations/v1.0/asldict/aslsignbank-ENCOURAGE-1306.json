@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-ENCOURAGE-1306",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ENCOURAGE-1306.mp4",
+  "glosses": [
+    "encourage"
+  ],
+  "metadata": {
+    "word": "encourage",
+    "entry_word": "encourage",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/ENCOURAGE-1306.mp4",
+    "word_page_link": "https://www.signasl.org/sign/encourage"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.302436+00:00Z"
+  }
+}

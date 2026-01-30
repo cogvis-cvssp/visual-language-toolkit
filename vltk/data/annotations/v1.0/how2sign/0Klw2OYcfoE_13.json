@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Klw2OYcfoE_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Klw2OYcfoE-5-rgb_front.mp4",
+  "duration_sec": 136.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 123.25,
+      "end": 136.89,
+      "label": "So within the elbow, there's a point there which is called your epicondyle, and this is medial, which is inside, is affected with that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So within the elbow, there's a point there which is called your epicondyle, and this is medial, which is inside, is affected with that.",
+  "metadata": {
+    "video_id": "0Klw2OYcfoE",
+    "sentence_id": "0Klw2OYcfoE_13",
+    "video_name": "0Klw2OYcfoE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.988103+00:00Z"
+  }
+}

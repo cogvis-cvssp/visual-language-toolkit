@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-fireman",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fireman.mp4",
+  "glosses": [
+    "fireman"
+  ],
+  "metadata": {
+    "word": "fireman",
+    "entry_word": "fireman",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/fireman.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fireman"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.141818+00:00Z"
+  }
+}

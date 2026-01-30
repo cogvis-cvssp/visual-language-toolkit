@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YmCjqvB3Huo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YmCjqvB3Huo.mp4",
+  "glosses": [
+    "stable"
+  ],
+  "metadata": {
+    "word": "stable",
+    "entry_word": "stable",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YmCjqvB3Huo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.489699+00:00Z"
+  }
+}

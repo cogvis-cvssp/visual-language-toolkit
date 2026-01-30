@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-AyfcAeBxulo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/AyfcAeBxulo.mp4",
+  "glosses": [
+    "cross fertilizecross pollinate pollen"
+  ],
+  "metadata": {
+    "word": "cross fertilizecross pollinate pollen",
+    "entry_word": "cross fertilize,cross pollinate-pollen",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/AyfcAeBxulo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cross-fertilizecross-pollinate-pollen"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.589701+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0t4O9jMywAo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0t4O9jMywAo-11-rgb_front.mp4",
+  "duration_sec": 10.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.46,
+      "end": 10.43,
+      "label": "How you're going to find it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "How you're going to find it.",
+  "metadata": {
+    "video_id": "0t4O9jMywAo",
+    "sentence_id": "0t4O9jMywAo_1",
+    "video_name": "0t4O9jMywAo-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.094955+00:00Z"
+  }
+}

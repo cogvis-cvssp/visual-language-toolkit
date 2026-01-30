@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0HW3SuQbV7g_21_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0HW3SuQbV7g-5-rgb_front.mp4",
+  "duration_sec": 167.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 156.9,
+      "end": 167.26,
+      "label": "So, there's no need to always throw away every single plant you have just because there's little bit of mold. Mold is not the end of the world.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, there's no need to always throw away every single plant you have just because there's little bit of mold. Mold is not the end of the world.",
+  "metadata": {
+    "video_id": "0HW3SuQbV7g",
+    "sentence_id": "0HW3SuQbV7g_21_22",
+    "video_name": "0HW3SuQbV7g-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.937118+00:00Z"
+  }
+}

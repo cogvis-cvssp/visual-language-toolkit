@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1BT5ZBdNaOM_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1BT5ZBdNaOM-3-rgb_front.mp4",
+  "duration_sec": 30.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.72,
+      "end": 30.25,
+      "label": "If you're going to the beach, try to plan your trip accordingly, and go during later morning, or later afternoon, when conditions warm up, and sand fleas won't be as active.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're going to the beach, try to plan your trip accordingly, and go during later morning, or later afternoon, when conditions warm up, and sand fleas won't be as active.",
+  "metadata": {
+    "video_id": "1BT5ZBdNaOM",
+    "sentence_id": "1BT5ZBdNaOM_2",
+    "video_name": "1BT5ZBdNaOM-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.681016+00:00Z"
+  }
+}

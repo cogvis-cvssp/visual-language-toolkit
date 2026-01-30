@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392383303.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392383303.sd.mp4?s=99bb996d79aacac114208df451bb59688ab90efb&profile_id=164",
+  "glosses": [
+    "nonentity"
+  ],
+  "metadata": {
+    "word": "nonentity",
+    "entry_word": "Nobody",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392383303.sd.mp4?s=99bb996d79aacac114208df451bb59688ab90efb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/nonentity"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.368528+00:00Z"
+  }
+}

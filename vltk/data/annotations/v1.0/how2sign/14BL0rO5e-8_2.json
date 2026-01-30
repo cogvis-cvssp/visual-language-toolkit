@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14BL0rO5e-8_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14BL0rO5e-8-8-rgb_front.mp4",
+  "duration_sec": 14.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.06,
+      "end": 14.08,
+      "label": "Today Texas hold 'em is probably the most popular game that people think of when they play poker.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Today Texas hold 'em is probably the most popular game that people think of when they play poker.",
+  "metadata": {
+    "video_id": "14BL0rO5e-8",
+    "sentence_id": "14BL0rO5e-8_2",
+    "video_name": "14BL0rO5e-8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.438879+00:00Z"
+  }
+}

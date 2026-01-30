@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392637296.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392637296.sd.mp4?s=b24fafcf40143c87b2448ede3467be401767327c&profile_id=164",
+  "glosses": [
+    "young"
+  ],
+  "metadata": {
+    "word": "young",
+    "entry_word": "Young",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392637296.sd.mp4?s=b24fafcf40143c87b2448ede3467be401767327c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/young"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.399112+00:00Z"
+  }
+}

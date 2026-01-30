@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-eaisNdrTS4_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-eaisNdrTS4-5-rgb_front.mp4",
+  "duration_sec": 96.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 94.2,
+      "end": 96.69,
+      "label": "You want to keep your body nice and align.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to keep your body nice and align.",
+  "metadata": {
+    "video_id": "-eaisNdrTS4",
+    "sentence_id": "-eaisNdrTS4_20",
+    "video_name": "-eaisNdrTS4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.420245+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Yj7lz9G_x0I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Yj7lz9G_x0I.mp4",
+  "glosses": [
+    "farming"
+  ],
+  "metadata": {
+    "word": "farming",
+    "entry_word": "agrarian",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Yj7lz9G_x0I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/farming"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.869954+00:00Z"
+  }
+}

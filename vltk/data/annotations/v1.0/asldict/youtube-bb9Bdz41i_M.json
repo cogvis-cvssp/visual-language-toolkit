@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bb9Bdz41i_M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bb9Bdz41i_M.mp4",
+  "glosses": [
+    "swosh"
+  ],
+  "metadata": {
+    "word": "swosh",
+    "entry_word": "swish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bb9Bdz41i_M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/swosh"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.130034+00:00Z"
+  }
+}

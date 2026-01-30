@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Bw4mYl4uMrU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Bw4mYl4uMrU.mp4",
+  "glosses": [
+    "bland"
+  ],
+  "metadata": {
+    "word": "bland",
+    "entry_word": "bland",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Bw4mYl4uMrU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bland"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.061802+00:00Z"
+  }
+}

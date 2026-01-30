@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ELefjvZT6LU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ELefjvZT6LU.mp4",
+  "glosses": [
+    "fall down"
+  ],
+  "metadata": {
+    "word": "fall down",
+    "entry_word": "fall",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ELefjvZT6LU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fall-down"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.831007+00:00Z"
+  }
+}

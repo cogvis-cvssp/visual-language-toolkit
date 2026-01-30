@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395749540.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395749540.sd.mp4?s=3be2b73fdc3407e3ed6913865f8647c4853fed8b&profile_id=164",
+  "glosses": [
+    "zoftig"
+  ],
+  "metadata": {
+    "word": "zoftig",
+    "entry_word": "Chubby",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395749540.sd.mp4?s=3be2b73fdc3407e3ed6913865f8647c4853fed8b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/zoftig"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.452024+00:00Z"
+  }
+}

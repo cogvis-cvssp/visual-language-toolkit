@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-d09tmAfvhp4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/d09tmAfvhp4.mp4",
+  "glosses": [
+    "corrida"
+  ],
+  "metadata": {
+    "word": "corrida",
+    "entry_word": "bullfight",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/d09tmAfvhp4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/corrida"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.335388+00:00Z"
+  }
+}

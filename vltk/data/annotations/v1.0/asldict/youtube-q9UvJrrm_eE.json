@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-q9UvJrrm_eE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/q9UvJrrm_eE.mp4",
+  "glosses": [
+    "doodler"
+  ],
+  "metadata": {
+    "word": "doodler",
+    "entry_word": "doodler",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/q9UvJrrm_eE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/doodler"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.722124+00:00Z"
+  }
+}

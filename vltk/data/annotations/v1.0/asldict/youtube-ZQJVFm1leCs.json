@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZQJVFm1leCs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZQJVFm1leCs.mp4",
+  "glosses": [
+    "unincorporated"
+  ],
+  "metadata": {
+    "word": "unincorporated",
+    "entry_word": "unincorporated",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZQJVFm1leCs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unincorporated"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.394743+00:00Z"
+  }
+}

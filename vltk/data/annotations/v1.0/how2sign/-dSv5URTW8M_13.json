@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-dSv5URTW8M_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-dSv5URTW8M-5-rgb_front.mp4",
+  "duration_sec": 73.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.93,
+      "end": 73.8,
+      "label": "So what we're going to do, we actually need a mold.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what we're going to do, we actually need a mold.",
+  "metadata": {
+    "video_id": "-dSv5URTW8M",
+    "sentence_id": "-dSv5URTW8M_13",
+    "video_name": "-dSv5URTW8M-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.376915+00:00Z"
+  }
+}

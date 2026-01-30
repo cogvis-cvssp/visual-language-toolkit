@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F0Cu-UAAR8I_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F0Cu-UAAR8I-8-rgb_front.mp4",
+  "duration_sec": 33.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.75,
+      "end": 33.69,
+      "label": "Just hold it away from you and give it a good once over and I want to start with the rice, let's put the rice in first.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just hold it away from you and give it a good once over and I want to start with the rice, let's put the rice in first.",
+  "metadata": {
+    "video_id": "F0Cu-UAAR8I",
+    "sentence_id": "F0Cu-UAAR8I_4",
+    "video_name": "F0Cu-UAAR8I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.171264+00:00Z"
+  }
+}

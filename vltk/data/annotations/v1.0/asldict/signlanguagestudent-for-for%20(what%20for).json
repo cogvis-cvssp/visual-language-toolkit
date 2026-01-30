@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-for-for%20(what%20for)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/for-for%20(what%20for).mp4",
+  "glosses": [
+    "for for what for"
+  ],
+  "metadata": {
+    "word": "for for what for",
+    "entry_word": "for for (what for)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/for-for%20(what%20for).mp4",
+    "word_page_link": "https://www.signasl.org/sign/for-for-what-for"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.413083+00:00Z"
+  }
+}

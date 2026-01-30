@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392265057.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392265057.sd.mp4?s=d8705e354bacf60455c3e82dcd8deae8ec30fd77&profile_id=164",
+  "glosses": [
+    "lizard"
+  ],
+  "metadata": {
+    "word": "lizard",
+    "entry_word": "Lizard",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392265057.sd.mp4?s=d8705e354bacf60455c3e82dcd8deae8ec30fd77&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/lizard"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.834189+00:00Z"
+  }
+}

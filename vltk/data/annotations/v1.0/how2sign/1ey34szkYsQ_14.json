@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ey34szkYsQ_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ey34szkYsQ-8-rgb_front.mp4",
+  "duration_sec": 98.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 87.08,
+      "end": 98.63,
+      "label": "Inhaling and exhaling, keep those breaths long and strong, coming in and out through the nose, filling all the way down to the bottom of the belly, pushing all the air out on every exhale.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Inhaling and exhaling, keep those breaths long and strong, coming in and out through the nose, filling all the way down to the bottom of the belly, pushing all the air out on every exhale.",
+  "metadata": {
+    "video_id": "1ey34szkYsQ",
+    "sentence_id": "1ey34szkYsQ_14",
+    "video_name": "1ey34szkYsQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.572732+00:00Z"
+  }
+}

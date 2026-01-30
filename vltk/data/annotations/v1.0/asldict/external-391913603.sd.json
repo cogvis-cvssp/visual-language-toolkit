@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391913603.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391913603.sd.mp4?s=a50cb901cc7b4eb30a93175c5763f869aa8018d4&profile_id=164",
+  "glosses": [
+    "cross country skiing"
+  ],
+  "metadata": {
+    "word": "cross country skiing",
+    "entry_word": "Cross Country Skiing",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391913603.sd.mp4?s=a50cb901cc7b4eb30a93175c5763f869aa8018d4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cross-country-skiing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.587110+00:00Z"
+  }
+}

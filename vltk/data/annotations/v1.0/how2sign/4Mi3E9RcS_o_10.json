@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4Mi3E9RcS_o_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4Mi3E9RcS_o-8-rgb_front.mp4",
+  "duration_sec": 78.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.24,
+      "end": 78.8,
+      "label": "As you move, you can lift one foot up, lift the other foot up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you move, you can lift one foot up, lift the other foot up.",
+  "metadata": {
+    "video_id": "4Mi3E9RcS_o",
+    "sentence_id": "4Mi3E9RcS_o_10",
+    "video_name": "4Mi3E9RcS_o-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.973717+00:00Z"
+  }
+}

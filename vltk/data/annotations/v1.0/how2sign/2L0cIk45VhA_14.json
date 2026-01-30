@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2L0cIk45VhA_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2L0cIk45VhA-1-rgb_front.mp4",
+  "duration_sec": 99.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 96.86,
+      "end": 99.44,
+      "label": "So we have these little strippers.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So we have these little strippers.",
+  "metadata": {
+    "video_id": "2L0cIk45VhA",
+    "sentence_id": "2L0cIk45VhA_14",
+    "video_name": "2L0cIk45VhA-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.324031+00:00Z"
+  }
+}

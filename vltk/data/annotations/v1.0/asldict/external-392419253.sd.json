@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392419253.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392419253.sd.mp4?s=05f8391353606a5ee68783a91268e2747a472d1c&profile_id=164",
+  "glosses": [
+    "pretty"
+  ],
+  "metadata": {
+    "word": "pretty",
+    "entry_word": "Pretty",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392419253.sd.mp4?s=05f8391353606a5ee68783a91268e2747a472d1c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pretty"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.894985+00:00Z"
+  }
+}

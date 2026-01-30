@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GelFO1JL9-A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GelFO1JL9-A.mp4",
+  "glosses": [
+    "heels"
+  ],
+  "metadata": {
+    "word": "heels",
+    "entry_word": "heel",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GelFO1JL9-A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/heels"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.912763+00:00Z"
+  }
+}

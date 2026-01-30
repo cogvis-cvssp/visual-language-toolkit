@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-u454InQjIIY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/u454InQjIIY.mp4",
+  "glosses": [
+    "grass widow"
+  ],
+  "metadata": {
+    "word": "grass widow",
+    "entry_word": "divorcee",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/u454InQjIIY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/grass-widow"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.389302+00:00Z"
+  }
+}

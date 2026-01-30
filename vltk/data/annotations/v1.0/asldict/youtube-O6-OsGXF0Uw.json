@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-O6-OsGXF0Uw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/O6-OsGXF0Uw.mp4",
+  "glosses": [
+    "white"
+  ],
+  "metadata": {
+    "word": "white",
+    "entry_word": "white",
+    "entry_source": "Scott Spethman",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/O6-OsGXF0Uw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/white"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.104497+00:00Z"
+  }
+}

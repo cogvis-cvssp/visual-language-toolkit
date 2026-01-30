@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-b7KlePxsAs_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-b7KlePxsAs-8-rgb_front.mp4",
+  "duration_sec": 25.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.05,
+      "end": 25.44,
+      "label": "So while this bra is a 32 D, it's not for a D-cup who is fuller this way; it's for somebody who's more spread out this way.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So while this bra is a 32 D, it's not for a D-cup who is fuller this way; it's for somebody who's more spread out this way.",
+  "metadata": {
+    "video_id": "-b7KlePxsAs",
+    "sentence_id": "-b7KlePxsAs_3",
+    "video_name": "-b7KlePxsAs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.329299+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1yvskpdZCPs_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1yvskpdZCPs-8-rgb_front.mp4",
+  "duration_sec": 57.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.54,
+      "end": 57.28,
+      "label": "Straight arms over head, then circle around.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Straight arms over head, then circle around.",
+  "metadata": {
+    "video_id": "1yvskpdZCPs",
+    "sentence_id": "1yvskpdZCPs_9",
+    "video_name": "1yvskpdZCPs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.093567+00:00Z"
+  }
+}

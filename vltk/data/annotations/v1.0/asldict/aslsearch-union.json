@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-union",
+  "dataset": "asldict",
+  "video_relative_path": "videos/union.mp4",
+  "glosses": [
+    "union"
+  ],
+  "metadata": {
+    "word": "union",
+    "entry_word": "union",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/union.mp4",
+    "word_page_link": "https://www.signasl.org/sign/union"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.400450+00:00Z"
+  }
+}

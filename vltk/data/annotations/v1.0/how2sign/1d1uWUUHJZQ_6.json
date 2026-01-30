@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1d1uWUUHJZQ_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1d1uWUUHJZQ-3-rgb_front.mp4",
+  "duration_sec": 43.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.6,
+      "end": 43.98,
+      "label": "This way, you can enjoy this little session; you can learn to love yourself again, to feel your body, and hopefully that will give you the courage you need to walk into a class and be present and fully enjoy the benefits of yoga.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This way, you can enjoy this little session; you can learn to love yourself again, to feel your body, and hopefully that will give you the courage you need to walk into a class and be present and fully enjoy the benefits of yoga.",
+  "metadata": {
+    "video_id": "1d1uWUUHJZQ",
+    "sentence_id": "1d1uWUUHJZQ_6",
+    "video_name": "1d1uWUUHJZQ-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.514352+00:00Z"
+  }
+}

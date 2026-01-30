@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tfsDKTSaNlg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tfsDKTSaNlg.mp4",
+  "glosses": [
+    "uncalled for"
+  ],
+  "metadata": {
+    "word": "uncalled for",
+    "entry_word": "needless",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tfsDKTSaNlg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/uncalled-for"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.229396+00:00Z"
+  }
+}

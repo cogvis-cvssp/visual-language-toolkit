@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ERGguS4rNfo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ERGguS4rNfo.mp4",
+  "glosses": [
+    "reconsign"
+  ],
+  "metadata": {
+    "word": "reconsign",
+    "entry_word": "reconsign",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ERGguS4rNfo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reconsign"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.541223+00:00Z"
+  }
+}

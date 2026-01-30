@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_DLMidC-b8w_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_DLMidC-b8w-8-rgb_front.mp4",
+  "duration_sec": 62.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.96,
+      "end": 62.22,
+      "label": "So go on-line, check reviews and choose a camera which is going to stand up, to some hard use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So go on-line, check reviews and choose a camera which is going to stand up, to some hard use.",
+  "metadata": {
+    "video_id": "_DLMidC-b8w",
+    "sentence_id": "_DLMidC-b8w_17",
+    "video_name": "_DLMidC-b8w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.352976+00:00Z"
+  }
+}

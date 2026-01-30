@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-discard",
+  "dataset": "asldict",
+  "video_relative_path": "videos/discard.mp4",
+  "glosses": [
+    "toss out"
+  ],
+  "metadata": {
+    "word": "toss out",
+    "entry_word": "discard",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/discard.mp4",
+    "word_page_link": "https://www.signasl.org/sign/toss-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.770800+00:00Z"
+  }
+}

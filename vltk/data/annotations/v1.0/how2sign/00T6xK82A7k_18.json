@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "00T6xK82A7k_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/00T6xK82A7k-5-rgb_front.mp4",
+  "duration_sec": 181.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 173.17,
+      "end": 181.97,
+      "label": "We'll take and slip it on the mounting bolt there and give it a pop to break it loose.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We'll take and slip it on the mounting bolt there and give it a pop to break it loose.",
+  "metadata": {
+    "video_id": "00T6xK82A7k",
+    "sentence_id": "00T6xK82A7k_18",
+    "video_name": "00T6xK82A7k-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.518994+00:00Z"
+  }
+}

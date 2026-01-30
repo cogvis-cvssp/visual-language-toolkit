@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2HUxYZ-qpt4_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2HUxYZ-qpt4-8-rgb_front.mp4",
+  "duration_sec": 61.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.48,
+      "end": 61.25,
+      "label": "Inside the bag you've got chalk in one form or another, I want to recommend to you a chalk ball, because this contains the chalk inside a fabric covering.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Inside the bag you've got chalk in one form or another, I want to recommend to you a chalk ball, because this contains the chalk inside a fabric covering.",
+  "metadata": {
+    "video_id": "2HUxYZ-qpt4",
+    "sentence_id": "2HUxYZ-qpt4_8",
+    "video_name": "2HUxYZ-qpt4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.315277+00:00Z"
+  }
+}

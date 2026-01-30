@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-vadNnzoh4XI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vadNnzoh4XI.mp4",
+  "glosses": [
+    "slaphappy"
+  ],
+  "metadata": {
+    "word": "slaphappy",
+    "entry_word": "slaphappy",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/vadNnzoh4XI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/slaphappy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.962843+00:00Z"
+  }
+}

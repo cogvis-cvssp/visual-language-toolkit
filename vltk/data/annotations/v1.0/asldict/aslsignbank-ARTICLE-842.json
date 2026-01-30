@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-ARTICLE-842",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ARTICLE-842.mp4",
+  "glosses": [
+    "academic article"
+  ],
+  "metadata": {
+    "word": "academic article",
+    "entry_word": "academic article",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/ARTICLE-842.mp4",
+    "word_page_link": "https://www.signasl.org/sign/academic-article"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.175245+00:00Z"
+  }
+}

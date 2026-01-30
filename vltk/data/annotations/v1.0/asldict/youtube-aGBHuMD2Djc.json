@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-aGBHuMD2Djc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aGBHuMD2Djc.mp4",
+  "glosses": [
+    "nickelodeon"
+  ],
+  "metadata": {
+    "word": "nickelodeon",
+    "entry_word": "jukebox",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/aGBHuMD2Djc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nickelodeon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.260239+00:00Z"
+  }
+}

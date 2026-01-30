@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Wd7l_3xjpIw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Wd7l_3xjpIw.mp4",
+  "glosses": [
+    "uh huh"
+  ],
+  "metadata": {
+    "word": "uh huh",
+    "entry_word": "uh-huh",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Wd7l_3xjpIw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/uh-huh"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.175751+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-X_K7yANXo2o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/X_K7yANXo2o.mp4",
+  "glosses": [
+    "shoot for"
+  ],
+  "metadata": {
+    "word": "shoot for",
+    "entry_word": "aspire",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/X_K7yANXo2o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shoot-for"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.748967+00:00Z"
+  }
+}

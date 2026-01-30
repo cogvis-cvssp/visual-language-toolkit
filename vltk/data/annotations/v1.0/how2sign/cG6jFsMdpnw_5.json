@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cG6jFsMdpnw_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cG6jFsMdpnw-8-rgb_front.mp4",
+  "duration_sec": 30.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.52,
+      "end": 30.29,
+      "label": "First of all just take your stick or even your eyebrow brush, something with a straight line and what you want to do is measure from the inside of the nose, I mean, excuse me, the outside of the nose, hold the stick straight up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First of all just take your stick or even your eyebrow brush, something with a straight line and what you want to do is measure from the inside of the nose, I mean, excuse me, the outside of the nose, hold the stick straight up.",
+  "metadata": {
+    "video_id": "cG6jFsMdpnw",
+    "sentence_id": "cG6jFsMdpnw_5",
+    "video_name": "cG6jFsMdpnw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.982036+00:00Z"
+  }
+}

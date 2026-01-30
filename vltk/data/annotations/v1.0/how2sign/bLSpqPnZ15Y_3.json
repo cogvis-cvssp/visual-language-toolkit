@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bLSpqPnZ15Y_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bLSpqPnZ15Y-1-rgb_front.mp4",
+  "duration_sec": 29.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.57,
+      "end": 29.53,
+      "label": "By maneuvering our horse in between the cow and the heard and continuing to push on it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "By maneuvering our horse in between the cow and the heard and continuing to push on it.",
+  "metadata": {
+    "video_id": "bLSpqPnZ15Y",
+    "sentence_id": "bLSpqPnZ15Y_3",
+    "video_name": "bLSpqPnZ15Y-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.719984+00:00Z"
+  }
+}

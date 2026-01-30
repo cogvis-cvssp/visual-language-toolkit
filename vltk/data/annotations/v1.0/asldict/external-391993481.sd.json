@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391993481.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391993481.sd.mp4?s=81f746cd53b0bea34a3be5bcdb9c545da97d4304&profile_id=164",
+  "glosses": [
+    "videodisk"
+  ],
+  "metadata": {
+    "word": "videodisk",
+    "entry_word": "Dvd",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391993481.sd.mp4?s=81f746cd53b0bea34a3be5bcdb9c545da97d4304&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/videodisk"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.765627+00:00Z"
+  }
+}

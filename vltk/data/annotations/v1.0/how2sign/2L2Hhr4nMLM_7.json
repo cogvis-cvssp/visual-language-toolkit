@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2L2Hhr4nMLM_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2L2Hhr4nMLM-5-rgb_front.mp4",
+  "duration_sec": 94.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.71,
+      "end": 94.2,
+      "label": "So, besides having a campfire for warmth and survival skills, it's also a great way to cook food and to be able to enjoy some really, really tasty food on a campfire or in a campfire setting that you wouldn't be able to do inside.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, besides having a campfire for warmth and survival skills, it's also a great way to cook food and to be able to enjoy some really, really tasty food on a campfire or in a campfire setting that you wouldn't be able to do inside.",
+  "metadata": {
+    "video_id": "2L2Hhr4nMLM",
+    "sentence_id": "2L2Hhr4nMLM_7",
+    "video_name": "2L2Hhr4nMLM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.330685+00:00Z"
+  }
+}

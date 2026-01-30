@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cRRD3k2ZGSc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cRRD3k2ZGSc-8-rgb_front.mp4",
+  "duration_sec": 129.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.71,
+      "end": 129.72,
+      "label": "Now it is usually a good idea to have a neoprene or latex glove or a rubber glove that you are using when you are using steel wool because little shavings can come off and can embed in your skin so it is good to have some kind of protection but when we are using steel wool we are going to use it just like we would any sand paper and we are just going to rub it and we're going to go with the grain so it is very important when you are refinishing wood that you always use any type of sand paper or any type of steel wool you are putting very very fine scratches into the surface so you always want that to go with the grain so that it won't show up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now it is usually a good idea to have a neoprene or latex glove or a rubber glove that you are using when you are using steel wool because little shavings can come off and can embed in your skin so it is good to have some kind of protection but when we are using steel wool we are going to use it just like we would any sand paper and we are just going to rub it and we're going to go with the grain so it is very important when you are refinishing wood that you always use any type of sand paper or any type of steel wool you are putting very very fine scratches into the surface so you always want that to go with the grain so that it won't show up.",
+  "metadata": {
+    "video_id": "cRRD3k2ZGSc",
+    "sentence_id": "cRRD3k2ZGSc_5",
+    "video_name": "cRRD3k2ZGSc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.024255+00:00Z"
+  }
+}

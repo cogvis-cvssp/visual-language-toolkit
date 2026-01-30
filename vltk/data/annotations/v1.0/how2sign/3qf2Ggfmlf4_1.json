@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3qf2Ggfmlf4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3qf2Ggfmlf4-5-rgb_front.mp4",
+  "duration_sec": 19.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.97,
+      "end": 19.88,
+      "label": "What we want to talk about now is the proper execution for our running backs and our quarterback while making the exchange in the pitch play.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What we want to talk about now is the proper execution for our running backs and our quarterback while making the exchange in the pitch play.",
+  "metadata": {
+    "video_id": "3qf2Ggfmlf4",
+    "sentence_id": "3qf2Ggfmlf4_1",
+    "video_name": "3qf2Ggfmlf4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.775582+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391206059.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391206059.sd.mp4?s=218067a6df18bc65aef05db935d20b334b71b2f0&profile_id=164",
+  "glosses": [
+    "stymy"
+  ],
+  "metadata": {
+    "word": "stymy",
+    "entry_word": "Blockade",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391206059.sd.mp4?s=218067a6df18bc65aef05db935d20b334b71b2f0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/stymy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.877939+00:00Z"
+  }
+}

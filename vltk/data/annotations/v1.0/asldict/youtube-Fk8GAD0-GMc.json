@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Fk8GAD0-GMc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Fk8GAD0-GMc.mp4",
+  "glosses": [
+    "restauranteur"
+  ],
+  "metadata": {
+    "word": "restauranteur",
+    "entry_word": "restauranteur",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Fk8GAD0-GMc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/restauranteur"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.897021+00:00Z"
+  }
+}

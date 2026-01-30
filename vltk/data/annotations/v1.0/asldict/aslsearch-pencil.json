@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-pencil",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pencil.mp4",
+  "glosses": [
+    "pencil"
+  ],
+  "metadata": {
+    "word": "pencil",
+    "entry_word": "pencil",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/pencil.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pencil"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.181432+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6q1V1Lh-o-I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6q1V1Lh-o-I.mp4",
+  "glosses": [
+    "showman"
+  ],
+  "metadata": {
+    "word": "showman",
+    "entry_word": "showman",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6q1V1Lh-o-I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/showman"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.788366+00:00Z"
+  }
+}

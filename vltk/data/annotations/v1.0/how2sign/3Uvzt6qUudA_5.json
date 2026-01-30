@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Uvzt6qUudA_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Uvzt6qUudA-5-rgb_front.mp4",
+  "duration_sec": 167.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 126.08,
+      "end": 167.25,
+      "label": "Now barley malt is very good for baking, yes this is a good thing to bake with exactly so is the muscovado sugar and muscovado sugar is basically a different way of making the white sugars actually been all the nutrients have been taken away and the muscovado sugar is basically what white sugar would become, what this would become would be white sugar, this has all its nutrients and minerals and vitamins already with it, so itâs way better than the white sugar and it cooks really well too.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now barley malt is very good for baking, yes this is a good thing to bake with exactly so is the muscovado sugar and muscovado sugar is basically a different way of making the white sugars actually been all the nutrients have been taken away and the muscovado sugar is basically what white sugar would become, what this would become would be white sugar, this has all its nutrients and minerals and vitamins already with it, so itâs way better than the white sugar and it cooks really well too.",
+  "metadata": {
+    "video_id": "3Uvzt6qUudA",
+    "sentence_id": "3Uvzt6qUudA_5",
+    "video_name": "3Uvzt6qUudA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.701482+00:00Z"
+  }
+}

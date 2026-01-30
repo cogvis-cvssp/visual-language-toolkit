@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BQGyl8K8KZE_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BQGyl8K8KZE-8-rgb_front.mp4",
+  "duration_sec": 36.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.88,
+      "end": 36.25,
+      "label": "She'll put her hands on her hips and she's going to step out with that left leg into a squatted position, and then she's going to come back up, and that will be one repetition.",
+      "tier": "translation"
+    }
+  ],
+  "text": "She'll put her hands on her hips and she's going to step out with that left leg into a squatted position, and then she's going to come back up, and that will be one repetition.",
+  "metadata": {
+    "video_id": "BQGyl8K8KZE",
+    "sentence_id": "BQGyl8K8KZE_4",
+    "video_name": "BQGyl8K8KZE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.271635+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--Kb-38IfrUI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-Kb-38IfrUI.mp4",
+  "glosses": [
+    "audited account"
+  ],
+  "metadata": {
+    "word": "audited account",
+    "entry_word": "audit",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-Kb-38IfrUI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/audited-account"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.292753+00:00Z"
+  }
+}

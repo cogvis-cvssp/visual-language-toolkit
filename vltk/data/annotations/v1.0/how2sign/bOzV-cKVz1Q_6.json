@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bOzV-cKVz1Q_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bOzV-cKVz1Q-8-rgb_front.mp4",
+  "duration_sec": 57.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.89,
+      "end": 57.41,
+      "label": "So just try not to make a habit of doing a lot of false casts unless you are trying to dry your fly out or you are trying to redirect your cast or, you know, move your fly over a different target.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So just try not to make a habit of doing a lot of false casts unless you are trying to dry your fly out or you are trying to redirect your cast or, you know, move your fly over a different target.",
+  "metadata": {
+    "video_id": "bOzV-cKVz1Q",
+    "sentence_id": "bOzV-cKVz1Q_6",
+    "video_name": "bOzV-cKVz1Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.722726+00:00Z"
+  }
+}

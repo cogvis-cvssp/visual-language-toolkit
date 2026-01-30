@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392510396.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392510396.sd.mp4?s=1558e19dfacbacda116b33e438b3147048350cdb&profile_id=164",
+  "glosses": [
+    "thermometer oral"
+  ],
+  "metadata": {
+    "word": "thermometer oral",
+    "entry_word": "Thermometer Oral",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392510396.sd.mp4?s=1558e19dfacbacda116b33e438b3147048350cdb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thermometer-oral"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.447629+00:00Z"
+  }
+}

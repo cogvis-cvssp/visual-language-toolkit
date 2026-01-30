@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dam5GdktjAU_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dam5GdktjAU-8-rgb_front.mp4",
+  "duration_sec": 16.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.49,
+      "end": 16.42,
+      "label": "All you do is start the turn with the outside ski and lift the inside ski up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "All you do is start the turn with the outside ski and lift the inside ski up.",
+  "metadata": {
+    "video_id": "dam5GdktjAU",
+    "sentence_id": "dam5GdktjAU_3",
+    "video_name": "dam5GdktjAU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.232843+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MsF7gQBTTpc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MsF7gQBTTpc.mp4",
+  "glosses": [
+    "denaturation"
+  ],
+  "metadata": {
+    "word": "denaturation",
+    "entry_word": "denaturation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MsF7gQBTTpc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/denaturation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.178782+00:00Z"
+  }
+}

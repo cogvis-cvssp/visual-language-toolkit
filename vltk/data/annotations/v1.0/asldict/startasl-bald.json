@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-bald",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bald.mp4",
+  "glosses": [
+    "bald pated"
+  ],
+  "metadata": {
+    "word": "bald pated",
+    "entry_word": "bald",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/bald.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bald-pated"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.529819+00:00Z"
+  }
+}

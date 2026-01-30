@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-rXL457_sEbQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rXL457_sEbQ.mp4",
+  "glosses": [
+    "countermarch a march in the reverse direction or back along the same route"
+  ],
+  "metadata": {
+    "word": "countermarch a march in the reverse direction or back along the same route",
+    "entry_word": "countermarch-a march in the reverse direction or back along the same route",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/rXL457_sEbQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/countermarch-a-march-in-the-reverse-direction-or-back-along-the-same-route"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.388664+00:00Z"
+  }
+}

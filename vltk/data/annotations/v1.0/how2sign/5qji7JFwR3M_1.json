@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5qji7JFwR3M_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5qji7JFwR3M-8-rgb_front.mp4",
+  "duration_sec": 13.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.12,
+      "end": 13.57,
+      "label": "If you get really close to the wood it's going to damage the wood.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you get really close to the wood it's going to damage the wood.",
+  "metadata": {
+    "video_id": "5qji7JFwR3M",
+    "sentence_id": "5qji7JFwR3M_1",
+    "video_name": "5qji7JFwR3M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.178210+00:00Z"
+  }
+}

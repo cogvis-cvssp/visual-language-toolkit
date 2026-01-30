@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-eJI_YOtHNE_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-eJI_YOtHNE-5-rgb_front.mp4",
+  "duration_sec": 59.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.58,
+      "end": 59.42,
+      "label": "We're just going to do a little bit.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're just going to do a little bit.",
+  "metadata": {
+    "video_id": "-eJI_YOtHNE",
+    "sentence_id": "-eJI_YOtHNE_14",
+    "video_name": "-eJI_YOtHNE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.400492+00:00Z"
+  }
+}

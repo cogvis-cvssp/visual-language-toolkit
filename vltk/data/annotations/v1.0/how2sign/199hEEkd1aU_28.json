@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "199hEEkd1aU_28",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/199hEEkd1aU-8-rgb_front.mp4",
+  "duration_sec": 155.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 146.93,
+      "end": 155.27,
+      "label": "As far as salt and pepper goes, you just want to eyeball it and season to taste.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As far as salt and pepper goes, you just want to eyeball it and season to taste.",
+  "metadata": {
+    "video_id": "199hEEkd1aU",
+    "sentence_id": "199hEEkd1aU_28",
+    "video_name": "199hEEkd1aU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.628064+00:00Z"
+  }
+}

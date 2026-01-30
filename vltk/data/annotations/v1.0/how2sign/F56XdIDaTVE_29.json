@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F56XdIDaTVE_29",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F56XdIDaTVE-5-rgb_front.mp4",
+  "duration_sec": 149.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 140.99,
+      "end": 149.96,
+      "label": "Step with it, pop the ball, and when you catch it, catch the ball in here, in the chest area.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Step with it, pop the ball, and when you catch it, catch the ball in here, in the chest area.",
+  "metadata": {
+    "video_id": "F56XdIDaTVE",
+    "sentence_id": "F56XdIDaTVE_29",
+    "video_name": "F56XdIDaTVE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.194225+00:00Z"
+  }
+}

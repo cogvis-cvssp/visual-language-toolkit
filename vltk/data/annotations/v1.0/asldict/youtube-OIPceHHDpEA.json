@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OIPceHHDpEA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OIPceHHDpEA.mp4",
+  "glosses": [
+    "induce"
+  ],
+  "metadata": {
+    "word": "induce",
+    "entry_word": "bring on",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OIPceHHDpEA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/induce"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.721929+00:00Z"
+  }
+}

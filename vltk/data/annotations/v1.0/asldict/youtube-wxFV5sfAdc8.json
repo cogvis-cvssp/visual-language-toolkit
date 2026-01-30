@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wxFV5sfAdc8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wxFV5sfAdc8.mp4",
+  "glosses": [
+    "isabella"
+  ],
+  "metadata": {
+    "word": "isabella",
+    "entry_word": "isabella",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wxFV5sfAdc8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/isabella"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.061517+00:00Z"
+  }
+}

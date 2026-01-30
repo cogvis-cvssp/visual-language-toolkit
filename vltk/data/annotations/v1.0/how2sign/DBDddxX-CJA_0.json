@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DBDddxX-CJA_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DBDddxX-CJA-8-rgb_front.mp4",
+  "duration_sec": 19.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.5,
+      "end": 19.28,
+      "label": "As I said before bags were put into the game, were added to the game in the late 1960's because, this feature was to help to ratchet down, I guess you could ratchet up too, That's an interesting word.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As I said before bags were put into the game, were added to the game in the late 1960's because, this feature was to help to ratchet down, I guess you could ratchet up too, That's an interesting word.",
+  "metadata": {
+    "video_id": "DBDddxX-CJA",
+    "sentence_id": "DBDddxX-CJA_0",
+    "video_name": "DBDddxX-CJA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.668645+00:00Z"
+  }
+}

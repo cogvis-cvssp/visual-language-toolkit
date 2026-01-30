@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yuV7kUtcBRs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yuV7kUtcBRs.mp4",
+  "glosses": [
+    "great circle"
+  ],
+  "metadata": {
+    "word": "great circle",
+    "entry_word": "great circle",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yuV7kUtcBRs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/great-circle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.424281+00:00Z"
+  }
+}

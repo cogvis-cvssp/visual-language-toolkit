@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fFrjvDlqnwg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fFrjvDlqnwg.mp4",
+  "glosses": [
+    "tomato"
+  ],
+  "metadata": {
+    "word": "tomato",
+    "entry_word": "tomato",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fFrjvDlqnwg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tomato"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.711426+00:00Z"
+  }
+}

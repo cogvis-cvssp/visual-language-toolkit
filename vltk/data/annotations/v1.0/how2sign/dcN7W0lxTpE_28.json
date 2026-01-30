@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dcN7W0lxTpE_28",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dcN7W0lxTpE-8-rgb_front.mp4",
+  "duration_sec": 154.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 151.82,
+      "end": 154.6,
+      "label": "Sushi consists of a lot of different types of raw fish.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Sushi consists of a lot of different types of raw fish.",
+  "metadata": {
+    "video_id": "dcN7W0lxTpE",
+    "sentence_id": "dcN7W0lxTpE_28",
+    "video_name": "dcN7W0lxTpE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.254274+00:00Z"
+  }
+}

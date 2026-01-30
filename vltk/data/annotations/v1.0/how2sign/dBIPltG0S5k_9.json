@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dBIPltG0S5k_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dBIPltG0S5k-8-rgb_front.mp4",
+  "duration_sec": 52.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.01,
+      "end": 52.43,
+      "label": "Typically, you'll see those hit and bounce off and you'll make a bad catch.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Typically, you'll see those hit and bounce off and you'll make a bad catch.",
+  "metadata": {
+    "video_id": "dBIPltG0S5k",
+    "sentence_id": "dBIPltG0S5k_9",
+    "video_name": "dBIPltG0S5k-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.180822+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "anxhVQxvPGs_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/anxhVQxvPGs-5-rgb_front.mp4",
+  "duration_sec": 109.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.08,
+      "end": 109.41,
+      "label": "Lastly, what I'll do is take a peeler and some fresh Parmesan cheese, and I'll just shave some Parmesan cheese right off the block and into the soup.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Lastly, what I'll do is take a peeler and some fresh Parmesan cheese, and I'll just shave some Parmesan cheese right off the block and into the soup.",
+  "metadata": {
+    "video_id": "anxhVQxvPGs",
+    "sentence_id": "anxhVQxvPGs_12",
+    "video_name": "anxhVQxvPGs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.557460+00:00Z"
+  }
+}

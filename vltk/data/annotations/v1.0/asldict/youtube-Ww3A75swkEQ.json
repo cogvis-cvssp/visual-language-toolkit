@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ww3A75swkEQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ww3A75swkEQ.mp4",
+  "glosses": [
+    "taxable"
+  ],
+  "metadata": {
+    "word": "taxable",
+    "entry_word": "taxable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ww3A75swkEQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/taxable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.284630+00:00Z"
+  }
+}

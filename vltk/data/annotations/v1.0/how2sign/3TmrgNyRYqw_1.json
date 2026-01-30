@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3TmrgNyRYqw_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3TmrgNyRYqw-5-rgb_front.mp4",
+  "duration_sec": 9.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.21,
+      "end": 9.64,
+      "label": "Let's take a lot at the guitar.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Let's take a lot at the guitar.",
+  "metadata": {
+    "video_id": "3TmrgNyRYqw",
+    "sentence_id": "3TmrgNyRYqw_1",
+    "video_name": "3TmrgNyRYqw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.683975+00:00Z"
+  }
+}

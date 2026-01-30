@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-HsVic14dPXM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/HsVic14dPXM.mp4",
+  "glosses": [
+    "tooth enamel"
+  ],
+  "metadata": {
+    "word": "tooth enamel",
+    "entry_word": "enamel",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/HsVic14dPXM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tooth-enamel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.741565+00:00Z"
+  }
+}

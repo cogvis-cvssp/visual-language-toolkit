@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Pd6b543v1fw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Pd6b543v1fw.mp4",
+  "glosses": [
+    "glen"
+  ],
+  "metadata": {
+    "word": "glen",
+    "entry_word": "glen",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Pd6b543v1fw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/glen"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.087340+00:00Z"
+  }
+}

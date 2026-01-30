@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-I%20am%20ignoring%20you",
+  "dataset": "asldict",
+  "video_relative_path": "videos/I%20am%20ignoring%20you.mp4",
+  "glosses": [
+    "i am ignoring you"
+  ],
+  "metadata": {
+    "word": "i am ignoring you",
+    "entry_word": "I am ignoring you",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/I%20am%20ignoring%20you.mp4",
+    "word_page_link": "https://www.signasl.org/sign/i-am-ignoring-you"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.415758+00:00Z"
+  }
+}

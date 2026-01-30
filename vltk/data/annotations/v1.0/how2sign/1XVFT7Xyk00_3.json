@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1XVFT7Xyk00_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1XVFT7Xyk00-5-rgb_front.mp4",
+  "duration_sec": 59.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.3,
+      "end": 59.18,
+      "label": "As we inhale Gina is going to fold forward and just get a nice back stretch and lengthen through her spine and I'm going to open my spine up, opening my heart up to the sky and ready to receive energy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As we inhale Gina is going to fold forward and just get a nice back stretch and lengthen through her spine and I'm going to open my spine up, opening my heart up to the sky and ready to receive energy.",
+  "metadata": {
+    "video_id": "1XVFT7Xyk00",
+    "sentence_id": "1XVFT7Xyk00_3",
+    "video_name": "1XVFT7Xyk00-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.299387+00:00Z"
+  }
+}

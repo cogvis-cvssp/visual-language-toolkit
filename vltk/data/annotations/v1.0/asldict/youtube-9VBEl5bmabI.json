@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-9VBEl5bmabI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9VBEl5bmabI.mp4",
+  "glosses": [
+    "Socialist Peoples Libyan Arab Jamahiriya"
+  ],
+  "metadata": {
+    "word": "Socialist Peoples Libyan Arab Jamahiriya",
+    "entry_word": "libya",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/9VBEl5bmabI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/socialist-peoples-libyan-arab-jamahiriya"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.148132+00:00Z"
+  }
+}

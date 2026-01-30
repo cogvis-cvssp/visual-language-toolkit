@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392405172.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392405172.sd.mp4?s=999dee96e54cd64db24cbe3d3681007732843ff4&profile_id=164",
+  "glosses": [
+    "small minded"
+  ],
+  "metadata": {
+    "word": "small minded",
+    "entry_word": "Petty",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392405172.sd.mp4?s=999dee96e54cd64db24cbe3d3681007732843ff4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/small-minded"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.041672+00:00Z"
+  }
+}

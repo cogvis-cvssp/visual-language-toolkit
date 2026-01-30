@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cpcdTeyWHPc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cpcdTeyWHPc-8-rgb_front.mp4",
+  "duration_sec": 25.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.54,
+      "end": 25.49,
+      "label": "Going to gently place the flag stick on the ground making sure not to throw or drop it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Going to gently place the flag stick on the ground making sure not to throw or drop it.",
+  "metadata": {
+    "video_id": "cpcdTeyWHPc",
+    "sentence_id": "cpcdTeyWHPc_5",
+    "video_name": "cpcdTeyWHPc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.127181+00:00Z"
+  }
+}

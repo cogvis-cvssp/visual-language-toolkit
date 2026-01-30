@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-E_ZzD5FZIjU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/E_ZzD5FZIjU.mp4",
+  "glosses": [
+    "tie shoes"
+  ],
+  "metadata": {
+    "word": "tie shoes",
+    "entry_word": "TIE SHOES",
+    "entry_source": "Valencia ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/E_ZzD5FZIjU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tie-shoes"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.600351+00:00Z"
+  }
+}

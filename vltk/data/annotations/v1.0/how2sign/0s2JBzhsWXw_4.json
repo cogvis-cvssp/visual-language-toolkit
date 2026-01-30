@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0s2JBzhsWXw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0s2JBzhsWXw-8-rgb_front.mp4",
+  "duration_sec": 45.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.93,
+      "end": 45.23,
+      "label": "My husband and I our dream was to build a gas kiln and this is out kiln that we built ourselves it has 4 burners and it has about $3000 of fire brick.",
+      "tier": "translation"
+    }
+  ],
+  "text": "My husband and I our dream was to build a gas kiln and this is out kiln that we built ourselves it has 4 burners and it has about $3000 of fire brick.",
+  "metadata": {
+    "video_id": "0s2JBzhsWXw",
+    "sentence_id": "0s2JBzhsWXw_4",
+    "video_name": "0s2JBzhsWXw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.060661+00:00Z"
+  }
+}

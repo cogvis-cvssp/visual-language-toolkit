@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1furuv5lJ4Q_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1furuv5lJ4Q-8-rgb_front.mp4",
+  "duration_sec": 66.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.69,
+      "end": 66.08,
+      "label": "And you want to scrub the buffer onto your skin and, yeah that's plenty, and go ahead and do that on your legs.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you want to scrub the buffer onto your skin and, yeah that's plenty, and go ahead and do that on your legs.",
+  "metadata": {
+    "video_id": "1furuv5lJ4Q",
+    "sentence_id": "1furuv5lJ4Q_5",
+    "video_name": "1furuv5lJ4Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.607140+00:00Z"
+  }
+}

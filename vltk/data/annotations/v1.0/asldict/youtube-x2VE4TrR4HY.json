@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-x2VE4TrR4HY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/x2VE4TrR4HY.mp4",
+  "glosses": [
+    "dermic"
+  ],
+  "metadata": {
+    "word": "dermic",
+    "entry_word": "dermal",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/x2VE4TrR4HY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dermic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.245508+00:00Z"
+  }
+}

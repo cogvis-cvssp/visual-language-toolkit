@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "clXjA4Ok8Bs_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/clXjA4Ok8Bs-5-rgb_front.mp4",
+  "duration_sec": 68.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.02,
+      "end": 68.64,
+      "label": "You might even want to purchase party favors, things that would allow them just to be really excited about the game.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You might even want to purchase party favors, things that would allow them just to be really excited about the game.",
+  "metadata": {
+    "video_id": "clXjA4Ok8Bs",
+    "sentence_id": "clXjA4Ok8Bs_7",
+    "video_name": "clXjA4Ok8Bs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.108534+00:00Z"
+  }
+}

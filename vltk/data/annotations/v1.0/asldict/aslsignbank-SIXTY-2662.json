@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-SIXTY-2662",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SIXTY-2662.mp4",
+  "glosses": [
+    "threescore"
+  ],
+  "metadata": {
+    "word": "threescore",
+    "entry_word": "60",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/SIXTY-2662.mp4",
+    "word_page_link": "https://www.signasl.org/sign/threescore"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.526853+00:00Z"
+  }
+}

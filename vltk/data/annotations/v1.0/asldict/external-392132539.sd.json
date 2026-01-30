@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392132539.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392132539.sd.mp4?s=53d484cc6668b76eb9f6653a5e0f4ebd98139669&profile_id=164",
+  "glosses": [
+    "lentigo"
+  ],
+  "metadata": {
+    "word": "lentigo",
+    "entry_word": "Freckle",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392132539.sd.mp4?s=53d484cc6668b76eb9f6653a5e0f4ebd98139669&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/lentigo"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.639624+00:00Z"
+  }
+}

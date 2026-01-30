@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "10VglhbVIwI_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/10VglhbVIwI-5-rgb_front.mp4",
+  "duration_sec": 65.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.54,
+      "end": 65.98,
+      "label": "When were getting ready to fill in this concrete into out trench the trench is only about three inches deep so we don't need a whole lot of concrete but I want to get it in there and make sure that I have got it filled in and now it doesn't have to completely plumb with or level with the floor because when we go to set our tile our mastic our glue that we use to set the tile will fill in any differences that we might have in the level of the floor.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When were getting ready to fill in this concrete into out trench the trench is only about three inches deep so we don't need a whole lot of concrete but I want to get it in there and make sure that I have got it filled in and now it doesn't have to completely plumb with or level with the floor because when we go to set our tile our mastic our glue that we use to set the tile will fill in any differences that we might have in the level of the floor.",
+  "metadata": {
+    "video_id": "10VglhbVIwI",
+    "sentence_id": "10VglhbVIwI_1",
+    "video_name": "10VglhbVIwI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.309122+00:00Z"
+  }
+}

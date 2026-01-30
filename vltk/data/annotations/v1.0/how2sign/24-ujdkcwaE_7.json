@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "24-ujdkcwaE_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/24-ujdkcwaE-5-rgb_front.mp4",
+  "duration_sec": 79.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.62,
+      "end": 79.53,
+      "label": "Well, guess what?",
+      "tier": "translation"
+    }
+  ],
+  "text": "Well, guess what?",
+  "metadata": {
+    "video_id": "24-ujdkcwaE",
+    "sentence_id": "24-ujdkcwaE_7",
+    "video_name": "24-ujdkcwaE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.272450+00:00Z"
+  }
+}

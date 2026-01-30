@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3hoHkuB8QZs_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3hoHkuB8QZs-3-rgb_front.mp4",
+  "duration_sec": 23.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.16,
+      "end": 23.22,
+      "label": "Boot manufacturers have a rating scale usually one to ten but a lot of them have different ways to rate how soft their boots are.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Boot manufacturers have a rating scale usually one to ten but a lot of them have different ways to rate how soft their boots are.",
+  "metadata": {
+    "video_id": "3hoHkuB8QZs",
+    "sentence_id": "3hoHkuB8QZs_2",
+    "video_name": "3hoHkuB8QZs-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.741518+00:00Z"
+  }
+}

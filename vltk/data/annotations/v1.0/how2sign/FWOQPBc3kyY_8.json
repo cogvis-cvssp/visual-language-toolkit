@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FWOQPBc3kyY_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FWOQPBc3kyY-5-rgb_front.mp4",
+  "duration_sec": 63.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.69,
+      "end": 63.32,
+      "label": "1, 2, 3, 4; thatâs the 4 part cast.",
+      "tier": "translation"
+    }
+  ],
+  "text": "1, 2, 3, 4; thatâs the 4 part cast.",
+  "metadata": {
+    "video_id": "FWOQPBc3kyY",
+    "sentence_id": "FWOQPBc3kyY_8",
+    "video_name": "FWOQPBc3kyY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.253351+00:00Z"
+  }
+}

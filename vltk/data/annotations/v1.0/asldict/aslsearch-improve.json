@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-improve",
+  "dataset": "asldict",
+  "video_relative_path": "videos/improve.mp4",
+  "glosses": [
+    "meliorate"
+  ],
+  "metadata": {
+    "word": "meliorate",
+    "entry_word": "improve",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/improve.mp4",
+    "word_page_link": "https://www.signasl.org/sign/meliorate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.373804+00:00Z"
+  }
+}

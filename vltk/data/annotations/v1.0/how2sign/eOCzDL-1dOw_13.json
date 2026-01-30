@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eOCzDL-1dOw_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eOCzDL-1dOw-1-rgb_front.mp4",
+  "duration_sec": 162.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 156.77,
+      "end": 162.88,
+      "label": "There's that heat sensing apparatus isn't there, they don't sense heat as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's that heat sensing apparatus isn't there, they don't sense heat as well.",
+  "metadata": {
+    "video_id": "eOCzDL-1dOw",
+    "sentence_id": "eOCzDL-1dOw_13",
+    "video_name": "eOCzDL-1dOw-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.434145+00:00Z"
+  }
+}

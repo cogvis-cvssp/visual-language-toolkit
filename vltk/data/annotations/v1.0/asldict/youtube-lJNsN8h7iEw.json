@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lJNsN8h7iEw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lJNsN8h7iEw.mp4",
+  "glosses": [
+    "underdeveloped"
+  ],
+  "metadata": {
+    "word": "underdeveloped",
+    "entry_word": "underdeveloped",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lJNsN8h7iEw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/underdeveloped"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.287711+00:00Z"
+  }
+}

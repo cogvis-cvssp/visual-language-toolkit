@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "b-341m5ri_A_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/b-341m5ri_A-5-rgb_front.mp4",
+  "duration_sec": 50.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.5,
+      "end": 50.33,
+      "label": "And when I'm putting my tissue paper in, the only thing that's going to show is the top edges, so that's the only thing I really need to stamp.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And when I'm putting my tissue paper in, the only thing that's going to show is the top edges, so that's the only thing I really need to stamp.",
+  "metadata": {
+    "video_id": "b-341m5ri_A",
+    "sentence_id": "b-341m5ri_A_8",
+    "video_name": "b-341m5ri_A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.612158+00:00Z"
+  }
+}

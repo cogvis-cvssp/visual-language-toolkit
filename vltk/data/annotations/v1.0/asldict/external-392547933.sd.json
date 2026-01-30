@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392547933.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392547933.sd.mp4?s=162bb1ce008349c2d1bb5ad02033a9e47e2d6e4f&profile_id=164",
+  "glosses": [
+    "uneventful"
+  ],
+  "metadata": {
+    "word": "uneventful",
+    "entry_word": "Uneventful",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392547933.sd.mp4?s=162bb1ce008349c2d1bb5ad02033a9e47e2d6e4f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/uneventful"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.349134+00:00Z"
+  }
+}

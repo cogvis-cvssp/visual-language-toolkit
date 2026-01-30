@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-383450663.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/383450663.sd.mp4?s=507216457fb9a3bdcde4915f708e72024402652a&profile_id=164&oauth2_token_id=1269733722",
+  "glosses": [
+    "good time"
+  ],
+  "metadata": {
+    "word": "good time",
+    "entry_word": "good time",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/383450663.sd.mp4?s=507216457fb9a3bdcde4915f708e72024402652a&profile_id=164&oauth2_token_id=1269733722",
+    "word_page_link": "https://www.signasl.org/sign/good-time"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.255233+00:00Z"
+  }
+}

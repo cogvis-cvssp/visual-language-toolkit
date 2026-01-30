@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1pycas4XL9U_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1pycas4XL9U-11-rgb_front.mp4",
+  "duration_sec": 4.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.66,
+      "end": 4.92,
+      "label": "Tip number 5: Collecting Jewelry Over Time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Tip number 5: Collecting Jewelry Over Time.",
+  "metadata": {
+    "video_id": "1pycas4XL9U",
+    "sentence_id": "1pycas4XL9U_0",
+    "video_name": "1pycas4XL9U-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.938035+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-EgUpIYXF3k_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-EgUpIYXF3k-8-rgb_front.mp4",
+  "duration_sec": 53.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.94,
+      "end": 53.74,
+      "label": "So, you want to practice in front of a mirror with your partners, or if you're doing solo, by yourself, making sure your feet are together, under your hips, your knees are bent.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, you want to practice in front of a mirror with your partners, or if you're doing solo, by yourself, making sure your feet are together, under your hips, your knees are bent.",
+  "metadata": {
+    "video_id": "-EgUpIYXF3k",
+    "sentence_id": "-EgUpIYXF3k_9",
+    "video_name": "-EgUpIYXF3k-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.275304+00:00Z"
+  }
+}

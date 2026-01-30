@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391206459.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391206459.sd.mp4?s=58121b695d394143f4620dcb79cec9959080f47e&profile_id=164",
+  "glosses": [
+    "Callinectes sapidus"
+  ],
+  "metadata": {
+    "word": "Callinectes sapidus",
+    "entry_word": "Blue Crab",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391206459.sd.mp4?s=58121b695d394143f4620dcb79cec9959080f47e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/callinectes-sapidus"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.923758+00:00Z"
+  }
+}

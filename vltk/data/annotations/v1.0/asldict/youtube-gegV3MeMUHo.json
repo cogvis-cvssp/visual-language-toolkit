@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gegV3MeMUHo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gegV3MeMUHo.mp4",
+  "glosses": [
+    "short circuit"
+  ],
+  "metadata": {
+    "word": "short circuit",
+    "entry_word": "bypass",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gegV3MeMUHo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/short-circuit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.764214+00:00Z"
+  }
+}

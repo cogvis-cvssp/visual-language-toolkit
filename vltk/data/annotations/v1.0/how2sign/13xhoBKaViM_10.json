@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "13xhoBKaViM_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/13xhoBKaViM-8-rgb_front.mp4",
+  "duration_sec": 68.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.78,
+      "end": 68.24,
+      "label": "And usually, the day rate can be anywhere from 20 dollars upwards to 500, maybe even 1,000 dollars for a high-end piece of equipment.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And usually, the day rate can be anywhere from 20 dollars upwards to 500, maybe even 1,000 dollars for a high-end piece of equipment.",
+  "metadata": {
+    "video_id": "13xhoBKaViM",
+    "sentence_id": "13xhoBKaViM_10",
+    "video_name": "13xhoBKaViM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.417621+00:00Z"
+  }
+}

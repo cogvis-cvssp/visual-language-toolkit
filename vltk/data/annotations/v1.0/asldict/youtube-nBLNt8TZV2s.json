@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-nBLNt8TZV2s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nBLNt8TZV2s.mp4",
+  "glosses": [
+    "unfailing"
+  ],
+  "metadata": {
+    "word": "unfailing",
+    "entry_word": "foolproof",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/nBLNt8TZV2s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unfailing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.354591+00:00Z"
+  }
+}

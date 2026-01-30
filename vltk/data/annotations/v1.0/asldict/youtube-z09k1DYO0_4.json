@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-z09k1DYO0_4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/z09k1DYO0_4.mp4",
+  "glosses": [
+    "nonspecific"
+  ],
+  "metadata": {
+    "word": "nonspecific",
+    "entry_word": "nonspecific",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/z09k1DYO0_4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonspecific"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.400276+00:00Z"
+  }
+}

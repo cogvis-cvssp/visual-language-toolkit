@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qCCveRqk6Xk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qCCveRqk6Xk.mp4",
+  "glosses": [
+    "nimbus"
+  ],
+  "metadata": {
+    "word": "nimbus",
+    "entry_word": "aura",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qCCveRqk6Xk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nimbus"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.289670+00:00Z"
+  }
+}

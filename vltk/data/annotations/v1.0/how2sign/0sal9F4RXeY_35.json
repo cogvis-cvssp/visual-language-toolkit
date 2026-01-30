@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sal9F4RXeY_35",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sal9F4RXeY-8-rgb_front.mp4",
+  "duration_sec": 255.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 248.84,
+      "end": 255.84,
+      "label": "Ironing will help to set the part that you kind of pulled taut in there and it'll set it down flatter.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Ironing will help to set the part that you kind of pulled taut in there and it'll set it down flatter.",
+  "metadata": {
+    "video_id": "0sal9F4RXeY",
+    "sentence_id": "0sal9F4RXeY_35",
+    "video_name": "0sal9F4RXeY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.078909+00:00Z"
+  }
+}

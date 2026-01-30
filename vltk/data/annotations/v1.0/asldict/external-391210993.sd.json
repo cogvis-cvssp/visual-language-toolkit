@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391210993.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391210993.sd.mp4?s=0e4d514398a199480d5591cfd62e342c70f60ecb&profile_id=164",
+  "glosses": [
+    "box"
+  ],
+  "metadata": {
+    "word": "box",
+    "entry_word": "Box",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391210993.sd.mp4?s=0e4d514398a199480d5591cfd62e342c70f60ecb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/box"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.430089+00:00Z"
+  }
+}

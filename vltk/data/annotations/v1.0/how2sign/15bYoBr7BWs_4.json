@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "15bYoBr7BWs_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/15bYoBr7BWs-8-rgb_front.mp4",
+  "duration_sec": 19.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.42,
+      "end": 19.22,
+      "label": "The reason we're talking about pressure washing is it's crucial to pressure wash the exterior of your house before you do any painting.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The reason we're talking about pressure washing is it's crucial to pressure wash the exterior of your house before you do any painting.",
+  "metadata": {
+    "video_id": "15bYoBr7BWs",
+    "sentence_id": "15bYoBr7BWs_4",
+    "video_name": "15bYoBr7BWs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.514674+00:00Z"
+  }
+}

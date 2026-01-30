@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391389507.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391389507.sd.mp4?s=6ea22e79aa10d058339d8d1cc1db8b02883849ab&profile_id=164",
+  "glosses": [
+    "sparkling water"
+  ],
+  "metadata": {
+    "word": "sparkling water",
+    "entry_word": "Carbonated Water",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391389507.sd.mp4?s=6ea22e79aa10d058339d8d1cc1db8b02883849ab&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sparkling-water"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.287681+00:00Z"
+  }
+}

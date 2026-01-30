@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FcH1cqW8CpM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FcH1cqW8CpM.mp4",
+  "glosses": [
+    "metabolite"
+  ],
+  "metadata": {
+    "word": "metabolite",
+    "entry_word": "metabolite",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FcH1cqW8CpM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/metabolite"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.434564+00:00Z"
+  }
+}

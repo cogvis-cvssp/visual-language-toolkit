@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "204pffNcQbc_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/204pffNcQbc-8-rgb_front.mp4",
+  "duration_sec": 4.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.06,
+      "label": "You may have been waiting for when I was going to start talking about Swiss manufactured clocks.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You may have been waiting for when I was going to start talking about Swiss manufactured clocks.",
+  "metadata": {
+    "video_id": "204pffNcQbc",
+    "sentence_id": "204pffNcQbc_0",
+    "video_name": "204pffNcQbc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.143656+00:00Z"
+  }
+}

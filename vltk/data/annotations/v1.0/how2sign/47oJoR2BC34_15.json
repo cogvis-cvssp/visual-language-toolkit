@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "47oJoR2BC34_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/47oJoR2BC34-8-rgb_front.mp4",
+  "duration_sec": 113.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 109.94,
+      "end": 113.84,
+      "label": "So those are some of the ways that I would become a medical photographer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So those are some of the ways that I would become a medical photographer.",
+  "metadata": {
+    "video_id": "47oJoR2BC34",
+    "sentence_id": "47oJoR2BC34_15",
+    "video_name": "47oJoR2BC34-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.884227+00:00Z"
+  }
+}

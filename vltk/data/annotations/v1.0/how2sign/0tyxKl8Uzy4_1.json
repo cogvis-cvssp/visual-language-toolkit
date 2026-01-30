@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0tyxKl8Uzy4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0tyxKl8Uzy4-8-rgb_front.mp4",
+  "duration_sec": 14.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.42,
+      "end": 14.44,
+      "label": "One of the things that is difficult to do is remember which Barbie dolls you have when shopping so the best way to do that is to create your own list.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One of the things that is difficult to do is remember which Barbie dolls you have when shopping so the best way to do that is to create your own list.",
+  "metadata": {
+    "video_id": "0tyxKl8Uzy4",
+    "sentence_id": "0tyxKl8Uzy4_1",
+    "video_name": "0tyxKl8Uzy4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.127331+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "06bQ_DxQGJU_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/06bQ_DxQGJU-5-rgb_front.mp4",
+  "duration_sec": 39.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.26,
+      "end": 39.27,
+      "label": "For example, if you are playing doubles, you are going to want to learn to return all your balls cross court, because if you go up the line there is going to be player there ready to volley the ball.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For example, if you are playing doubles, you are going to want to learn to return all your balls cross court, because if you go up the line there is going to be player there ready to volley the ball.",
+  "metadata": {
+    "video_id": "06bQ_DxQGJU",
+    "sentence_id": "06bQ_DxQGJU_2",
+    "video_name": "06bQ_DxQGJU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.669587+00:00Z"
+  }
+}

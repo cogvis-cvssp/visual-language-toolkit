@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392518119.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392518119.sd.mp4?s=54492d257b0086791bb3b4c3834ad98fc39933bd&profile_id=164",
+  "glosses": [
+    "tightlipped"
+  ],
+  "metadata": {
+    "word": "tightlipped",
+    "entry_word": "tight-lipped",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392518119.sd.mp4?s=54492d257b0086791bb3b4c3834ad98fc39933bd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tightlipped"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.608854+00:00Z"
+  }
+}

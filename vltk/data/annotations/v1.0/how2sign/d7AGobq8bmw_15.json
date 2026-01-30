@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "d7AGobq8bmw_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/d7AGobq8bmw-8-rgb_front.mp4",
+  "duration_sec": 103.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.99,
+      "end": 103.23,
+      "label": "So get enough sleep as you possibly can, work it into your schedule, even at the point of cutting out social things and you'll find you will be getting sick much less often.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So get enough sleep as you possibly can, work it into your schedule, even at the point of cutting out social things and you'll find you will be getting sick much less often.",
+  "metadata": {
+    "video_id": "d7AGobq8bmw",
+    "sentence_id": "d7AGobq8bmw_15",
+    "video_name": "d7AGobq8bmw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.172799+00:00Z"
+  }
+}

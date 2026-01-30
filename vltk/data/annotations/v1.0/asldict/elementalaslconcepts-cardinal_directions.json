@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-cardinal_directions",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cardinal_directions.mp4",
+  "glosses": [
+    "cardinal directions"
+  ],
+  "metadata": {
+    "word": "cardinal directions",
+    "entry_word": "cardinal directions",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/cardinal_directions.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cardinal-directions"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.069865+00:00Z"
+  }
+}

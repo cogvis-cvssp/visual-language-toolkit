@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-k8Z8wn4y_XI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/k8Z8wn4y_XI.mp4",
+  "glosses": [
+    "husband"
+  ],
+  "metadata": {
+    "word": "husband",
+    "entry_word": "economise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/k8Z8wn4y_XI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/husband"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.376625+00:00Z"
+  }
+}

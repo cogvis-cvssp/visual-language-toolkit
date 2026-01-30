@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZBXDs3tFeVA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZBXDs3tFeVA.mp4",
+  "glosses": [
+    "stolid"
+  ],
+  "metadata": {
+    "word": "stolid",
+    "entry_word": "stolid",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZBXDs3tFeVA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stolid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.741833+00:00Z"
+  }
+}

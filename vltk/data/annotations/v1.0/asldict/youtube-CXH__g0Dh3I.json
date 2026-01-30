@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CXH__g0Dh3I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CXH__g0Dh3I.mp4",
+  "glosses": [
+    "swift"
+  ],
+  "metadata": {
+    "word": "swift",
+    "entry_word": "fleet",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CXH__g0Dh3I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/swift"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.103989+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392869426.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392869426.sd.mp4?s=af0d8766407c2f65bb164f4a468684701e3bdf03&profile_id=164",
+  "glosses": [
+    "reluctant"
+  ],
+  "metadata": {
+    "word": "reluctant",
+    "entry_word": "Reluctant",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392869426.sd.mp4?s=af0d8766407c2f65bb164f4a468684701e3bdf03&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/reluctant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.717695+00:00Z"
+  }
+}

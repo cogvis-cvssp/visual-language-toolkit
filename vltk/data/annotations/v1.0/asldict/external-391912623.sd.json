@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391912623.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391912623.sd.mp4?s=7cccfb5ddc8664c8fdc5df115455a44a5c6fdb61&profile_id=164",
+  "glosses": [
+    "crib"
+  ],
+  "metadata": {
+    "word": "crib",
+    "entry_word": "Crib",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391912623.sd.mp4?s=7cccfb5ddc8664c8fdc5df115455a44a5c6fdb61&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/crib"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.543626+00:00Z"
+  }
+}

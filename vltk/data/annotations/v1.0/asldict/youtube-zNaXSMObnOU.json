@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zNaXSMObnOU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zNaXSMObnOU.mp4",
+  "glosses": [
+    "force in"
+  ],
+  "metadata": {
+    "word": "force in",
+    "entry_word": "force in",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zNaXSMObnOU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/force-in"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.383991+00:00Z"
+  }
+}

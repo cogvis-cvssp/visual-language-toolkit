@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bwLhAEu1h90_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bwLhAEu1h90-5-rgb_front.mp4",
+  "duration_sec": 64.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.31,
+      "end": 64.45,
+      "label": "Some don't but it's a lot more comfortable if you grab one with a backrest.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some don't but it's a lot more comfortable if you grab one with a backrest.",
+  "metadata": {
+    "video_id": "bwLhAEu1h90",
+    "sentence_id": "bwLhAEu1h90_8",
+    "video_name": "bwLhAEu1h90-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.895159+00:00Z"
+  }
+}

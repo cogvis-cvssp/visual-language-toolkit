@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-lie",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lie.mp4",
+  "glosses": [
+    "prevarication"
+  ],
+  "metadata": {
+    "word": "prevarication",
+    "entry_word": "lie",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/lie.mp4",
+    "word_page_link": "https://www.signasl.org/sign/prevarication"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.897469+00:00Z"
+  }
+}

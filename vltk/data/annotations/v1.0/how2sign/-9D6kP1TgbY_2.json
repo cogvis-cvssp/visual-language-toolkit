@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-9D6kP1TgbY_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-9D6kP1TgbY-8-rgb_front.mp4",
+  "duration_sec": 7.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.36,
+      "end": 7.04,
+      "label": "We're going to do a little bit in the brows.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to do a little bit in the brows.",
+  "metadata": {
+    "video_id": "-9D6kP1TgbY",
+    "sentence_id": "-9D6kP1TgbY_2",
+    "video_name": "-9D6kP1TgbY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.149452+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c1lkiz9M8xo_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c1lkiz9M8xo-9-rgb_front.mp4",
+  "duration_sec": 108.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 103.28,
+      "end": 108.49,
+      "label": "Now, if I stepped back with this side, and he twists, see, I go right off balance.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, if I stepped back with this side, and he twists, see, I go right off balance.",
+  "metadata": {
+    "video_id": "c1lkiz9M8xo",
+    "sentence_id": "c1lkiz9M8xo_20",
+    "video_name": "c1lkiz9M8xo-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.931615+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-a20Is7sVOOg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/a20Is7sVOOg.mp4",
+  "glosses": [
+    "summertime"
+  ],
+  "metadata": {
+    "word": "summertime",
+    "entry_word": "summer",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/a20Is7sVOOg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/summertime"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.964563+00:00Z"
+  }
+}

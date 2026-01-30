@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Klw2OYcfoE_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Klw2OYcfoE-5-rgb_front.mp4",
+  "duration_sec": 58.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.98,
+      "end": 58.87,
+      "label": "And then, you have--let's say, your baseball players.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then, you have--let's say, your baseball players.",
+  "metadata": {
+    "video_id": "0Klw2OYcfoE",
+    "sentence_id": "0Klw2OYcfoE_7",
+    "video_name": "0Klw2OYcfoE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.990887+00:00Z"
+  }
+}

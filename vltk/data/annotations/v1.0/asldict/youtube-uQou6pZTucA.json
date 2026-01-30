@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uQou6pZTucA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uQou6pZTucA.mp4",
+  "glosses": [
+    "wine"
+  ],
+  "metadata": {
+    "word": "wine",
+    "entry_word": "wine",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uQou6pZTucA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.184231+00:00Z"
+  }
+}

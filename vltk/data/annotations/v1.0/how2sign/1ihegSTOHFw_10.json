@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ihegSTOHFw_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ihegSTOHFw-3-rgb_front.mp4",
+  "duration_sec": 60.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.06,
+      "end": 60.36,
+      "label": "You'll find, as you start to look at Windows, that they usually offer three ways to do everything, which is really cool.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You'll find, as you start to look at Windows, that they usually offer three ways to do everything, which is really cool.",
+  "metadata": {
+    "video_id": "1ihegSTOHFw",
+    "sentence_id": "1ihegSTOHFw_10",
+    "video_name": "1ihegSTOHFw-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.708069+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0oHN9y80NME_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0oHN9y80NME-5-rgb_front.mp4",
+  "duration_sec": 85.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.81,
+      "end": 85.61,
+      "label": "The old school thought was if you had a piece of canvas you had to have a liner.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The old school thought was if you had a piece of canvas you had to have a liner.",
+  "metadata": {
+    "video_id": "0oHN9y80NME",
+    "sentence_id": "0oHN9y80NME_8",
+    "video_name": "0oHN9y80NME-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.998537+00:00Z"
+  }
+}

@@ -6,10 +6,16 @@ the abstract methods for loading samples.
 """
 
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Union, Optional, List, Iterator, Dict, Any
+from typing import Any
 
 from vltk.data.core import Sample
+from vltk.exceptions import (
+    ConfigurationError,
+    DatasetNotFoundError,
+    SampleNotFoundError,
+)
 
 
 class BaseDataset(ABC):
@@ -42,25 +48,25 @@ class BaseDataset(ABC):
     """
 
     NAME: str = "base"
-    TASKS: List[str] = []
-    LANGUAGES: List[str] = []
+    TASKS: list[str] = []
+    LANGUAGES: list[str] = []
     CITATION: str = ""
 
     # Default paths (can be overridden)
-    DEFAULT_VIDEO_ROOT: Optional[Path] = None
-    DEFAULT_FEATURE_ROOT: Optional[Path] = None
-    DEFAULT_ANNOTATION_ROOT: Optional[Path] = None
+    DEFAULT_VIDEO_ROOT: Path | None = None
+    DEFAULT_FEATURE_ROOT: Path | None = None
+    DEFAULT_ANNOTATION_ROOT: Path | None = None
 
     def __init__(
         self,
-        root: Union[str, Path],
+        root: str | Path,
         split: str = "train",
-        feature_root: Optional[Union[str, Path]] = None,
+        feature_root: str | Path | None = None,
         load_poses: bool = False,
-        pose_format: Optional[str] = None,
+        pose_format: str | None = None,
         fps: float = 25.0,
-        unified_annotations: Optional[Union[str, Path]] = None,
-        video_root: Optional[Union[str, Path]] = None,
+        unified_annotations: str | Path | None = None,
+        video_root: str | Path | None = None,
     ):
         """
         Initialize dataset.
@@ -88,20 +94,24 @@ class BaseDataset(ABC):
             Path(unified_annotations) if unified_annotations else self.DEFAULT_ANNOTATION_ROOT
         )
         self.video_root = Path(video_root) if video_root else self.root
-        self._use_unified = self.unified_annotations is not None and self.unified_annotations.exists()
-        self._unified_manifest: Optional[Dict[str, Any]] = None
+        self._use_unified = (
+            self.unified_annotations is not None and self.unified_annotations.exists()
+        )
+        self._unified_manifest: dict[str, Any] | None = None
 
         if not self.root.exists():
-            raise FileNotFoundError(f"Dataset root not found: {self.root}")
+            raise DatasetNotFoundError(self.NAME, str(self.root))
 
         # Load unified manifest if available
         if self._use_unified:
             self._load_unified_manifest()
 
         self._index = self._load_index()
+        # Set for O(1) membership checks (list kept for ordered iteration)
+        self._index_set: set[str] = set(self._index)
 
     @abstractmethod
-    def _load_index(self) -> List[str]:
+    def _load_index(self) -> list[str]:
         """
         Build list of sample IDs for current split.
 
@@ -138,12 +148,12 @@ class BaseDataset(ABC):
 
     def get_by_id(self, sample_id: str) -> Sample:
         """Load sample by ID directly."""
-        if sample_id not in self._index:
-            raise KeyError(f"Sample ID not found: {sample_id}")
+        if sample_id not in self._index_set:  # O(1) lookup using set
+            raise SampleNotFoundError(sample_id, self.NAME)
         return self._load_sample(sample_id)
 
     @property
-    def sample_ids(self) -> List[str]:
+    def sample_ids(self) -> list[str]:
         """List of all sample IDs."""
         return self._index.copy()
 
@@ -152,7 +162,7 @@ class BaseDataset(ABC):
         """Number of samples in dataset."""
         return len(self._index)
 
-    def get_split_ids(self, split: str) -> List[str]:
+    def get_split_ids(self, split: str) -> list[str]:
         """
         Get sample IDs for a specific split.
 
@@ -163,7 +173,7 @@ class BaseDataset(ABC):
         # Would need to reload with different split
         raise NotImplementedError("Changing split requires re-initialization")
 
-    def summary(self) -> Dict[str, Any]:
+    def summary(self) -> dict[str, Any]:
         """Get dataset summary statistics."""
         summary = {
             "name": self.NAME,
@@ -206,10 +216,11 @@ class BaseDataset(ABC):
         manifest_path = self.unified_annotations / "manifest.json"
         if manifest_path.exists():
             import json
-            with open(manifest_path, "r", encoding="utf-8") as f:
+
+            with open(manifest_path, encoding="utf-8") as f:
                 self._unified_manifest = json.load(f)
 
-    def _load_unified_index(self) -> List[str]:
+    def _load_unified_index(self) -> list[str]:
         """
         Load sample IDs from unified annotations.
 
@@ -231,6 +242,7 @@ class BaseDataset(ABC):
 
         # Fall back to scanning files
         from vltk.io.annotations import list_samples
+
         return list_samples(self.unified_annotations, split=self.split)
 
     def _load_from_unified(self, sample_id: str) -> Sample:
@@ -247,14 +259,14 @@ class BaseDataset(ABC):
             FileNotFoundError: If annotation file not found
         """
         if self.unified_annotations is None:
-            raise ValueError("unified_annotations not set")
+            raise ConfigurationError("unified_annotations not set")
 
         from vltk.io.annotations import read_unified_annotation
 
         annotation_path = self.unified_annotations / f"{sample_id}.json"
 
         if not annotation_path.exists():
-            raise FileNotFoundError(f"Unified annotation not found: {annotation_path}")
+            raise SampleNotFoundError(sample_id, f"{self.NAME} unified annotations")
 
         sample = read_unified_annotation(
             annotation_path,
@@ -296,8 +308,11 @@ class BaseDataset(ABC):
             if pose_path.exists():
                 try:
                     return PoseSequence.load(pose_path, format=self.pose_format, fps=self.fps)
-                except Exception:
-                    pass
+                except Exception as e:
+                    import logging
+
+                    logger = logging.getLogger(__name__)
+                    logger.debug(f"Failed to load poses from {pose_path}: {e}")
 
         return None
 
@@ -306,7 +321,7 @@ class BaseDataset(ABC):
         """Check if unified annotations are available."""
         return self._use_unified
 
-    def get_unified_statistics(self) -> Optional[Dict[str, Any]]:
+    def get_unified_statistics(self) -> dict[str, Any] | None:
         """Get statistics from unified manifest."""
         if self._unified_manifest:
             return self._unified_manifest.get("statistics")

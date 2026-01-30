@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-SK5u-CbDNP4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SK5u-CbDNP4.mp4",
+  "glosses": [
+    "stuffing"
+  ],
+  "metadata": {
+    "word": "stuffing",
+    "entry_word": "stuffing",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/SK5u-CbDNP4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stuffing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.859052+00:00Z"
+  }
+}

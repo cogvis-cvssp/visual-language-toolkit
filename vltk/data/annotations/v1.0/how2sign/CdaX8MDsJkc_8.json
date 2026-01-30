@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CdaX8MDsJkc_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CdaX8MDsJkc-5-rgb_front.mp4",
+  "duration_sec": 53.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.08,
+      "end": 53.01,
+      "label": "You can hear it, it's nice and firm.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can hear it, it's nice and firm.",
+  "metadata": {
+    "video_id": "CdaX8MDsJkc",
+    "sentence_id": "CdaX8MDsJkc_8",
+    "video_name": "CdaX8MDsJkc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.540835+00:00Z"
+  }
+}

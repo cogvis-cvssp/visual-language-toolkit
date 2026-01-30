@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-seize2",
+  "dataset": "asldict",
+  "video_relative_path": "videos/seize2.mp4",
+  "glosses": [
+    "seize"
+  ],
+  "metadata": {
+    "word": "seize",
+    "entry_word": "seize",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/seize2.mp4",
+    "word_page_link": "https://www.signasl.org/sign/seize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.496233+00:00Z"
+  }
+}

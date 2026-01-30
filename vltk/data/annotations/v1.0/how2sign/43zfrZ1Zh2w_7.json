@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "43zfrZ1Zh2w_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/43zfrZ1Zh2w-8-rgb_front.mp4",
+  "duration_sec": 40.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.88,
+      "end": 40.74,
+      "label": "But for your purpose, I'm going to teach you the proper way to remove a dead fish.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But for your purpose, I'm going to teach you the proper way to remove a dead fish.",
+  "metadata": {
+    "video_id": "43zfrZ1Zh2w",
+    "sentence_id": "43zfrZ1Zh2w_7",
+    "video_name": "43zfrZ1Zh2w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.844983+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aa3nSACjDQM_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aa3nSACjDQM-5-rgb_front.mp4",
+  "duration_sec": 78.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.04,
+      "end": 78.8,
+      "label": "They feed primarily at night by foraging through the sand for scrumptious morsels and food.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They feed primarily at night by foraging through the sand for scrumptious morsels and food.",
+  "metadata": {
+    "video_id": "aa3nSACjDQM",
+    "sentence_id": "aa3nSACjDQM_10",
+    "video_name": "aa3nSACjDQM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.520888+00:00Z"
+  }
+}

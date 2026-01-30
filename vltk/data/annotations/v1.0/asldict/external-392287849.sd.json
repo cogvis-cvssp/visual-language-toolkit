@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392287849.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392287849.sd.mp4?s=3d10c25a9109d1b2119e7840359e9496f105f7d3&profile_id=164",
+  "glosses": [
+    "wed"
+  ],
+  "metadata": {
+    "word": "wed",
+    "entry_word": "Marry",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392287849.sd.mp4?s=3d10c25a9109d1b2119e7840359e9496f105f7d3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.998095+00:00Z"
+  }
+}

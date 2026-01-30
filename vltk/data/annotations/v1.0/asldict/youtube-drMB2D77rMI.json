@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-drMB2D77rMI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/drMB2D77rMI.mp4",
+  "glosses": [
+    "adult"
+  ],
+  "metadata": {
+    "word": "adult",
+    "entry_word": "adult",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/drMB2D77rMI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/adult"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.350658+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-vsGFXl-9wUE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vsGFXl-9wUE.mp4",
+  "glosses": [
+    "unrenewable"
+  ],
+  "metadata": {
+    "word": "unrenewable",
+    "entry_word": "nonrenewable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/vsGFXl-9wUE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unrenewable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.493525+00:00Z"
+  }
+}

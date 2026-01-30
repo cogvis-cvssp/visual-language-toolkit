@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qt25mw6npck",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qt25mw6npck.mp4",
+  "glosses": [
+    "subroutine"
+  ],
+  "metadata": {
+    "word": "subroutine",
+    "entry_word": "subroutine",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qt25mw6npck.mp4",
+    "word_page_link": "https://www.signasl.org/sign/subroutine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.898437+00:00Z"
+  }
+}

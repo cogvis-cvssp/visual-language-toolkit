@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392127427.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392127427.sd.mp4?s=e92875d83b1f664e3b8a5ebd00a0c18d840a10d0&profile_id=164",
+  "glosses": [
+    "suspicious"
+  ],
+  "metadata": {
+    "word": "suspicious",
+    "entry_word": "Fishy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392127427.sd.mp4?s=e92875d83b1f664e3b8a5ebd00a0c18d840a10d0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/suspicious"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.064014+00:00Z"
+  }
+}

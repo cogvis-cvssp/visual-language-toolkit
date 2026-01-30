@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391911300.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391911300.sd.mp4?s=129c92dfbcf32b3f3a533b8ec12b414b023b60aa&profile_id=164",
+  "glosses": [
+    "crack"
+  ],
+  "metadata": {
+    "word": "crack",
+    "entry_word": "crack",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391911300.sd.mp4?s=129c92dfbcf32b3f3a533b8ec12b414b023b60aa&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/crack"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.464846+00:00Z"
+  }
+}

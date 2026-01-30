@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392378369.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392378369.sd.mp4?s=937f755523bc1fd85f3b69ffadd7d8a271cf2004&profile_id=164",
+  "glosses": [
+    "think over"
+  ],
+  "metadata": {
+    "word": "think over",
+    "entry_word": "Muse",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392378369.sd.mp4?s=937f755523bc1fd85f3b69ffadd7d8a271cf2004&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/think-over"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.476305+00:00Z"
+  }
+}

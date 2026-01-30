@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jYrwXHCQ7zc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jYrwXHCQ7zc.mp4",
+  "glosses": [
+    "eat lead be shot"
+  ],
+  "metadata": {
+    "word": "eat lead be shot",
+    "entry_word": "eat lead!-be shot",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jYrwXHCQ7zc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/eat-lead-be-shot"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.088202+00:00Z"
+  }
+}

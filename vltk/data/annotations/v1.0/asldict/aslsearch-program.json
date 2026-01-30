@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-program",
+  "dataset": "asldict",
+  "video_relative_path": "videos/program.mp4",
+  "glosses": [
+    "programs"
+  ],
+  "metadata": {
+    "word": "programs",
+    "entry_word": "program",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/program.mp4",
+    "word_page_link": "https://www.signasl.org/sign/programs"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.018832+00:00Z"
+  }
+}

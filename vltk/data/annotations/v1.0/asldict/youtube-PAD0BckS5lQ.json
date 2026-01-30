@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PAD0BckS5lQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PAD0BckS5lQ.mp4",
+  "glosses": [
+    "handprint"
+  ],
+  "metadata": {
+    "word": "handprint",
+    "entry_word": "handprint",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PAD0BckS5lQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/handprint"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.681002+00:00Z"
+  }
+}

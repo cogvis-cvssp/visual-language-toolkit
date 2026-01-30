@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cRhaqTxGCLw_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cRhaqTxGCLw-5-rgb_front.mp4",
+  "duration_sec": 22.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.44,
+      "end": 22.12,
+      "label": "They're unbreakable, and one of the reasons being unbreakable is I have the boxers stand about where they can punch the mirror and then step about a half a foot back.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They're unbreakable, and one of the reasons being unbreakable is I have the boxers stand about where they can punch the mirror and then step about a half a foot back.",
+  "metadata": {
+    "video_id": "cRhaqTxGCLw",
+    "sentence_id": "cRhaqTxGCLw_2",
+    "video_name": "cRhaqTxGCLw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.025264+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "17g6wyytWzs_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/17g6wyytWzs-8-rgb_front.mp4",
+  "duration_sec": 68.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.96,
+      "end": 68.33,
+      "label": "I'm not sure what variety this is but this is a sure enough tomato plant that has been growing here all winter in the hard soil with no water, with no care and I am assuming if I were to water it a little bit and take care of it, some of his buddies over there didn't like tomatoes quite as well, that it would probably produce tomatoes for me this spring.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm not sure what variety this is but this is a sure enough tomato plant that has been growing here all winter in the hard soil with no water, with no care and I am assuming if I were to water it a little bit and take care of it, some of his buddies over there didn't like tomatoes quite as well, that it would probably produce tomatoes for me this spring.",
+  "metadata": {
+    "video_id": "17g6wyytWzs",
+    "sentence_id": "17g6wyytWzs_4",
+    "video_name": "17g6wyytWzs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.568957+00:00Z"
+  }
+}

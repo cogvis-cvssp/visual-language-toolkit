@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391201658.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391201658.sd.mp4?s=2a20966c2ce0dea9047d2684a2f30c0aebc1fbb4&profile_id=164",
+  "glosses": [
+    "large"
+  ],
+  "metadata": {
+    "word": "large",
+    "entry_word": "Big",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391201658.sd.mp4?s=2a20966c2ce0dea9047d2684a2f30c0aebc1fbb4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/large"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.475467+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-prljY25CE8s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/prljY25CE8s.mp4",
+  "glosses": [
+    "Newton"
+  ],
+  "metadata": {
+    "word": "Newton",
+    "entry_word": "newton",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/prljY25CE8s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/newton"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.239630+00:00Z"
+  }
+}

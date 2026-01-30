@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QXzc63EN_Zs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QXzc63EN_Zs.mp4",
+  "glosses": [
+    "astrologist"
+  ],
+  "metadata": {
+    "word": "astrologist",
+    "entry_word": "astrologer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QXzc63EN_Zs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/astrologist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.214242+00:00Z"
+  }
+}

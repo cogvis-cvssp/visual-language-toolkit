@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-hosanna",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hosanna.mp4",
+  "glosses": [
+    "hosanna"
+  ],
+  "metadata": {
+    "word": "hosanna",
+    "entry_word": "hosanna",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/hosanna.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hosanna"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.237331+00:00Z"
+  }
+}

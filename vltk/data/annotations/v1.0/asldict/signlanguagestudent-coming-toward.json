@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-coming-toward",
+  "dataset": "asldict",
+  "video_relative_path": "videos/coming-toward.mp4",
+  "glosses": [
+    "coming toward"
+  ],
+  "metadata": {
+    "word": "coming toward",
+    "entry_word": "coming toward",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/coming-toward.mp4",
+    "word_page_link": "https://www.signasl.org/sign/coming-toward"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.914665+00:00Z"
+  }
+}

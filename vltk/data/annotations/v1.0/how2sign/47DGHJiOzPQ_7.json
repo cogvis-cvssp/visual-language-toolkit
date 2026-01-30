@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "47DGHJiOzPQ_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/47DGHJiOzPQ-5-rgb_front.mp4",
+  "duration_sec": 27.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.03,
+      "end": 27.0,
+      "label": "Otherwise, you'll kind of, see a frosted look to it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Otherwise, you'll kind of, see a frosted look to it.",
+  "metadata": {
+    "video_id": "47DGHJiOzPQ",
+    "sentence_id": "47DGHJiOzPQ_7",
+    "video_name": "47DGHJiOzPQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.877582+00:00Z"
+  }
+}

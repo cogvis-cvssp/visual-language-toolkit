@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7_UGXk4D568",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7_UGXk4D568.mp4",
+  "glosses": [
+    "new"
+  ],
+  "metadata": {
+    "word": "new",
+    "entry_word": "new",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7_UGXk4D568.mp4",
+    "word_page_link": "https://www.signasl.org/sign/new"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.218052+00:00Z"
+  }
+}

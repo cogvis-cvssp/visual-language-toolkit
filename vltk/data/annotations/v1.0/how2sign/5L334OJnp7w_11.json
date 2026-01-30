@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5L334OJnp7w_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5L334OJnp7w-5-rgb_front.mp4",
+  "duration_sec": 91.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 88.44,
+      "end": 91.82,
+      "label": "It's something that a lot of professionals use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's something that a lot of professionals use.",
+  "metadata": {
+    "video_id": "5L334OJnp7w",
+    "sentence_id": "5L334OJnp7w_11",
+    "video_name": "5L334OJnp7w-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.057589+00:00Z"
+  }
+}

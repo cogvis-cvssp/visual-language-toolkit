@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2_kMUAuFTXU_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2_kMUAuFTXU-3-rgb_front.mp4",
+  "duration_sec": 57.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.73,
+      "end": 57.17,
+      "label": "And, then remember always when you're trying to show dimension and show that it is 3D to add that little back flip right there to show the back of the garment.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, then remember always when you're trying to show dimension and show that it is 3D to add that little back flip right there to show the back of the garment.",
+  "metadata": {
+    "video_id": "2_kMUAuFTXU",
+    "sentence_id": "2_kMUAuFTXU_13",
+    "video_name": "2_kMUAuFTXU-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.402823+00:00Z"
+  }
+}

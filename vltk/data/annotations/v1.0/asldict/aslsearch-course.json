@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-course",
+  "dataset": "asldict",
+  "video_relative_path": "videos/course.mp4",
+  "glosses": [
+    "course of study"
+  ],
+  "metadata": {
+    "word": "course of study",
+    "entry_word": "class",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/course.mp4",
+    "word_page_link": "https://www.signasl.org/sign/course-of-study"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.420519+00:00Z"
+  }
+}

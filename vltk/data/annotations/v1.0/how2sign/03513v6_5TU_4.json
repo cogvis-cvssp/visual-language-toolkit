@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "03513v6_5TU_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/03513v6_5TU-8-rgb_front.mp4",
+  "duration_sec": 27.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.98,
+      "end": 27.11,
+      "label": "If we buy a brand new saddle, one we have to break it in, and sometimes it's fun to have that happen before we get it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If we buy a brand new saddle, one we have to break it in, and sometimes it's fun to have that happen before we get it.",
+  "metadata": {
+    "video_id": "03513v6_5TU",
+    "sentence_id": "03513v6_5TU_4",
+    "video_name": "03513v6_5TU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.596197+00:00Z"
+  }
+}

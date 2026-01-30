@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0syI-83QSVM_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0syI-83QSVM-8-rgb_front.mp4",
+  "duration_sec": 147.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 136.51,
+      "end": 147.75,
+      "label": "So as we move forward through some of these different groups of birds, we would be using different characteristics and different features as we begin to put them into categories that can be useful for field identification.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So as we move forward through some of these different groups of birds, we would be using different characteristics and different features as we begin to put them into categories that can be useful for field identification.",
+  "metadata": {
+    "video_id": "0syI-83QSVM",
+    "sentence_id": "0syI-83QSVM_16",
+    "video_name": "0syI-83QSVM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.089940+00:00Z"
+  }
+}

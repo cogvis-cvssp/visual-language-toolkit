@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1hB73-7GUFw_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1hB73-7GUFw-5-rgb_front.mp4",
+  "duration_sec": 17.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.73,
+      "end": 17.36,
+      "label": "Now, the clown is one of the dances that started all of the crumbing, that everyone is doing all of a sudden now.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, the clown is one of the dances that started all of the crumbing, that everyone is doing all of a sudden now.",
+  "metadata": {
+    "video_id": "1hB73-7GUFw",
+    "sentence_id": "1hB73-7GUFw_2",
+    "video_name": "1hB73-7GUFw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.676952+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LJFwhjJa4Y0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LJFwhjJa4Y0.mp4",
+  "glosses": [
+    "Saint Vincent and the Grenadines"
+  ],
+  "metadata": {
+    "word": "Saint Vincent and the Grenadines",
+    "entry_word": "Saint Vincent and the Grenadines",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LJFwhjJa4Y0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/saint-vincent-and-the-grenadines"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.227263+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391154091.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391154091.sd.mp4?s=fd29eabee23f082d4c228a4ee4cea8bcfbcf30fb&profile_id=164",
+  "glosses": [
+    "airforce"
+  ],
+  "metadata": {
+    "word": "airforce",
+    "entry_word": "Air Force",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391154091.sd.mp4?s=fd29eabee23f082d4c228a4ee4cea8bcfbcf30fb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/airforce"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.503571+00:00Z"
+  }
+}

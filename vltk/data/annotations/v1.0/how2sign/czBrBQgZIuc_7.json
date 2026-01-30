@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "czBrBQgZIuc_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/czBrBQgZIuc-5-rgb_front.mp4",
+  "duration_sec": 20.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.22,
+      "end": 20.09,
+      "label": "I'm going to give you an example of what I do with the squeegee.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm going to give you an example of what I do with the squeegee.",
+  "metadata": {
+    "video_id": "czBrBQgZIuc",
+    "sentence_id": "czBrBQgZIuc_7",
+    "video_name": "czBrBQgZIuc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.153626+00:00Z"
+  }
+}

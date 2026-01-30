@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-C53_L2f_ZyI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/C53_L2f_ZyI.mp4",
+  "glosses": [
+    "gaffer"
+  ],
+  "metadata": {
+    "word": "gaffer",
+    "entry_word": "gaffer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/C53_L2f_ZyI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gaffer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.705072+00:00Z"
+  }
+}

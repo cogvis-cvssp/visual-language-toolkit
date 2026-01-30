@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2EaPbARsm8c_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2EaPbARsm8c-5-rgb_front.mp4",
+  "duration_sec": 18.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.23,
+      "end": 18.46,
+      "label": "And I'm here to tell you what's the best vodka.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And I'm here to tell you what's the best vodka.",
+  "metadata": {
+    "video_id": "2EaPbARsm8c",
+    "sentence_id": "2EaPbARsm8c_3",
+    "video_name": "2EaPbARsm8c-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.294060+00:00Z"
+  }
+}

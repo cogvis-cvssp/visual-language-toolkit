@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392759554.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392759554.sd.mp4?s=a6aacc63fc027a191e5956cd81e5f771e3bd37cd&profile_id=164",
+  "glosses": [
+    "where is there food"
+  ],
+  "metadata": {
+    "word": "where is there food",
+    "entry_word": "Where Is There Food?",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392759554.sd.mp4?s=a6aacc63fc027a191e5956cd81e5f771e3bd37cd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/where-is-there-food"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.080111+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CksJ-shBcMI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CksJ-shBcMI.mp4",
+  "glosses": [
+    "questions"
+  ],
+  "metadata": {
+    "word": "questions",
+    "entry_word": "interview",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CksJ-shBcMI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/questions"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.291158+00:00Z"
+  }
+}

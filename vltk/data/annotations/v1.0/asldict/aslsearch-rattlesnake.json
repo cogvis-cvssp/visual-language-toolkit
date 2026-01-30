@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-rattlesnake",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rattlesnake.mp4",
+  "glosses": [
+    "rattlesnake"
+  ],
+  "metadata": {
+    "word": "rattlesnake",
+    "entry_word": "rattlesnake",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/rattlesnake.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rattlesnake"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.426539+00:00Z"
+  }
+}

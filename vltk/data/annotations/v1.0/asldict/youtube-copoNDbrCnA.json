@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-copoNDbrCnA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/copoNDbrCnA.mp4",
+  "glosses": [
+    "codex official list of chemicals or medicines"
+  ],
+  "metadata": {
+    "word": "codex official list of chemicals or medicines",
+    "entry_word": "codex-official list of chemicals or medicines",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/copoNDbrCnA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/codex-official-list-of-chemicals-or-medicines"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.799410+00:00Z"
+  }
+}

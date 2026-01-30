@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "49P4e1DLm6w_25",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/49P4e1DLm6w-8-rgb_front.mp4",
+  "duration_sec": 154.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 146.48,
+      "end": 154.83,
+      "label": "And you can keep on adding until you're out of baking soda, that works great with groups of children.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you can keep on adding until you're out of baking soda, that works great with groups of children.",
+  "metadata": {
+    "video_id": "49P4e1DLm6w",
+    "sentence_id": "49P4e1DLm6w_25",
+    "video_name": "49P4e1DLm6w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.910750+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391145437.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391145437.sd.mp4?s=e6294fb3f21cef75db50d984419f86bad4ce0cf3&profile_id=164",
+  "glosses": [
+    "abbreviate"
+  ],
+  "metadata": {
+    "word": "abbreviate",
+    "entry_word": "Abbreviate",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391145437.sd.mp4?s=e6294fb3f21cef75db50d984419f86bad4ce0cf3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/abbreviate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.021700+00:00Z"
+  }
+}

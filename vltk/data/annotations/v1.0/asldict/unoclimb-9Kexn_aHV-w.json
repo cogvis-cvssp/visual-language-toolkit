@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-9Kexn_aHV-w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9Kexn_aHV-w.mp4",
+  "glosses": [
+    "conveyed"
+  ],
+  "metadata": {
+    "word": "conveyed",
+    "entry_word": "Conveyed",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/9Kexn_aHV-w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/conveyed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.247866+00:00Z"
+  }
+}

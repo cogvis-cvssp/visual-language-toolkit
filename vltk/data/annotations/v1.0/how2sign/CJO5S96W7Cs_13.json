@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CJO5S96W7Cs_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CJO5S96W7Cs-8-rgb_front.mp4",
+  "duration_sec": 74.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.62,
+      "end": 74.61,
+      "label": "Even the vines that are growing up along the wall will create cast shadows against the wall where the vine is blocking the light, falling on the wall surface.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Even the vines that are growing up along the wall will create cast shadows against the wall where the vine is blocking the light, falling on the wall surface.",
+  "metadata": {
+    "video_id": "CJO5S96W7Cs",
+    "sentence_id": "CJO5S96W7Cs_13",
+    "video_name": "CJO5S96W7Cs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.470219+00:00Z"
+  }
+}

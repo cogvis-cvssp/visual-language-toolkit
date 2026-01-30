@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391910511.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391910511.sd.mp4?s=fa7a7859fbe166cdd12ca71059db509fd09e9c78&profile_id=164",
+  "glosses": [
+    "sofa"
+  ],
+  "metadata": {
+    "word": "sofa",
+    "entry_word": "Couch",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391910511.sd.mp4?s=fa7a7859fbe166cdd12ca71059db509fd09e9c78&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sofa"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.163852+00:00Z"
+  }
+}

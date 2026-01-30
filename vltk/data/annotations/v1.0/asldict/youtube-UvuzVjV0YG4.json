@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UvuzVjV0YG4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UvuzVjV0YG4.mp4",
+  "glosses": [
+    "pockets"
+  ],
+  "metadata": {
+    "word": "pockets",
+    "entry_word": "pocket",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UvuzVjV0YG4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pockets"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.594595+00:00Z"
+  }
+}

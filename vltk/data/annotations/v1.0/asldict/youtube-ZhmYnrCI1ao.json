@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZhmYnrCI1ao",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZhmYnrCI1ao.mp4",
+  "glosses": [
+    "lift weights"
+  ],
+  "metadata": {
+    "word": "lift weights",
+    "entry_word": "lift weights",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZhmYnrCI1ao.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lift-weights"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.704496+00:00Z"
+  }
+}

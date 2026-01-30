@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NI5aMIbWiic",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NI5aMIbWiic.mp4",
+  "glosses": [
+    "quadrangle"
+  ],
+  "metadata": {
+    "word": "quadrangle",
+    "entry_word": "quad",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NI5aMIbWiic.mp4",
+    "word_page_link": "https://www.signasl.org/sign/quadrangle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.250719+00:00Z"
+  }
+}

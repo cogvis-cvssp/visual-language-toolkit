@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NDTEsd_j-KQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NDTEsd_j-KQ.mp4",
+  "glosses": [
+    "civic"
+  ],
+  "metadata": {
+    "word": "civic",
+    "entry_word": "civic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NDTEsd_j-KQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/civic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.610929+00:00Z"
+  }
+}

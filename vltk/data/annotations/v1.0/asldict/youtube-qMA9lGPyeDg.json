@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qMA9lGPyeDg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qMA9lGPyeDg.mp4",
+  "glosses": [
+    "move into"
+  ],
+  "metadata": {
+    "word": "move into",
+    "entry_word": "enter",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qMA9lGPyeDg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/move-into"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.846344+00:00Z"
+  }
+}

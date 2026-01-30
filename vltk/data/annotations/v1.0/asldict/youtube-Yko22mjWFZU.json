@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Yko22mjWFZU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Yko22mjWFZU.mp4",
+  "glosses": [
+    "pullet"
+  ],
+  "metadata": {
+    "word": "pullet",
+    "entry_word": "frier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Yko22mjWFZU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pullet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.148588+00:00Z"
+  }
+}

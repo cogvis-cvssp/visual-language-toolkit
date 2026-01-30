@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cRhaqTxGCLw_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cRhaqTxGCLw-5-rgb_front.mp4",
+  "duration_sec": 71.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.98,
+      "end": 71.06,
+      "label": "Even with a full length mirror if you take a magic marker and draw a circle around it you'll get the effect of a target, but this gives you that much more.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Even with a full length mirror if you take a magic marker and draw a circle around it you'll get the effect of a target, but this gives you that much more.",
+  "metadata": {
+    "video_id": "cRhaqTxGCLw",
+    "sentence_id": "cRhaqTxGCLw_6",
+    "video_name": "cRhaqTxGCLw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.026033+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-6YYqn8lplg_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-6YYqn8lplg-5-rgb_front.mp4",
+  "duration_sec": 103.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.79,
+      "end": 103.92,
+      "label": "Then you're going to designate which side is going to go first.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then you're going to designate which side is going to go first.",
+  "metadata": {
+    "video_id": "-6YYqn8lplg",
+    "sentence_id": "-6YYqn8lplg_11",
+    "video_name": "-6YYqn8lplg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.095492+00:00Z"
+  }
+}

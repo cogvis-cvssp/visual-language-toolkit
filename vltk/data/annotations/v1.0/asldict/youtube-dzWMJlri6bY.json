@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-dzWMJlri6bY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dzWMJlri6bY.mp4",
+  "glosses": [
+    "ferromagnetism"
+  ],
+  "metadata": {
+    "word": "ferromagnetism",
+    "entry_word": "ferromagnetism",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/dzWMJlri6bY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ferromagnetism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.998435+00:00Z"
+  }
+}

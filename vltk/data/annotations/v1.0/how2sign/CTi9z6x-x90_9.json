@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CTi9z6x-x90_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CTi9z6x-x90-3-rgb_front.mp4",
+  "duration_sec": 72.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.87,
+      "end": 72.53,
+      "label": "So cutting the track back and forth gives you a lot of mobility in the field.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So cutting the track back and forth gives you a lot of mobility in the field.",
+  "metadata": {
+    "video_id": "CTi9z6x-x90",
+    "sentence_id": "CTi9z6x-x90_9",
+    "video_name": "CTi9z6x-x90-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.510495+00:00Z"
+  }
+}

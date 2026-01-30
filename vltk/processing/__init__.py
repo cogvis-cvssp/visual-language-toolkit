@@ -2,18 +2,26 @@
 Pose processing and normalization utilities.
 """
 
+from vltk.processing.features import (
+    compute_angle_features,
+    compute_body_angles,
+    compute_hamer_features,
+    compute_hand_angles,
+    load_features_from_h5,
+    save_features,
+)
 from vltk.processing.normalization import (
-    normalize_poses,
-    shoulder_center,
-    hip_center,
-    face_center,
-    wrist_center,
-    scale_to_unit_torso,
-    scale_to_unit_shoulders,
-    scale_to_unit_palm,
     align_facing_direction,
-    compute_velocity,
     compute_acceleration,
+    compute_velocity,
+    face_center,
+    hip_center,
+    normalize_poses,
+    scale_to_unit_palm,
+    scale_to_unit_shoulders,
+    scale_to_unit_torso,
+    shoulder_center,
+    wrist_center,
 )
 
 __all__ = [
@@ -28,4 +36,11 @@ __all__ = [
     "align_facing_direction",
     "compute_velocity",
     "compute_acceleration",
+    # Feature computation
+    "compute_angle_features",
+    "compute_hamer_features",
+    "compute_body_angles",
+    "compute_hand_angles",
+    "load_features_from_h5",
+    "save_features",
 ]

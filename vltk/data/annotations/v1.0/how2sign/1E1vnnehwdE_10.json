@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1E1vnnehwdE_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1E1vnnehwdE-5-rgb_front.mp4",
+  "duration_sec": 102.79,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.35,
+      "end": 102.79,
+      "label": "You can continue to do this around your head and this will give you a great volume and body without having to use a brush and a blow dryer at the same time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can continue to do this around your head and this will give you a great volume and body without having to use a brush and a blow dryer at the same time.",
+  "metadata": {
+    "video_id": "1E1vnnehwdE",
+    "sentence_id": "1E1vnnehwdE_10",
+    "video_name": "1E1vnnehwdE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.753436+00:00Z"
+  }
+}

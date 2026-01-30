@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "48QmLVn7fqQ_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/48QmLVn7fqQ-8-rgb_front.mp4",
+  "duration_sec": 120.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 118.89,
+      "end": 120.49,
+      "label": "Draw some slippers on our girl.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Draw some slippers on our girl.",
+  "metadata": {
+    "video_id": "48QmLVn7fqQ",
+    "sentence_id": "48QmLVn7fqQ_21",
+    "video_name": "48QmLVn7fqQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.901380+00:00Z"
+  }
+}

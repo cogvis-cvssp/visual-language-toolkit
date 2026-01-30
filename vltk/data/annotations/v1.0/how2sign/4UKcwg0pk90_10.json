@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4UKcwg0pk90_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4UKcwg0pk90-3-rgb_front.mp4",
+  "duration_sec": 107.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 105.36,
+      "end": 107.4,
+      "label": "It will dry out a lot faster.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It will dry out a lot faster.",
+  "metadata": {
+    "video_id": "4UKcwg0pk90",
+    "sentence_id": "4UKcwg0pk90_10",
+    "video_name": "4UKcwg0pk90-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.993915+00:00Z"
+  }
+}

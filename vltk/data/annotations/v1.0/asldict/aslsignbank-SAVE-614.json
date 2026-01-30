@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-SAVE-614",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SAVE-614.mp4",
+  "glosses": [
+    "file away"
+  ],
+  "metadata": {
+    "word": "file away",
+    "entry_word": "archive",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/SAVE-614.mp4",
+    "word_page_link": "https://www.signasl.org/sign/file-away"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.067186+00:00Z"
+  }
+}

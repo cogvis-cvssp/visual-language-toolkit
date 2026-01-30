@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23FtuKT8mUw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23FtuKT8mUw-5-rgb_front.mp4",
+  "duration_sec": 57.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.1,
+      "end": 57.94,
+      "label": "I might not normally have everything that I use for circuit bending on the table at one time and I've just kind of done that here because we're making these videos, but you do want a space that kind of a nice space you can clear and put your project in front of you, a place where your soldering iron is handy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I might not normally have everything that I use for circuit bending on the table at one time and I've just kind of done that here because we're making these videos, but you do want a space that kind of a nice space you can clear and put your project in front of you, a place where your soldering iron is handy.",
+  "metadata": {
+    "video_id": "23FtuKT8mUw",
+    "sentence_id": "23FtuKT8mUw_4",
+    "video_name": "23FtuKT8mUw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.213818+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-eLT0HCkMXhQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eLT0HCkMXhQ.mp4",
+  "glosses": [
+    "inhalant"
+  ],
+  "metadata": {
+    "word": "inhalant",
+    "entry_word": "inhalant",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/eLT0HCkMXhQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/inhalant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.804180+00:00Z"
+  }
+}

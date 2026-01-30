@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392402881.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392402881.sd.mp4?s=6425bfe3d19e978ff03f7ef0209ffcf4e44a4bd9&profile_id=164",
+  "glosses": [
+    "peeling skin"
+  ],
+  "metadata": {
+    "word": "peeling skin",
+    "entry_word": "Peeling Skin",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392402881.sd.mp4?s=6425bfe3d19e978ff03f7ef0209ffcf4e44a4bd9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/peeling-skin"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.164514+00:00Z"
+  }
+}

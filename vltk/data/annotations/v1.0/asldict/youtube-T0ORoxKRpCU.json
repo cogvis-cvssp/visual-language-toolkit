@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-T0ORoxKRpCU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/T0ORoxKRpCU.mp4",
+  "glosses": [
+    "wait on"
+  ],
+  "metadata": {
+    "word": "wait on",
+    "entry_word": "serve God",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/T0ORoxKRpCU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wait-on"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.872536+00:00Z"
+  }
+}

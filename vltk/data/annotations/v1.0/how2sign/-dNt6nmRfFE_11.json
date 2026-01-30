@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-dNt6nmRfFE_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-dNt6nmRfFE-5-rgb_front.mp4",
+  "duration_sec": 64.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.36,
+      "end": 64.88,
+      "label": "And again, ideally, your hand and your gaze is up at your hand.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And again, ideally, your hand and your gaze is up at your hand.",
+  "metadata": {
+    "video_id": "-dNt6nmRfFE",
+    "sentence_id": "-dNt6nmRfFE_11",
+    "video_name": "-dNt6nmRfFE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.373287+00:00Z"
+  }
+}

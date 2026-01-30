@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aLhtVMR3SNw_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aLhtVMR3SNw-5-rgb_front.mp4",
+  "duration_sec": 30.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.12,
+      "end": 30.55,
+      "label": "When you're doing a crossover dribble, we're going to talk about the advanced techniques of doing a crossover dribble a little bit later, but when you're doing a crossover dribble drill, it's really basic.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When you're doing a crossover dribble, we're going to talk about the advanced techniques of doing a crossover dribble a little bit later, but when you're doing a crossover dribble drill, it's really basic.",
+  "metadata": {
+    "video_id": "aLhtVMR3SNw",
+    "sentence_id": "aLhtVMR3SNw_1",
+    "video_name": "aLhtVMR3SNw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.471371+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "d-wjMWfpeZc_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/d-wjMWfpeZc-5-rgb_front.mp4",
+  "duration_sec": 112.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.33,
+      "end": 112.26,
+      "label": "We've done the sides, we've done the middle and we've done the top and Matt likes his little spiky.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We've done the sides, we've done the middle and we've done the top and Matt likes his little spiky.",
+  "metadata": {
+    "video_id": "d-wjMWfpeZc",
+    "sentence_id": "d-wjMWfpeZc_16",
+    "video_name": "d-wjMWfpeZc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.163099+00:00Z"
+  }
+}

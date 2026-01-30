@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a7BqyLnTfqo_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a7BqyLnTfqo-5-rgb_front.mp4",
+  "duration_sec": 81.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.21,
+      "end": 81.49,
+      "label": "The secret to this project is when you are drawing on the snowman you need to make some little tabs on his arms like this and those little tabs are what you are going to glue to the card stock and that is going to be holding him down to the card stock.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The secret to this project is when you are drawing on the snowman you need to make some little tabs on his arms like this and those little tabs are what you are going to glue to the card stock and that is going to be holding him down to the card stock.",
+  "metadata": {
+    "video_id": "a7BqyLnTfqo",
+    "sentence_id": "a7BqyLnTfqo_10",
+    "video_name": "a7BqyLnTfqo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.398479+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2APJjPVI2B4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2APJjPVI2B4.mp4",
+  "glosses": [
+    "perimeter"
+  ],
+  "metadata": {
+    "word": "perimeter",
+    "entry_word": "circumference",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2APJjPVI2B4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/perimeter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.230813+00:00Z"
+  }
+}

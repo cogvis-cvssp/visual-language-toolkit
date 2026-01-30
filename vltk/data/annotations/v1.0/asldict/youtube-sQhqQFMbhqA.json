@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sQhqQFMbhqA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sQhqQFMbhqA.mp4",
+  "glosses": [
+    "nymph"
+  ],
+  "metadata": {
+    "word": "nymph",
+    "entry_word": "nymph",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sQhqQFMbhqA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nymph"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.514159+00:00Z"
+  }
+}

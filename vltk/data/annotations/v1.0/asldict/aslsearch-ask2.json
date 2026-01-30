@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-ask2",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ask2.mp4",
+  "glosses": [
+    "inquire"
+  ],
+  "metadata": {
+    "word": "inquire",
+    "entry_word": "ask you",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/ask2.mp4",
+    "word_page_link": "https://www.signasl.org/sign/inquire"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.841254+00:00Z"
+  }
+}

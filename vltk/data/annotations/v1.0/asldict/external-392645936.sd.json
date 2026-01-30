@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392645936.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392645936.sd.mp4?s=fe429716867c29ad892b2d9168fb3696e3fc2934&profile_id=164",
+  "glosses": [
+    "bread maker"
+  ],
+  "metadata": {
+    "word": "bread maker",
+    "entry_word": "Baker",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392645936.sd.mp4?s=fe429716867c29ad892b2d9168fb3696e3fc2934&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/bread-maker"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.489403+00:00Z"
+  }
+}

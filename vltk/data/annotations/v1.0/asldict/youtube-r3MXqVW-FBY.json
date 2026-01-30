@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-r3MXqVW-FBY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/r3MXqVW-FBY.mp4",
+  "glosses": [
+    "little"
+  ],
+  "metadata": {
+    "word": "little",
+    "entry_word": "brief",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/r3MXqVW-FBY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/little"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.815204+00:00Z"
+  }
+}

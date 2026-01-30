@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23LLbhn_Mjg_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23LLbhn_Mjg-5-rgb_front.mp4",
+  "duration_sec": 105.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 94.07,
+      "end": 105.34,
+      "label": "So the third thing that I did was to unload my kitchen.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So the third thing that I did was to unload my kitchen.",
+  "metadata": {
+    "video_id": "23LLbhn_Mjg",
+    "sentence_id": "23LLbhn_Mjg_15",
+    "video_name": "23LLbhn_Mjg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.224294+00:00Z"
+  }
+}

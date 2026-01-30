@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-PUT-IN-219",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PUT-IN-219.mp4",
+  "glosses": [
+    "plant"
+  ],
+  "metadata": {
+    "word": "plant",
+    "entry_word": "implant",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/PUT-IN-219.mp4",
+    "word_page_link": "https://www.signasl.org/sign/plant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.499772+00:00Z"
+  }
+}

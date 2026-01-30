@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1_gd9m2tKvQ_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1_gd9m2tKvQ-8-rgb_front.mp4",
+  "duration_sec": 26.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.46,
+      "end": 26.67,
+      "label": "These cross sections use about sixteen feet of string.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These cross sections use about sixteen feet of string.",
+  "metadata": {
+    "video_id": "1_gd9m2tKvQ",
+    "sentence_id": "1_gd9m2tKvQ_5",
+    "video_name": "1_gd9m2tKvQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.394111+00:00Z"
+  }
+}

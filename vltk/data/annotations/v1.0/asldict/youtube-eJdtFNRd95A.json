@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-eJdtFNRd95A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eJdtFNRd95A.mp4",
+  "glosses": [
+    "bubblierperterlivelierbubbliestpertestliveliest"
+  ],
+  "metadata": {
+    "word": "bubblierperterlivelierbubbliestpertestliveliest",
+    "entry_word": "bubblier,perter,livelier,bubbliest,pertest,liveliest",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/eJdtFNRd95A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bubblierperterlivelierbubbliestpertestliveliest"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.680598+00:00Z"
+  }
+}

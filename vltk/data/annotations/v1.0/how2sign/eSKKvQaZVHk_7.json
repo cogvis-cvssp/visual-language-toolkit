@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eSKKvQaZVHk_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eSKKvQaZVHk-5-rgb_front.mp4",
+  "duration_sec": 106.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.69,
+      "end": 106.75,
+      "label": "So the floor jacks are now properly positioned under the frame members and the weight is being held by the jack stands but I also like to leave the floor jack in place also so that if something goes wrong I will not be crushed by the vehicle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So the floor jacks are now properly positioned under the frame members and the weight is being held by the jack stands but I also like to leave the floor jack in place also so that if something goes wrong I will not be crushed by the vehicle.",
+  "metadata": {
+    "video_id": "eSKKvQaZVHk",
+    "sentence_id": "eSKKvQaZVHk_7",
+    "video_name": "eSKKvQaZVHk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.445100+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5TIHwgy4F1s_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5TIHwgy4F1s-3-rgb_front.mp4",
+  "duration_sec": 13.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.42,
+      "end": 13.62,
+      "label": "Now to play Robot, you're going to have your team partner up into pairs of two.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now to play Robot, you're going to have your team partner up into pairs of two.",
+  "metadata": {
+    "video_id": "5TIHwgy4F1s",
+    "sentence_id": "5TIHwgy4F1s_2",
+    "video_name": "5TIHwgy4F1s-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.088364+00:00Z"
+  }
+}

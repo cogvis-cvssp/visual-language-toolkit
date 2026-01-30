@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-cmG4MzqyjE_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-cmG4MzqyjE-5-rgb_front.mp4",
+  "duration_sec": 98.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 91.22,
+      "end": 98.76,
+      "label": "I want you to know the more often you do this, if you do it once a day, you'll get great results.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I want you to know the more often you do this, if you do it once a day, you'll get great results.",
+  "metadata": {
+    "video_id": "-cmG4MzqyjE",
+    "sentence_id": "-cmG4MzqyjE_16",
+    "video_name": "-cmG4MzqyjE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.357170+00:00Z"
+  }
+}

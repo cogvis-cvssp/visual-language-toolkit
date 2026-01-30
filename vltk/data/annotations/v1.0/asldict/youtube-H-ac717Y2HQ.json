@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-H-ac717Y2HQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/H-ac717Y2HQ.mp4",
+  "glosses": [
+    "unrepeatable"
+  ],
+  "metadata": {
+    "word": "unrepeatable",
+    "entry_word": "unrepeatable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/H-ac717Y2HQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unrepeatable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.493671+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391911846.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391911846.sd.mp4?s=fdfe679ebd6a6e85219a703fa0a05ed4aebcf23d&profile_id=164",
+  "glosses": [
+    "credits course"
+  ],
+  "metadata": {
+    "word": "credits course",
+    "entry_word": "Credits (Course)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391911846.sd.mp4?s=fdfe679ebd6a6e85219a703fa0a05ed4aebcf23d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/credits-course"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.532761+00:00Z"
+  }
+}

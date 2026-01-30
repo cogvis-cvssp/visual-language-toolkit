@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392758232.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392758232.sd.mp4?s=fec2c4caef5d7cc5dff16751da37dbf3170a2269&profile_id=164",
+  "glosses": [
+    "we are out of gas"
+  ],
+  "metadata": {
+    "word": "we are out of gas",
+    "entry_word": "We Are Out Of Gas",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392758232.sd.mp4?s=fec2c4caef5d7cc5dff16751da37dbf3170a2269&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/we-are-out-of-gas"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.982912+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391190397.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391190397.sd.mp4?s=42980e18d49dadd06e98d6e327c8374516e7f5d7&profile_id=164",
+  "glosses": [
+    "baird"
+  ],
+  "metadata": {
+    "word": "baird",
+    "entry_word": "Baird",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391190397.sd.mp4?s=42980e18d49dadd06e98d6e327c8374516e7f5d7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/baird"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.518126+00:00Z"
+  }
+}

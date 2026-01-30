@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e9UWZ3kkA7Y_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e9UWZ3kkA7Y-8-rgb_front.mp4",
+  "duration_sec": 81.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.02,
+      "end": 81.41,
+      "label": "This is essentially called an elliptical or circular cast.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is essentially called an elliptical or circular cast.",
+  "metadata": {
+    "video_id": "e9UWZ3kkA7Y",
+    "sentence_id": "e9UWZ3kkA7Y_12",
+    "video_name": "e9UWZ3kkA7Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.347163+00:00Z"
+  }
+}

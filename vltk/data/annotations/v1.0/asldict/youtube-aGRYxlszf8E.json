@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-aGRYxlszf8E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aGRYxlszf8E.mp4",
+  "glosses": [
+    "crooked"
+  ],
+  "metadata": {
+    "word": "crooked",
+    "entry_word": "crooked",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/aGRYxlszf8E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/crooked"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.575588+00:00Z"
+  }
+}

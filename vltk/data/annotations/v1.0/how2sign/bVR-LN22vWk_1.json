@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bVR-LN22vWk_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bVR-LN22vWk-8-rgb_front.mp4",
+  "duration_sec": 11.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.23,
+      "end": 11.51,
+      "label": "And I'm talking about things that can make the process of moving into a new space or apartment easy and efficient.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And I'm talking about things that can make the process of moving into a new space or apartment easy and efficient.",
+  "metadata": {
+    "video_id": "bVR-LN22vWk",
+    "sentence_id": "bVR-LN22vWk_1",
+    "video_name": "bVR-LN22vWk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.748068+00:00Z"
+  }
+}

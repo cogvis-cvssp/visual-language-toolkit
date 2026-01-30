@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "caSH1HZRhZA_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/caSH1HZRhZA-5-rgb_front.mp4",
+  "duration_sec": 113.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.68,
+      "end": 113.5,
+      "label": "Now once we've done that, we should be able to take it and do one more, just like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now once we've done that, we should be able to take it and do one more, just like that.",
+  "metadata": {
+    "video_id": "caSH1HZRhZA",
+    "sentence_id": "caSH1HZRhZA_12",
+    "video_name": "caSH1HZRhZA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.064472+00:00Z"
+  }
+}

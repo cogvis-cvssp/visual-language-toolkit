@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392143958.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392143958.sd.mp4?s=89dbd3d7422ee9b4da33844f09117f2a85edcb97&profile_id=164",
+  "glosses": [
+    "giraffe"
+  ],
+  "metadata": {
+    "word": "giraffe",
+    "entry_word": "Giraffe",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392143958.sd.mp4?s=89dbd3d7422ee9b4da33844f09117f2a85edcb97&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/giraffe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.021293+00:00Z"
+  }
+}

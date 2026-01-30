@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-k",
+  "dataset": "asldict",
+  "video_relative_path": "videos/k.mp4",
+  "glosses": [
+    "K"
+  ],
+  "metadata": {
+    "word": "K",
+    "entry_word": "k",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/k.mp4",
+    "word_page_link": "https://www.signasl.org/sign/k"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.277137+00:00Z"
+  }
+}

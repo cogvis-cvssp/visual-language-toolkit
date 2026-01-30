@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FoiJ4mTiW18_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FoiJ4mTiW18-9-rgb_front.mp4",
+  "duration_sec": 94.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.55,
+      "end": 94.29,
+      "label": "Take all the screws off the hinge on the door side and remove that hinge altogether.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Take all the screws off the hinge on the door side and remove that hinge altogether.",
+  "metadata": {
+    "video_id": "FoiJ4mTiW18",
+    "sentence_id": "FoiJ4mTiW18_7",
+    "video_name": "FoiJ4mTiW18-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.307313+00:00Z"
+  }
+}

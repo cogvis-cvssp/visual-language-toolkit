@@ -38,6 +38,8 @@ import {
   Layers,
   WifiOff,
   ServerOff,
+  Users,
+  Hand,
   type LucideIcon,
 } from 'lucide-react'
 import { useAppStore } from '@/stores/appStore'
@@ -115,8 +117,13 @@ const navSections: NavSection[] = [
       { to: '/analysis/concordance', icon: FileSearch, label: 'Concordance' },
       { to: '/analysis/ngrams', icon: Hash, label: 'N-grams' },
       { to: '/analysis/cooccurrence', icon: Link2, label: 'Collocations' },
+      { to: '/analysis/embeddings', icon: Activity, label: 'Embeddings' },
       { to: '/analysis/durations', icon: Clock, label: 'Durations' },
       { to: '/analysis/minimal-pairs', icon: GitCompare, label: 'Minimal Pairs' },
+      { to: '/analysis/cross-dataset', icon: Layers, label: 'Cross-Dataset' },
+      { to: '/analysis/reliability', icon: Users, label: 'Reliability' },
+      { to: '/analysis/non-manual', icon: Eye, label: 'Non-Manual' },
+      { to: '/analysis/phonology', icon: Hand, label: 'Phonology' },
     ],
   },
   {
@@ -147,9 +154,14 @@ const pathLabels: Record<string, string> = {
   'concordance': 'Concordance',
   'ngrams': 'N-grams',
   'cooccurrence': 'Collocations',
+  'embeddings': 'Embeddings',
   'quality': 'Quality',
   'durations': 'Durations',
   'minimal-pairs': 'Minimal Pairs',
+  'cross-dataset': 'Cross-Dataset',
+  'reliability': 'Reliability',
+  'non-manual': 'Non-Manual',
+  'phonology': 'Phonology',
   'search': 'Search',
   'similarity': 'Similarity',
   'settings': 'Settings',
@@ -163,9 +175,10 @@ function ApiStatusIndicator() {
   const { data: health, isLoading, isError } = useQuery({
     queryKey: ['api-health-layout'],
     queryFn: api.healthCheck,
-    refetchInterval: 30000, // Check every 30 seconds
-    staleTime: 25000,
-    retry: 1,
+    refetchInterval: 60000, // Check every 60 seconds (reduced from 30s)
+    staleTime: 55000,
+    retry: 2,
+    refetchOnWindowFocus: false, // Don't refetch when window regains focus
   })
 
   const isHealthy = !isError && health?.status === 'healthy'

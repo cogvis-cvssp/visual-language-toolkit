@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-iza53Z-Ak-U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/iza53Z-Ak-U.mp4",
+  "glosses": [
+    "tell apart"
+  ],
+  "metadata": {
+    "word": "tell apart",
+    "entry_word": "distinguish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/iza53Z-Ak-U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tell-apart"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.335314+00:00Z"
+  }
+}

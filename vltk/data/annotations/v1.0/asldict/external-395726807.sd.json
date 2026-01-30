@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395726807.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395726807.sd.mp4?s=cd9cb2bf636784795af97f2a92eb2a949bd1a981&profile_id=164",
+  "glosses": [
+    "caregiver"
+  ],
+  "metadata": {
+    "word": "caregiver",
+    "entry_word": "Caregiver",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395726807.sd.mp4?s=cd9cb2bf636784795af97f2a92eb2a949bd1a981&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/caregiver"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.082948+00:00Z"
+  }
+}

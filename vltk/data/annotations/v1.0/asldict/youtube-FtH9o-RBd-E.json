@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FtH9o-RBd-E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FtH9o-RBd-E.mp4",
+  "glosses": [
+    "smiley"
+  ],
+  "metadata": {
+    "word": "smiley",
+    "entry_word": "smiley",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FtH9o-RBd-E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/smiley"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.059630+00:00Z"
+  }
+}

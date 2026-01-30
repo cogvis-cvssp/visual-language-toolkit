@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "d_cJXrKUy7M_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/d_cJXrKUy7M-5-rgb_front.mp4",
+  "duration_sec": 91.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.48,
+      "end": 91.9,
+      "label": "If that is the case, the first thing you want to do at the beginning of the meeting, at the beginning of the lunch or dinner, is let people know that you have had to leave, you have to leave your cell phone on, that you are expecting an emergency phone call.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If that is the case, the first thing you want to do at the beginning of the meeting, at the beginning of the lunch or dinner, is let people know that you have had to leave, you have to leave your cell phone on, that you are expecting an emergency phone call.",
+  "metadata": {
+    "video_id": "d_cJXrKUy7M",
+    "sentence_id": "d_cJXrKUy7M_7",
+    "video_name": "d_cJXrKUy7M-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.231426+00:00Z"
+  }
+}

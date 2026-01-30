@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391173383.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391173383.sd.mp4?s=00d3659bd86759911fa99c13b627d028b80ac251&profile_id=164",
+  "glosses": [
+    "unfearing"
+  ],
+  "metadata": {
+    "word": "unfearing",
+    "entry_word": "Audacious",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391173383.sd.mp4?s=00d3659bd86759911fa99c13b627d028b80ac251&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/unfearing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.358567+00:00Z"
+  }
+}

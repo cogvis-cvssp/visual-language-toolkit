@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1OzBoBBc4bw_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1OzBoBBc4bw-8-rgb_front.mp4",
+  "duration_sec": 44.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.63,
+      "end": 44.16,
+      "label": "If you're needing something in a larger SUV type, don't go look at a Honda, 'cause they don't offer a large SUV.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're needing something in a larger SUV type, don't go look at a Honda, 'cause they don't offer a large SUV.",
+  "metadata": {
+    "video_id": "1OzBoBBc4bw",
+    "sentence_id": "1OzBoBBc4bw_7",
+    "video_name": "1OzBoBBc4bw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.986540+00:00Z"
+  }
+}

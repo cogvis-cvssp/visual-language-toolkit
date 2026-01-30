@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-symbol%20(initialized)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/symbol%20(initialized).mp4",
+  "glosses": [
+    "symbol initialized"
+  ],
+  "metadata": {
+    "word": "symbol initialized",
+    "entry_word": "symbol (initialized)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/symbol%20(initialized).mp4",
+    "word_page_link": "https://www.signasl.org/sign/symbol-initialized"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.136265+00:00Z"
+  }
+}

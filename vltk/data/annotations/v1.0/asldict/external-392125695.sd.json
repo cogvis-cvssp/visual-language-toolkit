@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392125695.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392125695.sd.mp4?s=4e36114f8263d02e1d0e2e91614543be101879ac&profile_id=164",
+  "glosses": [
+    "fiasco"
+  ],
+  "metadata": {
+    "word": "fiasco",
+    "entry_word": "Fiasco",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392125695.sd.mp4?s=4e36114f8263d02e1d0e2e91614543be101879ac&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/fiasco"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.018314+00:00Z"
+  }
+}

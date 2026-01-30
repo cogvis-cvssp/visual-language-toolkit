@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391152762.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391152762.sd.mp4?s=da036db0ef4a24ca9b9282dfb2f83bfb0a78202f&profile_id=164",
+  "glosses": [
+    "said"
+  ],
+  "metadata": {
+    "word": "said",
+    "entry_word": "Aforementioned",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391152762.sd.mp4?s=da036db0ef4a24ca9b9282dfb2f83bfb0a78202f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/said"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.214704+00:00Z"
+  }
+}

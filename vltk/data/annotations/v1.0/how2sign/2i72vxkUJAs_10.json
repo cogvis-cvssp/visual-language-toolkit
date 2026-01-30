@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2i72vxkUJAs_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2i72vxkUJAs-5-rgb_front.mp4",
+  "duration_sec": 55.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.58,
+      "end": 55.95,
+      "label": "A large pin brush isn't a problem, but this might be a large brush if we're working on a havanais or a yorkie.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A large pin brush isn't a problem, but this might be a large brush if we're working on a havanais or a yorkie.",
+  "metadata": {
+    "video_id": "2i72vxkUJAs",
+    "sentence_id": "2i72vxkUJAs_10",
+    "video_name": "2i72vxkUJAs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.440914+00:00Z"
+  }
+}

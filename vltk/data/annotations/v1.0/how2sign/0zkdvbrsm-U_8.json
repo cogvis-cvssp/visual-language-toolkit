@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0zkdvbrsm-U_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0zkdvbrsm-U-5-rgb_front.mp4",
+  "duration_sec": 112.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 94.27,
+      "end": 112.58,
+      "label": "Well, if you look in the back at the movement or if we look in my, the movement on the stand we saw before, you can actually see the main spring that expands as it's running and gets small and gets nice and tight and small when you've wound it up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Well, if you look in the back at the movement or if we look in my, the movement on the stand we saw before, you can actually see the main spring that expands as it's running and gets small and gets nice and tight and small when you've wound it up.",
+  "metadata": {
+    "video_id": "0zkdvbrsm-U",
+    "sentence_id": "0zkdvbrsm-U_8",
+    "video_name": "0zkdvbrsm-U-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.264132+00:00Z"
+  }
+}

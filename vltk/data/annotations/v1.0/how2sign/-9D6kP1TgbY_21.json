@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-9D6kP1TgbY_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-9D6kP1TgbY-8-rgb_front.mp4",
+  "duration_sec": 87.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.58,
+      "end": 87.12,
+      "label": "What this does is it takes away the excess powder, blends everything in, and also you shape your brow at that point to your desired shape.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What this does is it takes away the excess powder, blends everything in, and also you shape your brow at that point to your desired shape.",
+  "metadata": {
+    "video_id": "-9D6kP1TgbY",
+    "sentence_id": "-9D6kP1TgbY_21",
+    "video_name": "-9D6kP1TgbY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.149876+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1dFd3NYkINQ_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1dFd3NYkINQ-8-rgb_front.mp4",
+  "duration_sec": 55.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.69,
+      "end": 55.56,
+      "label": "I put it in, I put the cone in like this into the cone, cone holder and this little switch goes back and forth.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I put it in, I put the cone in like this into the cone, cone holder and this little switch goes back and forth.",
+  "metadata": {
+    "video_id": "1dFd3NYkINQ",
+    "sentence_id": "1dFd3NYkINQ_5",
+    "video_name": "1dFd3NYkINQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.531977+00:00Z"
+  }
+}

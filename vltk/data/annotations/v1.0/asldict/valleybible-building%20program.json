@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-building%20program",
+  "dataset": "asldict",
+  "video_relative_path": "videos/building%20program.mp4",
+  "glosses": [
+    "building program"
+  ],
+  "metadata": {
+    "word": "building program",
+    "entry_word": "building program",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/building%20program.mp4",
+    "word_page_link": "https://www.signasl.org/sign/building-program"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.706991+00:00Z"
+  }
+}

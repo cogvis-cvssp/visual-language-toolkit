@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-SxaBeZc5zTU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SxaBeZc5zTU.mp4",
+  "glosses": [
+    "acclimatize"
+  ],
+  "metadata": {
+    "word": "acclimatize",
+    "entry_word": "acclimate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/SxaBeZc5zTU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/acclimatize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.198394+00:00Z"
+  }
+}

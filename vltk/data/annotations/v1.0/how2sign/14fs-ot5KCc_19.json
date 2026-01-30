@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14fs-ot5KCc_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14fs-ot5KCc-8-rgb_front.mp4",
+  "duration_sec": 129.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 124.26,
+      "end": 129.39,
+      "label": "You really need to pull yourself all the way to the tippy top before you go into the tuck position.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You really need to pull yourself all the way to the tippy top before you go into the tuck position.",
+  "metadata": {
+    "video_id": "14fs-ot5KCc",
+    "sentence_id": "14fs-ot5KCc_19",
+    "video_name": "14fs-ot5KCc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.461224+00:00Z"
+  }
+}

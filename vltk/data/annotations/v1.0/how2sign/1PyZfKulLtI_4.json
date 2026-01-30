@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1PyZfKulLtI_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1PyZfKulLtI-8-rgb_front.mp4",
+  "duration_sec": 33.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.14,
+      "end": 33.18,
+      "label": "This insures that the germination will happen and we will have a successful crop of fresh parsley for the table.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This insures that the germination will happen and we will have a successful crop of fresh parsley for the table.",
+  "metadata": {
+    "video_id": "1PyZfKulLtI",
+    "sentence_id": "1PyZfKulLtI_4",
+    "video_name": "1PyZfKulLtI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.026036+00:00Z"
+  }
+}

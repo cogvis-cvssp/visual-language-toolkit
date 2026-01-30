@@ -1,0 +1,5933 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5975971110288619531",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5975971110288619531.mp4",
+  "duration_sec": 3408.491,
+  "segments": [
+    {
+      "start": 42.039,
+      "end": 45.789,
+      "label": "'From the hills of Preseli to the secretive valley of Gwaun,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 45.829,
+      "end": 49.119,
+      "label": "'this is a truly rural place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 49.119,
+      "end": 52.449,
+      "label": "'A hidden gem in a remote part of north Pembrokeshire.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 58.119,
+      "end": 61.589,
+      "label": "Man and beast have been roaming across these wild",
+      "tier": "subtitle"
+    },
+    {
+      "start": 61.589,
+      "end": 63.979,
+      "label": "and mysterious hills for centuries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 63.979,
+      "end": 66.229,
+      "label": "There's evidence of them all around,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 66.229,
+      "end": 68.859,
+      "label": "from these burial mounds to hill forts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 68.859,
+      "end": 73.029,
+      "label": "Why did our prehistoric ancestors choose to make this place home?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 73.029,
+      "end": 74.899,
+      "label": "I'll be finding out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.359,
+      "end": 78.699,
+      "label": "'Below the Preseli Hills, an ancient forest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 78.699,
+      "end": 81.609,
+      "label": "'has been given a new lease of life.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 81.609,
+      "end": 85.219,
+      "label": "For many years it's been overgrown and unloved",
+      "tier": "subtitle"
+    },
+    {
+      "start": 85.219,
+      "end": 88.549,
+      "label": "but now it's being carefully managed and thinned out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.549,
+      "end": 92.339,
+      "label": "a new generation of broad leaved trees are being planted here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.339,
+      "end": 94.169,
+      "label": "Nothing goes to waste.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.169,
+      "end": 99.189,
+      "label": "All the timber that's felled is turned into picnic benches, tables,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 99.189,
+      "end": 101.159,
+      "label": "even woodland signs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 101.159,
+      "end": 104.579,
+      "label": "So I'd better get my woodworking skills brushed up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.579,
+      "end": 107.719,
+      "label": "'Tom's in the uplands of Cumbria.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 107.719,
+      "end": 112.269,
+      "label": "Is farming enhancing or damaging this landscape?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 112.269,
+      "end": 112.309,
+      "label": "Maybe our uplands would thrive",
+      "tier": "subtitle"
+    },
+    {
+      "start": 112.309,
+      "end": 116.769,
+      "label": "with fewer sheep and more wilderness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 116.769,
+      "end": 118.499,
+      "label": "I'll be investigating.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.499,
+      "end": 123.379,
+      "label": "'And Adam's got a problem with one of the farm's biggest characters.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.379,
+      "end": 127.219,
+      "label": "Eric the Highland bull here is one of my firm favourites",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.219,
+      "end": 129.699,
+      "label": "but, unfortunately, he's had some major problems,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 129.699,
+      "end": 132.419,
+      "label": "which isn't good news for his ladies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.419,
+      "end": 134.999,
+      "label": "and not good news for him, either.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 146.059,
+      "end": 148.969,
+      "label": "'The brooding Preseli Hills of Wales",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.969,
+      "end": 153.049,
+      "label": "'dominate a bleak and unforgiving landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 153.049,
+      "end": 156.379,
+      "label": "'Often shrouded in mist, these Hills are timeless,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.379,
+      "end": 157.829,
+      "label": "'forgotten,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 157.829,
+      "end": 160.409,
+      "label": "'dotted with relics of ancient civilisations.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.749,
+      "end": 168.099,
+      "label": "'The Preseli range lie in west Wales,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 168.099,
+      "end": 171.329,
+      "label": "'just inland from the spectacular Pembrokeshire coast.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 178.079,
+      "end": 180.569,
+      "label": "Despite its bleakness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 180.569,
+      "end": 184.789,
+      "label": "man has worked this land since prehistoric times.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 184.789,
+      "end": 188.159,
+      "label": "Their lives have been woven into this landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 192.939,
+      "end": 196.649,
+      "label": "'Burial chambers, stone circles, standing stones",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.649,
+      "end": 198.519,
+      "label": "'and Iron Age forts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 198.519,
+      "end": 203.579,
+      "label": "'Over 200 scheduled monuments are scattered across the hillside.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 207.659,
+      "end": 212.769,
+      "label": "And up here, on Foel Drygarn, it's one man's passion to preserve them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.209,
+      "end": 216.849,
+      "label": "'Pete Crane's an archaeologist",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.849,
+      "end": 220.229,
+      "label": "'working with the Pembrokeshire Coast National Park Authority.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 221.299,
+      "end": 224.159,
+      "label": "Hi, Pete, how are you doing? I'm fine, Ellie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 224.159,
+      "end": 226.839,
+      "label": "Wow, what are you doing among this enormous pile of stones?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 226.839,
+      "end": 230.019,
+      "label": "Well, this enormous pile of stones is one of the three burial mounds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 230.019,
+      "end": 232.039,
+      "label": "presumably from the Bronze Age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 232.039,
+      "end": 234.339,
+      "label": "What happens is visitors come up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.339,
+      "end": 236.959,
+      "label": "and actually make little holes in them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.959,
+      "end": 236.999,
+      "label": "but when somebody makes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.999,
+      "end": 240.569,
+      "label": "a small hole in this monument,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 240.569,
+      "end": 242.119,
+      "label": "possibly as a hide, in this case,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 242.119,
+      "end": 244.979,
+      "label": "then other people come along and do more of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.979,
+      "end": 247.699,
+      "label": "Although we can replace it, as we are doing here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 247.699,
+      "end": 250.879,
+      "label": "the actual archaeological integrity never grows back,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 250.879,
+      "end": 252.529,
+      "label": "it's permanently damaged.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.529,
+      "end": 254.869,
+      "label": "What are you doing, are you simply moving...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.869,
+      "end": 256.739,
+      "label": "Moving the stones back in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.739,
+      "end": 258.389,
+      "label": "We are refilling it as best we can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.389,
+      "end": 261.619,
+      "label": "So if we just roll some of the stones over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.619,
+      "end": 264.339,
+      "label": "On three... One, two, three!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 264.339,
+      "end": 266.349,
+      "label": "Yeah, good. Good, good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.349,
+      "end": 268.599,
+      "label": "This is where bodies were buried?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 268.599,
+      "end": 270.999,
+      "label": "Yeah, probably cremation at that stage,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.999,
+      "end": 273.859,
+      "label": "probably a central burial in each one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.859,
+      "end": 278.119,
+      "label": "The chieftain, or some high-ranking people in the Bronze Age,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 278.119,
+      "end": 280.839,
+      "label": "about 2400BC.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.839,
+      "end": 283.559,
+      "label": "People would have lived up here around this barrow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.559,
+      "end": 285.999,
+      "label": "There would have been settlements around it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.999,
+      "end": 287.819,
+      "label": "By the time the Iron Age is coming up here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 287.819,
+      "end": 290.499,
+      "label": "there's up to 200 huts up here. Wow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 290.499,
+      "end": 294.109,
+      "label": "Not necessarily all occupied, some of them could have been for storage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 294.109,
+      "end": 297.899,
+      "label": "We're dealing with 100 to maybe 400 people up here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 297.899,
+      "end": 301.189,
+      "label": "Think of the area that they would have actually been utilising",
+      "tier": "subtitle"
+    },
+    {
+      "start": 301.189,
+      "end": 303.389,
+      "label": "to feed themselves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.389,
+      "end": 306.149,
+      "label": "'These days the hills are pretty open",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.149,
+      "end": 308.969,
+      "label": "'but 6,000 years ago our prehistoric ancestors",
+      "tier": "subtitle"
+    },
+    {
+      "start": 308.969,
+      "end": 312.059,
+      "label": "'would have looked out over woodland.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 312.059,
+      "end": 313.469,
+      "label": "How would they have used it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 313.469,
+      "end": 316.229,
+      "label": "I think they've manipulated it for grassland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.229,
+      "end": 318.249,
+      "label": "so they can herd their animals out from here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 318.249,
+      "end": 320.359,
+      "label": "All the trees were taken out for fuel?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.359,
+      "end": 322.749,
+      "label": "Yeah, when you get 400 people living here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 322.749,
+      "end": 324.529,
+      "label": "the only thing they'll burn is fuel,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.529,
+      "end": 326.639,
+      "label": "what they are going to construct with is wood.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 326.639,
+      "end": 329.409,
+      "label": "They would need some sort of shelter in this? They would, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 330.719,
+      "end": 332.969,
+      "label": "'Helping Pete restore this burial chamber",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.969,
+      "end": 335.029,
+      "label": "'is park ranger, Richard Vaughan.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.249,
+      "end": 338.779,
+      "label": "You're just picking up all the stones from the edge?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 338.779,
+      "end": 341.449,
+      "label": "Not all of them, just the ones you can see have been thrown down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.449,
+      "end": 345.769,
+      "label": "'But Richard's real interest is in what grows on the rocks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.769,
+      "end": 349.469,
+      "label": "'lichens in all shapes and forms.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.469,
+      "end": 352.659,
+      "label": "So there's more than one type of lichen, aren't there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 352.659,
+      "end": 354.249,
+      "label": "There's a few colours on here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 354.249,
+      "end": 356.739,
+      "label": "There is an absolute wealth of different types.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 356.739,
+      "end": 359.169,
+      "label": "They look to be a partnership between a fungi",
+      "tier": "subtitle"
+    },
+    {
+      "start": 359.169,
+      "end": 362.129,
+      "label": "and an algae, very complex organism.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 362.129,
+      "end": 364.799,
+      "label": "Show me a couple of the lichens you get growing up here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 364.799,
+      "end": 367.139,
+      "label": "OK, can you see this one? Yeah, the white crusty one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 367.139,
+      "end": 369.209,
+      "label": "There's a couple of different types here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 369.209,
+      "end": 371.639,
+      "label": "but this is the crusty one, the Crustose.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 371.639,
+      "end": 374.029,
+      "label": "This literally will grow up to a millimetre a year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.029,
+      "end": 376.609,
+      "label": "You just look at that and you think how old is that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 376.609,
+      "end": 379.849,
+      "label": "Some of these lichens up here would have been many decades old?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 379.849,
+      "end": 382.139,
+      "label": "If not more, hundreds. Wow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.139,
+      "end": 384.489,
+      "label": "This is why we are doing the work we're doing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.489,
+      "end": 386.459,
+      "label": "to try and look after this site.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 386.459,
+      "end": 388.429,
+      "label": "Lovely, I'll leave you to it. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.429,
+      "end": 390.629,
+      "label": "Thanks, Richard, see you later. Bye-bye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 394.289,
+      "end": 397.429,
+      "label": "'It's easy to see why people would assume these are just piles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 397.429,
+      "end": 401.129,
+      "label": "'of rocks, but thanks to the work of people like Pete and Richard, these",
+      "tier": "subtitle"
+    },
+    {
+      "start": 401.129,
+      "end": 405.629,
+      "label": "'age-old sites remain an important feature of this ancient landscape.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.859,
+      "end": 411.109,
+      "label": "While I'm delving deeper into this valley,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 411.109,
+      "end": 414.119,
+      "label": "Tom is scaling the heights investigating the claim",
+      "tier": "subtitle"
+    },
+    {
+      "start": 414.119,
+      "end": 416.929,
+      "label": "that farming could be harming our hills.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 421.189,
+      "end": 425.079,
+      "label": "'Britain's uplands, sprawling areas with sparse populations",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.079,
+      "end": 428.459,
+      "label": "'that make up 40% of the UK's landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 430.329,
+      "end": 432.489,
+      "label": "'Although they may look pretty empty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 432.489,
+      "end": 434.979,
+      "label": "'they're incredibly important to all of us.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 437.089,
+      "end": 440.269,
+      "label": "70% of our drinking water comes from the hills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 440.269,
+      "end": 444.019,
+      "label": "and, properly managed, they act as a natural carbon store,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 444.019,
+      "end": 446.549,
+      "label": "a barrier to flooding the towns below",
+      "tier": "subtitle"
+    },
+    {
+      "start": 446.549,
+      "end": 450.119,
+      "label": "and a home to many species of plants and animals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 450.119,
+      "end": 454.289,
+      "label": "An increasing number of voices are saying all this is under threat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 454.289,
+      "end": 456.349,
+      "label": "and farming is largely to blame.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 459.209,
+      "end": 462.259,
+      "label": "'To find out more about these fears, I'm heading out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.259,
+      "end": 465.729,
+      "label": "'for a spot of bird watching with the RSPB's Pat Thompson.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 466.989,
+      "end": 469.379,
+      "label": "What are we hoping to spot here today?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 469.379,
+      "end": 472.429,
+      "label": "I was kind of hoping we'd see a black grouse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.429,
+      "end": 475.709,
+      "label": "What is it about them that makes them so relevant to the upland story?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 475.709,
+      "end": 477.449,
+      "label": "Er, high priority bird,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.449,
+      "end": 481.619,
+      "label": "less than 5,000 males left in the whole of the United kingdom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 481.619,
+      "end": 484.199,
+      "label": "'Pat's the organisation's uplands expert",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.199,
+      "end": 488.319,
+      "label": "'and believes overgrazing has stripped too many hills bare,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 488.319,
+      "end": 492.349,
+      "label": "'harming the natural habitats of birds like the black grouse.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 492.349,
+      "end": 494.139,
+      "label": "Look...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.139,
+      "end": 496.199,
+      "label": "that black blob that you can see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.199,
+      "end": 499.109,
+      "label": "I think you'll find that's a black grouse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.109,
+      "end": 502.899,
+      "label": "Yeah. In the distance it looks like any other bird",
+      "tier": "subtitle"
+    },
+    {
+      "start": 502.899,
+      "end": 505.479,
+      "label": "but when you get through the binoculars, you can see",
+      "tier": "subtitle"
+    },
+    {
+      "start": 505.479,
+      "end": 509.179,
+      "label": "that classic grouse shape that isn't like most other birds. Absolutely!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 509.179,
+      "end": 512.419,
+      "label": "This is a bird that actually likes a patchy landscape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.419,
+      "end": 516.499,
+      "label": "mosaics of habitat of heath, of bog, of grass and woodland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.499,
+      "end": 520.719,
+      "label": "and we've lost a lot of that kind of habitat structure and diversity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 520.719,
+      "end": 524.369,
+      "label": "Has heavy grazing of the upland areas been partly to blame",
+      "tier": "subtitle"
+    },
+    {
+      "start": 524.369,
+      "end": 527.369,
+      "label": "for their decline? Almost certainly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 527.369,
+      "end": 531.219,
+      "label": "'The claim is that where thousands of years ago our uplands",
+      "tier": "subtitle"
+    },
+    {
+      "start": 531.219,
+      "end": 532.859,
+      "label": "'would have been covered in trees,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 532.859,
+      "end": 537.449,
+      "label": "'today these hills have become too heavily grazed, the forests lost",
+      "tier": "subtitle"
+    },
+    {
+      "start": 537.449,
+      "end": 542.469,
+      "label": "'and with them the essential cover and food they provide for wildlife.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 542.469,
+      "end": 544.009,
+      "label": "One needs to look at",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.009,
+      "end": 548.279,
+      "label": "post-Second World War agricultural production subsidies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 548.279,
+      "end": 552.269,
+      "label": "encouraging the improvement of these lands to produce loads more food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.269,
+      "end": 554.369,
+      "label": "We can understand why that happened",
+      "tier": "subtitle"
+    },
+    {
+      "start": 554.369,
+      "end": 557.559,
+      "label": "but I think now the context needs to completely change",
+      "tier": "subtitle"
+    },
+    {
+      "start": 557.559,
+      "end": 560.519,
+      "label": "and we need to be looking at our uplands with fresh eyes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.519,
+      "end": 563.089,
+      "label": "We need to be thinking about what these places produce",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.089,
+      "end": 565.199,
+      "label": "for society as a whole and we ain't doing that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 566.939,
+      "end": 569.279,
+      "label": "There he goes. There he goes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 574.809,
+      "end": 578.379,
+      "label": "'Some voices are saying much of this heavily farmed land should be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.379,
+      "end": 583.109,
+      "label": "'left to go wild once again, a process known as rewilding.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 583.109,
+      "end": 586.719,
+      "label": "'Environmentalist and newspaper columnist, George Monbiot,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 586.719,
+      "end": 589.299,
+      "label": "'is a leading voice in this campaign.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 589.299,
+      "end": 591.829,
+      "label": "A lot of people really like upland pasture,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 591.829,
+      "end": 594.169,
+      "label": "they think it's a beautiful natural setting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 594.169,
+      "end": 596.709,
+      "label": "Yes, well, people do see it as natural and, in fact,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 596.709,
+      "end": 599.379,
+      "label": "I did until I began to find out what used to be there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 599.379,
+      "end": 603.739,
+      "label": "which was much more woodland, very rich wildlife habitats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.739,
+      "end": 605.889,
+      "label": "All that has now gone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 605.889,
+      "end": 609.689,
+      "label": "Those pastures support just a tiny scraping of the life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 609.689,
+      "end": 611.989,
+      "label": "which used to be there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 611.989,
+      "end": 614.709,
+      "label": "'He believes that farming in our hills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 614.709,
+      "end": 618.359,
+      "label": "'is endangering not only wildlife but all of us, too.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.719,
+      "end": 621.739,
+      "label": "One of the big impacts from having animals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.739,
+      "end": 623.189,
+      "label": "grazing in the hills is flooding.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 623.189,
+      "end": 626.898,
+      "label": "We are very prone to floods in this country",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.898,
+      "end": 631.168,
+      "label": "and a major reason is that all the vegetation in the hills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 631.168,
+      "end": 634.118,
+      "label": "has been removed and the vegetation helps to absorb water",
+      "tier": "subtitle"
+    },
+    {
+      "start": 634.118,
+      "end": 635.528,
+      "label": "and release it slowly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 635.528,
+      "end": 639.368,
+      "label": "and the soil is being compacted by the hooves of the sheep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 639.368,
+      "end": 642.088,
+      "label": "That means that the water just flashes off it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.088,
+      "end": 645.188,
+      "label": "So people are very obsessed by what happens in the flood plain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 645.188,
+      "end": 648.088,
+      "label": "but, actually, it's more important what happens in the hills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 648.088,
+      "end": 649.868,
+      "label": "and the catchment of the rivers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 649.868,
+      "end": 653.438,
+      "label": "If the water isn't being absorbed, and slowly released in the hills,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 653.438,
+      "end": 655.358,
+      "label": "you're going to get floods downstream.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 655.358,
+      "end": 658.218,
+      "label": "Sheep in the hills cause floods in the flood plains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.218,
+      "end": 661.168,
+      "label": "Really, so you're saying you could put the rising waters,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 661.168,
+      "end": 664.728,
+      "label": "I don't know, in the Severn Valley, down to sheep hooves in Wales?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 664.728,
+      "end": 666.328,
+      "label": "Yeah, that's right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 668.808,
+      "end": 671.998,
+      "label": "'Much of George's most fierce criticism has been aimed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 671.998,
+      "end": 675.228,
+      "label": "'at the Lake District where he claims farming has created",
+      "tier": "subtitle"
+    },
+    {
+      "start": 675.228,
+      "end": 677.808,
+      "label": "'a bowling green monoculture.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 677.808,
+      "end": 681.188,
+      "label": "'Local farmers like Carl Walter are coming out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 681.188,
+      "end": 683.338,
+      "label": "'to defend their way of life.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 683.338,
+      "end": 686.578,
+      "label": "Hi, there. Hi. You're making the hills look easy on that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.388,
+      "end": 692.298,
+      "label": "So where are your sheep at this time of year?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.298,
+      "end": 694.448,
+      "label": "They are way up the fell. Way up here? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 695.858,
+      "end": 699.518,
+      "label": "'Carl works land covering 250 windswept acres.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 699.518,
+      "end": 702.798,
+      "label": "'He believes the negative impact of hill farming has been blown",
+      "tier": "subtitle"
+    },
+    {
+      "start": 702.798,
+      "end": 706.878,
+      "label": "'out of all proportion and ignore the many benefits it brings.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.878,
+      "end": 708.098,
+      "label": "SHEEP BLEAT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.598,
+      "end": 712.548,
+      "label": "Ah, finally, we're seeing your beasts here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 712.548,
+      "end": 715.498,
+      "label": "Some people look at this landscape and say, why, it's a bit barren.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 715.498,
+      "end": 717.708,
+      "label": "Naturally, it would have a lot more trees on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 717.708,
+      "end": 719.718,
+      "label": "If you don't have the sheep grazing it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 719.718,
+      "end": 722.908,
+      "label": "you'll end up like the common further down that we have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 722.908,
+      "end": 724.738,
+      "label": "where the gorse has taken over",
+      "tier": "subtitle"
+    },
+    {
+      "start": 724.738,
+      "end": 727.738,
+      "label": "and you actually can't get onto parts of the common.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 727.738,
+      "end": 730.358,
+      "label": "There's a lot of people like to come and walk in the Lake District",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.358,
+      "end": 733.318,
+      "label": "and people like to come here because it is a living landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 733.318,
+      "end": 734.538,
+      "label": "It's, you know...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.538,
+      "end": 738.138,
+      "label": "A lot of the people we see that come here on holiday",
+      "tier": "subtitle"
+    },
+    {
+      "start": 738.138,
+      "end": 741.798,
+      "label": "like nothing better than to see you gathering the fells with your dogs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 741.798,
+      "end": 746.578,
+      "label": "Do you think this land really earns its keep? Yeah, I think it does.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 746.578,
+      "end": 749.158,
+      "label": "It's not just food production.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 749.158,
+      "end": 752.208,
+      "label": "We support a lot of local tradesmen, hauliers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 752.208,
+      "end": 757.038,
+      "label": "and there's all the machinery sales, the feed merchants, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.038,
+      "end": 759.188,
+      "label": "People are here because of the farming",
+      "tier": "subtitle"
+    },
+    {
+      "start": 759.188,
+      "end": 760.968,
+      "label": "and the minute you lose the farming,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 760.968,
+      "end": 763.128,
+      "label": "you lose everything else that goes with it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.818,
+      "end": 764.858,
+      "label": "'This argument that livestock is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.858,
+      "end": 768.428,
+      "label": "the lifeblood of our hills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 768.428,
+      "end": 772.178,
+      "label": "'is central to the case to keep farming these slopes.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 772.178,
+      "end": 776.118,
+      "label": "But others insist there is a credible alternative for the uplands,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 776.118,
+      "end": 780.798,
+      "label": "which would both heal the land and reinvigorate rural communities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.798,
+      "end": 784.598,
+      "label": "I'll be seeing what that future landscape would look like later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 792.008,
+      "end": 793.878,
+      "label": "'Pembrokeshire's Gwaun Valley...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.878,
+      "end": 793.918,
+      "label": "'This steep sided gorge,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.918,
+      "end": 798.288,
+      "label": "a relic of the Ice Age,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 798.288,
+      "end": 800.538,
+      "label": "'has been shaped by torrents of meltwater",
+      "tier": "subtitle"
+    },
+    {
+      "start": 800.538,
+      "end": 803.398,
+      "label": "'that flowed as the glaciers retreated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 803.398,
+      "end": 805.978,
+      "label": "'Now the River Gwaun meanders through marsh,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.978,
+      "end": 809.068,
+      "label": "'water meadows and dense, ancient forests",
+      "tier": "subtitle"
+    },
+    {
+      "start": 809.068,
+      "end": 811.178,
+      "label": "'that cloak the valley sides.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.178,
+      "end": 814.878,
+      "label": "These woodlands are classed as one of the most important",
+      "tier": "subtitle"
+    },
+    {
+      "start": 814.878,
+      "end": 817.318,
+      "label": "natural habitats in the UK",
+      "tier": "subtitle"
+    },
+    {
+      "start": 817.318,
+      "end": 821.728,
+      "label": "and now a project is under way to breathe new life into them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.448,
+      "end": 828.528,
+      "label": "'The Pembrokeshire Coast National Park Authority manages 500 acres.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 828.528,
+      "end": 830.678,
+      "label": "'Geraint Harries is one of the rangers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.678,
+      "end": 833.068,
+      "label": "'whose job is to safeguard this landscape.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.068,
+      "end": 837.478,
+      "label": "Hello, Geraint. Oh, helo, croeso. Welcome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 837.478,
+      "end": 839.538,
+      "label": "A Welsh welcome. Oh, yes, absolutely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 839.538,
+      "end": 841.418,
+      "label": "You must have a lot of birds around here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.418,
+      "end": 843.008,
+      "label": "if you're putting up these boxes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 843.008,
+      "end": 846.288,
+      "label": "Well, yes, we're trying to enhance the habitat for many types of birds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 846.288,
+      "end": 851.168,
+      "label": "This is particularly for the bluetit and great tit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 851.168,
+      "end": 855.108,
+      "label": "Just behind us we have a raptor's nest. I can see that there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 855.108,
+      "end": 856.608,
+      "label": "I think it's a buzzard",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.608,
+      "end": 859.328,
+      "label": "but we also have red kite within the valley,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.328,
+      "end": 863.078,
+      "label": "which is really quite exciting and fairly new to the area.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 863.078,
+      "end": 866.168,
+      "label": "If it is such a special place, why does it need",
+      "tier": "subtitle"
+    },
+    {
+      "start": 866.168,
+      "end": 868.938,
+      "label": "a new breath of life blowing into it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 868.938,
+      "end": 871.368,
+      "label": "I think over the past years it's been unmanaged",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.368,
+      "end": 875.828,
+      "label": "and so we're trying to bring that management back into force",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.828,
+      "end": 879.718,
+      "label": "and enhance the habitat, basically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 885.008,
+      "end": 886.748,
+      "label": "'During both world wars,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 886.748,
+      "end": 890.028,
+      "label": "'the Gwaun Valley's forests were largely decimated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 890.028,
+      "end": 892.748,
+      "label": "'Trees were felled and the majority of timber sent",
+      "tier": "subtitle"
+    },
+    {
+      "start": 892.748,
+      "end": 895.328,
+      "label": "'to be used as pit props and axe handles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 895.328,
+      "end": 897.808,
+      "label": "'for miners aiding the war effort.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 900.998,
+      "end": 904.328,
+      "label": "They were replaced by thousands of these quick growing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.328,
+      "end": 907.748,
+      "label": "non-native conifers which were then left to grow wild,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.748,
+      "end": 911.028,
+      "label": "making the forest dark and inhospitable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 911.028,
+      "end": 913.518,
+      "label": "Now they're well past their sell-by date.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 914.448,
+      "end": 914.488,
+      "label": "Plans are afoot",
+      "tier": "subtitle"
+    },
+    {
+      "start": 914.488,
+      "end": 916.468,
+      "label": "to convert the forest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 916.468,
+      "end": 919.888,
+      "label": "back to some semblance of ancient woodland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 919.888,
+      "end": 921.768,
+      "label": "And that means out with the conifers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 921.768,
+      "end": 926.128,
+      "label": "and in with native broad-leaf trees like oak, hazel and ash.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.198,
+      "end": 929.918,
+      "label": "So this scene is going to be transformed?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 929.918,
+      "end": 931.658,
+      "label": "It will over a period of time, yes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 931.658,
+      "end": 935.128,
+      "label": "and we intend to remove some more of these conifers next year,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 935.128,
+      "end": 939.158,
+      "label": "so in the end we will have a completely deciduous woodland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 939.158,
+      "end": 942.348,
+      "label": "What puzzles me a bit, Geraint, is that recently on the programme",
+      "tier": "subtitle"
+    },
+    {
+      "start": 942.348,
+      "end": 946.798,
+      "label": "another expert told me that a pine forest has more biodiversity",
+      "tier": "subtitle"
+    },
+    {
+      "start": 946.798,
+      "end": 950.688,
+      "label": "than a broad-leaf forest. Possibly, if it was managed properly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 950.688,
+      "end": 953.738,
+      "label": "We believe that there is more biodiversity within the woodland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 953.738,
+      "end": 956.038,
+      "label": "if you're going back to what we had naturally,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 956.078,
+      "end": 959.178,
+      "label": "so that's what we will be trying to do as a national park.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 961.748,
+      "end": 965.318,
+      "label": "'But conifers aren't the only trees being felled.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.318,
+      "end": 966.578,
+      "label": "What have we got here, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 966.578,
+      "end": 968.318,
+      "label": "We've got some sessile oak",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.318,
+      "end": 972.108,
+      "label": "that we've been thinning out of this woodland, Kilkiffeth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.108,
+      "end": 974.458,
+      "label": "So why do you want to take out broad-leaf trees?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.458,
+      "end": 979.378,
+      "label": "Yes, it's an odd one, isn't it, that you're removing some nice oak,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 979.378,
+      "end": 981.958,
+      "label": "but it's all grown up at the same time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 981.958,
+      "end": 987.118,
+      "label": "And we need to try and thin out individual trees to give more space,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.118,
+      "end": 991.618,
+      "label": "open the canopy up, and of course leave more light down to the ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 998.458,
+      "end": 1001.648,
+      "label": "But of course we don't want to decimate the woodland either.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1001.648,
+      "end": 1003.378,
+      "label": "It's trying to get that balance,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.378,
+      "end": 1006.238,
+      "label": "which is why we come in and do little and often.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.238,
+      "end": 1009.198,
+      "label": "Well, there are lots of brambles around here. Are they going as well?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.198,
+      "end": 1013.128,
+      "label": "They're quite good in terms of nature conservation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1013.128,
+      "end": 1016.178,
+      "label": "because of course we've got the dormice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1016.178,
+      "end": 1021.198,
+      "label": "They love that, the bramble, to be able to crawl over and feed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1021.198,
+      "end": 1023.678,
+      "label": "And what's going to happen to these trees now, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.678,
+      "end": 1025.838,
+      "label": "So they're being collected now, loaded,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1025.838,
+      "end": 1029.918,
+      "label": "and they'll be taken back to the sawmill at Cilrhedyn Woodland Centre,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1029.918,
+      "end": 1032.628,
+      "label": "where they'll be processed to make woodland furniture.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1032.628,
+      "end": 1034.084,
+      "label": "So that'll be full circle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1034.084,
+      "end": 1036.854,
+      "label": "Yes, it will. It'll be used within the national park.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.414,
+      "end": 1042.904,
+      "label": "Well, the logs we saw being loaded are now in the sawmill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.904,
+      "end": 1044.634,
+      "label": "What's happening to them?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1044.634,
+      "end": 1046.234,
+      "label": "They've just been brought here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1046.234,
+      "end": 1049.794,
+      "label": "and they're loaded on to be cleft into fencing stakes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.574,
+      "end": 1055.934,
+      "label": "'Nearly 200 tonnes of timber from forests around south Wales",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1055.934,
+      "end": 1060.344,
+      "label": "'ends up here every year, and it's turned to many different uses.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1060.344,
+      "end": 1063.154,
+      "label": "Apart from the fencing stakes, what else do you make?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1063.154,
+      "end": 1065.774,
+      "label": "Oh, all sorts of things. We can see in the shed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1069.954,
+      "end": 1071.634,
+      "label": "Pretty fine gates here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.634,
+      "end": 1074.734,
+      "label": "We install these along the coast path.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.734,
+      "end": 1077.594,
+      "label": "Obviously it's got to be sturdy enough to...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1077.594,
+      "end": 1081.204,
+      "label": "Especially with the recent weather. Especially. It's having a battering.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1082.604,
+      "end": 1086.034,
+      "label": "'And even the wood shavings don't go to waste.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1086.034,
+      "end": 1089.264,
+      "label": "That's also a product, because a local farmer comes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1089.264,
+      "end": 1092.544,
+      "label": "and uses it as bedding for his livestock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1092.544,
+      "end": 1094.894,
+      "label": "And this looks a fine bench.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1094.894,
+      "end": 1099.344,
+      "label": "Yes, this is a bit of Douglas fir that's used as a memorial bench.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1099.344,
+      "end": 1102.154,
+      "label": "And you also make signposts, by the look of it. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1102.154,
+      "end": 1104.214,
+      "label": "All the signs that we use as a national park",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.214,
+      "end": 1106.044,
+      "label": "are made in this centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1110.314,
+      "end": 1113.454,
+      "label": "'Jim has been working at Cilrhedyn for 15 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1113.454,
+      "end": 1115.934,
+      "label": "'In that time, all the signs in the national park",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1115.934,
+      "end": 1118.794,
+      "label": "'have been carved by his skilful hand.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1118.794,
+      "end": 1122.124,
+      "label": "That is, until now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1123.064,
+      "end": 1126.534,
+      "label": "And this goes down just till I feel it making a connection?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1126.534,
+      "end": 1128.684,
+      "label": "That's right, yes. Like that...? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.584,
+      "end": 1134.034,
+      "label": "So how many of these signs do you reckon you've made in your time?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.034,
+      "end": 1138.484,
+      "label": "Erm... A couple of thousand I should think. Over the years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1138.484,
+      "end": 1141.344,
+      "label": "Not just in one language, but in two,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1141.344,
+      "end": 1144.204,
+      "label": "so you have to work twice as hard as most signwriters. That's right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.444,
+      "end": 1151.234,
+      "label": "I somehow imagined that all this would be done by computer, Jim.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.234,
+      "end": 1155.174,
+      "label": "Well, I think in a lot of situations now it is,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1155.174,
+      "end": 1158.924,
+      "label": "but this machine is very good for doing one-offs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.924,
+      "end": 1161.414,
+      "label": "and it responds well to wood as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1162.814,
+      "end": 1168.724,
+      "label": "There we are. Now you just park your machine in that little hole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1168.724,
+      "end": 1170.504,
+      "label": "That one? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1170.504,
+      "end": 1172.384,
+      "label": "Turn it off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1172.384,
+      "end": 1174.484,
+      "label": "So, marks out of ten, Jim?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1174.484,
+      "end": 1177.064,
+      "label": "Nine, I think, for that. Ah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1177.064,
+      "end": 1179.694,
+      "label": "It's a very good effort for the first attempt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1181.614,
+      "end": 1184.844,
+      "label": "So, our little man has been painted now. Yes. And he goes in here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1184.844,
+      "end": 1187.894,
+      "label": "That's right, yes. With a... A couple of whacks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1197.274,
+      "end": 1199.474,
+      "label": "Here's the afternoon post arriving(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1203.784,
+      "end": 1208.004,
+      "label": "And...it gives me great pleasure to plant my sign.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1208.004,
+      "end": 1209.974,
+      "label": "I'll just leave you to fill it in, Geraint.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1209.974,
+      "end": 1213.214,
+      "label": "I'm off to the next location. I presume it's this way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1219.354,
+      "end": 1222.724,
+      "label": "ELLIE: While John's been busy \"delivering the post\",",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1222.724,
+      "end": 1226.434,
+      "label": "I've been exploring the ancient landscape of the Preseli Hills.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1228.634,
+      "end": 1232.664,
+      "label": "I'm now moving forward in time from the Bronze Age to the Iron Age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1235.104,
+      "end": 1240.404,
+      "label": "This is Castell Henllys, an Iron Age village, but with a difference.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.184,
+      "end": 1246.544,
+      "label": "It's a reconstructed village that's quite unique in Britain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1246.544,
+      "end": 1248.274,
+      "label": "It actually sits on the foundations",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.274,
+      "end": 1252.444,
+      "label": "of the original 2,000-year-old settlement.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1254.134,
+      "end": 1257.604,
+      "label": "Archaeologists began excavating the original Iron Age village",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1257.604,
+      "end": 1259.574,
+      "label": "nearly 30 years ago -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1259.574,
+      "end": 1263.834,
+      "label": "and made some important discoveries about the people who lived there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1263.834,
+      "end": 1266.134,
+      "label": "Like how they built their homes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.134,
+      "end": 1267.684,
+      "label": "what they made...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1269.604,
+      "end": 1271.014,
+      "label": "..and what they ate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1272.554,
+      "end": 1275.044,
+      "label": "I'm meeting Sally Hargraves to find out the answers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1275.044,
+      "end": 1279.264,
+      "label": "Hi, Sally. Hello. How are you? I'm fine, working hard. You are!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1279.264,
+      "end": 1281.044,
+      "label": "So what's happening here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1281.044,
+      "end": 1284.564,
+      "label": "I'm making some flour to make into bread.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1284.564,
+      "end": 1287.794,
+      "label": "So it's simply a case of turning this incredibly heavy stone. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1287.794,
+      "end": 1289.994,
+      "label": "I shall put a little bit more grain in for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1289.994,
+      "end": 1292.854,
+      "label": "You're making here a very small amount of flour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1292.854,
+      "end": 1296.704,
+      "label": "you have to keep at it and at it and at it, to make enough to make...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1296.704,
+      "end": 1300.074,
+      "label": "Food for the whole family. Food for the whole family. Yeah, absolutely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1300.074,
+      "end": 1303.454,
+      "label": "What other things did they eat? They were farmers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1303.454,
+      "end": 1307.854,
+      "label": "They foraged as well, but farming was how they survived really",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1307.854,
+      "end": 1309.824,
+      "label": "and it was hard, hard work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1309.824,
+      "end": 1311.984,
+      "label": "So you had to grow what you wanted to eat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1311.984,
+      "end": 1313.904,
+      "label": "and it had to last you the year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1313.904,
+      "end": 1315.264,
+      "label": "So, bit of flour there -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1315.264,
+      "end": 1318.734,
+      "label": "is that enough to make something to eat? It'll make a roll.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.734,
+      "end": 1323.464,
+      "label": "'This will be my first-ever attempt at an Iron Age bread roll.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1323.464,
+      "end": 1328.014,
+      "label": "Bit of kneading - and then break it off into little rolls? Yes. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.054,
+      "end": 1331.624,
+      "label": "So what would life have been like inside one of these houses?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.934,
+      "end": 1333.964,
+      "label": "Cold, dark.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1333.964,
+      "end": 1335.934,
+      "label": "It's a family house.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1335.934,
+      "end": 1337.724,
+      "label": "You've got the beds there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1337.724,
+      "end": 1340.724,
+      "label": "maybe the chief sister living in here with her family.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1340.724,
+      "end": 1342.784,
+      "label": "And would they all eat together round the fire?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1342.784,
+      "end": 1345.504,
+      "label": "Somebody would have the job of cooking for the village.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1345.504,
+      "end": 1347.794,
+      "label": "Everybody would gather and come back from their work,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1347.794,
+      "end": 1349.114,
+      "label": "whatever their jobs were,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1349.114,
+      "end": 1353.094,
+      "label": "and they would all eat together, at a time where stories would be told",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.094,
+      "end": 1356.794,
+      "label": "and the work of the day would be talked about.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1356.794,
+      "end": 1359.794,
+      "label": "And what sort of things would be in their meals?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1359.794,
+      "end": 1363.174,
+      "label": "Whatever was seasonal. But mostly vegetables.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1363.174,
+      "end": 1365.984,
+      "label": "There might be some meat, some fish...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1365.984,
+      "end": 1367.864,
+      "label": "So meat would be for a special occasion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1367.864,
+      "end": 1370.674,
+      "label": "Meat is a special occasion, yes. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.674,
+      "end": 1374.664,
+      "label": "'It's not quite The Great British Bake Off - but here goes.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.204,
+      "end": 1378.364,
+      "label": "Mmm. It's not bad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.364,
+      "end": 1380.944,
+      "label": "You'd certainly get some energy from it, wouldn't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.944,
+      "end": 1383.374,
+      "label": "Wouldn't mind a bit of chocolate spread on there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1383.374,
+      "end": 1386.474,
+      "label": "Which I know is many years later! Many years later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1390.884,
+      "end": 1393.694,
+      "label": "Wind forward a couple of thousand years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1393.694,
+      "end": 1397.114,
+      "label": "and these ancient Iron Age skills are being revived.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1399.834,
+      "end": 1403.304,
+      "label": "Mark Bond heads up a project called Your Park.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.304,
+      "end": 1406.064,
+      "label": "It aims to get local kids from all walks of life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.064,
+      "end": 1409.394,
+      "label": "learning about the countryside on their doorstep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1409.394,
+      "end": 1410.804,
+      "label": "Hi, Mark.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1410.804,
+      "end": 1414.784,
+      "label": "How are you doing? Good, thank you. So what's happening in here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1414.784,
+      "end": 1418.534,
+      "label": "These guys are daubing the walls of the roundhouse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.534,
+      "end": 1421.914,
+      "label": "And they are repairing where bits of the daub have come away,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.914,
+      "end": 1425.664,
+      "label": "using the same procedures they would have used back in the Iron Age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1425.664,
+      "end": 1429.084,
+      "label": "And what about learning about prehistoric skills like this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1429.084,
+      "end": 1433.724,
+      "label": "Well, no-one needs asking twice to get their hands muddy, I suppose,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.724,
+      "end": 1435.974,
+      "label": "everyone likes to get stuck in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1435.974,
+      "end": 1438.414,
+      "label": "But throughout the time we've spent together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1438.414,
+      "end": 1441.554,
+      "label": "these guys have really forged a connection with the outdoors",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.554,
+      "end": 1444.274,
+      "label": "and Pembrokeshire and their home,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.274,
+      "end": 1447.324,
+      "label": "and the history is obviously a big part of that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1447.324,
+      "end": 1450.134,
+      "label": "And obviously being able to come and do days like this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1450.134,
+      "end": 1453.084,
+      "label": "where they can actively involve themselves in repairing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1453.084,
+      "end": 1456.224,
+      "label": "historical places like this is just fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1456.224,
+      "end": 1459.694,
+      "label": "The group's drawn from the surrounding area,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1459.694,
+      "end": 1461.294,
+      "label": "and is made up of teenagers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.294,
+      "end": 1464.154,
+      "label": "from mainstream and special needs schools.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1464.154,
+      "end": 1466.544,
+      "label": "Right - time for ME to get stuck in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.544,
+      "end": 1469.114,
+      "label": "You all look like you're having far too much fun.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1469.114,
+      "end": 1472.074,
+      "label": "What are you doing here, Ashley? We're stamping on the cow muck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1472.074,
+      "end": 1474.744,
+      "label": "So what's the point of stamping on it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1474.744,
+      "end": 1477.654,
+      "label": "Because it makes it softer then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1477.654,
+      "end": 1477.694,
+      "label": "A-ha. Makes it easier to use,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1477.694,
+      "end": 1480.084,
+      "label": "does it? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1480.084,
+      "end": 1482.994,
+      "label": "Do you think this is ready under my feet? Yeah. Is that good?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1482.994,
+      "end": 1485.574,
+      "label": "Yeah. Fabulous. Right, let's stick it in the wheelbarrow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.574,
+      "end": 1488.244,
+      "label": "and then we'll get up to the hut. Yeah. Lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1494.574,
+      "end": 1497.154,
+      "label": "Is that the right texture, Lucy? Yeah. Is that looking good?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1498.654,
+      "end": 1502.914,
+      "label": "Put it on the cracks... OK. Put it on, and then...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1502.914,
+      "end": 1506.994,
+      "label": "hit it with your fist, to even it out. Just splodge it on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1506.994,
+      "end": 1509.064,
+      "label": "So then, when that dries, it'll fill the cracks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1509.064,
+      "end": 1511.544,
+      "label": "This is completely new, I had no idea it was like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1511.544,
+      "end": 1513.414,
+      "label": "But it's actually really hard work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1513.414,
+      "end": 1514.594,
+      "label": "So how's this looking?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1514.594,
+      "end": 1518.294,
+      "label": "This is looking pretty good, yeah, you're doing really well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1518.294,
+      "end": 1522.184,
+      "label": "We'll build our own house yet, Lucy! We will do it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1523.214,
+      "end": 1526.354,
+      "label": "As this lot head home after a hard day's graft,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1526.354,
+      "end": 1528.234,
+      "label": "I'm continuing my journey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1529.784,
+      "end": 1531.654,
+      "label": "I'll be meeting a farmer whose land is home",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.654,
+      "end": 1531.694,
+      "label": "to a rather extraordinary",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.694,
+      "end": 1534.284,
+      "label": "breed of cattle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1538.264,
+      "end": 1542.344,
+      "label": "Earlier, Tom investigated claims that our uplands are suffering,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1542.344,
+      "end": 1545.624,
+      "label": "and that damage from farming is largely to blame.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1545.624,
+      "end": 1548.959,
+      "label": "But if these farms disappeared, what would replace them?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.329,
+      "end": 1556.319,
+      "label": "Think of Britain's uplands and you probably imagine rugged terrain,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1556.319,
+      "end": 1560.999,
+      "label": "grand, windswept vistas and sheep dotted across the hills.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1560.999,
+      "end": 1563.489,
+      "label": "Well, there could be far fewer of these animals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.489,
+      "end": 1565.219,
+      "label": "if some people were to get their way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1565.219,
+      "end": 1567.469,
+      "label": "But if farming disappeared from here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1567.469,
+      "end": 1569.299,
+      "label": "how would it affect the landscape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1569.299,
+      "end": 1572.389,
+      "label": "and would the local community survive?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.569,
+      "end": 1574.829,
+      "label": "Well, according to some,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1574.829,
+      "end": 1578.859,
+      "label": "this valley in the Lake District could be a glimpse of the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1578.859,
+      "end": 1581.349,
+      "label": "This is Wild Ennerdale,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1581.349,
+      "end": 1585.239,
+      "label": "1,200 acres of former grazing land and commercial forest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1585.239,
+      "end": 1588.759,
+      "label": "Ten years ago it was left to return to its wild state,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1588.759,
+      "end": 1593.869,
+      "label": "as part of the UK's most high-profile re-wilding experiment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1593.869,
+      "end": 1596.019,
+      "label": "What we've got is a fantastic birch woodland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.019,
+      "end": 1600.469,
+      "label": "with some conifer regeneration, some big dead wood,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.469,
+      "end": 1604.179,
+      "label": "and wonderful pools of water that we're going to try and cross now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1604.179,
+      "end": 1607.829,
+      "label": "I may not think they're so wonderful in a minute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.829,
+      "end": 1610.179,
+      "label": "Way-hay! Man down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.179,
+      "end": 1611.959,
+      "label": "'I'm heading into the wilderness",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1611.959,
+      "end": 1614.439,
+      "label": "'with the Forestry Commission's Gareth Browning,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1614.439,
+      "end": 1616.089,
+      "label": "'to discover whether this project",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.089,
+      "end": 1620.209,
+      "label": "'has the potential to become a blueprint for healthier hills.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1620.209,
+      "end": 1622.599,
+      "label": "The river used to flow a completely different way,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1622.599,
+      "end": 1626.449,
+      "label": "and over time the river has decided it wants to come this way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1626.449,
+      "end": 1628.599,
+      "label": "and in the past we'd have tried to stop it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.599,
+      "end": 1630.809,
+      "label": "but now we just stand back and are just amazed by it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1630.809,
+      "end": 1633.809,
+      "label": "It feels like a very geographically lively place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1633.809,
+      "end": 1635.489,
+      "label": "it's all happening around us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1635.489,
+      "end": 1637.929,
+      "label": "It's tangible, it's texture. It's full of it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1637.929,
+      "end": 1639.989,
+      "label": "What about on the uplands themselves,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1639.989,
+      "end": 1644.259,
+      "label": "what changes would you be expecting up there as the decades pass?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1644.259,
+      "end": 1647.819,
+      "label": "We're hoping that the uplands will become more spongy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1647.819,
+      "end": 1650.349,
+      "label": "So they'll absorb and hold back water",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1650.349,
+      "end": 1652.509,
+      "label": "so that water's fed into the system at a slower rate",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1652.509,
+      "end": 1654.989,
+      "label": "as we move from the sheep grazing that we've had in this area",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1654.989,
+      "end": 1656.589,
+      "label": "to cattle grazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1656.589,
+      "end": 1659.309,
+      "label": "Then we're going to see changes in terms of the density",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1659.309,
+      "end": 1662.069,
+      "label": "of the vegetation, and hopefully the diversity as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1662.069,
+      "end": 1665.399,
+      "label": "We've already seen over 100 bird species come here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1665.399,
+      "end": 1668.679,
+      "label": "and we've got about 90 different habitats across the valley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1671.589,
+      "end": 1675.759,
+      "label": "'Environmentalist and author George Monbiot has a vision of many more",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1675.759,
+      "end": 1677.499,
+      "label": "'of these re-wilded landscapes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1677.499,
+      "end": 1680.819,
+      "label": "'emerging from where farms currently stand.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1681.899,
+      "end": 1683.969,
+      "label": "So, would you like to see all the uplands",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1683.969,
+      "end": 1685.789,
+      "label": "covered in woodland like this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1685.789,
+      "end": 1687.809,
+      "label": "I would like to see an awful lot more of it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1687.809,
+      "end": 1692.119,
+      "label": "'He claims that could reinvigorate not just wildlife,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1692.119,
+      "end": 1694.649,
+      "label": "'but also rural communities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1694.649,
+      "end": 1698.079,
+      "label": "'Although he does acknowledge many living in the countryside",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1698.079,
+      "end": 1699.249,
+      "label": "'will take some convincing.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1699.249,
+      "end": 1701.829,
+      "label": "Let me quote something back to you from your book.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1701.829,
+      "end": 1704.639,
+      "label": "You say, \"Re-wilding should only happen with the consent",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1704.639,
+      "end": 1707.309,
+      "label": "\"and enthusiasm of those who work the land.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1707.309,
+      "end": 1708.859,
+      "label": "You haven't got that at the moment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1708.859,
+      "end": 1711.899,
+      "label": "No, we haven't got it yet, but I think that when people see",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1711.899,
+      "end": 1715.419,
+      "label": "what some of the benefits are, particularly the economic benefits -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1715.419,
+      "end": 1718.419,
+      "label": "when you look at the possibilities for wildlife tourism,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1718.419,
+      "end": 1721.509,
+      "label": "for the money that could be made through better carbon storage",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1721.509,
+      "end": 1725.169,
+      "label": "and flood management, then actually people could be doing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1725.169,
+      "end": 1727.659,
+      "label": "an awful lot better by re-wilding the land",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1727.659,
+      "end": 1729.909,
+      "label": "than they do by keeping sheep there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1729.909,
+      "end": 1731.969,
+      "label": "And you think you can persuade the farmers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1731.969,
+      "end": 1733.839,
+      "label": "to get their consent and enthusiasm?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1733.839,
+      "end": 1736.419,
+      "label": "I'm an eternal optimist. Yes, I think I can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1738.909,
+      "end": 1740.589,
+      "label": "Convincing many farmers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1740.589,
+      "end": 1744.389,
+      "label": "their land should be left alone to re-wild",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1744.389,
+      "end": 1747.059,
+      "label": "would be a pretty hard sell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1747.059,
+      "end": 1750.249,
+      "label": "But here in Geltsdale, they think they might have found a solution",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1750.249,
+      "end": 1753.249,
+      "label": "that should be more appealing to all sides.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.219,
+      "end": 1756.769,
+      "label": "According to the RSPB,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1756.769,
+      "end": 1761.129,
+      "label": "sheep farming is largely responsible for damage to our uplands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1761.129,
+      "end": 1765.489,
+      "label": "But on this RSPB-owned land, sheep are welcome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1765.489,
+      "end": 1770.269,
+      "label": "Here the plan is to bring agriculture and a wild landscape into harmony.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1771.209,
+      "end": 1773.459,
+      "label": "Right, I see a lot of trees you've planted around here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1773.459,
+      "end": 1776.829,
+      "label": "but is farming relevant to what you're doing here? Absolutely, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1776.829,
+      "end": 1778.939,
+      "label": "We're trying to farm in a different way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1778.979,
+      "end": 1781.799,
+      "label": "that's more beneficial for the natural environment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1781.799,
+      "end": 1785.459,
+      "label": "whilst at the same time still with agricultural product -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1785.459,
+      "end": 1787.519,
+      "label": "beef and lamb as part of that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1787.519,
+      "end": 1790.189,
+      "label": "But the natural environment is also an integral part",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1790.189,
+      "end": 1794.039,
+      "label": "of this high-nature value farming that we're really interested in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1794.039,
+      "end": 1798.439,
+      "label": "So this was, as you can see over there, bare grassland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1798.439,
+      "end": 1802.049,
+      "label": "Heavily grazed, bare, with not much structure or diversity at all,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1802.049,
+      "end": 1804.249,
+      "label": "and you can see what it looks like now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1804.249,
+      "end": 1808.469,
+      "label": "We've got a variety of dwarf shrubs coming back - bilberry, heather...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1808.469,
+      "end": 1811.519,
+      "label": "So the birds are using this habitat already.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1811.519,
+      "end": 1816.119,
+      "label": "So under your vision for the future, there would still be farming,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1816.119,
+      "end": 1817.619,
+      "label": "but there would be less farming,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1817.619,
+      "end": 1820.429,
+      "label": "and it wouldn't be the dominant industry that it is today?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1820.429,
+      "end": 1824.079,
+      "label": "Absolutely. Any more than we think that forestry should dominate,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1824.079,
+      "end": 1827.319,
+      "label": "or sport shooting should dominate. We're trying to secure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1827.319,
+      "end": 1830.179,
+      "label": "multiple benefits from these upland landscapes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1830.179,
+      "end": 1834.159,
+      "label": "So farmer's friend or farmer's enemy up here? Potentially both.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1836.089,
+      "end": 1838.989,
+      "label": "But there are those who profoundly disagree",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1838.989,
+      "end": 1841.619,
+      "label": "with letting nature reclaim farmland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1841.619,
+      "end": 1845.599,
+      "label": "Here in the Lake District, MP Rory Stewart represents many people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1845.599,
+      "end": 1849.069,
+      "label": "who feel there are already too few sheep on the hills,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1849.069,
+      "end": 1851.979,
+      "label": "and that restocking, not re-wilding, is needed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1851.979,
+      "end": 1854.649,
+      "label": "to preserve the local economy and the way of life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1855.679,
+      "end": 1857.839,
+      "label": "Look at the entire fellside behind me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1857.839,
+      "end": 1861.119,
+      "label": "You're not going to be able to see a single sheep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1861.119,
+      "end": 1863.599,
+      "label": "You say that, but there are more than a million, I gather,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1863.599,
+      "end": 1866.979,
+      "label": "in your constituency, so they're not exactly running out of sheep here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1866.979,
+      "end": 1868.519,
+      "label": "This is a sheep farming area,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1868.519,
+      "end": 1871.339,
+      "label": "but what's happening is something really weird -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1871.339,
+      "end": 1873.729,
+      "label": "essentially, a group of intellectuals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1873.729,
+      "end": 1876.869,
+      "label": "are imposing their fantasies on this landscape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1876.869,
+      "end": 1879.779,
+      "label": "and their fantasy is that they're living in a wilderness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1879.779,
+      "end": 1881.979,
+      "label": "and they're trying to create a landscape",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1881.979,
+      "end": 1884.279,
+      "label": "that hasn't existed here for 3,000 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1884.279,
+      "end": 1887.279,
+      "label": "And how do you feel when you look at this kind of landscape?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1887.279,
+      "end": 1888.679,
+      "label": "Well, I think it's a tragedy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1888.679,
+      "end": 1892.339,
+      "label": "I think there's a place for bits of forestry, there's a place",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1892.339,
+      "end": 1895.899,
+      "label": "for bits of birds sanctuary, but we have to protect the human.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1897.679,
+      "end": 1902.279,
+      "label": "The debate on the future of our uplands is really just beginning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1902.279,
+      "end": 1906.449,
+      "label": "Critics claim farming has pushed our hills to their limit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1906.449,
+      "end": 1910.149,
+      "label": "Its supporters say it has both created and sustains",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1910.149,
+      "end": 1912.309,
+      "label": "the countryside we know and love.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1913.429,
+      "end": 1917.559,
+      "label": "In this debate, both sides are claiming the moral high ground,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1917.559,
+      "end": 1920.559,
+      "label": "believing they're protecting a sort of endangered species -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1920.559,
+      "end": 1925.109,
+      "label": "small family farms on the one hand, and wildlife on the other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1925.109,
+      "end": 1929.699,
+      "label": "But it seems to me if we can get rid of the mistrust, there's enough",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1929.699,
+      "end": 1933.919,
+      "label": "room in our uplands to accommodate both visions of the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1938.229,
+      "end": 1941.749,
+      "label": "As Adam knows only too well, nature plays a huge part",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1941.749,
+      "end": 1944.559,
+      "label": "in the success or failure of the farming year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1944.559,
+      "end": 1949.339,
+      "label": "And 2014 is already bringing him some unwelcome surprises.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1949.339,
+      "end": 1953.979,
+      "label": "There are some images in this film that you might find upsetting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1960.029,
+      "end": 1964.199,
+      "label": "We farm 750 ewes. Today I'm moving a flock of them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1964.199,
+      "end": 1967.059,
+      "label": "to some fresh pasture on the other side of the farm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.969,
+      "end": 1973.059,
+      "label": "Last year was a difficult year for livestock farmers -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1973.059,
+      "end": 1976.159,
+      "label": "a wet winter and then a very cold spring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1976.159,
+      "end": 1979.349,
+      "label": "And because of the snow and the cold weather, the grass didn't grow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1979.349,
+      "end": 1981.359,
+      "label": "so the ewes didn't produce much milk,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1981.359,
+      "end": 1984.459,
+      "label": "so the lambs weren't putting on as much weight as we hoped,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1984.459,
+      "end": 1986.709,
+      "label": "and it was tricky all round, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1986.709,
+      "end": 1991.109,
+      "label": "But this year, I'm hoping for a good crop of lambs that will grow well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1991.109,
+      "end": 1992.749,
+      "label": "All right, then, girls!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1992.749,
+      "end": 1994.859,
+      "label": "Up the hill!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1994.859,
+      "end": 1998.799,
+      "label": "Well, that should give these ewes a few fresh pickings on the grass here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1998.799,
+      "end": 2001.799,
+      "label": "And we have to look after our livestock as best as we can",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2001.799,
+      "end": 2004.609,
+      "label": "all year round, and a couple of years ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2004.609,
+      "end": 2007.099,
+      "label": "Schmallenberg came into the country,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2007.099,
+      "end": 2011.179,
+      "label": "spread by midges, and it can affect sheep, cattle and goats,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2011.179,
+      "end": 2013.709,
+      "label": "causing abortion, but also deformities",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2013.709,
+      "end": 2015.769,
+      "label": "in their young when they're born.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2015.769,
+      "end": 2019.939,
+      "label": "And, thankfully, a vaccine came on the market, and although there was",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2019.939,
+      "end": 2023.409,
+      "label": "an expense associated to that, I didn't want to take any risks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2023.409,
+      "end": 2027.769,
+      "label": "so I vaccinated all 750 of my ewes to try and protect them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2027.769,
+      "end": 2029.269,
+      "label": "SHEEP BLEAT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2029.269,
+      "end": 2031.189,
+      "label": "While the sheep are in pretty good health",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2031.189,
+      "end": 2033.109,
+      "label": "and are safe from the Schmallenberg virus,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2033.109,
+      "end": 2037.709,
+      "label": "at the time, I couldn't vaccinate the cattle, which left them at risk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2037.709,
+      "end": 2041.079,
+      "label": "With the Schmallenberg vaccine, you're not supposed to use it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2041.079,
+      "end": 2043.939,
+      "label": "in animals that are likely to already be pregnant,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2043.939,
+      "end": 2045.259,
+      "label": "and back in the summer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2045.259,
+      "end": 2048.299,
+      "label": "all five of my cattle breeds were in that situation -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2048.299,
+      "end": 2051.729,
+      "label": "they'd been running with the bulls and they could be carrying",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2051.729,
+      "end": 2054.909,
+      "label": "calves inside them, so we couldn't vaccinate them, which meant",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2054.909,
+      "end": 2058.899,
+      "label": "we just had to leave them to their own devices and take the risk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2059.979,
+      "end": 2061.989,
+      "label": "Sadly, that risk didn't pay off,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2061.989,
+      "end": 2064.659,
+      "label": "and it's not good news for one of my favourites.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2066.159,
+      "end": 2069.259,
+      "label": "I really love my Highland cattle, particularly Eric,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2069.259,
+      "end": 2072.259,
+      "label": "the Highland bull over there. He's absolutely magnificent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2072.259,
+      "end": 2074.839,
+      "label": "And at this time of year, they've got their winter coats,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2074.839,
+      "end": 2077.039,
+      "label": "that glisten in this sunshine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2077.039,
+      "end": 2081.919,
+      "label": "He's pushing his ladies around, asserting his authority.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2081.919,
+      "end": 2084.869,
+      "label": "He's a big, strong beast, but actually he's very placid",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2084.869,
+      "end": 2086.929,
+      "label": "and he's lovely to work with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2086.929,
+      "end": 2089.599,
+      "label": "But back in the summer, we had some problems with the cows.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2089.599,
+      "end": 2091.619,
+      "label": "They weren't getting in calf,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2091.619,
+      "end": 2095.129,
+      "label": "so we decided to have the herd blood tested, and the first results",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2095.129,
+      "end": 2099.349,
+      "label": "that came back were from Eric, and he had Schmallenberg, but also IBR,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2099.349,
+      "end": 2102.869,
+      "label": "which is infectious bovine rhinotracheitis, I think it's called.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2102.869,
+      "end": 2106.669,
+      "label": "And both of those illnesses can cause a bull to be infertile.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2106.669,
+      "end": 2110.279,
+      "label": "It raises their temperature. And they can get over it -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2110.279,
+      "end": 2115.249,
+      "label": "they can recover from that, so we had Eric fertility tested.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2115.249,
+      "end": 2118.289,
+      "label": "They tested his sperm and examined his reproductive organs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2118.289,
+      "end": 2119.749,
+      "label": "and he's got some problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2119.749,
+      "end": 2122.839,
+      "label": "There's been some trauma down there, his sperm count is low,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2122.839,
+      "end": 2126.259,
+      "label": "and it may not have anything to do with the Schmallenberg",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2126.259,
+      "end": 2128.649,
+      "label": "or the IBR - it could be just a coincidence",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2128.649,
+      "end": 2131.889,
+      "label": "and something else has got to him or infected him,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2131.889,
+      "end": 2134.179,
+      "label": "or it's just gone wrong, so, sadly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2134.179,
+      "end": 2137.419,
+      "label": "he's not a fertile working bull, so he's got to go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2137.419,
+      "end": 2141.219,
+      "label": "But he's my favourite, but he's also a bit of a nation's favourite,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2141.219,
+      "end": 2143.839,
+      "label": "so I don't really want to send him to slaughter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2143.839,
+      "end": 2146.559,
+      "label": "So in this instance, I'm going to try to find a farmer who's got",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2146.559,
+      "end": 2149.139,
+      "label": "a few cattle that Eric could run with",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2149.139,
+      "end": 2151.999,
+      "label": "and retire and grow old in a field somewhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2162.589,
+      "end": 2167.229,
+      "label": "Since arriving on the farm in early 2011, Eric's done us proud,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2167.229,
+      "end": 2169.059,
+      "label": "producing some great offspring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2170.139,
+      "end": 2173.699,
+      "label": "Last year, one of his sons, Nevis, was born silver in colour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2173.699,
+      "end": 2175.529,
+      "label": "something I'd never seen before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2175.529,
+      "end": 2178.389,
+      "label": "I was told he would eventually turn brown.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2178.389,
+      "end": 2182.379,
+      "label": "Eight months on, he's looking to be a pretty fine bull.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2182.379,
+      "end": 2183.359,
+      "label": "There's a good boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2187.249,
+      "end": 2188.609,
+      "label": "He's still a lovely colour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2188.609,
+      "end": 2191.889,
+      "label": "He's a little bit darker now, but when he was born,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2191.889,
+      "end": 2195.689,
+      "label": "he was that bright silver colour, almost sort of nickel,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2195.689,
+      "end": 2198.409,
+      "label": "and it's gone more of a cafe-creme colour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2198.409,
+      "end": 2203.609,
+      "label": "I think this is probably the colour he'll stay now. Come on, fella.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2203.609,
+      "end": 2207.779,
+      "label": "And he's learning how to behave on the halter, which is important,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2207.779,
+      "end": 2212.419,
+      "label": "because once they're big bulls, they can be a bit uncontrollable",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2212.419,
+      "end": 2215.329,
+      "label": "if they haven't learned their manners at an early age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2215.329,
+      "end": 2217.909,
+      "label": "And he's got good physique.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2217.909,
+      "end": 2220.069,
+      "label": "He's got good width across the shoulders,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2220.069,
+      "end": 2221.099,
+      "label": "right down his body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2221.099,
+      "end": 2224.469,
+      "label": "We've shaved his back here because we've got the Highlands indoors",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2224.469,
+      "end": 2227.189,
+      "label": "and this thick coat means they get a bit sweaty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2227.189,
+      "end": 2230.239,
+      "label": "and if you shave their backs, it lets the heat out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2230.239,
+      "end": 2233.139,
+      "label": "and then they carry on eating well and growing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2233.139,
+      "end": 2235.579,
+      "label": "We haven't tested the calves for Schmallenberg",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2235.579,
+      "end": 2237.639,
+      "label": "because there's no need to at the moment -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2237.639,
+      "end": 2240.929,
+      "label": "while he's still a baby, it won't affect him in any way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2240.929,
+      "end": 2244.439,
+      "label": "It's just like getting a sickness and then getting over it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2244.439,
+      "end": 2247.489,
+      "label": "so hopefully he'll stay clear of it in his life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2247.489,
+      "end": 2248.939,
+      "label": "Come on, mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2256.579,
+      "end": 2260.239,
+      "label": "I'm pleased that Nevis is in tip-top condition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2260.239,
+      "end": 2262.489,
+      "label": "To ensure a high health status on the farm,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2262.489,
+      "end": 2264.599,
+      "label": "we test and vaccinate regularly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2264.599,
+      "end": 2268.209,
+      "label": "and today the vet is testing our small herd of Belted Galloways.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2269.289,
+      "end": 2272.569,
+      "label": "They're similar to the Highlands because they're so hardy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2272.569,
+      "end": 2276.829,
+      "label": "They originate from the west coast of Scotland. Really lovely cattle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2276.829,
+      "end": 2281.099,
+      "label": "And this is the Belted Galloway bull, and his name's Crackers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2281.099,
+      "end": 2283.959,
+      "label": "and he's aptly named because he is a bit crazy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2283.999,
+      "end": 2286.909,
+      "label": "When I first got him, he was jumping over fences",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2286.909,
+      "end": 2290.099,
+      "label": "and getting in with the wrong cows and causing all sorts of problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2290.099,
+      "end": 2293.899,
+      "label": "He was never halter-trained as a calf like I'm doing with Nevis,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2293.899,
+      "end": 2295.119,
+      "label": "so he was a bit wild,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2295.119,
+      "end": 2298.159,
+      "label": "but he's settled down now and he's doing all right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2298.159,
+      "end": 2300.739,
+      "label": "He's a bit stubborn, trying to get him up to the fence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2300.739,
+      "end": 2304.629,
+      "label": "Go on, then! Go on, on you go! Trotting along well, now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2304.629,
+      "end": 2306.229,
+      "label": "We'll get there in a minute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2320.709,
+      "end": 2322.819,
+      "label": "All right, all right. Whoa, whoa, whoa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2322.819,
+      "end": 2326.009,
+      "label": "Will, the vet, is taking blood from Crackers now",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2326.009,
+      "end": 2327.979,
+      "label": "to test him for various diseases.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2327.979,
+      "end": 2330.279,
+      "label": "We lost our Belted Galloway last year to TB,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2330.279,
+      "end": 2332.015,
+      "label": "but the herd is now clear of TB,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2332.015,
+      "end": 2335.295,
+      "label": "but we have to keep an eye on all sorts of other cattle diseases.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2335.295,
+      "end": 2337.215,
+      "label": "So he's got a vacuum tube there -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2337.215,
+      "end": 2340.455,
+      "label": "he puts a needle into the bull's tail, that finds the vein, and then",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2340.455,
+      "end": 2344.955,
+      "label": "the blood is sucked into the tube and that's sent away for testing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2344.955,
+      "end": 2347.765,
+      "label": "There you go. Well, that's Crackers done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2347.765,
+      "end": 2349.965,
+      "label": "It's now time to find out if he's done his job",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2349.965,
+      "end": 2351.605,
+      "label": "and his ladies are pregnant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2352.775,
+      "end": 2354.515,
+      "label": "I've been nervous about this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2354.515,
+      "end": 2357.515,
+      "label": "and I don't want the same outcome as the horrible moment",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2357.515,
+      "end": 2359.485,
+      "label": "we discovered Eric's infertility,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2359.485,
+      "end": 2361.785,
+      "label": "when none of the Highlands were pregnant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2361.785,
+      "end": 2363.985,
+      "label": "So that's a fancy bit of kit you've got on there, Will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2363.985,
+      "end": 2366.325,
+      "label": "Yeah, we've got goggles now rather than a screen,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2366.325,
+      "end": 2369.565,
+      "label": "so you can see while you're working. It means you don't have to worry",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2369.565,
+      "end": 2372.375,
+      "label": "about looking at a screen. So you're not doing it manually -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2372.375,
+      "end": 2374.435,
+      "label": "you're using an electronic scanner?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2374.435,
+      "end": 2375.895,
+      "label": "Yes, an ultrasound scanner,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2375.895,
+      "end": 2379.035,
+      "label": "that means that we can tell when they're pregnant a lot earlier",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2379.035,
+      "end": 2381.605,
+      "label": "and it's a lot more reliable than just feeling. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2384.235,
+      "end": 2387.565,
+      "label": "I'm running the scanner over the reproductive tract,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2387.565,
+      "end": 2390.185,
+      "label": "initially looking for fluid, because in early pregnancy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2390.185,
+      "end": 2392.295,
+      "label": "the first thing you see is fluid in the uterus,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2392.295,
+      "end": 2395.015,
+      "label": "and then you'll find a little foetus floating in the fluid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2396.045,
+      "end": 2397.975,
+      "label": "Messy business. It is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2397.975,
+      "end": 2401.815,
+      "label": "It's always a tense moment when we're pregnancy testing the cattle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2401.815,
+      "end": 2404.345,
+      "label": "We want them to be giving birth to a calf every year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2404.345,
+      "end": 2407.395,
+      "label": "The gestation period from mating to birth is nine months,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2407.395,
+      "end": 2411.795,
+      "label": "so they give birth once a year, and we want to be, you know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2411.795,
+      "end": 2415.225,
+      "label": "improving the breed, getting more heifers to have in our herd,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2415.225,
+      "end": 2418.595,
+      "label": "and then also producing some steers for beef, so it's an important",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2418.595,
+      "end": 2421.365,
+      "label": "part of the business that these cows are breeding every year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2422.625,
+      "end": 2425.155,
+      "label": "She's a no, I'm afraid. This one's a no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2425.155,
+      "end": 2427.125,
+      "label": "COW MOOS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2430.925,
+      "end": 2436.035,
+      "label": "Not good news. I hope it's not the same for the rest of the herd.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2439.085,
+      "end": 2442.505,
+      "label": "Yes, she is pregnant. Great. We've got a foetus there. Wonderful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2442.505,
+      "end": 2446.535,
+      "label": "Excellent. Good news, excellent. Good old Cracker.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2452.025,
+      "end": 2456.245,
+      "label": "Thankfully, the whole herd is in calf apart from the first one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2456.245,
+      "end": 2458.205,
+      "label": "And, hopefully, the blood test results",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2458.205,
+      "end": 2461.115,
+      "label": "will show that our Belted Galloways are disease-free.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2467.865,
+      "end": 2470.535,
+      "label": "One of the problems with farming is that you never know",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2470.535,
+      "end": 2472.135,
+      "label": "quite what's round the corner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2472.135,
+      "end": 2474.285,
+      "label": "One minute it might be bad weather,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2474.285,
+      "end": 2477.005,
+      "label": "the next minute some kind of animal disease,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2477.005,
+      "end": 2479.965,
+      "label": "but, as farmers, we're a pretty resilient bunch,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2479.965,
+      "end": 2482.075,
+      "label": "so we've just got to get on with it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2487.225,
+      "end": 2490.085,
+      "label": "COWS MOO",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2496.885,
+      "end": 2499.365,
+      "label": "Rising high above north Pembrokeshire,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2499.365,
+      "end": 2502.325,
+      "label": "the dramatic hilltop of Carn Edward.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2505.975,
+      "end": 2508.795,
+      "label": "And from up here, there are breathtaking views",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2508.795,
+      "end": 2512.445,
+      "label": "of the valley just down there, and the Preseli Hills behind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2527.355,
+      "end": 2530.075,
+      "label": "Tucked away on the side of Carn Edward",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2530.075,
+      "end": 2532.515,
+      "label": "is the home of the Vaughan family.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2532.515,
+      "end": 2536.685,
+      "label": "They've been farming here for more than 600 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2536.685,
+      "end": 2541.235,
+      "label": "Today, eldest son Robert runs the 500-acre farm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2542.355,
+      "end": 2545.355,
+      "label": "He keeps 1,000 sheep, and ten years ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2545.355,
+      "end": 2549.385,
+      "label": "he decided to diversify and introduced this lot -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2549.385,
+      "end": 2550.555,
+      "label": "Longhorn cattle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2552.525,
+      "end": 2555.015,
+      "label": "So why have you chosen Longhorns, then, for your farm?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2555.015,
+      "end": 2556.555,
+      "label": "We wanted a cow which would graze",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2556.555,
+      "end": 2559.095,
+      "label": "the areas which weren't being grazed on the mountain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2559.095,
+      "end": 2560.735,
+      "label": "It's quite a large family farm",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2560.735,
+      "end": 2564.105,
+      "label": "and I wanted something which was low-maintenance, calved easily,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2564.105,
+      "end": 2567.295,
+      "label": "and we can crack on and do the sheep work and other jobs on the farm",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2567.295,
+      "end": 2570.435,
+      "label": "and not have to be following the cattle all day, worrying about them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2570.435,
+      "end": 2572.685,
+      "label": "So what's the history of this breed?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2572.685,
+      "end": 2574.135,
+      "label": "One of the oldest native breeds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.135,
+      "end": 2576.715,
+      "label": "Dual-purpose back in the day, and, from what I understand,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2576.715,
+      "end": 2578.965,
+      "label": "it used to produce the red Leicester cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2578.965,
+      "end": 2581.405,
+      "label": "They're predominantly a beef breed now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2581.405,
+      "end": 2584.175,
+      "label": "There's a connection with this herd and Adam's farm, isn't there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2584.175,
+      "end": 2586.655,
+      "label": "There is. It's a small world in the farming community.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2586.655,
+      "end": 2589.705,
+      "label": "We did buy a Bemborough sire, going back eight or nine years ago now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2589.705,
+      "end": 2592.375,
+      "label": "so there's a couple of his granddaughters here in the herd. Aw!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2592.375,
+      "end": 2594.715,
+      "label": "There's a great Countryfile connection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2594.715,
+      "end": 2596.645,
+      "label": "And this is quite a sizeable herd, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2596.645,
+      "end": 2598.045,
+      "label": "We're running around the 200.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2598.045,
+      "end": 2600.105,
+      "label": "I'd like to keep them all, but where do you stop?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2600.105,
+      "end": 2602.215,
+      "label": "It's true. There's only a limited amount of land.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2602.215,
+      "end": 2604.895,
+      "label": "They do look fabulous up here, though, don't they? They do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2604.895,
+      "end": 2607.655,
+      "label": "They look as if they've always been here, part of the landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2607.655,
+      "end": 2609.535,
+      "label": "They do look magnificent up here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2609.535,
+      "end": 2612.575,
+      "label": "but these beasts are prizewinners in the show ring,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2612.575,
+      "end": 2616.005,
+      "label": "and Robert's got what he thinks are the next stars in the making.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2616.005,
+      "end": 2618.395,
+      "label": "Yes, I'll go and get the other girl now. All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2618.395,
+      "end": 2621.065,
+      "label": "But if they're going to make an impression in the ring,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2621.065,
+      "end": 2622.325,
+      "label": "they've got to look the part,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2622.325,
+      "end": 2626.595,
+      "label": "so Robert's starting these newbies with a simple wash and dry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2626.595,
+      "end": 2627.905,
+      "label": "Cold water? Well, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2627.905,
+      "end": 2630.955,
+      "label": "You've got to let them know you're coming up to them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2630.955,
+      "end": 2631.945,
+      "label": "Bit of a shock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2634.425,
+      "end": 2637.565,
+      "label": "Incredibly calm, isn't she? Yes. That's the breeding.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2637.565,
+      "end": 2639.625,
+      "label": "That's the breeding. Would you give them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2639.625,
+      "end": 2642.725,
+      "label": "a full sort of salon treatment before they head off to the show?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2642.725,
+      "end": 2646.095,
+      "label": "As good as, yes. But rustic-style.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2646.095,
+      "end": 2648.015,
+      "label": "Like this? That's the way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2650.365,
+      "end": 2654.395,
+      "label": "'Now for the shampoo.' Just let her know I'm coming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2654.395,
+      "end": 2656.875,
+      "label": "From the front, let her know you're coming up to her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2656.875,
+      "end": 2659.695,
+      "label": "Here I am. Here I am. Here I am.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2661.145,
+      "end": 2662.925,
+      "label": "There we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2662.925,
+      "end": 2665.555,
+      "label": "What do you get out of showing them? Why do you do it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2665.555,
+      "end": 2668.225,
+      "label": "You don't necessarily make money out of it, do you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2668.225,
+      "end": 2669.345,
+      "label": "It's a busman's holiday.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2669.345,
+      "end": 2672.115,
+      "label": "It's catching up with fellow farmers and like-minded people,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2672.115,
+      "end": 2673.805,
+      "label": "and we're proud of the cattle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2673.805,
+      "end": 2675.815,
+      "label": "so we're going to do our best to show them off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2675.815,
+      "end": 2679.895,
+      "label": "A nice sort of massage, there. It does. It sedates them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2679.895,
+      "end": 2682.995,
+      "label": "And for the full salon treatment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2683.035,
+      "end": 2685.945,
+      "label": "it's a quick blow-dry with the \"livestock hairdryer\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2685.945,
+      "end": 2689.035,
+      "label": "AIR WHOOSHES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2689.035,
+      "end": 2690.675,
+      "label": "How's that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2694.715,
+      "end": 2697.245,
+      "label": "There we go. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2699.305,
+      "end": 2701.225,
+      "label": "You see how it lifts the coat up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2701.225,
+      "end": 2706.755,
+      "label": "The full blow dry! Yes. It's really fluffy now. Yes. She looks fabulous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2706.755,
+      "end": 2708.535,
+      "label": "You are welcome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2710.465,
+      "end": 2715.055,
+      "label": "Keeping Longhorn cattle is proving to be a bit of a success story here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2715.055,
+      "end": 2718.855,
+      "label": "They're not only highly prized at shows - they're tasty meat, too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2720.685,
+      "end": 2723.725,
+      "label": "So you've got your own butchery here, then? Yes, we have.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2723.725,
+      "end": 2726.165,
+      "label": "It's a little gem, isn't it? It's fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2726.165,
+      "end": 2729.305,
+      "label": "And once you have butchered your own pieces, where do you sell them?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2729.305,
+      "end": 2733.055,
+      "label": "We depend a lot on farmers' markets locally and up the M4 corridor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2733.055,
+      "end": 2735.165,
+      "label": "we do food festivals around the country...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2735.165,
+      "end": 2737.325,
+      "label": "And Longhorns are pretty rare, then, out there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2737.325,
+      "end": 2740.225,
+      "label": "It's something a bit different, so it adds a bit of value, then,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2740.225,
+      "end": 2743.935,
+      "label": "because people want to try it as they've heard a bit about it. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2743.935,
+      "end": 2746.605,
+      "label": "I'm going to have a go, see if I can learn what I need to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2746.605,
+      "end": 2749.375,
+      "label": "So what are the different cuts that you can get from beef?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2749.375,
+      "end": 2752.655,
+      "label": "Well, when you start off with a hindquarter, you've got the fillet,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2752.655,
+      "end": 2756.025,
+      "label": "the sirloin, the rump, then you're working up to the joints,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2756.025,
+      "end": 2760.105,
+      "label": "the silverside, the top rump, or thick flank, as some people call it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2760.105,
+      "end": 2763.015,
+      "label": "It's quite a skill to produce these cuts of meat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2763.015,
+      "end": 2766.715,
+      "label": "Fortunately, I'm only being let loose on a couple of steaks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2766.715,
+      "end": 2770.473,
+      "label": "So, Rob, what is it that makes the taste of the Longhorn so good?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2770.473,
+      "end": 2773.473,
+      "label": "It's the marbling in the old native breeds which adds to the cooking,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2773.473,
+      "end": 2776.943,
+      "label": "and I always joke you can kill it twice and it still tastes good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2776.943,
+      "end": 2778.393,
+      "label": "SHE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2778.393,
+      "end": 2780.313,
+      "label": "What cut is this, now? Sirloin steak.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2780.313,
+      "end": 2783.173,
+      "label": "Sirloin, that sounds good. There we are. Just watch your fingers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2783.173,
+      "end": 2784.583,
+      "label": "All right. How thick? How wide?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2785.663,
+      "end": 2789.173,
+      "label": "How do you like it? Yeah. About there? That's fine. There we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2789.173,
+      "end": 2791.423,
+      "label": "That's a nice steak, there. That is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2792.833,
+      "end": 2795.693,
+      "label": "How about that? Oh! Look at the colouring in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2795.693,
+      "end": 2798.693,
+      "label": "That's pretty fabulous, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2798.693,
+      "end": 2801.643,
+      "label": "How about that? Lovely. Lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2801.643,
+      "end": 2803.283,
+      "label": "All we need to do now is cook it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2811.063,
+      "end": 2813.363,
+      "label": "Probably the best steak in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2816.413,
+      "end": 2819.223,
+      "label": "Nearly ready? It's looking good, isn't it? We'll give it a go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2819.223,
+      "end": 2822.413,
+      "label": "Shall we serve it up? Let's get a plate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2822.413,
+      "end": 2827.753,
+      "label": "And then...crack on! Give it a go. How about that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2827.753,
+      "end": 2831.323,
+      "label": "Will you join me? Please. Thank you. Come on, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2831.323,
+      "end": 2835.443,
+      "label": "Let's give this a try. Ooh, wow. It cuts pretty smoothly, doesn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2835.443,
+      "end": 2836.993,
+      "label": "I hardly ever eat meat, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2836.993,
+      "end": 2839.053,
+      "label": "I only ever save it for the good stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2839.053,
+      "end": 2841.583,
+      "label": "I'll let you have a go on that one, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2841.583,
+      "end": 2845.473,
+      "label": "Oh, wow. That melts. Mm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2845.473,
+      "end": 2847.393,
+      "label": "SHE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2847.393,
+      "end": 2849.553,
+      "label": "There you go. I'm on my second piece.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2849.553,
+      "end": 2851.803,
+      "label": "I'm not the only one doing sampling this week.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2851.803,
+      "end": 2855.043,
+      "label": "John is also trying a local delight - a home-brew,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2855.043,
+      "end": 2856.773,
+      "label": "but before that, let's find out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2856.773,
+      "end": 2860.803,
+      "label": "what the weather will be like this week, with the Countryfile forecast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2939.793,
+      "end": 2946.783,
+      "label": ".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2959.623,
+      "end": 2963.793,
+      "label": "The village of Cwm Gwaun, in the Pembrokeshire Coast National Park.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2963.793,
+      "end": 2968.573,
+      "label": "In this remote Welsh valley, it feels as if time has stood still.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2968.573,
+      "end": 2972.373,
+      "label": "And, in a kind of way, it has, because here the past plays",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2972.373,
+      "end": 2975.423,
+      "label": "an important part in modern everyday life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2975.423,
+      "end": 2976.643,
+      "label": "And in the local school,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2976.643,
+      "end": 2980.723,
+      "label": "children are brought up to respect the old traditions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2985.173,
+      "end": 2988.223,
+      "label": "Enfys Howells is head teacher of the tiny school",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2988.223,
+      "end": 2990.333,
+      "label": "at the heart of this deep valley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2991.643,
+      "end": 2994.503,
+      "label": "Well, this is the school motto, Enfys, isn't it, in Welsh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2994.503,
+      "end": 2996.283,
+      "label": "Can you translate it for me, please?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2996.283,
+      "end": 2999.283,
+      "label": "The roots of the past are the branches of the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2999.283,
+      "end": 3002.563,
+      "label": "Gwreiddiau'r gorffennol canghennau'r dyfodol.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3002.563,
+      "end": 3005.333,
+      "label": "And is that very true in this valley?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3005.333,
+      "end": 3007.813,
+      "label": "Yes, very much so, because most of the people that live here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3007.813,
+      "end": 3009.923,
+      "label": "have lived here all their lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3009.923,
+      "end": 3014.523,
+      "label": "We're on the fourth generation of my family to come to this school.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3014.523,
+      "end": 3018.783,
+      "label": "Even if you move away, you've always got Gwaun Valley in your heart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3018.783,
+      "end": 3020.143,
+      "label": "And so there's no danger,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3020.143,
+      "end": 3023.993,
+      "label": "really, in this valley losing its character, losing its people?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3023.993,
+      "end": 3026.243,
+      "label": "Never - we wouldn't let it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3026.243,
+      "end": 3029.243,
+      "label": "And there is one very special tradition around here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3029.243,
+      "end": 3032.753,
+      "label": "that doesn't really happen anywhere else? No, definitely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3032.753,
+      "end": 3034.493,
+      "label": "There's a very special tradition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3034.493,
+      "end": 3038.333,
+      "label": "ALL: Blwyddyn Newydd Dda!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3038.373,
+      "end": 3040.673,
+      "label": "Happy New Year!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3040.673,
+      "end": 3042.743,
+      "label": "Well, that might sound a little strange,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3042.743,
+      "end": 3045.363,
+      "label": "but here in the Gwaun Valley, it's perfectly normal,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3045.363,
+      "end": 3048.223,
+      "label": "because when it comes to celebrating New Year, they've been",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3048.223,
+      "end": 3053.143,
+      "label": "out of step with the rest of us for more than 250 years now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3053.143,
+      "end": 3055.963,
+      "label": "That's because they still follow the Julian calendar,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3055.963,
+      "end": 3058.023,
+      "label": "which was in common use everywhere",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3058.023,
+      "end": 3063.463,
+      "label": "until it was replaced by the Gregorian calendar in 1752.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3063.463,
+      "end": 3066.503,
+      "label": "So when it comes to New Year, we celebrate it, obviously,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3066.503,
+      "end": 3069.743,
+      "label": "on 1st January, but here in the Gwaun Valley",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3069.743,
+      "end": 3071.993,
+      "label": "following the Julian calendar,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3071.993,
+      "end": 3075.413,
+      "label": "for them, New Year doesn't start until the 13th.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3080.153,
+      "end": 3082.963,
+      "label": "No-one knows local tradition and folklore",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3082.963,
+      "end": 3085.683,
+      "label": "better than historian Brian John.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3085.683,
+      "end": 3088.583,
+      "label": "Of course, it all goes back many centuries, doesn't it, to the Pope",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3088.583,
+      "end": 3093.513,
+      "label": "wanting to rearrange the calendar to fit in better with festivities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3093.513,
+      "end": 3099.323,
+      "label": "Yes, Pope Gregory, in the 16th century, wanted to get the calendar",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3099.323,
+      "end": 3102.323,
+      "label": "regularised in some way, because it was a little chaotic,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3102.323,
+      "end": 3105.833,
+      "label": "partly related to the problems of fixing the date of Easter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3105.833,
+      "end": 3108.133,
+      "label": "When he introduced the Gregorian calendar,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3108.133,
+      "end": 3111.323,
+      "label": "it was much more accurate than the old one, which had a rather",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3111.323,
+      "end": 3115.073,
+      "label": "unfortunate habit of losing three days every few centuries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3115.073,
+      "end": 3116.343,
+      "label": "But why was it, do you think,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3116.343,
+      "end": 3120.793,
+      "label": "that just here, in this small little valley, they refused to change?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3120.793,
+      "end": 3121.823,
+      "label": "BRIAN CHUCKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3121.823,
+      "end": 3125.203,
+      "label": "I suspect there might have been a few other parts of Britain that were",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3125.203,
+      "end": 3128.343,
+      "label": "reluctant as well, but the old story is, of course, that people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3128.343,
+      "end": 3132.471,
+      "label": "were very worried about losing 11 days of pay or whatever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3132.471,
+      "end": 3134.251,
+      "label": "It's a little bit of a myth, that, I think.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3134.251,
+      "end": 3137.721,
+      "label": "Maybe it's more that they just wanted to stay with the old ways.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3137.721,
+      "end": 3139.691,
+      "label": "I suspect so, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3139.691,
+      "end": 3143.251,
+      "label": "Has Easter shifted as well, and other celebrations?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3143.251,
+      "end": 3145.271,
+      "label": "No, they keep everything else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3145.271,
+      "end": 3147.891,
+      "label": "Hen Galan is the big celebration.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.891,
+      "end": 3151.171,
+      "label": "And, of course, there's the tradition of the calennig,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3151.171,
+      "end": 3154.881,
+      "label": "from the original Latin root of the word meaning to call,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3154.881,
+      "end": 3159.101,
+      "label": "because in the early days, the first day of every month was announced",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3159.101,
+      "end": 3163.221,
+      "label": "in the community, because people were not very good at remembering dates.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3163.221,
+      "end": 3165.611,
+      "label": "ALL: Blwyddyn Newydd Dda!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3168.561,
+      "end": 3171.191,
+      "label": "Happy New Year. Blwyddyn Newydd Dda.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3171.191,
+      "end": 3175.411,
+      "label": "Children from the valley travel up to 18 miles from house to house,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3175.411,
+      "end": 3175.451,
+      "label": "serenading local residents",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3175.451,
+      "end": 3179.351,
+      "label": "with traditional Welsh songs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3179.351,
+      "end": 3182.821,
+      "label": "In return, they receive their calennig - or New Year gifts -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3182.821,
+      "end": 3184.601,
+      "label": "of sweets, fruit and money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3184.601,
+      "end": 3188.861,
+      "label": "ALL: # Rhowch yn hael i'r rhai gwael",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3188.861,
+      "end": 3192.241,
+      "label": "# Pawb sy'n ffyddlon i roi rhoddion...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3192.241,
+      "end": 3197.491,
+      "label": "What do you like best about Hen Galan? The singing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3197.491,
+      "end": 3203.251,
+      "label": "And we get money. What do you spend your money on? To have a tractor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3203.251,
+      "end": 3206.961,
+      "label": "When you go out singing, do you go in all weathers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3206.961,
+      "end": 3209.631,
+      "label": "We'll always go round, because it's so special to us,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3209.631,
+      "end": 3212.491,
+      "label": "so it doesn't matter what the weather is -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3212.491,
+      "end": 3217.361,
+      "label": "if there's rain or even if it's boiling hot, but we always go out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3217.361,
+      "end": 3221.021,
+      "label": "And I've got some pictures here of when it was really snowing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3221.021,
+      "end": 3224.121,
+      "label": "It was massive - about 12 feet, 10 feet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3224.121,
+      "end": 3227.681,
+      "label": "And what happens when you've finished all your singing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3227.681,
+      "end": 3232.321,
+      "label": "We go home and then about seven o'clock we go down to the hotel,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3232.321,
+      "end": 3237.381,
+      "label": "down the road in Gellifawr, and have a little party there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3237.381,
+      "end": 3240.901,
+      "label": "THEY SING IN WELSH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3245.681,
+      "end": 3249.481,
+      "label": "And it's not just children who celebrate. For grown-ups,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3249.481,
+      "end": 3255.381,
+      "label": "the spirit of Hen Galan has for many years been home-brewed beer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3255.381,
+      "end": 3258.811,
+      "label": "Hedd Davies's family recipe has helped welcome in",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3258.811,
+      "end": 3260.961,
+      "label": "the festivities for generations.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3260.961,
+      "end": 3265.321,
+      "label": "Well, this is it, then - the special Hen Galan brew. Yes. Yes, certainly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3265.321,
+      "end": 3269.211,
+      "label": "How strong is it, any idea? Well, it's a lot stronger",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3269.211,
+      "end": 3272.071,
+      "label": "than what you get in the pub. THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3272.071,
+      "end": 3273.901,
+      "label": "Well, I won't sip it yet, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3273.901,
+      "end": 3277.561,
+      "label": "You turn your kitchen into the brewery? Yes. To make this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3277.561,
+      "end": 3281.121,
+      "label": "Where did you get this from? Well, this was my grandmother's boiler.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3281.121,
+      "end": 3284.961,
+      "label": "Really? Yes. She used to do it years ago, and when she left this house,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3284.961,
+      "end": 3287.451,
+      "label": "she left the boiler, so I had to carry on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3287.451,
+      "end": 3290.031,
+      "label": "I can remember my grandmother having something like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3290.031,
+      "end": 3293.541,
+      "label": "I think she boiled clothes in it, didn't make beer. Ah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3293.541,
+      "end": 3296.171,
+      "label": "First, malt is poured into the water",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3296.171,
+      "end": 3299.031,
+      "label": "sourced from a well on the family farm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3299.031,
+      "end": 3302.961,
+      "label": "And how important do you reckon it is to be using the local water?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3302.961,
+      "end": 3307.041,
+      "label": "I think it's a vital ingredient. It is water straight off the Preselis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3308.641,
+      "end": 3311.591,
+      "label": "Now you can use my grandmother's spoon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3311.591,
+      "end": 3314.501,
+      "label": "A good old beer-stirring spoon. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3314.501,
+      "end": 3318.391,
+      "label": "'Next, a special something is needed to strain the hops.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3318.391,
+      "end": 3319.701,
+      "label": "Get my sock...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3319.701,
+      "end": 3321.721,
+      "label": "A sock?! A sock, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3321.721,
+      "end": 3323.591,
+      "label": "My grandmother used to use an old stocking to put the hops in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3324.441,
+      "end": 3327.391,
+      "label": "This is the story of three boys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3327.391,
+      "end": 3329.171,
+      "label": "Cousins.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3329.171,
+      "end": 3331.001,
+      "label": "They played together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3331.001,
+      "end": 3333.621,
+      "label": "grew up together...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3334.801,
+      "end": 3336.531,
+      "label": "..worked together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3336.531,
+      "end": 3338.831,
+      "label": "and celebrated together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3338.831,
+      "end": 3340.141,
+      "label": "but when the King,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3340.141,
+      "end": 3342.671,
+      "label": "the Kaiser and the Tsar fell out...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3344.171,
+      "end": 3346.611,
+      "label": "..the whole world felt it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3354.481,
+      "end": 3355.471,
+      "label": "ALL: Happy New Year!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3355.471,
+      "end": 3357.111,
+      "label": "SHE PANTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3357.111,
+      "end": 3358.751,
+      "label": "TV ON SOFTLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3358.751,
+      "end": 3360.251,
+      "label": "HE CHUCKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3360.251,
+      "end": 3362.361,
+      "label": "MUSIC ON TV",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3362.361,
+      "end": 3365.271,
+      "label": "'Let's bring you...' '..The latest headlines...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3365.271,
+      "end": 3366.631,
+      "label": "'He's not your father.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3366.631,
+      "end": 3368.361,
+      "label": "HE SNORES, SNOOKER ON TV",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3368.361,
+      "end": 3370.701,
+      "label": "CHEERING '..With some outbreaks of rain.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3370.701,
+      "end": 3374.031,
+      "label": "PROGRAMMES ON TV CHANGE RAPIDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3374.031,
+      "end": 3376.801,
+      "label": "Every year comes in weekly instalments.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3376.801,
+      "end": 3381.531,
+      "label": "So, why not pay your TV licence in weekly instalments, too?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3385.191,
+      "end": 3387.861,
+      "label": "I am the mischief-maker",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3387.861,
+      "end": 3390.441,
+      "label": "I am the ink-black sky",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3390.441,
+      "end": 3393.301,
+      "label": "My hands clap the thunder",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3393.301,
+      "end": 3396.821,
+      "label": "All order I defy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3396.821,
+      "end": 3400.331,
+      "label": "Yet here you are, all steely",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3400.331,
+      "end": 3403.051,
+      "label": "With glory in your sight",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3403.051,
+      "end": 3405.391,
+      "label": "If you expect to beat me...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3405.391,
+      "end": 3408.491,
+      "label": "You'd best prepare to fight.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5975971110288619531"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5975971110288619531.vtt",
+    "converted_at": "2026-01-28T11:09:25.268034+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BT6nLJAINgo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BT6nLJAINgo-8-rgb_front.mp4",
+  "duration_sec": 11.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.64,
+      "end": 11.81,
+      "label": "First you're going to need your strap.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First you're going to need your strap.",
+  "metadata": {
+    "video_id": "BT6nLJAINgo",
+    "sentence_id": "BT6nLJAINgo_1",
+    "video_name": "BT6nLJAINgo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.284809+00:00Z"
+  }
+}

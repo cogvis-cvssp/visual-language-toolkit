@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "01j1UveqztE_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/01j1UveqztE-3-rgb_front.mp4",
+  "duration_sec": 42.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.81,
+      "end": 42.01,
+      "label": "I designate it as my space.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I designate it as my space.",
+  "metadata": {
+    "video_id": "01j1UveqztE",
+    "sentence_id": "01j1UveqztE_6",
+    "video_name": "01j1UveqztE-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.544907+00:00Z"
+  }
+}

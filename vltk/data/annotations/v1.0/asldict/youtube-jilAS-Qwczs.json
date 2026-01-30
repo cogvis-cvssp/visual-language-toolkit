@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jilAS-Qwczs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jilAS-Qwczs.mp4",
+  "glosses": [
+    "diatomic"
+  ],
+  "metadata": {
+    "word": "diatomic",
+    "entry_word": "diatomic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jilAS-Qwczs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/diatomic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.345877+00:00Z"
+  }
+}

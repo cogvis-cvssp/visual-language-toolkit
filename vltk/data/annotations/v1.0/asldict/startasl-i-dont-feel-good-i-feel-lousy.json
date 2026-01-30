@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-i-dont-feel-good-i-feel-lousy",
+  "dataset": "asldict",
+  "video_relative_path": "videos/i-dont-feel-good-i-feel-lousy.mp4",
+  "glosses": [
+    "i dont feel good i feel lousy"
+  ],
+  "metadata": {
+    "word": "i dont feel good i feel lousy",
+    "entry_word": "i dont feel good i feel lousy",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/i-dont-feel-good-i-feel-lousy.mp4",
+    "word_page_link": "https://www.signasl.org/sign/i-dont-feel-good-i-feel-lousy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.459767+00:00Z"
+  }
+}

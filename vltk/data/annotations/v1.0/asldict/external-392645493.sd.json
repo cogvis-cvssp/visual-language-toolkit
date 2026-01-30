@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392645493.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392645493.sd.mp4?s=c9a10f26835802c1631caae5a7b7d46030c24174&profile_id=164",
+  "glosses": [
+    "supersensitized"
+  ],
+  "metadata": {
+    "word": "supersensitized",
+    "entry_word": "Allergic",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392645493.sd.mp4?s=c9a10f26835802c1631caae5a7b7d46030c24174&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/supersensitized"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.000503+00:00Z"
+  }
+}

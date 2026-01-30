@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ScXGXB2dNCA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ScXGXB2dNCA.mp4",
+  "glosses": [
+    "scent"
+  ],
+  "metadata": {
+    "word": "scent",
+    "entry_word": "fragrance",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ScXGXB2dNCA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/scent"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.344852+00:00Z"
+  }
+}

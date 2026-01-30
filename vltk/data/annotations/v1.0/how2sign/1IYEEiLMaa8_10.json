@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1IYEEiLMaa8_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1IYEEiLMaa8-5-rgb_front.mp4",
+  "duration_sec": 120.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 109.1,
+      "end": 120.57,
+      "label": "They work really well to go around the border of some of your leaded and foiled projects, as well, to add an extra dimension and elegance to them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They work really well to go around the border of some of your leaded and foiled projects, as well, to add an extra dimension and elegance to them.",
+  "metadata": {
+    "video_id": "1IYEEiLMaa8",
+    "sentence_id": "1IYEEiLMaa8_10",
+    "video_name": "1IYEEiLMaa8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.887535+00:00Z"
+  }
+}

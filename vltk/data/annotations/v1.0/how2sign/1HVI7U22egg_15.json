@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1HVI7U22egg_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1HVI7U22egg-5-rgb_front.mp4",
+  "duration_sec": 95.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.91,
+      "end": 95.14,
+      "label": "It tastes amazing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It tastes amazing.",
+  "metadata": {
+    "video_id": "1HVI7U22egg",
+    "sentence_id": "1HVI7U22egg_15",
+    "video_name": "1HVI7U22egg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.855913+00:00Z"
+  }
+}

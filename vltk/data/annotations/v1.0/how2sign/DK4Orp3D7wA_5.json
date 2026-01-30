@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DK4Orp3D7wA_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DK4Orp3D7wA-8-rgb_front.mp4",
+  "duration_sec": 35.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.44,
+      "end": 35.75,
+      "label": "It all depends on, sort of, what's going on or the underlying cause of the insomnia.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It all depends on, sort of, what's going on or the underlying cause of the insomnia.",
+  "metadata": {
+    "video_id": "DK4Orp3D7wA",
+    "sentence_id": "DK4Orp3D7wA_5",
+    "video_name": "DK4Orp3D7wA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.718447+00:00Z"
+  }
+}

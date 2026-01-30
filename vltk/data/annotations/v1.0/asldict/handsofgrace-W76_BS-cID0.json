@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "handsofgrace-W76_BS-cID0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/W76_BS-cID0.mp4",
+  "glosses": [
+    "primal"
+  ],
+  "metadata": {
+    "word": "primal",
+    "entry_word": "Cardinal",
+    "entry_source": "Hands of Grace",
+    "video_link": "https://media.signbsl.com/videos/asl/handsofgrace/mp4/W76_BS-cID0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/primal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.921133+00:00Z"
+  }
+}

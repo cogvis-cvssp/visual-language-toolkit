@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391915182.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391915182.sd.mp4?s=923934606aacc12c996088a74e00a4a476f9eee8&profile_id=164",
+  "glosses": [
+    "curse swear"
+  ],
+  "metadata": {
+    "word": "curse swear",
+    "entry_word": "Curse (Swear)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391915182.sd.mp4?s=923934606aacc12c996088a74e00a4a476f9eee8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/curse-swear"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.756872+00:00Z"
+  }
+}

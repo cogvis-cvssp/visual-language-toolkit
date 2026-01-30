@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RL3mqA0x1L8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RL3mqA0x1L8.mp4",
+  "glosses": [
+    "nonintoxicating"
+  ],
+  "metadata": {
+    "word": "nonintoxicating",
+    "entry_word": "nonintoxicating",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RL3mqA0x1L8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonintoxicating"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.378193+00:00Z"
+  }
+}

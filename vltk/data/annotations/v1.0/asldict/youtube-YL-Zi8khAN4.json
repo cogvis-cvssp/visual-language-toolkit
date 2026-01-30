@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YL-Zi8khAN4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YL-Zi8khAN4.mp4",
+  "glosses": [
+    "heuristic rule"
+  ],
+  "metadata": {
+    "word": "heuristic rule",
+    "entry_word": "heuristic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YL-Zi8khAN4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/heuristic-rule"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.993504+00:00Z"
+  }
+}

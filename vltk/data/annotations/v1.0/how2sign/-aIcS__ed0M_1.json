@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-aIcS__ed0M_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-aIcS__ed0M-8-rgb_front.mp4",
+  "duration_sec": 18.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.94,
+      "end": 18.96,
+      "label": "If you're doing this at home, maybe do it in the shower or even outside for that matter, in the middle of a large area, maybe not, definitely not on a carpeted area or anywhere where there's fabric.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're doing this at home, maybe do it in the shower or even outside for that matter, in the middle of a large area, maybe not, definitely not on a carpeted area or anywhere where there's fabric.",
+  "metadata": {
+    "video_id": "-aIcS__ed0M",
+    "sentence_id": "-aIcS__ed0M_1",
+    "video_name": "-aIcS__ed0M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.315174+00:00Z"
+  }
+}

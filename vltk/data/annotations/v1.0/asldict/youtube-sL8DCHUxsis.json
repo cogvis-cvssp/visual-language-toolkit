@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sL8DCHUxsis",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sL8DCHUxsis.mp4",
+  "glosses": [
+    "smoother"
+  ],
+  "metadata": {
+    "word": "smoother",
+    "entry_word": "smoother",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sL8DCHUxsis.mp4",
+    "word_page_link": "https://www.signasl.org/sign/smoother"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.073247+00:00Z"
+  }
+}

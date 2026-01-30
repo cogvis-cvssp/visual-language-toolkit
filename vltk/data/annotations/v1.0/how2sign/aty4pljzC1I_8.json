@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aty4pljzC1I_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aty4pljzC1I-4-rgb_front.mp4",
+  "duration_sec": 41.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.0,
+      "end": 41.44,
+      "label": "If I'm a defender and I'm trying to defend this fast break, and I come back, if he throws a chest pass here, it's real easy for me to come out and knock that chest pass away.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If I'm a defender and I'm trying to defend this fast break, and I come back, if he throws a chest pass here, it's real easy for me to come out and knock that chest pass away.",
+  "metadata": {
+    "video_id": "aty4pljzC1I",
+    "sentence_id": "aty4pljzC1I_8",
+    "video_name": "aty4pljzC1I-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.591417+00:00Z"
+  }
+}

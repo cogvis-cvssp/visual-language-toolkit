@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CerG8JKzDIE_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CerG8JKzDIE-8-rgb_front.mp4",
+  "duration_sec": 53.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.81,
+      "end": 53.83,
+      "label": "If you're really buying into this and you want to try to hit a golf ball like a baseball, try to watch the club hit the ball, try to see it!",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're really buying into this and you want to try to hit a golf ball like a baseball, try to watch the club hit the ball, try to see it!",
+  "metadata": {
+    "video_id": "CerG8JKzDIE",
+    "sentence_id": "CerG8JKzDIE_9",
+    "video_name": "CerG8JKzDIE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.545870+00:00Z"
+  }
+}

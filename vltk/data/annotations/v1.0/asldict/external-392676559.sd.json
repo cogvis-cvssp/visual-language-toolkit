@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392676559.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392676559.sd.mp4?s=c4fa17ae367197d11d22e4cd37c7ecafcb31878b&profile_id=164",
+  "glosses": [
+    "fish swallow"
+  ],
+  "metadata": {
+    "word": "fish swallow",
+    "entry_word": "Fish Swallow",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392676559.sd.mp4?s=c4fa17ae367197d11d22e4cd37c7ecafcb31878b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/fish-swallow"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.170782+00:00Z"
+  }
+}

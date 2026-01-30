@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1UPmMYcFIWM_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1UPmMYcFIWM-5-rgb_front.mp4",
+  "duration_sec": 131.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 110.14,
+      "end": 131.08,
+      "label": "What you will do is siphon the air out with a siphon process and go back to injection and you will do this process a couple of times until you have the break completely filled with resin.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What you will do is siphon the air out with a siphon process and go back to injection and you will do this process a couple of times until you have the break completely filled with resin.",
+  "metadata": {
+    "video_id": "1UPmMYcFIWM",
+    "sentence_id": "1UPmMYcFIWM_9",
+    "video_name": "1UPmMYcFIWM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.204640+00:00Z"
+  }
+}

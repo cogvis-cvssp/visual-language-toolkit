@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395745373.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395745373.sd.mp4?s=de532d034dc32ed235d95fd6502dac240c5c2b6a&profile_id=164",
+  "glosses": [
+    "wad"
+  ],
+  "metadata": {
+    "word": "wad",
+    "entry_word": "Chew",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395745373.sd.mp4?s=de532d034dc32ed235d95fd6502dac240c5c2b6a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wad"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.856961+00:00Z"
+  }
+}

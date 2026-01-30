@@ -4,15 +4,14 @@ Translation metrics for sign language to text evaluation.
 Supports BLEU, ROUGE, and other standard MT metrics.
 """
 
-from typing import List, Dict, Optional, Union
 import numpy as np
 
 
 def translation_metrics(
-    predictions: List[str],
-    references: List[str],
-    metrics: Optional[List[str]] = None,
-) -> Dict[str, float]:
+    predictions: list[str],
+    references: list[str],
+    metrics: list[str] | None = None,
+) -> dict[str, float]:
     """
     Compute translation metrics.
 
@@ -57,8 +56,8 @@ def translation_metrics(
 
 
 def bleu_score(
-    predictions: List[str],
-    references: List[str],
+    predictions: list[str],
+    references: list[str],
     n: int = 4,
     lowercase: bool = True,
 ) -> float:
@@ -83,6 +82,9 @@ def bleu_score(
         predictions = [p.lower() for p in predictions]
         references = [r.lower() for r in references]
 
+    # SacreBLEU expects references as list of reference documents
+    # Each document is a list of all references for each sentence position
+    # For single reference per sentence: [references] where references = [ref1, ref2, ...]
     bleu = sacrebleu.corpus_bleu(
         predictions,
         [references],
@@ -99,8 +101,8 @@ def bleu_score(
 
 
 def rouge_score(
-    predictions: List[str],
-    references: List[str],
+    predictions: list[str],
+    references: list[str],
     variant: str = "rougeL",
 ) -> float:
     """
@@ -130,15 +132,18 @@ def rouge_score(
 
 
 def _compute_bleu(
-    predictions: List[str],
-    references: List[str],
-) -> Dict[str, float]:
+    predictions: list[str],
+    references: list[str],
+) -> dict[str, float]:
     """Compute BLEU scores for all n-gram orders."""
     try:
         import sacrebleu
     except ImportError:
         raise ImportError("sacrebleu required: pip install vltk[metrics]")
 
+    # SacreBLEU expects references as list of reference documents
+    # Each document is a list of all references for each sentence position
+    # For single reference per sentence: [references] where references = [ref1, ref2, ...]
     bleu = sacrebleu.corpus_bleu(
         [p.lower() for p in predictions],
         [[r.lower() for r in references]],
@@ -153,7 +158,7 @@ def _compute_bleu(
     return results
 
 
-def wer(predictions: List[str], references: List[str]) -> float:
+def wer(predictions: list[str], references: list[str]) -> float:
     """
     Compute Word Error Rate.
 
@@ -179,7 +184,7 @@ def wer(predictions: List[str], references: List[str]) -> float:
     return total_errors / max(total_words, 1)
 
 
-def _levenshtein_distance(s1: List[str], s2: List[str]) -> int:
+def _levenshtein_distance(s1: list[str], s2: list[str]) -> int:
     """Compute Levenshtein distance between two sequences."""
     if len(s1) < len(s2):
         return _levenshtein_distance(s2, s1)

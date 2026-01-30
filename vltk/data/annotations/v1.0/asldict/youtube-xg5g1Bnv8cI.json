@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xg5g1Bnv8cI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xg5g1Bnv8cI.mp4",
+  "glosses": [
+    "love"
+  ],
+  "metadata": {
+    "word": "love",
+    "entry_word": "love",
+    "entry_source": "ASL Kids",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xg5g1Bnv8cI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/love"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.973572+00:00Z"
+  }
+}

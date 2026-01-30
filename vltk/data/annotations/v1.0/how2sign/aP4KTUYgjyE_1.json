@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aP4KTUYgjyE_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aP4KTUYgjyE-8-rgb_front.mp4",
+  "duration_sec": 9.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 3.23,
+      "end": 9.31,
+      "label": "This is a core exercise, you can do any place you've got a floor.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is a core exercise, you can do any place you've got a floor.",
+  "metadata": {
+    "video_id": "aP4KTUYgjyE",
+    "sentence_id": "aP4KTUYgjyE_1",
+    "video_name": "aP4KTUYgjyE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.479537+00:00Z"
+  }
+}

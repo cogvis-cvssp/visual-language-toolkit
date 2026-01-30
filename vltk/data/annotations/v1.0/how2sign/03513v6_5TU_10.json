@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "03513v6_5TU_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/03513v6_5TU-8-rgb_front.mp4",
+  "duration_sec": 64.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.1,
+      "end": 64.61,
+      "label": "We move on up to a nice barrel saddle of a name brand, that's going to be better probably upwards of eight hundred dollars.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We move on up to a nice barrel saddle of a name brand, that's going to be better probably upwards of eight hundred dollars.",
+  "metadata": {
+    "video_id": "03513v6_5TU",
+    "sentence_id": "03513v6_5TU_10",
+    "video_name": "03513v6_5TU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.595000+00:00Z"
+  }
+}

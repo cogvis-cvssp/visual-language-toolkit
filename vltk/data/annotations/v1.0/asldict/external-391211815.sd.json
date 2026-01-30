@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391211815.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391211815.sd.mp4?s=d9c7c52be573632fac9dad217e7bb1dbbec839d1&profile_id=164",
+  "glosses": [
+    "insight"
+  ],
+  "metadata": {
+    "word": "insight",
+    "entry_word": "Brainstorm",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391211815.sd.mp4?s=d9c7c52be573632fac9dad217e7bb1dbbec839d1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/insight"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.856699+00:00Z"
+  }
+}

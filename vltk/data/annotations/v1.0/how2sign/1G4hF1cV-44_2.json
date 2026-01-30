@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1G4hF1cV-44_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1G4hF1cV-44-5-rgb_front.mp4",
+  "duration_sec": 63.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.14,
+      "end": 63.53,
+      "label": "What you want to do is you are just kind of rolling and pinching the skin very gently, again very gently always very gently on the eye area.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What you want to do is you are just kind of rolling and pinching the skin very gently, again very gently always very gently on the eye area.",
+  "metadata": {
+    "video_id": "1G4hF1cV-44",
+    "sentence_id": "1G4hF1cV-44_2",
+    "video_name": "1G4hF1cV-44-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.832926+00:00Z"
+  }
+}

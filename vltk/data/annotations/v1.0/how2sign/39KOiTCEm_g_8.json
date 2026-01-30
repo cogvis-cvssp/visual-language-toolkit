@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "39KOiTCEm_g_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/39KOiTCEm_g-3-rgb_front.mp4",
+  "duration_sec": 82.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.81,
+      "end": 82.7,
+      "label": "A little bit looser in the elbows and a much looser hem which makes it work a lot better with a baggy short.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A little bit looser in the elbows and a much looser hem which makes it work a lot better with a baggy short.",
+  "metadata": {
+    "video_id": "39KOiTCEm_g",
+    "sentence_id": "39KOiTCEm_g_8",
+    "video_name": "39KOiTCEm_g-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.560271+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aopX3CjX5-Q_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aopX3CjX5-Q-1-rgb_front.mp4",
+  "duration_sec": 149.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 142.49,
+      "end": 149.71,
+      "label": "So what we would so is we would take this and lift it off, and the original clay is still in here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what we would so is we would take this and lift it off, and the original clay is still in here.",
+  "metadata": {
+    "video_id": "aopX3CjX5-Q",
+    "sentence_id": "aopX3CjX5-Q_15",
+    "video_name": "aopX3CjX5-Q-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.572332+00:00Z"
+  }
+}

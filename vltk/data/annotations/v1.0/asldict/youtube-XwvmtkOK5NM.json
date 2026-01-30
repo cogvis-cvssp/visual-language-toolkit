@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XwvmtkOK5NM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XwvmtkOK5NM.mp4",
+  "glosses": [
+    "Rana catesbeiana"
+  ],
+  "metadata": {
+    "word": "Rana catesbeiana",
+    "entry_word": "bullfrog",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XwvmtkOK5NM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rana-catesbeiana"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.390132+00:00Z"
+  }
+}

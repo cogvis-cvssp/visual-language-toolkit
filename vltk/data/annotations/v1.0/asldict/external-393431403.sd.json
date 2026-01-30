@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-393431403.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/393431403.sd.mp4?s=951e2da497cf1eb75dcd1cef50dcf3759b29cc43&profile_id=164",
+  "glosses": [
+    "nine days"
+  ],
+  "metadata": {
+    "word": "nine days",
+    "entry_word": "Nine Days",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/393431403.sd.mp4?s=951e2da497cf1eb75dcd1cef50dcf3759b29cc43&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/nine-days"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.292012+00:00Z"
+  }
+}

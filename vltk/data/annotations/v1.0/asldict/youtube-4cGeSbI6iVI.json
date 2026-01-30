@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-4cGeSbI6iVI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/4cGeSbI6iVI.mp4",
+  "glosses": [
+    "villi"
+  ],
+  "metadata": {
+    "word": "villi",
+    "entry_word": "villi",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/4cGeSbI6iVI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/villi"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.777700+00:00Z"
+  }
+}

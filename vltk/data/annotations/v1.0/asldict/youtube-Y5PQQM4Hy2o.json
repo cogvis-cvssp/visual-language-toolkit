@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Y5PQQM4Hy2o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Y5PQQM4Hy2o.mp4",
+  "glosses": [
+    "hardball"
+  ],
+  "metadata": {
+    "word": "hardball",
+    "entry_word": "hardball",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Y5PQQM4Hy2o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hardball"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.716777+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-THREE-HUNDRED-2669",
+  "dataset": "asldict",
+  "video_relative_path": "videos/THREE-HUNDRED-2669.mp4",
+  "glosses": [
+    "three hundred"
+  ],
+  "metadata": {
+    "word": "three hundred",
+    "entry_word": "300",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/THREE-HUNDRED-2669.mp4",
+    "word_page_link": "https://www.signasl.org/sign/three-hundred"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.523257+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-rsuy2xbTXiA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rsuy2xbTXiA.mp4",
+  "glosses": [
+    "housework"
+  ],
+  "metadata": {
+    "word": "housework",
+    "entry_word": "housework",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/rsuy2xbTXiA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/housework"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.277076+00:00Z"
+  }
+}

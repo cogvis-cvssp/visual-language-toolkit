@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "02LnULLXds4_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/02LnULLXds4-8-rgb_front.mp4",
+  "duration_sec": 59.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 55.04,
+      "end": 59.18,
+      "label": "This is, happens something to do A with the fact that the colors are mixed.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is, happens something to do A with the fact that the colors are mixed.",
+  "metadata": {
+    "video_id": "02LnULLXds4",
+    "sentence_id": "02LnULLXds4_17",
+    "video_name": "02LnULLXds4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.561121+00:00Z"
+  }
+}

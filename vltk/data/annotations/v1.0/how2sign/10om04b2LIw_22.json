@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "10om04b2LIw_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/10om04b2LIw-8-rgb_front.mp4",
+  "duration_sec": 118.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 116.76,
+      "end": 118.76,
+      "label": "To really show that this is in fact a fly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "To really show that this is in fact a fly.",
+  "metadata": {
+    "video_id": "10om04b2LIw",
+    "sentence_id": "10om04b2LIw_22",
+    "video_name": "10om04b2LIw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.329039+00:00Z"
+  }
+}

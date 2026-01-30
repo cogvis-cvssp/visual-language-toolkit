@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-if_sOfClweM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/if_sOfClweM.mp4",
+  "glosses": [
+    "group near me"
+  ],
+  "metadata": {
+    "word": "group near me",
+    "entry_word": "group near me",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/if_sOfClweM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/group-near-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.516492+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-BINOCULARS-2460",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BINOCULARS-2460.mp4",
+  "glosses": [
+    "opera glasses"
+  ],
+  "metadata": {
+    "word": "opera glasses",
+    "entry_word": "binoculars",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/BINOCULARS-2460.mp4",
+    "word_page_link": "https://www.signasl.org/sign/opera-glasses"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.711204+00:00Z"
+  }
+}

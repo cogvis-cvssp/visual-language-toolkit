@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-a8c3VoY0Bs4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/a8c3VoY0Bs4.mp4",
+  "glosses": [
+    "people look at me suddenly"
+  ],
+  "metadata": {
+    "word": "people look at me suddenly",
+    "entry_word": "people look at me suddenly",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/a8c3VoY0Bs4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/people-look-at-me-suddenly"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.197707+00:00Z"
+  }
+}

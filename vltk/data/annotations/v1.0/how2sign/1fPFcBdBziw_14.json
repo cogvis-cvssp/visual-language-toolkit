@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1fPFcBdBziw_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1fPFcBdBziw-8-rgb_front.mp4",
+  "duration_sec": 62.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.96,
+      "end": 62.56,
+      "label": "Whether it be your local hobby store, or someone that you developed a relationship with online.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Whether it be your local hobby store, or someone that you developed a relationship with online.",
+  "metadata": {
+    "video_id": "1fPFcBdBziw",
+    "sentence_id": "1fPFcBdBziw_14",
+    "video_name": "1fPFcBdBziw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.587673+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1bq4LWVsU-8_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1bq4LWVsU-8-8-rgb_front.mp4",
+  "duration_sec": 3.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.24,
+      "end": 3.32,
+      "label": "Okay, so now we are going to go ahead and start filling our basket.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Okay, so now we are going to go ahead and start filling our basket.",
+  "metadata": {
+    "video_id": "1bq4LWVsU-8",
+    "sentence_id": "1bq4LWVsU-8_0",
+    "video_name": "1bq4LWVsU-8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.464727+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-384813101.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/384813101.sd.mp4?s=5d1015e445a5ff54cd8b12ca84c54b0edbce5a91&profile_id=164&oauth2_token_id=1269733722",
+  "glosses": [
+    "wheres the food"
+  ],
+  "metadata": {
+    "word": "wheres the food",
+    "entry_word": "Where's The Food?",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/384813101.sd.mp4?s=5d1015e445a5ff54cd8b12ca84c54b0edbce5a91&profile_id=164&oauth2_token_id=1269733722",
+    "word_page_link": "https://www.signasl.org/sign/wheres-the-food"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.081214+00:00Z"
+  }
+}

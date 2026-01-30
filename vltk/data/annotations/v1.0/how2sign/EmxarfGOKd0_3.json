@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EmxarfGOKd0_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EmxarfGOKd0-8-rgb_front.mp4",
+  "duration_sec": 44.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.04,
+      "end": 44.12,
+      "label": "This is actually meant to be able to fool its predators, because they are able to drop their tail, they want to be able to distract their predator from their head and use their tail as a decoy, which they can drop and escape at that point.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is actually meant to be able to fool its predators, because they are able to drop their tail, they want to be able to distract their predator from their head and use their tail as a decoy, which they can drop and escape at that point.",
+  "metadata": {
+    "video_id": "EmxarfGOKd0",
+    "sentence_id": "EmxarfGOKd0_3",
+    "video_name": "EmxarfGOKd0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.135657+00:00Z"
+  }
+}

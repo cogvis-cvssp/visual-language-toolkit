@@ -31,7 +31,15 @@ dependencies = [
 [project.optional-dependencies]
 # Pose extraction backends
 mediapipe = ["mediapipe>=0.10.0"]
-wilor = ["torch>=2.0.0"]
+wilor = [
+    "torch>=2.0.0",
+    "smplx>=0.1.28",
+    "pytorch-lightning>=2.0.0",
+    "yacs>=0.1.8",
+    "ultralytics>=8.0.0",
+    "timm>=0.9.0",
+    "dill>=0.3.0",
+]
 nlf = ["torch>=2.0.0"]
 
 # Deep learning
@@ -43,8 +51,8 @@ data = ["lmdb>=1.4.0", "msgpack>=1.0.0"]
 # Metrics
 metrics = ["sacrebleu>=2.3.0", "rouge-score>=0.1.2"]
 
-# Analysis
-analysis = ["scikit-learn>=1.3.0", "umap-learn>=0.5.0", "hdbscan>=0.8.0"]
+# Analysis (includes albumentations for SignRep embedding model)
+analysis = ["scikit-learn>=1.3.0", "umap-learn>=0.5.0", "hdbscan>=0.8.0", "albumentations>=1.3.0"]
 
 # Visualization
 vis = ["matplotlib>=3.7.0", "opencv-python>=4.8.0"]
@@ -79,7 +87,7 @@ docs = [
 all = ["vltk[mediapipe,torch,data,metrics,analysis,vis,api]"]
 
 [project.scripts]
-vltk = "vltk.cli:main"
+vltk = "vltk.cli.main:main"
 vltk-api = "vltk.api.main:app"
 
 [project.urls]
@@ -133,4 +141,21 @@ exclude = ["vltk/extraction/wilor_deps"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-v --cov=vltk"
+addopts = "-v --cov=vltk --cov-config=pyproject.toml"
+
+[tool.coverage.run]
+omit = [
+    "vltk/extraction/wilor_deps/*",
+    "vltk/extraction/wilor_deps/**/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+omit = [
+    "vltk/extraction/wilor_deps/*",
+    "vltk/extraction/wilor_deps/**/*",
+]

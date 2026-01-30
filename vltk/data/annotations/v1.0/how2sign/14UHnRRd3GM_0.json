@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14UHnRRd3GM_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14UHnRRd3GM-8-rgb_front.mp4",
+  "duration_sec": 8.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.54,
+      "end": 8.21,
+      "label": "Riding backwards or riding fakie is another very basic step in learning BMX freestyle tricks.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Riding backwards or riding fakie is another very basic step in learning BMX freestyle tricks.",
+  "metadata": {
+    "video_id": "14UHnRRd3GM",
+    "sentence_id": "14UHnRRd3GM_0",
+    "video_name": "14UHnRRd3GM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.446277+00:00Z"
+  }
+}

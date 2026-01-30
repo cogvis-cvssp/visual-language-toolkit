@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392419801.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392419801.sd.mp4?s=193c1729ddd7f858bedfff81ba99dd0c08408333&profile_id=164",
+  "glosses": [
+    "school principal"
+  ],
+  "metadata": {
+    "word": "school principal",
+    "entry_word": "Principal",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392419801.sd.mp4?s=193c1729ddd7f858bedfff81ba99dd0c08408333&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/school-principal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.360272+00:00Z"
+  }
+}

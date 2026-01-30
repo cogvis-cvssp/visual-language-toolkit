@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392386088.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392386088.sd.mp4?s=286323924d7c87a4cc226b6eace36bc42ad69f76&profile_id=164",
+  "glosses": [
+    "particular"
+  ],
+  "metadata": {
+    "word": "particular",
+    "entry_word": "Particular",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392386088.sd.mp4?s=286323924d7c87a4cc226b6eace36bc42ad69f76&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/particular"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.043524+00:00Z"
+  }
+}

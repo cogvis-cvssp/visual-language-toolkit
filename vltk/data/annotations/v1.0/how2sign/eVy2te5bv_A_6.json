@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eVy2te5bv_A_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eVy2te5bv_A-5-rgb_front.mp4",
+  "duration_sec": 118.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.46,
+      "end": 118.97,
+      "label": "This one actually has a built in level system as you can see it has a level for the proper position so you would be just positioning it with the foot raising to the point where the level on in this case it is between the two arrows.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This one actually has a built in level system as you can see it has a level for the proper position so you would be just positioning it with the foot raising to the point where the level on in this case it is between the two arrows.",
+  "metadata": {
+    "video_id": "eVy2te5bv_A",
+    "sentence_id": "eVy2te5bv_A_6",
+    "video_name": "eVy2te5bv_A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.465213+00:00Z"
+  }
+}

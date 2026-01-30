@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-command",
+  "dataset": "asldict",
+  "video_relative_path": "videos/command.mp4",
+  "glosses": [
+    "dictation"
+  ],
+  "metadata": {
+    "word": "dictation",
+    "entry_word": "command",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/command.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dictation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.350332+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FcmVz-8jc2Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FcmVz-8jc2Y.mp4",
+  "glosses": [
+    "no thanks"
+  ],
+  "metadata": {
+    "word": "no thanks",
+    "entry_word": "no thanks",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FcmVz-8jc2Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/no-thanks"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.450744+00:00Z"
+  }
+}

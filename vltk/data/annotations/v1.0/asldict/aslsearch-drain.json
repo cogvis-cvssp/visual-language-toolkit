@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-drain",
+  "dataset": "asldict",
+  "video_relative_path": "videos/drain.mp4",
+  "glosses": [
+    "run out"
+  ],
+  "metadata": {
+    "word": "run out",
+    "entry_word": "drain",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/drain.mp4",
+    "word_page_link": "https://www.signasl.org/sign/run-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.175687+00:00Z"
+  }
+}

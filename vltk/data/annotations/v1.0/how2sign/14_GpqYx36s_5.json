@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14_GpqYx36s_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14_GpqYx36s-8-rgb_front.mp4",
+  "duration_sec": 26.77,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.34,
+      "end": 26.77,
+      "label": "And you're going to put a couple of pieces, it doesn't have to be completely full.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you're going to put a couple of pieces, it doesn't have to be completely full.",
+  "metadata": {
+    "video_id": "14_GpqYx36s",
+    "sentence_id": "14_GpqYx36s_5",
+    "video_name": "14_GpqYx36s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.454539+00:00Z"
+  }
+}

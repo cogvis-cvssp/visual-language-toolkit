@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "05gjcxakphc_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/05gjcxakphc-5-rgb_front.mp4",
+  "duration_sec": 54.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.53,
+      "end": 54.25,
+      "label": "Also what you can do is this: today I'm wearing a pair of jeans that I paired up with some heels.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Also what you can do is this: today I'm wearing a pair of jeans that I paired up with some heels.",
+  "metadata": {
+    "video_id": "05gjcxakphc",
+    "sentence_id": "05gjcxakphc_4",
+    "video_name": "05gjcxakphc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.644115+00:00Z"
+  }
+}

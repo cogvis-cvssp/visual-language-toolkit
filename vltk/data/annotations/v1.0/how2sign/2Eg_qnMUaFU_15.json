@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Eg_qnMUaFU_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Eg_qnMUaFU-1-rgb_front.mp4",
+  "duration_sec": 117.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 103.1,
+      "end": 117.43,
+      "label": "But we're basically going to go, we're going to take a negative move to gain some momentum, we're going to make a toe touch, heel plant, bat lag, contact, palm up palm down, with our arms still slightly flexed, throw the bat to position of extension, about chest high, and finish above our shoulder.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But we're basically going to go, we're going to take a negative move to gain some momentum, we're going to make a toe touch, heel plant, bat lag, contact, palm up palm down, with our arms still slightly flexed, throw the bat to position of extension, about chest high, and finish above our shoulder.",
+  "metadata": {
+    "video_id": "2Eg_qnMUaFU",
+    "sentence_id": "2Eg_qnMUaFU_15",
+    "video_name": "2Eg_qnMUaFU-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.296941+00:00Z"
+  }
+}

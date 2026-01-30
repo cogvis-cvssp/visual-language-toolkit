@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MoSoDFfQck8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MoSoDFfQck8.mp4",
+  "glosses": [
+    "Rome"
+  ],
+  "metadata": {
+    "word": "Rome",
+    "entry_word": "Rome",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MoSoDFfQck8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rome"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.077179+00:00Z"
+  }
+}

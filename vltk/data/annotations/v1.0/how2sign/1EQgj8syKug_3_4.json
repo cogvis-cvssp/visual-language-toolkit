@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1EQgj8syKug_3_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1EQgj8syKug-5-rgb_front.mp4",
+  "duration_sec": 47.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.42,
+      "end": 47.95,
+      "label": "So, if the Frisbee is going counterclockwise position, and it's here, you strike it right on the side. So you're basically coming on, you're going to cup your hand a little bit.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, if the Frisbee is going counterclockwise position, and it's here, you strike it right on the side. So you're basically coming on, you're going to cup your hand a little bit.",
+  "metadata": {
+    "video_id": "1EQgj8syKug",
+    "sentence_id": "1EQgj8syKug_3_4",
+    "video_name": "1EQgj8syKug-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.770620+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0plX1nykYwE_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0plX1nykYwE-5-rgb_front.mp4",
+  "duration_sec": 162.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 155.73,
+      "end": 162.03,
+      "label": "As you can see, he's watching very closely what I'm saying and that I'm talking.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you can see, he's watching very closely what I'm saying and that I'm talking.",
+  "metadata": {
+    "video_id": "0plX1nykYwE",
+    "sentence_id": "0plX1nykYwE_18",
+    "video_name": "0plX1nykYwE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.018735+00:00Z"
+  }
+}

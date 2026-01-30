@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bAnA79gWZXI_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bAnA79gWZXI-5-rgb_front.mp4",
+  "duration_sec": 47.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.52,
+      "end": 47.13,
+      "label": "For instance this screen here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For instance this screen here.",
+  "metadata": {
+    "video_id": "bAnA79gWZXI",
+    "sentence_id": "bAnA79gWZXI_6",
+    "video_name": "bAnA79gWZXI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.673974+00:00Z"
+  }
+}

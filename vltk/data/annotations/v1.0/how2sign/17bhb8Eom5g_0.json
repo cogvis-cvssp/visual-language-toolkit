@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "17bhb8Eom5g_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/17bhb8Eom5g-8-rgb_front.mp4",
+  "duration_sec": 6.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.9,
+      "end": 6.15,
+      "label": "Alright in this clip we are going to be going over how to go over the bags that we are stacking up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Alright in this clip we are going to be going over how to go over the bags that we are stacking up.",
+  "metadata": {
+    "video_id": "17bhb8Eom5g",
+    "sentence_id": "17bhb8Eom5g_0",
+    "video_name": "17bhb8Eom5g-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.565864+00:00Z"
+  }
+}

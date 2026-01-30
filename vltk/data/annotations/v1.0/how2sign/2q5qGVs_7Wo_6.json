@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2q5qGVs_7Wo_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2q5qGVs_7Wo-8-rgb_front.mp4",
+  "duration_sec": 49.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.52,
+      "end": 49.88,
+      "label": "What we're looking for here is dead fish or builds up of grime in the aquarium.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What we're looking for here is dead fish or builds up of grime in the aquarium.",
+  "metadata": {
+    "video_id": "2q5qGVs_7Wo",
+    "sentence_id": "2q5qGVs_7Wo_6",
+    "video_name": "2q5qGVs_7Wo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.488745+00:00Z"
+  }
+}

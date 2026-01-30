@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "17wK8JXEJvo_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/17wK8JXEJvo-8-rgb_front.mp4",
+  "duration_sec": 30.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.32,
+      "end": 30.84,
+      "label": "Also if you're going on a picnic if you don't drink of course, you can just add some bottle of water or ice tea or something like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Also if you're going on a picnic if you don't drink of course, you can just add some bottle of water or ice tea or something like that.",
+  "metadata": {
+    "video_id": "17wK8JXEJvo",
+    "sentence_id": "17wK8JXEJvo_3",
+    "video_name": "17wK8JXEJvo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.589282+00:00Z"
+  }
+}

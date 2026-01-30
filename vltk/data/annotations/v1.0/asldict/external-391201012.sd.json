@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391201012.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391201012.sd.mp4?s=9e6b93d80c0cc7dd31520097d5740d81961f1e9e&profile_id=164",
+  "glosses": [
+    "beside"
+  ],
+  "metadata": {
+    "word": "beside",
+    "entry_word": "Beside",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391201012.sd.mp4?s=9e6b93d80c0cc7dd31520097d5740d81961f1e9e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/beside"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.887115+00:00Z"
+  }
+}

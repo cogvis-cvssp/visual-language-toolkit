@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UQp5vOxjW7E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UQp5vOxjW7E.mp4",
+  "glosses": [
+    "undergraduate"
+  ],
+  "metadata": {
+    "word": "undergraduate",
+    "entry_word": "undergraduate",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UQp5vOxjW7E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/undergraduate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.291548+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eefsk97G-44_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eefsk97G-44-5-rgb_front.mp4",
+  "duration_sec": 29.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.04,
+      "end": 29.0,
+      "label": "And you can use any of these type of wire cutters for tiger tail.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you can use any of these type of wire cutters for tiger tail.",
+  "metadata": {
+    "video_id": "eefsk97G-44",
+    "sentence_id": "eefsk97G-44_5",
+    "video_name": "eefsk97G-44-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.494748+00:00Z"
+  }
+}

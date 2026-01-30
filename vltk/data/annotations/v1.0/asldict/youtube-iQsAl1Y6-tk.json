@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-iQsAl1Y6-tk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/iQsAl1Y6-tk.mp4",
+  "glosses": [
+    "incipient"
+  ],
+  "metadata": {
+    "word": "incipient",
+    "entry_word": "inchoate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/iQsAl1Y6-tk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/incipient"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.639043+00:00Z"
+  }
+}

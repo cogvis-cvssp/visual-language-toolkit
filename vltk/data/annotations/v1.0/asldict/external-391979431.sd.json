@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391979431.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391979431.sd.mp4?s=db9072c7cb22b4bc381a46367119f2449fa0d79d&profile_id=164",
+  "glosses": [
+    "disinterested"
+  ],
+  "metadata": {
+    "word": "disinterested",
+    "entry_word": "Disinterested",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391979431.sd.mp4?s=db9072c7cb22b4bc381a46367119f2449fa0d79d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/disinterested"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.538046+00:00Z"
+  }
+}

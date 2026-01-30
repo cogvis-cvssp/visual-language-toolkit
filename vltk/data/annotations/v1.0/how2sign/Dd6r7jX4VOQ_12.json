@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dd6r7jX4VOQ_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dd6r7jX4VOQ-3-rgb_front.mp4",
+  "duration_sec": 114.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 104.43,
+      "end": 114.58,
+      "label": "Which is a combination of both a discount on your new car and the actual cash value for the amount of money they're giving you on your trade-in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Which is a combination of both a discount on your new car and the actual cash value for the amount of money they're giving you on your trade-in.",
+  "metadata": {
+    "video_id": "Dd6r7jX4VOQ",
+    "sentence_id": "Dd6r7jX4VOQ_12",
+    "video_name": "Dd6r7jX4VOQ-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.830638+00:00Z"
+  }
+}

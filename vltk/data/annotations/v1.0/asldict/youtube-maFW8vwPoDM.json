@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-maFW8vwPoDM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/maFW8vwPoDM.mp4",
+  "glosses": [
+    "swear"
+  ],
+  "metadata": {
+    "word": "swear",
+    "entry_word": "curse",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/maFW8vwPoDM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/swear"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.085964+00:00Z"
+  }
+}

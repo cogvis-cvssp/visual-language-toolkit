@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZtqUIjK6dWI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZtqUIjK6dWI.mp4",
+  "glosses": [
+    "spade"
+  ],
+  "metadata": {
+    "word": "spade",
+    "entry_word": "nigger",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZtqUIjK6dWI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spade"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.277241+00:00Z"
+  }
+}

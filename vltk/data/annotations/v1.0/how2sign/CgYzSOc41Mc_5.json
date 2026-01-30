@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CgYzSOc41Mc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CgYzSOc41Mc-5-rgb_front.mp4",
+  "duration_sec": 63.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.5,
+      "end": 63.5,
+      "label": "The front foot is almost just hovering there, keeping the foot and the board in the steady down position, and then you pop out at the end.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The front foot is almost just hovering there, keeping the foot and the board in the steady down position, and then you pop out at the end.",
+  "metadata": {
+    "video_id": "CgYzSOc41Mc",
+    "sentence_id": "CgYzSOc41Mc_5",
+    "video_name": "CgYzSOc41Mc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.552075+00:00Z"
+  }
+}

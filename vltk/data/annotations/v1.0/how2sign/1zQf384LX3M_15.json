@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1zQf384LX3M_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1zQf384LX3M-8-rgb_front.mp4",
+  "duration_sec": 80.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.01,
+      "end": 80.27,
+      "label": "You can step away from the wall and you are done.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can step away from the wall and you are done.",
+  "metadata": {
+    "video_id": "1zQf384LX3M",
+    "sentence_id": "1zQf384LX3M_15",
+    "video_name": "1zQf384LX3M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.099613+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Tix6cnQko4_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Tix6cnQko4-5-rgb_front.mp4",
+  "duration_sec": 16.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.61,
+      "end": 16.37,
+      "label": "But there's varying degrees of how much you can exaggerate this movement.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But there's varying degrees of how much you can exaggerate this movement.",
+  "metadata": {
+    "video_id": "1Tix6cnQko4",
+    "sentence_id": "1Tix6cnQko4_2",
+    "video_name": "1Tix6cnQko4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.151923+00:00Z"
+  }
+}

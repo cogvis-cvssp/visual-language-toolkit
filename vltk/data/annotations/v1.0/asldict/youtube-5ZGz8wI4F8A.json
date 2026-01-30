@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5ZGz8wI4F8A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5ZGz8wI4F8A.mp4",
+  "glosses": [
+    "came up"
+  ],
+  "metadata": {
+    "word": "came up",
+    "entry_word": "came up",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5ZGz8wI4F8A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/came-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.955035+00:00Z"
+  }
+}

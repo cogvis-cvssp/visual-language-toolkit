@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-53uJUW6NQbw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/53uJUW6NQbw.mp4",
+  "glosses": [
+    "miasma"
+  ],
+  "metadata": {
+    "word": "miasma",
+    "entry_word": "miasma",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/53uJUW6NQbw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/miasma"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.456425+00:00Z"
+  }
+}

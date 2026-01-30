@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QP3281gRHm0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QP3281gRHm0.mp4",
+  "glosses": [
+    "unemployed"
+  ],
+  "metadata": {
+    "word": "unemployed",
+    "entry_word": "unemployed",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QP3281gRHm0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unemployed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.341492+00:00Z"
+  }
+}

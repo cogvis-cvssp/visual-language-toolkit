@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DOUfX5-ExYc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DOUfX5-ExYc-3-rgb_front.mp4",
+  "duration_sec": 42.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.73,
+      "end": 42.66,
+      "label": "Take a deep breath in and lift that right leg straight out and then exhale.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Take a deep breath in and lift that right leg straight out and then exhale.",
+  "metadata": {
+    "video_id": "DOUfX5-ExYc",
+    "sentence_id": "DOUfX5-ExYc_5",
+    "video_name": "DOUfX5-ExYc-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.726699+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e9KEGfUEhMk_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e9KEGfUEhMk-5-rgb_front.mp4",
+  "duration_sec": 30.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.98,
+      "end": 30.34,
+      "label": "And I'm going to find a little spot on the base of the platter, and I'm going to hold this pen in it's own orbit around the edge of the platter.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And I'm going to find a little spot on the base of the platter, and I'm going to hold this pen in it's own orbit around the edge of the platter.",
+  "metadata": {
+    "video_id": "e9KEGfUEhMk",
+    "sentence_id": "e9KEGfUEhMk_1",
+    "video_name": "e9KEGfUEhMk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.342629+00:00Z"
+  }
+}

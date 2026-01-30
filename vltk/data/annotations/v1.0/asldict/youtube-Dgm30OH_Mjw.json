@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Dgm30OH_Mjw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Dgm30OH_Mjw.mp4",
+  "glosses": [
+    "uninterrupted"
+  ],
+  "metadata": {
+    "word": "uninterrupted",
+    "entry_word": "uninterrupted",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Dgm30OH_Mjw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/uninterrupted"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.398642+00:00Z"
+  }
+}

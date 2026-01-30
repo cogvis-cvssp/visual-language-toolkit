@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-iMNNuPWgmRM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/iMNNuPWgmRM.mp4",
+  "glosses": [
+    "phish"
+  ],
+  "metadata": {
+    "word": "phish",
+    "entry_word": "phish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/iMNNuPWgmRM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/phish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.303647+00:00Z"
+  }
+}

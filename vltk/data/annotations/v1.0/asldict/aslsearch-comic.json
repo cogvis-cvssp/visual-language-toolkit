@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-comic",
+  "dataset": "asldict",
+  "video_relative_path": "videos/comic.mp4",
+  "glosses": [
+    "comic"
+  ],
+  "metadata": {
+    "word": "comic",
+    "entry_word": "comic",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/comic.mp4",
+    "word_page_link": "https://www.signasl.org/sign/comic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.912071+00:00Z"
+  }
+}

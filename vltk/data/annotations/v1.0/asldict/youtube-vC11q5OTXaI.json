@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-vC11q5OTXaI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vC11q5OTXaI.mp4",
+  "glosses": [
+    "model"
+  ],
+  "metadata": {
+    "word": "model",
+    "entry_word": "model",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/vC11q5OTXaI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/model"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.642872+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392188728.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392188728.sd.mp4?s=5f81c1f70eab8bf04b3c4a1c7992ca47ab8255b4&profile_id=164",
+  "glosses": [
+    "husbandry"
+  ],
+  "metadata": {
+    "word": "husbandry",
+    "entry_word": "Husbandry",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392188728.sd.mp4?s=5f81c1f70eab8bf04b3c4a1c7992ca47ab8255b4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/husbandry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.377821+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Ck9byvklv-M_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Ck9byvklv-M-3-rgb_front.mp4",
+  "duration_sec": 23.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.92,
+      "end": 23.33,
+      "label": "Just throw the yoyo, just like so, you step over the string like that and we actually do is swing the yoyo around and we'll catch on the string just like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just throw the yoyo, just like so, you step over the string like that and we actually do is swing the yoyo around and we'll catch on the string just like that.",
+  "metadata": {
+    "video_id": "Ck9byvklv-M",
+    "sentence_id": "Ck9byvklv-M_4",
+    "video_name": "Ck9byvklv-M-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.578368+00:00Z"
+  }
+}

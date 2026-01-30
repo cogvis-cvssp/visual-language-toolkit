@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yVVNMZejtFY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yVVNMZejtFY.mp4",
+  "glosses": [
+    "held on"
+  ],
+  "metadata": {
+    "word": "held on",
+    "entry_word": "held on",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yVVNMZejtFY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/held-on"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.927559+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-r4Z7_srBYFQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/r4Z7_srBYFQ.mp4",
+  "glosses": [
+    "irrigation"
+  ],
+  "metadata": {
+    "word": "irrigation",
+    "entry_word": "irrigation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/r4Z7_srBYFQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/irrigation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.049990+00:00Z"
+  }
+}

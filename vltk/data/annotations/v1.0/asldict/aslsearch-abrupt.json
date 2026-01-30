@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-abrupt",
+  "dataset": "asldict",
+  "video_relative_path": "videos/abrupt.mp4",
+  "glosses": [
+    "disconnected"
+  ],
+  "metadata": {
+    "word": "disconnected",
+    "entry_word": "abrupt",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/abrupt.mp4",
+    "word_page_link": "https://www.signasl.org/sign/disconnected"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.486575+00:00Z"
+  }
+}

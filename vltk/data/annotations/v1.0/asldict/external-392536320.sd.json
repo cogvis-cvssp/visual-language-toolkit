@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392536320.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392536320.sd.mp4?s=0e9d2a4603e68699620bd17ad54df97bd573e0d5&profile_id=164",
+  "glosses": [
+    "turn upside down"
+  ],
+  "metadata": {
+    "word": "turn upside down",
+    "entry_word": "Turn Upside Down",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392536320.sd.mp4?s=0e9d2a4603e68699620bd17ad54df97bd573e0d5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/turn-upside-down"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.085741+00:00Z"
+  }
+}

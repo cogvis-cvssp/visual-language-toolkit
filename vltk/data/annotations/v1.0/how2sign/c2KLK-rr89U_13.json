@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c2KLK-rr89U_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c2KLK-rr89U-8-rgb_front.mp4",
+  "duration_sec": 70.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.62,
+      "end": 70.39,
+      "label": "Also, it's ears are going to be out a little further.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Also, it's ears are going to be out a little further.",
+  "metadata": {
+    "video_id": "c2KLK-rr89U",
+    "sentence_id": "c2KLK-rr89U_13",
+    "video_name": "c2KLK-rr89U-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.935383+00:00Z"
+  }
+}

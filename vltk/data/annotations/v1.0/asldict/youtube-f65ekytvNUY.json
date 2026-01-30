@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-f65ekytvNUY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/f65ekytvNUY.mp4",
+  "glosses": [
+    "unorthodoxy"
+  ],
+  "metadata": {
+    "word": "unorthodoxy",
+    "entry_word": "heresies",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/f65ekytvNUY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unorthodoxy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.461103+00:00Z"
+  }
+}

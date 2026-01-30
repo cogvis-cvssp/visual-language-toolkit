@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BJZFpsaYwgI_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BJZFpsaYwgI-8-rgb_front.mp4",
+  "duration_sec": 34.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.16,
+      "end": 34.55,
+      "label": "The wall protects the fans, the drivers; the catch bench is the very important part of the track.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The wall protects the fans, the drivers; the catch bench is the very important part of the track.",
+  "metadata": {
+    "video_id": "BJZFpsaYwgI",
+    "sentence_id": "BJZFpsaYwgI_5",
+    "video_name": "BJZFpsaYwgI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.244108+00:00Z"
+  }
+}

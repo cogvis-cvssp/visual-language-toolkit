@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1UE7-4mORi0_12_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1UE7-4mORi0-5-rgb_front.mp4",
+  "duration_sec": 81.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.1,
+      "end": 81.1,
+      "label": "I am wearing gloves, and you want to be sure you're in a well ventilated area. So, the next part I'm going to make is Part B. I'm going to show you how to make that part next.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I am wearing gloves, and you want to be sure you're in a well ventilated area. So, the next part I'm going to make is Part B. I'm going to show you how to make that part next.",
+  "metadata": {
+    "video_id": "1UE7-4mORi0",
+    "sentence_id": "1UE7-4mORi0_12_13",
+    "video_name": "1UE7-4mORi0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.187939+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-q4RN1qNuYHs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/q4RN1qNuYHs.mp4",
+  "glosses": [
+    "babyish"
+  ],
+  "metadata": {
+    "word": "babyish",
+    "entry_word": "babyish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/q4RN1qNuYHs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/babyish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.428457+00:00Z"
+  }
+}

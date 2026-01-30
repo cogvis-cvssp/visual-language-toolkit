@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2LmjgQZmc64_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2LmjgQZmc64-8-rgb_front.mp4",
+  "duration_sec": 74.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.8,
+      "end": 74.87,
+      "label": "Now you definitely do not want to put oil on a child that might be a little bit rancid, a little bit tainted at all.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now you definitely do not want to put oil on a child that might be a little bit rancid, a little bit tainted at all.",
+  "metadata": {
+    "video_id": "2LmjgQZmc64",
+    "sentence_id": "2LmjgQZmc64_13",
+    "video_name": "2LmjgQZmc64-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.334798+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-k8kkjTUWeok",
+  "dataset": "asldict",
+  "video_relative_path": "videos/k8kkjTUWeok.mp4",
+  "glosses": [
+    "silver screen"
+  ],
+  "metadata": {
+    "word": "silver screen",
+    "entry_word": "screen",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/k8kkjTUWeok.mp4",
+    "word_page_link": "https://www.signasl.org/sign/silver-screen"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.863946+00:00Z"
+  }
+}

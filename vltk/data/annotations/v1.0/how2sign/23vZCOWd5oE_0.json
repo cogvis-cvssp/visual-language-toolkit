@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23vZCOWd5oE_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23vZCOWd5oE-5-rgb_front.mp4",
+  "duration_sec": 8.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.17,
+      "end": 8.25,
+      "label": "One of my absolute favorite things to do in the world is to buy a plane ticket somewhere and have no particular plans.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One of my absolute favorite things to do in the world is to buy a plane ticket somewhere and have no particular plans.",
+  "metadata": {
+    "video_id": "23vZCOWd5oE",
+    "sentence_id": "23vZCOWd5oE_0",
+    "video_name": "23vZCOWd5oE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.256708+00:00Z"
+  }
+}

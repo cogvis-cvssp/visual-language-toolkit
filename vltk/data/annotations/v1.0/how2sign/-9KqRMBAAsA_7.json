@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-9KqRMBAAsA_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-9KqRMBAAsA-3-rgb_front.mp4",
+  "duration_sec": 65.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 58.97,
+      "end": 65.37,
+      "label": "We'll just hold the two, come around, draw it into a knot and now you can plug it in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We'll just hold the two, come around, draw it into a knot and now you can plug it in.",
+  "metadata": {
+    "video_id": "-9KqRMBAAsA",
+    "sentence_id": "-9KqRMBAAsA_7",
+    "video_name": "-9KqRMBAAsA-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.159065+00:00Z"
+  }
+}

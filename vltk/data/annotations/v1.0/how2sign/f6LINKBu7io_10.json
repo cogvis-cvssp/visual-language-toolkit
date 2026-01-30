@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f6LINKBu7io_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f6LINKBu7io-8-rgb_front.mp4",
+  "duration_sec": 58.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.36,
+      "end": 58.3,
+      "label": "First and foremost, when you make biodiesel, both will make biodiesel but new vegetable oil is always going to be easier to make.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First and foremost, when you make biodiesel, both will make biodiesel but new vegetable oil is always going to be easier to make.",
+  "metadata": {
+    "video_id": "f6LINKBu7io",
+    "sentence_id": "f6LINKBu7io_10",
+    "video_name": "f6LINKBu7io-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.549592+00:00Z"
+  }
+}

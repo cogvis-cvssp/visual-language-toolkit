@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--mj8iylrQsw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-mj8iylrQsw.mp4",
+  "glosses": [
+    "reinforce"
+  ],
+  "metadata": {
+    "word": "reinforce",
+    "entry_word": "reinforce",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-mj8iylrQsw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reinforce"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.672399+00:00Z"
+  }
+}

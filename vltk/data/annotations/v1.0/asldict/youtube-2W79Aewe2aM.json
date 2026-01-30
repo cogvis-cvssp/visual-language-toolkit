@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2W79Aewe2aM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2W79Aewe2aM.mp4",
+  "glosses": [
+    "embryology"
+  ],
+  "metadata": {
+    "word": "embryology",
+    "entry_word": "embryology",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2W79Aewe2aM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/embryology"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.257557+00:00Z"
+  }
+}

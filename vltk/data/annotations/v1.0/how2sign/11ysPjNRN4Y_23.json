@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11ysPjNRN4Y_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11ysPjNRN4Y-1-rgb_front.mp4",
+  "duration_sec": 213.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 201.93,
+      "end": 213.02,
+      "label": "Or similarly, if you have someone with a very pronounced lower loop is someone who's very interested in their physical drives.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Or similarly, if you have someone with a very pronounced lower loop is someone who's very interested in their physical drives.",
+  "metadata": {
+    "video_id": "11ysPjNRN4Y",
+    "sentence_id": "11ysPjNRN4Y_23",
+    "video_name": "11ysPjNRN4Y-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.383844+00:00Z"
+  }
+}

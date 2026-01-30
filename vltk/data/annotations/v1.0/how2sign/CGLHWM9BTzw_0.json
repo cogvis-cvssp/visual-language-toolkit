@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CGLHWM9BTzw_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CGLHWM9BTzw-8-rgb_front.mp4",
+  "duration_sec": 8.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.62,
+      "end": 8.91,
+      "label": "Stepping in for me to talk a little about the coffeemakers is my personal coffee guru' Ms. Leslie Mosel.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Stepping in for me to talk a little about the coffeemakers is my personal coffee guru' Ms. Leslie Mosel.",
+  "metadata": {
+    "video_id": "CGLHWM9BTzw",
+    "sentence_id": "CGLHWM9BTzw_0",
+    "video_name": "CGLHWM9BTzw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.444338+00:00Z"
+  }
+}

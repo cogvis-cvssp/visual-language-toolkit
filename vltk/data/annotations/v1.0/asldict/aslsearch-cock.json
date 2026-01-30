@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-cock",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cock.mp4",
+  "glosses": [
+    "cock"
+  ],
+  "metadata": {
+    "word": "cock",
+    "entry_word": "cock",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/cock.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cock"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.784891+00:00Z"
+  }
+}

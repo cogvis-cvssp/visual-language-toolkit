@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-965",
+  "dataset": "asldict",
+  "video_relative_path": "videos/965.mp4",
+  "glosses": [
+    "formula"
+  ],
+  "metadata": {
+    "word": "formula",
+    "entry_word": "formula",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/965.mp4",
+    "word_page_link": "https://www.signasl.org/sign/formula"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.432635+00:00Z"
+  }
+}

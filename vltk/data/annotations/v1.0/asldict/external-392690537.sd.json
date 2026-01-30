@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392690537.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392690537.sd.mp4?s=d6a082cf66d0b7b0e5a155e97ba73782a6bec424&profile_id=164",
+  "glosses": [
+    "scooter"
+  ],
+  "metadata": {
+    "word": "scooter",
+    "entry_word": "Motor Scooter",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392690537.sd.mp4?s=d6a082cf66d0b7b0e5a155e97ba73782a6bec424&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/scooter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.373030+00:00Z"
+  }
+}

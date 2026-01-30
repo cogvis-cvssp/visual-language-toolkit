@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ik-6LsUBRZg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ik-6LsUBRZg.mp4",
+  "glosses": [
+    "understate"
+  ],
+  "metadata": {
+    "word": "understate",
+    "entry_word": "understate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ik-6LsUBRZg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/understate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.309712+00:00Z"
+  }
+}

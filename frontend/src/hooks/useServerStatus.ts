@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 
 export interface ServerStatus {
   isServerUp: boolean
@@ -8,16 +8,27 @@ export interface ServerStatus {
 
 /**
  * Hook to periodically check server availability
- * @param checkInterval - Interval in ms between health checks (default: 30000ms / 30 seconds)
+ *
+ * Uses a resilient checking strategy:
+ * - Requires multiple consecutive failures before marking server as down
+ * - Uses a longer timeout (10s) to handle slow responses
+ * - Automatically recovers on first successful response
+ *
+ * @param checkInterval - Interval in ms between health checks (default: 60000ms / 60 seconds)
  */
-export function useServerStatus(checkInterval = 30000): ServerStatus {
+export function useServerStatus(checkInterval = 60000): ServerStatus {
   const [isServerUp, setIsServerUp] = useState(true)
   const [lastChecked, setLastChecked] = useState<Date | null>(null)
+
+  // Track consecutive failures - only mark down after 2+ failures
+  const consecutiveFailures = useRef(0)
+  const FAILURE_THRESHOLD = 2
 
   const checkServer = useCallback(async () => {
     try {
       const controller = new AbortController()
-      const timeoutId = setTimeout(() => controller.abort(), 5000)
+      // Use 10 second timeout - servers can be slow during heavy processing
+      const timeoutId = setTimeout(() => controller.abort(), 10000)
 
       const response = await fetch('/api/health', {
         method: 'GET',
@@ -25,9 +36,24 @@ export function useServerStatus(checkInterval = 30000): ServerStatus {
       })
 
       clearTimeout(timeoutId)
-      setIsServerUp(response.ok)
+
+      if (response.ok) {
+        // Success - reset failure count and mark as up
+        consecutiveFailures.current = 0
+        setIsServerUp(true)
+      } else {
+        // HTTP error - count as failure
+        consecutiveFailures.current++
+        if (consecutiveFailures.current >= FAILURE_THRESHOLD) {
+          setIsServerUp(false)
+        }
+      }
     } catch {
-      setIsServerUp(false)
+      // Network error or timeout - count as failure
+      consecutiveFailures.current++
+      if (consecutiveFailures.current >= FAILURE_THRESHOLD) {
+        setIsServerUp(false)
+      }
     }
     setLastChecked(new Date())
   }, [])

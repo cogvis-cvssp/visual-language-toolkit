@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "44Qq77fK4ew_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/44Qq77fK4ew-3-rgb_front.mp4",
+  "duration_sec": 33.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.97,
+      "end": 33.78,
+      "label": "And in this website you can find a therapist in your zip code in your area and read through the bios and the qualifications.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And in this website you can find a therapist in your zip code in your area and read through the bios and the qualifications.",
+  "metadata": {
+    "video_id": "44Qq77fK4ew",
+    "sentence_id": "44Qq77fK4ew_4",
+    "video_name": "44Qq77fK4ew-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.846302+00:00Z"
+  }
+}

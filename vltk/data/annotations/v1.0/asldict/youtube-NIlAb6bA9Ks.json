@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NIlAb6bA9Ks",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NIlAb6bA9Ks.mp4",
+  "glosses": [
+    "precipitation"
+  ],
+  "metadata": {
+    "word": "precipitation",
+    "entry_word": "precipitation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NIlAb6bA9Ks.mp4",
+    "word_page_link": "https://www.signasl.org/sign/precipitation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.805694+00:00Z"
+  }
+}

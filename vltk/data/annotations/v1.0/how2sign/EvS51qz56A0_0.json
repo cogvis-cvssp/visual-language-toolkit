@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EvS51qz56A0_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EvS51qz56A0-8-rgb_front.mp4",
+  "duration_sec": 3.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.3,
+      "end": 3.2,
+      "label": "I told you he was a frantic fool.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I told you he was a frantic fool.",
+  "metadata": {
+    "video_id": "EvS51qz56A0",
+    "sentence_id": "EvS51qz56A0_0",
+    "video_name": "EvS51qz56A0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.151969+00:00Z"
+  }
+}

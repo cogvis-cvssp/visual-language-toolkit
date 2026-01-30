@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BPoz4-sxQZY_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BPoz4-sxQZY-5-rgb_front.mp4",
+  "duration_sec": 31.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.82,
+      "end": 31.08,
+      "label": "And they were black and white for many years before they got the color, it was probably in the 50's or 60's before they got into color film.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And they were black and white for many years before they got the color, it was probably in the 50's or 60's before they got into color film.",
+  "metadata": {
+    "video_id": "BPoz4-sxQZY",
+    "sentence_id": "BPoz4-sxQZY_2",
+    "video_name": "BPoz4-sxQZY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.267897+00:00Z"
+  }
+}

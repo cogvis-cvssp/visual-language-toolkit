@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395736437.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395736437.sd.mp4?s=58308750ed41b8948e3e47a8e8096097586333e0&profile_id=164",
+  "glosses": [
+    "chain smoking"
+  ],
+  "metadata": {
+    "word": "chain smoking",
+    "entry_word": "Chain Smoking",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395736437.sd.mp4?s=58308750ed41b8948e3e47a8e8096097586333e0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/chain-smoking"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.307065+00:00Z"
+  }
+}

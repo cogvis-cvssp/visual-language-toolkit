@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "C_1mKhO7PQI_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/C_1mKhO7PQI-1-rgb_front.mp4",
+  "duration_sec": 143.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 126.22,
+      "end": 143.05,
+      "label": "This will effectively give us a nice roll to the ends of the hair but this way the shorter hair is underneath, the longer hair is on top and the longer hair will tend to, want to roll under as opposed to flip out",
+      "tier": "translation"
+    }
+  ],
+  "text": "This will effectively give us a nice roll to the ends of the hair but this way the shorter hair is underneath, the longer hair is on top and the longer hair will tend to, want to roll under as opposed to flip out",
+  "metadata": {
+    "video_id": "C_1mKhO7PQI",
+    "sentence_id": "C_1mKhO7PQI_13",
+    "video_name": "C_1mKhO7PQI-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.524013+00:00Z"
+  }
+}

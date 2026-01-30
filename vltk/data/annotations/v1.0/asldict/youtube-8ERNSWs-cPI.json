@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-8ERNSWs-cPI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/8ERNSWs-cPI.mp4",
+  "glosses": [
+    "prayer"
+  ],
+  "metadata": {
+    "word": "prayer",
+    "entry_word": "prayer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/8ERNSWs-cPI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/prayer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.792888+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mN7gG892WI_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mN7gG892WI-8-rgb_front.mp4",
+  "duration_sec": 42.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.79,
+      "end": 42.92,
+      "label": "You can see it's taking this off really really well, you're just going to get some more a wonderful thing about baking soda.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can see it's taking this off really really well, you're just going to get some more a wonderful thing about baking soda.",
+  "metadata": {
+    "video_id": "1mN7gG892WI",
+    "sentence_id": "1mN7gG892WI_5",
+    "video_name": "1mN7gG892WI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.815733+00:00Z"
+  }
+}

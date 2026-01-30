@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dy0raZ2UbmU_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dy0raZ2UbmU-8-rgb_front.mp4",
+  "duration_sec": 4.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.03,
+      "end": 4.74,
+      "label": "Shall we?",
+      "tier": "translation"
+    }
+  ],
+  "text": "Shall we?",
+  "metadata": {
+    "video_id": "Dy0raZ2UbmU",
+    "sentence_id": "Dy0raZ2UbmU_1",
+    "video_name": "Dy0raZ2UbmU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.916950+00:00Z"
+  }
+}

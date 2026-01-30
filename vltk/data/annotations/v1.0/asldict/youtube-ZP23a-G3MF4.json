@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZP23a-G3MF4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZP23a-G3MF4.mp4",
+  "glosses": [
+    "shit"
+  ],
+  "metadata": {
+    "word": "shit",
+    "entry_word": "damn",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZP23a-G3MF4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.725030+00:00Z"
+  }
+}

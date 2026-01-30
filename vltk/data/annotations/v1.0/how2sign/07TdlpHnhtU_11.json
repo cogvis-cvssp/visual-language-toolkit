@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "07TdlpHnhtU_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/07TdlpHnhtU-5-rgb_front.mp4",
+  "duration_sec": 68.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 60.46,
+      "end": 68.98,
+      "label": "You do a full knot with both strands or a square knot with that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You do a full knot with both strands or a square knot with that.",
+  "metadata": {
+    "video_id": "07TdlpHnhtU",
+    "sentence_id": "07TdlpHnhtU_11",
+    "video_name": "07TdlpHnhtU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.705970+00:00Z"
+  }
+}

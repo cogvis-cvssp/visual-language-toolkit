@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0CrEEBjBSTM_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0CrEEBjBSTM-3-rgb_front.mp4",
+  "duration_sec": 23.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.81,
+      "end": 23.54,
+      "label": "For men, choose Details and Esquire.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For men, choose Details and Esquire.",
+  "metadata": {
+    "video_id": "0CrEEBjBSTM",
+    "sentence_id": "0CrEEBjBSTM_3",
+    "video_name": "0CrEEBjBSTM-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.820069+00:00Z"
+  }
+}

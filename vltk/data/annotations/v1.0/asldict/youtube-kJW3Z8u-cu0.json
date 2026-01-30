@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kJW3Z8u-cu0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kJW3Z8u-cu0.mp4",
+  "glosses": [
+    "microsurgery"
+  ],
+  "metadata": {
+    "word": "microsurgery",
+    "entry_word": "microsurgeries",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kJW3Z8u-cu0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/microsurgery"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.471687+00:00Z"
+  }
+}

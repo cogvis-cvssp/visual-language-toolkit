@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-FORTY-SEVEN-2721",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FORTY-SEVEN-2721.mp4",
+  "glosses": [
+    "forty seven"
+  ],
+  "metadata": {
+    "word": "forty seven",
+    "entry_word": "47",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/FORTY-SEVEN-2721.mp4",
+    "word_page_link": "https://www.signasl.org/sign/forty-seven"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.459143+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1WUTV5ttnjg_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1WUTV5ttnjg-5-rgb_front.mp4",
+  "duration_sec": 30.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.31,
+      "end": 30.86,
+      "label": "Paper is obviously a choice and there's a lot of different kinds of paper that you can choose from, and some are really good depending on what you're printing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Paper is obviously a choice and there's a lot of different kinds of paper that you can choose from, and some are really good depending on what you're printing.",
+  "metadata": {
+    "video_id": "1WUTV5ttnjg",
+    "sentence_id": "1WUTV5ttnjg_2",
+    "video_name": "1WUTV5ttnjg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.272947+00:00Z"
+  }
+}

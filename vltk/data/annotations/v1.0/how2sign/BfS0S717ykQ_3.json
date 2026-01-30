@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BfS0S717ykQ_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BfS0S717ykQ-2-rgb_front.mp4",
+  "duration_sec": 22.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.79,
+      "end": 22.29,
+      "label": "You use it as a regular...it's a three-step process that you can use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You use it as a regular...it's a three-step process that you can use.",
+  "metadata": {
+    "video_id": "BfS0S717ykQ",
+    "sentence_id": "BfS0S717ykQ_3",
+    "video_name": "BfS0S717ykQ-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.337926+00:00Z"
+  }
+}

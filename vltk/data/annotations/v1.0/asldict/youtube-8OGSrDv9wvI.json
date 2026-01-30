@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-8OGSrDv9wvI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/8OGSrDv9wvI.mp4",
+  "glosses": [
+    "octopi"
+  ],
+  "metadata": {
+    "word": "octopi",
+    "entry_word": "octopi",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/8OGSrDv9wvI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/octopi"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.560047+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qF6T4Jz6oxA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qF6T4Jz6oxA.mp4",
+  "glosses": [
+    "stick"
+  ],
+  "metadata": {
+    "word": "stick",
+    "entry_word": "cleave to",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qF6T4Jz6oxA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stick"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.707929+00:00Z"
+  }
+}

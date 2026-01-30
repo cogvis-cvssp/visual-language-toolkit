@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ELjAzrkPx0s_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ELjAzrkPx0s-5-rgb_front.mp4",
+  "duration_sec": 61.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.34,
+      "end": 61.87,
+      "label": "Everywhere that you say that something is labeled red means that there is a function on this particular stroller.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Everywhere that you say that something is labeled red means that there is a function on this particular stroller.",
+  "metadata": {
+    "video_id": "ELjAzrkPx0s",
+    "sentence_id": "ELjAzrkPx0s_8",
+    "video_name": "ELjAzrkPx0s-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.006849+00:00Z"
+  }
+}

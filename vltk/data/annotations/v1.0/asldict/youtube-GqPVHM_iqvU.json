@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GqPVHM_iqvU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GqPVHM_iqvU.mp4",
+  "glosses": [
+    "cant teach an old dog new tricks"
+  ],
+  "metadata": {
+    "word": "cant teach an old dog new tricks",
+    "entry_word": "can't teach an old dog new tricks",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GqPVHM_iqvU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cant-teach-an-old-dog-new-tricks"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.007776+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eMhscu5bckc_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eMhscu5bckc-5-rgb_front.mp4",
+  "duration_sec": 133.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 124.88,
+      "end": 133.55,
+      "label": "Or you can just not be associated with the gossipers, and that may be the best choice of all.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Or you can just not be associated with the gossipers, and that may be the best choice of all.",
+  "metadata": {
+    "video_id": "eMhscu5bckc",
+    "sentence_id": "eMhscu5bckc_10",
+    "video_name": "eMhscu5bckc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.428904+00:00Z"
+  }
+}

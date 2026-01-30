@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2-hvU0YdLRY_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2-hvU0YdLRY-8-rgb_front.mp4",
+  "duration_sec": 19.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.25,
+      "end": 19.75,
+      "label": "Start training your obliques and same with the back and the middle area.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Start training your obliques and same with the back and the middle area.",
+  "metadata": {
+    "video_id": "2-hvU0YdLRY",
+    "sentence_id": "2-hvU0YdLRY_3",
+    "video_name": "2-hvU0YdLRY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.131132+00:00Z"
+  }
+}

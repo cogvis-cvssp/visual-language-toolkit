@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "exmbwktwuLs_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/exmbwktwuLs-5-rgb_front.mp4",
+  "duration_sec": 33.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.05,
+      "end": 33.68,
+      "label": "Second if you are just doing this around the house and you want something to use, I just got this from Home Depot, any old bucket will do.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Second if you are just doing this around the house and you want something to use, I just got this from Home Depot, any old bucket will do.",
+  "metadata": {
+    "video_id": "exmbwktwuLs",
+    "sentence_id": "exmbwktwuLs_4",
+    "video_name": "exmbwktwuLs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.511002+00:00Z"
+  }
+}

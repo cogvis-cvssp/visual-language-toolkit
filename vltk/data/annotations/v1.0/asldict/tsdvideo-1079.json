@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-1079",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1079.mp4",
+  "glosses": [
+    "thirds"
+  ],
+  "metadata": {
+    "word": "thirds",
+    "entry_word": "thirds",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/1079.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thirds"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.483533+00:00Z"
+  }
+}

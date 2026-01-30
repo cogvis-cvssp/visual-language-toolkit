@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391967422.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391967422.sd.mp4?s=8ab73235a9c46b434fe6cbdcaffc5e2d71944fb4&profile_id=164",
+  "glosses": [
+    "dial telephone"
+  ],
+  "metadata": {
+    "word": "dial telephone",
+    "entry_word": "Dial Phone",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391967422.sd.mp4?s=8ab73235a9c46b434fe6cbdcaffc5e2d71944fb4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/dial-telephone"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.335151+00:00Z"
+  }
+}

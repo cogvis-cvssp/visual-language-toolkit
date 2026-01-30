@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OVYe93qch5Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OVYe93qch5Q.mp4",
+  "glosses": [
+    "ramrod"
+  ],
+  "metadata": {
+    "word": "ramrod",
+    "entry_word": "ramrod",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OVYe93qch5Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ramrod"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.387380+00:00Z"
+  }
+}

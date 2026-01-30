@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-rnQ5lsmgv1c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rnQ5lsmgv1c.mp4",
+  "glosses": [
+    "cry wolf"
+  ],
+  "metadata": {
+    "word": "cry wolf",
+    "entry_word": "cry wolf",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/rnQ5lsmgv1c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cry-wolf"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.634966+00:00Z"
+  }
+}

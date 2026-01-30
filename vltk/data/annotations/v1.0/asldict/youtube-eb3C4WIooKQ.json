@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-eb3C4WIooKQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eb3C4WIooKQ.mp4",
+  "glosses": [
+    "mistiming"
+  ],
+  "metadata": {
+    "word": "mistiming",
+    "entry_word": "anachronism",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/eb3C4WIooKQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mistiming"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.613941+00:00Z"
+  }
+}

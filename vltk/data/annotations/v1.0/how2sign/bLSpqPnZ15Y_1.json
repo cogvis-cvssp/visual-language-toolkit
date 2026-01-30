@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bLSpqPnZ15Y_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bLSpqPnZ15Y-1-rgb_front.mp4",
+  "duration_sec": 16.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.87,
+      "end": 16.39,
+      "label": "Our rider happens to have an easy right there we have decided that we are going to get the number three cow with the horn's.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Our rider happens to have an easy right there we have decided that we are going to get the number three cow with the horn's.",
+  "metadata": {
+    "video_id": "bLSpqPnZ15Y",
+    "sentence_id": "bLSpqPnZ15Y_1",
+    "video_name": "bLSpqPnZ15Y-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.717735+00:00Z"
+  }
+}

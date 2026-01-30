@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4RbZmUDyjGc_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4RbZmUDyjGc-5-rgb_front.mp4",
+  "duration_sec": 64.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 52.87,
+      "end": 64.36,
+      "label": "Once you have it standing by itself, hold the two pieces of wood down and really let it go.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once you have it standing by itself, hold the two pieces of wood down and really let it go.",
+  "metadata": {
+    "video_id": "4RbZmUDyjGc",
+    "sentence_id": "4RbZmUDyjGc_8",
+    "video_name": "4RbZmUDyjGc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.986747+00:00Z"
+  }
+}

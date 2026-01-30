@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-KM8b0_05j4Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KM8b0_05j4Y.mp4",
+  "glosses": [
+    "down feather"
+  ],
+  "metadata": {
+    "word": "down feather",
+    "entry_word": "down",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/KM8b0_05j4Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/down-feather"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.772321+00:00Z"
+  }
+}

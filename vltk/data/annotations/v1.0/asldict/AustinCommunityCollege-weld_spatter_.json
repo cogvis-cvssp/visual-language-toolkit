@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_spatter_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_spatter_.mp4",
+  "glosses": [
+    "splattering"
+  ],
+  "metadata": {
+    "word": "splattering",
+    "entry_word": "Spatter",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_spatter_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/splattering"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.374161+00:00Z"
+  }
+}

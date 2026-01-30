@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c55CH96JXyg_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c55CH96JXyg-8-rgb_front.mp4",
+  "duration_sec": 52.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 49.87,
+      "end": 52.33,
+      "label": "Like we said in this case, this is a smoke and carbon monoxide detector.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Like we said in this case, this is a smoke and carbon monoxide detector.",
+  "metadata": {
+    "video_id": "c55CH96JXyg",
+    "sentence_id": "c55CH96JXyg_12",
+    "video_name": "c55CH96JXyg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.948717+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E-PDvv4N-uE_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E-PDvv4N-uE-5-rgb_front.mp4",
+  "duration_sec": 24.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.57,
+      "end": 24.74,
+      "label": "This is where your fence is going to go.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is where your fence is going to go.",
+  "metadata": {
+    "video_id": "E-PDvv4N-uE",
+    "sentence_id": "E-PDvv4N-uE_4",
+    "video_name": "E-PDvv4N-uE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.923457+00:00Z"
+  }
+}

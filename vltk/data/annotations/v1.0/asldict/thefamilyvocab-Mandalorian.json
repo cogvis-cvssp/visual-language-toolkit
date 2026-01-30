@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "thefamilyvocab-Mandalorian",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Mandalorian.mp4",
+  "glosses": [
+    "mandalorian"
+  ],
+  "metadata": {
+    "word": "mandalorian",
+    "entry_word": "Mandalorian",
+    "entry_source": "thefamilyvocab",
+    "video_link": "https://media.signbsl.com/videos/asl/thefamilyvocab/mp4/Mandalorian.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mandalorian"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.168604+00:00Z"
+  }
+}

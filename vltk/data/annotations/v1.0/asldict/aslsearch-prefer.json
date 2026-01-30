@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-prefer",
+  "dataset": "asldict",
+  "video_relative_path": "videos/prefer.mp4",
+  "glosses": [
+    "preferred"
+  ],
+  "metadata": {
+    "word": "preferred",
+    "entry_word": "favorite",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/prefer.mp4",
+    "word_page_link": "https://www.signasl.org/sign/preferred"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.826359+00:00Z"
+  }
+}

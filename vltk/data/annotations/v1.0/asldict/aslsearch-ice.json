@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-ice",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ice.mp4",
+  "glosses": [
+    "water ice"
+  ],
+  "metadata": {
+    "word": "water ice",
+    "entry_word": "ice",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/ice.mp4",
+    "word_page_link": "https://www.signasl.org/sign/water-ice"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.953763+00:00Z"
+  }
+}

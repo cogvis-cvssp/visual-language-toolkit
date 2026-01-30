@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392682855.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392682855.sd.mp4?s=852b388235f99401dbdd7726f0ec17c46d7265a6&profile_id=164",
+  "glosses": [
+    "im fine"
+  ],
+  "metadata": {
+    "word": "im fine",
+    "entry_word": "I'm Fine",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392682855.sd.mp4?s=852b388235f99401dbdd7726f0ec17c46d7265a6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/im-fine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.514279+00:00Z"
+  }
+}

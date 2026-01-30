@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Klw2OYcfoE_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Klw2OYcfoE-5-rgb_front.mp4",
+  "duration_sec": 92.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.15,
+      "end": 92.3,
+      "label": "You're going to have a lot of lower back issues, okay, and that has to do with your hips, and kinda like putting a lot of load on your core.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You're going to have a lot of lower back issues, okay, and that has to do with your hips, and kinda like putting a lot of load on your core.",
+  "metadata": {
+    "video_id": "0Klw2OYcfoE",
+    "sentence_id": "0Klw2OYcfoE_10",
+    "video_name": "0Klw2OYcfoE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.987486+00:00Z"
+  }
+}

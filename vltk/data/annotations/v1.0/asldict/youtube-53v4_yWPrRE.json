@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-53v4_yWPrRE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/53v4_yWPrRE.mp4",
+  "glosses": [
+    "pinch hit"
+  ],
+  "metadata": {
+    "word": "pinch hit",
+    "entry_word": "pinch hit",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/53v4_yWPrRE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pinch-hit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.409357+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-u1AcXPDcd_A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/u1AcXPDcd_A.mp4",
+  "glosses": [
+    "frock"
+  ],
+  "metadata": {
+    "word": "frock",
+    "entry_word": "dress",
+    "entry_source": "Valencia ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/u1AcXPDcd_A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/frock"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.600124+00:00Z"
+  }
+}

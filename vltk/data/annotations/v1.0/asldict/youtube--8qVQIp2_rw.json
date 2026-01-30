@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--8qVQIp2_rw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-8qVQIp2_rw.mp4",
+  "glosses": [
+    "simple microscope"
+  ],
+  "metadata": {
+    "word": "simple microscope",
+    "entry_word": "magnifying glass",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-8qVQIp2_rw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/simple-microscope"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.873410+00:00Z"
+  }
+}

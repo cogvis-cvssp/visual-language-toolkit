@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EFaag-4WI58_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EFaag-4WI58-2-rgb_front.mp4",
+  "duration_sec": 149.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 142.34,
+      "end": 149.96,
+      "label": "If you don't remember to shout Uno and you are caught with one card in your hand you must draw two cards, and that's how you play Uno.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you don't remember to shout Uno and you are caught with one card in your hand you must draw two cards, and that's how you play Uno.",
+  "metadata": {
+    "video_id": "EFaag-4WI58",
+    "sentence_id": "EFaag-4WI58_16",
+    "video_name": "EFaag-4WI58-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.993100+00:00Z"
+  }
+}

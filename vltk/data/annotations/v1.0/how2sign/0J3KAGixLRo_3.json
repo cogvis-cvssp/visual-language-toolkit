@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0J3KAGixLRo_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0J3KAGixLRo-5-rgb_front.mp4",
+  "duration_sec": 23.19,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.87,
+      "end": 23.19,
+      "label": "A cheat 720 is where you jump off one foot and you do about 1 1/2 rotations, over a little bit 1 1/2 into a kick, okay?",
+      "tier": "translation"
+    }
+  ],
+  "text": "A cheat 720 is where you jump off one foot and you do about 1 1/2 rotations, over a little bit 1 1/2 into a kick, okay?",
+  "metadata": {
+    "video_id": "0J3KAGixLRo",
+    "sentence_id": "0J3KAGixLRo_3",
+    "video_name": "0J3KAGixLRo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.968408+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391170686.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391170686.sd.mp4?s=92064f42ec909f73efaa8905de3d2071ec33caa2&profile_id=164",
+  "glosses": [
+    "Asia"
+  ],
+  "metadata": {
+    "word": "Asia",
+    "entry_word": "Asia",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391170686.sd.mp4?s=92064f42ec909f73efaa8905de3d2071ec33caa2&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/asia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.135699+00:00Z"
+  }
+}

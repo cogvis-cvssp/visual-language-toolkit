@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-77l6CmVvHzg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/77l6CmVvHzg.mp4",
+  "glosses": [
+    "Syrian Arab Republic"
+  ],
+  "metadata": {
+    "word": "Syrian Arab Republic",
+    "entry_word": "syria",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/77l6CmVvHzg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/syrian-arab-republic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.150887+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wBAwWVTY27A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wBAwWVTY27A.mp4",
+  "glosses": [
+    "demonize"
+  ],
+  "metadata": {
+    "word": "demonize",
+    "entry_word": "demonise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wBAwWVTY27A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/demonize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.168196+00:00Z"
+  }
+}

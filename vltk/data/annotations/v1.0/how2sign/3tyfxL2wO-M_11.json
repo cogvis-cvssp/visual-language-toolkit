@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3tyfxL2wO-M_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3tyfxL2wO-M-8-rgb_front.mp4",
+  "duration_sec": 63.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.11,
+      "end": 63.17,
+      "label": "If you were spraying your hair before you do the braid, I definitely recommend using a light hold hairspray.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you were spraying your hair before you do the braid, I definitely recommend using a light hold hairspray.",
+  "metadata": {
+    "video_id": "3tyfxL2wO-M",
+    "sentence_id": "3tyfxL2wO-M_11",
+    "video_name": "3tyfxL2wO-M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.791632+00:00Z"
+  }
+}

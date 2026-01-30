@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-383546854.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/383546854.sd.mp4?s=40c595d2ceac9a1ffec74b069f5a826c25111ad6&profile_id=164&oauth2_token_id=1269733722",
+  "glosses": [
+    "word splitting"
+  ],
+  "metadata": {
+    "word": "word splitting",
+    "entry_word": "Hair splitting",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/383546854.sd.mp4?s=40c595d2ceac9a1ffec74b069f5a826c25111ad6&profile_id=164&oauth2_token_id=1269733722",
+    "word_page_link": "https://www.signasl.org/sign/word-splitting"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.259827+00:00Z"
+  }
+}

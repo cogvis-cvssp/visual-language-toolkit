@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZMUNnw0uOGQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZMUNnw0uOGQ.mp4",
+  "glosses": [
+    "gas tight"
+  ],
+  "metadata": {
+    "word": "gas tight",
+    "entry_word": "airtight",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZMUNnw0uOGQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gas-tight"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.764100+00:00Z"
+  }
+}

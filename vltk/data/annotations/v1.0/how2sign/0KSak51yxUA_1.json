@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0KSak51yxUA_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0KSak51yxUA-5-rgb_front.mp4",
+  "duration_sec": 14.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 3.61,
+      "end": 14.15,
+      "label": "One of the first things that you need to know how to do when you begin printing in your dark room is how to make your paper developer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One of the first things that you need to know how to do when you begin printing in your dark room is how to make your paper developer.",
+  "metadata": {
+    "video_id": "0KSak51yxUA",
+    "sentence_id": "0KSak51yxUA_1",
+    "video_name": "0KSak51yxUA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.982105+00:00Z"
+  }
+}

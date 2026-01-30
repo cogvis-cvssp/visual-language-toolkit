@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CZOxmOg2QIE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CZOxmOg2QIE.mp4",
+  "glosses": [
+    "minima"
+  ],
+  "metadata": {
+    "word": "minima",
+    "entry_word": "minima",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CZOxmOg2QIE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/minima"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.536960+00:00Z"
+  }
+}

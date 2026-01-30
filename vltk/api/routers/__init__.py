@@ -1,0 +1,33 @@
+"""
+VLTK API Routers.
+
+Each router handles a specific domain of functionality.
+"""
+
+from vltk.api.routers.admin import router as admin_router
+from vltk.api.routers.analysis import router as analysis_router
+from vltk.api.routers.datasets import router as datasets_router
+from vltk.api.routers.embeddings import router as embeddings_router
+from vltk.api.routers.extraction import router as extraction_router
+from vltk.api.routers.features import router as features_router
+from vltk.api.routers.jobs import router as jobs_router
+from vltk.api.routers.linguistics import router as linguistics_router
+from vltk.api.routers.poses import router as poses_router
+from vltk.api.routers.segments import router as segments_router
+from vltk.api.routers.settings import router as settings_router
+from vltk.api.routers.videos import router as videos_router
+
+__all__ = [
+    "admin_router",
+    "analysis_router",
+    "datasets_router",
+    "embeddings_router",
+    "extraction_router",
+    "features_router",
+    "jobs_router",
+    "linguistics_router",
+    "poses_router",
+    "segments_router",
+    "settings_router",
+    "videos_router",
+]

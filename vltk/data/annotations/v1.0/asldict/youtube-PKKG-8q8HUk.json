@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PKKG-8q8HUk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PKKG-8q8HUk.mp4",
+  "glosses": [
+    "thrive"
+  ],
+  "metadata": {
+    "word": "thrive",
+    "entry_word": "thrive",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PKKG-8q8HUk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thrive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.534746+00:00Z"
+  }
+}

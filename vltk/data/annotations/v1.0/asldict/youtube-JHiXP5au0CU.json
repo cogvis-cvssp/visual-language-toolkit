@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JHiXP5au0CU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JHiXP5au0CU.mp4",
+  "glosses": [
+    "man in the street"
+  ],
+  "metadata": {
+    "word": "man in the street",
+    "entry_word": "man in the street",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JHiXP5au0CU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/man-in-the-street"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.179242+00:00Z"
+  }
+}

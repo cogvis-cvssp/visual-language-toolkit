@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391178338.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391178338.sd.mp4?s=1be7d8128e07d0333069ee20720eb0bb6dfc0c40&profile_id=164",
+  "glosses": [
+    "avocado pear"
+  ],
+  "metadata": {
+    "word": "avocado pear",
+    "entry_word": "Avocado",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391178338.sd.mp4?s=1be7d8128e07d0333069ee20720eb0bb6dfc0c40&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/avocado-pear"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.369901+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-diverse",
+  "dataset": "asldict",
+  "video_relative_path": "videos/diverse.mp4",
+  "glosses": [
+    "diverse"
+  ],
+  "metadata": {
+    "word": "diverse",
+    "entry_word": "diverse",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/diverse.mp4",
+    "word_page_link": "https://www.signasl.org/sign/diverse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.628143+00:00Z"
+  }
+}

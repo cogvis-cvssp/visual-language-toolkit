@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CgyzNU5IMtQ_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CgyzNU5IMtQ-4-rgb_front.mp4",
+  "duration_sec": 33.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.51,
+      "end": 33.09,
+      "label": "That means you cannot lay track at that other position.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That means you cannot lay track at that other position.",
+  "metadata": {
+    "video_id": "CgyzNU5IMtQ",
+    "sentence_id": "CgyzNU5IMtQ_7",
+    "video_name": "CgyzNU5IMtQ-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.556019+00:00Z"
+  }
+}

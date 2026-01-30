@@ -1,0 +1,5981 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5292822631610071945",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5292822631610071945.mp4",
+  "duration_sec": 3571.797,
+  "segments": [
+    {
+      "start": 2.348,
+      "end": 4.944,
+      "label": "T minus 20 seconds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4.944,
+      "end": 9.222,
+      "label": "..every humbled master of the universe, in these troubled times.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 9.222,
+      "end": 10.982,
+      "label": "Twelve, eleven...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 10.982,
+      "end": 13.416,
+      "label": "It's December 1998,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 13.416,
+      "end": 16.333,
+      "label": "and NASA is sending a spaceship to Mars.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 16.333,
+      "end": 18.367,
+      "label": "..six, five, four,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 18.367,
+      "end": 20.007,
+      "label": "three, two...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 20.007,
+      "end": 20.807,
+      "label": "one...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 22.204,
+      "end": 24.561,
+      "label": "We have ignition and we have liftoff!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 24.561,
+      "end": 27.842,
+      "label": "The world's finest rocket scientists",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.842,
+      "end": 29.879,
+      "label": "have been toiling for years",
+      "tier": "subtitle"
+    },
+    {
+      "start": 29.879,
+      "end": 32.235,
+      "label": "on the design of their Mars Climate Orbiter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 34.352,
+      "end": 36.79,
+      "label": "Now - after a textbook launch -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.79,
+      "end": 38.87,
+      "label": "it's farewell Earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 41.066,
+      "end": 43.664,
+      "label": "We have jettisoned all the solids.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 43.664,
+      "end": 48.021,
+      "label": "The journey to Mars takes nine months. But then,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 48.021,
+      "end": 51.175,
+      "label": "something extraordinary happens. Instead of slowing down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 51.175,
+      "end": 53.415,
+      "label": "the spacecraft hurtles around the planet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 53.415,
+      "end": 55.055,
+      "label": "and vanishes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 56.929,
+      "end": 58.126,
+      "label": "Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 58.126,
+      "end": 61.723,
+      "label": "Well, the engineers navigating the spaceship",
+      "tier": "subtitle"
+    },
+    {
+      "start": 61.723,
+      "end": 64.0,
+      "label": "had been using imperial measures.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 64.0,
+      "end": 68.116,
+      "label": "Mission control had thought they were using metric.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 70.394,
+      "end": 73.551,
+      "label": "It was as though one lot were talking about miles,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 73.551,
+      "end": 76.669,
+      "label": "the other lot thought they were talking about kilometres.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.669,
+      "end": 83.621,
+      "label": "Alas, that meant $125 million worth of spaceship disappeared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 87.059,
+      "end": 89.936,
+      "label": "Rather like the hundreds of billion dollars",
+      "tier": "subtitle"
+    },
+    {
+      "start": 89.936,
+      "end": 92.973,
+      "label": "that have disappeared from the banking system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.973,
+      "end": 94.847,
+      "label": "It's a useful parable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.847,
+      "end": 99.165,
+      "label": "Incredibly talented people, fantastically well-educated,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 99.165,
+      "end": 102.082,
+      "label": "who make an error, a series of errors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 102.082,
+      "end": 104.478,
+      "label": "that seem to defy explanation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.475,
+      "end": 113.59,
+      "label": "It shouldn't be surprising perhaps,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 115.267,
+      "end": 118.144,
+      "label": "It can all seem terribly complicated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.144,
+      "end": 120.461,
+      "label": "But in this series I'm going to uncover the truth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 120.461,
+      "end": 123.941,
+      "label": "about how the world's financial system should work -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.941,
+      "end": 126.698,
+      "label": "from Wall Street to the City of London -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 126.698,
+      "end": 129.695,
+      "label": "and I'll explore why it has failed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 129.695,
+      "end": 132.849,
+      "label": "Was there some monumental misunderstanding -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.849,
+      "end": 135.806,
+      "label": "as in the case of those poor NASA scientists -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 135.806,
+      "end": 140.88,
+      "label": "or, just maybe, a system devised by some of the cleverest people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 140.88,
+      "end": 144.235,
+      "label": "on the planet had simply grown too clever",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.235,
+      "end": 147.435,
+      "label": "and more fragile than anyone realised?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.777,
+      "end": 169.407,
+      "label": "Banking really shouldn't be complicated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 169.407,
+      "end": 173.125,
+      "label": "You take �100 from Peter and pay him a fee of, say, �5.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 173.125,
+      "end": 177.24,
+      "label": "You give the same �100 to Paul and charge him �6.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 177.24,
+      "end": 181.715,
+      "label": "That simple business model has enjoyed a long history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.715,
+      "end": 184.714,
+      "label": "Let's go back to where it started.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 192.867,
+      "end": 194.985,
+      "label": "My voyage of exploration",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.985,
+      "end": 197.261,
+      "label": "begins in the home of one of history's",
+      "tier": "subtitle"
+    },
+    {
+      "start": 197.261,
+      "end": 199.338,
+      "label": "great adventurers - Marco Polo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 199.338,
+      "end": 204.932,
+      "label": "When he returned to Venice, in 1295, after 17 years in China,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 204.932,
+      "end": 209.206,
+      "label": "the Venetians were spellbound by his stories of a vast empire",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.206,
+      "end": 211.523,
+      "label": "wealthy beyond belief.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.681,
+      "end": 216.641,
+      "label": "Now, of all Mr Polo's exciting tales",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.641,
+      "end": 220.155,
+      "label": "there was one that perhaps appeared relatively prosaic at the time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.155,
+      "end": 223.632,
+      "label": "but which turned out to be of stupendous significance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.632,
+      "end": 226.509,
+      "label": "He told of how the merchants in Kublai Khan's empire",
+      "tier": "subtitle"
+    },
+    {
+      "start": 226.509,
+      "end": 229.226,
+      "label": "used paper to settle their bills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 229.226,
+      "end": 231.146,
+      "label": "rather than gold or silver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 233.183,
+      "end": 236.059,
+      "label": "The Chinese called it \"flying money\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.059,
+      "end": 239.417,
+      "label": "and it meant they didn't have to cart wagon loads of gold",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.417,
+      "end": 240.977,
+      "label": "through bandit country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 240.977,
+      "end": 244.288,
+      "label": "Instead, deals could be done simply by transferring paper",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.288,
+      "end": 248.246,
+      "label": "containing information about who owned what.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 248.246,
+      "end": 252.88,
+      "label": "What a liberation this innovation would turn out to be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.88,
+      "end": 256.316,
+      "label": "You take your real wealth, heavy and cumbersome, and you park that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.316,
+      "end": 258.076,
+      "label": "and replace it with pieces of paper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.076,
+      "end": 260.033,
+      "label": "So much more portable and convenient.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.911,
+      "end": 267.385,
+      "label": "But this brilliant innovation also brought with it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.385,
+      "end": 269.228,
+      "label": "the potential for crises...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 269.228,
+      "end": 271.301,
+      "label": "because, on occasion,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 271.301,
+      "end": 274.699,
+      "label": "the value of the real assets may not match",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.699,
+      "end": 276.776,
+      "label": "what's written on the paper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 281.649,
+      "end": 285.884,
+      "label": "Still, if history tells us anything, it's that banking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.884,
+      "end": 287.884,
+      "label": "has always been a resourceful industry -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 287.884,
+      "end": 290.161,
+      "label": "making the best of whatever situation it's in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 290.161,
+      "end": 294.118,
+      "label": "The earliest days of banking testify to that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 294.118,
+      "end": 296.875,
+      "label": "For the Bible says charging interest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.875,
+      "end": 299.392,
+      "label": "the key income for bankers, is evil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.432,
+      "end": 304.186,
+      "label": "In Marco Polo's time, usury was a grave sin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.144,
+      "end": 310.98,
+      "label": "The afterlife in Dante's Inferno promised a range",
+      "tier": "subtitle"
+    },
+    {
+      "start": 310.98,
+      "end": 315.138,
+      "label": "of lurid torments for anyone that indulged in it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.652,
+      "end": 319.129,
+      "label": "THEY SING: # ..Shalom aleichem... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 319.129,
+      "end": 322.246,
+      "label": "But ever pragmatic, the Christians of Venice",
+      "tier": "subtitle"
+    },
+    {
+      "start": 322.246,
+      "end": 325.163,
+      "label": "found someone else to do their banking for them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.679,
+      "end": 333.517,
+      "label": "'Professor Shaul Bassi is a native Venetian. And he's Jewish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 333.517,
+      "end": 336.954,
+      "label": "'As he explains, the Christians had examined the small print",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.954,
+      "end": 339.312,
+      "label": "'of the Bible and discovered a loophole.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.312,
+      "end": 341.269,
+      "label": "The Bible has always been",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.269,
+      "end": 343.865,
+      "label": "a matter of interpretation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 343.865,
+      "end": 345.784,
+      "label": "and so the official Christian doctrine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.784,
+      "end": 350.659,
+      "label": "prohibited money-lending at any sort of interest, whereas someone said",
+      "tier": "subtitle"
+    },
+    {
+      "start": 350.659,
+      "end": 353.053,
+      "label": "that the Bible actually prohibits",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.053,
+      "end": 355.011,
+      "label": "lending money to your brothers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 355.011,
+      "end": 358.847,
+      "label": "So the trick was that the Jews were allowed to lend money",
+      "tier": "subtitle"
+    },
+    {
+      "start": 358.847,
+      "end": 361.725,
+      "label": "because they were not lending money to their brothers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 361.725,
+      "end": 364.362,
+      "label": "but they were lending money to Christians.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 364.362,
+      "end": 367.56,
+      "label": "SINGING CONTINUES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 371.476,
+      "end": 374.073,
+      "label": "The Jews were forced back into the ghetto by night",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.073,
+      "end": 377.31,
+      "label": "but it was around here, the Rialto, that they carried out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 377.31,
+      "end": 381.104,
+      "label": "their money-lending, money-changing - their banking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 381.104,
+      "end": 383.744,
+      "label": "Now, there are lots of stalls around here today,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.744,
+      "end": 387.778,
+      "label": "mostly selling plastic models of the Rialto, probably made in China.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 387.778,
+      "end": 391.095,
+      "label": "But back then, when this was a Venetian Wall Street,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.095,
+      "end": 392.892,
+      "label": "there were tables and benches here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 392.892,
+      "end": 395.649,
+      "label": "where the money-lenders carried out their business.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 395.649,
+      "end": 399.684,
+      "label": "Hence the word for banking - the Italian for bench - banco.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.564,
+      "end": 405.08,
+      "label": "Venice, Florence -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 405.08,
+      "end": 407.917,
+      "label": "the great northern Italian cities of Lombardy -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 407.917,
+      "end": 409.914,
+      "label": "they invented banking as we know it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 409.914,
+      "end": 413.672,
+      "label": "And they exported that knowledge all over Europe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 421.143,
+      "end": 425.06,
+      "label": "Lombard Street - here in the heart of the City of London -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.06,
+      "end": 428.334,
+      "label": "remains one of the best addresses in banking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.334,
+      "end": 430.211,
+      "label": "But the profession has changed a lot",
+      "tier": "subtitle"
+    },
+    {
+      "start": 430.211,
+      "end": 432.688,
+      "label": "since the Venetian money-lender and his bench.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 437.244,
+      "end": 439.362,
+      "label": "There are two basic types of banking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.362,
+      "end": 443.999,
+      "label": "There's the traditional high street bank or building society founded -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 443.999,
+      "end": 445.676,
+      "label": "or so they'd have us believe -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.676,
+      "end": 447.553,
+      "label": "on good old-fashioned values,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 447.553,
+      "end": 448.993,
+      "label": "like prudence and trust.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 450.271,
+      "end": 452.99,
+      "label": "FILM: 'Hmm, this seems a sensible proposition to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.99,
+      "end": 456.105,
+      "label": "'Ah, good. Well knowing you pretty well as we do, Mr Baker,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 456.105,
+      "end": 458.665,
+      "label": "'helps a lot. You mean you trust me not to go off",
+      "tier": "subtitle"
+    },
+    {
+      "start": 458.665,
+      "end": 460.621,
+      "label": "'on the spree if you give me the money?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 460.621,
+      "end": 462.619,
+      "label": "'You could put it that way, if you like.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.619,
+      "end": 466.491,
+      "label": "'Jay, here's a hot lead. Research recommends it. What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 466.491,
+      "end": 468.37,
+      "label": "'Dump it for Christ's sake!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.37,
+      "end": 470.09,
+      "label": "'3,000. Three eight tops.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.09,
+      "end": 472.007,
+      "label": "Then there are the investment banks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.007,
+      "end": 475.244,
+      "label": "the Wall Street institutions which entered popular mythology",
+      "tier": "subtitle"
+    },
+    {
+      "start": 475.244,
+      "end": 480.041,
+      "label": "in the '80s thanks to a movie which included that classic line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.041,
+      "end": 484.835,
+      "label": "'..greed, for lack of a better word, is good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.835,
+      "end": 487.392,
+      "label": "'Greed is right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.392,
+      "end": 488.712,
+      "label": "'Greed works.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 488.712,
+      "end": 491.869,
+      "label": "Twenty five hundred additional. Three-quarters...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 491.869,
+      "end": 494.266,
+      "label": "Investment banks do anything really -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.266,
+      "end": 497.663,
+      "label": "advise companies on a merger, advise them on a de-merger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 497.663,
+      "end": 498.583,
+      "label": "Most of all, though,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.463,
+      "end": 502.094,
+      "label": "they create and trade financial products -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 502.094,
+      "end": 504.534,
+      "label": "shares or bonds for example.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 504.534,
+      "end": 506.691,
+      "label": "Tell them I could use additional.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 509.528,
+      "end": 513.923,
+      "label": "The path from 13th century Venice saw quite a parting of the ways",
+      "tier": "subtitle"
+    },
+    {
+      "start": 513.923,
+      "end": 516.043,
+      "label": "of these two types of business.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.043,
+      "end": 518.639,
+      "label": "But, in the world of modern banking,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 518.639,
+      "end": 521.676,
+      "label": "they sometimes became rather entwined.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 523.433,
+      "end": 526.351,
+      "label": "They intruded on each other's territory",
+      "tier": "subtitle"
+    },
+    {
+      "start": 526.351,
+      "end": 529.428,
+      "label": "and the result has been catastrophic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 529.428,
+      "end": 532.745,
+      "label": "Let's see exactly what happened.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 532.745,
+      "end": 536.542,
+      "label": "Let's look at Britain's first high street",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.542,
+      "end": 538.535,
+      "label": "banking disaster - Northern Rock -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 538.535,
+      "end": 540.693,
+      "label": "with those indelible images",
+      "tier": "subtitle"
+    },
+    {
+      "start": 540.693,
+      "end": 545.249,
+      "label": "of people demanding their money back in September 2007.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 545.249,
+      "end": 549.965,
+      "label": "And at the biggest investment banking collapse - Lehman Brothers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 549.965,
+      "end": 552.204,
+      "label": "The one that sent the whole banking system",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.204,
+      "end": 554.281,
+      "label": "into meltdown.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 554.281,
+      "end": 559.196,
+      "label": "The bosses of these two institutions have been called to account",
+      "tier": "subtitle"
+    },
+    {
+      "start": 559.196,
+      "end": 563.433,
+      "label": "for their roles in a crisis which affects us all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.433,
+      "end": 567.667,
+      "label": "You're going to jail you criminal! Go to jail right now!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 567.667,
+      "end": 569.946,
+      "label": "You've seen the pictures,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 569.946,
+      "end": 573.063,
+      "label": "images of two episodes that have come to define",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.063,
+      "end": 574.936,
+      "label": "the whole banking crisis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 574.936,
+      "end": 578.095,
+      "label": "So, for Northern Rock, and for Lehman Brothers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.095,
+      "end": 580.532,
+      "label": "why did it all end in tears?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 589.282,
+      "end": 592.68,
+      "label": "To understand the full impact,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.68,
+      "end": 595.477,
+      "label": "for Americans at least, consider this -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.477,
+      "end": 597.954,
+      "label": "Lehman Brothers had been in existence",
+      "tier": "subtitle"
+    },
+    {
+      "start": 597.954,
+      "end": 600.754,
+      "label": "since the days of good old Abraham Lincoln.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 606.347,
+      "end": 610.701,
+      "label": "In 1850, a family of German immigrants -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.701,
+      "end": 613.336,
+      "label": "among them, Mayer and Emmanuel Lehman -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 613.336,
+      "end": 616.493,
+      "label": "went into business selling tools and groceries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.973,
+      "end": 621.848,
+      "label": "They hung a sign outside their store - in Montgomery, Alabama -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.848,
+      "end": 625.168,
+      "label": "and called the enterprise \"Lehman Brothers\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.481,
+      "end": 631.359,
+      "label": "They inhabited different continents -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 631.359,
+      "end": 633.636,
+      "label": "pretty well different worlds -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 633.636,
+      "end": 635.435,
+      "label": "but Lehman Brothers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 635.435,
+      "end": 637.593,
+      "label": "and Northern Rock share a birthday.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.11,
+      "end": 644.346,
+      "label": "In the same year, 1850,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 644.346,
+      "end": 646.903,
+      "label": "here in Newcastle-upon-Tyne,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 646.903,
+      "end": 648.981,
+      "label": "there was another new arrival -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 648.981,
+      "end": 654.452,
+      "label": "The Northern Counties Permanent Benefit Building Society.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.452,
+      "end": 658.093,
+      "label": "Its mission - to collect funds from the community",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.093,
+      "end": 661.206,
+      "label": "and then distribute them so that hardworking families",
+      "tier": "subtitle"
+    },
+    {
+      "start": 661.206,
+      "end": 663.683,
+      "label": "could buy their own homes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 667.679,
+      "end": 671.277,
+      "label": "The founders of what became Northern Rock ran a simple business.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 671.277,
+      "end": 675.114,
+      "label": "Just as the Lehman brothers did over in the United States.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.589,
+      "end": 682.665,
+      "label": "But in the decades that followed, The American brothers diversified.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 682.665,
+      "end": 687.98,
+      "label": "First trading in cotton, then, using their financial know-how,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.98,
+      "end": 691.773,
+      "label": "to fund the huge growth in railroads.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.813,
+      "end": 695.931,
+      "label": "Lehman Brothers grew still further as the US",
+      "tier": "subtitle"
+    },
+    {
+      "start": 695.931,
+      "end": 699.286,
+      "label": "became an industrial powerhouse in the 20th century,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 699.286,
+      "end": 702.165,
+      "label": "providing the finance for iconic companies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 702.165,
+      "end": 704.242,
+      "label": "such as Woolworths and Macy's.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.036,
+      "end": 712.156,
+      "label": "They funded Hollywood film studios including RKO,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 712.156,
+      "end": 714.113,
+      "label": "Paramount and 20th Century Fox.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 717.228,
+      "end": 720.627,
+      "label": "They floated Dumont, who made the first television sets,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 720.627,
+      "end": 724.257,
+      "label": "and they financed Intel, the computer chip giant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 727.176,
+      "end": 730.732,
+      "label": "From its humble origins, Lehman brothers went through ups and downs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.732,
+      "end": 733.53,
+      "label": "different owners, to become a giant of Wall Street,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 733.53,
+      "end": 736.047,
+      "label": "a major player in the international market.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 736.047,
+      "end": 738.727,
+      "label": "And it expanded by selling financial instruments,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 738.727,
+      "end": 742.68,
+      "label": "pieces of paper rather than groceries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 745.317,
+      "end": 748.795,
+      "label": "And over on Tyneside for Northern Rock,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.795,
+      "end": 752.032,
+      "label": "there was nothing quite so glamorous as bankrolling Hollywood",
+      "tier": "subtitle"
+    },
+    {
+      "start": 752.032,
+      "end": 756.309,
+      "label": "but year after year, they performed a vital task all the same -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 756.309,
+      "end": 759.026,
+      "label": "providing somewhere safe to keep your money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 759.026,
+      "end": 761.339,
+      "label": "And once you'd saved enough,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.339,
+      "end": 764.897,
+      "label": "the prospect of a mortgage and homeownership.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 768.212,
+      "end": 769.252,
+      "label": "By the 1990s,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 769.252,
+      "end": 772.648,
+      "label": "Northern Rock was still doing exactly what it always had done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 772.648,
+      "end": 777.806,
+      "label": "But in 1997, remarkable things were happening in the north-east.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 777.806,
+      "end": 782.399,
+      "label": "And on a giant scale. The Angel Of The North was born.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 784.436,
+      "end": 787.314,
+      "label": "And Northern Rock was reborn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.314,
+      "end": 790.671,
+      "label": "No longer a simple, straight-forward building society,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 790.671,
+      "end": 791.911,
+      "label": "but as a bank.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 791.911,
+      "end": 795.027,
+      "label": "They weren't yet masters of the universe,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 795.027,
+      "end": 797.904,
+      "label": "but they were their way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 802.616,
+      "end": 806.134,
+      "label": "The man who would lead the Rock for most of its dynamic new life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 806.134,
+      "end": 809.73,
+      "label": "was Adam Applegarth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 809.73,
+      "end": 814.084,
+      "label": "He's a cricket fanatic, a skilful bowler and also handy with the bat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 814.084,
+      "end": 817.24,
+      "label": "named Player Of The Year in 2000 in his local league.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 819.04,
+      "end": 821.158,
+      "label": "He might even have turned professional.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.158,
+      "end": 822.996,
+      "label": "Instead, he went into banking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 825.956,
+      "end": 830.868,
+      "label": "Adam is an individual, as you would expect of a strong chief-executive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.868,
+      "end": 834.86,
+      "label": "Was go-ahead, was arrogant, was difficult to deal with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 834.86,
+      "end": 838.537,
+      "label": "'Bob Bennett was the finance director of Northern Rock",
+      "tier": "subtitle"
+    },
+    {
+      "start": 838.537,
+      "end": 840.615,
+      "label": "'throughout these years of expansion,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 840.615,
+      "end": 842.855,
+      "label": "'working closely with Adam Applegarth.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 842.855,
+      "end": 846.131,
+      "label": "He was a very, very forceful individual,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 846.131,
+      "end": 850.766,
+      "label": "I was...understood by the board",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.766,
+      "end": 853.603,
+      "label": "to be the calming influence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 853.603,
+      "end": 857.2,
+      "label": "You're the boring one in the background! Stopping, restraining...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 857.2,
+      "end": 859.757,
+      "label": "Well, not stopping but certainly, sort of,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.757,
+      "end": 862.594,
+      "label": "guiding and, um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.594,
+      "end": 866.871,
+      "label": "Maybe tacking back a little bit where we were going too quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 869.067,
+      "end": 871.585,
+      "label": "Cricket. So very English.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.585,
+      "end": 874.499,
+      "label": "But how might you wind down after a long day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 874.499,
+      "end": 877.577,
+      "label": "gambling billions of dollars on Wall Street?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 884.133,
+      "end": 887.167,
+      "label": "For Lehman Brothers, Dick Fuld was chief-executive,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.167,
+      "end": 890.124,
+      "label": "one of the best squash players of his generation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 890.124,
+      "end": 892.922,
+      "label": "and always a ferocious competitor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 895.639,
+      "end": 899.796,
+      "label": "At his estate in Connecticut, one of his five homes in the US,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 899.796,
+      "end": 903.63,
+      "label": "he has a private court and plenty of room for entertaining.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.63,
+      "end": 909.261,
+      "label": "Enough, in fact, to host the entire US International Squash Team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 910.741,
+      "end": 913.938,
+      "label": "Billionaires can do that sort of thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.815,
+      "end": 921.692,
+      "label": "During his 15 years at the top of the firm,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 921.692,
+      "end": 926.005,
+      "label": "Lehman Brothers grew to become a global financial powerhouse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 926.005,
+      "end": 930.884,
+      "label": "The tough-talking CEO hired in new talent for the top jobs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 930.884,
+      "end": 933.24,
+      "label": "People like Brad Hintz.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 935.557,
+      "end": 937.874,
+      "label": "Is it a happy ship?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.874,
+      "end": 941.111,
+      "label": "I'm not certain any place on Wall Street is happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 941.111,
+      "end": 944.068,
+      "label": "We shoot our wounded, we eat our young.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 944.068,
+      "end": 947.983,
+      "label": "Is that a happy place to work?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.983,
+      "end": 949.3,
+      "label": "It's an exciting place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.737,
+      "end": 954.817,
+      "label": "Dick had the nickname, The Gorilla and actually,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 954.817,
+      "end": 958.77,
+      "label": "he had a large, stuffed gorilla that sat in a chair in his office.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 958.77,
+      "end": 960.928,
+      "label": "He's an athlete. You know...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 960.928,
+      "end": 963.648,
+      "label": "This guy looked like he could lift a table.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.648,
+      "end": 966.845,
+      "label": "'What a useful persona that is on a trading floor.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 966.845,
+      "end": 968.682,
+      "label": "SHOUTING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.682,
+      "end": 972.039,
+      "label": "'This is truly a man-on-man battle.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 975.913,
+      "end": 982.067,
+      "label": "Of Fuld's 28,000 employees, 5,000 were based in the UK,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 982.067,
+      "end": 985.742,
+      "label": "with a shiny new European headquarters in Canary Wharf...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.742,
+      "end": 988.658,
+      "label": "Let me formally declare this new building open.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 988.658,
+      "end": 990.935,
+      "label": "APPLAUSE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.935,
+      "end": 994.292,
+      "label": "..welcomed by the then-chancellor in 2003.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.292,
+      "end": 998.29,
+      "label": "A jewel in the City's crown.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.444,
+      "end": 1007.52,
+      "label": "At Lehman's and at Northern Rock, two real go-getters were in charge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1007.52,
+      "end": 1009.557,
+      "label": "But banking is a challenging business",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.557,
+      "end": 1012.115,
+      "label": "when you're really ambitious. Let's find out why.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1014.275,
+      "end": 1017.752,
+      "label": "What is a bank really, except a giant balance sheet?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1017.752,
+      "end": 1020.229,
+      "label": "First, it must have some money of its own,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1020.229,
+      "end": 1023.384,
+      "label": "capital, it's called, you'll see it's important later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.384,
+      "end": 1026.42,
+      "label": "But think of it as the bank's standby money",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1026.42,
+      "end": 1027.94,
+      "label": "should anything go wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1027.94,
+      "end": 1031.414,
+      "label": "With that in place, the bank proper can be built",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.414,
+      "end": 1034.171,
+      "label": "and that's really just two enormous columns -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1034.171,
+      "end": 1037.568,
+      "label": "one of money borrowed and the other of money lent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1037.568,
+      "end": 1040.005,
+      "label": "Yes - the bank has to borrow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.005,
+      "end": 1042.642,
+      "label": "it borrows from us when we put our deposits there",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.642,
+      "end": 1045.32,
+      "label": "and the bank pays interest on that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.32,
+      "end": 1049.877,
+      "label": "Then, the nice side of the balance sheet, the money the bank lends -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.877,
+      "end": 1054.75,
+      "label": "mortgages say, the bank makes money on that, it earns interest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1054.75,
+      "end": 1057.868,
+      "label": "The profit the banks make is the difference",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.868,
+      "end": 1060.422,
+      "label": "in the interest rates on the two sides.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1060.422,
+      "end": 1064.259,
+      "label": "To make money, the bank somehow has to earn more on its lending",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.259,
+      "end": 1066.455,
+      "label": "than it pays out on its borrowing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1066.455,
+      "end": 1068.573,
+      "label": "That's the bankers' challenge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.813,
+      "end": 1076.086,
+      "label": "So, for the Lehmans and Northern Rocks of the world, coining it in -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1076.086,
+      "end": 1081.561,
+      "label": "taking a small margin between two tall towers - isn't easy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1081.561,
+      "end": 1086.078,
+      "label": "But it can be done. Some bankers have done it brilliantly well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.26,
+      "end": 1103.657,
+      "label": "The Waddesdon estate, 50 miles north of Canary Wharf,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.657,
+      "end": 1107.892,
+      "label": "was built on the profits of banking, by Baron Ferdinand de Rothschild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1107.892,
+      "end": 1110.892,
+      "label": "Now it's run by the National Trust.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1116.005,
+      "end": 1119.281,
+      "label": "Banking fortunes are accrued via one age-old formula.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1119.281,
+      "end": 1124.356,
+      "label": "The bank lends long term and can do so at a higher rate than it pays out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1124.356,
+      "end": 1126.553,
+      "label": "if it borrows short term.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.791,
+      "end": 1131.666,
+      "label": "As a banking expert explains,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.666,
+      "end": 1135.341,
+      "label": "this formula is fundamental to the profession itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1136.501,
+      "end": 1139.579,
+      "label": "In the trade, it's called maturity transformation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.579,
+      "end": 1142.736,
+      "label": "You borrow short and lend long,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1142.736,
+      "end": 1146.13,
+      "label": "and if we didn't have somebody who was doing that in society,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1146.13,
+      "end": 1149.371,
+      "label": "how on earth would we ever be able to afford to buy houses?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1149.371,
+      "end": 1154.484,
+      "label": "People say it's very irresponsible of banks to borrow short,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.484,
+      "end": 1157.321,
+      "label": "to borrow with a potential or obligation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1157.321,
+      "end": 1159.158,
+      "label": "to pay people back very quickly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1159.158,
+      "end": 1162.156,
+      "label": "and to lend long, you know, over 30 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1162.156,
+      "end": 1165.473,
+      "label": "Is that irresponsible of banks? That's what banks do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1165.473,
+      "end": 1168.79,
+      "label": "And it's silly for people to say that this is wrong,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1168.79,
+      "end": 1172.664,
+      "label": "this is indeed at the absolute core of what a bank does.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1172.664,
+      "end": 1174.5,
+      "label": "That makes banking very fragile...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1174.5,
+      "end": 1177.778,
+      "label": "The problem is that your wealth is a function of two things -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1177.778,
+      "end": 1180.215,
+      "label": "how much you could actually sell it for",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1180.215,
+      "end": 1183.452,
+      "label": "if you had the time to sell it for its maximum value,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1183.452,
+      "end": 1185.129,
+      "label": "and how much you can sell it for",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1185.129,
+      "end": 1187.849,
+      "label": "if you have to sell it tomorrow, and that's a lot less.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.849,
+      "end": 1189.049,
+      "label": "And that's a lot less.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1189.049,
+      "end": 1191.886,
+      "label": "So a bank that looks very rich on one day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1191.886,
+      "end": 1193.523,
+      "label": "if it needs the money in a hurry,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1193.523,
+      "end": 1196.64,
+      "label": "will be virtually bust because its assets will disappear",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1196.64,
+      "end": 1199.117,
+      "label": "if it has to sell them in a hurry. That's correct.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1203.914,
+      "end": 1207.465,
+      "label": "Banks do have their own money, ready to pay the bills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1207.465,
+      "end": 1210.342,
+      "label": "if everything goes wrong - their capital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1210.342,
+      "end": 1213.38,
+      "label": "But it's kind of dead money. It doesn't earn a lot for them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1213.38,
+      "end": 1215.136,
+      "label": "so they don't keep very much,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1215.136,
+      "end": 1219.213,
+      "label": "certainly not relative to their towers of borrowing and lending.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1219.213,
+      "end": 1222.491,
+      "label": "That means banks are innately vulnerable,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1222.491,
+      "end": 1227.368,
+      "label": "which leaves ambitious bankers like Adam Applegarth and Dick Fuld",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1227.368,
+      "end": 1230.725,
+      "label": "in quite a bind, because the more borrowing and lending they do,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1230.725,
+      "end": 1232.362,
+      "label": "the more vulnerable they are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1237.556,
+      "end": 1240.713,
+      "label": "Banks of all types, from Lehman Brothers to Northern Rock,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1240.713,
+      "end": 1242.787,
+      "label": "wanted that holy grail -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.787,
+      "end": 1247.783,
+      "label": "a way to be highly profitable and secure at the same time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.743,
+      "end": 1255.175,
+      "label": "And then came along an answer to every ambitious banker's prayers -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1255.175,
+      "end": 1257.773,
+      "label": "a new piece of financial technology",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1257.773,
+      "end": 1260.813,
+      "label": "that came out of Wall Street in the 1970s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1260.813,
+      "end": 1264.166,
+      "label": "It was called securitisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.166,
+      "end": 1271.64,
+      "label": "# Is there life on Mars... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.64,
+      "end": 1274.437,
+      "label": "Good question - NASA are still looking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1274.437,
+      "end": 1279.232,
+      "label": "But David Bowie can teach us plenty about securitisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1279.232,
+      "end": 1283.066,
+      "label": "Ziggy Stardust turned 62 last week.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1284.743,
+      "end": 1290.377,
+      "label": "He used this mysterious concept to cash in on his back catalogue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1290.377,
+      "end": 1294.293,
+      "label": "# Golden years... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1294.293,
+      "end": 1299.251,
+      "label": "In 1997, David Bowie simply estimated his royalties income",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1299.251,
+      "end": 1301.448,
+      "label": "for the next ten years and said,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1301.448,
+      "end": 1304.885,
+      "label": "\"You know what, I'd rather have the money now.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.885,
+      "end": 1308.599,
+      "label": "And so he issued financial securities - Bowie Bonds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1308.599,
+      "end": 1311.8,
+      "label": "He sold them for $55 million cash,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1311.8,
+      "end": 1314.277,
+      "label": "and the people who bought them took the royalties",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1314.277,
+      "end": 1315.757,
+      "label": "plus interest in return.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1315.757,
+      "end": 1319.548,
+      "label": "Everyone was delighted. And that's securitisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1319.548,
+      "end": 1322.344,
+      "label": "# The bitter comes out better on a stolen guitar",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1322.344,
+      "end": 1325.341,
+      "label": "You're the blessed, we're the spiders from Mars... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1329.296,
+      "end": 1332.656,
+      "label": "Now, rock star royalties are one thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.656,
+      "end": 1335.453,
+      "label": "Why not apply the same technique to property?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1335.453,
+      "end": 1338.45,
+      "label": "To mortgages, where there are billions of pounds",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1338.45,
+      "end": 1342.167,
+      "label": "in money-earning loans, but which are tied up for decades.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1342.167,
+      "end": 1346.16,
+      "label": "Why not turn them into a security?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1347.758,
+      "end": 1350.239,
+      "label": "Essentially, it's just a piece of paper,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1350.239,
+      "end": 1353.635,
+      "label": "which the bank sells to get cash now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.635,
+      "end": 1358.305,
+      "label": "In return the buyer, maybe a pension fund, or some other big investor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1358.305,
+      "end": 1362.54,
+      "label": "gets regular payments from all those mortgages.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1365.54,
+      "end": 1369.494,
+      "label": "For many in banking, securitisation was a magic bullet -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.494,
+      "end": 1373.651,
+      "label": "the best invention since paper money all those years before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1373.651,
+      "end": 1375.928,
+      "label": "And in many respects it was rather similar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1375.928,
+      "end": 1378.966,
+      "label": "You've got all your valuable wealth that is rather awkward",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.966,
+      "end": 1382.083,
+      "label": "and cumbersome to handle, and you replace it with paper,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1382.083,
+      "end": 1384.24,
+      "label": "that's so much more portable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.917,
+      "end": 1390.393,
+      "label": "Doctor Charles Geisst is a financial historian",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1390.393,
+      "end": 1394.708,
+      "label": "who's studied the growth of securitisation on Wall Street.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1396.545,
+      "end": 1399.462,
+      "label": "The old banking model meant that the bank or the lender",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1399.462,
+      "end": 1402.659,
+      "label": "would have kept the mortgage on his books and relied on it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1402.659,
+      "end": 1406.136,
+      "label": "for revenue and eventually getting paid back the principal amount",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.136,
+      "end": 1407.293,
+      "label": "that they had loaned.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1407.293,
+      "end": 1408.853,
+      "label": "Under the new model,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.853,
+      "end": 1412.93,
+      "label": "bankers were now making loans, not in the traditional way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1412.93,
+      "end": 1416.325,
+      "label": "of gauging the financial quality of the customer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1416.325,
+      "end": 1419.125,
+      "label": "because that was going to be somebody else's problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1419.125,
+      "end": 1421.721,
+      "label": "What do you think securitisation means to a bank,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.721,
+      "end": 1424.679,
+      "label": "to be able to take its assets and just flog 'em off like that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1424.679,
+      "end": 1428.509,
+      "label": "Securitisation allowed banks to explore fields",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.509,
+      "end": 1430.83,
+      "label": "they had never been in before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1430.83,
+      "end": 1435.904,
+      "label": "It may be the greatest financial innovation of the 20th century.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1435.904,
+      "end": 1440.901,
+      "label": "It just turned the world upside-down in terms of borrowing and lending.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.974,
+      "end": 1450.488,
+      "label": "For one ambitious young bank in Newcastle it was a whole new world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1453.846,
+      "end": 1457.203,
+      "label": "The way to build the business was not to just borrow and lend more,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1457.203,
+      "end": 1461.358,
+      "label": "but to follow Wall Street's new formula for churning out money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.358,
+      "end": 1465.47,
+      "label": "These were happy days for Northern Rock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1467.589,
+      "end": 1470.508,
+      "label": "'Take control with a mortgage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1472.028,
+      "end": 1476.622,
+      "label": "'Extra cash and a credit card, together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1476.622,
+      "end": 1478.38,
+      "label": "'at the same rate as the mortgage.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1480.736,
+      "end": 1483.414,
+      "label": "We were by far the biggest user of securitisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1483.414,
+      "end": 1487.411,
+      "label": "We went from a first deal of, I think it was 500 million, in '99,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.411,
+      "end": 1491.685,
+      "label": "to something like 20 billion in 2006.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1491.685,
+      "end": 1498.719,
+      "label": "It took market share from less than 2 per cent to 17 per cent in 2006 -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1498.719,
+      "end": 1500.997,
+      "label": "nearly a third of all mortgages in the UK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1500.997,
+      "end": 1504.389,
+      "label": "'Get extra cash and a credit card,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1504.389,
+      "end": 1506.867,
+      "label": "'together, at the same rate as the mortgage.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1506.867,
+      "end": 1511.103,
+      "label": "Northern Rock actually had a rather nifty three step sequence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1511.103,
+      "end": 1513.782,
+      "label": "First it would borrow a wodge of money short-term,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1513.782,
+      "end": 1516.979,
+      "label": "from another bank, maybe. That's called wholesale borrowing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1516.979,
+      "end": 1519.335,
+      "label": "Then it would lend it out as mortgages.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1519.335,
+      "end": 1522.732,
+      "label": "Then it would sell the mortgages off as securities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1524.092,
+      "end": 1526.889,
+      "label": "It allowed organisations to lend",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1526.889,
+      "end": 1532.124,
+      "label": "and then fund, and then use those funds to lend again and keep going.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1532.124,
+      "end": 1534.801,
+      "label": "What you've got is a conveyor belt of funding.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1537.678,
+      "end": 1540.912,
+      "label": "Another advantage, or at least it looked that way,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.912,
+      "end": 1544.149,
+      "label": "was that Northern Rock didn't need to rely so heavily",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1544.149,
+      "end": 1545.586,
+      "label": "on individual savers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1545.586,
+      "end": 1550.542,
+      "label": "Why have expensive branches and the hassle of many, many customers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1550.542,
+      "end": 1552.979,
+      "label": "Just borrow from other banks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.979,
+      "end": 1555.817,
+      "label": "until you can sell the loans on as securities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1562.771,
+      "end": 1568.166,
+      "label": "Securitisation had enormous potential to transform banking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1568.166,
+      "end": 1571.442,
+      "label": "Remember the old balance sheet with money borrowed and money lent",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.442,
+      "end": 1575.477,
+      "label": "and banks' own bit of capital on stand-by for when things go wrong?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1575.477,
+      "end": 1579.31,
+      "label": "Well, securitisation allows the banks to borrow and lend more",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1579.31,
+      "end": 1583.187,
+      "label": "and then to sell off the loans to pay off some of the debts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1583.187,
+      "end": 1587.262,
+      "label": "The bank can do that repeatedly - borrowing, lending and selling off,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.262,
+      "end": 1588.582,
+      "label": "and that's good for them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1588.582,
+      "end": 1591.179,
+      "label": "They make their money by borrowing and lending.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1591.179,
+      "end": 1594.175,
+      "label": "What securitisation does in principle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1594.175,
+      "end": 1598.453,
+      "label": "is allow the banks the benefits of lots of lending, without the risks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1598.453,
+      "end": 1601.449,
+      "label": "Why? Because if the loans go bad,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1601.449,
+      "end": 1604.207,
+      "label": "that's now the problem of the guys you've sold them to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.921,
+      "end": 1613.717,
+      "label": "Securitisation had an additional attraction",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.717,
+      "end": 1616.472,
+      "label": "for investment banks like Lehman Brothers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.472,
+      "end": 1620.231,
+      "label": "Manufacturing securities was a profitable activity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1620.231,
+      "end": 1625.223,
+      "label": "They would buy mortgages in, securitise them, and sell them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1625.223,
+      "end": 1626.423,
+      "label": "with a good mark up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.74,
+      "end": 1631.017,
+      "label": "There were plenty of buyers of securities,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1631.017,
+      "end": 1632.895,
+      "label": "they were popular with investors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1632.895,
+      "end": 1634.854,
+      "label": "But the buyers had different tastes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1634.854,
+      "end": 1638.249,
+      "label": "Some didn't care so much about what return they were going to make,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1638.249,
+      "end": 1639.809,
+      "label": "as long as their money was safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1639.809,
+      "end": 1642.006,
+      "label": "Others were happier to take more risk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1642.006,
+      "end": 1645.602,
+      "label": "So the investment banks spliced up mortgages into securities",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.602,
+      "end": 1647.599,
+      "label": "that would suit any investor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1650.119,
+      "end": 1653.591,
+      "label": "Peter Hahn was one of the Wall Street innovators",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1653.591,
+      "end": 1656.791,
+      "label": "who helped develop this sophisticated use of securitisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1658.708,
+      "end": 1663.182,
+      "label": "We call them, collectively, CDOs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1663.182,
+      "end": 1665.502,
+      "label": "or collateralized debt obligations.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1665.502,
+      "end": 1669.655,
+      "label": "And it got so complicated we even did CDO squares -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1669.655,
+      "end": 1673.974,
+      "label": "collateralized debt obligations of collateralized debt obligations,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1673.974,
+      "end": 1676.89,
+      "label": "and those are very, very complicated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1679.367,
+      "end": 1682.644,
+      "label": "Now an important twist in the plot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1682.644,
+      "end": 1686.478,
+      "label": "securitisation starts as a way of helping banks like Northern Rock",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1686.478,
+      "end": 1689.675,
+      "label": "lend more. Then banks like Lehman Brothers discover",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1689.675,
+      "end": 1691.712,
+      "label": "they can make good profits out of it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1691.712,
+      "end": 1695.387,
+      "label": "So then, the tail starts wagging the dog.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1695.387,
+      "end": 1698.947,
+      "label": "Instead of banks producing securities to fund more lending,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1698.947,
+      "end": 1704.218,
+      "label": "they do more lending to give them an excuse to produce more securities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1707.058,
+      "end": 1709.454,
+      "label": "But who on earth should they lend to?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1709.454,
+      "end": 1712.891,
+      "label": "Homeowners? Credit card holders?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1712.891,
+      "end": 1716.486,
+      "label": "Well they're already borrowed to the hilt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1717.766,
+      "end": 1719.963,
+      "label": "Latin American governments, perhaps?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1719.963,
+      "end": 1724.039,
+      "label": "Last time we tried that, it ended in tears.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1725.354,
+      "end": 1730.87,
+      "label": "No, to find new borrowers, boldly go where loans have never gone before -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1730.87,
+      "end": 1733.108,
+      "label": "the poor and dispossessed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1734.905,
+      "end": 1736.345,
+      "label": "The sub-prime.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1739.822,
+      "end": 1742.339,
+      "label": "Think what an extraordinary departure it was",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1742.339,
+      "end": 1744.099,
+      "label": "for the aristocrats of finance,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1744.099,
+      "end": 1746.736,
+      "label": "not just Lehman Brothers but their rivals too,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1746.736,
+      "end": 1750.49,
+      "label": "organisations that had brokered big corporate deals,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1750.49,
+      "end": 1752.168,
+      "label": "loaned money to governments.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1752.168,
+      "end": 1755.608,
+      "label": "To suddenly think that where the real money was to be made",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.608,
+      "end": 1757.685,
+      "label": "was in lending to poor people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1761.121,
+      "end": 1764.193,
+      "label": "It was an amazing change of business",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1764.193,
+      "end": 1766.433,
+      "label": "to make mortgages to individuals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1766.433,
+      "end": 1769.71,
+      "label": "sometimes of very sceptical value",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1769.71,
+      "end": 1771.347,
+      "label": "around the US.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1771.347,
+      "end": 1774.384,
+      "label": "It's astonishing that that was the business they were in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1779.621,
+      "end": 1781.458,
+      "label": "'The mortgages seemed safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1781.458,
+      "end": 1783.895,
+      "label": "'With house prices rising,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1783.895,
+      "end": 1785.973,
+      "label": "'lenders felt they couldn't lose.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1787.013,
+      "end": 1788.77,
+      "label": "'If the loans went bad,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1788.77,
+      "end": 1791.449,
+      "label": "'they could always repossess the property.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1791.449,
+      "end": 1795.246,
+      "label": "'Lehman Brothers simply couldn't produce securities quickly enough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1795.246,
+      "end": 1797.2,
+      "label": "'They looked for mortgages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1797.2,
+      "end": 1799.677,
+      "label": "'across the USA, Europe...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1799.677,
+      "end": 1802.114,
+      "label": "'and even in Newcastle-upon-Tyne.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1802.114,
+      "end": 1805.19,
+      "label": "You can get a fascinating insight into those frothy days",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1805.19,
+      "end": 1808.148,
+      "label": "of lending excess from the document I'm looking at here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1808.148,
+      "end": 1811.266,
+      "label": "It's a routine trading statement made by Northern Rock",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1811.266,
+      "end": 1814.302,
+      "label": "to the stock exchange a year before it failed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1814.302,
+      "end": 1817.18,
+      "label": "It talks of how they continue to offer their customers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1817.18,
+      "end": 1819.976,
+      "label": "\"near prime, sub-prime and self-certified loans.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1819.976,
+      "end": 1822.374,
+      "label": "That was before those words were tarnished.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1822.374,
+      "end": 1825.812,
+      "label": "Self-certified loans, \"liar's loans\" lots of people call them now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1825.812,
+      "end": 1828.288,
+      "label": "But, it says, \"The credit risk on these loans",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1828.288,
+      "end": 1830.245,
+      "label": "\"will not be borne by Northern Rock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1830.245,
+      "end": 1833.285,
+      "label": "\"We will earn fee income for the loan introduction.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1833.285,
+      "end": 1836.882,
+      "label": "In other words, Northern Rock considered these loans too risky",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1836.882,
+      "end": 1838.516,
+      "label": "to take on to their own books.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1838.516,
+      "end": 1840.353,
+      "label": "But...what they could do",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1840.353,
+      "end": 1842.311,
+      "label": "was sell them to somebody else,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1842.311,
+      "end": 1844.151,
+      "label": "some clever Wall Street guys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1844.151,
+      "end": 1846.107,
+      "label": "In the case of Northern Rock,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1846.107,
+      "end": 1849.463,
+      "label": "they had a deal to sell them to Lehman Brothers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1851.462,
+      "end": 1853.781,
+      "label": "People came into Northern Rock,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1853.781,
+      "end": 1857.098,
+      "label": "and instead of saying, \"Go away, we won't give you a mortgage,\" we said,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1857.098,
+      "end": 1859.496,
+      "label": "\"These are your details.\" And Lehman would say,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1859.496,
+      "end": 1862.172,
+      "label": "\"Yes, this passes our test, so we will write it.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1862.172,
+      "end": 1865.369,
+      "label": "Now, those loans did not pass the Northern Rock test.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1865.369,
+      "end": 1867.168,
+      "label": "So, that's why I'm saying to you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1867.168,
+      "end": 1869.724,
+      "label": "Northern Rock did not write sub-prime lending.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1870.764,
+      "end": 1872.921,
+      "label": "But over in the US,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1872.921,
+      "end": 1875.878,
+      "label": "sub-prime mortgages were all the rage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1879.871,
+      "end": 1882.469,
+      "label": "Fred Fraenkel worked alongside Dick Fuld",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1882.469,
+      "end": 1884.586,
+      "label": "well before the days of sub-prime.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1884.586,
+      "end": 1887.666,
+      "label": "As he says, in the US the enthusiasm to lend,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1887.666,
+      "end": 1889.783,
+      "label": "sometimes led to very poor selling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1890.823,
+      "end": 1894.736,
+      "label": "Borrowers, seduced by cheap loans that had expensive small print.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1894.896,
+      "end": 1897.415,
+      "label": "Since I can borrow money at 2%,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1897.415,
+      "end": 1901.331,
+      "label": "I'll tell someone that they can borrow a mortgage at 3%",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1901.331,
+      "end": 1903.608,
+      "label": "and I'll adjust it two years later",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1903.608,
+      "end": 1905.886,
+      "label": "and they won't even know what happened.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1905.886,
+      "end": 1908.045,
+      "label": "They called that product a \"teaser rate.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1908.045,
+      "end": 1910.402,
+      "label": "What kind of product would you call a teaser rate?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1910.402,
+      "end": 1913.756,
+      "label": "You're teasing someone? Your customer, you're teasing them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1913.756,
+      "end": 1915.954,
+      "label": "into doing something that's stupid?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1915.954,
+      "end": 1918.231,
+      "label": "It really was ungodly. It was horrible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1921.348,
+      "end": 1923.745,
+      "label": "So, what exactly were Lehmans getting up to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1923.745,
+      "end": 1925.505,
+      "label": "inside this building",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1925.505,
+      "end": 1927.461,
+      "label": "with these sub-prime mortgages?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1929.539,
+      "end": 1931.9,
+      "label": "What alchemy allowed them to generate large profits",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1931.9,
+      "end": 1934.856,
+      "label": "from such low-quality raw material?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1937.973,
+      "end": 1940.69,
+      "label": "They would take the mortgages that they owned,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1940.69,
+      "end": 1942.09,
+      "label": "and put them into buckets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1942.09,
+      "end": 1945.603,
+      "label": "Buckets are just receptacles that I've named buckets",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1945.603,
+      "end": 1949.199,
+      "label": "for all different kinds of mortgages. It could be some mortgages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1949.199,
+      "end": 1951.119,
+      "label": "of very wealthy people and large homes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1951.119,
+      "end": 1953.755,
+      "label": "and some mortgages of first-time home buyers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1953.755,
+      "end": 1956.192,
+      "label": "that really didn't have great credit scores.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1956.192,
+      "end": 1958.79,
+      "label": "And then they would be in the business of selling",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1958.79,
+      "end": 1961.506,
+      "label": "those whole buckets of mortgages off to investors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1962.946,
+      "end": 1966.54,
+      "label": "The really clever bit occurred after they'd filled their bucket",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1966.54,
+      "end": 1969.858,
+      "label": "with mortgages, some of which were decidedly dodgy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1971.575,
+      "end": 1973.855,
+      "label": "They managed to create some securities",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1973.855,
+      "end": 1975.531,
+      "label": "that were apparently safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1979.049,
+      "end": 1982.286,
+      "label": "The trick was to create a range of securities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1982.286,
+      "end": 1985.719,
+      "label": "This one is dead safe, call it triple A.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1985.719,
+      "end": 1989.278,
+      "label": "It has the first claim on the money coming out of the bucket.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1989.278,
+      "end": 1991.634,
+      "label": "But that leaves these others, such as this one...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1991.634,
+      "end": 1993.55,
+      "label": "we'll call it grade B,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1993.55,
+      "end": 1996.669,
+      "label": "which get paid after triple A has had its money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1996.669,
+      "end": 1999.625,
+      "label": "It's all designed, though, that if everything goes well,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1999.625,
+      "end": 2003.142,
+      "label": "this one does get a very generous rate of return.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2003.142,
+      "end": 2005.02,
+      "label": "So, what you have is one bucket,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2005.02,
+      "end": 2006.82,
+      "label": "a very safe security,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2006.82,
+      "end": 2008.256,
+      "label": "a less safe security,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2008.256,
+      "end": 2010.373,
+      "label": "and a whole lot of others in between.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2010.373,
+      "end": 2014.65,
+      "label": "It's a bit like racing and betting on the long shot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2014.65,
+      "end": 2016.648,
+      "label": "If you buy the risky piece,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2016.648,
+      "end": 2019.168,
+      "label": "you get paid more but you take a lot more risk,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2019.168,
+      "end": 2021.361,
+      "label": "and the likelihood that you lose money is high.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2023.199,
+      "end": 2026.836,
+      "label": "In reality, these CDOs were incredibly complicated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2026.836,
+      "end": 2030.873,
+      "label": "Not one piece of paper, they were sometimes several hundred pages long",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2030.873,
+      "end": 2034.267,
+      "label": "and they were based on complex mathematical formulae.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2034.267,
+      "end": 2037.987,
+      "label": "Do you understand these collateralised debt obligations",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2037.987,
+      "end": 2041.104,
+      "label": "and CDOs squared? I understand them in principle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2041.104,
+      "end": 2044.857,
+      "label": "It could be a whole different matter to sit down and take one apart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2044.857,
+      "end": 2047.735,
+      "label": "The problem is no two are quite the same.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2047.735,
+      "end": 2051.692,
+      "label": "The designers, the rocket scientists who developed these things,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2051.692,
+      "end": 2053.489,
+      "label": "they were making so much money on it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2053.489,
+      "end": 2055.566,
+      "label": "they was no incentive to ever tell anyone",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2055.566,
+      "end": 2056.966,
+      "label": "these things could explode,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2056.966,
+      "end": 2059.563,
+      "label": "even when they could explode on their own employers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2064.837,
+      "end": 2067.435,
+      "label": "Yet the CDOs appeared safe enough to investors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2067.435,
+      "end": 2069.312,
+      "label": "because the investment banks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2069.312,
+      "end": 2072.268,
+      "label": "had hired specialists to assess the risk,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2072.268,
+      "end": 2074.108,
+      "label": "the ratings agencies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2075.186,
+      "end": 2077.542,
+      "label": "They were called securities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2077.542,
+      "end": 2082.34,
+      "label": "They're probably more complicated than most buyers can understand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2082.34,
+      "end": 2085.377,
+      "label": "That's where the ratings agencies come in. What do they do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2085.377,
+      "end": 2087.137,
+      "label": "They look at those securities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2087.137,
+      "end": 2089.051,
+      "label": "If you like, they lift up the hood,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2089.051,
+      "end": 2091.171,
+      "label": "and they have a look what's underneath.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2091.171,
+      "end": 2093.408,
+      "label": "Then they will put it all back together again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2093.408,
+      "end": 2096.645,
+      "label": "and they say, \"Indeed, to our best judgment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2096.645,
+      "end": 2099.879,
+      "label": "\"this is double A, single A, triple A, whatever.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2099.879,
+      "end": 2103.036,
+      "label": "For that, they will expect a fee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2104.313,
+      "end": 2107.47,
+      "label": "A bit like judging between a fake and a masterpiece.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2107.47,
+      "end": 2109.547,
+      "label": "But with one obvious flaw.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2109.547,
+      "end": 2113.267,
+      "label": "The parallel with rating agencies in the banking business",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2113.267,
+      "end": 2115.822,
+      "label": "is almost perfect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2115.822,
+      "end": 2117.741,
+      "label": "These things have a lot more value",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2117.741,
+      "end": 2120.778,
+      "label": "if some acknowledged expert comes along",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2120.778,
+      "end": 2123.455,
+      "label": "and gives it the Good Housekeeping seal of approval,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2123.455,
+      "end": 2127.172,
+      "label": "the stamp that it is indeed worth X amount of money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2127.172,
+      "end": 2129.329,
+      "label": "The difficulty of course",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2129.329,
+      "end": 2131.566,
+      "label": "is that I am paying for that service.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2131.566,
+      "end": 2134.041,
+      "label": "You're selling the thing. I'm the seller,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2134.041,
+      "end": 2136.081,
+      "label": "and I'm paying for the rating.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2136.081,
+      "end": 2137.997,
+      "label": "I'm the seller in this case,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2137.997,
+      "end": 2141.276,
+      "label": "and I'm paying for the expert judgment on this painting,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2141.276,
+      "end": 2144.392,
+      "label": "and that inevitably creates the possibility",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2144.392,
+      "end": 2145.912,
+      "label": "of a conflict of interest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2150.465,
+      "end": 2154.54,
+      "label": "We've come an awful long way for our first principles of banking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2154.54,
+      "end": 2156.14,
+      "label": "here in Venice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2156.14,
+      "end": 2159.297,
+      "label": "Something that seemed pretty simple and pretty robust,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2159.297,
+      "end": 2162.494,
+      "label": "lending money out for a higher price than you take it in,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2162.494,
+      "end": 2166.25,
+      "label": "now seems to have a lot of people involved in the process.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2167.25,
+      "end": 2169.806,
+      "label": "You've got the banks, like Northern Rock,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2169.806,
+      "end": 2171.602,
+      "label": "who know a lot about mortgages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2171.602,
+      "end": 2174.159,
+      "label": "but have little experience in securities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2174.159,
+      "end": 2176.596,
+      "label": "You've got the Wall Street rocket scientists",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2176.596,
+      "end": 2179.994,
+      "label": "at places like Lehman Brothers inventing complex securities",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2179.994,
+      "end": 2182.711,
+      "label": "but with rather little experience of mortgages.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2182.711,
+      "end": 2184.388,
+      "label": "They're all entwined",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2184.388,
+      "end": 2187.228,
+      "label": "and the industry is growing very fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2187.228,
+      "end": 2189.385,
+      "label": "I don't think it's going to end well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2189.385,
+      "end": 2193.819,
+      "label": "There's been another house price hike and it probably won't be the last...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2193.819,
+      "end": 2198.335,
+      "label": "'In 2006, house prices had been rising for a decade.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2200.973,
+      "end": 2203.89,
+      "label": "'Despite fears they'd gone too far,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2203.89,
+      "end": 2206.367,
+      "label": "'banks were still lending enthusiastically,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2206.367,
+      "end": 2208.167,
+      "label": "'Northern Rock above all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2209.401,
+      "end": 2212.198,
+      "label": "'The captain had some reason not to slow down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2212.198,
+      "end": 2214.438,
+      "label": "'let alone declare.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2214.438,
+      "end": 2217.435,
+      "label": "What would have happened if Alan Applegarth had said,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2217.435,
+      "end": 2220.513,
+      "label": "\"Maybe this is a bit vulnerable, this model we've devised.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2220.513,
+      "end": 2222.271,
+      "label": "\"Let's...cool off.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2222.271,
+      "end": 2224.827,
+      "label": "I assure you he wouldn't have had a job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2224.827,
+      "end": 2228.064,
+      "label": "The shareholders would have seen a decline in market share,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2228.064,
+      "end": 2231.381,
+      "label": "a decline in profit and they would have said,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2231.381,
+      "end": 2233.937,
+      "label": "\"You blew it, we need a new CEO.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2237.575,
+      "end": 2238.975,
+      "label": "By early 2007,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2238.975,
+      "end": 2242.168,
+      "label": "the dangers of a property crash were obvious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2242.168,
+      "end": 2246.563,
+      "label": "Yet Northern Rock carried on lending mortgages with gusto.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2249.079,
+      "end": 2252.117,
+      "label": "Northern Rock should have been slowing its lending down",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2252.117,
+      "end": 2253.194,
+      "label": "in 2007, and didn't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2253.194,
+      "end": 2256.234,
+      "label": "I think that's where I have difficulty",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2256.234,
+      "end": 2259.752,
+      "label": "in accepting what went on in 2007.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2259.752,
+      "end": 2263.305,
+      "label": "Growth became addictive and it just got carried away. Correct.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2266.302,
+      "end": 2269.14,
+      "label": "For Adam Applegarth, it was still game on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2269.14,
+      "end": 2273.337,
+      "label": "But the game relied on the bank raising extra funds to lend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2279.731,
+      "end": 2281.523,
+      "label": "And in August 2007,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2281.523,
+      "end": 2283.802,
+      "label": "the wicket became decidedly sticky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2286.322,
+      "end": 2289.479,
+      "label": "It was all down to securitisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2289.479,
+      "end": 2293.432,
+      "label": "The clever technology that was meant to allow banks to lend more,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2293.432,
+      "end": 2297.35,
+      "label": "without taking more risks, had backfired spectacularly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2298.55,
+      "end": 2300.507,
+      "label": "Most remarkable was this -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2300.507,
+      "end": 2303.264,
+      "label": "banks which should have been selling securities",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2303.264,
+      "end": 2305.821,
+      "label": "actually went out and bought some...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2305.821,
+      "end": 2308.898,
+      "label": "They thought they were too good an investment to miss out on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2311.295,
+      "end": 2313.692,
+      "label": "So, much of that dodgy sub-prime lending?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2313.692,
+      "end": 2317.328,
+      "label": "it was banks, the world over, who were exposed to it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2317.328,
+      "end": 2319.803,
+      "label": "The risks were with them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2319.803,
+      "end": 2323.559,
+      "label": "When it went wrong, some banks were set to lose billions,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2323.559,
+      "end": 2324.759,
+      "label": "or even go bust.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2326.119,
+      "end": 2328.918,
+      "label": "Wholesale markets started to say, \"Hang on a minute,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2328.918,
+      "end": 2332.351,
+      "label": "\"you've got banks investing in sub-prime, we don't know which ones,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2332.351,
+      "end": 2333.671,
+      "label": "\"how much they've lost.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2333.671,
+      "end": 2337.785,
+      "label": "So the interbank market dried up - disappeared overnight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2339.826,
+      "end": 2343.3,
+      "label": "Northern Rock still hoped to raise money with a securitisation...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2343.3,
+      "end": 2346.22,
+      "label": "but no one wanted securities anymore -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2346.22,
+      "end": 2347.94,
+      "label": "they were tainted goods.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2349.219,
+      "end": 2351.454,
+      "label": "Suddenly, the ratings were not trusted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2351.454,
+      "end": 2353.33,
+      "label": "Even triple-A meant nothing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2356.165,
+      "end": 2357.965,
+      "label": "Securitisation investors",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2357.965,
+      "end": 2360.842,
+      "label": "started to say, \"We're not just not buying sub-prime,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2360.842,
+      "end": 2364.676,
+      "label": "\"we're not buying anything, cos we don't understand what the quality is.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2364.676,
+      "end": 2368.832,
+      "label": "So two thirds of the bank's supply of funding disappeared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2368.832,
+      "end": 2372.35,
+      "label": "As their deposits were coming due and they owed payment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2372.35,
+      "end": 2376.904,
+      "label": "they would have been checking whether those institutions that were lending them money",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2376.904,
+      "end": 2380.941,
+      "label": "were going to roll them over, if you will - extend them for another period of time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2380.941,
+      "end": 2384.699,
+      "label": "And they would have heard from one after another, saying,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2384.699,
+      "end": 2387.975,
+      "label": "\"No, not me. Sorry. Thank you - I can't, I want my money back.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2390.172,
+      "end": 2394.484,
+      "label": "Adam Applegarth realised he would have to ask the Bank of England for a loan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2394.484,
+      "end": 2397.324,
+      "label": "And that was enough to trigger the crisis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2398.444,
+      "end": 2402.158,
+      "label": "One of Britain's biggest mortgage lenders needs emergency support",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2402.158,
+      "end": 2403.475,
+      "label": "from the Bank of England.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2403.475,
+      "end": 2406.036,
+      "label": "Northern Rock has problems raising money",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2406.036,
+      "end": 2408.551,
+      "label": "because of the crisis in the financial markets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2412.746,
+      "end": 2416.582,
+      "label": "But because Northern Rock is solvent, customers are being told not to worry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2419.18,
+      "end": 2421.7,
+      "label": "Except, worry they did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2422.74,
+      "end": 2425.815,
+      "label": "By the next morning - Friday 14 September, 2007 -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2425.815,
+      "end": 2429.051,
+      "label": "the television pictures said it all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2431.005,
+      "end": 2434.085,
+      "label": "Once the bank run had started, it was unstoppable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2435.085,
+      "end": 2438.08,
+      "label": "That's when the lack of branches really mattered.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2441.157,
+      "end": 2443.274,
+      "label": "After more than 150 years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2443.274,
+      "end": 2446.911,
+      "label": "Northern Rock was finished as an independent concern.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2451.028,
+      "end": 2454.104,
+      "label": "Northern Rock didn't fail because its lending went wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2454.104,
+      "end": 2457.499,
+      "label": "No, it wasn't the money that came out the bank to the customers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2457.499,
+      "end": 2458.899,
+      "label": "that caused the problem,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2458.899,
+      "end": 2463.056,
+      "label": "it was getting money into the bank that brought about its downfall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2464.133,
+      "end": 2468.05,
+      "label": "In the good times, Northern Rock's success had been brought about",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2468.05,
+      "end": 2471.325,
+      "label": "by building up its balance sheet so profitably, so quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2471.325,
+      "end": 2472.765,
+      "label": "In the bad times,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2472.765,
+      "end": 2476.397,
+      "label": "that's the way to go from hero to zero at breakneck speed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2481.315,
+      "end": 2485.112,
+      "label": "MPs who picked over the Northern Rock debacle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2485.112,
+      "end": 2489.186,
+      "label": "didn't try to spare its Chief Executive's embarrassment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2489.186,
+      "end": 2491.783,
+      "label": "When did you qualify as a banker?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2491.783,
+      "end": 2493.461,
+      "label": "I'm not a qualified banker.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2496.301,
+      "end": 2498.021,
+      "label": "Despite being a market leader",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2498.021,
+      "end": 2500.575,
+      "label": "in the new technology of securitisation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2500.575,
+      "end": 2503.772,
+      "label": "Northern Rock had succumbed to the oldest problem",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2503.772,
+      "end": 2505.206,
+      "label": "in the banking book.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2505.206,
+      "end": 2508.966,
+      "label": "Depositors wanting money back now, when it was tied-up long term.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2508.966,
+      "end": 2510.006,
+      "label": "The plain fact is,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2510.006,
+      "end": 2513.761,
+      "label": "you're in charge of the only bank that's had a run on it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2513.761,
+      "end": 2515.477,
+      "label": "for 150 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2515.477,
+      "end": 2518.914,
+      "label": "Do you actually accept you've done anything wrong?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2518.914,
+      "end": 2523.871,
+      "label": "Er...I feel great regret for the anxiety our retail customers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2523.871,
+      "end": 2527.624,
+      "label": "have seen. Erm...it was a good business model,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2527.624,
+      "end": 2531.422,
+      "label": "but clearly couldn't deal with the unforeseen global",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2531.422,
+      "end": 2534.899,
+      "label": "freezing of the liquid markets. You keep saying it was unforeseen,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2534.899,
+      "end": 2538.096,
+      "label": "but this committee had been discussing it for six months.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2538.096,
+      "end": 2540.933,
+      "label": "Given an opportunity to accept some measure of blame,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2540.933,
+      "end": 2543.327,
+      "label": "Northern Rock's Chief Executive declined.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2543.327,
+      "end": 2546.524,
+      "label": "There was nothing you could have done to mitigate this risk?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2546.524,
+      "end": 2547.924,
+      "label": "Erm...no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2547.924,
+      "end": 2550.242,
+      "label": "No action you could have taken,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2550.242,
+      "end": 2552.839,
+      "label": "that could have mitigated this risk?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2552.839,
+      "end": 2554.039,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2554.039,
+      "end": 2556.316,
+      "label": "That arrogant, \"I'm right\" attitude",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2556.316,
+      "end": 2559.953,
+      "label": "took place in an environment where the macroeconomics were getting",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2559.953,
+      "end": 2563.466,
+      "label": "more difficult. That is probably the biggest reason",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2563.466,
+      "end": 2565.904,
+      "label": "for Northern Rock being the first in the queue",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2565.904,
+      "end": 2568.064,
+      "label": "of being affected by the credit crunch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2568.064,
+      "end": 2571.418,
+      "label": "Northern Rock is a very, very good company.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2571.418,
+      "end": 2574.298,
+      "label": "The people inside the company are fantastic people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.298,
+      "end": 2577.615,
+      "label": "It shouldn't have been the first bank that went over the edge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2585.763,
+      "end": 2589.237,
+      "label": "The collapse in the market for mortgage-backed securities",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2589.237,
+      "end": 2591.557,
+      "label": "was not good news for the investment banks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2591.557,
+      "end": 2593.714,
+      "label": "who'd made money out of selling them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2595.791,
+      "end": 2600.347,
+      "label": "'The international credit crisis deepens as America's fifth-largest investment bank",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2600.347,
+      "end": 2602.027,
+      "label": "'needs an emergency bail out.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2603.067,
+      "end": 2606.503,
+      "label": "The first big casualty on Wall Street was Bear Stearns,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2606.503,
+      "end": 2608.459,
+      "label": "in March 2008.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2609.579,
+      "end": 2614.654,
+      "label": "It avoided outright bankruptcy through a deal brokered by the US authorities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2615.694,
+      "end": 2617.888,
+      "label": "But now, nervous investors began to ask,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2617.888,
+      "end": 2619.245,
+      "label": "\"Who's next?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2619.245,
+      "end": 2623.085,
+      "label": "Lehman and Bear Stearns were the two largest mortgage securitisers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2623.085,
+      "end": 2626.123,
+      "label": "they were the ones at the centre of the storm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2626.123,
+      "end": 2629.795,
+      "label": "Their alchemy had tried to turn sub-prime mortgages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2629.795,
+      "end": 2631.673,
+      "label": "into Triple-A securities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2633.473,
+      "end": 2636.31,
+      "label": "The problem was, to make those Triple-As,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2636.31,
+      "end": 2639.707,
+      "label": "they'd been left with others, far less safe or saleable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2641.864,
+      "end": 2643.782,
+      "label": "The investment banks were sitting on",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2643.782,
+      "end": 2645.3,
+      "label": "the worst of the securities",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2645.3,
+      "end": 2647.1,
+      "label": "that they had underwritten -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2647.1,
+      "end": 2649.538,
+      "label": "those which other investors didn't want.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2649.538,
+      "end": 2652.215,
+      "label": "And it's embarrassing for an investment bank to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2652.215,
+      "end": 2655.81,
+      "label": "package and underwrite these securities and then not find a buyer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2655.81,
+      "end": 2659.363,
+      "label": "So they're sitting on these things - when the market closes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2659.363,
+      "end": 2663.281,
+      "label": "and when the values are shown to be worth much less than they'd thought,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2663.281,
+      "end": 2665.558,
+      "label": "they're the ones who take the loss. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2665.558,
+      "end": 2670.115,
+      "label": "It's easy not to see the dangers when the machine is producing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2670.115,
+      "end": 2671.391,
+      "label": "enormous profits.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2673.709,
+      "end": 2676.109,
+      "label": "Dick Fuld's bank had borrowed heavily.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2676.109,
+      "end": 2678.545,
+      "label": "Now, it's assets were plummeting in value,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2678.545,
+      "end": 2681.383,
+      "label": "and the lenders thought they'd take their money back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2686.057,
+      "end": 2690.45,
+      "label": "Remember, they didn't have deposits, the had no secure retail funding.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2690.45,
+      "end": 2694.406,
+      "label": "Their funding was all institutional, and it could all dry up very quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2695.406,
+      "end": 2699.202,
+      "label": "Oddly enough, experts panic quicker than individuals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2699.202,
+      "end": 2700.642,
+      "label": "They know what's going on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2700.642,
+      "end": 2704.796,
+      "label": "They're better informed, they know to get their money out before the individuals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2704.796,
+      "end": 2707.593,
+      "label": "Not only that, they also pick up rumours quicker.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2707.593,
+      "end": 2710.671,
+      "label": "Sometimes, they're ill-informed, but they will move fast",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2710.671,
+      "end": 2713.668,
+      "label": "because the last thing they want to be, is the person who's",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2713.668,
+      "end": 2716.945,
+      "label": "stuck with the money in a failing institution.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2716.945,
+      "end": 2722.022,
+      "label": "Fuld came close to selling the bank, but he left it too late.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2725.935,
+      "end": 2728.73,
+      "label": "'Is the feeling that bankruptcy is inevitable now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2728.73,
+      "end": 2732.087,
+      "label": "'I think so. And there'll be more.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2732.087,
+      "end": 2735.924,
+      "label": "This is a once in a half century, probably once in a century event.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2737.88,
+      "end": 2742.678,
+      "label": "Exactly 12 months to the day after the run on Northern Rock,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2742.678,
+      "end": 2744.835,
+      "label": "on Sunday, September 14 2008,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2744.835,
+      "end": 2748.032,
+      "label": "Dick Fuld watched his company collapse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2750.309,
+      "end": 2754.384,
+      "label": "'Lehman Brothers has filed for bankruptcy after billion-pound losses,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2754.384,
+      "end": 2756.064,
+      "label": "'mostly in US mortgage...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2756.064,
+      "end": 2759.101,
+      "label": "'Oh, terrible. Death. It's like a massive earthquake.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2759.101,
+      "end": 2762.617,
+      "label": "'5,000 staff at Lehman Brothers' London office had no work",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2762.617,
+      "end": 2766.409,
+      "label": "'to do, except look for another job and get ready to move.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2770.725,
+      "end": 2774.083,
+      "label": "Just as Adam Applegarth had faced his inquisitors in Parliament,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2774.083,
+      "end": 2778.0,
+      "label": "the boss of Lehman Brothers was subjected to a classic piece of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2778.0,
+      "end": 2779.956,
+      "label": "congressional theatre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2779.956,
+      "end": 2783.834,
+      "label": "I wake up every single night...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2785.272,
+      "end": 2788.309,
+      "label": "..thinking, \"What could I have done differently?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2788.309,
+      "end": 2791.665,
+      "label": "\"In certain conversations, what could I have said?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2791.665,
+      "end": 2793.982,
+      "label": "\"What should I have done?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2795.663,
+      "end": 2798.939,
+      "label": "And I have searched myself. Every single night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2800.019,
+      "end": 2802.813,
+      "label": "Despite his apparent anguish,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2802.813,
+      "end": 2805.932,
+      "label": "his inquisitors seemed to be demanding a performance",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2805.932,
+      "end": 2807.727,
+      "label": "that was more contrite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2807.727,
+      "end": 2809.644,
+      "label": "Wait'll you hear this one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2809.644,
+      "end": 2812.921,
+      "label": "If you haven't discovered your role, you're the villain today, so,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2812.921,
+      "end": 2815.239,
+      "label": "you gotta act like the villain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2815.239,
+      "end": 2817.436,
+      "label": "SHOUTING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2819.716,
+      "end": 2822.832,
+      "label": "It had been an uncomfortable experience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2822.832,
+      "end": 2825.869,
+      "label": "ANGRY SHOUTING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2827.386,
+      "end": 2829.904,
+      "label": "But Fuld and other former Lehman executives",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2829.904,
+      "end": 2832.944,
+      "label": "still face the prospect of a grilling elsewhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2832.944,
+      "end": 2834.98,
+      "label": "You should go to jail right now!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2834.98,
+      "end": 2836.417,
+      "label": "They've been subpoenaed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2836.417,
+      "end": 2839.732,
+      "label": "to appear before a grand jury investigating the collapse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2842.729,
+      "end": 2846.246,
+      "label": "There is a belief, there's a generalised belief that there were",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2846.246,
+      "end": 2849.203,
+      "label": "several times when Lehman Brothers could've been sold,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2849.203,
+      "end": 2851.96,
+      "label": "could've been pared back, could've been rejiggered",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2851.96,
+      "end": 2854.477,
+      "label": "so it wouldn't have gotten into this situation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2854.477,
+      "end": 2856.355,
+      "label": "And the Lehman Brothers' management",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2856.355,
+      "end": 2858.434,
+      "label": "says they didn't see any of that coming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2858.434,
+      "end": 2860.71,
+      "label": "There's a picture of him",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2860.71,
+      "end": 2863.389,
+      "label": "with people writing things on it out in the street,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2863.389,
+      "end": 2865.825,
+      "label": "there's stories about people attacking him,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2865.825,
+      "end": 2868.546,
+      "label": "there seems to be quite a bit of anger",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2868.546,
+      "end": 2871.622,
+      "label": "on the part of the remaining Lehman Brothers' employees",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2871.622,
+      "end": 2873.78,
+      "label": "that this didn't have to happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2875.214,
+      "end": 2880.092,
+      "label": "The event triggered a collapse in confidence in the world's banks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2880.092,
+      "end": 2881.648,
+      "label": "No-one wanted to lend to them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2881.648,
+      "end": 2886.005,
+      "label": "If they weren't in difficulty before, they were now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2886.005,
+      "end": 2890.239,
+      "label": "The financial turmoil was soon affecting every corner of the globe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2890.239,
+      "end": 2891.999,
+      "label": "Thank you, good morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2891.999,
+      "end": 2896.793,
+      "label": "All of us recognise that this is a serious global crisis,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2896.793,
+      "end": 2900.39,
+      "label": "and therefore requires a serious global response,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2900.39,
+      "end": 2902.228,
+      "label": "for the good of our people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2905.824,
+      "end": 2909.062,
+      "label": "Many banks around the world were swept up in the panic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2909.062,
+      "end": 2912.175,
+      "label": "Many banks were infected by the same problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2912.175,
+      "end": 2916.53,
+      "label": "Somehow, the banks had taken the magic bullet of securitisation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2916.53,
+      "end": 2918.809,
+      "label": "and fired it on themselves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2923.044,
+      "end": 2925.283,
+      "label": "In our tale of two banks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2925.283,
+      "end": 2928.161,
+      "label": "both of them are assured a place in history -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2928.161,
+      "end": 2930.958,
+      "label": "though not the ones they'd have wished.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2932.834,
+      "end": 2935.392,
+      "label": "Northern Rock will forever be associated",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2935.392,
+      "end": 2939.909,
+      "label": "with Britain's first bank run in almost a century and a half.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2941.029,
+      "end": 2943.986,
+      "label": "Say \"Lehman Brothers\", and the images evoke",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2943.986,
+      "end": 2946.223,
+      "label": "the biggest bankruptcy of all time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2950.374,
+      "end": 2953.412,
+      "label": "The ultimate paradox of what's happened now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2953.412,
+      "end": 2956.648,
+      "label": "is that we had banks like Northern Rock,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2956.648,
+      "end": 2959.965,
+      "label": "who got into, really, a form of investment banking,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2959.965,
+      "end": 2963.243,
+      "label": "by getting into buying and selling and trading risk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2963.243,
+      "end": 2965.999,
+      "label": "And we had investment banks that weren't content",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2965.999,
+      "end": 2970.797,
+      "label": "with buying and trading risk, and got into home loans, and mortgages,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2970.797,
+      "end": 2974.033,
+      "label": "commercial mortgages, and suffered the consequences.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2974.033,
+      "end": 2975.991,
+      "label": "They forgot their business plans,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2975.991,
+      "end": 2978.107,
+      "label": "they got into other people's business,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2978.107,
+      "end": 2981.224,
+      "label": "they didn't have the right controls, the right managements,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2981.224,
+      "end": 2983.463,
+      "label": "they weren't regulated the right way...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2983.463,
+      "end": 2986.859,
+      "label": "there's a lot of blame to pass around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2989.814,
+      "end": 2993.57,
+      "label": "So, what do banks do when it all goes wrong?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2993.57,
+      "end": 2996.927,
+      "label": "Well, remember the balance sheet? Money borrowed, money lent,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2996.927,
+      "end": 3000.641,
+      "label": "and of course, the capital on stand-by.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3000.641,
+      "end": 3003.882,
+      "label": "If some of the money the banks have lent disappears,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3003.882,
+      "end": 3007.714,
+      "label": "they have the capital to fill the hole in their finances.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3007.714,
+      "end": 3010.312,
+      "label": "Alas, so big was this disaster,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3010.312,
+      "end": 3012.67,
+      "label": "the banks effectively used their capital up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3016.069,
+      "end": 3019.782,
+      "label": "That meant governments had to come to the rescue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3019.782,
+      "end": 3021.74,
+      "label": "Some banks were as good as bust,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3021.74,
+      "end": 3025.138,
+      "label": "others couldn't afford to lose another penny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3025.138,
+      "end": 3027.574,
+      "label": "They needed help, and there was little point",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3027.574,
+      "end": 3029.294,
+      "label": "in just lending them more money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3032.328,
+      "end": 3035.366,
+      "label": "So, the big bail outs we've seen",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3035.366,
+      "end": 3038.003,
+      "label": "injected new capital into the banks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3038.003,
+      "end": 3041.12,
+      "label": "in order that they could afford to lose money again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3041.12,
+      "end": 3044.917,
+      "label": "Alas, that hasn't been enough to make the banks feel confident.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3044.917,
+      "end": 3047.313,
+      "label": "Their response - to take fewer risks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3047.313,
+      "end": 3050.191,
+      "label": "To borrow and lend less and less.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3051.188,
+      "end": 3054.468,
+      "label": "Banking crises are protracted affairs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3054.468,
+      "end": 3059.261,
+      "label": "Meaning you don't get rid of them in a matter of months.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3059.261,
+      "end": 3061.101,
+      "label": "It takes a while.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3061.101,
+      "end": 3062.817,
+      "label": "It takes years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3064.893,
+      "end": 3069.011,
+      "label": "Carmen Reinhart is an investment banker turned professor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3069.011,
+      "end": 3073.165,
+      "label": "who has studied all the banking crises of the post-war period.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3073.165,
+      "end": 3077.001,
+      "label": "There are no two banking crises that are identical,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3077.001,
+      "end": 3080.999,
+      "label": "but this has had all the typical symptoms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3080.999,
+      "end": 3084.553,
+      "label": "Credit activity is severely disrupted,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3084.553,
+      "end": 3087.833,
+      "label": "financial institutions plainly do not want to lend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3087.833,
+      "end": 3089.63,
+      "label": "They become very conservative.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3089.63,
+      "end": 3093.784,
+      "label": "Both households and firms need credit,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3093.784,
+      "end": 3097.104,
+      "label": "credit is not forthcoming, economic activity is affected.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3100.574,
+      "end": 3105.852,
+      "label": "Shrinking banks suck money and spending out of the economy -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3105.852,
+      "end": 3110.005,
+      "label": "as happened in the 1930s to such devastating effect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3116.48,
+      "end": 3120.354,
+      "label": "It's all a big challenge for President-elect Obama,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3120.354,
+      "end": 3122.794,
+      "label": "who'll stand here in six days' time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3122.794,
+      "end": 3124.791,
+      "label": "hoping to inspire a nation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3125.831,
+      "end": 3129.185,
+      "label": "Just as President Roosevelt did in 1933, the last time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3129.185,
+      "end": 3132.025,
+      "label": "the banks got into quite this kind of crisis,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3132.025,
+      "end": 3134.303,
+      "label": "when he made that memorable appeal",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3134.303,
+      "end": 3136.937,
+      "label": "for confident to return to the system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3136.937,
+      "end": 3140.254,
+      "label": "FILM: 'Let me assert my firm belief",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3140.254,
+      "end": 3146.088,
+      "label": "'that the only thing we have to fear is fear itself.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.645,
+      "end": 3151.045,
+      "label": "Today's bankers argue they could never have anticipated",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3151.045,
+      "end": 3154.318,
+      "label": "that such destructive fear would hit them -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3154.318,
+      "end": 3157.276,
+      "label": "the 1930s was a whole different era, after all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3157.276,
+      "end": 3161.873,
+      "label": "And, in their defence, they weren't alone in their mistakes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3162.953,
+      "end": 3166.226,
+      "label": "The banks should've had their regulators come in and say,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3166.226,
+      "end": 3167.866,
+      "label": "\"Wow! I'm examining your loans,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3167.866,
+      "end": 3171.023,
+      "label": "\"and I don't know if all these mortgage loans are gonna be good.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3171.023,
+      "end": 3172.737,
+      "label": "They did not. The rating agencies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3172.737,
+      "end": 3175.695,
+      "label": "that should've been looking at those buckets and saying,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3175.695,
+      "end": 3179.733,
+      "label": "\"You're rating this a triple A, I don't know how you can get to that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3179.733,
+      "end": 3183.406,
+      "label": "\"There's different kinds of mortgages in here, and I don't know how this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3183.406,
+      "end": 3185.367,
+      "label": "\"is going to work.\" They didn't say that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3185.367,
+      "end": 3187.603,
+      "label": "The whole regulatory structure failed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3187.603,
+      "end": 3191.401,
+      "label": "There's really a breakdown of historic proportion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3192.841,
+      "end": 3197.794,
+      "label": "So, did the world's regulators let the banks off the leash?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3198.874,
+      "end": 3202.988,
+      "label": "Well, some of them had believed securitisation reduced risk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3202.988,
+      "end": 3206.547,
+      "label": "What's more, they may have encouraged banks to buy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3206.547,
+      "end": 3211.097,
+      "label": "the very triple A securities that contributed to their downfall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3212.137,
+      "end": 3215.654,
+      "label": "Banks were barred form investing in the stock market.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3215.654,
+      "end": 3220.088,
+      "label": "Banks were by law required to maintain a portfolio",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3220.088,
+      "end": 3221.488,
+      "label": "that was seen as safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3221.488,
+      "end": 3223.285,
+      "label": "Triple A. Triple A.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3223.285,
+      "end": 3229.879,
+      "label": "And that is the niche that sub-prime securities stepped in to fill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3229.879,
+      "end": 3234.116,
+      "label": "So a law that was designed to make people behave conservatively",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3234.116,
+      "end": 3237.273,
+      "label": "made them buy what turned out to be very dangerous debt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3237.273,
+      "end": 3238.873,
+      "label": "Absolutely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3239.993,
+      "end": 3242.547,
+      "label": "And it's not just them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3242.547,
+      "end": 3244.265,
+      "label": "the bankers and regulators.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3244.265,
+      "end": 3246.818,
+      "label": "What about us, the public?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3246.818,
+      "end": 3250.535,
+      "label": "We were happily buying houses and borrowing -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3250.535,
+      "end": 3252.173,
+      "label": "we certainly weren't saving.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3252.173,
+      "end": 3256.213,
+      "label": "It left bankers little choice but to look for loans from each other,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3256.213,
+      "end": 3258.85,
+      "label": "rather than deposits from us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3258.85,
+      "end": 3262.007,
+      "label": "If you look at the savings record for the UK,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3262.007,
+      "end": 3264.524,
+      "label": "in the whole of the '80s and '90s,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3264.524,
+      "end": 3267.521,
+      "label": "you'll see that savings grew by something like 2% a year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3267.521,
+      "end": 3271.714,
+      "label": "And yet the housing market was growing by 10-15% a year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3271.714,
+      "end": 3275.792,
+      "label": "So it was impossible for the UK to continue to finance mortgages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3275.792,
+      "end": 3277.388,
+      "label": "from retail savings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3277.388,
+      "end": 3281.026,
+      "label": "The growth wasn't gonna be sufficient. So virtually every bank",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3281.026,
+      "end": 3283.783,
+      "label": "had to move into wholesale funding -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3283.783,
+      "end": 3287.578,
+      "label": "from banks, from across the world, and into securitisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3287.578,
+      "end": 3292.372,
+      "label": "Those actually became a fundamental part of funding for all banks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3292.372,
+      "end": 3296.329,
+      "label": "during the the late 2005-2006.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3300.243,
+      "end": 3303.363,
+      "label": "But, for all the blame we can pour on regulators",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3303.363,
+      "end": 3307.241,
+      "label": "for compounding the problems, and on the public for borrowing too much",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3307.241,
+      "end": 3310.914,
+      "label": "and saving too little, the biggest mistakes were still made",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3310.914,
+      "end": 3313.951,
+      "label": "by some of the banks themselves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3313.951,
+      "end": 3316.188,
+      "label": "When the money was rolling in,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3316.188,
+      "end": 3318.585,
+      "label": "our bankers thought it was down to them -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3318.585,
+      "end": 3322.658,
+      "label": "that they were unusually smart, and had at last hit on a way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3322.658,
+      "end": 3327.016,
+      "label": "to turn the innately fragile and unexciting activity of banking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3327.016,
+      "end": 3329.053,
+      "label": "into a super-profitable one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3329.053,
+      "end": 3331.69,
+      "label": "They rewarded themselves accordingly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3331.69,
+      "end": 3335.527,
+      "label": "But only people that clever could be as stupidly over-confident",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3335.527,
+      "end": 3337.324,
+      "label": "as to think they'd cracked it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3337.324,
+      "end": 3341.562,
+      "label": "The technology that turned worthless mortgages into valuable paper",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3341.562,
+      "end": 3344.078,
+      "label": "had dangers they didn't understand -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3344.078,
+      "end": 3348.355,
+      "label": "and, ultimately, it led them to do the silliest of things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3350.793,
+      "end": 3354.587,
+      "label": "The \"rocket scientists\" doing silly things?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3355.627,
+      "end": 3358.541,
+      "label": "Well, we know that even real rocket scientists",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3358.541,
+      "end": 3360.418,
+      "label": "occasionally do silly things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3360.418,
+      "end": 3364.694,
+      "label": "In fact, many of the financiers who developed securitisation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3364.694,
+      "end": 3367.492,
+      "label": "actually were real rocket scientists.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3367.492,
+      "end": 3373.089,
+      "label": "The securitisation teams were really manned by highly quantitative people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3373.089,
+      "end": 3376.202,
+      "label": "who actually could build these detailed models",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3376.202,
+      "end": 3379.92,
+      "label": "that took unpredictable cash payments",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3379.92,
+      "end": 3382.277,
+      "label": "and turned them into predictable flows.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3382.277,
+      "end": 3386.435,
+      "label": "And many of these people came out of the jet-propulsion lab in Pasadena.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3388.035,
+      "end": 3393.027,
+      "label": "Guess what - that very lab in Pasadena is where they programmed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3393.027,
+      "end": 3395.542,
+      "label": "the Mars Climate Orbiter -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3395.542,
+      "end": 3399.657,
+      "label": "the spaceship that vanished a decade ago. Advanced engineering,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3399.657,
+      "end": 3401.816,
+      "label": "be it financial or aeronautic,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3401.816,
+      "end": 3405.371,
+      "label": "is evidently hazardous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3405.371,
+      "end": 3408.291,
+      "label": "Banking is just about the only industry in the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3408.291,
+      "end": 3410.688,
+      "label": "where there may have been too much innovation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3410.688,
+      "end": 3412.244,
+      "label": "rather than not enough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3412.244,
+      "end": 3415.882,
+      "label": "It's been adding one kind of risk to another kind of risk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3415.882,
+      "end": 3420.239,
+      "label": "to produce a third kind of risk. It's really more financial",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3420.239,
+      "end": 3424.075,
+      "label": "than it is real, and in that sense, I think some of those innovations",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3424.075,
+      "end": 3425.993,
+      "label": "have been genuinely quite dangerous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3432.181,
+      "end": 3435.661,
+      "label": "In future, we probably want the people running our banks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3435.661,
+      "end": 3439.254,
+      "label": "to be a little less clever, a little more wise,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3439.254,
+      "end": 3443.612,
+      "label": "a little less excited by the next big thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3444.612,
+      "end": 3449.486,
+      "label": "Perhaps the single most important lesson, even from Venice's past,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3449.486,
+      "end": 3452.483,
+      "label": "is always to be wary of innovation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3454.72,
+      "end": 3457.798,
+      "label": "Now, what I probably should've mentioned a little earlier,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3457.798,
+      "end": 3461.996,
+      "label": "when we were talking about Marco Polo and the miracle of paper money,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3461.996,
+      "end": 3464.552,
+      "label": "is that just over 150 years later,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3464.552,
+      "end": 3468.782,
+      "label": "the Chinese got themselves into a spot of bother and found themselves",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3468.782,
+      "end": 3472.34,
+      "label": "wallowing in a sea of worthless paper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3474.1,
+      "end": 3477.335,
+      "label": "They'd gone on printing more and more notes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3477.335,
+      "end": 3479.814,
+      "label": "without the assets to back them up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3479.814,
+      "end": 3484.288,
+      "label": "and so they had hyperinflation which all but destroyed the economy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3485.688,
+      "end": 3489.403,
+      "label": "As the Chinese discovered, and we've just rediscovered,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3489.403,
+      "end": 3492.203,
+      "label": "there's no such thing as a money machine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3492.203,
+      "end": 3494.598,
+      "label": "Not for banks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3494.598,
+      "end": 3496.515,
+      "label": "nor for anyone else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3497.475,
+      "end": 3500.833,
+      "label": "The crisis has not only involved banks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3500.833,
+      "end": 3502.87,
+      "label": "In the next programme, I'll be talking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3502.87,
+      "end": 3505.947,
+      "label": "to some of the world of finance's professional risk takers -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3505.947,
+      "end": 3508.982,
+      "label": "the hedge fund managers sometimes characterised",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3508.982,
+      "end": 3510.619,
+      "label": "as spivs and speculators.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3511.819,
+      "end": 3515.776,
+      "label": "People whose biggest gambles have often backfired,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3515.776,
+      "end": 3518.092,
+      "label": "leaving chaos in their wake.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3534.198,
+      "end": 3537.232,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3537.232,
+      "end": 3540.192,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3546.143,
+      "end": 3548.86,
+      "label": "For four weeks, these people have been counting calories,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3548.86,
+      "end": 3552.535,
+      "label": "following a strict diet and keeping an eye on their weight...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3554.694,
+      "end": 3559.049,
+      "label": "..in a bid to make themselves fatter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3559.049,
+      "end": 3563.204,
+      "label": "Individuals have a biology that determines how skinny or fat they will be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3563.204,
+      "end": 3567.32,
+      "label": "And wishing it one way or the other really can't change it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3567.32,
+      "end": 3568.88,
+      "label": "As the world gets wider,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3568.88,
+      "end": 3571.797,
+      "label": "science asks, \"Why don't thin people get fat?\"",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5292822631610071945"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5292822631610071945.vtt",
+    "converted_at": "2026-01-28T11:09:57.265889+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Icec-Vwn_8c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Icec-Vwn_8c.mp4",
+  "glosses": [
+    "three days later"
+  ],
+  "metadata": {
+    "word": "three days later",
+    "entry_word": "three days later",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Icec-Vwn_8c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/three-days-later"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.520782+00:00Z"
+  }
+}

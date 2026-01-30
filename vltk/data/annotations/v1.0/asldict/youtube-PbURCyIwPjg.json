@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PbURCyIwPjg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PbURCyIwPjg.mp4",
+  "glosses": [
+    "backstroke"
+  ],
+  "metadata": {
+    "word": "backstroke",
+    "entry_word": "backstroke",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PbURCyIwPjg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/backstroke"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.476115+00:00Z"
+  }
+}

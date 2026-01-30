@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391152440.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391152440.sd.mp4?s=fc46d633d11499afbd7c020a3489b3f8f27d38b3&profile_id=164",
+  "glosses": [
+    "warm"
+  ],
+  "metadata": {
+    "word": "warm",
+    "entry_word": "affectionate",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391152440.sd.mp4?s=fc46d633d11499afbd7c020a3489b3f8f27d38b3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/warm"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.911729+00:00Z"
+  }
+}

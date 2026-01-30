@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WT2uLyDpYV4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WT2uLyDpYV4.mp4",
+  "glosses": [
+    "trifler"
+  ],
+  "metadata": {
+    "word": "trifler",
+    "entry_word": "trifler",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WT2uLyDpYV4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/trifler"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.955532+00:00Z"
+  }
+}

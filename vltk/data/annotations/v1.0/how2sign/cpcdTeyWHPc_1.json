@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cpcdTeyWHPc_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cpcdTeyWHPc-8-rgb_front.mp4",
+  "duration_sec": 10.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.96,
+      "end": 10.37,
+      "label": "My name is Jared Garbett and I'm with Echo Farms.",
+      "tier": "translation"
+    }
+  ],
+  "text": "My name is Jared Garbett and I'm with Echo Farms.",
+  "metadata": {
+    "video_id": "cpcdTeyWHPc",
+    "sentence_id": "cpcdTeyWHPc_1",
+    "video_name": "cpcdTeyWHPc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.125743+00:00Z"
+  }
+}

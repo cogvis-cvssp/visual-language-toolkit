@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-Japan",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Japan.mp4",
+  "glosses": [
+    "Japanese Islands"
+  ],
+  "metadata": {
+    "word": "Japanese Islands",
+    "entry_word": "Japan",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/Japan.mp4",
+    "word_page_link": "https://www.signasl.org/sign/japanese-islands"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.120640+00:00Z"
+  }
+}

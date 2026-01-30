@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5uS1lEos3KI_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5uS1lEos3KI-8-rgb_front.mp4",
+  "duration_sec": 34.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.64,
+      "end": 34.04,
+      "label": "You want to close it in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to close it in.",
+  "metadata": {
+    "video_id": "5uS1lEos3KI",
+    "sentence_id": "5uS1lEos3KI_7",
+    "video_name": "5uS1lEos3KI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.195221+00:00Z"
+  }
+}

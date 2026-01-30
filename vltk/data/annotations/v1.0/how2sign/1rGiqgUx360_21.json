@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1rGiqgUx360_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1rGiqgUx360-8-rgb_front.mp4",
+  "duration_sec": 148.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 143.19,
+      "end": 148.45,
+      "label": "After fertilization, the male incubates the eggs in his mouth until they hatch.",
+      "tier": "translation"
+    }
+  ],
+  "text": "After fertilization, the male incubates the eggs in his mouth until they hatch.",
+  "metadata": {
+    "video_id": "1rGiqgUx360",
+    "sentence_id": "1rGiqgUx360_21",
+    "video_name": "1rGiqgUx360-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.972356+00:00Z"
+  }
+}

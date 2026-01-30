@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-A1zN0WyOtho",
+  "dataset": "asldict",
+  "video_relative_path": "videos/A1zN0WyOtho.mp4",
+  "glosses": [
+    "coherent light"
+  ],
+  "metadata": {
+    "word": "coherent light",
+    "entry_word": "Coherent (Light)",
+    "entry_source": "Quantum ASL (Physics)",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/A1zN0WyOtho.mp4",
+    "word_page_link": "https://www.signasl.org/sign/coherent-light"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.816625+00:00Z"
+  }
+}

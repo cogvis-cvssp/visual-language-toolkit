@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mdMz4RkRdA_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mdMz4RkRdA-8-rgb_front.mp4",
+  "duration_sec": 9.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.5,
+      "end": 9.41,
+      "label": "I really believe J Lo knows exactly what she's talking about.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I really believe J Lo knows exactly what she's talking about.",
+  "metadata": {
+    "video_id": "1mdMz4RkRdA",
+    "sentence_id": "1mdMz4RkRdA_2",
+    "video_name": "1mdMz4RkRdA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.841192+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fwdg09U5WqQ_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fwdg09U5WqQ-1-rgb_front.mp4",
+  "duration_sec": 84.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.65,
+      "end": 84.69,
+      "label": "But, you can still cut yourself on these edges so you want to be careful.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But, you can still cut yourself on these edges so you want to be careful.",
+  "metadata": {
+    "video_id": "Fwdg09U5WqQ",
+    "sentence_id": "Fwdg09U5WqQ_11",
+    "video_name": "Fwdg09U5WqQ-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.322460+00:00Z"
+  }
+}

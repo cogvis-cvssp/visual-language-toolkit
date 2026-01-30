@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_15CDIexNDM_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_15CDIexNDM-5-rgb_front.mp4",
+  "duration_sec": 57.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.53,
+      "end": 57.45,
+      "label": "Now these are nice and firm because I had them in the refridgerator, and I'm going to dip them half way into the chocolate.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now these are nice and firm because I had them in the refridgerator, and I'm going to dip them half way into the chocolate.",
+  "metadata": {
+    "video_id": "_15CDIexNDM",
+    "sentence_id": "_15CDIexNDM_8",
+    "video_name": "_15CDIexNDM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.331393+00:00Z"
+  }
+}

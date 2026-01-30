@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-X6znyzDQMl4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/X6znyzDQMl4.mp4",
+  "glosses": [
+    "grindstone"
+  ],
+  "metadata": {
+    "word": "grindstone",
+    "entry_word": "grindstone",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/X6znyzDQMl4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/grindstone"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.473332+00:00Z"
+  }
+}

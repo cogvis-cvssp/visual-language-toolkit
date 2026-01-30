@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1RkcXInVA-U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1RkcXInVA-U.mp4",
+  "glosses": [
+    "lamplighter"
+  ],
+  "metadata": {
+    "word": "lamplighter",
+    "entry_word": "lamplighter",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1RkcXInVA-U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lamplighter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.443645+00:00Z"
+  }
+}

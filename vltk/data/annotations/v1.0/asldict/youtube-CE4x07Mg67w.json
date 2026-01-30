@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CE4x07Mg67w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CE4x07Mg67w.mp4",
+  "glosses": [
+    "sanctification"
+  ],
+  "metadata": {
+    "word": "sanctification",
+    "entry_word": "sanctification",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CE4x07Mg67w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sanctification"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.252513+00:00Z"
+  }
+}

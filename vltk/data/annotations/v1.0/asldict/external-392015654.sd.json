@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392015654.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392015654.sd.mp4?s=4fc56751b33343f5319335f9ae54e651bea40ff0&profile_id=164",
+  "glosses": [
+    "setup"
+  ],
+  "metadata": {
+    "word": "setup",
+    "entry_word": "Establish",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392015654.sd.mp4?s=4fc56751b33343f5319335f9ae54e651bea40ff0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/setup"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.628335+00:00Z"
+  }
+}

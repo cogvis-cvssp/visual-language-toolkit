@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0H0_rY2_6wQ_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0H0_rY2_6wQ-5-rgb_front.mp4",
+  "duration_sec": 176.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 170.89,
+      "end": 176.96,
+      "label": "So now I've shown you how to finish coloring your kite with permanent markers.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So now I've shown you how to finish coloring your kite with permanent markers.",
+  "metadata": {
+    "video_id": "0H0_rY2_6wQ",
+    "sentence_id": "0H0_rY2_6wQ_12",
+    "video_name": "0H0_rY2_6wQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.915140+00:00Z"
+  }
+}

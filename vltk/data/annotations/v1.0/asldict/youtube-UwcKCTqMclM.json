@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UwcKCTqMclM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UwcKCTqMclM.mp4",
+  "glosses": [
+    "candycandied covered with sugar"
+  ],
+  "metadata": {
+    "word": "candycandied covered with sugar",
+    "entry_word": "candy,candied-covered with sugar",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UwcKCTqMclM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/candycandied-covered-with-sugar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.983600+00:00Z"
+  }
+}

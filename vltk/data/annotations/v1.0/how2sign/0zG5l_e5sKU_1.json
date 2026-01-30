@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0zG5l_e5sKU_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0zG5l_e5sKU-5-rgb_front.mp4",
+  "duration_sec": 16.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.25,
+      "end": 16.5,
+      "label": "So what are loops, those are those things that you do on letters like h, on y and g, and we are going to look at the size and shape of the loop.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what are loops, those are those things that you do on letters like h, on y and g, and we are going to look at the size and shape of the loop.",
+  "metadata": {
+    "video_id": "0zG5l_e5sKU",
+    "sentence_id": "0zG5l_e5sKU_1",
+    "video_name": "0zG5l_e5sKU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.257931+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "16_CbprlCb0_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/16_CbprlCb0-8-rgb_front.mp4",
+  "duration_sec": 124.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 111.47,
+      "end": 124.65,
+      "label": "These are all great ways on how to get fresher breath, but you definitely need to see your general dentist if you notice that you are doing these things and you're not taking care of the problem, and you still just have that stinky breath.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are all great ways on how to get fresher breath, but you definitely need to see your general dentist if you notice that you are doing these things and you're not taking care of the problem, and you still just have that stinky breath.",
+  "metadata": {
+    "video_id": "16_CbprlCb0",
+    "sentence_id": "16_CbprlCb0_12",
+    "video_name": "16_CbprlCb0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.537411+00:00Z"
+  }
+}

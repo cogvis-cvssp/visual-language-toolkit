@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-K0USPEfznq4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/K0USPEfznq4.mp4",
+  "glosses": [
+    "daylight robbery"
+  ],
+  "metadata": {
+    "word": "daylight robbery",
+    "entry_word": "daylight robbery",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/K0USPEfznq4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/daylight-robbery"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.938275+00:00Z"
+  }
+}

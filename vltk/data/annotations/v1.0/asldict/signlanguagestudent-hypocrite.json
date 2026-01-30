@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-hypocrite",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hypocrite.mp4",
+  "glosses": [
+    "pretender"
+  ],
+  "metadata": {
+    "word": "pretender",
+    "entry_word": "hypocrite",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/hypocrite.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pretender"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.890728+00:00Z"
+  }
+}

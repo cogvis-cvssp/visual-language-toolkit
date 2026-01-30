@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WsTn1-BwBqM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WsTn1-BwBqM.mp4",
+  "glosses": [
+    "three people walking together"
+  ],
+  "metadata": {
+    "word": "three people walking together",
+    "entry_word": "three people walking together",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WsTn1-BwBqM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/three-people-walking-together"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.526030+00:00Z"
+  }
+}

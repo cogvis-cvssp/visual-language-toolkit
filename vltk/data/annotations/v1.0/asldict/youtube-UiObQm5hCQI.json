@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UiObQm5hCQI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UiObQm5hCQI.mp4",
+  "glosses": [
+    "unwritten"
+  ],
+  "metadata": {
+    "word": "unwritten",
+    "entry_word": "unwritten",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UiObQm5hCQI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unwritten"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.570850+00:00Z"
+  }
+}

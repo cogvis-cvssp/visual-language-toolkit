@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "20eFgtWq9-I_13_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/20eFgtWq9-I-8-rgb_front.mp4",
+  "duration_sec": 84.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.9,
+      "end": 84.61,
+      "label": "We are using three bowls here. We are going to be putting flour in one, bread crumbs in another and then making an egg wash. We are going to be needing a knife, a spoon, a peeler, some measuring spoons, cutting board and because we are using chicken, we are going to be using these gloves.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We are using three bowls here. We are going to be putting flour in one, bread crumbs in another and then making an egg wash. We are going to be needing a knife, a spoon, a peeler, some measuring spoons, cutting board and because we are using chicken, we are going to be using these gloves.",
+  "metadata": {
+    "video_id": "20eFgtWq9-I",
+    "sentence_id": "20eFgtWq9-I_13_14",
+    "video_name": "20eFgtWq9-I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.149454+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0oP2H0vAGY_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0oP2H0vAGY-5-rgb_front.mp4",
+  "duration_sec": 43.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.55,
+      "end": 43.82,
+      "label": "They don't actually get to participate, so if you are playing this with kids maybe if you have an adult in the room they could choose to be the one running the game or just maybe an adult that doesn't feel like playing if its a group of adults they can run the game.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They don't actually get to participate, so if you are playing this with kids maybe if you have an adult in the room they could choose to be the one running the game or just maybe an adult that doesn't feel like playing if its a group of adults they can run the game.",
+  "metadata": {
+    "video_id": "-0oP2H0vAGY",
+    "sentence_id": "-0oP2H0vAGY_4",
+    "video_name": "-0oP2H0vAGY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.045518+00:00Z"
+  }
+}

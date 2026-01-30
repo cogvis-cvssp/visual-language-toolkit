@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14fs-ot5KCc_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14fs-ot5KCc-8-rgb_front.mp4",
+  "duration_sec": 112.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 103.13,
+      "end": 112.86,
+      "label": "You can do a running tuck which is going to be attached to your round-off, or your handspring, or you can do a standing still tuck, which is going to be a different prep from our handspring.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can do a running tuck which is going to be attached to your round-off, or your handspring, or you can do a standing still tuck, which is going to be a different prep from our handspring.",
+  "metadata": {
+    "video_id": "14fs-ot5KCc",
+    "sentence_id": "14fs-ot5KCc_15",
+    "video_name": "14fs-ot5KCc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.460337+00:00Z"
+  }
+}

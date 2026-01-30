@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392645563.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392645563.sd.mp4?s=9ab964e6993ac56bf7d5fdf822e43b00352ef36c&profile_id=164",
+  "glosses": [
+    "handler"
+  ],
+  "metadata": {
+    "word": "handler",
+    "entry_word": "Animal Trainer",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392645563.sd.mp4?s=9ab964e6993ac56bf7d5fdf822e43b00352ef36c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/handler"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.674749+00:00Z"
+  }
+}

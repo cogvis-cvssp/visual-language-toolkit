@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cuTh2bv7Orc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cuTh2bv7Orc.mp4",
+  "glosses": [
+    "rage"
+  ],
+  "metadata": {
+    "word": "rage",
+    "entry_word": "craze",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cuTh2bv7Orc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rage"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.361764+00:00Z"
+  }
+}

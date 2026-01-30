@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ioJTtP3LdVw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ioJTtP3LdVw.mp4",
+  "glosses": [
+    "perch"
+  ],
+  "metadata": {
+    "word": "perch",
+    "entry_word": "alight",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ioJTtP3LdVw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/perch"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.213765+00:00Z"
+  }
+}

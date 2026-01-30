@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5VkXcJblh4o_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5VkXcJblh4o-8-rgb_front.mp4",
+  "duration_sec": 58.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.56,
+      "end": 58.21,
+      "label": "So I found that this is the best paper to use for the thing I'm going to be using today.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So I found that this is the best paper to use for the thing I'm going to be using today.",
+  "metadata": {
+    "video_id": "5VkXcJblh4o",
+    "sentence_id": "5VkXcJblh4o_10",
+    "video_name": "5VkXcJblh4o-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.098786+00:00Z"
+  }
+}

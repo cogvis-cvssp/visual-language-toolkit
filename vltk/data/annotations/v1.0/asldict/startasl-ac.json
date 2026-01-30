@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-ac",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ac.mp4",
+  "glosses": [
+    "air conditioning"
+  ],
+  "metadata": {
+    "word": "air conditioning",
+    "entry_word": "ac",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/ac.mp4",
+    "word_page_link": "https://www.signasl.org/sign/air-conditioning"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.497523+00:00Z"
+  }
+}

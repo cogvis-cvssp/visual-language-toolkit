@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-S_YR2bUtnmA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/S_YR2bUtnmA.mp4",
+  "glosses": [
+    "stylize"
+  ],
+  "metadata": {
+    "word": "stylize",
+    "entry_word": "stylise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/S_YR2bUtnmA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stylize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.876093+00:00Z"
+  }
+}

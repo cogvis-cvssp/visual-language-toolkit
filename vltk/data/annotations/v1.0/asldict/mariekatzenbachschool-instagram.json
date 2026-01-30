@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-instagram",
+  "dataset": "asldict",
+  "video_relative_path": "videos/instagram.mp4",
+  "glosses": [
+    "Instagram"
+  ],
+  "metadata": {
+    "word": "Instagram",
+    "entry_word": "Instagram",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/instagram.mp4",
+    "word_page_link": "https://www.signasl.org/sign/instagram"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.869288+00:00Z"
+  }
+}

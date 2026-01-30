@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "d-cJHsXcKCQ_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/d-cJHsXcKCQ-8-rgb_front.mp4",
+  "duration_sec": 45.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.69,
+      "end": 45.15,
+      "label": "Fortunately, usually there's more people surfing at the better spots.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Fortunately, usually there's more people surfing at the better spots.",
+  "metadata": {
+    "video_id": "d-cJHsXcKCQ",
+    "sentence_id": "d-cJHsXcKCQ_8",
+    "video_name": "d-cJHsXcKCQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.161320+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CoW5JIWezFk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CoW5JIWezFk.mp4",
+  "glosses": [
+    "mock me"
+  ],
+  "metadata": {
+    "word": "mock me",
+    "entry_word": "mock me",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CoW5JIWezFk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mock-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.640395+00:00Z"
+  }
+}

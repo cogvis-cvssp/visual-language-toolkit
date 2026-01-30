@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-store2",
+  "dataset": "asldict",
+  "video_relative_path": "videos/store2.mp4",
+  "glosses": [
+    "store"
+  ],
+  "metadata": {
+    "word": "store",
+    "entry_word": "store",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/store2.mp4",
+    "word_page_link": "https://www.signasl.org/sign/store"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.771492+00:00Z"
+  }
+}

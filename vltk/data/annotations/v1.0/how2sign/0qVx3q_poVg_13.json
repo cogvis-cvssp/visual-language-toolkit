@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0qVx3q_poVg_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0qVx3q_poVg-5-rgb_front.mp4",
+  "duration_sec": 119.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 116.1,
+      "end": 119.66,
+      "label": "What we're going to do then is start mixing it all together.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What we're going to do then is start mixing it all together.",
+  "metadata": {
+    "video_id": "0qVx3q_poVg",
+    "sentence_id": "0qVx3q_poVg_13",
+    "video_name": "0qVx3q_poVg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.036257+00:00Z"
+  }
+}

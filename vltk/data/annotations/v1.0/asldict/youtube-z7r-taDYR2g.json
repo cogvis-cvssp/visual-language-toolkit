@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-z7r-taDYR2g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/z7r-taDYR2g.mp4",
+  "glosses": [
+    "tank tops"
+  ],
+  "metadata": {
+    "word": "tank tops",
+    "entry_word": "tank tops",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/z7r-taDYR2g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tank-tops"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.255179+00:00Z"
+  }
+}

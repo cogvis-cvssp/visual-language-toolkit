@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0EjXICFqrKo_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0EjXICFqrKo-8-rgb_front.mp4",
+  "duration_sec": 84.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.36,
+      "end": 84.91,
+      "label": "Bring your nose through the center.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Bring your nose through the center.",
+  "metadata": {
+    "video_id": "0EjXICFqrKo",
+    "sentence_id": "0EjXICFqrKo_23",
+    "video_name": "0EjXICFqrKo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.863430+00:00Z"
+  }
+}

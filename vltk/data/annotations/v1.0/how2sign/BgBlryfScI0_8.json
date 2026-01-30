@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BgBlryfScI0_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BgBlryfScI0-5-rgb_front.mp4",
+  "duration_sec": 43.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.63,
+      "end": 43.32,
+      "label": "Now in the office environment where I work, if I am working on a spread sheet for example and a customer walks in, it is very easy to try and finish doing what I was doing before the customer came in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now in the office environment where I work, if I am working on a spread sheet for example and a customer walks in, it is very easy to try and finish doing what I was doing before the customer came in.",
+  "metadata": {
+    "video_id": "BgBlryfScI0",
+    "sentence_id": "BgBlryfScI0_8",
+    "video_name": "BgBlryfScI0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.340971+00:00Z"
+  }
+}

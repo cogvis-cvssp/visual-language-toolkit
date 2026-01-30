@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-472",
+  "dataset": "asldict",
+  "video_relative_path": "videos/472.mp4",
+  "glosses": [
+    "least common denominator"
+  ],
+  "metadata": {
+    "word": "least common denominator",
+    "entry_word": "least common denominator",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/472.mp4",
+    "word_page_link": "https://www.signasl.org/sign/least-common-denominator"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.587108+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DwB2ujCHykM_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DwB2ujCHykM-5-rgb_front.mp4",
+  "duration_sec": 72.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 52.46,
+      "end": 72.11,
+      "label": "So, there's different ways to measure that, or there's different ways to kind of point out or notice and take into account, meaning what type of shoulder you want based on your neck, whatever neck you've been given.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, there's different ways to measure that, or there's different ways to kind of point out or notice and take into account, meaning what type of shoulder you want based on your neck, whatever neck you've been given.",
+  "metadata": {
+    "video_id": "DwB2ujCHykM",
+    "sentence_id": "DwB2ujCHykM_2",
+    "video_name": "DwB2ujCHykM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.899251+00:00Z"
+  }
+}

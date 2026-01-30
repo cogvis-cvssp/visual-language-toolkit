@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Bnm6QaAj6Qo_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Bnm6QaAj6Qo-3-rgb_front.mp4",
+  "duration_sec": 66.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.81,
+      "end": 66.67,
+      "label": "I took an embossing gun and I heated the DVD and once you heat that DVD, you can then take a pair of scissors and actually cut that DVD up like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I took an embossing gun and I heated the DVD and once you heat that DVD, you can then take a pair of scissors and actually cut that DVD up like that.",
+  "metadata": {
+    "video_id": "Bnm6QaAj6Qo",
+    "sentence_id": "Bnm6QaAj6Qo_7",
+    "video_name": "Bnm6QaAj6Qo-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.360339+00:00Z"
+  }
+}

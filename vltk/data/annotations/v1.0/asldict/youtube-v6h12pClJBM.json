@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-v6h12pClJBM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/v6h12pClJBM.mp4",
+  "glosses": [
+    "upwards"
+  ],
+  "metadata": {
+    "word": "upwards",
+    "entry_word": "up",
+    "entry_source": "Linguistics Girl",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/v6h12pClJBM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/upwards"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.603883+00:00Z"
+  }
+}

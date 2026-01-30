@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eJIeFdrw4hM_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eJIeFdrw4hM-8-rgb_front.mp4",
+  "duration_sec": 55.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.89,
+      "end": 55.21,
+      "label": "My favorite thing to do, is to have every student give me a photograph of themselves on a three by five index card with their name written on it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "My favorite thing to do, is to have every student give me a photograph of themselves on a three by five index card with their name written on it.",
+  "metadata": {
+    "video_id": "eJIeFdrw4hM",
+    "sentence_id": "eJIeFdrw4hM_7",
+    "video_name": "eJIeFdrw4hM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.408655+00:00Z"
+  }
+}

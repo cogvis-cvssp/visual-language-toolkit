@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OixsTyB6t7U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OixsTyB6t7U.mp4",
+  "glosses": [
+    "bole"
+  ],
+  "metadata": {
+    "word": "bole",
+    "entry_word": "bole",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OixsTyB6t7U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bole"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.287380+00:00Z"
+  }
+}

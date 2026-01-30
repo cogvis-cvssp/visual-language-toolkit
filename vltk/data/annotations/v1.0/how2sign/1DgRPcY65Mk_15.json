@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DgRPcY65Mk_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DgRPcY65Mk-5-rgb_front.mp4",
+  "duration_sec": 143.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 139.54,
+      "end": 143.69,
+      "label": "Back in the oven for a few seconds.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Back in the oven for a few seconds.",
+  "metadata": {
+    "video_id": "1DgRPcY65Mk",
+    "sentence_id": "1DgRPcY65Mk_15",
+    "video_name": "1DgRPcY65Mk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.750301+00:00Z"
+  }
+}

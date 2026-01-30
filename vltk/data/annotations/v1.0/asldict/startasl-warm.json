@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-warm",
+  "dataset": "asldict",
+  "video_relative_path": "videos/warm.mp4",
+  "glosses": [
+    "warm"
+  ],
+  "metadata": {
+    "word": "warm",
+    "entry_word": "warm",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/warm.mp4",
+    "word_page_link": "https://www.signasl.org/sign/warm"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.910692+00:00Z"
+  }
+}

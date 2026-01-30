@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-elec_module_solar_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/elec_module_solar_.mp4",
+  "glosses": [
+    "module solar"
+  ],
+  "metadata": {
+    "word": "module solar",
+    "entry_word": "Module solar",
+    "entry_source": "Austin Community College (Electrical)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/elec_module_solar_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/module-solar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.656901+00:00Z"
+  }
+}

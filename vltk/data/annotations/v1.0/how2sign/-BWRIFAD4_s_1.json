@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-BWRIFAD4_s_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-BWRIFAD4_s-8-rgb_front.mp4",
+  "duration_sec": 18.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.15,
+      "end": 18.26,
+      "label": "We have 2 different receipts to show you a peanut butter fudge pie and a peanut butter meringue pie.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We have 2 different receipts to show you a peanut butter fudge pie and a peanut butter meringue pie.",
+  "metadata": {
+    "video_id": "-BWRIFAD4_s",
+    "sentence_id": "-BWRIFAD4_s_1",
+    "video_name": "-BWRIFAD4_s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.224146+00:00Z"
+  }
+}

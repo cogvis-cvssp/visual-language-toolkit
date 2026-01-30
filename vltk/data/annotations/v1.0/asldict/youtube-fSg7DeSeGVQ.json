@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fSg7DeSeGVQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fSg7DeSeGVQ.mp4",
+  "glosses": [
+    "we are looking at each other romantically"
+  ],
+  "metadata": {
+    "word": "we are looking at each other romantically",
+    "entry_word": "we are looking at each other romantically",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fSg7DeSeGVQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/we-are-looking-at-each-other-romantically"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.982771+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_wtzgRVEvmU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_wtzgRVEvmU.mp4",
+  "glosses": [
+    "westmost"
+  ],
+  "metadata": {
+    "word": "westmost",
+    "entry_word": "westernmost",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_wtzgRVEvmU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/westmost"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.048704+00:00Z"
+  }
+}

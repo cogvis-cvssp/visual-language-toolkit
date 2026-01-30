@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fqh6k6uOUs_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fqh6k6uOUs-5-rgb_front.mp4",
+  "duration_sec": 40.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.56,
+      "end": 40.74,
+      "label": "Now with a flaming is your going to be spinning the opposite direction rather than spinning into the catch your going to be spinning away from the catch and catching it here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now with a flaming is your going to be spinning the opposite direction rather than spinning into the catch your going to be spinning away from the catch and catching it here.",
+  "metadata": {
+    "video_id": "-fqh6k6uOUs",
+    "sentence_id": "-fqh6k6uOUs_6",
+    "video_name": "-fqh6k6uOUs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.460574+00:00Z"
+  }
+}

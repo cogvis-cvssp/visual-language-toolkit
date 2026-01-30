@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1wmA0tuWzRI_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1wmA0tuWzRI-8-rgb_front.mp4",
+  "duration_sec": 57.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.91,
+      "end": 57.94,
+      "label": "It's a trial and error type method as to how many shims you need or playing cards.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's a trial and error type method as to how many shims you need or playing cards.",
+  "metadata": {
+    "video_id": "1wmA0tuWzRI",
+    "sentence_id": "1wmA0tuWzRI_8",
+    "video_name": "1wmA0tuWzRI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.069861+00:00Z"
+  }
+}

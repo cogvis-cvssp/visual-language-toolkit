@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-cyclone",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cyclone.mp4",
+  "glosses": [
+    "cyclone"
+  ],
+  "metadata": {
+    "word": "cyclone",
+    "entry_word": "cyclone",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/cyclone.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cyclone"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.827923+00:00Z"
+  }
+}

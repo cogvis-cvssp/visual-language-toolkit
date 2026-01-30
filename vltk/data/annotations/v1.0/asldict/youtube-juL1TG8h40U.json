@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-juL1TG8h40U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/juL1TG8h40U.mp4",
+  "glosses": [
+    "resolution"
+  ],
+  "metadata": {
+    "word": "resolution",
+    "entry_word": "resolution",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/juL1TG8h40U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/resolution"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.872849+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392152144.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392152144.sd.mp4?s=ffc0676e73bc45291f4738d4d9185be9b4056470&profile_id=164",
+  "glosses": [
+    "graduate"
+  ],
+  "metadata": {
+    "word": "graduate",
+    "entry_word": "graduate",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392152144.sd.mp4?s=ffc0676e73bc45291f4738d4d9185be9b4056470&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/graduate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.324361+00:00Z"
+  }
+}

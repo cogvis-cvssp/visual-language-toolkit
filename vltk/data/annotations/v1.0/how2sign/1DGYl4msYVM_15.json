@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DGYl4msYVM_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DGYl4msYVM-5-rgb_front.mp4",
+  "duration_sec": 165.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 154.32,
+      "end": 165.02,
+      "label": "My name is Shawn Connolly and I live in San Fransisco, California, and I run a skateboard program for kids called the SF Skate Club.",
+      "tier": "translation"
+    }
+  ],
+  "text": "My name is Shawn Connolly and I live in San Fransisco, California, and I run a skateboard program for kids called the SF Skate Club.",
+  "metadata": {
+    "video_id": "1DGYl4msYVM",
+    "sentence_id": "1DGYl4msYVM_15",
+    "video_name": "1DGYl4msYVM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.727788+00:00Z"
+  }
+}

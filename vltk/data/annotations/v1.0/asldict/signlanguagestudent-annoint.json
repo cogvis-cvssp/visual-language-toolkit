@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-annoint",
+  "dataset": "asldict",
+  "video_relative_path": "videos/annoint.mp4",
+  "glosses": [
+    "annoint"
+  ],
+  "metadata": {
+    "word": "annoint",
+    "entry_word": "annoint",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/annoint.mp4",
+    "word_page_link": "https://www.signasl.org/sign/annoint"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.818014+00:00Z"
+  }
+}

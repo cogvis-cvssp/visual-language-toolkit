@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3sYiysksQog",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3sYiysksQog.mp4",
+  "glosses": [
+    "weak"
+  ],
+  "metadata": {
+    "word": "weak",
+    "entry_word": "powerless",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3sYiysksQog.mp4",
+    "word_page_link": "https://www.signasl.org/sign/weak"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.976489+00:00Z"
+  }
+}

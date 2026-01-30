@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-has",
+  "dataset": "asldict",
+  "video_relative_path": "videos/has.mp4",
+  "glosses": [
+    "has"
+  ],
+  "metadata": {
+    "word": "has",
+    "entry_word": "has",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/has.mp4",
+    "word_page_link": "https://www.signasl.org/sign/has"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.749522+00:00Z"
+  }
+}

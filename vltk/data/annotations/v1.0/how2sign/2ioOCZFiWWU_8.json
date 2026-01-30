@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2ioOCZFiWWU_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2ioOCZFiWWU-5-rgb_front.mp4",
+  "duration_sec": 84.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.56,
+      "end": 84.94,
+      "label": "I'm going to start with the G string, by the way it is important to know in case you don't, that from the top of the guitar down you want to make sure you get the right strings in the right spot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm going to start with the G string, by the way it is important to know in case you don't, that from the top of the guitar down you want to make sure you get the right strings in the right spot.",
+  "metadata": {
+    "video_id": "2ioOCZFiWWU",
+    "sentence_id": "2ioOCZFiWWU_8",
+    "video_name": "2ioOCZFiWWU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.452758+00:00Z"
+  }
+}

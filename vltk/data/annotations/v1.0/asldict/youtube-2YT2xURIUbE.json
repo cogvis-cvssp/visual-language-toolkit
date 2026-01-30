@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2YT2xURIUbE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2YT2xURIUbE.mp4",
+  "glosses": [
+    "decorticate"
+  ],
+  "metadata": {
+    "word": "decorticate",
+    "entry_word": "decorticate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2YT2xURIUbE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/decorticate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.040215+00:00Z"
+  }
+}

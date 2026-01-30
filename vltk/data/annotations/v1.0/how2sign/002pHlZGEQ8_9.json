@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "002pHlZGEQ8_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/002pHlZGEQ8-5-rgb_front.mp4",
+  "duration_sec": 42.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.44,
+      "end": 42.29,
+      "label": "He's going to start to fight to get it back, and as he does, I'm going to go with him, and spiral that hand back around inside, turn this completely back into him and yank the knife away.",
+      "tier": "translation"
+    }
+  ],
+  "text": "He's going to start to fight to get it back, and as he does, I'm going to go with him, and spiral that hand back around inside, turn this completely back into him and yank the knife away.",
+  "metadata": {
+    "video_id": "002pHlZGEQ8",
+    "sentence_id": "002pHlZGEQ8_9",
+    "video_name": "002pHlZGEQ8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.497505+00:00Z"
+  }
+}

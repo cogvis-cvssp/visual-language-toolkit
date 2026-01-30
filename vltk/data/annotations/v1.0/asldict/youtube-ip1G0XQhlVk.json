@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ip1G0XQhlVk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ip1G0XQhlVk.mp4",
+  "glosses": [
+    "cowrite"
+  ],
+  "metadata": {
+    "word": "cowrite",
+    "entry_word": "cowrite",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ip1G0XQhlVk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cowrite"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.451262+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3frKRYWXdho_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3frKRYWXdho-8-rgb_front.mp4",
+  "duration_sec": 77.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 66.93,
+      "end": 77.5,
+      "label": "This process, where you have the brush, it's better to use the brush at this type of an angle, going down your hair like this and then you'll have those really pretty blond streaks like the sun would give you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This process, where you have the brush, it's better to use the brush at this type of an angle, going down your hair like this and then you'll have those really pretty blond streaks like the sun would give you.",
+  "metadata": {
+    "video_id": "3frKRYWXdho",
+    "sentence_id": "3frKRYWXdho_7",
+    "video_name": "3frKRYWXdho-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.740755+00:00Z"
+  }
+}

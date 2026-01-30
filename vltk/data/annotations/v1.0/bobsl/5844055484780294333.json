@@ -1,0 +1,3167 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5844055484780294333",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5844055484780294333.mp4",
+  "duration_sec": 1692.585,
+  "segments": [
+    {
+      "start": 10.436,
+      "end": 11.656,
+      "label": "'Coming up...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 11.656,
+      "end": 12.736,
+      "label": "On Hero Squad...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 15.036,
+      "end": 17.376,
+      "label": "'Six wannabe heroes...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 20.846,
+      "end": 23.516,
+      "label": "Facing the worst nature can throw at them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 26.236,
+      "end": 29.236,
+      "label": "'There's a new emergency crew in town.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 31.016,
+      "end": 34.156,
+      "label": "I'm Rav Wilding and this is Hero Squad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.456,
+      "end": 38.616,
+      "label": "'Six ordinary school kids.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 40.016,
+      "end": 43.296,
+      "label": "Mayday. 'Their mission? To learn how to save lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 48.266,
+      "end": 51.696,
+      "label": "'But do they have what it takes to become real life heroes?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 58.586,
+      "end": 60.416,
+      "label": "'The cadets are here in Buxton",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.416,
+      "end": 64.586,
+      "label": "'to join up with the Derbyshire Cave Rescue Organisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 64.586,
+      "end": 68.846,
+      "label": "'Their two mentors are Ralph and Bill,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 68.846,
+      "end": 72.226,
+      "label": "'who between them have over 90 years of caving experience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 73.776,
+      "end": 75.836,
+      "label": "'They have just two days",
+      "tier": "subtitle"
+    },
+    {
+      "start": 75.836,
+      "end": 78.176,
+      "label": "'to transform the cadets into a rescue team",
+      "tier": "subtitle"
+    },
+    {
+      "start": 78.176,
+      "end": 80.056,
+      "label": "'capable of saving two casualties",
+      "tier": "subtitle"
+    },
+    {
+      "start": 80.056,
+      "end": 83.286,
+      "label": "'from deep inside an underground cave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 84.786,
+      "end": 86.756,
+      "label": "'But only Bill seems to be here.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 86.756,
+      "end": 89.476,
+      "label": "OK, hi, everyone. What we're going to do today",
+      "tier": "subtitle"
+    },
+    {
+      "start": 89.476,
+      "end": 91.776,
+      "label": "is show you what needs to be done to rescue people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 91.776,
+      "end": 94.676,
+      "label": "who get in to trouble underground, but, before we do anything...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.676,
+      "end": 96.836,
+      "label": "I'm going to just get Ralph out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.836,
+      "end": 98.706,
+      "label": "because he's been in there for a long time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 98.706,
+      "end": 100.776,
+      "label": "Oh, there's someone in there!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 100.776,
+      "end": 102.176,
+      "label": "THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 102.176,
+      "end": 107.146,
+      "label": "What's the matter, Lewis? CHILDREN: He's here! He's here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 107.146,
+      "end": 109.966,
+      "label": "He's been there all night. We thought you were coming last night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.966,
+      "end": 112.076,
+      "label": "Yes, Ralph's been there for ages.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 112.076,
+      "end": 115.116,
+      "label": "There we go. Say morning. Hi, guys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 115.116,
+      "end": 116.616,
+      "label": "'Now we've found both our mentors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 116.616,
+      "end": 118.916,
+      "label": "'they're keen to give Derbyshire cave rescue's",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.916,
+      "end": 123.836,
+      "label": "'youngest ever members an A to Z of caving.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 125.386,
+      "end": 127.446,
+      "label": "'Ralph and Bill's team is responsible",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.446,
+      "end": 130.866,
+      "label": "'for over 1,000 miles of caves throughout central England.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.086,
+      "end": 133.306,
+      "label": "Very important kit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.946,
+      "end": 139.076,
+      "label": "You've got all sorts of things. Lots of ropes, stretchers, ladders.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 139.076,
+      "end": 143.716,
+      "label": "OK, guys. 'And they've rescued over 400 people since they were formed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 143.716,
+      "end": 147.506,
+      "label": "'Training starts with one of the most important skills when caving,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 147.506,
+      "end": 150.086,
+      "label": "'working with ropes and ladders.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.086,
+      "end": 155.01,
+      "label": "As you can imagine, lots of caves have got vertical bits in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 155.01,
+      "end": 156.42,
+      "label": "What we're going to do now",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.42,
+      "end": 161.48,
+      "label": "is learn how to get up and down, a fairly short drop, this is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 161.48,
+      "end": 164.67,
+      "label": "So if we do get a shout, we know what to do, don't we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 164.67,
+      "end": 167.11,
+      "label": "'Mentor Ralph is looking for the cadet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 167.11,
+      "end": 169.36,
+      "label": "'with a fearless attitude and good technique",
+      "tier": "subtitle"
+    },
+    {
+      "start": 169.36,
+      "end": 172.78,
+      "label": "'who could step up to be squad leader in a daring cave rescue.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.78,
+      "end": 176.39,
+      "label": "So, we're going to go up the ladder, on to the platform",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.39,
+      "end": 178.22,
+      "label": "then we're going to abseil down again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 178.22,
+      "end": 180.7,
+      "label": "Are we up for that? ALL: Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 180.7,
+      "end": 183.8,
+      "label": "'But the cadets aren't climbing just any old ladder.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 183.8,
+      "end": 185.95,
+      "label": "You've got to keep yourself into the ladder,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 185.95,
+      "end": 189.47,
+      "label": "you grip it from behind like that. Yes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 189.47,
+      "end": 191.53,
+      "label": "And that's it, really. Up you go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 195.28,
+      "end": 197.44,
+      "label": "Kiera, you're going to be first. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 197.44,
+      "end": 199.92,
+      "label": "Step up to the ladder, you'll be clipped on and off you go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 199.92,
+      "end": 201.09,
+      "label": "Good luck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 201.09,
+      "end": 202.64,
+      "label": "Whoa!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 202.64,
+      "end": 204.38,
+      "label": "ALL: Come on, Kiera. Come on, Kiera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 204.38,
+      "end": 206.16,
+      "label": "Take in!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 207.84,
+      "end": 209.25,
+      "label": "Climbing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.25,
+      "end": 211.03,
+      "label": "Oh my God...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 211.03,
+      "end": 212.44,
+      "label": "Off she goes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 212.44,
+      "end": 216.09,
+      "label": "Try not to miss rungs out, you'll find it easier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.09,
+      "end": 218.06,
+      "label": "That's it, perfect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 219.14,
+      "end": 220.41,
+      "label": "LAUGHTER",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.41,
+      "end": 221.58,
+      "label": "Go on, Kiera!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.55,
+      "end": 228.61,
+      "label": "'13-year-old Kiera's first up the five-metre climb with no problems.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 228.61,
+      "end": 230.63,
+      "label": "ALL: Well done!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.85,
+      "end": 238.17,
+      "label": "'Leading from the front is definitely not a problem",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.17,
+      "end": 239.77,
+      "label": "'for this Essex triathlete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 241.36,
+      "end": 242.72,
+      "label": "'It's learning to follow",
+      "tier": "subtitle"
+    },
+    {
+      "start": 242.72,
+      "end": 246.28,
+      "label": "'that Kiera thinks she may find tough on Hero Squad.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.28,
+      "end": 249.05,
+      "label": "The thing I need to work on is probably hold back a bit",
+      "tier": "subtitle"
+    },
+    {
+      "start": 249.05,
+      "end": 252.33,
+      "label": "when somebody else is team leader. Let them say what they have to say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 253.13,
+      "end": 256.36,
+      "label": "'Tomorrow's rescue will be all about teamwork.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.36,
+      "end": 258.61,
+      "label": "'So we'll have to wait and see",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.61,
+      "end": 260.96,
+      "label": "'if Kiera can put that enthusiasm to good use.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 260.96,
+      "end": 262.22,
+      "label": "Go on, Kiera!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 262.22,
+      "end": 265.41,
+      "label": "'Back at training, Kiera's conquered the climb.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 265.41,
+      "end": 267.52,
+      "label": "'So now it's time to head back down.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.52,
+      "end": 269.4,
+      "label": "Shut up, you're putting me off!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 269.4,
+      "end": 271.04,
+      "label": "ALL: Kiera, Kiera Kiera!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.05,
+      "end": 275.68,
+      "label": "I've got such a bad wedgie!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 277.08,
+      "end": 280.32,
+      "label": "'Perfect touchdown. Nice work, Kiera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.32,
+      "end": 282.1,
+      "label": "'Next up is Alex.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 284.58,
+      "end": 288.71,
+      "label": "'And he's like a rat up a drainpipe. Awesome.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.74,
+      "end": 295.65,
+      "label": "'Nimble Katy makes short work of the challenge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.65,
+      "end": 301.04,
+      "label": "'Whereas Lewis's style involves getting in a bit of a twist.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 301.04,
+      "end": 304.51,
+      "label": "# I'm spinning around Move out of my way...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 304.51,
+      "end": 308.35,
+      "label": "# I know you're feeling me Cos you like it like this. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 310.37,
+      "end": 312.38,
+      "label": "She's doing well. Well done, Luci.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 312.38,
+      "end": 314.4,
+      "label": "'Nice action from Luci on the way up.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 314.4,
+      "end": 315.76,
+      "label": "Go, Luci!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 317.4,
+      "end": 319.32,
+      "label": "Well done, Luci.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 319.32,
+      "end": 321.85,
+      "label": "'But not quite so cool on the way down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.1,
+      "end": 328.04,
+      "label": "'Last but not least, it's sure-footed Andy.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.04,
+      "end": 330.29,
+      "label": "Go on, Andy! Go, Andy, woo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 330.29,
+      "end": 333.43,
+      "label": "Hug it towards you, remember. Go on, Andy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 333.43,
+      "end": 337.13,
+      "label": "'He gets in a bit of a pickle at the top.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.13,
+      "end": 338.87,
+      "label": "You can do it, Andy! I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 338.87,
+      "end": 340.6,
+      "label": "Go on, Andy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 340.6,
+      "end": 344.54,
+      "label": "'But makes amends with the day's fastest descent.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 348.85,
+      "end": 350.68,
+      "label": "When I was going up the ladder,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 350.68,
+      "end": 352.13,
+      "label": "it was a bit spinny,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 352.13,
+      "end": 356.45,
+      "label": "so I was dizzy when I got up there. But apart from that, it was amazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 356.45,
+      "end": 358.32,
+      "label": "Well done, Andy. CHEERING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 358.32,
+      "end": 362.03,
+      "label": "'Great work, Hero Squad. But there's no time for a rest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.67,
+      "end": 368.07,
+      "label": "'Working with ropes and ladders is a major part of tomorrow's challenge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 368.07,
+      "end": 370.37,
+      "label": "'Can the cadets take their new skills",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.37,
+      "end": 372.95,
+      "label": "'into the wet and dark of a cave rescue?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 377.78,
+      "end": 379.65,
+      "label": "'Bill's next training session",
+      "tier": "subtitle"
+    },
+    {
+      "start": 379.65,
+      "end": 382.18,
+      "label": "'takes the cadets into a cave-like basement",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.18,
+      "end": 385.42,
+      "label": "'to show them just how much tougher being a hero becomes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 385.42,
+      "end": 387.39,
+      "label": "'when you turn out the lights.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 387.39,
+      "end": 391.28,
+      "label": "It's dark, it's dingy and it's very, very eerie",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.28,
+      "end": 393.86,
+      "label": "and our cadets are going to have to work their way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 393.86,
+      "end": 397.23,
+      "label": "through an assault course carrying that stretcher",
+      "tier": "subtitle"
+    },
+    {
+      "start": 397.23,
+      "end": 400.04,
+      "label": "with a Hero Squad casualty on board.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.04,
+      "end": 402.39,
+      "label": "Wow. Wish them luck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.39,
+      "end": 407.22,
+      "label": "'First to come face to face with Hero Squad casualty Lisa",
+      "tier": "subtitle"
+    },
+    {
+      "start": 407.22,
+      "end": 410.45,
+      "label": "'are Alex, Katy, and Lewis.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 411.95,
+      "end": 414.3,
+      "label": "'Their challenge is to work with the cave rescue team",
+      "tier": "subtitle"
+    },
+    {
+      "start": 414.3,
+      "end": 416.78,
+      "label": "'to manoeuvre her through a tricky series of turns,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 416.78,
+      "end": 420.86,
+      "label": "'whilst Bill and I keep tabs on them from upstairs.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 420.86,
+      "end": 423.48,
+      "label": "All we're going to do is be a bit of muscle to help you lift,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 423.48,
+      "end": 426.67,
+      "label": "but we'll do whatever you tell us to do from now on, OK, guys?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 426.67,
+      "end": 428.41,
+      "label": "You're in charge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.41,
+      "end": 430.66,
+      "label": "The first place that we've got to move Lisa",
+      "tier": "subtitle"
+    },
+    {
+      "start": 430.66,
+      "end": 432.81,
+      "label": "is through under here, OK, guys?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 432.81,
+      "end": 435.77,
+      "label": "Do you think they're going to find this tough now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 435.77,
+      "end": 438.02,
+      "label": "Yes, cos they've now got to lift Lisa's deadweight,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 438.02,
+      "end": 440.27,
+      "label": "they can slide her. This bit's fairly easy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 440.27,
+      "end": 442.66,
+      "label": "there are other bits where they've got to lift her off",
+      "tier": "subtitle"
+    },
+    {
+      "start": 442.66,
+      "end": 446.03,
+      "label": "over things and into things and make sure she's safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 446.03,
+      "end": 448.52,
+      "label": "'In a real-life cave rescue,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 448.52,
+      "end": 451.8,
+      "label": "'it's common for the casualty to be unable to walk out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 451.8,
+      "end": 455.6,
+      "label": "'so the cadets need to show strength and communication",
+      "tier": "subtitle"
+    },
+    {
+      "start": 455.6,
+      "end": 459.06,
+      "label": "'to prove they can do this for real in tomorrow's underground challenge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 459.06,
+      "end": 462.95,
+      "label": "Everybody through? Yes. All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.95,
+      "end": 465.86,
+      "label": "'They're safely through the first obstacle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.96,
+      "end": 472.47,
+      "label": "'But around a tight corner lies a real head-scratcher.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 474.11,
+      "end": 476.32,
+      "label": "'They have to get Hero Squad casualty Lisa",
+      "tier": "subtitle"
+    },
+    {
+      "start": 476.32,
+      "end": 479.6,
+      "label": "'through this pipe, but it's a very tight fit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 481.75,
+      "end": 483.49,
+      "label": "'This isn't very easy here.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 483.49,
+      "end": 487.89,
+      "label": "There's not a lot of room between the end of the tunnel and the wall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.89,
+      "end": 490.89,
+      "label": "'Lewis and Alex must protect Lisa's head",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.89,
+      "end": 493.89,
+      "label": "'whilst Katy guides her feet into the tunnel.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 493.89,
+      "end": 496.1,
+      "label": "Clip on to there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.1,
+      "end": 498.68,
+      "label": "Just about got her feet in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 501.35,
+      "end": 504.25,
+      "label": "Careful, guys. Her head's close to the ceiling here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 504.25,
+      "end": 506.13,
+      "label": "Are we in? We're in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 506.13,
+      "end": 509.41,
+      "label": "Slowly go down, OK? It's all right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 509.41,
+      "end": 511.47,
+      "label": "Going down. 'Good strength from Katy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 511.47,
+      "end": 514.15,
+      "label": "'to get that stretcher through the two-metre pipe.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 514.15,
+      "end": 517.05,
+      "label": "You're halfway through now, come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 520.76,
+      "end": 522.07,
+      "label": "Right, her feet are out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.07,
+      "end": 524.08,
+      "label": "Go on, Katy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 525.77,
+      "end": 527.13,
+      "label": "Head's out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 527.13,
+      "end": 528.3,
+      "label": "Head out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 528.3,
+      "end": 530.32,
+      "label": "'Brilliant work from the cadets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.32,
+      "end": 533.51,
+      "label": "They've safely completed the course.' 'Excellent.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 533.51,
+      "end": 536.23,
+      "label": "Job done, back to the start. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 537.68,
+      "end": 541.76,
+      "label": "'Next to take the strain is Kiera, Luci and Andy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.05,
+      "end": 547.76,
+      "label": "'One cadet who has no fears about heading underground",
+      "tier": "subtitle"
+    },
+    {
+      "start": 547.76,
+      "end": 550.34,
+      "label": "'is 12-year-old Luci from County Armagh.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 550.34,
+      "end": 554.98,
+      "label": "I think I'd be OK with going down into the caves,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 554.98,
+      "end": 559.2,
+      "label": "because I've been down one before, potholing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 561.96,
+      "end": 563.79,
+      "label": "'Luci thinks she's knows what it takes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.79,
+      "end": 567.54,
+      "label": "'to help any casualties she finds underground.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 567.54,
+      "end": 571.34,
+      "label": "I think a hero need to be someone who's brave",
+      "tier": "subtitle"
+    },
+    {
+      "start": 571.34,
+      "end": 576.82,
+      "label": "and they can rescue someone without getting into a panic",
+      "tier": "subtitle"
+    },
+    {
+      "start": 576.82,
+      "end": 579.78,
+      "label": "and they would be quite caring as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 579.78,
+      "end": 581.88,
+      "label": "I'm in position.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.88,
+      "end": 584.32,
+      "label": "'At the dreaded tunnel, Luci's got the chance",
+      "tier": "subtitle"
+    },
+    {
+      "start": 584.32,
+      "end": 586.99,
+      "label": "'to put those skills into practice.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 586.99,
+      "end": 590.56,
+      "label": "All right? Yeah, I'm balancing the stretcher on my head at the moment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 590.56,
+      "end": 593.84,
+      "label": "We're nearly there, we're in the pipe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 593.84,
+      "end": 596.04,
+      "label": "OK, gently.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 596.04,
+      "end": 597.45,
+      "label": "Gently.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 599.04,
+      "end": 600.45,
+      "label": "You got her, Luci?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.12,
+      "end": 605.42,
+      "label": "Are you OK, Kiera? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 608.28,
+      "end": 611.23,
+      "label": "'Another great job from the cadets.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 613.06,
+      "end": 615.12,
+      "label": "You OK, Andy? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 615.12,
+      "end": 618.739,
+      "label": "'All six have past one of their toughest training tests yet.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.719,
+      "end": 622.579,
+      "label": "'We're used to being in the open and lots of space'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.579,
+      "end": 627.079,
+      "label": "and it being light and we had to make really quick decisions as well,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 627.079,
+      "end": 628.909,
+      "label": "because we needed to get her out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.909,
+      "end": 630.359,
+      "label": "'It's the end of their training.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 630.359,
+      "end": 632.659,
+      "label": "'It's been tough, but the cadets now know",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.659,
+      "end": 635.429,
+      "label": "they' can work safely at heights",
+      "tier": "subtitle"
+    },
+    {
+      "start": 635.429,
+      "end": 639.079,
+      "label": "'and manoeuvre a casualty in cramped, dark conditions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 639.079,
+      "end": 641.609,
+      "label": "'Vital skills for what lies ahead tomorrow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 641.609,
+      "end": 645.129,
+      "label": "'But which cadet has impressed the most and will become squad leader?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 645.129,
+      "end": 646.399,
+      "label": "SHE LAUGHS Ah, nice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.429,
+      "end": 652.209,
+      "label": "Hi, guys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 652.209,
+      "end": 654.929,
+      "label": "Look at the state of you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.929,
+      "end": 657.879,
+      "label": "you messy lot. You enjoy today?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 657.879,
+      "end": 660.079,
+      "label": "ALL: Yes. Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.079,
+      "end": 661.819,
+      "label": "I think they all did extremely well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 661.819,
+      "end": 665.759,
+      "label": "I'm very impressed. They overcame the fear. Very, very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 665.759,
+      "end": 669.789,
+      "label": "Based on the good work that you've all shown today,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 669.789,
+      "end": 672.879,
+      "label": "the one person we think's just excelled that little bit more",
+      "tier": "subtitle"
+    },
+    {
+      "start": 672.879,
+      "end": 675.979,
+      "label": "and deserves to be squad leader tomorrow is you Kiera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 675.979,
+      "end": 678.879,
+      "label": "Well done. There you go. Good effort today, Kiera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.879,
+      "end": 681.179,
+      "label": "APPLAUSE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 681.179,
+      "end": 684.509,
+      "label": "'Determination and great leadership has landed Kiera the top job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 688.589,
+      "end": 689.659,
+      "label": "'Before they head off,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.659,
+      "end": 694.679,
+      "label": "'Ralph finally lets the cadets have a go in his artificial cave.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 696.929,
+      "end": 698.149,
+      "label": "Andy, how tall are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 698.149,
+      "end": 699.929,
+      "label": "The largest person in the world!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 699.929,
+      "end": 701.759,
+      "label": "THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 701.759,
+      "end": 703.869,
+      "label": "'I'm really excited about tomorrow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 703.869,
+      "end": 706.209,
+      "label": "'Sometimes they say that I'm quite bossy'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.209,
+      "end": 709.779,
+      "label": "and a bit over, like, over-leading everyone,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.779,
+      "end": 711.839,
+      "label": "so I hope I won't be like that tomorrow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.199,
+      "end": 719.809,
+      "label": "'Early morning in the beautiful Derbyshire dales.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 723.089,
+      "end": 727.029,
+      "label": "'The cadets think they are on their way to a local show cave.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 727.029,
+      "end": 730.309,
+      "label": "I'm not sure if the guys smell a rat that today's no normal day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.309,
+      "end": 733.499,
+      "label": "but one thing's for sure, where they're going is no show cave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 733.499,
+      "end": 735.179,
+      "label": "Let's get this rescue under way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 737.669,
+      "end": 740.429,
+      "label": "'A few miles up the road is Bagshawe Cavern,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.429,
+      "end": 744.039,
+      "label": "'a popular cave which was discovered by lead miners over 200 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 745.449,
+      "end": 748.449,
+      "label": "'Today, Hero Squad cavers Roy and Ron,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.449,
+      "end": 752.809,
+      "label": "'are heading underground to look for new hidden passageways.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 763.499,
+      "end": 767.669,
+      "label": "'Deep inside, the cavers come to a dangerous deep hole",
+      "tier": "subtitle"
+    },
+    {
+      "start": 767.669,
+      "end": 769.499,
+      "label": "'known as the Dungeon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 769.499,
+      "end": 774.229,
+      "label": "'Always one to take a risk, Roy decides to take a closer look.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 774.229,
+      "end": 776.439,
+      "label": "Yes. Yes, there's rocks in here, so...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 776.439,
+      "end": 780.089,
+      "label": "Whoa! Roy! Roy! You all right?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.089,
+      "end": 782.299,
+      "label": "Get help, quick!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 782.299,
+      "end": 784.449,
+      "label": "I won't be long!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 784.449,
+      "end": 787.589,
+      "label": "'Hero Squad caver Roy's fallen four metres",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.589,
+      "end": 790.169,
+      "label": "'into the dungeon and injured his leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 790.169,
+      "end": 793.029,
+      "label": "'Ron dashes to the surface and calls the Hero Squad for help.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.029,
+      "end": 796.449,
+      "label": "My friend, he's fallen in Bagshawe Cavern and he's injured his leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.449,
+      "end": 797.909,
+      "label": "HE GRIMACES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 801.379,
+      "end": 804.469,
+      "label": "'Right on cue, here come the cadets.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 804.469,
+      "end": 807.559,
+      "label": "Cadets, good morning. Katy, stay there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 807.559,
+      "end": 808.919,
+      "label": "I've just had a call from Bill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 808.919,
+      "end": 812.579,
+      "label": "There's a rescue situation happening just up the road in another cave",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.579,
+      "end": 814.779,
+      "label": "and he needs your help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 814.779,
+      "end": 816.609,
+      "label": "Kiera, you're in charge. Yes. Let's go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.669,
+      "end": 823.219,
+      "label": "'After his emergency call,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.219,
+      "end": 826.129,
+      "label": "'Hero Squad caver Ron has gone back underground,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 826.129,
+      "end": 830.349,
+      "label": "'but he's got lost in a very narrow section of the cave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.349,
+      "end": 832.309,
+      "label": "Help!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 832.309,
+      "end": 834.279,
+      "label": "'The cadets don't know it yet,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 834.279,
+      "end": 837.189,
+      "label": "'but they now have a DOUBLE rescue on their hands.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 840.139,
+      "end": 842.859,
+      "label": "Mentor Bill and the team are already on site",
+      "tier": "subtitle"
+    },
+    {
+      "start": 842.859,
+      "end": 844.549,
+      "label": "'ready with the rescue vehicle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 844.549,
+      "end": 847.829,
+      "label": "'that's going to be squad leader Keira's office.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 847.829,
+      "end": 851.159,
+      "label": "Come on, then, guys, quickly gather round.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 851.159,
+      "end": 852.939,
+      "label": "Come on, then, in you come.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 852.939,
+      "end": 855.889,
+      "label": "Right, there's a situation in the cave just down there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 855.889,
+      "end": 857.819,
+      "label": "Keira, you're in charge, remember,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 857.819,
+      "end": 860.769,
+      "label": "and you're going to have to dish out roles to the rest of your team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.769,
+      "end": 864.149,
+      "label": "'As squad leader, Keira will stay on the surface",
+      "tier": "subtitle"
+    },
+    {
+      "start": 864.149,
+      "end": 867.749,
+      "label": "'to co-ordinate the rescue. Big responsibility.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 867.749,
+      "end": 870.609,
+      "label": "Keira, we're going to need to send a reconnaissance party down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 870.609,
+      "end": 873.569,
+      "label": "a couple of your people, a couple of ours. Who are you going to pick?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 873.569,
+      "end": 877.219,
+      "label": "I'm going to pick Luci and Lewis to go down there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 878.299,
+      "end": 881.539,
+      "label": "I've set the roles because Luci is very good at first aid",
+      "tier": "subtitle"
+    },
+    {
+      "start": 881.539,
+      "end": 883.319,
+      "label": "so I sent her down to the casualty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 883.319,
+      "end": 884.489,
+      "label": "and Lewis is quite small,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 884.489,
+      "end": 887.069,
+      "label": "so he'll be able to get through the gaps quite easily.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.619,
+      "end": 891.009,
+      "label": "Safety gear and waterproof suits on,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 891.009,
+      "end": 894.099,
+      "label": "advance party Luci and Lewis head into the cave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 899.819,
+      "end": 902.119,
+      "label": "The passage is getting a lot bigger now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 902.119,
+      "end": 903.149,
+      "label": "Whoa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.149,
+      "end": 905.679,
+      "label": "We're going to head off in this direction...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 905.679,
+      "end": 907.839,
+      "label": "With mentor Ralph by their side,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.839,
+      "end": 910.369,
+      "label": "their job is to find the casualty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 910.369,
+      "end": 914.069,
+      "label": "assess him and set up communications to the surface,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 914.069,
+      "end": 917.959,
+      "label": "where squad leader Keira is organising the remaining cadets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 917.959,
+      "end": 920.069,
+      "label": "So they've just gone down...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 920.069,
+      "end": 924.429,
+      "label": "One person who's definitely not unhappy with his job is Andy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 924.429,
+      "end": 927.569,
+      "label": "Keira's asked him to man the radio link",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.569,
+      "end": 928.929,
+      "label": "to the team underground,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 928.929,
+      "end": 932.729,
+      "label": "and that's going to mean a fair bit of waiting around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 934.839,
+      "end": 937.459,
+      "label": "NERVOUS LAUGHTER",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.459,
+      "end": 940.599,
+      "label": "Underground, Luci and Lewis are 20 minutes into their mission",
+      "tier": "subtitle"
+    },
+    {
+      "start": 940.599,
+      "end": 943.509,
+      "label": "through the dark and wet cave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 943.509,
+      "end": 945.009,
+      "label": "Oh, it's freezing!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.819,
+      "end": 949.559,
+      "label": "So cold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.559,
+      "end": 952.039,
+      "label": "Keep going.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 952.039,
+      "end": 954.009,
+      "label": "These caves regularly flood,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 954.009,
+      "end": 956.399,
+      "label": "so they're lucky it's only up to their knees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 956.399,
+      "end": 960.009,
+      "label": "We're getting shallower now, keep going.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 964.749,
+      "end": 967.419,
+      "label": "Like real rescuers in an emergency,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 967.419,
+      "end": 970.179,
+      "label": "the cadets soon forget their wet feet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 970.179,
+      "end": 972.809,
+      "label": "as they head deeper underground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.029,
+      "end": 976.889,
+      "label": "They are now 300 metres from the entrance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 979.229,
+      "end": 982.789,
+      "label": "Soon the fearsome dungeon looms into view.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 982.789,
+      "end": 985.609,
+      "label": "This is where Hero Squad caver Ron has fallen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.609,
+      "end": 987.389,
+      "label": "He's fallen down there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.389,
+      "end": 990.759,
+      "label": "Looks like some light down there as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.759,
+      "end": 992.919,
+      "label": "Is that the dungeon down there? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 992.919,
+      "end": 995.029,
+      "label": "Hello! Are you down there? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 995.029,
+      "end": 998.689,
+      "label": "They've found the Hero Squad casualty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 998.689,
+      "end": 1000.939,
+      "label": "Are you hurt?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1000.939,
+      "end": 1002.059,
+      "label": "I've hurt my ankle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.059,
+      "end": 1005.439,
+      "label": "Right, OK. You're going to have to hang on for a little while,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1005.439,
+      "end": 1007.969,
+      "label": "because we need to get some more people down here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1007.969,
+      "end": 1009.329,
+      "label": "Is that OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.329,
+      "end": 1011.529,
+      "label": "Hurry up, please. Be quick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1011.529,
+      "end": 1013.969,
+      "label": "Control, control, this is caver Lewis, over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1013.969,
+      "end": 1017.859,
+      "label": "Lewis can now send the first message to Andy at the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1017.859,
+      "end": 1019.969,
+      "label": "This is caver Andy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.969,
+      "end": 1021.939,
+      "label": "Please proceed with the information, over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1021.939,
+      "end": 1024.839,
+      "label": "You can't get a mobile phone signal underground,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1024.839,
+      "end": 1026.529,
+      "label": "so they're using a HeyPhone,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1026.529,
+      "end": 1029.439,
+      "label": "which can transmit directly through the 35 metres of rock",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1029.439,
+      "end": 1031.359,
+      "label": "to the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.359,
+      "end": 1033.799,
+      "label": "OK, the first part is there is a man",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.799,
+      "end": 1035.529,
+      "label": "who's fallen down a hole",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1035.529,
+      "end": 1037.409,
+      "label": "and he's hurt his ankle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1037.409,
+      "end": 1038.859,
+      "label": "Everything received, over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1039.989,
+      "end": 1041.769,
+      "label": "LEWIS: OK, part two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1041.769,
+      "end": 1044.109,
+      "label": "Two more people to come down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1044.109,
+      "end": 1047.019,
+      "label": "a stretcher, a first aid kit, over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1048.239,
+      "end": 1049.739,
+      "label": "All received, out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.739,
+      "end": 1052.129,
+      "label": "Caver Keira, this is caver Andy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1052.129,
+      "end": 1057.329,
+      "label": "Andy now relays the message to squad leader, Keira.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.329,
+      "end": 1059.859,
+      "label": "She knows Lewis and Luci",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1059.859,
+      "end": 1061.219,
+      "label": "urgently need help",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1061.219,
+      "end": 1063.329,
+      "label": "to get the Hero Squad casualty out of the dungeon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1063.329,
+      "end": 1065.439,
+      "label": "Alex, you're going to be communicator. Yep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1065.439,
+      "end": 1067.829,
+      "label": "Katy, you're going to go down and give them the stretcher",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1067.829,
+      "end": 1069.939,
+      "label": "and the first aid kit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1069.939,
+      "end": 1072.189,
+      "label": "'And she's relishing getting the rest of her team -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1072.189,
+      "end": 1073.919,
+      "label": "'and me - moving.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1075.329,
+      "end": 1076.969,
+      "label": "Come on, you two. Time's ticking!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1076.969,
+      "end": 1078.609,
+      "label": "Are you nearly finished? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.609,
+      "end": 1082.269,
+      "label": "Come on, Rav, time's ticking! Come on, heroes, come on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.359,
+      "end": 1091.129,
+      "label": "Luci, can you see the person at the bottom?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.129,
+      "end": 1093.749,
+      "label": "Yeah, it's really deep down there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1093.749,
+      "end": 1095.579,
+      "label": "Back at the rescue site,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1095.579,
+      "end": 1098.259,
+      "label": "12-year-old Luci is ready to go over the edge",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1098.259,
+      "end": 1102.339,
+      "label": "of a very slippy rock face above a four-metre fall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1102.339,
+      "end": 1104.639,
+      "label": "Brilliant. Excellent, that was.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.639,
+      "end": 1106.749,
+      "label": "Are you ready to go? Yep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1109.609,
+      "end": 1112.319,
+      "label": "In training, she struggled with the abseil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1112.319,
+      "end": 1114.389,
+      "label": "So now, more than ever,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.389,
+      "end": 1115.649,
+      "label": "she needs to hold her nerve.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1121.179,
+      "end": 1125.969,
+      "label": "Luci touches down next to mentor Ralph and Hero Squad casualty Roy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1125.969,
+      "end": 1127.939,
+      "label": "Great work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1127.939,
+      "end": 1131.539,
+      "label": "Amid all the drama, the cadets underground have forgotten",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.539,
+      "end": 1133.649,
+      "label": "about the second missing caver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1133.649,
+      "end": 1135.999,
+      "label": "But not squad leader Keira.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.999,
+      "end": 1137.399,
+      "label": "Caver Andy, caver Andy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1137.399,
+      "end": 1138.759,
+      "label": "this is caver Keira.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1138.759,
+      "end": 1140.549,
+      "label": "Can you please remind the cadets",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.549,
+      "end": 1143.119,
+      "label": "that they're also looking for the man",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1143.119,
+      "end": 1145.189,
+      "label": "who called the 999 call, over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1145.189,
+      "end": 1147.299,
+      "label": "Roger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.299,
+      "end": 1150.909,
+      "label": "I'm quite worried about that second man now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.909,
+      "end": 1154.369,
+      "label": "because he could possibly on his own injured,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.369,
+      "end": 1156.479,
+      "label": "and we don't know anything about it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.479,
+      "end": 1158.029,
+      "label": "and we can't find him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.029,
+      "end": 1160.659,
+      "label": "We need to actually have a second search down below",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1160.659,
+      "end": 1163.469,
+      "label": "when we was only expecting one search to happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1167.969,
+      "end": 1170.919,
+      "label": "20 minutes after leaving squad leader Keira,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1170.919,
+      "end": 1174.389,
+      "label": "'the 12-year-olds Alex and Katy arrive at the rescue site",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1174.389,
+      "end": 1176.639,
+      "label": "'35 metres underground.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1176.639,
+      "end": 1179.409,
+      "label": "Right, Lewis, what's happening?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1179.409,
+      "end": 1181.849,
+      "label": "Well, our casualty is down this big hole here... Yep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1181.849,
+      "end": 1184.329,
+      "label": "And Luci's down there with him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1184.329,
+      "end": 1187.799,
+      "label": "OK. But the first informant has probably gone to look for help",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.799,
+      "end": 1189.109,
+      "label": "and gone missing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1189.109,
+      "end": 1192.109,
+      "label": "so Katy's going to help with some other cavers to go and look for him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1192.109,
+      "end": 1195.159,
+      "label": "And if you get any news, who's going to let the surface know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.159,
+      "end": 1197.549,
+      "label": "Alex, he's underground communication. Gotcha.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1197.549,
+      "end": 1200.359,
+      "label": "Ron, can you hear me? Ron?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.359,
+      "end": 1203.739,
+      "label": "Can you hear me at all? Are you in here, Ron?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1203.739,
+      "end": 1206.219,
+      "label": "With plan in place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1206.219,
+      "end": 1210.439,
+      "label": "Katy's now got her moment to prove she can cut it as a real caver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1210.439,
+      "end": 1213.249,
+      "label": "With three miles of passageway ahead of her,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1213.249,
+      "end": 1215.269,
+      "label": "finding Hero Squad caver Ron",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1215.269,
+      "end": 1217.049,
+      "label": "is going to need huge courage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1217.049,
+      "end": 1218.459,
+      "label": "Can you hear me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1218.459,
+      "end": 1220.659,
+      "label": "Anything yet, Katy? You hearing anything?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1220.659,
+      "end": 1222.019,
+      "label": "No, can't hear him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1222.019,
+      "end": 1223.469,
+      "label": "Nothing yet? OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1223.469,
+      "end": 1226.329,
+      "label": "Ron, are you in here? Can you hear me at all, Ron?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1228.719,
+      "end": 1230.219,
+      "label": "In the dungeon,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1230.219,
+      "end": 1234.299,
+      "label": "Lewis is alongside Luci treating Hero Squad casualty Roy...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1234.299,
+      "end": 1236.459,
+      "label": "Caver Andy, this is caver Alex...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1236.459,
+      "end": 1239.649,
+      "label": "Whilst, on comms, Alex updates the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.649,
+      "end": 1241.899,
+      "label": "Caver Keira, this is caver Andy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1241.899,
+      "end": 1244.519,
+      "label": "They haven't located the man who called 999 yet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1244.519,
+      "end": 1247.759,
+      "label": "But the second rescue party have arrived.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1247.759,
+      "end": 1250.149,
+      "label": "Message all received. Out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1250.149,
+      "end": 1251.789,
+      "label": "This is so nerve-wracking now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.789,
+      "end": 1255.119,
+      "label": "It's just like you don't know what's happening down there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1255.119,
+      "end": 1259.709,
+      "label": "and it's only, like, this that you're listening to everything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.149,
+      "end": 1264.299,
+      "label": "Ron? Can you hear me?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.299,
+      "end": 1269.229,
+      "label": "Back underground, Katy is 200 metres away from the main rescue",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1269.229,
+      "end": 1271.619,
+      "label": "in her hunt for missing Hero Squad caver Ron.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.069,
+      "end": 1274.569,
+      "label": "BLOWS WHISTLE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1275.839,
+      "end": 1277.239,
+      "label": "I can hear him. Ron!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.239,
+      "end": 1279.729,
+      "label": "'Suddenly, Katy hears Ron's whistle.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1283.949,
+      "end": 1287.459,
+      "label": "'But getting to him involves a scary, narrow crawl.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1287.459,
+      "end": 1290.269,
+      "label": "You're going to have to shimmy through there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1290.269,
+      "end": 1292.149,
+      "label": "use your training - don't panic. Get him out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1292.149,
+      "end": 1294.259,
+      "label": "Good luck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1294.259,
+      "end": 1296.699,
+      "label": "I'm coming, Ron! Keep talking to me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1296.699,
+      "end": 1297.959,
+      "label": "She's off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.179,
+      "end": 1306.119,
+      "label": "'The space Katy's fitting through is just half a metre wide",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1306.119,
+      "end": 1307.569,
+      "label": "'and two metres long.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1310.059,
+      "end": 1313.059,
+      "label": "I'm here, I'm coming!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1313.059,
+      "end": 1314.459,
+      "label": "I'm here and I'm coming!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1314.459,
+      "end": 1317.369,
+      "label": "Help, I can see you! I'm here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1317.369,
+      "end": 1321.259,
+      "label": "'She's never been caving before, but does it. Brave work.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1321.259,
+      "end": 1322.949,
+      "label": "Are you OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1322.949,
+      "end": 1324.959,
+      "label": "I'm just a bit cold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1324.959,
+      "end": 1328.149,
+      "label": "Katy's found the first informant Ron. He's safe, he's well,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.149,
+      "end": 1331.199,
+      "label": "he's just a bit cold, and now she's getting him out. Great work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1331.199,
+      "end": 1332.319,
+      "label": "Come on, Katy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.319,
+      "end": 1333.309,
+      "label": "Well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1333.309,
+      "end": 1336.119,
+      "label": "We're going to bring you out. Keep talking to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1336.119,
+      "end": 1337.619,
+      "label": "You're doing really well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1337.619,
+      "end": 1341.319,
+      "label": "'One Hero Squad casualty rescued.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1341.319,
+      "end": 1342.969,
+      "label": "'Still one to go.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1342.969,
+      "end": 1346.389,
+      "label": "It may feel tighter but we need to do this so you're secure, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1346.389,
+      "end": 1348.399,
+      "label": "'Two hours into the rescue,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1348.399,
+      "end": 1351.169,
+      "label": "'and casualty Roy is now in his stretcher,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1351.169,
+      "end": 1353.699,
+      "label": "'ready to be pulled up out of the dungeon.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1355.109,
+      "end": 1359.039,
+      "label": "'Katy has led the other casualty, Ron, to safety.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1359.039,
+      "end": 1362.039,
+      "label": "He's got no injuries, but he's just really cold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1362.039,
+      "end": 1364.289,
+      "label": "But she and Alex can't put their feet up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.289,
+      "end": 1367.109,
+      "label": "because Luci and Lewis need some more muscle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1367.109,
+      "end": 1369.499,
+      "label": "for their treacherous stretcher lift.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.499,
+      "end": 1371.699,
+      "label": "OK, Luci. We're ready up here! OK!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.509,
+      "end": 1382.759,
+      "label": "Stop! Stop pulling!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1382.759,
+      "end": 1385.949,
+      "label": "'Luci's strong commands protect the Hero Squad casualty",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1385.949,
+      "end": 1388.769,
+      "label": "'as he's slowly lifted up the four-metre rock.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1388.769,
+      "end": 1391.199,
+      "label": "Steady as she goes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1391.199,
+      "end": 1394.059,
+      "label": "OK, guys. Nice and slow haul, please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1394.059,
+      "end": 1395.519,
+      "label": "Pull again!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1395.519,
+      "end": 1397.719,
+      "label": "Keep going!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.579,
+      "end": 1405.829,
+      "label": "Pull! There he is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1405.829,
+      "end": 1407.379,
+      "label": "'They've done it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1407.379,
+      "end": 1409.629,
+      "label": "'Caver Roy is safely out of the dungeon.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1410.839,
+      "end": 1413.139,
+      "label": "Well done! Well done, everyone!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1416.519,
+      "end": 1419.379,
+      "label": "'Luci follows up the scary wire ladder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1422.379,
+      "end": 1424.809,
+      "label": "'Major pressure as it starts to twist",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1424.809,
+      "end": 1428.939,
+      "label": "'but she remembers her training and holds her nerve.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.939,
+      "end": 1431.239,
+      "label": "'Lewis follows right behind her.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1434.469,
+      "end": 1436.769,
+      "label": "You OK? Steady?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.769,
+      "end": 1438.409,
+      "label": "That's good. Now...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1438.409,
+      "end": 1442.019,
+      "label": "'Luci can now work with Katy to see if caver Roy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1442.019,
+      "end": 1444.829,
+      "label": "'is able to put weight on his injured foot.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.829,
+      "end": 1446.049,
+      "label": "Is that OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1446.049,
+      "end": 1447.829,
+      "label": "Yeah, that's fine. Feeling OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1447.829,
+      "end": 1449.379,
+      "label": "Can you follow me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1449.379,
+      "end": 1452.189,
+      "label": "That's it, Katy. Keep telling him what's going on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1452.189,
+      "end": 1455.049,
+      "label": "We're going to get you to sit down now, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1455.049,
+      "end": 1457.539,
+      "label": "'Great work, cadets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1457.539,
+      "end": 1461.239,
+      "label": "'Both Hero Squad cavers are able to get out of the cave on foot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.239,
+      "end": 1463.859,
+      "label": "'Alex updates the cadets on the surface.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1465.129,
+      "end": 1467.469,
+      "label": "Caver Andy, caver Andy. This is caver Alex,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1467.469,
+      "end": 1471.829,
+      "label": "and we have lifted out the injured casualty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1471.829,
+      "end": 1475.259,
+      "label": "and we've taken him out of the stretcher",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1475.259,
+      "end": 1478.119,
+      "label": "and he's able to walk up to the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1478.119,
+      "end": 1479.759,
+      "label": "All received. Out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.329,
+      "end": 1488.939,
+      "label": "'At the exit, there's nothing squad leader Keira can do but wait.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1491.759,
+      "end": 1494.329,
+      "label": "'The exhausted cadets have to get through",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1494.329,
+      "end": 1497.099,
+      "label": "'one final perilous journey to the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1498.599,
+      "end": 1501.879,
+      "label": "'20 minutes later, they arrive through the gloom.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1504.039,
+      "end": 1506.339,
+      "label": "Come on. Well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1509.899,
+      "end": 1512.619,
+      "label": "Well done, Roy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1512.619,
+      "end": 1515.199,
+      "label": "'After four hours underground, the Squad can celebrate.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.199,
+      "end": 1517.679,
+      "label": "I'm so proud of you lot. Group hug!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1517.679,
+      "end": 1519.979,
+      "label": "Group hug. Group hug!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1522.509,
+      "end": 1525.039,
+      "label": "'This rescue has had it all -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1525.039,
+      "end": 1528.319,
+      "label": "'The cadets have completed a double underground rescue,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.319,
+      "end": 1531.319,
+      "label": "'relying on their comms...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.319,
+      "end": 1534.559,
+      "label": "Caver Andy, caver Andy. This is caver Keira.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1534.559,
+      "end": 1536.009,
+      "label": "'..Teamwork...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1537.039,
+      "end": 1539.339,
+      "label": "'..and sheer determination.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1539.339,
+      "end": 1543.839,
+      "label": "All you have is that one little spotlight on the top of your hat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1543.839,
+      "end": 1546.509,
+      "label": "Imagine if you're a casualty and your light's gone out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1546.509,
+      "end": 1549.039,
+      "label": "You can't even see your hand in front of your face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1549.039,
+      "end": 1550.959,
+      "label": "Keira did really well as team leader",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1550.959,
+      "end": 1553.779,
+      "label": "because she gave the right jobs to the right people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.779,
+      "end": 1556.779,
+      "label": "I think everybody did a really good job altogether.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1556.779,
+      "end": 1560.389,
+      "label": "They were just so mature, so committed to the task.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1560.389,
+      "end": 1561.889,
+      "label": "You couldn't fault them at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1561.889,
+      "end": 1563.669,
+      "label": "They've got loads of enthusiasm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.669,
+      "end": 1566.199,
+      "label": "They're really keen on everything they do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1568.209,
+      "end": 1573.419,
+      "label": "'The Hero Squad transformation from cadets to cavers is complete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1574.639,
+      "end": 1577.819,
+      "label": "'But which ones have shone brightest as Hero of the Day?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1582.329,
+      "end": 1584.479,
+      "label": "Well done for today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1584.479,
+      "end": 1587.809,
+      "label": "You rescued the casualty, found the first informant,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.809,
+      "end": 1589.219,
+      "label": "got him out as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.219,
+      "end": 1590.249,
+      "label": "Enjoy it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1590.249,
+      "end": 1591.279,
+      "label": "ALL: Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1591.279,
+      "end": 1593.149,
+      "label": "Hard one, wasn't it? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1593.149,
+      "end": 1596.149,
+      "label": "Overall impressed with everybody, both yesterday and today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.149,
+      "end": 1597.559,
+      "label": "You've done brilliantly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1597.559,
+      "end": 1600.329,
+      "label": "So the time has come to award Hero of the Day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.329,
+      "end": 1605.479,
+      "label": "The treat will be a visit to an ice-cream factory,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1605.479,
+      "end": 1607.119,
+      "label": "so, the Hero of the Day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.119,
+      "end": 1611.439,
+      "label": "we have decided on this occasion should be...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.409,
+      "end": 1614.479,
+      "label": "..Luci...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1614.479,
+      "end": 1616.589,
+      "label": "and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.589,
+      "end": 1617.769,
+      "label": "Katy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1617.769,
+      "end": 1619.829,
+      "label": "Well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1619.829,
+      "end": 1620.809,
+      "label": "APPLAUSE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1622.779,
+      "end": 1626.769,
+      "label": "'Katy's brave solo rescue and Luci's brilliant work in the dungeon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1626.769,
+      "end": 1629.159,
+      "label": "'have earned them the top prize.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1629.159,
+      "end": 1632.159,
+      "label": "'Both have shown bravery and determination",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1632.159,
+      "end": 1633.469,
+      "label": "'to get the casualties out.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1636.329,
+      "end": 1639.469,
+      "label": "It was amazing. I really enjoyed that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1639.469,
+      "end": 1642.799,
+      "label": "We were down there for a long time but it didn't seem like it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1642.799,
+      "end": 1644.249,
+      "label": "It was really fun.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1644.249,
+      "end": 1647.909,
+      "label": "I found that, it was really cool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1647.909,
+      "end": 1651.559,
+      "label": "Like going down there, it was really, really dark as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1651.559,
+      "end": 1655.409,
+      "label": "The best bit was probably when we got to abseil down the hole",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1655.409,
+      "end": 1656.629,
+      "label": "to get the casualty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1660.849,
+      "end": 1662.725,
+      "label": "'Coming up on Hero Squad -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1662.725,
+      "end": 1667.365,
+      "label": "'The cadets will be tested to the limit on a car accident rescue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1668.955,
+      "end": 1673.085,
+      "label": "'Will they be able to cut a Hero Squad casualty from a car?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1673.085,
+      "end": 1674.305,
+      "label": "'Find out next time.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1687.805,
+      "end": 1692.585,
+      "label": "Subtitling by Red Bee Media Ltd",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5844055484780294333"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5844055484780294333.vtt",
+    "converted_at": "2026-01-28T11:11:18.726349+00:00Z"
+  }
+}

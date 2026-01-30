@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aoJGFkOHUmY_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aoJGFkOHUmY-8-rgb_front.mp4",
+  "duration_sec": 29.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.63,
+      "end": 29.94,
+      "label": "These websites are very interactive, and are very helpful, in keeping up with the team, your favorite players, and being able to find their stats online.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These websites are very interactive, and are very helpful, in keeping up with the team, your favorite players, and being able to find their stats online.",
+  "metadata": {
+    "video_id": "aoJGFkOHUmY",
+    "sentence_id": "aoJGFkOHUmY_4",
+    "video_name": "aoJGFkOHUmY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.567348+00:00Z"
+  }
+}

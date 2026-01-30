@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-0GBla9NnJAQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/0GBla9NnJAQ.mp4",
+  "glosses": [
+    "unborn"
+  ],
+  "metadata": {
+    "word": "unborn",
+    "entry_word": "unborn",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/0GBla9NnJAQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unborn"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.224029+00:00Z"
+  }
+}

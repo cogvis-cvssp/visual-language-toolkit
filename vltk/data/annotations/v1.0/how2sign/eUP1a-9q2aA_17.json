@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eUP1a-9q2aA_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eUP1a-9q2aA-8-rgb_front.mp4",
+  "duration_sec": 60.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.18,
+      "end": 60.04,
+      "label": "So, hopefully it's going really fast.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, hopefully it's going really fast.",
+  "metadata": {
+    "video_id": "eUP1a-9q2aA",
+    "sentence_id": "eUP1a-9q2aA_17",
+    "video_name": "eUP1a-9q2aA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.455912+00:00Z"
+  }
+}

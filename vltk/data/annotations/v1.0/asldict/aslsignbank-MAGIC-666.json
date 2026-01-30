@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-MAGIC-666",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MAGIC-666.mp4",
+  "glosses": [
+    "magic"
+  ],
+  "metadata": {
+    "word": "magic",
+    "entry_word": "magic",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/MAGIC-666.mp4",
+    "word_page_link": "https://www.signasl.org/sign/magic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.072413+00:00Z"
+  }
+}

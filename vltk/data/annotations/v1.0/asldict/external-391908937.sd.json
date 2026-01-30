@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391908937.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391908937.sd.mp4?s=46dbebde01f91c2b6136c73ab172fcfa24fb0334&profile_id=164",
+  "glosses": [
+    "Cu"
+  ],
+  "metadata": {
+    "word": "Cu",
+    "entry_word": "Copper",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391908937.sd.mp4?s=46dbebde01f91c2b6136c73ab172fcfa24fb0334&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cu"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.636787+00:00Z"
+  }
+}

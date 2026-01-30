@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ERvZHX4Jepg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ERvZHX4Jepg.mp4",
+  "glosses": [
+    "unexpressible"
+  ],
+  "metadata": {
+    "word": "unexpressible",
+    "entry_word": "inexpressible",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ERvZHX4Jepg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unexpressible"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.353260+00:00Z"
+  }
+}

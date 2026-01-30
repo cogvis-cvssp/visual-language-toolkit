@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-cheap",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cheap.mp4",
+  "glosses": [
+    "inexpensive"
+  ],
+  "metadata": {
+    "word": "inexpensive",
+    "entry_word": "cheap",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/cheap.mp4",
+    "word_page_link": "https://www.signasl.org/sign/inexpensive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.744285+00:00Z"
+  }
+}

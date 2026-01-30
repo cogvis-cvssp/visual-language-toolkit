@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-going-steady",
+  "dataset": "asldict",
+  "video_relative_path": "videos/going-steady.mp4",
+  "glosses": [
+    "going steady"
+  ],
+  "metadata": {
+    "word": "going steady",
+    "entry_word": "going steady",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/going-steady.mp4",
+    "word_page_link": "https://www.signasl.org/sign/going-steady"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.196395+00:00Z"
+  }
+}

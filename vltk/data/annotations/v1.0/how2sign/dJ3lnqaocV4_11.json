@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dJ3lnqaocV4_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dJ3lnqaocV4-8-rgb_front.mp4",
+  "duration_sec": 74.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.37,
+      "end": 74.51,
+      "label": "He either needs to grow his hair out a little bit longer so that the weight will actually keep this growth pattern in check and keep the hair down or he needs to take it considerably shorter so that as the hair pokes out, which it's going to do, it's doing so in a shape that's acceptable,",
+      "tier": "translation"
+    }
+  ],
+  "text": "He either needs to grow his hair out a little bit longer so that the weight will actually keep this growth pattern in check and keep the hair down or he needs to take it considerably shorter so that as the hair pokes out, which it's going to do, it's doing so in a shape that's acceptable,",
+  "metadata": {
+    "video_id": "dJ3lnqaocV4",
+    "sentence_id": "dJ3lnqaocV4_11",
+    "video_name": "dJ3lnqaocV4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.200113+00:00Z"
+  }
+}

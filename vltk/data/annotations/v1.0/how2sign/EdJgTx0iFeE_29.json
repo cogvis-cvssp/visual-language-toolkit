@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EdJgTx0iFeE_29",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EdJgTx0iFeE-5-rgb_front.mp4",
+  "duration_sec": 149.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 146.7,
+      "end": 149.31,
+      "label": "Actually, turning in the opposite direction.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Actually, turning in the opposite direction.",
+  "metadata": {
+    "video_id": "EdJgTx0iFeE",
+    "sentence_id": "EdJgTx0iFeE_29",
+    "video_name": "EdJgTx0iFeE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.093698+00:00Z"
+  }
+}

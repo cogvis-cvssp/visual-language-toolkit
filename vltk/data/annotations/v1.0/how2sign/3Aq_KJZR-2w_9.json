@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Aq_KJZR-2w_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Aq_KJZR-2w-5-rgb_front.mp4",
+  "duration_sec": 32.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.4,
+      "end": 32.86,
+      "label": "So her palm faces as far back as possible.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So her palm faces as far back as possible.",
+  "metadata": {
+    "video_id": "3Aq_KJZR-2w",
+    "sentence_id": "3Aq_KJZR-2w_9",
+    "video_name": "3Aq_KJZR-2w-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.567954+00:00Z"
+  }
+}

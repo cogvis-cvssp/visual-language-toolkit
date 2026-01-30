@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1RPuAbF1ivg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1RPuAbF1ivg.mp4",
+  "glosses": [
+    "make a mountain out of a mole hill"
+  ],
+  "metadata": {
+    "word": "make a mountain out of a mole hill",
+    "entry_word": "make a mountain out of a mole hill",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1RPuAbF1ivg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/make-a-mountain-out-of-a-mole-hill"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.112035+00:00Z"
+  }
+}

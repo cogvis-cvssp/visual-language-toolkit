@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EWV6xcewNVk_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EWV6xcewNVk-8-rgb_front.mp4",
+  "duration_sec": 19.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.93,
+      "end": 19.73,
+      "label": "You can actually see how it's done.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can actually see how it's done.",
+  "metadata": {
+    "video_id": "EWV6xcewNVk",
+    "sentence_id": "EWV6xcewNVk_5",
+    "video_name": "EWV6xcewNVk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.065725+00:00Z"
+  }
+}

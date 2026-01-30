@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-1120",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1120.mp4",
+  "glosses": [
+    "proper fractions"
+  ],
+  "metadata": {
+    "word": "proper fractions",
+    "entry_word": "proper fractions",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/1120.mp4",
+    "word_page_link": "https://www.signasl.org/sign/proper-fractions"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.057137+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392625977.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392625977.sd.mp4?s=d67ad397e4f62d1a73e77542ebb0da202d2d05d2&profile_id=164",
+  "glosses": [
+    "Units"
+  ],
+  "metadata": {
+    "word": "Units",
+    "entry_word": "Unit",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392625977.sd.mp4?s=d67ad397e4f62d1a73e77542ebb0da202d2d05d2&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/units"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.419345+00:00Z"
+  }
+}

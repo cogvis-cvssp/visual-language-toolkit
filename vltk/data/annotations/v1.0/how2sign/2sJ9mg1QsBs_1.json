@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2sJ9mg1QsBs_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2sJ9mg1QsBs-5-rgb_front.mp4",
+  "duration_sec": 11.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.27,
+      "end": 11.24,
+      "label": "In this clip we're going to show you how to select hair care products.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this clip we're going to show you how to select hair care products.",
+  "metadata": {
+    "video_id": "2sJ9mg1QsBs",
+    "sentence_id": "2sJ9mg1QsBs_1",
+    "video_name": "2sJ9mg1QsBs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.494441+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jMNEPjmIyVI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jMNEPjmIyVI.mp4",
+  "glosses": [
+    "conclude officially make an agreement"
+  ],
+  "metadata": {
+    "word": "conclude officially make an agreement",
+    "entry_word": "conclude-officially make an agreement",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jMNEPjmIyVI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/conclude-officially-make-an-agreement"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.059085+00:00Z"
+  }
+}

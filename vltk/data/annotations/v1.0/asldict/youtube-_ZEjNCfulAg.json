@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_ZEjNCfulAg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_ZEjNCfulAg.mp4",
+  "glosses": [
+    "came into"
+  ],
+  "metadata": {
+    "word": "came into",
+    "entry_word": "came into",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_ZEjNCfulAg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/came-into"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.947914+00:00Z"
+  }
+}

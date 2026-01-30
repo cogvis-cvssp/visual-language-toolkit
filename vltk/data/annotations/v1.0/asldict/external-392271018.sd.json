@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392271018.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392271018.sd.mp4?s=872613833865e0214d575df075f4040f108febfa&profile_id=164",
+  "glosses": [
+    "look into"
+  ],
+  "metadata": {
+    "word": "look into",
+    "entry_word": "Look Into",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392271018.sd.mp4?s=872613833865e0214d575df075f4040f108febfa&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/look-into"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.919010+00:00Z"
+  }
+}

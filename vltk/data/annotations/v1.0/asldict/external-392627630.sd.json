@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392627630.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392627630.sd.mp4?s=be0c85e0b34788027450f62112357b681a4ca029&profile_id=164",
+  "glosses": [
+    "Winnipeg"
+  ],
+  "metadata": {
+    "word": "Winnipeg",
+    "entry_word": "Winnipeg",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392627630.sd.mp4?s=be0c85e0b34788027450f62112357b681a4ca029&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/winnipeg"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.190000+00:00Z"
+  }
+}

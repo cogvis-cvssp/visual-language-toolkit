@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14vF1lPQCgc_25",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14vF1lPQCgc-8-rgb_front.mp4",
+  "duration_sec": 174.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 171.68,
+      "end": 174.75,
+      "label": "So, to make the knot we want to just come up through the fabric a little bit.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, to make the knot we want to just come up through the fabric a little bit.",
+  "metadata": {
+    "video_id": "14vF1lPQCgc",
+    "sentence_id": "14vF1lPQCgc_25",
+    "video_name": "14vF1lPQCgc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.478943+00:00Z"
+  }
+}

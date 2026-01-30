@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FO1ncdXGoNY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FO1ncdXGoNY.mp4",
+  "glosses": [
+    "perpetuate"
+  ],
+  "metadata": {
+    "word": "perpetuate",
+    "entry_word": "perpetuate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FO1ncdXGoNY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/perpetuate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.248097+00:00Z"
+  }
+}

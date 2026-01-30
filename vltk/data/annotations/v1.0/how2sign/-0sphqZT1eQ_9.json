@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0sphqZT1eQ_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0sphqZT1eQ-5-rgb_front.mp4",
+  "duration_sec": 96.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.58,
+      "end": 96.48,
+      "label": "You can flip the machine over (flip the cage over) in order to throw the ball right handed.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can flip the machine over (flip the cage over) in order to throw the ball right handed.",
+  "metadata": {
+    "video_id": "-0sphqZT1eQ",
+    "sentence_id": "-0sphqZT1eQ_9",
+    "video_name": "-0sphqZT1eQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.048557+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BbM3wYI7H8U_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BbM3wYI7H8U-8-rgb_front.mp4",
+  "duration_sec": 41.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.67,
+      "end": 41.28,
+      "label": "Jab, cross, hook, up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Jab, cross, hook, up.",
+  "metadata": {
+    "video_id": "BbM3wYI7H8U",
+    "sentence_id": "BbM3wYI7H8U_14",
+    "video_name": "BbM3wYI7H8U-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.319515+00:00Z"
+  }
+}

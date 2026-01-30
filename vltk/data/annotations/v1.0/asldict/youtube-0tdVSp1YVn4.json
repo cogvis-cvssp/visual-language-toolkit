@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-0tdVSp1YVn4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/0tdVSp1YVn4.mp4",
+  "glosses": [
+    "idol worshiper"
+  ],
+  "metadata": {
+    "word": "idol worshiper",
+    "entry_word": "idolater",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/0tdVSp1YVn4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/idol-worshiper"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.459462+00:00Z"
+  }
+}

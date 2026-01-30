@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "57bbRJn0xec_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/57bbRJn0xec-1-rgb_front.mp4",
+  "duration_sec": 79.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.36,
+      "end": 79.7,
+      "label": "So as you start out, 3 different weights is a good way to start.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So as you start out, 3 different weights is a good way to start.",
+  "metadata": {
+    "video_id": "57bbRJn0xec",
+    "sentence_id": "57bbRJn0xec_18",
+    "video_name": "57bbRJn0xec-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.031638+00:00Z"
+  }
+}

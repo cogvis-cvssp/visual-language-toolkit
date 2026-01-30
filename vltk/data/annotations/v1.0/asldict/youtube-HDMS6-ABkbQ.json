@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-HDMS6-ABkbQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/HDMS6-ABkbQ.mp4",
+  "glosses": [
+    "circle the drain"
+  ],
+  "metadata": {
+    "word": "circle the drain",
+    "entry_word": "circle the drain",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/HDMS6-ABkbQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/circle-the-drain"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.584560+00:00Z"
+  }
+}

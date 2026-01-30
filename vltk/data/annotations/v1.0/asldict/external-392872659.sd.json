@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392872659.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392872659.sd.mp4?s=8aaf4c52443fd083ebe7805ae98b32d375391b4f&profile_id=164",
+  "glosses": [
+    "undersurface"
+  ],
+  "metadata": {
+    "word": "undersurface",
+    "entry_word": "Underside",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392872659.sd.mp4?s=8aaf4c52443fd083ebe7805ae98b32d375391b4f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/undersurface"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.312232+00:00Z"
+  }
+}

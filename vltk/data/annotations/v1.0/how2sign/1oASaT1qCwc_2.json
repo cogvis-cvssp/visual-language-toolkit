@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1oASaT1qCwc_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1oASaT1qCwc-3-rgb_front.mp4",
+  "duration_sec": 36.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.5,
+      "end": 36.08,
+      "label": "Be sure the juice coming out from the beef we want to get them inside the wok because we want to keep the vegetables dry and not from the oil and the grease is off the beef.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Be sure the juice coming out from the beef we want to get them inside the wok because we want to keep the vegetables dry and not from the oil and the grease is off the beef.",
+  "metadata": {
+    "video_id": "1oASaT1qCwc",
+    "sentence_id": "1oASaT1qCwc_2",
+    "video_name": "1oASaT1qCwc-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.884226+00:00Z"
+  }
+}

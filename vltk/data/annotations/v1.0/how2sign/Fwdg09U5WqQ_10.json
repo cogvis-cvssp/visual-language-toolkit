@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fwdg09U5WqQ_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fwdg09U5WqQ-1-rgb_front.mp4",
+  "duration_sec": 81.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.74,
+      "end": 81.66,
+      "label": "I mean, on a piece like this, straight out of the store or from the glass factory, these edges aren't going to be tremendously sharp because they are kind of squared off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I mean, on a piece like this, straight out of the store or from the glass factory, these edges aren't going to be tremendously sharp because they are kind of squared off.",
+  "metadata": {
+    "video_id": "Fwdg09U5WqQ",
+    "sentence_id": "Fwdg09U5WqQ_10",
+    "video_name": "Fwdg09U5WqQ-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.322259+00:00Z"
+  }
+}

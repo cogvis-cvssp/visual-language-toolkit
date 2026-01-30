@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0GJk5oID0PA_3_4_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0GJk5oID0PA-3-rgb_front.mp4",
+  "duration_sec": 31.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.3,
+      "end": 31.55,
+      "label": "Second we're going to talk about here is a v-neck. It \"v's\"\" down. Third we're going to talk about is a boat neck, and that just kind of cuts from shoulder to shoulder; sort of that '80's kind of look.\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "Second we're going to talk about here is a v-neck. It \"v's\"\" down. Third we're going to talk about is a boat neck, and that just kind of cuts from shoulder to shoulder; sort of that '80's kind of look.\"",
+  "metadata": {
+    "video_id": "0GJk5oID0PA",
+    "sentence_id": "0GJk5oID0PA_3_4_5",
+    "video_name": "0GJk5oID0PA-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.901587+00:00Z"
+  }
+}

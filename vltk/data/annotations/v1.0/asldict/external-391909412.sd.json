@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391909412.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391909412.sd.mp4?s=4afbda02fd6c4aca76b23c8ca29e8cdcdeae9acc&profile_id=164",
+  "glosses": [
+    "rights"
+  ],
+  "metadata": {
+    "word": "rights",
+    "entry_word": "correct",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391909412.sd.mp4?s=4afbda02fd6c4aca76b23c8ca29e8cdcdeae9acc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/rights"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.005769+00:00Z"
+  }
+}

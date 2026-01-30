@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fDph69wPVBA_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fDph69wPVBA-8-rgb_front.mp4",
+  "duration_sec": 44.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.65,
+      "end": 44.31,
+      "label": "I'm going to ask him to inhale in and as he exhales, I'm just going to give gentle pressure to his shoulder and pull his hip long to lengthen out through that side body.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm going to ask him to inhale in and as he exhales, I'm just going to give gentle pressure to his shoulder and pull his hip long to lengthen out through that side body.",
+  "metadata": {
+    "video_id": "fDph69wPVBA",
+    "sentence_id": "fDph69wPVBA_7",
+    "video_name": "fDph69wPVBA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.585179+00:00Z"
+  }
+}

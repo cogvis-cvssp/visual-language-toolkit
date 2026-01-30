@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sXM8QeBTErY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sXM8QeBTErY.mp4",
+  "glosses": [
+    "Sunshine State"
+  ],
+  "metadata": {
+    "word": "Sunshine State",
+    "entry_word": "florida",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sXM8QeBTErY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sunshine-state"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.985266+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-brother",
+  "dataset": "asldict",
+  "video_relative_path": "videos/brother.mp4",
+  "glosses": [
+    "brother"
+  ],
+  "metadata": {
+    "word": "brother",
+    "entry_word": "brother",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/brother.mp4",
+    "word_page_link": "https://www.signasl.org/sign/brother"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.632210+00:00Z"
+  }
+}

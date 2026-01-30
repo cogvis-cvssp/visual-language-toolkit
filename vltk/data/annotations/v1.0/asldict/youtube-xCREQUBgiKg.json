@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xCREQUBgiKg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xCREQUBgiKg.mp4",
+  "glosses": [
+    "override"
+  ],
+  "metadata": {
+    "word": "override",
+    "entry_word": "nullification",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xCREQUBgiKg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/override"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.876829+00:00Z"
+  }
+}

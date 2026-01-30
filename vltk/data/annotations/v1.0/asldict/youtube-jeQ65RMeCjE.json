@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jeQ65RMeCjE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jeQ65RMeCjE.mp4",
+  "glosses": [
+    "re create"
+  ],
+  "metadata": {
+    "word": "re create",
+    "entry_word": "embolden",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jeQ65RMeCjE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/re-create"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.555228+00:00Z"
+  }
+}

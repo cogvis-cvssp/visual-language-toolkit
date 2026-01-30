@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-LATER-169",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LATER-169.mp4",
+  "glosses": [
+    "subsequently"
+  ],
+  "metadata": {
+    "word": "subsequently",
+    "entry_word": "later",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/LATER-169.mp4",
+    "word_page_link": "https://www.signasl.org/sign/subsequently"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.900154+00:00Z"
+  }
+}

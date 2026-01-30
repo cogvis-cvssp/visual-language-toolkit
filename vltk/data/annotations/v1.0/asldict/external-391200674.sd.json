@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391200674.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391200674.sd.mp4?s=b8c4b5619cb615e11c901393e0cb42e0b8a30b38&profile_id=164",
+  "glosses": [
+    "belong to"
+  ],
+  "metadata": {
+    "word": "belong to",
+    "entry_word": "Belong To",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391200674.sd.mp4?s=b8c4b5619cb615e11c901393e0cb42e0b8a30b38&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/belong-to"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.850670+00:00Z"
+  }
+}

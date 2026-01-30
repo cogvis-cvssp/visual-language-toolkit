@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-KFyesTT8oOI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KFyesTT8oOI.mp4",
+  "glosses": [
+    "afterburner"
+  ],
+  "metadata": {
+    "word": "afterburner",
+    "entry_word": "afterburner",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/KFyesTT8oOI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/afterburner"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.426511+00:00Z"
+  }
+}

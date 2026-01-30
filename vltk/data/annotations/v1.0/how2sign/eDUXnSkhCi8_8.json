@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eDUXnSkhCi8_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eDUXnSkhCi8-5-rgb_front.mp4",
+  "duration_sec": 78.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.01,
+      "end": 78.01,
+      "label": "Or you can catch it and dribble, and when you dribble, once you pick up your dribble -- see because I'm moving my foot -- that's one step, two steps, shot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Or you can catch it and dribble, and when you dribble, once you pick up your dribble -- see because I'm moving my foot -- that's one step, two steps, shot.",
+  "metadata": {
+    "video_id": "eDUXnSkhCi8",
+    "sentence_id": "eDUXnSkhCi8_8",
+    "video_name": "eDUXnSkhCi8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.384118+00:00Z"
+  }
+}

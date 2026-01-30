@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Ot-mwXOTuQ_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Ot-mwXOTuQ-8-rgb_front.mp4",
+  "duration_sec": 5.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.18,
+      "end": 5.07,
+      "label": "We just stretched out the hips so let's balance now our center or our core.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We just stretched out the hips so let's balance now our center or our core.",
+  "metadata": {
+    "video_id": "1Ot-mwXOTuQ",
+    "sentence_id": "1Ot-mwXOTuQ_0",
+    "video_name": "1Ot-mwXOTuQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.980225+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eS58monGmKo_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eS58monGmKo-8-rgb_front.mp4",
+  "duration_sec": 69.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.05,
+      "end": 69.64,
+      "label": "Your core is engaged, that top leg is stabilized and lengthen out through those toes and when you complete about 10 to 15 reps then switch and go to the other side and that is hot potato.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Your core is engaged, that top leg is stabilized and lengthen out through those toes and when you complete about 10 to 15 reps then switch and go to the other side and that is hot potato.",
+  "metadata": {
+    "video_id": "eS58monGmKo",
+    "sentence_id": "eS58monGmKo_5",
+    "video_name": "eS58monGmKo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.440723+00:00Z"
+  }
+}

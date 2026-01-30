@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-wheredoyoulive",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wheredoyoulive.mp4",
+  "glosses": [
+    "where do you live"
+  ],
+  "metadata": {
+    "word": "where do you live",
+    "entry_word": "where do you live",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/wheredoyoulive.mp4",
+    "word_page_link": "https://www.signasl.org/sign/where-do-you-live"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.078760+00:00Z"
+  }
+}

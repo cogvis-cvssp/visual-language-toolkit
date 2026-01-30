@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BOAuIAm-p_A_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BOAuIAm-p_A-8-rgb_front.mp4",
+  "duration_sec": 149.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 141.76,
+      "end": 149.75,
+      "label": "And we're also going to need a bowl that we're going to use to mix glue and water.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And we're also going to need a bowl that we're going to use to mix glue and water.",
+  "metadata": {
+    "video_id": "BOAuIAm-p_A",
+    "sentence_id": "BOAuIAm-p_A_22",
+    "video_name": "BOAuIAm-p_A-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.259422+00:00Z"
+  }
+}

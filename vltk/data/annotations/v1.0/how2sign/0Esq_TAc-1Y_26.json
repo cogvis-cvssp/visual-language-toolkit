@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Esq_TAc-1Y_26",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Esq_TAc-1Y-5-rgb_front.mp4",
+  "duration_sec": 165.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 156.84,
+      "end": 165.37,
+      "label": "Important when you're getting scissors, make sure they're comfortable in your hands, that the blade is a good quality and you can get them sharpened.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Important when you're getting scissors, make sure they're comfortable in your hands, that the blade is a good quality and you can get them sharpened.",
+  "metadata": {
+    "video_id": "0Esq_TAc-1Y",
+    "sentence_id": "0Esq_TAc-1Y_26",
+    "video_name": "0Esq_TAc-1Y-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.875084+00:00Z"
+  }
+}

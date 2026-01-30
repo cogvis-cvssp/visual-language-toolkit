@@ -35,8 +35,16 @@ export function useStartExtraction() {
       recursive?: boolean
       videoPaths?: string[]
     }) => api.startExtraction(inputPath, outputRoot, config, recursive, videoPaths),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['extraction-jobs'] })
+    onSuccess: (newJob) => {
+      // Optimistically add the new job to the cache immediately
+      queryClient.setQueryData(['extraction-jobs'], (oldJobs: any[] | undefined) => {
+        if (!oldJobs) return [newJob]
+        // Check if job already exists (avoid duplicates)
+        if (oldJobs.some(j => j.job_id === newJob.job_id)) return oldJobs
+        return [newJob, ...oldJobs]
+      })
+      // Also force a refetch to get the latest server state
+      queryClient.refetchQueries({ queryKey: ['extraction-jobs'] })
     },
   })
 }
@@ -73,5 +81,18 @@ export function useExtractionJobs() {
   return useQuery({
     queryKey: ['extraction-jobs'],
     queryFn: api.listExtractionJobs,
+    // Jobs should have a short stale time to ensure we get fresh data
+    staleTime: 5000, // 5 seconds - much shorter than default 5 minutes
+    // Always refetch on window focus to catch jobs started in other tabs
+    refetchOnWindowFocus: true,
+    // Auto-refetch when there are running jobs
+    refetchInterval: (query) => {
+      const jobs = query.state.data
+      if (jobs?.some(job => job.status === 'running' || job.status === 'pending')) {
+        return 2000 // Poll every 2 seconds while jobs are running
+      }
+      // Even when no running jobs, poll occasionally to catch new jobs
+      return 10000 // Poll every 10 seconds as a fallback
+    },
   })
 }

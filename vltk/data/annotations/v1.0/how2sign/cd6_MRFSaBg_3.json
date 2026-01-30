@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cd6_MRFSaBg_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cd6_MRFSaBg-5-rgb_front.mp4",
+  "duration_sec": 54.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.43,
+      "end": 54.39,
+      "label": "It doesn't really matter how it's laid across.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It doesn't really matter how it's laid across.",
+  "metadata": {
+    "video_id": "cd6_MRFSaBg",
+    "sentence_id": "cd6_MRFSaBg_3",
+    "video_name": "cd6_MRFSaBg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.079590+00:00Z"
+  }
+}

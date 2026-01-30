@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fwdg09U5WqQ_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fwdg09U5WqQ-1-rgb_front.mp4",
+  "duration_sec": 46.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.81,
+      "end": 46.86,
+      "label": "But, because it's brittle a lot of times it can break when you don't want it to so we want to talk about that a little bit.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But, because it's brittle a lot of times it can break when you don't want it to so we want to talk about that a little bit.",
+  "metadata": {
+    "video_id": "Fwdg09U5WqQ",
+    "sentence_id": "Fwdg09U5WqQ_6",
+    "video_name": "Fwdg09U5WqQ-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.325217+00:00Z"
+  }
+}

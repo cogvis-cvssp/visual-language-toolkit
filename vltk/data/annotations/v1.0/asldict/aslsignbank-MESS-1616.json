@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-MESS-1616",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MESS-1616.mp4",
+  "glosses": [
+    "topsy turvyness"
+  ],
+  "metadata": {
+    "word": "topsy turvyness",
+    "entry_word": "chaos",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/MESS-1616.mp4",
+    "word_page_link": "https://www.signasl.org/sign/topsy-turvyness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.754364+00:00Z"
+  }
+}

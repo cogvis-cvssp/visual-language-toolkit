@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "edhG6Fflhtg_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/edhG6Fflhtg-8-rgb_front.mp4",
+  "duration_sec": 54.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.86,
+      "end": 54.7,
+      "label": "So just step touch and when we put our foot down you just want to put a little pressure in to it so step, touch, step, touch, step, touch, step, touch this is step touch to the side and now we're going to bring it back.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So just step touch and when we put our foot down you just want to put a little pressure in to it so step, touch, step, touch, step, touch, step, touch this is step touch to the side and now we're going to bring it back.",
+  "metadata": {
+    "video_id": "edhG6Fflhtg",
+    "sentence_id": "edhG6Fflhtg_14",
+    "video_name": "edhG6Fflhtg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.491130+00:00Z"
+  }
+}

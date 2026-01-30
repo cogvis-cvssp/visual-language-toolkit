@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-nuts",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nuts.mp4",
+  "glosses": [
+    "whacky"
+  ],
+  "metadata": {
+    "word": "whacky",
+    "entry_word": "nuts",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/nuts.mp4",
+    "word_page_link": "https://www.signasl.org/sign/whacky"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.053721+00:00Z"
+  }
+}

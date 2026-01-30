@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FlXsdKWNhlM_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FlXsdKWNhlM-8-rgb_front.mp4",
+  "duration_sec": 71.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 66.06,
+      "end": 71.18,
+      "label": "Once you've done that, go ahead and apply your lip liner making sure to apply it right underneath the lip line.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once you've done that, go ahead and apply your lip liner making sure to apply it right underneath the lip line.",
+  "metadata": {
+    "video_id": "FlXsdKWNhlM",
+    "sentence_id": "FlXsdKWNhlM_10",
+    "video_name": "FlXsdKWNhlM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.293349+00:00Z"
+  }
+}

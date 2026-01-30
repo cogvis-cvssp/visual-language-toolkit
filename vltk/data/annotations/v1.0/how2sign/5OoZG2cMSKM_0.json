@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5OoZG2cMSKM_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5OoZG2cMSKM-5-rgb_front.mp4",
+  "duration_sec": 33.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.45,
+      "end": 33.02,
+      "label": "Ok, the next barrier to communication, is really about words, but sometimes words can also be used in message distractions, and what message distractions are, you see it a whole lot on college campuses with tests, and that's putting down words, and you have to give the right answers to these words.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Ok, the next barrier to communication, is really about words, but sometimes words can also be used in message distractions, and what message distractions are, you see it a whole lot on college campuses with tests, and that's putting down words, and you have to give the right answers to these words.",
+  "metadata": {
+    "video_id": "5OoZG2cMSKM",
+    "sentence_id": "5OoZG2cMSKM_0",
+    "video_name": "5OoZG2cMSKM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.066065+00:00Z"
+  }
+}

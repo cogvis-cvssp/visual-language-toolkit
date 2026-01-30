@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-whatyourname",
+  "dataset": "asldict",
+  "video_relative_path": "videos/whatyourname.mp4",
+  "glosses": [
+    "what your name"
+  ],
+  "metadata": {
+    "word": "what your name",
+    "entry_word": "what your name",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/whatyourname.mp4",
+    "word_page_link": "https://www.signasl.org/sign/what-your-name"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.067493+00:00Z"
+  }
+}

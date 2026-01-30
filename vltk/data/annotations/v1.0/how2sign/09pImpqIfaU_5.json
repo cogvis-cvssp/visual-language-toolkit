@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "09pImpqIfaU_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/09pImpqIfaU-8-rgb_front.mp4",
+  "duration_sec": 20.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.33,
+      "end": 20.02,
+      "label": "You can stop at 2 rows and just have a thin bracelet, or add another row to make it a little bit thicker.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can stop at 2 rows and just have a thin bracelet, or add another row to make it a little bit thicker.",
+  "metadata": {
+    "video_id": "09pImpqIfaU",
+    "sentence_id": "09pImpqIfaU_5",
+    "video_name": "09pImpqIfaU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.763414+00:00Z"
+  }
+}

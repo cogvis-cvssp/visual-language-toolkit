@@ -22,6 +22,8 @@ Usage:
 
 from __future__ import annotations
 
+# Note: MANO model files should be pre-converted to remove chumpy dependencies
+# See scripts in vltk/extraction/wilor_deps/ for conversion if needed
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -32,6 +34,7 @@ if TYPE_CHECKING:
 import numpy as np
 
 from vltk.data.core import PoseSequence
+from vltk.exceptions import ConfigurationError
 from vltk.extraction.base import (
     ExtractionConfig,
     ExtractionResult,
@@ -69,15 +72,31 @@ class WiLoRConfig(ExtractionConfig):
             if bundled:
                 self.checkpoint_path = str(bundled)
 
+        # If checkpoint path is provided, try to derive other paths from the same directory
+        # This handles the case where user provides a custom checkpoint location
+        checkpoint_dir = None
+        if self.checkpoint_path:
+            checkpoint_dir = Path(self.checkpoint_path).parent
+
         if self.detector_path is None:
             bundled = get_weight_path("wilor_detector")
             if bundled:
                 self.detector_path = str(bundled)
+            elif checkpoint_dir:
+                # Try to find detector in the same directory as checkpoint
+                candidate = checkpoint_dir / "detector.pt"
+                if candidate.exists():
+                    self.detector_path = str(candidate)
 
         if self.config_path is None:
             bundled = get_weight_path("wilor_config")
             if bundled:
                 self.config_path = str(bundled)
+            elif checkpoint_dir:
+                # Try to find config in the same directory as checkpoint
+                candidate = checkpoint_dir / "model_config.yaml"
+                if candidate.exists():
+                    self.config_path = str(candidate)
 
 
 class WiLoRExtractor(PoseExtractor):
@@ -112,7 +131,7 @@ class WiLoRExtractor(PoseExtractor):
         detector = kwargs.get("detector_path", self.config.detector_path)
 
         if checkpoint is None:
-            raise ValueError(
+            raise ConfigurationError(
                 "WiLoR checkpoint_path required. "
                 "Set via WiLoRConfig or load_model(checkpoint_path=...)"
             )
@@ -132,11 +151,13 @@ class WiLoRExtractor(PoseExtractor):
                 "Ensure wilor_deps is present in vltk/extraction/"
             )
 
-        # Create processor config
+        # Create processor config with batch sizes from our config
         wilor_config = WiLORConfig(
             checkpoint_path=checkpoint,
             cfg_path=config,
             detector_path=detector,
+            img_batch_size=self.config.img_batch_size,
+            det_batch_size=self.config.det_batch_size,
         )
 
         # Initialize processor
@@ -206,16 +227,29 @@ class WiLoRExtractor(PoseExtractor):
 
             decord.bridge.set_bridge("torch")
 
+            device_id = 0
+            if ":" in self.config.device:
+                try:
+                    device_id = int(self.config.device.split(":")[-1])
+                except ValueError:
+                    device_id = 0
+
             vr = decord.VideoReader(
                 str(video_path),
-                ctx=decord.gpu(int(self.config.device.split(":")[-1])),
+                ctx=decord.gpu(device_id),
             )
             frames = vr.get_batch(range(len(vr)))
             return frames
 
-        except Exception:
+        except Exception as e:
             # Fallback to CPU decoding
+            # Note: decord raises DECORDError which isn't a standard exception type
+            import logging
+
             import torch
+
+            logger = logging.getLogger(__name__)
+            logger.warning(f"GPU video decode failed, using CPU fallback: {e}")
 
             from vltk.extraction.base import read_video_frames
 
@@ -340,17 +374,35 @@ class WiLoRExtractor(PoseExtractor):
     def close(self) -> None:
         """Release resources and GPU memory."""
         if hasattr(self, "_processor") and self._processor is not None:
-            del self._processor
-            self._processor = None
-        self._initialized = False
-        # Clear CUDA cache if torch is available
-        try:
-            import torch
+            # Move model to CPU before deletion to free GPU memory
+            try:
+                import gc
 
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-        except ImportError:
-            pass
+                import torch
+
+                # Try to move model components to CPU first
+                if hasattr(self._processor, "model") and self._processor.model is not None:
+                    self._processor.model.cpu()
+                if hasattr(self._processor, "detector") and self._processor.detector is not None:
+                    self._processor.detector.cpu()
+
+                del self._processor
+                self._processor = None
+
+                # Force garbage collection
+                gc.collect()
+
+                # Synchronize and clear CUDA cache
+                if torch.cuda.is_available():
+                    torch.cuda.synchronize()
+                    torch.cuda.empty_cache()
+            except ImportError:
+                del self._processor
+                self._processor = None
+            except Exception:
+                # If cleanup fails, still try to delete processor
+                self._processor = None
+        self._initialized = False
 
     def __enter__(self):
         """Context manager entry."""

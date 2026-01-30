@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392265111.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392265111.sd.mp4?s=6218e88e880ccbac942af83c9be91512877b3678&profile_id=164",
+  "glosses": [
+    "llama"
+  ],
+  "metadata": {
+    "word": "llama",
+    "entry_word": "Llama",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392265111.sd.mp4?s=6218e88e880ccbac942af83c9be91512877b3678&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/llama"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.834796+00:00Z"
+  }
+}

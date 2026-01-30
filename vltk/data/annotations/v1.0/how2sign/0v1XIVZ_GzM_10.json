@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0v1XIVZ_GzM_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0v1XIVZ_GzM-8-rgb_front.mp4",
+  "duration_sec": 86.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.94,
+      "end": 86.26,
+      "label": "Now certain manufacturers make items that you could put on your flash.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now certain manufacturers make items that you could put on your flash.",
+  "metadata": {
+    "video_id": "0v1XIVZ_GzM",
+    "sentence_id": "0v1XIVZ_GzM_10",
+    "video_name": "0v1XIVZ_GzM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.141199+00:00Z"
+  }
+}

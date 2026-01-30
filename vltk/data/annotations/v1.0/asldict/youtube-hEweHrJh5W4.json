@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hEweHrJh5W4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hEweHrJh5W4.mp4",
+  "glosses": [
+    "foreseer"
+  ],
+  "metadata": {
+    "word": "foreseer",
+    "entry_word": "foreseer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hEweHrJh5W4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/foreseer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.403945+00:00Z"
+  }
+}

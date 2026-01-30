@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eYT03gNpayI_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eYT03gNpayI-8-rgb_front.mp4",
+  "duration_sec": 22.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.26,
+      "end": 22.35,
+      "label": "Basically all of them are powered by electric, and they have an on and off switch, and a foot pedal, of course.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Basically all of them are powered by electric, and they have an on and off switch, and a foot pedal, of course.",
+  "metadata": {
+    "video_id": "eYT03gNpayI",
+    "sentence_id": "eYT03gNpayI_1",
+    "video_name": "eYT03gNpayI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.469068+00:00Z"
+  }
+}

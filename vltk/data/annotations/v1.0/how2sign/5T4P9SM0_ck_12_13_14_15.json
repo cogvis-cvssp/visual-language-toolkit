@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5T4P9SM0_ck_12_13_14_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5T4P9SM0_ck-5-rgb_front.mp4",
+  "duration_sec": 58.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.89,
+      "end": 58.0,
+      "label": "Step now remember your actually the up the down and the out. Up down out. Up down step. Up down step.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Step now remember your actually the up the down and the out. Up down out. Up down step. Up down step.",
+  "metadata": {
+    "video_id": "5T4P9SM0_ck",
+    "sentence_id": "5T4P9SM0_ck_12_13_14_15",
+    "video_name": "5T4P9SM0_ck-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.083946+00:00Z"
+  }
+}

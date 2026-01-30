@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-auto_push_rod_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/auto_push_rod_.mp4",
+  "glosses": [
+    "push rod"
+  ],
+  "metadata": {
+    "word": "push rod",
+    "entry_word": "Push rod",
+    "entry_source": "Austin Community College (Automotive)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/auto_push_rod_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/push-rod"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.210070+00:00Z"
+  }
+}

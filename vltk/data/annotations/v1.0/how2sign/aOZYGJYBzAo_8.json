@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aOZYGJYBzAo_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aOZYGJYBzAo-8-rgb_front.mp4",
+  "duration_sec": 45.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.85,
+      "end": 45.96,
+      "label": "Example number one right there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Example number one right there.",
+  "metadata": {
+    "video_id": "aOZYGJYBzAo",
+    "sentence_id": "aOZYGJYBzAo_8",
+    "video_name": "aOZYGJYBzAo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.478945+00:00Z"
+  }
+}

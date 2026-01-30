@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--5I2YVye__k",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-5I2YVye__k.mp4",
+  "glosses": [
+    "opaqueness"
+  ],
+  "metadata": {
+    "word": "opaqueness",
+    "entry_word": "opacity",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-5I2YVye__k.mp4",
+    "word_page_link": "https://www.signasl.org/sign/opaqueness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.693815+00:00Z"
+  }
+}

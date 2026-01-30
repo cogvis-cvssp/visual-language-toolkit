@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3Q2giIfHIwA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3Q2giIfHIwA.mp4",
+  "glosses": [
+    "puncher"
+  ],
+  "metadata": {
+    "word": "puncher",
+    "entry_word": "hole puncher",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3Q2giIfHIwA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/puncher"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.172880+00:00Z"
+  }
+}

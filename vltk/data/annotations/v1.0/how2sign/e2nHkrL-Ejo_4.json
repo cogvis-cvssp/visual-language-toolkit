@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e2nHkrL-Ejo_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e2nHkrL-Ejo-5-rgb_front.mp4",
+  "duration_sec": 41.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.05,
+      "end": 41.93,
+      "label": "Now once again, since it's a 0/0 creature, you know something is going on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now once again, since it's a 0/0 creature, you know something is going on.",
+  "metadata": {
+    "video_id": "e2nHkrL-Ejo",
+    "sentence_id": "e2nHkrL-Ejo_4",
+    "video_name": "e2nHkrL-Ejo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.333830+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-elec_procedures_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/elec_procedures_.mp4",
+  "glosses": [
+    "process"
+  ],
+  "metadata": {
+    "word": "process",
+    "entry_word": "Procedures",
+    "entry_source": "Austin Community College (Electrical)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/elec_procedures_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/process"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.974933+00:00Z"
+  }
+}

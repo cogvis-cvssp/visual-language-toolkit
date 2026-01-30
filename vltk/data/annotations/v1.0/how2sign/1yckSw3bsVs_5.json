@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1yckSw3bsVs_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1yckSw3bsVs-8-rgb_front.mp4",
+  "duration_sec": 61.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.49,
+      "end": 61.62,
+      "label": "Now, it's not always easy but if you practice this for a while eventually you should be able to do it without too much trouble.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, it's not always easy but if you practice this for a while eventually you should be able to do it without too much trouble.",
+  "metadata": {
+    "video_id": "1yckSw3bsVs",
+    "sentence_id": "1yckSw3bsVs_5",
+    "video_name": "1yckSw3bsVs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.080628+00:00Z"
+  }
+}

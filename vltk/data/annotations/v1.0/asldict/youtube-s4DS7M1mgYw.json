@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-s4DS7M1mgYw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/s4DS7M1mgYw.mp4",
+  "glosses": [
+    "graduation exercise"
+  ],
+  "metadata": {
+    "word": "graduation exercise",
+    "entry_word": "graduation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/s4DS7M1mgYw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/graduation-exercise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.328235+00:00Z"
+  }
+}

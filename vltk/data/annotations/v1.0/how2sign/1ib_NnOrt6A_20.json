@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ib_NnOrt6A_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ib_NnOrt6A-8-rgb_front.mp4",
+  "duration_sec": 143.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 128.71,
+      "end": 143.68,
+      "label": "So if I'm going to the trouble of having a garage sale or doing all this you really want to go through and pull out all the drawers, boxes, take the tops off and look to see what you have where you won't miss anything.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So if I'm going to the trouble of having a garage sale or doing all this you really want to go through and pull out all the drawers, boxes, take the tops off and look to see what you have where you won't miss anything.",
+  "metadata": {
+    "video_id": "1ib_NnOrt6A",
+    "sentence_id": "1ib_NnOrt6A_20",
+    "video_name": "1ib_NnOrt6A-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.703257+00:00Z"
+  }
+}

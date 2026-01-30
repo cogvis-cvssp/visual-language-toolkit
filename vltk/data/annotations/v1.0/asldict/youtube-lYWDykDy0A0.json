@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lYWDykDy0A0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lYWDykDy0A0.mp4",
+  "glosses": [
+    "tribute"
+  ],
+  "metadata": {
+    "word": "tribute",
+    "entry_word": "tribute",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lYWDykDy0A0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tribute"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.947759+00:00Z"
+  }
+}

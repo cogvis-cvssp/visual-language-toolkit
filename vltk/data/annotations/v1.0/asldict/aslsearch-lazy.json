@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-lazy",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lazy.mp4",
+  "glosses": [
+    "lazy"
+  ],
+  "metadata": {
+    "word": "lazy",
+    "entry_word": "lazy",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/lazy.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lazy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.560005+00:00Z"
+  }
+}

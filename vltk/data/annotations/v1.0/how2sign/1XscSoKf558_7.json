@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1XscSoKf558_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1XscSoKf558-8-rgb_front.mp4",
+  "duration_sec": 95.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.52,
+      "end": 95.5,
+      "label": "So this is what I would do, is just take some frosting and just frost that snout all around and then will set that aside and then when the rest of the cake is frosted, we can just lay it on and then we'll trim it; we'll just go over it one more time once it's on the cake.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So this is what I would do, is just take some frosting and just frost that snout all around and then will set that aside and then when the rest of the cake is frosted, we can just lay it on and then we'll trim it; we'll just go over it one more time once it's on the cake.",
+  "metadata": {
+    "video_id": "1XscSoKf558",
+    "sentence_id": "1XscSoKf558_7",
+    "video_name": "1XscSoKf558-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.313634+00:00Z"
+  }
+}

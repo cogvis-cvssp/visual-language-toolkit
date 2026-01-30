@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sPhvzvqXqY_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sPhvzvqXqY-8-rgb_front.mp4",
+  "duration_sec": 49.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.48,
+      "end": 49.52,
+      "label": "Mixed Martial Arts is excellent for children because it builds self-confidence in them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Mixed Martial Arts is excellent for children because it builds self-confidence in them.",
+  "metadata": {
+    "video_id": "0sPhvzvqXqY",
+    "sentence_id": "0sPhvzvqXqY_11",
+    "video_name": "0sPhvzvqXqY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.064320+00:00Z"
+  }
+}

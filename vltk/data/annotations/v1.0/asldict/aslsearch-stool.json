@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-stool",
+  "dataset": "asldict",
+  "video_relative_path": "videos/stool.mp4",
+  "glosses": [
+    "stool"
+  ],
+  "metadata": {
+    "word": "stool",
+    "entry_word": "stool",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/stool.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stool"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.756543+00:00Z"
+  }
+}

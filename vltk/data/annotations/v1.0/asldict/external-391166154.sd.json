@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391166154.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391166154.sd.mp4?s=f8b9187202346192d5e070308765fdc857032413&profile_id=164",
+  "glosses": [
+    "anthropology"
+  ],
+  "metadata": {
+    "word": "anthropology",
+    "entry_word": "Anthropology",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391166154.sd.mp4?s=f8b9187202346192d5e070308765fdc857032413&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/anthropology"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.857889+00:00Z"
+  }
+}

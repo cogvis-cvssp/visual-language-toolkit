@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-broke-up",
+  "dataset": "asldict",
+  "video_relative_path": "videos/broke-up.mp4",
+  "glosses": [
+    "broke up"
+  ],
+  "metadata": {
+    "word": "broke up",
+    "entry_word": "broke up",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/broke-up.mp4",
+    "word_page_link": "https://www.signasl.org/sign/broke-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.620070+00:00Z"
+  }
+}

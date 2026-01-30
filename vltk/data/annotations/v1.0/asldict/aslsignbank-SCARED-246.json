@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-SCARED-246",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SCARED-246.mp4",
+  "glosses": [
+    "afraid"
+  ],
+  "metadata": {
+    "word": "afraid",
+    "entry_word": "afraid",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/SCARED-246.mp4",
+    "word_page_link": "https://www.signasl.org/sign/afraid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.418658+00:00Z"
+  }
+}

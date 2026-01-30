@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392377901.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392377901.sd.mp4?s=093ee00bc4c7dab07f3ea47a9840633350afc06a&profile_id=164",
+  "glosses": [
+    "Milwaukee"
+  ],
+  "metadata": {
+    "word": "Milwaukee",
+    "entry_word": "Milwaukee",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392377901.sd.mp4?s=093ee00bc4c7dab07f3ea47a9840633350afc06a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/milwaukee"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.521077+00:00Z"
+  }
+}

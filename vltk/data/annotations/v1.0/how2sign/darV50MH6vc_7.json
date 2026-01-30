@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "darV50MH6vc_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/darV50MH6vc-8-rgb_front.mp4",
+  "duration_sec": 34.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.62,
+      "end": 34.73,
+      "label": "Some cats get a lot of waxy build up just because they're kind of a waxy cat.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some cats get a lot of waxy build up just because they're kind of a waxy cat.",
+  "metadata": {
+    "video_id": "darV50MH6vc",
+    "sentence_id": "darV50MH6vc_7",
+    "video_name": "darV50MH6vc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.241796+00:00Z"
+  }
+}

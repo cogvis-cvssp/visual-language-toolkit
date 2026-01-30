@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RbnVeIBBDLQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RbnVeIBBDLQ.mp4",
+  "glosses": [
+    "network"
+  ],
+  "metadata": {
+    "word": "network",
+    "entry_word": "net",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RbnVeIBBDLQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/network"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.207410+00:00Z"
+  }
+}

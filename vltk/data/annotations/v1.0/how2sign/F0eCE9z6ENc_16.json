@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F0eCE9z6ENc_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F0eCE9z6ENc-8-rgb_front.mp4",
+  "duration_sec": 96.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 91.69,
+      "end": 96.89,
+      "label": "So up keeping your bag is very important for a long lasting healthy bag.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So up keeping your bag is very important for a long lasting healthy bag.",
+  "metadata": {
+    "video_id": "F0eCE9z6ENc",
+    "sentence_id": "F0eCE9z6ENc_16",
+    "video_name": "F0eCE9z6ENc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.173838+00:00Z"
+  }
+}

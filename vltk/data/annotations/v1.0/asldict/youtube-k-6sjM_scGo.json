@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-k-6sjM_scGo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/k-6sjM_scGo.mp4",
+  "glosses": [
+    "biosynthesis"
+  ],
+  "metadata": {
+    "word": "biosynthesis",
+    "entry_word": "biogenesis",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/k-6sjM_scGo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/biosynthesis"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.993928+00:00Z"
+  }
+}

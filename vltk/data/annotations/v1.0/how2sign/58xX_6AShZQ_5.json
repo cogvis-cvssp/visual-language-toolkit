@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "58xX_6AShZQ_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/58xX_6AShZQ-5-rgb_front.mp4",
+  "duration_sec": 44.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.61,
+      "end": 44.62,
+      "label": "It could also correspond to something on a board or the game you're playing that may mean something else.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It could also correspond to something on a board or the game you're playing that may mean something else.",
+  "metadata": {
+    "video_id": "58xX_6AShZQ",
+    "sentence_id": "58xX_6AShZQ_5",
+    "video_name": "58xX_6AShZQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.036830+00:00Z"
+  }
+}

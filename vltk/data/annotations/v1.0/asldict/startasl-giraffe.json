@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-giraffe",
+  "dataset": "asldict",
+  "video_relative_path": "videos/giraffe.mp4",
+  "glosses": [
+    "giraffe"
+  ],
+  "metadata": {
+    "word": "giraffe",
+    "entry_word": "giraffe",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/giraffe.mp4",
+    "word_page_link": "https://www.signasl.org/sign/giraffe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.020883+00:00Z"
+  }
+}

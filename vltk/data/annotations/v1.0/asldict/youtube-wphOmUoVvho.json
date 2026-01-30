@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wphOmUoVvho",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wphOmUoVvho.mp4",
+  "glosses": [
+    "Srbija"
+  ],
+  "metadata": {
+    "word": "Srbija",
+    "entry_word": "Serbia",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wphOmUoVvho.mp4",
+    "word_page_link": "https://www.signasl.org/sign/srbija"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.486274+00:00Z"
+  }
+}

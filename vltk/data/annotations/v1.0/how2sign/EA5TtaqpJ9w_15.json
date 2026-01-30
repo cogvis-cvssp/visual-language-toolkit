@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EA5TtaqpJ9w_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EA5TtaqpJ9w-4-rgb_front.mp4",
+  "duration_sec": 100.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 88.32,
+      "end": 100.96,
+      "label": "He's got to get there, alright, so, if the ball's here, this guy's flying, this guy's flying, this guy's here, this guy's here, this guy's here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "He's got to get there, alright, so, if the ball's here, this guy's flying, this guy's flying, this guy's here, this guy's here, this guy's here.",
+  "metadata": {
+    "video_id": "EA5TtaqpJ9w",
+    "sentence_id": "EA5TtaqpJ9w_15",
+    "video_name": "EA5TtaqpJ9w-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.962293+00:00Z"
+  }
+}

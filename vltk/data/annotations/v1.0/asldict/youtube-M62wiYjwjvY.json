@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-M62wiYjwjvY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/M62wiYjwjvY.mp4",
+  "glosses": [
+    "nonacid"
+  ],
+  "metadata": {
+    "word": "nonacid",
+    "entry_word": "nonacid",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/M62wiYjwjvY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonacid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.346655+00:00Z"
+  }
+}

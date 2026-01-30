@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mdMz4RkRdA_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mdMz4RkRdA-8-rgb_front.mp4",
+  "duration_sec": 54.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.45,
+      "end": 54.07,
+      "label": "I like to do my mask in the evening time so I like warm water.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I like to do my mask in the evening time so I like warm water.",
+  "metadata": {
+    "video_id": "1mdMz4RkRdA",
+    "sentence_id": "1mdMz4RkRdA_13",
+    "video_name": "1mdMz4RkRdA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.839766+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BOAuIAm-p_A_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BOAuIAm-p_A-8-rgb_front.mp4",
+  "duration_sec": 162.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 154.27,
+      "end": 162.59,
+      "label": "And that's what we're going to be using on the tissue paper to stick it on to the shoe box which is going to be the body of the wagon.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And that's what we're going to be using on the tissue paper to stick it on to the shoe box which is going to be the body of the wagon.",
+  "metadata": {
+    "video_id": "BOAuIAm-p_A",
+    "sentence_id": "BOAuIAm-p_A_24",
+    "video_name": "BOAuIAm-p_A-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.259848+00:00Z"
+  }
+}

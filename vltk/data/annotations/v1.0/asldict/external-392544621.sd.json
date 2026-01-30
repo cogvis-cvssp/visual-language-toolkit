@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392544621.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392544621.sd.mp4?s=70909a622210812d07f240edb19bb2d8b1835d41&profile_id=164",
+  "glosses": [
+    "under control"
+  ],
+  "metadata": {
+    "word": "under control",
+    "entry_word": "Under Control",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392544621.sd.mp4?s=70909a622210812d07f240edb19bb2d8b1835d41&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/under-control"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.285787+00:00Z"
+  }
+}

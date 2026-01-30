@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-aoZhtGscSkM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aoZhtGscSkM.mp4",
+  "glosses": [
+    "uncovered"
+  ],
+  "metadata": {
+    "word": "uncovered",
+    "entry_word": "exposed to the cold",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/aoZhtGscSkM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/uncovered"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.266535+00:00Z"
+  }
+}

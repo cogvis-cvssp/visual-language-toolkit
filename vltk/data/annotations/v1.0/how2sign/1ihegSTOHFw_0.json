@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ihegSTOHFw_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ihegSTOHFw-3-rgb_front.mp4",
+  "duration_sec": 7.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.34,
+      "end": 7.17,
+      "label": "As your computer gets older, I'm sure you've \"cum\"\", accumulated a lot of files, so you're going to have to start deleting some of those files.\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "As your computer gets older, I'm sure you've \"cum\"\", accumulated a lot of files, so you're going to have to start deleting some of those files.\"",
+  "metadata": {
+    "video_id": "1ihegSTOHFw",
+    "sentence_id": "1ihegSTOHFw_0",
+    "video_name": "1ihegSTOHFw-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.707501+00:00Z"
+  }
+}

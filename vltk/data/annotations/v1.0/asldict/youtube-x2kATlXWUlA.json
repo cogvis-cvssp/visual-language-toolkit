@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-x2kATlXWUlA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/x2kATlXWUlA.mp4",
+  "glosses": [
+    "nonradioactive"
+  ],
+  "metadata": {
+    "word": "nonradioactive",
+    "entry_word": "nonradioactive",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/x2kATlXWUlA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonradioactive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.393490+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sYti1jhaww_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sYti1jhaww-8-rgb_front.mp4",
+  "duration_sec": 24.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.41,
+      "end": 24.05,
+      "label": "But it's not necessarily the best way to practice.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But it's not necessarily the best way to practice.",
+  "metadata": {
+    "video_id": "0sYti1jhaww",
+    "sentence_id": "0sYti1jhaww_5",
+    "video_name": "0sYti1jhaww-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.072124+00:00Z"
+  }
+}

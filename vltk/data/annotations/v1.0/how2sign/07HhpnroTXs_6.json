@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "07HhpnroTXs_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/07HhpnroTXs-5-rgb_front.mp4",
+  "duration_sec": 75.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.83,
+      "end": 75.62,
+      "label": "And when they walk in they see the table and they know that they can be celebrating your birthday with Hannah Montana.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And when they walk in they see the table and they know that they can be celebrating your birthday with Hannah Montana.",
+  "metadata": {
+    "video_id": "07HhpnroTXs",
+    "sentence_id": "07HhpnroTXs_6",
+    "video_name": "07HhpnroTXs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.705229+00:00Z"
+  }
+}

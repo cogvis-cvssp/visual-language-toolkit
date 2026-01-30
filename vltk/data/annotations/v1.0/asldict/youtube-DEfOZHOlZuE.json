@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-DEfOZHOlZuE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DEfOZHOlZuE.mp4",
+  "glosses": [
+    "sad"
+  ],
+  "metadata": {
+    "word": "sad",
+    "entry_word": "Sad",
+    "entry_source": "Linguistics Girl",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/DEfOZHOlZuE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sad"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.205541+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1sIQ1SMNHqM_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1sIQ1SMNHqM-8-rgb_front.mp4",
+  "duration_sec": 43.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.91,
+      "end": 43.62,
+      "label": "You're not going to use just one color because grout is a mixture of things in itself, so pick colors that are as close to your grout color as possible.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You're not going to use just one color because grout is a mixture of things in itself, so pick colors that are as close to your grout color as possible.",
+  "metadata": {
+    "video_id": "1sIQ1SMNHqM",
+    "sentence_id": "1sIQ1SMNHqM_6",
+    "video_name": "1sIQ1SMNHqM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.029896+00:00Z"
+  }
+}

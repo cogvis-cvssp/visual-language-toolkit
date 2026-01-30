@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3BMKbpgned0_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3BMKbpgned0-3-rgb_front.mp4",
+  "duration_sec": 45.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.62,
+      "end": 45.89,
+      "label": "Score the top of the stopper, that is.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Score the top of the stopper, that is.",
+  "metadata": {
+    "video_id": "3BMKbpgned0",
+    "sentence_id": "3BMKbpgned0_7",
+    "video_name": "3BMKbpgned0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.571070+00:00Z"
+  }
+}

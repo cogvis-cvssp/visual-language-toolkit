@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kmb396m9F9A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kmb396m9F9A.mp4",
+  "glosses": [
+    "pour out"
+  ],
+  "metadata": {
+    "word": "pour out",
+    "entry_word": "pour",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kmb396m9F9A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pour-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.757839+00:00Z"
+  }
+}

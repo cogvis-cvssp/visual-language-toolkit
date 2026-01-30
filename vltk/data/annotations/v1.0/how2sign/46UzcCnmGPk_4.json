@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "46UzcCnmGPk_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/46UzcCnmGPk-3-rgb_front.mp4",
+  "duration_sec": 25.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.06,
+      "end": 25.49,
+      "label": "Put ice in a glass and do one shot of melon liqueur, that green alien color, very important ingredient.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Put ice in a glass and do one shot of melon liqueur, that green alien color, very important ingredient.",
+  "metadata": {
+    "video_id": "46UzcCnmGPk",
+    "sentence_id": "46UzcCnmGPk_4",
+    "video_name": "46UzcCnmGPk-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.851552+00:00Z"
+  }
+}

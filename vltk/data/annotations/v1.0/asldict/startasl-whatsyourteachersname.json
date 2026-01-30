@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-whatsyourteachersname",
+  "dataset": "asldict",
+  "video_relative_path": "videos/whatsyourteachersname.mp4",
+  "glosses": [
+    "whats your teachers name"
+  ],
+  "metadata": {
+    "word": "whats your teachers name",
+    "entry_word": "whats your teachers name",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/whatsyourteachersname.mp4",
+    "word_page_link": "https://www.signasl.org/sign/whats-your-teachers-name"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.066528+00:00Z"
+  }
+}

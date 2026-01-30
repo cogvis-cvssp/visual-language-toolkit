@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_EWaSDEvpAY_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_EWaSDEvpAY-5-rgb_front.mp4",
+  "duration_sec": 67.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 66.73,
+      "end": 67.95,
+      "label": "Squat and jump.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Squat and jump.",
+  "metadata": {
+    "video_id": "_EWaSDEvpAY",
+    "sentence_id": "_EWaSDEvpAY_13",
+    "video_name": "_EWaSDEvpAY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.358798+00:00Z"
+  }
+}

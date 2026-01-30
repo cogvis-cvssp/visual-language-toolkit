@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OJlvx9v4FpU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OJlvx9v4FpU.mp4",
+  "glosses": [
+    "map coordinates"
+  ],
+  "metadata": {
+    "word": "map coordinates",
+    "entry_word": "map coordinates",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OJlvx9v4FpU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/map-coordinates"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.207822+00:00Z"
+  }
+}

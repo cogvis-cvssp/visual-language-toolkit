@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2WTWOS8bF7A_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2WTWOS8bF7A-3-rgb_front.mp4",
+  "duration_sec": 6.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.5,
+      "end": 6.61,
+      "label": "We have done the red lipstick on Amalia, in this little clip we're going to talk about the lip gloss.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We have done the red lipstick on Amalia, in this little clip we're going to talk about the lip gloss.",
+  "metadata": {
+    "video_id": "2WTWOS8bF7A",
+    "sentence_id": "2WTWOS8bF7A_0",
+    "video_name": "2WTWOS8bF7A-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.362282+00:00Z"
+  }
+}

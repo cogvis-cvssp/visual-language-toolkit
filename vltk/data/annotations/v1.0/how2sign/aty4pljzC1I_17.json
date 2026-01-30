@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aty4pljzC1I_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aty4pljzC1I-4-rgb_front.mp4",
+  "duration_sec": 91.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.62,
+      "end": 91.2,
+      "label": "So if Kyle can throw him a low bounce pass to the top, it's much easier for him to work that way off a bounce pass than it is off of a chest pass.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So if Kyle can throw him a low bounce pass to the top, it's much easier for him to work that way off a bounce pass than it is off of a chest pass.",
+  "metadata": {
+    "video_id": "aty4pljzC1I",
+    "sentence_id": "aty4pljzC1I_17",
+    "video_name": "aty4pljzC1I-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.589627+00:00Z"
+  }
+}

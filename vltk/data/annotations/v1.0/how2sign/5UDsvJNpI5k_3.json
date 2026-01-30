@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5UDsvJNpI5k_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5UDsvJNpI5k-5-rgb_front.mp4",
+  "duration_sec": 57.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.69,
+      "end": 57.26,
+      "label": "Iâm grabbing it at the waist, and Iâm, if youâll look, youâll see this is the front skirt area and on this side, is the bodice and a sleeve and Iâm just going to fold it at the waist, back towards the back side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Iâm grabbing it at the waist, and Iâm, if youâll look, youâll see this is the front skirt area and on this side, is the bodice and a sleeve and Iâm just going to fold it at the waist, back towards the back side.",
+  "metadata": {
+    "video_id": "5UDsvJNpI5k",
+    "sentence_id": "5UDsvJNpI5k_3",
+    "video_name": "5UDsvJNpI5k-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.091049+00:00Z"
+  }
+}

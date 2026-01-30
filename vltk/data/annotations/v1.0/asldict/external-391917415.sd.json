@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391917415.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391917415.sd.mp4?s=ab469c5c0a9d9508df3e49eac5e0870e85aff541&profile_id=164",
+  "glosses": [
+    "deaf profoundly"
+  ],
+  "metadata": {
+    "word": "deaf profoundly",
+    "entry_word": "Deaf Profoundly",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391917415.sd.mp4?s=ab469c5c0a9d9508df3e49eac5e0870e85aff541&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/deaf-profoundly"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.968011+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xUzaHmCeG1U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xUzaHmCeG1U.mp4",
+  "glosses": [
+    "reengaement"
+  ],
+  "metadata": {
+    "word": "reengaement",
+    "entry_word": "reengaement",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xUzaHmCeG1U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reengaement"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.600307+00:00Z"
+  }
+}

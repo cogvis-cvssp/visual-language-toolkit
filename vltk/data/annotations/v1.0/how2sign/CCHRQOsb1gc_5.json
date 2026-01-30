@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CCHRQOsb1gc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CCHRQOsb1gc-5-rgb_front.mp4",
+  "duration_sec": 87.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.88,
+      "end": 87.75,
+      "label": "As they pick the command up more, you certainly don't have to use the food, but at this stage of the game for any new commands, I would highly recommend baiting the dog.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As they pick the command up more, you certainly don't have to use the food, but at this stage of the game for any new commands, I would highly recommend baiting the dog.",
+  "metadata": {
+    "video_id": "CCHRQOsb1gc",
+    "sentence_id": "CCHRQOsb1gc_5",
+    "video_name": "CCHRQOsb1gc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.430671+00:00Z"
+  }
+}

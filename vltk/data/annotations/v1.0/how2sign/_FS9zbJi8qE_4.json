@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_FS9zbJi8qE_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_FS9zbJi8qE-8-rgb_front.mp4",
+  "duration_sec": 19.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.37,
+      "end": 19.28,
+      "label": "That mistake is to actually start our application from here and go down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That mistake is to actually start our application from here and go down.",
+  "metadata": {
+    "video_id": "_FS9zbJi8qE",
+    "sentence_id": "_FS9zbJi8qE_4",
+    "video_name": "_FS9zbJi8qE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.365015+00:00Z"
+  }
+}

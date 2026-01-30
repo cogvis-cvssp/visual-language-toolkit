@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23ZHgjVq8qM_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23ZHgjVq8qM-5-rgb_front.mp4",
+  "duration_sec": 157.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.23,
+      "end": 157.71,
+      "label": "You want to have your name, your address, your mailing address, your phone number, a lot of times I put an e-mail too.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to have your name, your address, your mailing address, your phone number, a lot of times I put an e-mail too.",
+  "metadata": {
+    "video_id": "23ZHgjVq8qM",
+    "sentence_id": "23ZHgjVq8qM_7",
+    "video_name": "23ZHgjVq8qM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.242316+00:00Z"
+  }
+}

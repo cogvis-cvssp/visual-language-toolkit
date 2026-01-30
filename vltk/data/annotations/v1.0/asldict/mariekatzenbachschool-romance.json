@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-romance",
+  "dataset": "asldict",
+  "video_relative_path": "videos/romance.mp4",
+  "glosses": [
+    "romance"
+  ],
+  "metadata": {
+    "word": "romance",
+    "entry_word": "romance",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/romance.mp4",
+    "word_page_link": "https://www.signasl.org/sign/romance"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.074907+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-QUIT-786",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QUIT-786.mp4",
+  "glosses": [
+    "throw in the towel"
+  ],
+  "metadata": {
+    "word": "throw in the towel",
+    "entry_word": "quit",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/QUIT-786.mp4",
+    "word_page_link": "https://www.signasl.org/sign/throw-in-the-towel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.550200+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BdMNUzr3wy4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BdMNUzr3wy4-11-rgb_front.mp4",
+  "duration_sec": 14.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.66,
+      "end": 14.29,
+      "label": "So, here we have the harness, and Greg's going to show how the dog puts his head through the harness.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, here we have the harness, and Greg's going to show how the dog puts his head through the harness.",
+  "metadata": {
+    "video_id": "BdMNUzr3wy4",
+    "sentence_id": "BdMNUzr3wy4_1",
+    "video_name": "BdMNUzr3wy4-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.326455+00:00Z"
+  }
+}

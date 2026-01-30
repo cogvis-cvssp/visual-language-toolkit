@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-A_GPUzM62f4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/A_GPUzM62f4.mp4",
+  "glosses": [
+    "psychotic"
+  ],
+  "metadata": {
+    "word": "psychotic",
+    "entry_word": "psychotic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/A_GPUzM62f4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/psychotic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.121411+00:00Z"
+  }
+}

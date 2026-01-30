@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-what-is-your-phone-number",
+  "dataset": "asldict",
+  "video_relative_path": "videos/what-is-your-phone-number.mp4",
+  "glosses": [
+    "what is your phone number"
+  ],
+  "metadata": {
+    "word": "what is your phone number",
+    "entry_word": "what is your phone number",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/what-is-your-phone-number.mp4",
+    "word_page_link": "https://www.signasl.org/sign/what-is-your-phone-number"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.063844+00:00Z"
+  }
+}

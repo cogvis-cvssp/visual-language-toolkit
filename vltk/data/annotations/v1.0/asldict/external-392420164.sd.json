@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392420164.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392420164.sd.mp4?s=e0c938aa98ee3f8ed31c37cd7c5fe9b4e51cabbb&profile_id=164",
+  "glosses": [
+    "prison house"
+  ],
+  "metadata": {
+    "word": "prison house",
+    "entry_word": "Prison",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392420164.sd.mp4?s=e0c938aa98ee3f8ed31c37cd7c5fe9b4e51cabbb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/prison-house"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.952049+00:00Z"
+  }
+}

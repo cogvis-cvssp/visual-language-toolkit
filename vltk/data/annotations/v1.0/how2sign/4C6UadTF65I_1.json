@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4C6UadTF65I_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4C6UadTF65I-8-rgb_front.mp4",
+  "duration_sec": 14.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.46,
+      "end": 14.03,
+      "label": "The way that that works, you go ahead and put the wax where it's needed on the pot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The way that that works, you go ahead and put the wax where it's needed on the pot.",
+  "metadata": {
+    "video_id": "4C6UadTF65I",
+    "sentence_id": "4C6UadTF65I_1",
+    "video_name": "4C6UadTF65I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.925782+00:00Z"
+  }
+}

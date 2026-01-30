@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-society",
+  "dataset": "asldict",
+  "video_relative_path": "videos/society.mp4",
+  "glosses": [
+    "society"
+  ],
+  "metadata": {
+    "word": "society",
+    "entry_word": "society",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/society.mp4",
+    "word_page_link": "https://www.signasl.org/sign/society"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.152204+00:00Z"
+  }
+}

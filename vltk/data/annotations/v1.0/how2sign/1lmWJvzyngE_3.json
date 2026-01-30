@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1lmWJvzyngE_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1lmWJvzyngE-8-rgb_front.mp4",
+  "duration_sec": 23.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.12,
+      "end": 23.84,
+      "label": "And if you put them in backwards, it ruins the bar, and the bar goes bad and you kind of just, you know, it just gets saggy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And if you put them in backwards, it ruins the bar, and the bar goes bad and you kind of just, you know, it just gets saggy.",
+  "metadata": {
+    "video_id": "1lmWJvzyngE",
+    "sentence_id": "1lmWJvzyngE_3",
+    "video_name": "1lmWJvzyngE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.808519+00:00Z"
+  }
+}

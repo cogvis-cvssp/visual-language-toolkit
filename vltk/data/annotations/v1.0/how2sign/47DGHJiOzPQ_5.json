@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "47DGHJiOzPQ_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/47DGHJiOzPQ-5-rgb_front.mp4",
+  "duration_sec": 20.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.34,
+      "end": 20.73,
+      "label": "If the adhesive is staying on the paper, then you need to re-iron it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If the adhesive is staying on the paper, then you need to re-iron it.",
+  "metadata": {
+    "video_id": "47DGHJiOzPQ",
+    "sentence_id": "47DGHJiOzPQ_5",
+    "video_name": "47DGHJiOzPQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.877187+00:00Z"
+  }
+}

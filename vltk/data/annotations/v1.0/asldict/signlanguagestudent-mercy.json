@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-mercy",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mercy.mp4",
+  "glosses": [
+    "mercy"
+  ],
+  "metadata": {
+    "word": "mercy",
+    "entry_word": "mercy",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/mercy.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mercy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.414473+00:00Z"
+  }
+}

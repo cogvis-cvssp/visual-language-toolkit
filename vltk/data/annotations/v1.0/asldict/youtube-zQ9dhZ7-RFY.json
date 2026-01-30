@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zQ9dhZ7-RFY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zQ9dhZ7-RFY.mp4",
+  "glosses": [
+    "say sorry"
+  ],
+  "metadata": {
+    "word": "say sorry",
+    "entry_word": "say sorry",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zQ9dhZ7-RFY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/say-sorry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.315488+00:00Z"
+  }
+}

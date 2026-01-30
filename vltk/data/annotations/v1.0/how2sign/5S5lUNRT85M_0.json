@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5S5lUNRT85M_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5S5lUNRT85M-8-rgb_front.mp4",
+  "duration_sec": 9.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.76,
+      "end": 9.97,
+      "label": "In this clip, we're going to go over basic kite maintenance and, you know, how to take care of your kite, make sure that it's in proper working order at all times.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this clip, we're going to go over basic kite maintenance and, you know, how to take care of your kite, make sure that it's in proper working order at all times.",
+  "metadata": {
+    "video_id": "5S5lUNRT85M",
+    "sentence_id": "5S5lUNRT85M_0",
+    "video_name": "5S5lUNRT85M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.075241+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uyLgh10d6uA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uyLgh10d6uA.mp4",
+  "glosses": [
+    "bosun"
+  ],
+  "metadata": {
+    "word": "bosun",
+    "entry_word": "boatswain",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uyLgh10d6uA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bosun"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.378388+00:00Z"
+  }
+}

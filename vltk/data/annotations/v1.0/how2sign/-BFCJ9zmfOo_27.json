@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-BFCJ9zmfOo_27",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-BFCJ9zmfOo-8-rgb_front.mp4",
+  "duration_sec": 123.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 119.13,
+      "end": 123.14,
+      "label": "We have nuts in there, and we have the flax, and that kept it together beautifully.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We have nuts in there, and we have the flax, and that kept it together beautifully.",
+  "metadata": {
+    "video_id": "-BFCJ9zmfOo",
+    "sentence_id": "-BFCJ9zmfOo_27",
+    "video_name": "-BFCJ9zmfOo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.216753+00:00Z"
+  }
+}

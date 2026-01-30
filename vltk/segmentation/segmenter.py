@@ -1,70 +1,116 @@
 """
 Sign language video segmentation.
 
-Wrapper around the SignSegmentor model for automatic sign boundary detection.
-
-Configuration:
-    Set VLTK_SEGMENTOR_PATH environment variable to point to the SignSegmentor
-    repository containing model code. Alternatively, pass the path to the
-    SignSegmenter constructor.
+Uses the bundled SignSegmentor model for automatic sign boundary detection.
+The model code is bundled in vltk.segmentation._signsegmentor.
 
 Example:
-    export VLTK_SEGMENTOR_PATH=/path/to/SignSegmentor
+    from vltk.segmentation import SignSegmenter
+
+    segmenter = SignSegmenter()
+    segmenter.load_model("/path/to/checkpoint.ckpt")
+    segments = segmenter.segment(angle_features, hamer_features)
 """
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import numpy as np
 
 from vltk.data.core import Segment, SegmentList
+from vltk.exceptions import ConfigurationError, ExtractionError
+from vltk.exceptions import FileNotFoundError as VLTKFileNotFoundError
 
-# Default paths - can be overridden via environment variable
-DEFAULT_SEGMENTOR_PATHS = [
-    os.environ.get("VLTK_SEGMENTOR_PATH", ""),
-    "/vol/research/extol/SignSegmentor",  # Research cluster location
-    str(Path.home() / "Projects" / "SignSegmentor"),  # Common dev location
-]
+
+# SECURITY: Restricted unpickler to prevent arbitrary code execution
+# Only allows safe types: numpy arrays, basic Python types (dict, list, tuple, etc.)
+def _safe_pickle_load(file_obj):
+    """
+    Safely load pickle files with restricted unpickling.
+
+    Only allows:
+    - numpy arrays and dtypes
+    - Basic Python types (dict, list, tuple, str, int, float, bool, bytes)
+    - collections.OrderedDict
+
+    Raises:
+        ValueError: If pickle contains disallowed types
+    """
+    import pickle
+
+    class RestrictedUnpickler(pickle.Unpickler):
+        """Unpickler that only allows safe types."""
+
+        # Whitelist of allowed modules and their safe classes
+        ALLOWED_MODULES = {
+            "numpy": {
+                "ndarray",
+                "dtype",
+                "float64",
+                "float32",
+                "int64",
+                "int32",
+                "int16",
+                "int8",
+                "uint8",
+                "bool_",
+            },
+            "numpy.core.multiarray": {"_reconstruct", "scalar"},
+            "numpy.core.numeric": {"*"},
+            "builtins": {
+                "dict",
+                "list",
+                "tuple",
+                "set",
+                "frozenset",
+                "str",
+                "bytes",
+                "int",
+                "float",
+                "bool",
+                "complex",
+                "slice",
+                "range",
+            },
+            "collections": {"OrderedDict"},
+            "_codecs": {"encode"},  # Used for string encoding
+        }
+
+        def find_class(self, module, name):
+            # Allow numpy reconstruction
+            if module.startswith("numpy"):
+                import numpy
+
+                if hasattr(numpy, name):
+                    return getattr(numpy, name)
+                # For numpy submodules
+                parts = module.split(".")
+                obj = numpy
+                for part in parts[1:]:
+                    if hasattr(obj, part):
+                        obj = getattr(obj, part)
+                if hasattr(obj, name):
+                    return getattr(obj, name)
+
+            # Check whitelist
+            if module in self.ALLOWED_MODULES:
+                allowed = self.ALLOWED_MODULES[module]
+                if "*" in allowed or name in allowed:
+                    return super().find_class(module, name)
+
+            raise ValueError(
+                f"Restricted unpickling: '{module}.{name}' is not allowed. "
+                "Only numpy arrays and basic Python types are permitted."
+            )
+
+    return RestrictedUnpickler(file_obj).load()
+
 
 # Constants from SignSegmentor
 OUT_SIGN_TOKEN = 0  # Background/no sign
 IN_SIGN_TOKEN = 1  # Inside sign (active)
 BEGIN_TOKEN = 2  # Sign boundary
-
-
-def _find_segmentor_path(custom_path: str | Path | None = None) -> Path | None:
-    """
-    Find the SignSegmentor installation path.
-
-    Args:
-        custom_path: Optional user-specified path to check first
-
-    Returns:
-        Path to SignSegmentor if found, None otherwise
-    """
-    paths_to_check = []
-
-    # Add custom path first if provided
-    if custom_path:
-        paths_to_check.append(Path(custom_path))
-
-    # Add default paths
-    for p in DEFAULT_SEGMENTOR_PATHS:
-        if p:
-            paths_to_check.append(Path(p))
-
-    # Find first existing path with models directory
-    for path in paths_to_check:
-        try:
-            if path.exists() and (path / "models").exists():
-                return path
-        except (PermissionError, OSError):
-            # Skip paths we can't access
-            continue
-
-    return None
 
 
 class SignSegmenter:
@@ -74,12 +120,8 @@ class SignSegmenter:
     Uses a transformer-based model trained on sign language corpora
     to detect sign boundaries in continuous videos.
 
-    Configuration:
-        The segmenter requires access to the SignSegmentor repository for model code.
-        Configure the path via:
-        1. VLTK_SEGMENTOR_PATH environment variable
-        2. segmentor_path argument to constructor
-        3. Default locations: /vol/research/extol/SignSegmentor, ~/Projects/SignSegmentor
+    The model code is bundled in vltk.segmentation._signsegmentor,
+    so no external dependencies are required.
 
     Example:
         >>> segmenter = SignSegmenter()
@@ -92,7 +134,6 @@ class SignSegmenter:
         model_path: str | Path | None = None,
         config_path: str | Path | None = None,
         device: str = "cuda",
-        segmentor_path: str | Path | None = None,
     ):
         """
         Initialize segmenter.
@@ -101,12 +142,10 @@ class SignSegmenter:
             model_path: Path to model checkpoint
             config_path: Path to config file
             device: Device to run on ('cuda' or 'cpu')
-            segmentor_path: Path to SignSegmentor repository (overrides env var)
         """
         self.device = device
         self.model = None
         self.config = None
-        self.segmentor_path = _find_segmentor_path(segmentor_path)
 
         if model_path is not None:
             self.load_model(model_path, config_path)
@@ -124,13 +163,12 @@ class SignSegmenter:
             config_path: Optional path to config YAML
 
         Raises:
-            RuntimeError: If SignSegmentor path not found or model fails to load
+            ExtractionError: If model fails to load
         """
         try:
-            import torch
             import yaml
         except ImportError:
-            raise ImportError("torch and pyyaml required: pip install torch pyyaml")
+            raise ImportError("pyyaml required: pip install pyyaml")
 
         model_path = Path(model_path)
 
@@ -138,56 +176,36 @@ class SignSegmenter:
         if config_path is not None:
             with open(config_path) as f:
                 self.config = yaml.safe_load(f)
+        else:
+            # Use defaults
+            self.config = {
+                "model": {
+                    "hidden_size": 512,
+                    "ff_size": 1024,
+                    "num_heads": 4,
+                    "num_layers": 4,
+                    "dropout": 0.2,
+                },
+                "data": {
+                    "window_size": 50,
+                    "stride": 50,
+                    "subsample_pose": 2,
+                },
+            }
 
-        # Import model class (from SignSegmentor)
-        # This requires the SignSegmentor code to be available
+        # Import inference model from bundled SignSegmentor code
         try:
-            import sys
+            from vltk.segmentation._signsegmentor.inference import SignSegmentorInference
 
-            # Use configured path or try to find it
-            if self.segmentor_path is None:
-                self.segmentor_path = _find_segmentor_path()
-
-            if self.segmentor_path is None:
-                raise RuntimeError(
-                    "SignSegmentor not found. Set VLTK_SEGMENTOR_PATH environment variable "
-                    "or pass segmentor_path to SignSegmenter constructor. "
-                    "Expected to find a 'models' directory inside the SignSegmentor path."
-                )
-
-            if str(self.segmentor_path) not in sys.path:
-                sys.path.insert(0, str(self.segmentor_path))
-
-            from models import Transformer_Encoder
-
-            # Load checkpoint
-            checkpoint = torch.load(model_path, map_location=self.device)
-
-            # Extract model config from checkpoint or use defaults
-            if self.config is None:
-                self.config = {
-                    "model": {
-                        "hidden_size": 512,
-                        "ff_size": 1024,
-                        "num_heads": 4,
-                        "num_layers": 4,
-                        "dropout": 0.2,
-                    },
-                    "data": {
-                        "window_size": 50,
-                        "stride": 50,
-                        "subsample_pose": 2,
-                    },
-                }
-
-            # Initialize model
-            self.model = Transformer_Encoder(self.config)
-            self.model.load_state_dict(checkpoint["state_dict"], strict=False)
-            self.model.to(self.device)
-            self.model.eval()
+            # Load model using the inference class
+            self.model = SignSegmentorInference.from_checkpoint(
+                str(model_path),
+                device=self.device,
+                config=self.config,
+            )
 
         except Exception as e:
-            raise RuntimeError(f"Failed to load model: {e}")
+            raise ExtractionError(f"Failed to load model: {e}")
 
     def segment(
         self,
@@ -209,7 +227,7 @@ class SignSegmenter:
             SegmentList with detected sign boundaries
         """
         if self.model is None:
-            raise RuntimeError("Model not loaded. Call load_model() first.")
+            raise ConfigurationError("Model not loaded. Call load_model() first.")
 
         import torch
 
@@ -219,12 +237,18 @@ class SignSegmenter:
         hamer_features = hamer_features[:min_len]
 
         # Convert to tensors
-        angles = torch.from_numpy(angle_features).float().to(self.device)
-        hamer = torch.from_numpy(hamer_features).float().to(self.device)
+        angles = torch.from_numpy(angle_features).float()
+        hamer = torch.from_numpy(hamer_features).float()
+
+        # Get config values
+        window_size = self.config.get("data", {}).get("window_size", 50)
+        subsample = self.config.get("data", {}).get("subsample_pose", 2)
 
         # Run inference
         with torch.no_grad():
-            predictions = self.model.inference_hamer(angles, hamer)
+            predictions = self.model.inference_hamer(
+                angles, hamer, window_size=window_size, subsample=subsample
+            )
 
         # Convert predictions to numpy
         pred_array = predictions.cpu().numpy()
@@ -252,12 +276,12 @@ class SignSegmenter:
             SegmentList with detected sign boundaries
         """
         import lzma
-        import pickle
 
         import torch
 
         # Load angle features
-        angle_data = torch.load(angle_path)
+        # SECURITY: Use weights_only=True to prevent arbitrary code execution
+        angle_data = torch.load(angle_path, weights_only=True)
         if isinstance(angle_data, dict):
             # Concatenate body, right, and left angles
             angles = np.concatenate(
@@ -272,8 +296,10 @@ class SignSegmenter:
             angles = angle_data.numpy() if hasattr(angle_data, "numpy") else angle_data
 
         # Load HaMeR features
+        # SECURITY: Use RestrictedUnpickler to only allow safe types (numpy arrays, dicts)
+        # This prevents arbitrary code execution from malicious pickle files
         with lzma.open(hamer_path, "rb") as f:
-            hamer_data = pickle.load(f)
+            hamer_data = _safe_pickle_load(f)
         hamer = hamer_data.get("features", hamer_data)
 
         return self.segment(angles, hamer, fps, min_segment_duration)
@@ -286,7 +312,7 @@ class SignSegmenter:
     ) -> SegmentList:
         """Convert frame-wise predictions to segment list."""
         segments = []
-        subsample = self.config.get("data", {}).get("subsample_pose", 2)
+        subsample = self.config.get("data", {}).get("subsample_pose", 2) if self.config else 2
 
         # Upsample predictions if subsampled
         if subsample > 1:
@@ -294,6 +320,10 @@ class SignSegmenter:
 
         # Find contiguous active regions (class 1 or 2)
         active_mask = (predictions == IN_SIGN_TOKEN) | (predictions == BEGIN_TOKEN)
+
+        # Handle empty predictions
+        if len(active_mask) == 0:
+            return SegmentList([])
 
         # Find boundaries
         changes = np.diff(active_mask.astype(int))
@@ -334,7 +364,6 @@ def segment_video(
     fps: float = 25.0,
     min_segment_duration: float = 0.1,
     device: str = "cuda",
-    segmentor_path: str | Path | None = None,
 ) -> SegmentList:
     """
     Convenience function to segment a video.
@@ -347,7 +376,6 @@ def segment_video(
         fps: Video frame rate
         min_segment_duration: Minimum segment duration
         device: Device to run on
-        segmentor_path: Path to SignSegmentor repository (overrides env var)
 
     Returns:
         SegmentList with detected sign boundaries
@@ -363,9 +391,6 @@ def segment_video(
         ... )
         >>> segments.to_elan("output.eaf", video_path="video.mp4")
     """
-    # Find segmentor path first
-    resolved_segmentor_path = _find_segmentor_path(segmentor_path)
-
     # Default model path - first try bundled weights, then search
     if model_path is None:
         # Try bundled weights first
@@ -379,34 +404,30 @@ def segment_video(
             pass
 
     if model_path is None:
-        checkpoint_paths_to_check = []
+        checkpoint_paths_to_check = [
+            Path.home() / "Projects" / "SignSegmentor" / "checkpoints",
+            Path.home() / ".vltk" / "weights" / "segmentor",
+        ]
 
-        # Check configured segmentor path
-        if resolved_segmentor_path is not None:
-            checkpoint_paths_to_check.append(resolved_segmentor_path / "checkpoints")
-
-        # Check common checkpoint locations
-        checkpoint_paths_to_check.extend(
-            [
-                Path("/vol/research/extol/SignSegmentor/checkpoints"),
-                Path.home() / "Projects" / "SignSegmentor" / "checkpoints",
-            ]
-        )
-
+        # Check common checkpoint locations (skip ones we can't access)
         for checkpoint_dir in checkpoint_paths_to_check:
-            if checkpoint_dir.exists():
-                ckpt_files = list(checkpoint_dir.glob("**/*.ckpt"))
-                if ckpt_files:
-                    model_path = ckpt_files[0]
-                    break
+            try:
+                if checkpoint_dir.exists():
+                    ckpt_files = list(checkpoint_dir.glob("**/*.ckpt"))
+                    if ckpt_files:
+                        model_path = ckpt_files[0]
+                        break
+            except (PermissionError, OSError):
+                # Skip paths we can't access
+                continue
 
         if model_path is None:
-            raise FileNotFoundError(
-                "No model checkpoint found. Please specify model_path or set "
-                "VLTK_SEGMENTOR_PATH to point to SignSegmentor repository."
+            raise VLTKFileNotFoundError(
+                "No model checkpoint found. Please specify model_path or download "
+                "weights to ~/.vltk/weights/segmentor/"
             )
 
-    segmenter = SignSegmenter(device=device, segmentor_path=resolved_segmentor_path)
+    segmenter = SignSegmenter(device=device)
     segmenter.load_model(model_path, config_path)
 
     return segmenter.segment_from_files(
@@ -420,7 +441,6 @@ def segment_video(
 def postprocess_segments(
     segments: SegmentList,
     merge_threshold: float = 0.1,
-    min_gap: float = 0.05,
 ) -> SegmentList:
     """
     Post-process segments by merging close segments and filtering.
@@ -428,7 +448,6 @@ def postprocess_segments(
     Args:
         segments: Input segments
         merge_threshold: Maximum gap to merge segments
-        min_gap: Minimum gap to keep between segments
 
     Returns:
         Processed SegmentList
@@ -436,9 +455,12 @@ def postprocess_segments(
     if len(segments) == 0:
         return segments
 
-    sorted_segs = segments.sorted()
-    merged = []
-    current = sorted_segs[0]
+    sorted_segs = list(segments.sorted())  # Convert to list for clear typing
+    if not sorted_segs:
+        return SegmentList([])
+
+    merged: list[Segment] = []
+    current: Segment = sorted_segs[0]
 
     for seg in sorted_segs[1:]:
         gap = seg.start - current.end

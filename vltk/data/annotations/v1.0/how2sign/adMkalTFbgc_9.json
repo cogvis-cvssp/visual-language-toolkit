@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "adMkalTFbgc_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/adMkalTFbgc-8-rgb_front.mp4",
+  "duration_sec": 67.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.48,
+      "end": 67.58,
+      "label": "As I move the ball to the wing, then he's going to go and try to post up, because that's the passing angle we want to get it to our post player.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As I move the ball to the wing, then he's going to go and try to post up, because that's the passing angle we want to get it to our post player.",
+  "metadata": {
+    "video_id": "adMkalTFbgc",
+    "sentence_id": "adMkalTFbgc_9",
+    "video_name": "adMkalTFbgc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.534396+00:00Z"
+  }
+}

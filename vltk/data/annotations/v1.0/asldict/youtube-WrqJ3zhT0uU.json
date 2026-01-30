@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WrqJ3zhT0uU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WrqJ3zhT0uU.mp4",
+  "glosses": [
+    "shoot"
+  ],
+  "metadata": {
+    "word": "shoot",
+    "entry_word": "darn it",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WrqJ3zhT0uU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shoot"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.744320+00:00Z"
+  }
+}

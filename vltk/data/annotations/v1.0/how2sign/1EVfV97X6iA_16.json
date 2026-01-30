@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1EVfV97X6iA_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1EVfV97X6iA-5-rgb_front.mp4",
+  "duration_sec": 161.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 159.16,
+      "end": 161.88,
+      "label": "Try not to push them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Try not to push them.",
+  "metadata": {
+    "video_id": "1EVfV97X6iA",
+    "sentence_id": "1EVfV97X6iA_16",
+    "video_name": "1EVfV97X6iA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.781135+00:00Z"
+  }
+}

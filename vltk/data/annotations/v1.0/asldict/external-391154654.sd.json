@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391154654.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391154654.sd.mp4?s=bda869cea9d98994d28d1167c75903b34a148755&profile_id=164",
+  "glosses": [
+    "similar"
+  ],
+  "metadata": {
+    "word": "similar",
+    "entry_word": "alike",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391154654.sd.mp4?s=bda869cea9d98994d28d1167c75903b34a148755&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/similar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.867370+00:00Z"
+  }
+}

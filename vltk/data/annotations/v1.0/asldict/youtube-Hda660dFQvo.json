@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Hda660dFQvo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Hda660dFQvo.mp4",
+  "glosses": [
+    "pointer"
+  ],
+  "metadata": {
+    "word": "pointer",
+    "entry_word": "arrow",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Hda660dFQvo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pointer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.610090+00:00Z"
+  }
+}

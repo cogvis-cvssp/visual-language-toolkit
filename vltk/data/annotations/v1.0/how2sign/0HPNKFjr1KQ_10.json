@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0HPNKFjr1KQ_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0HPNKFjr1KQ-5-rgb_front.mp4",
+  "duration_sec": 103.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 92.46,
+      "end": 103.02,
+      "label": "So, ready golf is really a serious part of good golf etiquette, it means, and it's good for your game, because you're getting a rhythm, and you're not waiting all the time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, ready golf is really a serious part of good golf etiquette, it means, and it's good for your game, because you're getting a rhythm, and you're not waiting all the time.",
+  "metadata": {
+    "video_id": "0HPNKFjr1KQ",
+    "sentence_id": "0HPNKFjr1KQ_10",
+    "video_name": "0HPNKFjr1KQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.931572+00:00Z"
+  }
+}

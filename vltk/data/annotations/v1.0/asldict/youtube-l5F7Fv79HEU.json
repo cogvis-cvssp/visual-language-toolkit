@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-l5F7Fv79HEU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/l5F7Fv79HEU.mp4",
+  "glosses": [
+    "leaf book"
+  ],
+  "metadata": {
+    "word": "leaf book",
+    "entry_word": "codex",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/l5F7Fv79HEU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/leaf-book"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.570206+00:00Z"
+  }
+}

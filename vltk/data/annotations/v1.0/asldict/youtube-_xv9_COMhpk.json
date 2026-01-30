@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_xv9_COMhpk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_xv9_COMhpk.mp4",
+  "glosses": [
+    "cuff links"
+  ],
+  "metadata": {
+    "word": "cuff links",
+    "entry_word": "cufflink",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_xv9_COMhpk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cuff-links"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.654505+00:00Z"
+  }
+}

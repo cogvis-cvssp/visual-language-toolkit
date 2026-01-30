@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-aJ57sJwQTZk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aJ57sJwQTZk.mp4",
+  "glosses": [
+    "split end"
+  ],
+  "metadata": {
+    "word": "split end",
+    "entry_word": "split end",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/aJ57sJwQTZk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/split-end"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.380053+00:00Z"
+  }
+}

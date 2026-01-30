@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eKWP0Bql7g4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eKWP0Bql7g4-8-rgb_front.mp4",
+  "duration_sec": 20.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.51,
+      "end": 20.33,
+      "label": "Because this descent coming up I've ridden before and I know it's pretty short, and I start going uphill after it, I probably am only going to change gears in the rear.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Because this descent coming up I've ridden before and I know it's pretty short, and I start going uphill after it, I probably am only going to change gears in the rear.",
+  "metadata": {
+    "video_id": "eKWP0Bql7g4",
+    "sentence_id": "eKWP0Bql7g4_1",
+    "video_name": "eKWP0Bql7g4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.425978+00:00Z"
+  }
+}

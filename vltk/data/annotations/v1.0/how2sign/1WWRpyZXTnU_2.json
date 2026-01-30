@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1WWRpyZXTnU_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1WWRpyZXTnU-5-rgb_front.mp4",
+  "duration_sec": 35.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.23,
+      "end": 35.06,
+      "label": "So I'm just going to use my ring finger and I'm just going to start to kind of dab this, right on her lip and you can see it automatically gives color, but because it's a stain, it's going to stay all day.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So I'm just going to use my ring finger and I'm just going to start to kind of dab this, right on her lip and you can see it automatically gives color, but because it's a stain, it's going to stay all day.",
+  "metadata": {
+    "video_id": "1WWRpyZXTnU",
+    "sentence_id": "1WWRpyZXTnU_2",
+    "video_name": "1WWRpyZXTnU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.274951+00:00Z"
+  }
+}

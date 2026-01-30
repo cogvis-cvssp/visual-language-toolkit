@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RvKGOP326ew",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RvKGOP326ew.mp4",
+  "glosses": [
+    "luridness"
+  ],
+  "metadata": {
+    "word": "luridness",
+    "entry_word": "ghastliness",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RvKGOP326ew.mp4",
+    "word_page_link": "https://www.signasl.org/sign/luridness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.027277+00:00Z"
+  }
+}

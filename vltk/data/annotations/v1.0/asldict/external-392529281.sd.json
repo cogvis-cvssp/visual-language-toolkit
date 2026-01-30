@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392529281.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392529281.sd.mp4?s=71d615f44889c77e85a95351e629a21da2cbf0d4&profile_id=164",
+  "glosses": [
+    "transformer"
+  ],
+  "metadata": {
+    "word": "transformer",
+    "entry_word": "Transformer",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392529281.sd.mp4?s=71d615f44889c77e85a95351e629a21da2cbf0d4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/transformer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.871051+00:00Z"
+  }
+}

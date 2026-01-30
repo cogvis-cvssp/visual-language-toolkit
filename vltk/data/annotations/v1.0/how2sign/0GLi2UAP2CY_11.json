@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0GLi2UAP2CY_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0GLi2UAP2CY-8-rgb_front.mp4",
+  "duration_sec": 111.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.88,
+      "end": 111.86,
+      "label": "You can switch out a car and buy a new car every four years, I think the average is, and this is the one body I get for this experience, this life, this is it and so why we don't take more time in choosing what we want to put in it, it surprises me.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can switch out a car and buy a new car every four years, I think the average is, and this is the one body I get for this experience, this life, this is it and so why we don't take more time in choosing what we want to put in it, it surprises me.",
+  "metadata": {
+    "video_id": "0GLi2UAP2CY",
+    "sentence_id": "0GLi2UAP2CY_11",
+    "video_name": "0GLi2UAP2CY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.902987+00:00Z"
+  }
+}

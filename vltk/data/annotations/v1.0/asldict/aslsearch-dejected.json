@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-dejected",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dejected.mp4",
+  "glosses": [
+    "dejected"
+  ],
+  "metadata": {
+    "word": "dejected",
+    "entry_word": "dejected",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/dejected.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dejected"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.109386+00:00Z"
+  }
+}

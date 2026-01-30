@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-dK6mH2v-64_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-dK6mH2v-64-5-rgb_front.mp4",
+  "duration_sec": 80.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.47,
+      "end": 80.62,
+      "label": "That being said, the more you can draw your heel down to the floor and sink forward, the more you're going to be gaining flexibility in the ankle and that's going to help your martial arts training, especially when we're doing kicks and using darthaflexion and Plantar flexion for thrusting forward",
+      "tier": "translation"
+    }
+  ],
+  "text": "That being said, the more you can draw your heel down to the floor and sink forward, the more you're going to be gaining flexibility in the ankle and that's going to help your martial arts training, especially when we're doing kicks and using darthaflexion and Plantar flexion for thrusting forward",
+  "metadata": {
+    "video_id": "-dK6mH2v-64",
+    "sentence_id": "-dK6mH2v-64_4",
+    "video_name": "-dK6mH2v-64-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.370666+00:00Z"
+  }
+}

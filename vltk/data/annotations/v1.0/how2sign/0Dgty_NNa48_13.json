@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Dgty_NNa48_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Dgty_NNa48-5-rgb_front.mp4",
+  "duration_sec": 113.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 107.79,
+      "end": 113.16,
+      "label": "And sometimes it takes a little while to find that major conflict.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And sometimes it takes a little while to find that major conflict.",
+  "metadata": {
+    "video_id": "0Dgty_NNa48",
+    "sentence_id": "0Dgty_NNa48_13",
+    "video_name": "0Dgty_NNa48-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.830934+00:00Z"
+  }
+}

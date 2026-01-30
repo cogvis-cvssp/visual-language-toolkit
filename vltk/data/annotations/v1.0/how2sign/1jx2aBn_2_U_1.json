@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1jx2aBn_2_U_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1jx2aBn_2_U-8-rgb_front.mp4",
+  "duration_sec": 4.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.45,
+      "end": 4.96,
+      "label": "Welcome back.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Welcome back.",
+  "metadata": {
+    "video_id": "1jx2aBn_2_U",
+    "sentence_id": "1jx2aBn_2_U_1",
+    "video_name": "1jx2aBn_2_U-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.743972+00:00Z"
+  }
+}

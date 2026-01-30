@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BmQrSbUs5e0_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BmQrSbUs5e0-5-rgb_front.mp4",
+  "duration_sec": 48.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.7,
+      "end": 48.3,
+      "label": "If you look down here at the table, you can see that I have a rope here, my blue line comes in, I've already made a loop in it here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you look down here at the table, you can see that I have a rope here, my blue line comes in, I've already made a loop in it here.",
+  "metadata": {
+    "video_id": "BmQrSbUs5e0",
+    "sentence_id": "BmQrSbUs5e0_5",
+    "video_name": "BmQrSbUs5e0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.357504+00:00Z"
+  }
+}

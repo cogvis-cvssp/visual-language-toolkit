@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Fs8a5vglXc_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Fs8a5vglXc-8-rgb_front.mp4",
+  "duration_sec": 22.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.2,
+      "end": 22.37,
+      "label": "So first thing you want to do is lift up the leg, and you do want it long, you want a knee to be not locked, but engaged.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So first thing you want to do is lift up the leg, and you do want it long, you want a knee to be not locked, but engaged.",
+  "metadata": {
+    "video_id": "0Fs8a5vglXc",
+    "sentence_id": "0Fs8a5vglXc_2",
+    "video_name": "0Fs8a5vglXc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.890249+00:00Z"
+  }
+}

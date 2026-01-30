@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-k1Fe4I6_x9o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/k1Fe4I6_x9o.mp4",
+  "glosses": [
+    "citizenship"
+  ],
+  "metadata": {
+    "word": "citizenship",
+    "entry_word": "citizenship",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/k1Fe4I6_x9o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/citizenship"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.606623+00:00Z"
+  }
+}

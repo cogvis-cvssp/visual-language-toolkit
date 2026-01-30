@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-how-was-your-weekend",
+  "dataset": "asldict",
+  "video_relative_path": "videos/how-was-your-weekend.mp4",
+  "glosses": [
+    "how was your weekend"
+  ],
+  "metadata": {
+    "word": "how was your weekend",
+    "entry_word": "how was your weekend",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/how-was-your-weekend.mp4",
+    "word_page_link": "https://www.signasl.org/sign/how-was-your-weekend"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.295228+00:00Z"
+  }
+}

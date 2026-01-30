@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-n0m2RpoWGXc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/n0m2RpoWGXc.mp4",
+  "glosses": [
+    "esoteric"
+  ],
+  "metadata": {
+    "word": "esoteric",
+    "entry_word": "esoteric",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/n0m2RpoWGXc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/esoteric"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.470337+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "09GN-XezUJg_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/09GN-XezUJg-8-rgb_front.mp4",
+  "duration_sec": 11.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.08,
+      "end": 11.76,
+      "label": "There's the benefit to the student getting to learn things, and then there's the benefit to the tutor getting to make a living.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's the benefit to the student getting to learn things, and then there's the benefit to the tutor getting to make a living.",
+  "metadata": {
+    "video_id": "09GN-XezUJg",
+    "sentence_id": "09GN-XezUJg_2",
+    "video_name": "09GN-XezUJg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.751012+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1SwTfvvyM_Y_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1SwTfvvyM_Y-5-rgb_front.mp4",
+  "duration_sec": 91.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.21,
+      "end": 91.05,
+      "label": "A lot of times when I rip my strips this is exactly how I cut them, I'll cut one, I'll cut it in half and I'll keep that piece for lining, and then I'll rip the other pieces for patch working together, or for straps for my purses, or for a bias string to go through a skirt.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A lot of times when I rip my strips this is exactly how I cut them, I'll cut one, I'll cut it in half and I'll keep that piece for lining, and then I'll rip the other pieces for patch working together, or for straps for my purses, or for a bias string to go through a skirt.",
+  "metadata": {
+    "video_id": "1SwTfvvyM_Y",
+    "sentence_id": "1SwTfvvyM_Y_8",
+    "video_name": "1SwTfvvyM_Y-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.126328+00:00Z"
+  }
+}

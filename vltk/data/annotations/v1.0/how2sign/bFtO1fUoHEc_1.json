@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bFtO1fUoHEc_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bFtO1fUoHEc-5-rgb_front.mp4",
+  "duration_sec": 11.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.53,
+      "end": 11.62,
+      "label": "And I'm here to talk to you about having a very successful job interview.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And I'm here to talk to you about having a very successful job interview.",
+  "metadata": {
+    "video_id": "bFtO1fUoHEc",
+    "sentence_id": "bFtO1fUoHEc_1",
+    "video_name": "bFtO1fUoHEc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.686730+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ae4z8KpaRPw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ae4z8KpaRPw.mp4",
+  "glosses": [
+    "mope around"
+  ],
+  "metadata": {
+    "word": "mope around",
+    "entry_word": "mope",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ae4z8KpaRPw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mope-around"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.727193+00:00Z"
+  }
+}

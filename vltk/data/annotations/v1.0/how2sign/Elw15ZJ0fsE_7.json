@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Elw15ZJ0fsE_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Elw15ZJ0fsE-8-rgb_front.mp4",
+  "duration_sec": 52.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.88,
+      "end": 52.57,
+      "label": "They can still go into this grass, so if you're really worried, and you want to help out the environment, the easiest way to do it is make your own grass.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They can still go into this grass, so if you're really worried, and you want to help out the environment, the easiest way to do it is make your own grass.",
+  "metadata": {
+    "video_id": "Elw15ZJ0fsE",
+    "sentence_id": "Elw15ZJ0fsE_7",
+    "video_name": "Elw15ZJ0fsE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.122780+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1k093vlWd9g_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1k093vlWd9g-8-rgb_front.mp4",
+  "duration_sec": 37.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.71,
+      "end": 37.2,
+      "label": "Anything that's visually appealing to you and visually stimulating that you can cut up, you're going to need to have that compiled in front of you, and then you start looking through those things.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Anything that's visually appealing to you and visually stimulating that you can cut up, you're going to need to have that compiled in front of you, and then you start looking through those things.",
+  "metadata": {
+    "video_id": "1k093vlWd9g",
+    "sentence_id": "1k093vlWd9g_3",
+    "video_name": "1k093vlWd9g-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.757142+00:00Z"
+  }
+}

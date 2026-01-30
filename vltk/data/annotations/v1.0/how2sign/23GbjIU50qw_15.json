@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23GbjIU50qw_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23GbjIU50qw-8-rgb_front.mp4",
+  "duration_sec": 65.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 63.07,
+      "end": 65.15,
+      "label": "I need two cups of corn meal.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I need two cups of corn meal.",
+  "metadata": {
+    "video_id": "23GbjIU50qw",
+    "sentence_id": "23GbjIU50qw_15",
+    "video_name": "23GbjIU50qw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.217106+00:00Z"
+  }
+}

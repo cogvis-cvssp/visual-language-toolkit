@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-md9BSDROAKE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/md9BSDROAKE.mp4",
+  "glosses": [
+    "comprehensive"
+  ],
+  "metadata": {
+    "word": "comprehensive",
+    "entry_word": "comprehensive",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/md9BSDROAKE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/comprehensive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.020659+00:00Z"
+  }
+}

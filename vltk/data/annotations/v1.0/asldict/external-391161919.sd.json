@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391161919.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391161919.sd.mp4?s=4ac0a442761dab4e36c7b79c04f4f656cc9d0b5b&profile_id=164",
+  "glosses": [
+    "American"
+  ],
+  "metadata": {
+    "word": "American",
+    "entry_word": "American",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391161919.sd.mp4?s=4ac0a442761dab4e36c7b79c04f4f656cc9d0b5b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/american"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.685374+00:00Z"
+  }
+}

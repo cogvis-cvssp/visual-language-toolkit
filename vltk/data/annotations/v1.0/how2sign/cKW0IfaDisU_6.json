@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cKW0IfaDisU_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cKW0IfaDisU-3-rgb_front.mp4",
+  "duration_sec": 52.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.3,
+      "end": 52.42,
+      "label": "If you have a nice large table to use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you have a nice large table to use.",
+  "metadata": {
+    "video_id": "cKW0IfaDisU",
+    "sentence_id": "cKW0IfaDisU_6",
+    "video_name": "cKW0IfaDisU-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.990961+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lfDvv9jHzwI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lfDvv9jHzwI.mp4",
+  "glosses": [
+    "lament"
+  ],
+  "metadata": {
+    "word": "lament",
+    "entry_word": "lament",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lfDvv9jHzwI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lament"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.440273+00:00Z"
+  }
+}

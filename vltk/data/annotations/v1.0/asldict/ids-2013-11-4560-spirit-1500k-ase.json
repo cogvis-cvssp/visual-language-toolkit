@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ids-2013-11-4560-spirit-1500k-ase",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2013-11-4560-spirit-1500k-ase.mp4",
+  "glosses": [
+    "spirit"
+  ],
+  "metadata": {
+    "word": "spirit",
+    "entry_word": "Spirit",
+    "entry_source": "Latter Day Saints",
+    "video_link": "https://media.signbsl.com/videos/asl/ids/mp4/2013-11-4560-spirit-1500k-ase.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spirit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.365534+00:00Z"
+  }
+}

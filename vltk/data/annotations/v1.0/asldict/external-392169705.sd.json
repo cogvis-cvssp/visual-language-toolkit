@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392169705.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392169705.sd.mp4?s=d9a92a534d45892b07ada7159a3cbf6a32da5303&profile_id=164",
+  "glosses": [
+    "rumour"
+  ],
+  "metadata": {
+    "word": "rumour",
+    "entry_word": "Hearsay",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392169705.sd.mp4?s=d9a92a534d45892b07ada7159a3cbf6a32da5303&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/rumour"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.160464+00:00Z"
+  }
+}

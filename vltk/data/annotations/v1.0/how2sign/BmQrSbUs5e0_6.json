@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BmQrSbUs5e0_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BmQrSbUs5e0-5-rgb_front.mp4",
+  "duration_sec": 54.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.3,
+      "end": 54.6,
+      "label": "I'm just going to pull these two ropes together to make this loop a little more pizzazz.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm just going to pull these two ropes together to make this loop a little more pizzazz.",
+  "metadata": {
+    "video_id": "BmQrSbUs5e0",
+    "sentence_id": "BmQrSbUs5e0_6",
+    "video_name": "BmQrSbUs5e0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.357689+00:00Z"
+  }
+}

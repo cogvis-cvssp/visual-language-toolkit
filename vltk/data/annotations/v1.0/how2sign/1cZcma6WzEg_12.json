@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1cZcma6WzEg_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1cZcma6WzEg-8-rgb_front.mp4",
+  "duration_sec": 51.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.38,
+      "end": 51.33,
+      "label": "Then we also continue to follow that guide and take the next piece over a little bit and into that way, and then see, but it's even.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then we also continue to follow that guide and take the next piece over a little bit and into that way, and then see, but it's even.",
+  "metadata": {
+    "video_id": "1cZcma6WzEg",
+    "sentence_id": "1cZcma6WzEg_12",
+    "video_name": "1cZcma6WzEg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.498753+00:00Z"
+  }
+}

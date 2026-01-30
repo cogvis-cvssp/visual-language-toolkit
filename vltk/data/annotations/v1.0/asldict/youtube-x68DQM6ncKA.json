@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-x68DQM6ncKA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/x68DQM6ncKA.mp4",
+  "glosses": [
+    "zebra"
+  ],
+  "metadata": {
+    "word": "zebra",
+    "entry_word": "zebra",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/x68DQM6ncKA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/zebra"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.435762+00:00Z"
+  }
+}

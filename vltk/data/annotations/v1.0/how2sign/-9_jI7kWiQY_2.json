@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-9_jI7kWiQY_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-9_jI7kWiQY-8-rgb_front.mp4",
+  "duration_sec": 39.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.44,
+      "end": 39.31,
+      "label": "Anywhere from about 80 to 100 is appropriate for most glazes, a 50 might not be fine enough, and you don't want to go too much thinner than a 100, because some of your materials might not be small enough to go through.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Anywhere from about 80 to 100 is appropriate for most glazes, a 50 might not be fine enough, and you don't want to go too much thinner than a 100, because some of your materials might not be small enough to go through.",
+  "metadata": {
+    "video_id": "-9_jI7kWiQY",
+    "sentence_id": "-9_jI7kWiQY_2",
+    "video_name": "-9_jI7kWiQY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.163425+00:00Z"
+  }
+}

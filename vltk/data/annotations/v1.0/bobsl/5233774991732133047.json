@@ -1,0 +1,4403 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5233774991732133047",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5233774991732133047.mp4",
+  "duration_sec": 3553.594,
+  "segments": [
+    {
+      "start": 1.44,
+      "end": 9.073,
+      "label": "It's August, 117 AD, and the Roman Empire, the mightiest political entity on the planet, is in crisis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 9.073,
+      "end": 11.91,
+      "label": "The Emperor Trajan is now seriously ill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 11.91,
+      "end": 15.502,
+      "label": "He's travelling back along the Mediterranean coast towards Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 15.502,
+      "end": 18.742,
+      "label": "Everywhere, his empire is aflame.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 20.259,
+      "end": 23.816,
+      "label": "His empire, stretching from England and Wales through Western Europe,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 23.816,
+      "end": 26.813,
+      "label": "the Balkans, the Middle East and across North Africa",
+      "tier": "subtitle"
+    },
+    {
+      "start": 26.813,
+      "end": 29.249,
+      "label": "is being torn apart by revolt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 29.249,
+      "end": 33.324,
+      "label": "The Britons, the Moors of North Africa, the Jews of Cyprus, Egypt",
+      "tier": "subtitle"
+    },
+    {
+      "start": 33.324,
+      "end": 37.52,
+      "label": "and Libya have all risen up and are slaughtering under-strength legions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 37.52,
+      "end": 42.199,
+      "label": "There's trouble on the Danube frontier and a disastrous military campaign in Mesopotamia,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.199,
+      "end": 47.911,
+      "label": "modern day Iraq, and Iran has left overstretched legions at risk of annihilation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 47.911,
+      "end": 53.623,
+      "label": "On August 11th, 117 AD, the Roman commander of the Eastern Legions in Syria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 53.623,
+      "end": 56.62,
+      "label": "hears that the Emperor Trajan has died.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 56.62,
+      "end": 61.735,
+      "label": "He seized the initiative, immediately declaring himself Emperor, and withdrawing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 61.735,
+      "end": 66.492,
+      "label": "battered legions from the disastrous military campaign in Mesopotamia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 66.492,
+      "end": 72.283,
+      "label": "This is the first decisive action of one of the greatest Roman Emperors of all time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 72.283,
+      "end": 75.643,
+      "label": "A man whose name ricochets down through the centuries,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 75.643,
+      "end": 80.236,
+      "label": "as resonant in Britain as in the deserts of Libya and Palestine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 80.236,
+      "end": 83.234,
+      "label": "Publius Aelius Hadrianus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 83.234,
+      "end": 84.711,
+      "label": "Hadrian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 97.177,
+      "end": 100.492,
+      "label": "Hadrian. Not only was he one of the greatest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 100.492,
+      "end": 103.051,
+      "label": "of the Roman emperors, but I've always found him",
+      "tier": "subtitle"
+    },
+    {
+      "start": 103.051,
+      "end": 105.93,
+      "label": "one of the most enigmatic, fascinating characters",
+      "tier": "subtitle"
+    },
+    {
+      "start": 105.93,
+      "end": 107.887,
+      "label": "in the whole of ancient history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 107.887,
+      "end": 111.241,
+      "label": "Now, at the British Museum in London, there's a new exhibition",
+      "tier": "subtitle"
+    },
+    {
+      "start": 111.241,
+      "end": 116.078,
+      "label": "which sheds light on some of the key moments of this man's remarkable life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 117.676,
+      "end": 122.471,
+      "label": "Artefacts from all over the northern hemisphere have been brought together, many of them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 122.471,
+      "end": 126.384,
+      "label": "for the first time ever, to show how Hadrian didn't just build a wall,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 126.384,
+      "end": 129.704,
+      "label": "he succeeded in consolidating an empire so vast",
+      "tier": "subtitle"
+    },
+    {
+      "start": 129.704,
+      "end": 133.897,
+      "label": "it covered a landmass of around 40 modern countries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.897,
+      "end": 141.335,
+      "label": "Together with superb sculpture, these objects also evoke Hadrian the man, the lover, the soldier,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 141.335,
+      "end": 148.083,
+      "label": "the architect, the visionary who ensured for Rome an age of unparalled peace and prosperity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.083,
+      "end": 152.24,
+      "label": "I'm going to try and get to the places where these remarkable objects came from.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.24,
+      "end": 155.362,
+      "label": "I want to learn about the empire that Hadrian knew,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 155.362,
+      "end": 159.868,
+      "label": "travelled around and dominated more than any other Roman emperor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 159.868,
+      "end": 163.188,
+      "label": "I want to see the architecture that he commissioned, the places",
+      "tier": "subtitle"
+    },
+    {
+      "start": 163.188,
+      "end": 165.545,
+      "label": "that inspired him. And above all,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.545,
+      "end": 168.382,
+      "label": "I want to get to know Hadrian as a man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 168.382,
+      "end": 170.979,
+      "label": "And my journey starts in Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 180.251,
+      "end": 184.644,
+      "label": "An underground pizzeria on the outskirts of Rome is hardly the most obvious place",
+      "tier": "subtitle"
+    },
+    {
+      "start": 184.644,
+      "end": 188.362,
+      "label": "to start a story about Hadrian, one of the most powerful emperors who ever lived.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 188.362,
+      "end": 194.316,
+      "label": "But, over here, there are some vital clues both about his origins and his rise to power.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.316,
+      "end": 199.187,
+      "label": "Because this building is actually hollowed out of a giant rubbish dump.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 204.263,
+      "end": 209.897,
+      "label": "This is Monte Testaccio, which roughly translates in English as \"crock mountain.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.897,
+      "end": 213.812,
+      "label": "At its highest point, it's about 50 metres above the ground,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.812,
+      "end": 218.288,
+      "label": "and it covers an area of around 26,000 square meters.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.288,
+      "end": 223.243,
+      "label": "And the extraordinary thing is, it's entirely made up of these.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.243,
+      "end": 225.083,
+      "label": "Broken bits of pot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 225.083,
+      "end": 227.64,
+      "label": "Millions and millions of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 230.556,
+      "end": 234.153,
+      "label": "It's estimated that stuck back together, these pieces of pottery represent",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.153,
+      "end": 239.065,
+      "label": "something like 24 million complete amphorae, or storage jugs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.065,
+      "end": 245.539,
+      "label": "Each of which transported just one commodity, a staple of Ancient Rome - olive oil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 247.856,
+      "end": 250.014,
+      "label": "80% of the capital's imported olive oil",
+      "tier": "subtitle"
+    },
+    {
+      "start": 250.014,
+      "end": 253.133,
+      "label": "came from the Roman province of Baetica in southern Spain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 253.133,
+      "end": 258.725,
+      "label": "Its olive oil barons were a wealthy new elite at court, and amongst them were Hadrian's own family.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.725,
+      "end": 264.438,
+      "label": "Hadrian himself was born in 76AD. He'd been orphaned young,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 264.438,
+      "end": 268.554,
+      "label": "but as luck would have it, his appointed guardian was a relative",
+      "tier": "subtitle"
+    },
+    {
+      "start": 268.554,
+      "end": 270.789,
+      "label": "and the future Emperor Trajan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.789,
+      "end": 275.786,
+      "label": "Trajan's Column in Rome immortalises in stone his vainglorious expansion",
+      "tier": "subtitle"
+    },
+    {
+      "start": 275.786,
+      "end": 280.461,
+      "label": "of the Empire across the Danube and into the land of the Dacians, modern-day Romania.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.461,
+      "end": 283.738,
+      "label": "It was during these campaigns that Hadrian earned his laurels",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.738,
+      "end": 287.615,
+      "label": "as a battle-hardened commander and leader of men.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 287.615,
+      "end": 291.329,
+      "label": "But on becoming Emperor himself, Hadrian did the unthinkable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 291.329,
+      "end": 294.489,
+      "label": "He completely reversed Trajan's policy of expansion,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 294.489,
+      "end": 296.847,
+      "label": "reinforced the old northern frontier",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.847,
+      "end": 303.0,
+      "label": "and gave back lands won with so much blood, pomp and glory for Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.0,
+      "end": 307.635,
+      "label": "To some this was heresy, to others it was treason.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 309.429,
+      "end": 313.304,
+      "label": "No accounts survive of how Hadrian was received when he arrived in Rome,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 313.304,
+      "end": 317.703,
+      "label": "11 months after becoming Emperor. But he hadn't got off to a good start.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 317.703,
+      "end": 322.376,
+      "label": "Many doubted his claim to have been nominated successor by the Emperor Trajan,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 322.376,
+      "end": 327.094,
+      "label": "and he was also suspected of complicity in the execution of four leading politicians,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 327.094,
+      "end": 330.888,
+      "label": "who'd opposed Hadrian becoming Emperor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 330.888,
+      "end": 335.644,
+      "label": "Then there was the business of giving up conquered lands and opposing future expansion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 335.644,
+      "end": 339.959,
+      "label": "That was not going to go down well with the Senate, nor the people of Rome, the plebs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.959,
+      "end": 344.754,
+      "label": "You see, conquest meant more than just totemic glory or a warm fuzzy sense of national pride.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 344.754,
+      "end": 348.227,
+      "label": "It meant cash and slaves flooding into this city.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 348.227,
+      "end": 354.861,
+      "label": "Take this for example, this is Trajan's Forum and it was paid for by the spoils of his war in Dacia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 354.861,
+      "end": 360.097,
+      "label": "What Hadrian needed to do was a bit of PR, and showing that he was a consummate politician, he made",
+      "tier": "subtitle"
+    },
+    {
+      "start": 360.097,
+      "end": 367.608,
+      "label": "a huge pile of 900 million sesterces of tax arrears here in the forum and set fire to the lot of it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 367.608,
+      "end": 370.207,
+      "label": "I bet that went down well(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.207,
+      "end": 372.966,
+      "label": "Then came some real crowd-pleasers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 372.966,
+      "end": 374.803,
+      "label": "He supplemented the grain ration.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.803,
+      "end": 378.317,
+      "label": "He personally handed out six gold pieces a head to the people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 378.317,
+      "end": 383.591,
+      "label": "And more important for posterity was his decision to follow the example set over a century earlier",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.591,
+      "end": 387.826,
+      "label": "by Augustus, his idol, the first Emperor of Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 387.826,
+      "end": 391.462,
+      "label": "Hadrian commanded the construction of fabulous temples",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.462,
+      "end": 395.74,
+      "label": "and public works, many of which survive to this day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 395.74,
+      "end": 401.379,
+      "label": "For the million or so Roman citizens, building meant employment and that meant income.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 401.379,
+      "end": 404.691,
+      "label": "He won the people over. He also became their style guru,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 404.691,
+      "end": 410.165,
+      "label": "as for the first time in centuries, a beard like Hadrian's became THE fashion statement.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 410.165,
+      "end": 412.602,
+      "label": "Hadrian was getting restless.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 412.602,
+      "end": 418.279,
+      "label": "He might have won over the people of Rome, but he hadn't yet fully consolidated the rest of his empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.833,
+      "end": 424.947,
+      "label": "To achieve this, Hadrian embarked on a vast imperial tour of all his provinces,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 424.947,
+      "end": 428.024,
+      "label": "from Europe to North Africa and the Middle East.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.024,
+      "end": 431.462,
+      "label": "First, he headed back to the frontiers of the upper Danube and the Rhine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 431.462,
+      "end": 435.058,
+      "label": "Here, he began a massive shake-up of his armed forces.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 435.058,
+      "end": 439.093,
+      "label": "A later biography tells us that, \"Eager for peace rather than war,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.093,
+      "end": 442.253,
+      "label": "\"Hadrian trained the troops as if war was imminent.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 443.81,
+      "end": 447.046,
+      "label": "Then he put the legions to work, building a continuous wall,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 447.046,
+      "end": 452.081,
+      "label": "550 km long, right along the Danube-Rhine frontier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.081,
+      "end": 456.195,
+      "label": "Hadrian had begun to physically define the outer edges of his empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 460.429,
+      "end": 462.746,
+      "label": "A Roman chronicler tells us what he did next.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.746,
+      "end": 466.662,
+      "label": "\"In royal fashion, he made for Britain, where he set many things right,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 466.662,
+      "end": 473.296,
+      "label": "\"and erected a wall along a length of 80 miles, which was to separate the Barbarians and the Romans.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 473.296,
+      "end": 477.931,
+      "label": "And this is it. The most magnificent surviving section of what we call Hadrian's Wall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.931,
+      "end": 482.527,
+      "label": "You can see it there along that cliff and then snaking up along the skyline there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 482.527,
+      "end": 486.603,
+      "label": "It used to stretch about 73 of our modern miles from where Newcastle now is,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 486.603,
+      "end": 489.842,
+      "label": "right the way across to the Solway Firth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 489.842,
+      "end": 494.632,
+      "label": "And the tantalising thing is we know that Hadrian had a huge interest in architecture and",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.632,
+      "end": 499.627,
+      "label": "engineering and there are little hints in the sources that suggest that he played an active role",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.627,
+      "end": 505.941,
+      "label": "in the design of this, the most impressive of all the Roman Empire's frontiers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 508.259,
+      "end": 513.496,
+      "label": "The entourage that accompanied Hadrian on this, his first great tour of the provinces as Emperor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 513.496,
+      "end": 516.813,
+      "label": "would also have been impressive. Senators, military advisers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.813,
+      "end": 518.329,
+      "label": "architects, engineers...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 518.329,
+      "end": 522.884,
+      "label": "and, to keep up appearances, the Empress Sabina, Hadrian's wife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.884,
+      "end": 527.559,
+      "label": "It was a marriage arranged by Trajan but it was a marriage made in hell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 527.559,
+      "end": 531.074,
+      "label": "Hadrian, in every sense, preferred the company of men.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 531.074,
+      "end": 534.43,
+      "label": "He tired of Sabina's \"ill temper and tantrums.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.43,
+      "end": 538.865,
+      "label": "As for Sabina, she was said to have taken steps not to become pregnant by Hadrian,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 538.865,
+      "end": 543.503,
+      "label": "apparently claiming that his offspring, \"would harm the human race.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 543.503,
+      "end": 545.303,
+      "label": "No love lost there then!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 546.378,
+      "end": 551.213,
+      "label": "Far more loyal to Hadrian were his men, the VI Victrix legion, who came to reinforce",
+      "tier": "subtitle"
+    },
+    {
+      "start": 551.213,
+      "end": 554.452,
+      "label": "the northern frontiers of Britannia where, \"The Britons,\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 554.452,
+      "end": 559.366,
+      "label": "a contemporary source said, \"could not be kept under Roman control.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 559.366,
+      "end": 564.642,
+      "label": "Now they could. The impact of this wall on the surrounding landscape",
+      "tier": "subtitle"
+    },
+    {
+      "start": 564.642,
+      "end": 568.273,
+      "label": "and the tribespeople either side must have been awesome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.273,
+      "end": 572.311,
+      "label": "Its scale's almost unimaginable, but its message was very simple -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 572.311,
+      "end": 575.547,
+      "label": "the land on this side of the wall was no longer British.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 575.547,
+      "end": 578.024,
+      "label": "It was part of the Roman Empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.024,
+      "end": 581.982,
+      "label": "This is the frontier. You could cross it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.982,
+      "end": 585.058,
+      "label": "but only if Rome says so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 585.058,
+      "end": 589.133,
+      "label": "Hadrian would never return to Britain to see the wall completed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 589.133,
+      "end": 592.053,
+      "label": "he didn't need to, problem was solved.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.053,
+      "end": 596.526,
+      "label": "The next stretch of firewall around his empire was firmly in place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 596.526,
+      "end": 601.321,
+      "label": "The wall was constantly modified and added to over the next six years but the first stage, the initial",
+      "tier": "subtitle"
+    },
+    {
+      "start": 601.321,
+      "end": 606.875,
+      "label": "physical barrier of Hadrian's wall, was probably completed in a very short time, not by slaves,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 606.875,
+      "end": 612.266,
+      "label": "but by 10,000 disciplined legionaries trained in operations like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 612.266,
+      "end": 618.022,
+      "label": "We've got plenty of examples of great speeches made by the commanders of the ancient world,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 618.022,
+      "end": 622.617,
+      "label": "but to be absolutely honest, lots of them are made up by historians and propagandists.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.617,
+      "end": 626.694,
+      "label": "The great thing about Hadrian is that we have some of his actual speeches preserved",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.694,
+      "end": 629.811,
+      "label": "because he had them carved in stone. And here's one of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 629.811,
+      "end": 632.728,
+      "label": "\"You have built a wall, a lengthy construction,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.728,
+      "end": 636.322,
+      "label": "\"in not much more time than is needed to build a turf rampart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 636.322,
+      "end": 640.276,
+      "label": "\"But the wall you built was of big, heavy stones of all shapes and sizes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 640.276,
+      "end": 644.994,
+      "label": "\"And to lift and carry these and put them in place, such that irregularities aren't noticeable,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 644.994,
+      "end": 647.31,
+      "label": "\"they have to be fitted together very carefully.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.31,
+      "end": 652.905,
+      "label": "These are the words of Hadrian, addressing his men after they've finished constructing a mighty wall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 652.905,
+      "end": 657.542,
+      "label": "But he's not talking to these troops up here, and he's not talking about this wall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.401,
+      "end": 680.755,
+      "label": "It's hard to imagine a landscape less like that surrounding Hadrian's Wall in the North of England.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 680.755,
+      "end": 685.029,
+      "label": "But, believe it or not, that speech that Hadrian was giving to his troops",
+      "tier": "subtitle"
+    },
+    {
+      "start": 685.029,
+      "end": 690.744,
+      "label": "that had just built the stone wall in record time was delivered here in North Africa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 697.817,
+      "end": 700.254,
+      "label": "I'm in modern day Tunisia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.254,
+      "end": 704.812,
+      "label": "The Mediterranean is about 100 km that way, and there to the south lies the Sahara desert.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.812,
+      "end": 708.248,
+      "label": "And this climb has been worth it because look, here it is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 708.248,
+      "end": 712.442,
+      "label": "the southern frontier of the Roman Empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 739.692,
+      "end": 743.85,
+      "label": "It looks exactly like Hadrian's Wall, which is obvious I suppose,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 743.85,
+      "end": 747.684,
+      "label": "cos they were built using the same techniques. But there's one key difference.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 747.684,
+      "end": 751.518,
+      "label": "Hadrian's Wall stretches across the island of Britain, whereas in North Africa,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 751.518,
+      "end": 757.432,
+      "label": "the Romans built many smaller sections of wall to protect fertile land there within the Empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.432,
+      "end": 764.265,
+      "label": "Along the rest of the frontier, deserts and mountains proved to be a good enough natural barrier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 765.864,
+      "end": 769.82,
+      "label": "It does seem as though Hadrian was literally ring-fencing his empire",
+      "tier": "subtitle"
+    },
+    {
+      "start": 769.82,
+      "end": 774.578,
+      "label": "with walls or stockades stretching from the Black Sea, along the Danube and Rhine,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 774.578,
+      "end": 780.291,
+      "label": "across the North of England then continuing at particularly strategic points right across North Africa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 782.008,
+      "end": 784.126,
+      "label": "It was more subtle than that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 784.126,
+      "end": 787.682,
+      "label": "Yes, these walls had a psychological and a military function, to...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.682,
+      "end": 790.436,
+      "label": "define as well as defend the edge of the Empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 790.436,
+      "end": 795.595,
+      "label": "But here in North Africa for example, they had a very specific job to do as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 795.595,
+      "end": 801.067,
+      "label": "The walls controlled the flow of people, in particular the seasonal migration",
+      "tier": "subtitle"
+    },
+    {
+      "start": 801.067,
+      "end": 805.422,
+      "label": "of nomadic tribesmen and their flocks. This order, this stability,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.422,
+      "end": 811.259,
+      "label": "helped to maximise the productivity of this marginal agricultural land.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.259,
+      "end": 814.097,
+      "label": "Hadrian didn't just protect the farmers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 814.097,
+      "end": 818.289,
+      "label": "He also gave them a seven-year break from paying any rent or taxes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.289,
+      "end": 820.966,
+      "label": "He was wildly popular, and especially so",
+      "tier": "subtitle"
+    },
+    {
+      "start": 820.966,
+      "end": 824.565,
+      "label": "when it rained for the first time in five years during his visit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.565,
+      "end": 831.716,
+      "label": "Soon, North Africa was producing more olive oil and wheat than ever before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.276,
+      "end": 835.989,
+      "label": "This is Sbeitla in central Tunisia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 835.989,
+      "end": 839.067,
+      "label": "One of Tunisia's many fabulous Roman remains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.903,
+      "end": 848.056,
+      "label": "Among the ruins, there's clear evidence of just how productive the land had become.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 848.056,
+      "end": 850.935,
+      "label": "Take this, for example. It's a giant olive press.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.935,
+      "end": 856.132,
+      "label": "The olives would have gone in here, got crushed and the oil would've run out into that huge vat there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.132,
+      "end": 860.765,
+      "label": "Now, this wasn't for local use, this was for export right around the Empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.765,
+      "end": 865.517,
+      "label": "And this place is really the embodiment of Hadrian's policies of peace and economic consolidation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.517,
+      "end": 868.034,
+      "label": "rather than war and expansion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 868.034,
+      "end": 873.868,
+      "label": "North Africa boomed under Hadrian, and that prosperity would continue for hundreds of years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.188,
+      "end": 880.462,
+      "label": "The transformation of the Roman provinces of North Africa from semi-desert",
+      "tier": "subtitle"
+    },
+    {
+      "start": 880.462,
+      "end": 884.26,
+      "label": "into agriculturally productive states would take decades,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 884.26,
+      "end": 889.253,
+      "label": "but it's a process that received a major boost under Hadrian's leadership.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 890.814,
+      "end": 893.93,
+      "label": "And there's another reason for my visit to North Africa",
+      "tier": "subtitle"
+    },
+    {
+      "start": 893.93,
+      "end": 900.121,
+      "label": "that shows why Hadrian was one of the greatest of the Roman Emperors, and that is his unshakeable belief",
+      "tier": "subtitle"
+    },
+    {
+      "start": 900.121,
+      "end": 904.075,
+      "label": "that one institution was at the very heart of Roman civilisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.075,
+      "end": 905.556,
+      "label": "The city.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.232,
+      "end": 912.732,
+      "label": "Right the way through his reign, Hadrian tried to restore, improve and rebuild",
+      "tier": "subtitle"
+    },
+    {
+      "start": 912.732,
+      "end": 918.245,
+      "label": "the Empire's 400 cities, and found a few new ones from scratch as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.245,
+      "end": 923.603,
+      "label": "What he was trying to do was to push the Roman way of life out into the provinces with all the values,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 923.603,
+      "end": 926.52,
+      "label": "order and privileges that entailed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 926.56,
+      "end": 933.632,
+      "label": "So to attack a city was to take a dagger to the heart of Rome and all that Hadrian stood for.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 933.632,
+      "end": 936.385,
+      "label": "And that's exactly what happened here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 936.385,
+      "end": 941.941,
+      "label": "The Jews made up sizable minorities of the populations of Roman provinces across North Africa",
+      "tier": "subtitle"
+    },
+    {
+      "start": 941.941,
+      "end": 943.181,
+      "label": "and the Middle East.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 943.181,
+      "end": 948.849,
+      "label": "Two years before Hadrian had become emperor, the Jews had risen up in a bloody insurrection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 948.849,
+      "end": 955.884,
+      "label": "There was violence in Cyprus and Egypt, but nowhere was it worse than here in the ancient city of Cyrene,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 955.884,
+      "end": 959.836,
+      "label": "capital of the Roman province of Cyrenaica, in modern day Libya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.235,
+      "end": 969.668,
+      "label": "Roman historian Cassius Dio tells us that in this province alone,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 969.668,
+      "end": 974.78,
+      "label": "220,000 Greeks and Romans died horrible deaths.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.78,
+      "end": 978.497,
+      "label": "Some were tortured to death, others cannibalised.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 978.497,
+      "end": 984.251,
+      "label": "Now, Cassius Dio has a bad habit of exaggerating numbers and embellishing gory details,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 984.251,
+      "end": 988.488,
+      "label": "but it's clear that the revolt was a serious threat to the integrity of the Empire",
+      "tier": "subtitle"
+    },
+    {
+      "start": 988.488,
+      "end": 990.645,
+      "label": "and the dignity of the Emperor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.645,
+      "end": 994.799,
+      "label": "The revolt was eventually put down with terrible Roman efficiency,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.799,
+      "end": 998.835,
+      "label": "but Hadrian's next challenge was reconstruction in the aftermath.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.439,
+      "end": 1007.347,
+      "label": "Hadrian had issued orders for the restoration of Cyrene well before he embarked on this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1007.347,
+      "end": 1014.217,
+      "label": "his first Grand Tour in 121 AD. And as the local archaeologist,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1014.217,
+      "end": 1016.695,
+      "label": "Abdulrhim Shariff, takes me round",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1016.695,
+      "end": 1019.932,
+      "label": "this wonderful ancient site, there's clear evidence everywhere",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.932,
+      "end": 1025.685,
+      "label": "of the extent of devastation caused during the rebellion and the sheer scale of Hadrian's restoration.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1025.685,
+      "end": 1027.643,
+      "label": "Very big.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1027.643,
+      "end": 1031.004,
+      "label": "This is the biggest Greek temple in North Africa. Really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.004,
+      "end": 1033.48,
+      "label": "Slightly bigger than temple of Parthenon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.48,
+      "end": 1035.798,
+      "label": "Slightly bigger than the one in Athens? Wow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1035.798,
+      "end": 1041.632,
+      "label": "Yes, and this temple we know very well that as the other places in Cyrenaica has been destroyed by",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1041.632,
+      "end": 1047.226,
+      "label": "the Jewish people, they used to dig under each column here and making big holes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1047.226,
+      "end": 1051.58,
+      "label": "and they made a fire, and this has collapsed at some point.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.58,
+      "end": 1053.937,
+      "label": "But Hadrian, he rebuilt the temple.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.373,
+      "end": 1060.01,
+      "label": "Some years ago, a very real reminder was found in the ruins",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1060.01,
+      "end": 1063.725,
+      "label": "of just how violent and thorough the destruction of the temple had been.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1063.725,
+      "end": 1067.961,
+      "label": "This scorched marble head of Zeus himself had to be pieced together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1067.961,
+      "end": 1072.319,
+      "label": "having been smashed into 100 tiny fragments.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.036,
+      "end": 1077.034,
+      "label": "Next in dire need of restoration by Hadrian",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1077.034,
+      "end": 1082.03,
+      "label": "were the public amenities like the baths, that so characterised the civilised way of life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1082.03,
+      "end": 1084.864,
+      "label": "Mosaics here are showing two layers here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.864,
+      "end": 1092.216,
+      "label": "which is like this, the original floor showing time of Trajan and then",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1092.216,
+      "end": 1099.07,
+      "label": "the restoration of Hadrian, making new mosaic floor, and everything here being rebuilt by Hadrian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.748,
+      "end": 1106.19,
+      "label": "Also badly hit had been the centre of administration for the entire province of Cyrenaica.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.19,
+      "end": 1111.219,
+      "label": "This here is the Roman forum, has been rebuilt by Emperor Hadrian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1111.219,
+      "end": 1113.456,
+      "label": "Incredible space, it's enormous, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1113.456,
+      "end": 1116.493,
+      "label": "Yes. In the other side you find the Roman basilica,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1116.493,
+      "end": 1121.883,
+      "label": "where it has been found, beautiful marble head of Emperor Hadrian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1121.883,
+      "end": 1126.198,
+      "label": "And Hadrian is remembered in Libya as one of the most important emperors, is he? Yes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1126.198,
+      "end": 1130.355,
+      "label": "loved by the locals, they call him \"the renewer of Libya,\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1130.355,
+      "end": 1132.312,
+      "label": "so he did great things in his time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1132.312,
+      "end": 1135.868,
+      "label": "He is a very great man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.868,
+      "end": 1139.226,
+      "label": "Hadrian continued to support Cyrene all the way through his reign.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.226,
+      "end": 1143.823,
+      "label": "After all, it had been his first major architectural project outside Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1143.823,
+      "end": 1149.017,
+      "label": "But what he's doing here is more than just throwing up a few buildings, he's reinforcing the idea",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1149.017,
+      "end": 1155.771,
+      "label": "of the city itself, strengthening that central concept that bound civilised Greeks and Romans together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1155.771,
+      "end": 1159.045,
+      "label": "and differentiated them from the Barbarians.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1166.117,
+      "end": 1171.91,
+      "label": "And his campaign to civilise the provinces by the provision of cities and the civic trappings of Rome",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1171.91,
+      "end": 1176.508,
+      "label": "was about to gather pace across the Mediterranean in modern day Turkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1183.978,
+      "end": 1188.136,
+      "label": "I'm on my way up to Mount Aladag in Southern Anatolia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1188.136,
+      "end": 1190.652,
+      "label": "We're about 1,500 metres above sea level already.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1190.652,
+      "end": 1196.324,
+      "label": "And I can tell you that it feels a very, very long way from Newcastle, let alone Cyrene.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1196.324,
+      "end": 1200.121,
+      "label": "But the reason I'm here is because, as much as anywhere else I've visited,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.121,
+      "end": 1203.795,
+      "label": "this place contains lots of vital clues about Hadrian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1211.629,
+      "end": 1214.745,
+      "label": "This is Sagalassos.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1216.383,
+      "end": 1222.18,
+      "label": "For over 20 years, a team of archaeologists has been peeling back layer after layer of this city's",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1222.18,
+      "end": 1229.731,
+      "label": "ancient history of earthquakes, plague, conquest and eventual desertion some 1,300 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1229.731,
+      "end": 1233.402,
+      "label": "What's emerging from these excavations is that Hadrian",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1233.402,
+      "end": 1238.119,
+      "label": "personally had more of an impact here than on any other city in his empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.877,
+      "end": 1244.713,
+      "label": "By granting Sagalassos certain privileges, he made it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1244.713,
+      "end": 1247.951,
+      "label": "the official centre of his imperial cult for the whole province.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1247.951,
+      "end": 1251.585,
+      "label": "Hadrian himself dubbed this place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.585,
+      "end": 1256.501,
+      "label": "\"The first city of the province of Pisidia, friend and ally to the Romans,\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1256.501,
+      "end": 1259.419,
+      "label": "and then the builders moved in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.373,
+      "end": 1270.483,
+      "label": "The strange thing about Sagalassos is how it's all built far too big",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1270.483,
+      "end": 1274.922,
+      "label": "for the needs of the local inhabitants, and there's good reason for that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1274.922,
+      "end": 1281.836,
+      "label": "Like so many other of the 130 towns and cities around the Empire on which Hadrian bestowed his largesse,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1281.836,
+      "end": 1287.069,
+      "label": "he gave Sagalassos games - agones, which drew in spectators",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1287.069,
+      "end": 1289.986,
+      "label": "and competitors from all over the province of Pisidia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1289.986,
+      "end": 1296.9,
+      "label": "In modern terms, what Hadrian's done is to build a state-of-the-art, Olympic provincial venue",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1296.9,
+      "end": 1299.457,
+      "label": "for a festival of sport and culture,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1299.457,
+      "end": 1304.091,
+      "label": "with not only this extraordinary theatre, but also temples and baths as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.091,
+      "end": 1309.366,
+      "label": "In short, everything required of a modern, civilised Roman town.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.359,
+      "end": 1318.913,
+      "label": "It's almost certain that it was on this first great tour of his empire that Hadrian had an encounter",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.913,
+      "end": 1323.711,
+      "label": "that would bring him greater personal happiness and grief than he'd ever known.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1323.711,
+      "end": 1326.308,
+      "label": "The boy's name was Antinous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1327.825,
+      "end": 1332.382,
+      "label": "Greek speaking, classic good looks and as passionate about hunting as his new mentor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.382,
+      "end": 1335.899,
+      "label": "Antinous became Hadrian's constant companion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1337.976,
+      "end": 1342.247,
+      "label": "Their relationship would barely have raised an eyebrow in Ancient Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1343.807,
+      "end": 1347.602,
+      "label": "To the citizens of the next great city he visited - Athens,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1347.602,
+      "end": 1351.438,
+      "label": "the relationship between an older, wiser man and a handsome youth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1351.438,
+      "end": 1355.075,
+      "label": "wasn't just acceptable, it was deemed noble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.545,
+      "end": 1374.9,
+      "label": "It's hard to over-estimate the importance of Athens to Hadrian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1374.9,
+      "end": 1378.014,
+      "label": "Since childhood, he'd been obsessed with all things Greek,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.014,
+      "end": 1384.924,
+      "label": "and if his journey around his empire so far had been an exhausting campaign in person",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1384.924,
+      "end": 1389.96,
+      "label": "to reform the government and civic infrastructure of the provinces, here in Athens,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.96,
+      "end": 1395.393,
+      "label": "he had at last reached the home of his intellect and, as Hadrian called it, \"the city of his soul.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1396.951,
+      "end": 1402.148,
+      "label": "For over a thousand years, Athens had been a great city, but for some decades it had been in decline,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1402.148,
+      "end": 1408.1,
+      "label": "its people impoverished, its finest architecture carted off as trophies to Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.1,
+      "end": 1413.573,
+      "label": "Hadrian was going to restore the face and fortune of Athens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1413.573,
+      "end": 1419.924,
+      "label": "This ancient, great city would be placed right at the heart of Greek and Roman imperial civilisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1419.924,
+      "end": 1426.638,
+      "label": "But there was a price to pay, Athens would have to learn to speak with a very Roman accent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.68,
+      "end": 1433.272,
+      "label": "He built a gymnasium, a massive library, bridges, aqueducts, temples.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.272,
+      "end": 1437.709,
+      "label": "In fact, archaeologists have so far found no less than 95 dedications",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1437.709,
+      "end": 1439.827,
+      "label": "to Hadrian in Athens alone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1442.303,
+      "end": 1445.021,
+      "label": "But perhaps his most important gift to the city,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1445.021,
+      "end": 1450.058,
+      "label": "and certainly his most revealing, lies here - the Temple of Zeus Olympios.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1456.208,
+      "end": 1461.4,
+      "label": "The temple's foundations were already 600 years old when Hadrian first visited them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.4,
+      "end": 1467.197,
+      "label": "Various attempts had been made over the centuries to complete the temple, but to no avail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1469.394,
+      "end": 1472.63,
+      "label": "And here at last was the man to do it. Hadrian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1472.63,
+      "end": 1477.668,
+      "label": "A man styled benefactor, restorer, saviour, Lord of the World.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1477.668,
+      "end": 1481.263,
+      "label": "He was also a man, of course, who dedicated numerous temples to Zeus,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1481.263,
+      "end": 1484.062,
+      "label": "the most powerful of all the Greek Gods.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1484.062,
+      "end": 1488.736,
+      "label": "But it was also a chance to affirm their special relationship - Zeus and Hadrian,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1488.736,
+      "end": 1494.648,
+      "label": "ruler of the heavens and ruler of Earth, in the minds of all Athenians present and future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.761,
+      "end": 1505.596,
+      "label": "Inside the temple, Hadrian placed a gigantic statue of Zeus covered in gold and ivory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.596,
+      "end": 1510.71,
+      "label": "And whilst modesty prevented him from putting his own statue next to that of Zeus,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1510.71,
+      "end": 1515.827,
+      "label": "he did make sure that there were four larger-than-life statues of himself at the entrance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.827,
+      "end": 1518.784,
+      "label": "No visitor to the temple could have missed the point.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1518.784,
+      "end": 1524.257,
+      "label": "If this was the stairway to heaven, it was their emperor, Hadrian, who allowed them to climb it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1524.257,
+      "end": 1529.97,
+      "label": "What Hadrian had attempted and achieved here in Athens in particular, he applied throughout",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1529.97,
+      "end": 1535.243,
+      "label": "his empire in general - to respect local culture, religious practice and historical tradition,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1535.243,
+      "end": 1540.28,
+      "label": "and then to appropriate them and assimilate them into a Roman Empire embodied in himself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1542.917,
+      "end": 1547.191,
+      "label": "The conscious weaving of his own cult with the component parts of the Empire",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1547.191,
+      "end": 1552.188,
+      "label": "is nowhere better expressed than here at Hadrian's Gate in Athens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.188,
+      "end": 1554.465,
+      "label": "There's an inscription up there that says,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1554.465,
+      "end": 1558.978,
+      "label": "\"This is Athens, the former city of Theseus.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1558.978,
+      "end": 1565.29,
+      "label": "Theseus, of course, was one of the founding fathers and legendary kings of Athens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1565.29,
+      "end": 1571.684,
+      "label": "While on this side it reads, \"This is the city of Hadrian, not of Theseus.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.921,
+      "end": 1579.279,
+      "label": "The archway, like the temples and all the other public buildings Hadrian so generously donated",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1579.279,
+      "end": 1584.631,
+      "label": "to revive the fortunes of Athens, was there as a reminder, a constant minute-by-minute,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1584.631,
+      "end": 1590.705,
+      "label": "day-by-day reminder that Athens was in thrall to the Roman Empire, and to Hadrian himself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1590.705,
+      "end": 1594.98,
+      "label": "But Hadrian wanted something in return for his generosity to the Athenians.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1597.179,
+      "end": 1601.934,
+      "label": "Superstitious and profoundly religious, being in Athens also presented Hadrian with",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1601.934,
+      "end": 1608.446,
+      "label": "a golden opportunity to be initiated into the ancient and secretive cult of the Mysteries of Eleusis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.603,
+      "end": 1614.998,
+      "label": "The Eleusinian mysteries are one of the most important religious festivals in the ancient world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1614.998,
+      "end": 1620.392,
+      "label": "They took place here in this incredible temple complex in modern-day Elefsis, outside Athens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1620.392,
+      "end": 1624.707,
+      "label": "And when Hadrian came here, he'd have made the 20-kilometre pilgrimage from Athens",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1624.707,
+      "end": 1628.506,
+      "label": "and ritually cleansed himself, and also fasted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.506,
+      "end": 1633.3,
+      "label": "Then he would've come into this central area here, the Telesterion, where he would've been initiated",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1633.3,
+      "end": 1637.216,
+      "label": "into these mysteries, and there would've been chanting and revelations.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1637.216,
+      "end": 1641.251,
+      "label": "Some people think hallucinogenic drugs were even used, and they would've all reached a...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1641.251,
+      "end": 1643.087,
+      "label": "transcendental state.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1643.087,
+      "end": 1648.681,
+      "label": "We don't really know exactly what happened here because, remarkably, for the over 2,000 years",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.681,
+      "end": 1653.239,
+      "label": "that these mysteries were practised, no-one ever revealed much about what went on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1653.239,
+      "end": 1656.713,
+      "label": "What we do know is that they were an absolutely profound moment in Hadrian's life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1656.713,
+      "end": 1662.269,
+      "label": "because what he learned here were secrets, he believed, about rebirth and everlasting life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1665.984,
+      "end": 1668.664,
+      "label": "Now in his late 40s, the idea that he was getting older",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1668.664,
+      "end": 1673.897,
+      "label": "must surely have been highlighted by the company of his handsome young companion, Antinous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1673.897,
+      "end": 1676.452,
+      "label": "So this idea of becoming young again himself,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1676.452,
+      "end": 1680.647,
+      "label": "or being reborn even, was rapidly becoming an obsession of Hadrian's.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1683.046,
+      "end": 1688.601,
+      "label": "Hadrian had been absent from Rome for four years, and yet the citizens would have been constantly reminded",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1688.601,
+      "end": 1692.555,
+      "label": "of their emperor as they watched his grandiose building schemes progress.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1692.555,
+      "end": 1699.549,
+      "label": "His return in 125AD must have been marked by a very long series of imperial site inspections.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1701.946,
+      "end": 1703.509,
+      "label": "Especially here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1703.509,
+      "end": 1705.742,
+      "label": "This is the Pantheon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1705.742,
+      "end": 1711.494,
+      "label": "Perhaps Hadrian's most impressive architectural achievement, and one of the world's great buildings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1711.494,
+      "end": 1717.448,
+      "label": "When Michelangelo laid eyes on that, he said, \"It is of angelic, not human design.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1717.448,
+      "end": 1724.721,
+      "label": "Hadrian's Pantheon - his Temple Of All The Gods - is, in the very best sense of the word, awesome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1724.721,
+      "end": 1730.316,
+      "label": "Its dome combines extraordinary architectural grace with Roman engineering genius.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1730.316,
+      "end": 1735.67,
+      "label": "Prosaically, it's a massive inverted bowl of concrete, 44 metres in diameter",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1735.67,
+      "end": 1739.427,
+      "label": "and capped with a compression ring - the great oculus, or eye at the top.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1739.427,
+      "end": 1743.702,
+      "label": "It was unbeaten for scale until the last century,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1743.702,
+      "end": 1748.898,
+      "label": "and seldom has the Pantheon ever been rivalled by any building for sheer majesty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1750.498,
+      "end": 1755.33,
+      "label": "The overwhelming impact of this building can initially blind you to one key feature of it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.33,
+      "end": 1760.443,
+      "label": "something that's staring you right in the face, and it's something that gives you an important insight",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1760.443,
+      "end": 1764.32,
+      "label": "both to Hadrian's character and the economic might of Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1766.677,
+      "end": 1768.635,
+      "label": "These vast columns,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1768.635,
+      "end": 1771.272,
+      "label": "each one of them a solid piece of grey granite",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1771.272,
+      "end": 1772.911,
+      "label": "weighing over 60 tonnes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1772.911,
+      "end": 1776.469,
+      "label": "And they didn't just come from any old quarry down the road either.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1786.654,
+      "end": 1789.971,
+      "label": "We're about 1,500 miles as the crow flies from Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1789.971,
+      "end": 1792.608,
+      "label": "We're in the middle of the Eastern desert of Egypt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1792.608,
+      "end": 1795.125,
+      "label": "It's about 40 degrees centigrade out there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1795.125,
+      "end": 1801.319,
+      "label": "The Red Sea is 60 kilometres that way, the Nile is 120 kilometres that way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1801.319,
+      "end": 1804.359,
+      "label": "This is, quite literally, the middle of nowhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1812.468,
+      "end": 1819.582,
+      "label": "It's very hard to believe, but Hadrian insisted that those columns for the Pantheon came from here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1819.582,
+      "end": 1825.732,
+      "label": "One of literally the furthest-flung corners of his empire, baked by this Egyptian sun,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1825.732,
+      "end": 1831.29,
+      "label": "those columns came from the quarry community at Mons Claudianus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1840.518,
+      "end": 1842.595,
+      "label": "There's a really eerie feeling here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1842.595,
+      "end": 1847.391,
+      "label": "It's as though the quarrymen downed tools and stopped chipping away at the rock to extract the columns",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1847.391,
+      "end": 1850.789,
+      "label": "just decades, not 1,800 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1855.383,
+      "end": 1860.657,
+      "label": "Look at this beast - a reject obviously, a massive column,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1860.657,
+      "end": 1865.05,
+      "label": "but obviously failed the quality control.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1867.048,
+      "end": 1871.204,
+      "label": "The interesting thing is, clearly they're hacked out of the rock face up there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1871.204,
+      "end": 1876.598,
+      "label": "given a rough shape, and then brought down to the valley here for a fine honing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1876.598,
+      "end": 1879.797,
+      "label": "What a funny idea that the colleagues of this one",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1879.797,
+      "end": 1884.914,
+      "label": "now adorn some of the most famous buildings in the world, and yet this poor old fella",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1884.914,
+      "end": 1891.025,
+      "label": "has been lying up here and probably has been seen by less than 200 people over the last 2,000 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1894.821,
+      "end": 1899.136,
+      "label": "What archaeologists have discovered is around 130 little quarries here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1899.136,
+      "end": 1904.65,
+      "label": "each with a little ramp like this one, take you down to the dry river bed down there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1904.65,
+      "end": 1908.564,
+      "label": "Once down there, the columns were loaded onto these remarkable carts,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1908.564,
+      "end": 1913.4,
+      "label": "some with as many as 12 wheels, for the five-day journey to the Nile.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1913.4,
+      "end": 1917.475,
+      "label": "Then they were loaded onto ships, up to Alexandria and across to Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1917.475,
+      "end": 1919.315,
+      "label": "It was a stupendous effort.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1922.232,
+      "end": 1925.909,
+      "label": "The entire journey was one of over 2,500 kilometres.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1925.909,
+      "end": 1929.423,
+      "label": "I'm continually amazed at that effort needed to do it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1929.423,
+      "end": 1934.616,
+      "label": "But whose effort? The image that leaps to mind is a Hollywood one of hundreds of poor wretches,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1934.616,
+      "end": 1940.052,
+      "label": "slaves, hacking these columns out of the rock, some burly overseer cracking the whip",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1940.052,
+      "end": 1943.129,
+      "label": "and a squad of Roman soldiers looking on disdainfully.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1947.046,
+      "end": 1952.52,
+      "label": "The army were stationed here but not to beat the workers, they were here to protect them from bandits.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1952.52,
+      "end": 1955.357,
+      "label": "And the workers themselves were an artisan elite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1955.357,
+      "end": 1958.633,
+      "label": "They were paid twice as much as their fellow craftsmen in the Nile valley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1963.828,
+      "end": 1968.946,
+      "label": "There are a couple of reasons why we know so much about these people, and one of them is right here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1968.946,
+      "end": 1972.299,
+      "label": "The Romans used old bits of pottery to write notes to each other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1972.299,
+      "end": 1975.256,
+      "label": "Not this one, unfortunately. They were called ostraca.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1975.256,
+      "end": 1979.009,
+      "label": "9,000 of them have been found here alone. Now, like the tablets",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1979.009,
+      "end": 1983.607,
+      "label": "that have been found at Vindolanda, near Hadrian's Wall, these give us a vital insight",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1983.607,
+      "end": 1988.04,
+      "label": "into what life was like to be a soldier or a craftsman in this place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1991.798,
+      "end": 1995.115,
+      "label": "Archaeologists have even been able to tell what they ate,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1995.115,
+      "end": 1999.79,
+      "label": "thanks to the arid conditions, organic matter has survived for millennia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1999.79,
+      "end": 2005.147,
+      "label": "So things like seeds, animal bones and even little bits of meat have been well preserved.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2005.147,
+      "end": 2011.415,
+      "label": "Other than donkey meat, it sounds as though they had a pretty healthy, and tasty, diet - wheat for bread,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2011.415,
+      "end": 2015.372,
+      "label": "barley for beer, lentils, dates, onions, wine, olives, cabbage,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2015.372,
+      "end": 2020.726,
+      "label": "lettuce, mint, basil, along with some real exotics - artichokes, pine nuts, walnuts, almonds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2020.726,
+      "end": 2026.759,
+      "label": "cucumber, watermelon, even pepper from India and oysters from the Red Sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2026.759,
+      "end": 2032.593,
+      "label": "And there's plenty of water, too - fossilised water, as they call it, deep below the surface of the desert",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2032.593,
+      "end": 2034.552,
+      "label": "that the Romans knew how to get at.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2037.311,
+      "end": 2040.228,
+      "label": "So, they lived well and they got paid a lot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2040.228,
+      "end": 2043.185,
+      "label": "The whole operation cost a vast amount of money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2043.185,
+      "end": 2045.378,
+      "label": "The question is, what were they doing here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2045.378,
+      "end": 2048.536,
+      "label": "What was so special about this rock?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2051.532,
+      "end": 2054.53,
+      "label": "Well, surprisingly, the answer is...nothing really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2054.53,
+      "end": 2058.964,
+      "label": "Don't get me wrong, this is a lovely fine-grained granite. Granodiorite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2058.964,
+      "end": 2060.564,
+      "label": "It scrubs up beautifully.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2060.564,
+      "end": 2063.841,
+      "label": "But there was just as good stuff available in Elba and Turkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2063.841,
+      "end": 2067.078,
+      "label": "The point about this place is that only Hadrian could get it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2067.078,
+      "end": 2072.714,
+      "label": "He owned this quarry and only he could command the vast resources needed to get it back to Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2072.714,
+      "end": 2075.189,
+      "label": "The greater the effort, the greater the value.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2075.189,
+      "end": 2078.906,
+      "label": "These columns embody his imperial might.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2086.375,
+      "end": 2091.372,
+      "label": "You can just imagine the response when these giant columns arrived here in Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2091.372,
+      "end": 2094.926,
+      "label": "But it wasn't all self-congratulation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2096.529,
+      "end": 2098.762,
+      "label": "There was one small problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2098.762,
+      "end": 2102.36,
+      "label": "Up there, on the front of the main building, there's a diagonal line there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2102.36,
+      "end": 2104.637,
+      "label": "Now, that was the intended height of the portico.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2104.637,
+      "end": 2110.234,
+      "label": "But when they got those columns back from Mons Claudianus, they were ten feet too short.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2110.234,
+      "end": 2112.551,
+      "label": "The whole building had to be redesigned.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2112.551,
+      "end": 2118.344,
+      "label": "Now, as I've got to know Hadrian better, I can be fairly sure he would not have been amused.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2120.899,
+      "end": 2127.133,
+      "label": "Whatever satisfaction, or dissatisfaction, Hadrian gained from seeing his grandiose schemes develop",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2127.133,
+      "end": 2133.567,
+      "label": "in Rome, it's clear that by 128AD, Hadrian was once again eager to be on the move.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2133.567,
+      "end": 2140.479,
+      "label": "He wanted to make his presence felt in parts of the Empire few, if any other Emperors had ever reached.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2140.479,
+      "end": 2146.512,
+      "label": "This would be his second Great Tour of Empire, one that he knew would take at least three years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2146.512,
+      "end": 2149.35,
+      "label": "Keeping him company, as always, was a vast entourage,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2149.35,
+      "end": 2153.866,
+      "label": "including his wife, Sabina, and his own beloved Antinous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2153.866,
+      "end": 2157.458,
+      "label": "Of all the places that demanded Hadrian's presence and personal attention,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2157.458,
+      "end": 2162.934,
+      "label": "one was more pressing than all the others, a nest of constant insurrection in the Middle East -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2162.934,
+      "end": 2166.729,
+      "label": "Judea, and in particular, Jerusalem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2166.729,
+      "end": 2171.725,
+      "label": "THEY CONVERSE IN HEBREW",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2175.84,
+      "end": 2177.4,
+      "label": "Good! Pretty good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2177.4,
+      "end": 2181.914,
+      "label": "What Ruthy's trying to do is explain how to pronounce the Hebrew expression that's always used",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2181.914,
+      "end": 2185.911,
+      "label": "about Hadrian whenever he appears in Jewish histories or rabbinical texts,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2185.911,
+      "end": 2187.588,
+      "label": "and that is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2187.588,
+      "end": 2192.464,
+      "label": "THEY CONVERSE IN HEBREW",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2192.464,
+      "end": 2196.497,
+      "label": "\"Hadrian, may his bones rot\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2196.497,
+      "end": 2202.73,
+      "label": "Now, how Hadrian came to be hated, cursed, by the Jews, is a massive and important piece of information",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2202.73,
+      "end": 2208.087,
+      "label": "when we're trying to piece together his character, both as a man and a ruler.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2208.087,
+      "end": 2212.362,
+      "label": "At the beginning of his reign, Hadrian had dismissed Lusius Quietus,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2212.362,
+      "end": 2215.798,
+      "label": "the brutal governor of Judea and oppressor of the Jews.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2215.798,
+      "end": 2220.756,
+      "label": "He'd also gained a reputation across the Empire for cultural and religious tolerance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2220.756,
+      "end": 2223.834,
+      "label": "As a result, many Jewish people believed their new emperor",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2223.834,
+      "end": 2227.546,
+      "label": "might allow them to rebuild their most sacred temple in Jerusalem,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2227.546,
+      "end": 2233.657,
+      "label": "the Temple of Solomon, which had been ransacked and torched by the Romans some 60 years earlier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2233.657,
+      "end": 2236.975,
+      "label": "Jewish optimism was horribly misplaced.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2236.975,
+      "end": 2241.212,
+      "label": "It soon became clear that everything the Jews believed in was anathema to Hadrian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2241.212,
+      "end": 2244.168,
+      "label": "They believed in just one true God.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2244.168,
+      "end": 2246.366,
+      "label": "Hadrian believed in many.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2246.366,
+      "end": 2249.403,
+      "label": "They believed they alone were God's messengers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2249.403,
+      "end": 2251.799,
+      "label": "Hadrian sort of saw himself in that role.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2251.799,
+      "end": 2255.237,
+      "label": "And Judea was their land, promised to them by God.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2255.237,
+      "end": 2258.194,
+      "label": "Not according to the Emperor of Rome it wasn't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2261.552,
+      "end": 2267.185,
+      "label": "From everything I've seen so far, it seems clear that Hadrian dreamed about an empire of equal provinces,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2267.185,
+      "end": 2270.14,
+      "label": "bound together by civilised Roman values.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2270.14,
+      "end": 2273.417,
+      "label": "A degree of cultural autonomy was fine as long",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2273.417,
+      "end": 2279.891,
+      "label": "as it didn't challenge the central political unity of the Empire, with himself as the father figure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2281.407,
+      "end": 2283.885,
+      "label": "But there was no opting out of this ambition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2283.885,
+      "end": 2288.001,
+      "label": "And to make that perfectly clear, over the next two years, he issued",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2288.001,
+      "end": 2292.679,
+      "label": "edict after edict against the fundamentals of Jewish belief and practice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2292.679,
+      "end": 2296.117,
+      "label": "On pain of death, Hadrian outlaws circumcision.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2296.117,
+      "end": 2298.273,
+      "label": "To him, it was mutilation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2298.273,
+      "end": 2302.427,
+      "label": "But to the Jews it was a central part of the covenant with their God.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2302.427,
+      "end": 2308.417,
+      "label": "He then goes even further - he effectively bans the study and practice of Judaism itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2308.417,
+      "end": 2312.815,
+      "label": "And as for allowing the Jews to rebuild their temple over there on their most sacred",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2312.815,
+      "end": 2318.129,
+      "label": "site, Temple Mount in Jerusalem, Hadrian has very different ideas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2318.129,
+      "end": 2323.722,
+      "label": "Hadrian decided that he WOULD build a new Jerusalem, just over there on the ruins of the ancient city.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2323.722,
+      "end": 2325.561,
+      "label": "But it would be a Roman Jerusalem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2325.561,
+      "end": 2330.196,
+      "label": "He called it Colonia Aelia Capitolina.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2330.196,
+      "end": 2335.475,
+      "label": "Colonia, of course, meaning a Roman military colony, peopled by ex-soldiers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2335.475,
+      "end": 2340.029,
+      "label": "Aelia was his own surname, reinforcing his own cult, and Capitolina,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2340.029,
+      "end": 2346.38,
+      "label": "after Jupiter, the most powerful of all the Roman gods, with his temple on the Capitoline hill in Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2346.38,
+      "end": 2351.134,
+      "label": "Colonia Aelia Capitolina - the very name was an affront",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2351.134,
+      "end": 2354.05,
+      "label": "to the Jews, a pagan insult to them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2354.05,
+      "end": 2359.804,
+      "label": "and it was to be built right there, in the heart of their most holy site.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2359.804,
+      "end": 2363.563,
+      "label": "And, to top it all off, he banned the Jews from entering.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2367.436,
+      "end": 2371.196,
+      "label": "As he set sail from Judea for his final destination, Egypt,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2371.196,
+      "end": 2376.029,
+      "label": "Hadrian was probably imperially oblivious to the fact that he'd just sown the seeds of a whirlwind",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2376.029,
+      "end": 2382.141,
+      "label": "that would threaten the very stability of the empire he'd tried so hard to consolidate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2382.141,
+      "end": 2386.015,
+      "label": "Nor could he have known of the personal tragedy that awaited him at journey's end.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2388.335,
+      "end": 2391.332,
+      "label": "Surprisingly, given its economic importance to Rome,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2391.332,
+      "end": 2394.289,
+      "label": "very few Roman emperors actually ever visited Egypt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2394.289,
+      "end": 2396.526,
+      "label": "But always the intrepid traveller,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2396.526,
+      "end": 2401.761,
+      "label": "Hadrian was going to sail right up the Nile, 800 kilometres, to its first cataract",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2401.761,
+      "end": 2404.998,
+      "label": "and just as when he visited the other 38 provinces,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2404.998,
+      "end": 2407.394,
+      "label": "his intention was to see, and be seen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2413.19,
+      "end": 2417.262,
+      "label": "Hadrian was insatiably curious and we can be certain that he was drawn",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2417.262,
+      "end": 2422.3,
+      "label": "here to Egypt by tales of exotic religious practices and, of course, the architecture.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2432.928,
+      "end": 2437.162,
+      "label": "I still find it almost impossible to grasp the fact that when he got here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2437.162,
+      "end": 2440.719,
+      "label": "almost 2,000 years ago, the pyramids were already ancient.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2460.618,
+      "end": 2463.696,
+      "label": "In many ways, Hadrian and his entourage weren't that different",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2463.696,
+      "end": 2465.613,
+      "label": "from the rest of us. They were tourists.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2473.484,
+      "end": 2477.041,
+      "label": "But like all tourists, they were capable of behaving pretty badly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2479.598,
+      "end": 2483.875,
+      "label": "And that included leaving their mark on ancient monuments.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2486.111,
+      "end": 2490.266,
+      "label": "Wow, look at that. Lots and lots of graffiti.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2490.266,
+      "end": 2492.783,
+      "label": "A couple of bits there from the early 19th century.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2492.783,
+      "end": 2499.217,
+      "label": "Pretty young, that, pretty recent, because the rest of it is all from ancient Greece and Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2500.814,
+      "end": 2506.847,
+      "label": "These two huge statues still stand guard near the entrance to the Valley of the Kings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2506.847,
+      "end": 2509.925,
+      "label": "Following an earthquake long before Hadrian's time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2509.925,
+      "end": 2511.962,
+      "label": "one of them became a must-see of any",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2511.962,
+      "end": 2517.078,
+      "label": "ancient tour of the Nile, named The Singing Statue of Memnon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2517.078,
+      "end": 2520.993,
+      "label": "At dawn, its cracked stones warmed up, and it would apparently",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2520.993,
+      "end": 2523.193,
+      "label": "make a grumbling, speaking noise,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2523.193,
+      "end": 2526.43,
+      "label": "or a sound like that of a harp string breaking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2528.944,
+      "end": 2534.299,
+      "label": "Julia Balbilla was a poet, and she was travelling in Hadrian's entourage, and she, apparently,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2534.299,
+      "end": 2539.055,
+      "label": "wrote some lines on the statue to mark the occasion of the imperial visit,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2539.055,
+      "end": 2542.452,
+      "label": "and they should be here on the left leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2546.766,
+      "end": 2548.446,
+      "label": "It's fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2548.446,
+      "end": 2550.125,
+      "label": "There's reams of the stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2550.125,
+      "end": 2553.0,
+      "label": "Incredibly neat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2553.0,
+      "end": 2555.837,
+      "label": "I can't believe I'm looking at a...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2555.837,
+      "end": 2560.392,
+      "label": "3,500-year-old object that someone graffitied 2,000 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2560.392,
+      "end": 2563.352,
+      "label": "It's just incredible. Where is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2563.352,
+      "end": 2565.266,
+      "label": "Look for some key words.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2565.266,
+      "end": 2568.58,
+      "label": "\"Julia Balbilla, oute ecouse ton Memnos...\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2570.62,
+      "end": 2575.014,
+      "label": "\"Julius Balbillus, oute ecouse ton Memnos.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2576.574,
+      "end": 2580.849,
+      "label": "\"Ce vastos Hadrianos?\" Is that \"Hadrian\" there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2580.849,
+      "end": 2582.648,
+      "label": "This is definitely it here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2582.648,
+      "end": 2585.605,
+      "label": "Look, there's \"Hadrianos\" there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2585.605,
+      "end": 2588.202,
+      "label": "This is it. Right, this is it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2589.759,
+      "end": 2594.316,
+      "label": "Amazing. So this was written to mark the actual occasion of Hadrian's visit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2594.316,
+      "end": 2601.925,
+      "label": "And it says, \"There's the lord Hadrian, smiling, greeted Memnon in return and has left",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2601.925,
+      "end": 2603.969,
+      "label": "\"behind him, engraven for posterity,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2603.969,
+      "end": 2608.119,
+      "label": "\"a witness to show what he saw and heard, thus making it manifest to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2608.119,
+      "end": 2611.957,
+      "label": "\"all men that he, Hadrian, is beloved of the gods\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2615.354,
+      "end": 2619.388,
+      "label": "Just what Hadrian saw or how much he heard we can never know, because,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2619.388,
+      "end": 2622.984,
+      "label": "sadly, his inscription has now been lost.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2622.984,
+      "end": 2628.222,
+      "label": "But perhaps, given the circumstance of his visit, we can imagine how he felt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2630.619,
+      "end": 2636.527,
+      "label": "This should've been such a joyful time for Hadrian, the lover of architecture, religion and history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2636.527,
+      "end": 2640.048,
+      "label": "But it wasn't. He was torn apart by grief.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2640.048,
+      "end": 2645.523,
+      "label": "Despite all his offerings, despite being talked to by Memnon, the gods appeared to have abandoned him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2645.523,
+      "end": 2653.317,
+      "label": "Just days before, his young lover, his constant companion, Antinous, had died, drowned in the Nile.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2669.818,
+      "end": 2674.087,
+      "label": "On hearing of his death, Hadrian, the hardened soldier,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2674.087,
+      "end": 2678.366,
+      "label": "the ruler of the world, apparently broke down and cried like a woman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2678.366,
+      "end": 2681.442,
+      "label": "He was isolated in his huge entourage,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2681.442,
+      "end": 2683.759,
+      "label": "trapped with a wife he hated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2683.759,
+      "end": 2690.034,
+      "label": "But he did act true to form - he founded a city, the only Roman city ever built in Egypt,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2690.034,
+      "end": 2692.11,
+      "label": "and called it Antinoopolis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2692.11,
+      "end": 2695.868,
+      "label": "Then he went one step further. He had Antinous made into a god.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2697.704,
+      "end": 2701.422,
+      "label": "This was contrary to even the Roman norm, which did allow for",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2701.422,
+      "end": 2704.819,
+      "label": "the deification of emperors and their immediate family members.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2704.819,
+      "end": 2708.853,
+      "label": "But not a lover, and certainly not a male lover.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2708.853,
+      "end": 2712.487,
+      "label": "Down the centuries there have been many who believe that Antinous's",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2712.487,
+      "end": 2716.685,
+      "label": "death was no accident, though - not murder, but self sacrifice,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2716.685,
+      "end": 2719.361,
+      "label": "possibly to give Hadrian new life,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2719.361,
+      "end": 2723.759,
+      "label": "or just to save the reputation and dignity of his lover.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2723.759,
+      "end": 2728.831,
+      "label": "Their relationship had clearly become the subject of much whispering and scandal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2728.831,
+      "end": 2731.629,
+      "label": "A later biography pulls no punches.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2731.629,
+      "end": 2735.787,
+      "label": "\"As result of Hadrian's devotion to luxury and lasciviousness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2735.787,
+      "end": 2739.504,
+      "label": "\"hostile rumours arose about his debauching of adult males",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2739.504,
+      "end": 2743.858,
+      "label": "\"and his burning passion for his notorious attendant, Antinous.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2743.858,
+      "end": 2750.729,
+      "label": "And he went on to say, \"We regard this association between persons of disparate age as suspicious.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2750.729,
+      "end": 2754.682,
+      "label": "And Hadrian was ancient - he was 54!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2757.56,
+      "end": 2760.2,
+      "label": "So, accident or self sacrifice?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2760.2,
+      "end": 2763.037,
+      "label": "Well, Hadrian himself was quick to call it an accident,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2763.037,
+      "end": 2767.47,
+      "label": "thereby absolving himself from any blame over the young man's death.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2767.47,
+      "end": 2770.068,
+      "label": "But as he and his court set sail back down the Nile,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2770.068,
+      "end": 2775.185,
+      "label": "across the Mediterranean for Athens, to dedicate the newly-finished Temple of Zeus,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2775.185,
+      "end": 2780.138,
+      "label": "another tragedy was unfolding, and this one was entirely of Hadrian's own making.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2784.373,
+      "end": 2789.687,
+      "label": "During his long absence in Egypt, Hadrian's intolerance of Jewish aspirations and belief had been",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2789.687,
+      "end": 2795.16,
+      "label": "translated into outright persecution by the new governor of Judea, Tineius Rufus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2799.276,
+      "end": 2801.756,
+      "label": "Something had to give, and in 132AD,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2801.756,
+      "end": 2806.709,
+      "label": "the Jewish people, faced with the virtual extinction of their culture,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2806.709,
+      "end": 2809.026,
+      "label": "rose up in a bloody insurrection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2809.026,
+      "end": 2813.184,
+      "label": "They were led by the messianic Simon Bar Kokhba, and they started",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2813.184,
+      "end": 2819.578,
+      "label": "a rebellion that threatened the integrity of an empire that Hadrian worked so hard to consolidate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2831.203,
+      "end": 2834.279,
+      "label": "Simon Bar Kokhba's rebels used classic guerrilla tactics",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2834.279,
+      "end": 2837.237,
+      "label": "and their knowledge of this incredibly rugged terrain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2837.237,
+      "end": 2842.871,
+      "label": "They'd hit the Romans hard and then retreat back up here into these fortress-like mountains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2847.786,
+      "end": 2851.902,
+      "label": "These mountains are absolutely full of these man-made tunnels, and caves as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2851.902,
+      "end": 2855.219,
+      "label": "In fact, right across Judea, the Jews made huge use of these tunnels.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2855.219,
+      "end": 2859.851,
+      "label": "They stored supplies and hid from the Romans whilst carrying out hit-and-run attacks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2859.851,
+      "end": 2863.089,
+      "label": "If you get the Romans in massed formations in the open field,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2863.089,
+      "end": 2868.205,
+      "label": "they're virtually unstoppable, but make them fight on your terms and they're in trouble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2868.205,
+      "end": 2871.322,
+      "label": "And that's why the Jews managed to inflict heavy casualties.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2874.159,
+      "end": 2876.516,
+      "label": "This called for imperial intervention.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2876.516,
+      "end": 2878.196,
+      "label": "Hadrian rushed here from Greece.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2878.196,
+      "end": 2883.03,
+      "label": "Troops were brought in from Egypt, the Northern Frontier and, remarkably, Hadrian appointed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2883.03,
+      "end": 2888.063,
+      "label": "Julius Severus, the governor of Britain, to travel all the way here and take command of the operation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2888.063,
+      "end": 2891.02,
+      "label": "This was the Roman Empire doing what it did best -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2891.02,
+      "end": 2893.858,
+      "label": "moving huge numbers of men over vast distances,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2893.858,
+      "end": 2896.212,
+      "label": "much quicker than the enemy expected.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2899.849,
+      "end": 2905.403,
+      "label": "Severus had no choice but to beat them at their own game - isolate and destroy small groups of rebels,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2905.403,
+      "end": 2910.677,
+      "label": "then attack their farms and their families, cut away their support, and then, rather than assaulting",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2910.677,
+      "end": 2917.391,
+      "label": "these mountains, they sieged them, starved them out, turned this from a fortress into a prison.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2917.391,
+      "end": 2922.465,
+      "label": "And that's not a quick, decisive war - that's a long, bitter war of attrition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2925.861,
+      "end": 2929.06,
+      "label": "From his base up here in the mountains overlooking the Dead Sea,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2929.06,
+      "end": 2932.297,
+      "label": "Bar Kokhba issued orders to his commanders all over Judea,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2932.297,
+      "end": 2935.251,
+      "label": "desperately trying to stave off the inevitable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2937.528,
+      "end": 2939.566,
+      "label": "This is where the inevitable happened.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2939.566,
+      "end": 2942.365,
+      "label": "Just over there, on the other side of the valley,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2942.365,
+      "end": 2945.719,
+      "label": "is the town of Bittir, and the Arabic name for that place is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2945.719,
+      "end": 2948.559,
+      "label": "\"Khirbet el Yehud\" - the ruin of the Jews.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2948.559,
+      "end": 2954.43,
+      "label": "This is where the last stand of the Jewish revolt took place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2954.43,
+      "end": 2959.586,
+      "label": "The Romans besieged it and assaulted it, and launched into a frenzy of slaughter",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2959.586,
+      "end": 2963.264,
+      "label": "that they reserve for those foolish enough to challenge their rule.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2963.264,
+      "end": 2968.418,
+      "label": "Jewish sources from the time say that on the 9th of August, 136AD,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2968.418,
+      "end": 2973.969,
+      "label": "\"The Romans went on killing till their horses were submerged in blood to their nostrils.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2973.969,
+      "end": 2977.046,
+      "label": "Farmers didn't have to use fertiliser for seven years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2977.046,
+      "end": 2980.963,
+      "label": "so great was the amount of blood that had been poured into these fields.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2983.8,
+      "end": 2988.914,
+      "label": "Here, we can see Hadrian the soldier, not the philosopher or the architect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2988.914,
+      "end": 2992.312,
+      "label": "Just as capable as any other emperor of using",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2992.312,
+      "end": 2997.625,
+      "label": "vicious, almost genocidal methods to ward off any threat to his empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2997.625,
+      "end": 3003.103,
+      "label": "At his orders, 500,000 Jews were killed or starved to death.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3003.103,
+      "end": 3009.571,
+      "label": "Thousands more were sold in the slave markets, apparently fetching less in price than horse fodder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3009.571,
+      "end": 3016.564,
+      "label": "In a final insult, he wiped the name of Judea off the map and renamed these lands Syria Palestina.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3016.564,
+      "end": 3021.599,
+      "label": "It was the last time the Jews were to enjoy any political autonomy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3021.599,
+      "end": 3023.436,
+      "label": "for around 1,800 years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3023.436,
+      "end": 3027.476,
+      "label": "until the foundation of the state of Israel in 1948.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3032.788,
+      "end": 3035.467,
+      "label": "When Hadrian finally made it back to Rome in 134AD,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3035.467,
+      "end": 3037.824,
+      "label": "he'd been away for the best part of six years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3037.824,
+      "end": 3040.102,
+      "label": "10 of the preceding 17 years",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3040.102,
+      "end": 3045.015,
+      "label": "he'd spent away from Rome on his unprecedented journeys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3049.368,
+      "end": 3054.804,
+      "label": "Still grieving over the loss of Antinous, still smarting over the insurrection of the Jews,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3054.804,
+      "end": 3059.68,
+      "label": "the next four years, and the last four years, of Hadrian's life, would be troubled ones.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3059.68,
+      "end": 3065.516,
+      "label": "He had never suffered fools gladly, but now it seems he couldn't suffer his friends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3065.516,
+      "end": 3068.232,
+      "label": "He turned on some of his most loyal allies as,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3068.232,
+      "end": 3070.549,
+      "label": "year by year, his paranoia deepened.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3070.549,
+      "end": 3073.385,
+      "label": "Hadrian began spending more and more of his time here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3073.385,
+      "end": 3075.583,
+      "label": "at his massive country estate in Tivoli.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3075.583,
+      "end": 3077.9,
+      "label": "True to form, he was building here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3077.9,
+      "end": 3081.813,
+      "label": "by far the largest villa complex ever constructed in the Roman period.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3081.813,
+      "end": 3086.971,
+      "label": "And today, this is one of the most extraordinary classical sites in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3092.804,
+      "end": 3097.198,
+      "label": "The original scale of Hadrian's estate at Tivoli reflected his own ambition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3097.198,
+      "end": 3099.396,
+      "label": "It was two thirds the size of Rome",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3099.396,
+      "end": 3102.476,
+      "label": "and over twice the size of London at the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3110.944,
+      "end": 3114.74,
+      "label": "Now, if there's one image of Tivoli that's world famous, it's probably",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3114.74,
+      "end": 3118.055,
+      "label": "this one here - the Canopus, and the Serapeum there at the end.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3118.055,
+      "end": 3121.533,
+      "label": "This is supposed to imitate the canal that ran between Canopus",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3121.533,
+      "end": 3123.534,
+      "label": "in Egypt and the city of Alexandria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3123.534,
+      "end": 3126.487,
+      "label": "Hadrian was a fan of that place, it was quite hedonistic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3126.487,
+      "end": 3130.444,
+      "label": "And here, surrounded by the best of Greek, Roman and Egyptian art,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3130.444,
+      "end": 3132.76,
+      "label": "he would have had magnificent dinner parties.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3132.76,
+      "end": 3137.278,
+      "label": "And he himself, with a few chosen comrades, would eat right up at the end there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3143.669,
+      "end": 3149.065,
+      "label": "At the very heart of the estate lies the beautiful, so called Maritime Theatre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3149.065,
+      "end": 3152.5,
+      "label": "It was Hadrian's most personal, intimate space,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3152.5,
+      "end": 3154.698,
+      "label": "his retreat within a retreat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3157.974,
+      "end": 3160.971,
+      "label": "This is it. This is Hadrian's private island.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3160.971,
+      "end": 3164.328,
+      "label": "Incredible. Surrounded by a moat. That bridge is later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3164.328,
+      "end": 3168.203,
+      "label": "It would've had a wooden retractable drawbridge there on the north side.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3168.203,
+      "end": 3171.362,
+      "label": "You can see the grooves in the marble where it would've been",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3171.362,
+      "end": 3174.159,
+      "label": "pulled in, leaving Hadrian alone on this island.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3174.159,
+      "end": 3179.671,
+      "label": "And really he had everything he needed here - he had hot and cold baths, he had a toilet, a bedroom,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3179.671,
+      "end": 3184.787,
+      "label": "he had this extraordinary central area here, a reception area of some kind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3184.787,
+      "end": 3188.901,
+      "label": "It is remarkable being here in the midst of this gigantic palace.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3188.901,
+      "end": 3191.778,
+      "label": "This is his private living space in microcosm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3191.778,
+      "end": 3194.816,
+      "label": "And actually, it feels like just about the right size.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3194.816,
+      "end": 3197.413,
+      "label": "I looked at it on the map and it felt really small,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3197.413,
+      "end": 3201.09,
+      "label": "but when you're here, it's perfect. It makes the most of this space.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3201.09,
+      "end": 3204.447,
+      "label": "Now, over here there's some features I think we can identify.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3204.447,
+      "end": 3206.844,
+      "label": "Through here... Yeah, yeah, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3206.844,
+      "end": 3211.317,
+      "label": "Now this, the frigidarium, famously the plunge pool, icy cold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3211.317,
+      "end": 3214.075,
+      "label": "So Hadrian would've jumped in here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3214.075,
+      "end": 3215.992,
+      "label": "cooled off, and then look at this -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3215.992,
+      "end": 3219.788,
+      "label": "a ladder here, which would've allowed him to swim in the moat as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3219.788,
+      "end": 3222.827,
+      "label": "So it would've turned the entire moat into a swimming pool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3222.827,
+      "end": 3227.863,
+      "label": "It's extraordinary. You get such an incredible sense of Hadrian here that we don't get anywhere else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3227.863,
+      "end": 3231.974,
+      "label": "It's absolutely incredible. And his living quarters are just through here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3233.094,
+      "end": 3236.331,
+      "label": "Oh, yeah, look at this - the imperial latrines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3239.765,
+      "end": 3243.602,
+      "label": "The most exclusive toilet in the Roman Empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3243.602,
+      "end": 3247.8,
+      "label": "Can't believe it. Hadrian is human after all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3247.8,
+      "end": 3250.596,
+      "label": "I've never really been anywhere like it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3250.596,
+      "end": 3254.273,
+      "label": "You get a direct sense of connection here to Hadrian,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3254.273,
+      "end": 3256.87,
+      "label": "not as an emperor but as man, a man that was",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3256.87,
+      "end": 3261.065,
+      "label": "increasingly withdrawing into himself, desperate to find a place",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3261.065,
+      "end": 3265.057,
+      "label": "where he could be alone and to think and guard his privacy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3267.936,
+      "end": 3274.769,
+      "label": "From 136AD onwards, 19 years after becoming emperor, Hadrian's health began to deteriorate rapidly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3274.769,
+      "end": 3280.364,
+      "label": "The end game would be neither short nor sweet, and no divine intervention could halt his decline.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3282.881,
+      "end": 3285.118,
+      "label": "Increasingly aware of his own mortality,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3285.118,
+      "end": 3288.634,
+      "label": "Hadrian wanted to have one last fling across the landscape of Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3288.634,
+      "end": 3293.194,
+      "label": "He had a magnificent bridge built across the Tiber, with huge statues on either side.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3293.194,
+      "end": 3297.266,
+      "label": "This later renaissance bridge, built on the same arches, emulates that one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3297.266,
+      "end": 3302.182,
+      "label": "Then on the far side, he built that massive building.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3302.182,
+      "end": 3304.297,
+      "label": "It was his mausoleum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3307.095,
+      "end": 3311.051,
+      "label": "At 50 metres, it was greater than any other mausoleum, more massive",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3311.051,
+      "end": 3315.565,
+      "label": "than any building in the city, higher than Trajan's Column or even the Pantheon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3315.565,
+      "end": 3321.123,
+      "label": "And it was on the completely uncluttered west bank of the Tiber, so no-one could miss it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3322.639,
+      "end": 3327.594,
+      "label": "An increasingly unpopular Hadrian believed that people were conspiring against him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3327.594,
+      "end": 3331.311,
+      "label": "In his paranoia, he believed that family members were among them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3331.311,
+      "end": 3335.268,
+      "label": "He executed his great-nephew, Fuscus, and he even forced",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3335.268,
+      "end": 3339.338,
+      "label": "the suicide of his 90-year-old brother-in-law, Servianus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3339.338,
+      "end": 3343.175,
+      "label": "Just before the old man took poison, he cursed Hadrian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3343.175,
+      "end": 3347.133,
+      "label": "He said, \"I am guilty of no wrong, you gods are well aware.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3347.133,
+      "end": 3352.887,
+      "label": "\"As for Hadrian, this is my only prayer - may he long for death, but be unable to die.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3352.887,
+      "end": 3357.161,
+      "label": "And this last prayer of the old man was answered by the gods.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3361.237,
+      "end": 3365.315,
+      "label": "Hadrian's fate may well have been sealed long since.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3365.315,
+      "end": 3368.272,
+      "label": "The incredibly life-like sculpture at the British Museum",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3368.272,
+      "end": 3371.667,
+      "label": "shows him to have a deep lateral crease in his ear lobes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3371.667,
+      "end": 3376.219,
+      "label": "a sure sign, according to cardiologists, of a tendency to heart disease.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3376.219,
+      "end": 3378.898,
+      "label": "Suffering from constant haemorrhaging, dropsy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3378.898,
+      "end": 3382.055,
+      "label": "shortness of breath, Hadrian began to hate the very life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3382.055,
+      "end": 3384.412,
+      "label": "he had sought so desperately to prolong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3384.412,
+      "end": 3387.049,
+      "label": "He even bungled attempts at taking his own life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3387.049,
+      "end": 3390.765,
+      "label": "But briefly cheered, perhaps, by the death of his wife Sabina,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3390.765,
+      "end": 3394.643,
+      "label": "Hadrian showed that he was capable of one last flash of brilliance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3394.643,
+      "end": 3398.677,
+      "label": "He appointed not only his immediate successor, Antoninus Pius,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3398.677,
+      "end": 3401.957,
+      "label": "to be the next emperor, but also the two after that -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3401.957,
+      "end": 3405.71,
+      "label": "Marcus Aurelius, another one of Rome's finest emperors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3405.71,
+      "end": 3410.868,
+      "label": "and Lucius Verus, thus ensuring decades of further peace for Rome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3410.868,
+      "end": 3416.376,
+      "label": "Hadrian finally died on the 10th July, 138AD, aged 62.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3416.376,
+      "end": 3420.972,
+      "label": "Just days before, he'd penned a typically strange and enigmatic poem -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3420.972,
+      "end": 3427.887,
+      "label": "\"Where are you off to now, little charming wandering soul, my body's guest and companion?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3427.887,
+      "end": 3431.044,
+      "label": "\"To cold, dark and gloomy places.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3431.044,
+      "end": 3433.561,
+      "label": "\"And you won't be cracking your usual jokes.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3435.081,
+      "end": 3441.153,
+      "label": "Never has the life and legacy of Hadrian been so powerfully evoked as at the British Museum's exhibition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3441.153,
+      "end": 3446.029,
+      "label": "Many of the artefacts are newly-discovered, many of them never seen before in Europe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3446.029,
+      "end": 3450.301,
+      "label": "Together they provide a fresh and vibrant insight into Hadrian's story.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3450.301,
+      "end": 3455.297,
+      "label": "And it's a story that has inspired one of the most fascinating journeys that I have ever made.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3455.297,
+      "end": 3459.252,
+      "label": "Now I'm more convinced than ever that Hadrian should be remembered,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3459.252,
+      "end": 3463.448,
+      "label": "not just for building a wall, but for rebuilding an entire empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3465.006,
+      "end": 3469.442,
+      "label": "Few men have ever ruled over and consolidated such a vast empire",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3469.442,
+      "end": 3473.482,
+      "label": "or left behind such an incredible architectural legacy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3473.482,
+      "end": 3478.554,
+      "label": "Or got out and visited so many of his people and known them so intimately. And also,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3478.554,
+      "end": 3485.868,
+      "label": "of course, ensured an unchallenged succession that meant 75 years of stability and prosperity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3485.868,
+      "end": 3491.537,
+      "label": "But I think that the legacy of Publius Aelius Hadrianus goes much further than that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3491.537,
+      "end": 3496.532,
+      "label": "Hadrian is nothing less than an ideal model of imperial rule,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3496.532,
+      "end": 3500.17,
+      "label": "an example that was followed by all subsequent generations,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3500.17,
+      "end": 3504.365,
+      "label": "and his empire was a blueprint that for good or for ill,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3504.365,
+      "end": 3507.365,
+      "label": "was emulated for the next 2,000 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3526.46,
+      "end": 3529.538,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3529.538,
+      "end": 3532.494,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3539.128,
+      "end": 3543.483,
+      "label": "We'll discover how some of the most natural looking landscapes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3543.483,
+      "end": 3547.841,
+      "label": "have, in fact, been shaped and moulded by human hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3547.841,
+      "end": 3550.277,
+      "label": "This is sensational.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3550.277,
+      "end": 3553.594,
+      "label": "This is Britain From Above.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5233774991732133047"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5233774991732133047.vtt",
+    "converted_at": "2026-01-28T11:56:49.516808+00:00Z"
+  }
+}

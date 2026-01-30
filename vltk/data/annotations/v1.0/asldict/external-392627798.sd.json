@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392627798.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392627798.sd.mp4?s=d1cddc906c40b7cc8eb80519c540e3a532ee5571&profile_id=164",
+  "glosses": [
+    "wittiness"
+  ],
+  "metadata": {
+    "word": "wittiness",
+    "entry_word": "Wit",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392627798.sd.mp4?s=d1cddc906c40b7cc8eb80519c540e3a532ee5571&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wittiness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.221944+00:00Z"
+  }
+}

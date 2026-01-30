@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392747114.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392747114.sd.mp4?s=2a66a86756f3f26637c84f8ce3ea5fb1ec3d45c8&profile_id=164",
+  "glosses": [
+    "scattered rain"
+  ],
+  "metadata": {
+    "word": "scattered rain",
+    "entry_word": "Scattered Rain",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392747114.sd.mp4?s=2a66a86756f3f26637c84f8ce3ea5fb1ec3d45c8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/scattered-rain"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.340928+00:00Z"
+  }
+}

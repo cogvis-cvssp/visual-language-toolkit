@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VaAgbB97ZoE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VaAgbB97ZoE.mp4",
+  "glosses": [
+    "consignment amount of goods that are delivered"
+  ],
+  "metadata": {
+    "word": "consignment amount of goods that are delivered",
+    "entry_word": "consignment-amount of goods that are delivered",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VaAgbB97ZoE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/consignment-amount-of-goods-that-are-delivered"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.159396+00:00Z"
+  }
+}

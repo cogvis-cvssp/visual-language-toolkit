@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-8UR_mpTQOsw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/8UR_mpTQOsw.mp4",
+  "glosses": [
+    "angle bisector"
+  ],
+  "metadata": {
+    "word": "angle bisector",
+    "entry_word": "angle bisector",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/8UR_mpTQOsw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/angle-bisector"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.763473+00:00Z"
+  }
+}

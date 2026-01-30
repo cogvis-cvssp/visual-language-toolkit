@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QXFMy0_oSCA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QXFMy0_oSCA.mp4",
+  "glosses": [
+    "grow in the telling"
+  ],
+  "metadata": {
+    "word": "grow in the telling",
+    "entry_word": "grow in the telling",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QXFMy0_oSCA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/grow-in-the-telling"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.522852+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lF15C0ffsus",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lF15C0ffsus.mp4",
+  "glosses": [
+    "grass is always greener on the other side"
+  ],
+  "metadata": {
+    "word": "grass is always greener on the other side",
+    "entry_word": "grass is always greener on the other side",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lF15C0ffsus.mp4",
+    "word_page_link": "https://www.signasl.org/sign/grass-is-always-greener-on-the-other-side"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.387979+00:00Z"
+  }
+}

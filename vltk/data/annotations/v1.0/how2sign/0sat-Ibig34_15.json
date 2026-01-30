@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sat-Ibig34_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sat-Ibig34-11-rgb_front.mp4",
+  "duration_sec": 179.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 161.53,
+      "end": 179.17,
+      "label": "A bunch of options, so that is how you use video transitions in windows movie maker while editing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A bunch of options, so that is how you use video transitions in windows movie maker while editing.",
+  "metadata": {
+    "video_id": "0sat-Ibig34",
+    "sentence_id": "0sat-Ibig34_15",
+    "video_name": "0sat-Ibig34-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.081858+00:00Z"
+  }
+}

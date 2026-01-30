@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uMgeKSokF_M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uMgeKSokF_M.mp4",
+  "glosses": [
+    "counterexample"
+  ],
+  "metadata": {
+    "word": "counterexample",
+    "entry_word": "counterexample",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uMgeKSokF_M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/counterexample"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.385325+00:00Z"
+  }
+}

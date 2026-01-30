@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "17wFk7bkWoo_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/17wFk7bkWoo-8-rgb_front.mp4",
+  "duration_sec": 103.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.07,
+      "end": 103.73,
+      "label": "There are personal trainers that are specialized in specific sports.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There are personal trainers that are specialized in specific sports.",
+  "metadata": {
+    "video_id": "17wFk7bkWoo",
+    "sentence_id": "17wFk7bkWoo_22",
+    "video_name": "17wFk7bkWoo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.585972+00:00Z"
+  }
+}

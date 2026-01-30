@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2nNj-H5maS0_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2nNj-H5maS0-5-rgb_front.mp4",
+  "duration_sec": 189.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 183.45,
+      "end": 189.16,
+      "label": "But in this series, I'll show you how to use iGoogle and everything you can do with it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But in this series, I'll show you how to use iGoogle and everything you can do with it.",
+  "metadata": {
+    "video_id": "2nNj-H5maS0",
+    "sentence_id": "2nNj-H5maS0_13",
+    "video_name": "2nNj-H5maS0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.464027+00:00Z"
+  }
+}

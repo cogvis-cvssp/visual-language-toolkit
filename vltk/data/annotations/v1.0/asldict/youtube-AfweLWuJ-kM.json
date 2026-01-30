@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-AfweLWuJ-kM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/AfweLWuJ-kM.mp4",
+  "glosses": [
+    "bate"
+  ],
+  "metadata": {
+    "word": "bate",
+    "entry_word": "bate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/AfweLWuJ-kM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.664573+00:00Z"
+  }
+}

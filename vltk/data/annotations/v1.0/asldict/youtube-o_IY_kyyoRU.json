@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-o_IY_kyyoRU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/o_IY_kyyoRU.mp4",
+  "glosses": [
+    "dread"
+  ],
+  "metadata": {
+    "word": "dread",
+    "entry_word": "apprehension",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/o_IY_kyyoRU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dread"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.852963+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lNweWtGGoQU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lNweWtGGoQU.mp4",
+  "glosses": [
+    "monocular"
+  ],
+  "metadata": {
+    "word": "monocular",
+    "entry_word": "monocular",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lNweWtGGoQU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/monocular"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.703200+00:00Z"
+  }
+}

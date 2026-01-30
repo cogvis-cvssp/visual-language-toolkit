@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "03lzv6OzJhE_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/03lzv6OzJhE-8-rgb_front.mp4",
+  "duration_sec": 146.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 133.32,
+      "end": 146.22,
+      "label": "Okay I think these are ready now they have been in here for 4 1/2 minutes we had the temperature up about 375 and it depends on your taste if you like them a little bit darker then you could leave them a little longer but really watch them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Okay I think these are ready now they have been in here for 4 1/2 minutes we had the temperature up about 375 and it depends on your taste if you like them a little bit darker then you could leave them a little longer but really watch them.",
+  "metadata": {
+    "video_id": "03lzv6OzJhE",
+    "sentence_id": "03lzv6OzJhE_16",
+    "video_name": "03lzv6OzJhE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.614861+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1VQZlvupNgo_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1VQZlvupNgo-5-rgb_front.mp4",
+  "duration_sec": 123.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 110.94,
+      "end": 123.11,
+      "label": "Now the things to look for when you make your compost is that nice dark black color that lets you know that you are really breaking things down in to good organic matter.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now the things to look for when you make your compost is that nice dark black color that lets you know that you are really breaking things down in to good organic matter.",
+  "metadata": {
+    "video_id": "1VQZlvupNgo",
+    "sentence_id": "1VQZlvupNgo_13",
+    "video_name": "1VQZlvupNgo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.235681+00:00Z"
+  }
+}

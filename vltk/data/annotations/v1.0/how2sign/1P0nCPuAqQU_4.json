@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1P0nCPuAqQU_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1P0nCPuAqQU-8-rgb_front.mp4",
+  "duration_sec": 86.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.96,
+      "end": 86.06,
+      "label": "Alright so we have flattened it out, flattened our disc.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Alright so we have flattened it out, flattened our disc.",
+  "metadata": {
+    "video_id": "1P0nCPuAqQU",
+    "sentence_id": "1P0nCPuAqQU_4",
+    "video_name": "1P0nCPuAqQU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.987903+00:00Z"
+  }
+}

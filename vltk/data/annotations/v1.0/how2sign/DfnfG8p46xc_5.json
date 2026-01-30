@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DfnfG8p46xc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DfnfG8p46xc-2-rgb_front.mp4",
+  "duration_sec": 45.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.4,
+      "end": 45.41,
+      "label": "Since it's little, you can do a fun technique or a fun paper because you're not going to need very much.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Since it's little, you can do a fun technique or a fun paper because you're not going to need very much.",
+  "metadata": {
+    "video_id": "DfnfG8p46xc",
+    "sentence_id": "DfnfG8p46xc_5",
+    "video_name": "DfnfG8p46xc-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.837752+00:00Z"
+  }
+}

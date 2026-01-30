@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-algorithm",
+  "dataset": "asldict",
+  "video_relative_path": "videos/algorithm.mp4",
+  "glosses": [
+    "algorithmic rule"
+  ],
+  "metadata": {
+    "word": "algorithmic rule",
+    "entry_word": "algorithm",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/algorithm.mp4",
+    "word_page_link": "https://www.signasl.org/sign/algorithmic-rule"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.544030+00:00Z"
+  }
+}

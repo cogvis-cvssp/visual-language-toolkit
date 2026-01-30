@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1F1WadkaAcI_0_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1F1WadkaAcI-5-rgb_front.mp4",
+  "duration_sec": 18.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 3.54,
+      "end": 18.87,
+      "label": "Hi, my name is Windy St. George, and this is how to play twenty questions. Twenty questions is a simple parlor game that you can use to pass the time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, my name is Windy St. George, and this is how to play twenty questions. Twenty questions is a simple parlor game that you can use to pass the time.",
+  "metadata": {
+    "video_id": "1F1WadkaAcI",
+    "sentence_id": "1F1WadkaAcI_0_1",
+    "video_name": "1F1WadkaAcI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.809292+00:00Z"
+  }
+}

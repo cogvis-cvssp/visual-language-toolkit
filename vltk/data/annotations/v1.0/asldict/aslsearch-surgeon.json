@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-surgeon",
+  "dataset": "asldict",
+  "video_relative_path": "videos/surgeon.mp4",
+  "glosses": [
+    "surgeon"
+  ],
+  "metadata": {
+    "word": "surgeon",
+    "entry_word": "surgeon",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/surgeon.mp4",
+    "word_page_link": "https://www.signasl.org/sign/surgeon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.039349+00:00Z"
+  }
+}

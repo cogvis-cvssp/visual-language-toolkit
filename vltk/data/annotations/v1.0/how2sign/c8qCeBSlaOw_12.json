@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c8qCeBSlaOw_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c8qCeBSlaOw-8-rgb_front.mp4",
+  "duration_sec": 94.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.9,
+      "end": 94.87,
+      "label": "Take the hoop to the waist, start hooping in your comfortable direction, take the second hand, notice when the hoops create an opening in front of your body.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Take the hoop to the waist, start hooping in your comfortable direction, take the second hand, notice when the hoops create an opening in front of your body.",
+  "metadata": {
+    "video_id": "c8qCeBSlaOw",
+    "sentence_id": "c8qCeBSlaOw_12",
+    "video_name": "c8qCeBSlaOw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.962807+00:00Z"
+  }
+}

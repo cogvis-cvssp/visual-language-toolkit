@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1F8o8y9vR2U_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1F8o8y9vR2U-5-rgb_front.mp4",
+  "duration_sec": 96.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.82,
+      "end": 96.0,
+      "label": "Then, I'm going to take my hard rib, and I'm just going to compress the floor of this pie plate.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then, I'm going to take my hard rib, and I'm just going to compress the floor of this pie plate.",
+  "metadata": {
+    "video_id": "1F8o8y9vR2U",
+    "sentence_id": "1F8o8y9vR2U_8",
+    "video_name": "1F8o8y9vR2U-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.818363+00:00Z"
+  }
+}

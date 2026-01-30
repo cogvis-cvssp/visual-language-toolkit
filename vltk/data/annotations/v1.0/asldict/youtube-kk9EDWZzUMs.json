@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kk9EDWZzUMs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kk9EDWZzUMs.mp4",
+  "glosses": [
+    "undistributed"
+  ],
+  "metadata": {
+    "word": "undistributed",
+    "entry_word": "undistributed",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kk9EDWZzUMs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/undistributed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.329022+00:00Z"
+  }
+}

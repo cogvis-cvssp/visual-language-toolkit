@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-BRA-2449",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BRA-2449.mp4",
+  "glosses": [
+    "swimsuit"
+  ],
+  "metadata": {
+    "word": "swimsuit",
+    "entry_word": "bathing suit",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/BRA-2449.mp4",
+    "word_page_link": "https://www.signasl.org/sign/swimsuit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.110706+00:00Z"
+  }
+}

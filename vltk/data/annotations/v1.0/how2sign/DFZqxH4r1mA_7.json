@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DFZqxH4r1mA_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DFZqxH4r1mA-8-rgb_front.mp4",
+  "duration_sec": 43.77,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.34,
+      "end": 43.77,
+      "label": "OK, this is one that a poet, she wanted it hard cover.",
+      "tier": "translation"
+    }
+  ],
+  "text": "OK, this is one that a poet, she wanted it hard cover.",
+  "metadata": {
+    "video_id": "DFZqxH4r1mA",
+    "sentence_id": "DFZqxH4r1mA_7",
+    "video_name": "DFZqxH4r1mA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.704288+00:00Z"
+  }
+}

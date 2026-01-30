@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EhRYdxh3OTc_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EhRYdxh3OTc-8-rgb_front.mp4",
+  "duration_sec": 88.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.39,
+      "end": 88.32,
+      "label": "I like to do it whenever I get a chance, basically once a month I like to come out and put the gauge on there, visually check them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I like to do it whenever I get a chance, basically once a month I like to come out and put the gauge on there, visually check them.",
+  "metadata": {
+    "video_id": "EhRYdxh3OTc",
+    "sentence_id": "EhRYdxh3OTc_10",
+    "video_name": "EhRYdxh3OTc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.108774+00:00Z"
+  }
+}

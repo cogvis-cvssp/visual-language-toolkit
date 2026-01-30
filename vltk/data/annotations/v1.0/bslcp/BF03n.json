@@ -1,0 +1,1412 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BF03n",
+  "dataset": "bslcp",
+  "duration_sec": 55.926,
+  "segments": [
+    {
+      "start": 2.177,
+      "end": 2.798,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a1"
+      }
+    },
+    {
+      "start": 2.81,
+      "end": 3.192,
+      "label": "ADD-TO-SIGNBANK(START3)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a2"
+      }
+    },
+    {
+      "start": 3.201,
+      "end": 3.971,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a3"
+      }
+    },
+    {
+      "start": 3.982,
+      "end": 4.709,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a4"
+      }
+    },
+    {
+      "start": 4.721,
+      "end": 5.634,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a5"
+      }
+    },
+    {
+      "start": 5.644,
+      "end": 7.041,
+      "label": "?TRUE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a6"
+      }
+    },
+    {
+      "start": 7.053,
+      "end": 8.034,
+      "label": "EXPLAIN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a7"
+      }
+    },
+    {
+      "start": 8.046,
+      "end": 8.213,
+      "label": "NO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a8"
+      }
+    },
+    {
+      "start": 8.225,
+      "end": 8.646,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a9"
+      }
+    },
+    {
+      "start": 8.658,
+      "end": 8.945,
+      "label": "NO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a10"
+      }
+    },
+    {
+      "start": 8.957,
+      "end": 9.158,
+      "label": "PT:POSS1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a11"
+      }
+    },
+    {
+      "start": 9.173,
+      "end": 9.757,
+      "label": "FRIEND",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a12"
+      }
+    },
+    {
+      "start": 9.769,
+      "end": 11.341,
+      "label": "FS:RODDY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a13"
+      }
+    },
+    {
+      "start": 11.36,
+      "end": 11.609,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a14"
+      }
+    },
+    {
+      "start": 11.621,
+      "end": 11.842,
+      "label": "SIGN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a15"
+      }
+    },
+    {
+      "start": 11.854,
+      "end": 12.115,
+      "label": "NAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a16"
+      }
+    },
+    {
+      "start": 12.124,
+      "end": 12.918,
+      "label": "SN:RODDY(RED02)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a17"
+      }
+    },
+    {
+      "start": 12.932,
+      "end": 13.353,
+      "label": "WHY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a18"
+      }
+    },
+    {
+      "start": 13.365,
+      "end": 13.626,
+      "label": "PT:LBUOY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a19"
+      }
+    },
+    {
+      "start": 13.638,
+      "end": 13.908,
+      "label": "NAME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a20"
+      }
+    },
+    {
+      "start": 13.918,
+      "end": 16.149,
+      "label": "FS:REDERICK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a21"
+      }
+    },
+    {
+      "start": 16.163,
+      "end": 16.819,
+      "label": "FS:RED",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a22"
+      }
+    },
+    {
+      "start": 16.831,
+      "end": 17.346,
+      "label": "RED02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a23"
+      }
+    },
+    {
+      "start": 17.355,
+      "end": 17.812,
+      "label": "SN:RODDY(RED02)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a24"
+      }
+    },
+    {
+      "start": 17.822,
+      "end": 18.403,
+      "label": "HEARING02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a26"
+      }
+    },
+    {
+      "start": 18.413,
+      "end": 18.756,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a27"
+      }
+    },
+    {
+      "start": 18.768,
+      "end": 19.033,
+      "label": "PT:POSS1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a28"
+      }
+    },
+    {
+      "start": 19.043,
+      "end": 19.249,
+      "label": "VEHICLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a29"
+      }
+    },
+    {
+      "start": 19.264,
+      "end": 19.913,
+      "label": "ADD-TO-SIGNBANK(MECHANIC/TOOL)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a30"
+      }
+    },
+    {
+      "start": 19.927,
+      "end": 20.3,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a31"
+      }
+    },
+    {
+      "start": 20.312,
+      "end": 20.923,
+      "label": "EXPLAIN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a32"
+      }
+    },
+    {
+      "start": 20.935,
+      "end": 21.855,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a33"
+      }
+    },
+    {
+      "start": 21.865,
+      "end": 22.076,
+      "label": "AMAZED02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a34"
+      }
+    },
+    {
+      "start": 22.086,
+      "end": 22.335,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a35"
+      }
+    },
+    {
+      "start": 22.347,
+      "end": 22.634,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a36"
+      }
+    },
+    {
+      "start": 22.644,
+      "end": 22.907,
+      "label": "BEEN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a37"
+      }
+    },
+    {
+      "start": 22.919,
+      "end": 23.831,
+      "label": "GO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a38"
+      }
+    },
+    {
+      "start": 23.843,
+      "end": 24.239,
+      "label": "ADD-TO-SIGNBANK(UNKNOWN)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a39"
+      }
+    },
+    {
+      "start": 24.251,
+      "end": 24.643,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a40"
+      }
+    },
+    {
+      "start": 24.655,
+      "end": 26.691,
+      "label": "FS:BENONE(BELONE)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a41"
+      }
+    },
+    {
+      "start": 26.703,
+      "end": 27.394,
+      "label": "APPROACH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a42"
+      }
+    },
+    {
+      "start": 27.403,
+      "end": 29.038,
+      "label": "FS:DOWNHILL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a43"
+      }
+    },
+    {
+      "start": 29.052,
+      "end": 29.907,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a44"
+      }
+    },
+    {
+      "start": 29.919,
+      "end": 31.035,
+      "label": "YES02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a45"
+      }
+    },
+    {
+      "start": 31.047,
+      "end": 31.959,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a46"
+      }
+    },
+    {
+      "start": 31.971,
+      "end": 32.687,
+      "label": "TOW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a47"
+      }
+    },
+    {
+      "start": 32.701,
+      "end": 33.091,
+      "label": "G:RIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a48"
+      }
+    },
+    {
+      "start": 33.103,
+      "end": 33.619,
+      "label": "LEAVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a49"
+      }
+    },
+    {
+      "start": 33.631,
+      "end": 33.983,
+      "label": "TOW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a50"
+      }
+    },
+    {
+      "start": 33.995,
+      "end": 34.557,
+      "label": "TOW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a51"
+      }
+    },
+    {
+      "start": 34.572,
+      "end": 35.096,
+      "label": "LEAVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a52"
+      }
+    },
+    {
+      "start": 35.105,
+      "end": 35.812,
+      "label": "DRIVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a53"
+      }
+    },
+    {
+      "start": 35.822,
+      "end": 36.287,
+      "label": "ADD-TO-SIGNBANK(HOME3)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a54"
+      }
+    },
+    {
+      "start": 36.299,
+      "end": 36.591,
+      "label": "SELF",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a55"
+      }
+    },
+    {
+      "start": 36.6,
+      "end": 37.475,
+      "label": "DRIVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a56"
+      }
+    },
+    {
+      "start": 37.485,
+      "end": 37.987,
+      "label": "OTHER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a57"
+      }
+    },
+    {
+      "start": 37.999,
+      "end": 38.391,
+      "label": "TOW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a58"
+      }
+    },
+    {
+      "start": 38.403,
+      "end": 39.24,
+      "label": "?ONE-IS-AHEAD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a59"
+      }
+    },
+    {
+      "start": 39.249,
+      "end": 39.966,
+      "label": "DSEW(8)-BE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a60"
+      }
+    },
+    {
+      "start": 39.99,
+      "end": 40.076,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a61"
+      }
+    },
+    {
+      "start": 40.086,
+      "end": 40.274,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a62"
+      }
+    },
+    {
+      "start": 40.288,
+      "end": 40.519,
+      "label": "?DSEW(1-HORI)-BE:VEHICLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a63"
+      }
+    },
+    {
+      "start": 40.528,
+      "end": 41.721,
+      "label": "DSEW(1-HORI)-BE:VEHICLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a64"
+      }
+    },
+    {
+      "start": 41.73,
+      "end": 43.103,
+      "label": "DSH(FIST)-BE/G:CA:HOLDS-STEERING-WHEEL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a65"
+      }
+    },
+    {
+      "start": 43.115,
+      "end": 43.915,
+      "label": "?RED02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a66"
+      }
+    },
+    {
+      "start": 43.927,
+      "end": 44.835,
+      "label": "EMIT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a67"
+      }
+    },
+    {
+      "start": 44.847,
+      "end": 45.504,
+      "label": "?RED02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a68"
+      }
+    },
+    {
+      "start": 45.516,
+      "end": 45.673,
+      "label": "WHAT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a69"
+      }
+    },
+    {
+      "start": 45.682,
+      "end": 46.887,
+      "label": "DSH(FIST)-BE/G:CA:HOLDS-STEERING-WHEEL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a70"
+      }
+    },
+    {
+      "start": 46.899,
+      "end": 47.299,
+      "label": "SURPRISE04",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a71"
+      }
+    },
+    {
+      "start": 47.311,
+      "end": 47.899,
+      "label": "FIRE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a72"
+      }
+    },
+    {
+      "start": 47.911,
+      "end": 48.031,
+      "label": "GO-IN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a73"
+      }
+    },
+    {
+      "start": 48.043,
+      "end": 48.432,
+      "label": "PT:LOC/PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a74"
+      }
+    },
+    {
+      "start": 48.447,
+      "end": 48.639,
+      "label": "CARAVAN(FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a75"
+      }
+    },
+    {
+      "start": 48.649,
+      "end": 49.083,
+      "label": "CARAVAN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a76"
+      }
+    },
+    {
+      "start": 49.095,
+      "end": 49.455,
+      "label": "FIRE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a77"
+      }
+    },
+    {
+      "start": 49.467,
+      "end": 49.591,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a78"
+      }
+    },
+    {
+      "start": 49.603,
+      "end": 50.341,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a79"
+      }
+    },
+    {
+      "start": 50.347,
+      "end": 50.711,
+      "label": "SN:RODDY(RED02)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a80"
+      }
+    },
+    {
+      "start": 50.732,
+      "end": 52.319,
+      "label": "DSEW(8)-MOVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a81"
+      }
+    },
+    {
+      "start": 52.331,
+      "end": 52.799,
+      "label": "WAVE-HAND",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a82"
+      }
+    },
+    {
+      "start": 52.811,
+      "end": 53.011,
+      "label": "PT:LOC/PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a83"
+      }
+    },
+    {
+      "start": 53.023,
+      "end": 53.251,
+      "label": "PT:LOC/PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a84"
+      }
+    },
+    {
+      "start": 53.263,
+      "end": 53.663,
+      "label": "PT:LOC/PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a85"
+      }
+    },
+    {
+      "start": 53.675,
+      "end": 53.87,
+      "label": "PT:POSS3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a86"
+      }
+    },
+    {
+      "start": 53.884,
+      "end": 54.315,
+      "label": "SPOUSE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a87"
+      }
+    },
+    {
+      "start": 54.327,
+      "end": 54.847,
+      "label": "DSH(FIST)-MOVE/G:CA:WINDS-WINDOW-DOWN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a88"
+      }
+    },
+    {
+      "start": 54.859,
+      "end": 55.127,
+      "label": "ORAL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a89"
+      }
+    },
+    {
+      "start": 55.139,
+      "end": 55.509,
+      "label": "SHOUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a90"
+      }
+    },
+    {
+      "start": 55.521,
+      "end": 55.694,
+      "label": "SHOUT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a91"
+      }
+    },
+    {
+      "start": 55.701,
+      "end": 55.926,
+      "label": "ADD-TO-SIGNBANK(MAN2)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a92"
+      }
+    },
+    {
+      "start": 2.81,
+      "end": 3.192,
+      "label": "ADD-TO-SIGNBANK(START3)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a93"
+      }
+    },
+    {
+      "start": 3.201,
+      "end": 3.971,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a94"
+      }
+    },
+    {
+      "start": 5.644,
+      "end": 7.041,
+      "label": "?TRUE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a95"
+      }
+    },
+    {
+      "start": 7.053,
+      "end": 8.034,
+      "label": "EXPLAIN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a96"
+      }
+    },
+    {
+      "start": 8.225,
+      "end": 8.646,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a97"
+      }
+    },
+    {
+      "start": 8.658,
+      "end": 8.945,
+      "label": "NO",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a98"
+      }
+    },
+    {
+      "start": 9.173,
+      "end": 9.757,
+      "label": "FRIEND",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a99"
+      }
+    },
+    {
+      "start": 9.769,
+      "end": 11.341,
+      "label": "FS:RODDY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a100"
+      }
+    },
+    {
+      "start": 11.621,
+      "end": 11.842,
+      "label": "SIGN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a101"
+      }
+    },
+    {
+      "start": 13.365,
+      "end": 13.626,
+      "label": "LBUOY-TWO02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a102"
+      }
+    },
+    {
+      "start": 13.918,
+      "end": 16.149,
+      "label": "FS:REDERICK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a103"
+      }
+    },
+    {
+      "start": 16.163,
+      "end": 16.819,
+      "label": "FS:RED",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a104"
+      }
+    },
+    {
+      "start": 17.355,
+      "end": 17.812,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a105"
+      }
+    },
+    {
+      "start": 17.822,
+      "end": 18.403,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a160"
+      }
+    },
+    {
+      "start": 18.413,
+      "end": 18.756,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a107"
+      }
+    },
+    {
+      "start": 19.043,
+      "end": 19.249,
+      "label": "VEHICLE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a108"
+      }
+    },
+    {
+      "start": 19.264,
+      "end": 19.913,
+      "label": "ADD-TO-SIGNBANK(MEHANIC/TOOL)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a109"
+      }
+    },
+    {
+      "start": 20.312,
+      "end": 20.923,
+      "label": "EXPLAIN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a110"
+      }
+    },
+    {
+      "start": 21.865,
+      "end": 22.076,
+      "label": "AMAZED",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a111"
+      }
+    },
+    {
+      "start": 22.644,
+      "end": 22.907,
+      "label": "BEEN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a112"
+      }
+    },
+    {
+      "start": 24.655,
+      "end": 26.691,
+      "label": "FS:BENONE(BELONE)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a113"
+      }
+    },
+    {
+      "start": 26.703,
+      "end": 27.394,
+      "label": "APPROACH",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a114"
+      }
+    },
+    {
+      "start": 27.403,
+      "end": 29.038,
+      "label": "FS:DOWNHILL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a115"
+      }
+    },
+    {
+      "start": 31.971,
+      "end": 32.687,
+      "label": "TOW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a116"
+      }
+    },
+    {
+      "start": 33.103,
+      "end": 33.619,
+      "label": "LEAVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a117"
+      }
+    },
+    {
+      "start": 33.631,
+      "end": 33.983,
+      "label": "TOW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a118"
+      }
+    },
+    {
+      "start": 33.995,
+      "end": 34.557,
+      "label": "TOW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a119"
+      }
+    },
+    {
+      "start": 34.572,
+      "end": 35.096,
+      "label": "LEAVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a120"
+      }
+    },
+    {
+      "start": 35.105,
+      "end": 35.812,
+      "label": "DRIVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a121"
+      }
+    },
+    {
+      "start": 36.6,
+      "end": 37.475,
+      "label": "DRIVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a122"
+      }
+    },
+    {
+      "start": 37.485,
+      "end": 37.987,
+      "label": "OTHER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a123"
+      }
+    },
+    {
+      "start": 37.999,
+      "end": 38.391,
+      "label": "TOW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a124"
+      }
+    },
+    {
+      "start": 38.403,
+      "end": 39.24,
+      "label": "?ONE-IS-AHEAD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a125"
+      }
+    },
+    {
+      "start": 39.249,
+      "end": 39.966,
+      "label": "DSEW(8)-BE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a126"
+      }
+    },
+    {
+      "start": 39.99,
+      "end": 40.076,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a127"
+      }
+    },
+    {
+      "start": 40.288,
+      "end": 40.519,
+      "label": "?DSEW(1-HORI)-BE:VEHICLE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a128"
+      }
+    },
+    {
+      "start": 40.528,
+      "end": 41.721,
+      "label": "?DSEW(1-HORI)-BE:VEHICLE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a129"
+      }
+    },
+    {
+      "start": 41.73,
+      "end": 43.103,
+      "label": "DSH(FIST)-BE/G:CA:HOLDS-STEERING-WHEEL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a130"
+      }
+    },
+    {
+      "start": 45.682,
+      "end": 46.887,
+      "label": "DSH(FIST)-BE/G:CA:HOLDS-STEERING-WHEEL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a131"
+      }
+    },
+    {
+      "start": 47.911,
+      "end": 48.031,
+      "label": "DSEW(8)-BE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a132"
+      }
+    },
+    {
+      "start": 48.043,
+      "end": 48.432,
+      "label": "FBUOY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a133"
+      }
+    },
+    {
+      "start": 48.447,
+      "end": 48.639,
+      "label": "FBUOY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a134"
+      }
+    },
+    {
+      "start": 48.649,
+      "end": 49.083,
+      "label": "FBUOY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a135"
+      }
+    },
+    {
+      "start": 49.095,
+      "end": 49.455,
+      "label": "FBUOY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a136"
+      }
+    },
+    {
+      "start": 50.732,
+      "end": 52.319,
+      "label": "DSEW(8)-BE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a138"
+      }
+    },
+    {
+      "start": 52.331,
+      "end": 52.799,
+      "label": "WAVE-HAND",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a139"
+      }
+    },
+    {
+      "start": 53.884,
+      "end": 54.315,
+      "label": "SPOUSE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a140"
+      }
+    },
+    {
+      "start": 55.139,
+      "end": 55.509,
+      "label": "SHOUT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a141"
+      }
+    }
+  ],
+  "glosses": [
+    "G:WELL",
+    "ADD-TO-SIGNBANK(START3)",
+    "ADD-TO-SIGNBANK(START3)",
+    "G:WELL",
+    "G:WELL",
+    "PT:PRO3SG",
+    "PT:PRO1SG",
+    "?TRUE",
+    "?TRUE",
+    "EXPLAIN",
+    "EXPLAIN",
+    "NO",
+    "PT:PRO1SG",
+    "PT:PRO1SG",
+    "NO",
+    "NO",
+    "PT:POSS1SG",
+    "FRIEND",
+    "FRIEND",
+    "FS:RODDY",
+    "FS:RODDY",
+    "PT:PRO3SG",
+    "SIGN",
+    "SIGN",
+    "NAME",
+    "SN:RODDY(RED02)",
+    "WHY",
+    "PT:LBUOY",
+    "LBUOY-TWO02",
+    "NAME",
+    "FS:REDERICK",
+    "FS:REDERICK",
+    "FS:RED",
+    "FS:RED",
+    "RED02",
+    "SN:RODDY(RED02)",
+    "G:WELL",
+    "HEARING02",
+    "PT:PRO3SG",
+    "G:WELL",
+    "G:WELL",
+    "PT:POSS1SG",
+    "VEHICLE",
+    "VEHICLE",
+    "ADD-TO-SIGNBANK(MECHANIC/TOOL)",
+    "ADD-TO-SIGNBANK(MEHANIC/TOOL)",
+    "PT:PRO3SG",
+    "EXPLAIN",
+    "EXPLAIN",
+    "PT:PRO1SG",
+    "AMAZED02",
+    "AMAZED",
+    "PT:PRO1SG",
+    "PT:PRO3SG",
+    "BEEN",
+    "BEEN",
+    "GO",
+    "ADD-TO-SIGNBANK(UNKNOWN)",
+    "PT:LOC",
+    "FS:BENONE(BELONE)",
+    "FS:BENONE(BELONE)",
+    "APPROACH",
+    "APPROACH",
+    "FS:DOWNHILL",
+    "FS:DOWNHILL",
+    "PT:LOC",
+    "YES02",
+    "PT:LOC",
+    "TOW",
+    "TOW",
+    "G:RIGHT",
+    "LEAVE",
+    "LEAVE",
+    "TOW",
+    "TOW",
+    "TOW",
+    "TOW",
+    "LEAVE",
+    "LEAVE",
+    "DRIVE",
+    "DRIVE",
+    "ADD-TO-SIGNBANK(HOME3)",
+    "SELF",
+    "DRIVE",
+    "DRIVE",
+    "OTHER",
+    "OTHER",
+    "TOW",
+    "TOW",
+    "?ONE-IS-AHEAD",
+    "?ONE-IS-AHEAD",
+    "DSEW(8)-BE",
+    "DSEW(8)-BE",
+    "G:WELL",
+    "G:WELL",
+    "PT:PRO1SG",
+    "?DSEW(1-HORI)-BE:VEHICLE",
+    "?DSEW(1-HORI)-BE:VEHICLE",
+    "DSEW(1-HORI)-BE:VEHICLE",
+    "?DSEW(1-HORI)-BE:VEHICLE",
+    "DSH(FIST)-BE/G:CA:HOLDS-STEERING-WHEEL",
+    "DSH(FIST)-BE/G:CA:HOLDS-STEERING-WHEEL",
+    "?RED02",
+    "EMIT",
+    "?RED02",
+    "WHAT",
+    "DSH(FIST)-BE/G:CA:HOLDS-STEERING-WHEEL",
+    "DSH(FIST)-BE/G:CA:HOLDS-STEERING-WHEEL",
+    "SURPRISE04",
+    "FIRE",
+    "GO-IN",
+    "DSEW(8)-BE",
+    "PT:LOC/PT:PRO3SG",
+    "FBUOY",
+    "CARAVAN(FALSE-START)",
+    "FBUOY",
+    "CARAVAN",
+    "FBUOY",
+    "FIRE",
+    "FBUOY",
+    "PT:PRO1SG",
+    "PT:PRO3SG",
+    "SN:RODDY(RED02)",
+    "DSEW(8)-MOVE",
+    "DSEW(8)-BE",
+    "WAVE-HAND",
+    "WAVE-HAND",
+    "PT:LOC/PT:PRO3SG",
+    "PT:LOC/PT:PRO3SG",
+    "PT:LOC/PT:PRO3SG",
+    "PT:POSS3SG",
+    "SPOUSE",
+    "SPOUSE",
+    "DSH(FIST)-MOVE/G:CA:WINDS-WINDOW-DOWN",
+    "ORAL",
+    "SHOUT",
+    "SHOUT",
+    "SHOUT",
+    "ADD-TO-SIGNBANK(MAN2)"
+  ],
+  "metadata": {
+    "elan_tiers": [
+      "RH-IDgloss",
+      "LH-IDgloss"
+    ],
+    "elan_author": ""
+  },
+  "source": {
+    "format": "elan",
+    "path": "/vol/research/datasets/multiview/BSLCP/original_annotations/BF03n.eaf",
+    "converted_at": "2026-01-28T11:06:45.883514+00:00Z"
+  }
+}

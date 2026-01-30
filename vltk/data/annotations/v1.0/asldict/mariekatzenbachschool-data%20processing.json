@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-data%20processing",
+  "dataset": "asldict",
+  "video_relative_path": "videos/data%20processing.mp4",
+  "glosses": [
+    "data processing"
+  ],
+  "metadata": {
+    "word": "data processing",
+    "entry_word": "data processing",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/data%20processing.mp4",
+    "word_page_link": "https://www.signasl.org/sign/data-processing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.913969+00:00Z"
+  }
+}

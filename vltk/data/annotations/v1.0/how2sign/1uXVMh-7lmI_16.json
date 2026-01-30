@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1uXVMh-7lmI_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1uXVMh-7lmI-8-rgb_front.mp4",
+  "duration_sec": 228.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 198.68,
+      "end": 228.27,
+      "label": "So gardening to me is just like meeting everybody else that you meet in your life, you enjoy their company when they're there, and you invite them over whenever you can, but you realized that you can't possibly have every plant in the world in your garden, and it's about change, some plants stay for years and years, some plants go away after two years, but I never take it personally, because I know there's many more plants that I can meet in the future, that will enjoy my garden.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So gardening to me is just like meeting everybody else that you meet in your life, you enjoy their company when they're there, and you invite them over whenever you can, but you realized that you can't possibly have every plant in the world in your garden, and it's about change, some plants stay for years and years, some plants go away after two years, but I never take it personally, because I know there's many more plants that I can meet in the future, that will enjoy my garden.",
+  "metadata": {
+    "video_id": "1uXVMh-7lmI",
+    "sentence_id": "1uXVMh-7lmI_16",
+    "video_name": "1uXVMh-7lmI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.059239+00:00Z"
+  }
+}

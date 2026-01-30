@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-Bo59KWo7vc_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-Bo59KWo7vc-8-rgb_front.mp4",
+  "duration_sec": 27.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.29,
+      "end": 27.45,
+      "label": "And what I've just demonstrated does not tell anyone that I know anything about my platform, so let me rephrase it in a more specific way.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And what I've just demonstrated does not tell anyone that I know anything about my platform, so let me rephrase it in a more specific way.",
+  "metadata": {
+    "video_id": "-Bo59KWo7vc",
+    "sentence_id": "-Bo59KWo7vc_3",
+    "video_name": "-Bo59KWo7vc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.230366+00:00Z"
+  }
+}

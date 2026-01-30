@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E-njnp8kIXA_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E-njnp8kIXA-5-rgb_front.mp4",
+  "duration_sec": 82.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.78,
+      "end": 82.89,
+      "label": "He's either going to give an inside jab step or a shank move and he's going to go to the outside, he'll open his body up, looking back, keeping the defensive back on the inside and he'll get the pass to the outside.",
+      "tier": "translation"
+    }
+  ],
+  "text": "He's either going to give an inside jab step or a shank move and he's going to go to the outside, he'll open his body up, looking back, keeping the defensive back on the inside and he'll get the pass to the outside.",
+  "metadata": {
+    "video_id": "E-njnp8kIXA",
+    "sentence_id": "E-njnp8kIXA_10",
+    "video_name": "E-njnp8kIXA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.927903+00:00Z"
+  }
+}

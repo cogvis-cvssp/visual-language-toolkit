@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FStKSCmBx00_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FStKSCmBx00-4-rgb_front.mp4",
+  "duration_sec": 16.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.39,
+      "end": 16.65,
+      "label": "So she's going to come into her halfway lunge.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So she's going to come into her halfway lunge.",
+  "metadata": {
+    "video_id": "FStKSCmBx00",
+    "sentence_id": "FStKSCmBx00_2",
+    "video_name": "FStKSCmBx00-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.244902+00:00Z"
+  }
+}

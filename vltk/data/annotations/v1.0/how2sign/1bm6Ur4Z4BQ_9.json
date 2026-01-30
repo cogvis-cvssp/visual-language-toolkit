@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1bm6Ur4Z4BQ_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1bm6Ur4Z4BQ-8-rgb_front.mp4",
+  "duration_sec": 44.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.02,
+      "end": 44.4,
+      "label": "For a natural solution, try baking soda.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For a natural solution, try baking soda.",
+  "metadata": {
+    "video_id": "1bm6Ur4Z4BQ",
+    "sentence_id": "1bm6Ur4Z4BQ_9",
+    "video_name": "1bm6Ur4Z4BQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.464530+00:00Z"
+  }
+}

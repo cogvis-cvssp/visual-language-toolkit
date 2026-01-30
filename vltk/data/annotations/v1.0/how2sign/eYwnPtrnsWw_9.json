@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eYwnPtrnsWw_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eYwnPtrnsWw-8-rgb_front.mp4",
+  "duration_sec": 79.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 66.11,
+      "end": 79.24,
+      "label": "But you can also see I left some highlight light areas to show that she has kind of a sheen to her very dark straight hair.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But you can also see I left some highlight light areas to show that she has kind of a sheen to her very dark straight hair.",
+  "metadata": {
+    "video_id": "eYwnPtrnsWw",
+    "sentence_id": "eYwnPtrnsWw_9",
+    "video_name": "eYwnPtrnsWw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.478545+00:00Z"
+  }
+}

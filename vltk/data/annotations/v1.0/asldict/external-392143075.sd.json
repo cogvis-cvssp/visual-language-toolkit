@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392143075.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392143075.sd.mp4?s=0ae54054931efa09a4f00bf4a33b3421e9159827&profile_id=164",
+  "glosses": [
+    "geometry"
+  ],
+  "metadata": {
+    "word": "geometry",
+    "entry_word": "Geometry",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392143075.sd.mp4?s=0ae54054931efa09a4f00bf4a33b3421e9159827&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/geometry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.833469+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dq9LGNzm2Mo_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dq9LGNzm2Mo-8-rgb_front.mp4",
+  "duration_sec": 131.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 121.58,
+      "end": 131.34,
+      "label": "And the coarser that you have the coffee, the quicker the shot is going to pull, because the coffee--the water doesn't have as much resistance going through the pot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And the coarser that you have the coffee, the quicker the shot is going to pull, because the coffee--the water doesn't have as much resistance going through the pot.",
+  "metadata": {
+    "video_id": "dq9LGNzm2Mo",
+    "sentence_id": "dq9LGNzm2Mo_15",
+    "video_name": "dq9LGNzm2Mo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.304797+00:00Z"
+  }
+}

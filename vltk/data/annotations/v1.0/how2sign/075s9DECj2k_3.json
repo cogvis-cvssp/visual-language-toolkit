@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "075s9DECj2k_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/075s9DECj2k-5-rgb_front.mp4",
+  "duration_sec": 56.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 49.79,
+      "end": 56.88,
+      "label": "It is very important to be implemented into my technique using my backhand spring.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It is very important to be implemented into my technique using my backhand spring.",
+  "metadata": {
+    "video_id": "075s9DECj2k",
+    "sentence_id": "075s9DECj2k_3",
+    "video_name": "075s9DECj2k-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.688518+00:00Z"
+  }
+}

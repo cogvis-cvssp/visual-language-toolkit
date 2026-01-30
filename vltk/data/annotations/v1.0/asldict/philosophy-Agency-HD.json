@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "philosophy-Agency-HD",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Agency-HD.mp4",
+  "glosses": [
+    "agency"
+  ],
+  "metadata": {
+    "word": "agency",
+    "entry_word": "Agency",
+    "entry_source": "ASL Philosophy Resource",
+    "video_link": "https://media.signbsl.com/videos/asl/philosophy/mp4/Agency-HD.mp4",
+    "word_page_link": "https://www.signasl.org/sign/agency"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.447314+00:00Z"
+  }
+}

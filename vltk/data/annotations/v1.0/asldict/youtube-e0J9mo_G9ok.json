@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-e0J9mo_G9ok",
+  "dataset": "asldict",
+  "video_relative_path": "videos/e0J9mo_G9ok.mp4",
+  "glosses": [
+    "rationalist"
+  ],
+  "metadata": {
+    "word": "rationalist",
+    "entry_word": "rationalist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/e0J9mo_G9ok.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rationalist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.422707+00:00Z"
+  }
+}

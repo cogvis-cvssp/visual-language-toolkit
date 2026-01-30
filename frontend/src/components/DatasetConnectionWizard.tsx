@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils'
 interface DatasetConnectionWizardProps {
   onComplete: (connection: api.DatasetConnection) => void
   onCancel: () => void
+  initialName?: string
 }
 
 type WizardStep = 'name' | 'paths' | 'preview' | 'connecting'
@@ -36,19 +37,55 @@ const LANGUAGES = [
   { code: 'other', name: 'Other' },
 ]
 
+// Known dataset paths on the research network
+const DATASET_PATHS: Record<string, { video?: string; annotation?: string; feature?: string; language?: string }> = {
+  wlasl: {
+    video: '/vol/research/datasets/singlevideo/wlasl',
+    language: 'asl',
+  },
+  how2sign: {
+    video: '/vol/research/datasets/multiview/how2sign',
+    language: 'asl',
+  },
+  phoenix: {
+    video: '/vol/research/datasets/singlevideo/phoenix',
+    language: 'dgs',
+  },
+  bobsl: {
+    video: '/vol/research/datasets/singlevideo/bobsl',
+    language: 'bsl',
+  },
+  bslcp: {
+    video: '/vol/research/datasets/multiview/bslcp',
+    language: 'bsl',
+  },
+  'csl-daily': {
+    video: '/vol/research/datasets/singlevideo/csl-daily',
+    language: 'csl',
+  },
+  'asl-citizen': {
+    video: '/vol/research/datasets/singlevideo/asl-citizen',
+    language: 'asl',
+  },
+}
+
 export function DatasetConnectionWizard({
   onComplete,
   onCancel,
+  initialName,
 }: DatasetConnectionWizardProps) {
   const { addNotification } = useAppStore()
 
-  // Form state
-  const [step, setStep] = useState<WizardStep>('name')
-  const [name, setName] = useState('')
-  const [language, setLanguage] = useState('other')
-  const [videoRoot, setVideoRoot] = useState('')
-  const [annotationRoot, setAnnotationRoot] = useState('')
-  const [featureRoot, setFeatureRoot] = useState('')
+  // Check for known dataset paths
+  const knownPaths = initialName ? DATASET_PATHS[initialName.toLowerCase()] : undefined
+
+  // Form state - start at paths step if we have an initial name
+  const [step, setStep] = useState<WizardStep>(initialName ? 'paths' : 'name')
+  const [name, setName] = useState(initialName || '')
+  const [language, setLanguage] = useState(knownPaths?.language || 'other')
+  const [videoRoot, setVideoRoot] = useState(knownPaths?.video || '')
+  const [annotationRoot, setAnnotationRoot] = useState(knownPaths?.annotation || '')
+  const [featureRoot, setFeatureRoot] = useState(knownPaths?.feature || '')
 
   // Validation errors
   const [errors, setErrors] = useState<Record<string, string>>({})

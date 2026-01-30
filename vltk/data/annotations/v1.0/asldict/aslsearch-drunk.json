@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-drunk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/drunk.mp4",
+  "glosses": [
+    "sot"
+  ],
+  "metadata": {
+    "word": "sot",
+    "entry_word": "drunk",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/drunk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sot"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.242210+00:00Z"
+  }
+}

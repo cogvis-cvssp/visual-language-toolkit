@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6nGCjLzXUbs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6nGCjLzXUbs.mp4",
+  "glosses": [
+    "Islamic State of Afghanistan"
+  ],
+  "metadata": {
+    "word": "Islamic State of Afghanistan",
+    "entry_word": "Afghanistan",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6nGCjLzXUbs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/islamic-state-of-afghanistan"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.064939+00:00Z"
+  }
+}

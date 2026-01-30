@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-w15hgGZ4Ib8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/w15hgGZ4Ib8.mp4",
+  "glosses": [
+    "bite at bite on be fooled"
+  ],
+  "metadata": {
+    "word": "bite at bite on be fooled",
+    "entry_word": "bite at, bite on be fooled",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/w15hgGZ4Ib8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bite-at-bite-on-be-fooled"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.021206+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslbricks-say",
+  "dataset": "asldict",
+  "video_relative_path": "videos/say.mp4",
+  "glosses": [
+    "tell"
+  ],
+  "metadata": {
+    "word": "tell",
+    "entry_word": "say",
+    "entry_source": "ASL Bricks",
+    "video_link": "https://media.signbsl.com/videos/asl/aslbricks/mp4/say.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tell"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.334108+00:00Z"
+  }
+}

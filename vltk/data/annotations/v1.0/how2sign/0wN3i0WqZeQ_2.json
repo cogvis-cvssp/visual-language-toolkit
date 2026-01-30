@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0wN3i0WqZeQ_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0wN3i0WqZeQ-8-rgb_front.mp4",
+  "duration_sec": 30.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.66,
+      "end": 30.44,
+      "label": "You might be bored with Texas Holdem' maybe you have friends that play with that would be redisent to change from the Texas Holdem' cause of it's familiar area cause that is what you learned and you play it all the time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You might be bored with Texas Holdem' maybe you have friends that play with that would be redisent to change from the Texas Holdem' cause of it's familiar area cause that is what you learned and you play it all the time.",
+  "metadata": {
+    "video_id": "0wN3i0WqZeQ",
+    "sentence_id": "0wN3i0WqZeQ_2",
+    "video_name": "0wN3i0WqZeQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.177385+00:00Z"
+  }
+}

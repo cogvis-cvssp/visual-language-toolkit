@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-678",
+  "dataset": "asldict",
+  "video_relative_path": "videos/678.mp4",
+  "glosses": [
+    "three dimensional figure"
+  ],
+  "metadata": {
+    "word": "three dimensional figure",
+    "entry_word": "three-dimensional figure",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/678.mp4",
+    "word_page_link": "https://www.signasl.org/sign/three-dimensional-figure"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.521690+00:00Z"
+  }
+}

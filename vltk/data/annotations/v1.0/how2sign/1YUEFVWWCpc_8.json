@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1YUEFVWWCpc_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1YUEFVWWCpc-8-rgb_front.mp4",
+  "duration_sec": 64.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.29,
+      "end": 64.83,
+      "label": "I would want one even stiffer than this, that didn't have this give, because when you need to set that hook on a bigger fish or at greater depths, you want stoutness of that rod to work in your advantage.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I would want one even stiffer than this, that didn't have this give, because when you need to set that hook on a bigger fish or at greater depths, you want stoutness of that rod to work in your advantage.",
+  "metadata": {
+    "video_id": "1YUEFVWWCpc",
+    "sentence_id": "1YUEFVWWCpc_8",
+    "video_name": "1YUEFVWWCpc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.332484+00:00Z"
+  }
+}

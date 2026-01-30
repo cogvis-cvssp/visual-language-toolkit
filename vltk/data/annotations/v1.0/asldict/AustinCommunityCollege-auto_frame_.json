@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-auto_frame_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/auto_frame_.mp4",
+  "glosses": [
+    "framing"
+  ],
+  "metadata": {
+    "word": "framing",
+    "entry_word": "frame (car)",
+    "entry_source": "Austin Community College (Automotive)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/auto_frame_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/framing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.518634+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MMS3KRiA_4I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MMS3KRiA_4I.mp4",
+  "glosses": [
+    "Vicar of Christ"
+  ],
+  "metadata": {
+    "word": "Vicar of Christ",
+    "entry_word": "pope",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MMS3KRiA_4I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vicar-of-christ"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.754811+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qS4X3a2CyOo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qS4X3a2CyOo.mp4",
+  "glosses": [
+    "dopier"
+  ],
+  "metadata": {
+    "word": "dopier",
+    "entry_word": "dopier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qS4X3a2CyOo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dopier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.734378+00:00Z"
+  }
+}

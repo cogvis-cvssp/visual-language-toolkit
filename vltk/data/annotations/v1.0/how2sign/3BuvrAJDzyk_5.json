@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3BuvrAJDzyk_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3BuvrAJDzyk-3-rgb_front.mp4",
+  "duration_sec": 45.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.44,
+      "end": 45.78,
+      "label": "Start mixer off slowly before speeding it up a bit, the important thing when mixing it is that the egg yolk breaks before you speed it up this will help ensure you are not splattering the egg.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Start mixer off slowly before speeding it up a bit, the important thing when mixing it is that the egg yolk breaks before you speed it up this will help ensure you are not splattering the egg.",
+  "metadata": {
+    "video_id": "3BuvrAJDzyk",
+    "sentence_id": "3BuvrAJDzyk_5",
+    "video_name": "3BuvrAJDzyk-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.572854+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XUz3RXBC5GA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XUz3RXBC5GA.mp4",
+  "glosses": [
+    "push up"
+  ],
+  "metadata": {
+    "word": "push up",
+    "entry_word": "push up",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XUz3RXBC5GA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/push-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.210221+00:00Z"
+  }
+}

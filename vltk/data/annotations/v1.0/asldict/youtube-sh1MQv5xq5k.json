@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sh1MQv5xq5k",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sh1MQv5xq5k.mp4",
+  "glosses": [
+    "unspecialized"
+  ],
+  "metadata": {
+    "word": "unspecialized",
+    "entry_word": "unspecialized",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sh1MQv5xq5k.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unspecialized"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.521935+00:00Z"
+  }
+}

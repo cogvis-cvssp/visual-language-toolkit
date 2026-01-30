@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-U9Lnlz_v_og",
+  "dataset": "asldict",
+  "video_relative_path": "videos/U9Lnlz_v_og.mp4",
+  "glosses": [
+    "impel"
+  ],
+  "metadata": {
+    "word": "impel",
+    "entry_word": "impel",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/U9Lnlz_v_og.mp4",
+    "word_page_link": "https://www.signasl.org/sign/impel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.554947+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-D3rCkIeuek4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/D3rCkIeuek4.mp4",
+  "glosses": [
+    "on the spot"
+  ],
+  "metadata": {
+    "word": "on the spot",
+    "entry_word": "on the spot",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/D3rCkIeuek4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/on-the-spot"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.688249+00:00Z"
+  }
+}

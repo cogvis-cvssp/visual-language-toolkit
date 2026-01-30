@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-44d6BgCJiJw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/44d6BgCJiJw.mp4",
+  "glosses": [
+    "rodeo"
+  ],
+  "metadata": {
+    "word": "rodeo",
+    "entry_word": "rodeo",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/44d6BgCJiJw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rodeo"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.056156+00:00Z"
+  }
+}

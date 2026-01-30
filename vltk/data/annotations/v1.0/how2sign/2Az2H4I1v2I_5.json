@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Az2H4I1v2I_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Az2H4I1v2I-1-rgb_front.mp4",
+  "duration_sec": 53.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.04,
+      "end": 53.18,
+      "label": "So what he's going to do this time is he's going to catch the ball, we're going to kind of walk through this together.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what he's going to do this time is he's going to catch the ball, we're going to kind of walk through this together.",
+  "metadata": {
+    "video_id": "2Az2H4I1v2I",
+    "sentence_id": "2Az2H4I1v2I_5",
+    "video_name": "2Az2H4I1v2I-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.291510+00:00Z"
+  }
+}

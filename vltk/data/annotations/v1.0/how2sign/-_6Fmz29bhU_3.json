@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-_6Fmz29bhU_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-_6Fmz29bhU-1-rgb_front.mp4",
+  "duration_sec": 9.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.57,
+      "end": 9.71,
+      "label": "This is probably the most impressive one that I've got.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is probably the most impressive one that I've got.",
+  "metadata": {
+    "video_id": "-_6Fmz29bhU",
+    "sentence_id": "-_6Fmz29bhU_3",
+    "video_name": "-_6Fmz29bhU-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.300993+00:00Z"
+  }
+}

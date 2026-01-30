@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TzYMEx9PfTc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TzYMEx9PfTc.mp4",
+  "glosses": [
+    "board of trustees"
+  ],
+  "metadata": {
+    "word": "board of trustees",
+    "entry_word": "board of trustees",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TzYMEx9PfTc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/board-of-trustees"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.201328+00:00Z"
+  }
+}

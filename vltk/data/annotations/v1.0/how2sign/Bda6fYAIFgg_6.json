@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Bda6fYAIFgg_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Bda6fYAIFgg-8-rgb_front.mp4",
+  "duration_sec": 54.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.82,
+      "end": 54.32,
+      "label": "And again it's a plunge bra and it has the underwire and no padding.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And again it's a plunge bra and it has the underwire and no padding.",
+  "metadata": {
+    "video_id": "Bda6fYAIFgg",
+    "sentence_id": "Bda6fYAIFgg_6",
+    "video_name": "Bda6fYAIFgg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.330490+00:00Z"
+  }
+}

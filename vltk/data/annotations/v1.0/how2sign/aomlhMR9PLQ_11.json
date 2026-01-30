@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aomlhMR9PLQ_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aomlhMR9PLQ-8-rgb_front.mp4",
+  "duration_sec": 73.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.11,
+      "end": 73.41,
+      "label": "It, it doesn't make a lot of sense, people don't say why do you keep pushing through, it seems weird but I can't tell you the physics but for some reason it works.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It, it doesn't make a lot of sense, people don't say why do you keep pushing through, it seems weird but I can't tell you the physics but for some reason it works.",
+  "metadata": {
+    "video_id": "aomlhMR9PLQ",
+    "sentence_id": "aomlhMR9PLQ_11",
+    "video_name": "aomlhMR9PLQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.569097+00:00Z"
+  }
+}

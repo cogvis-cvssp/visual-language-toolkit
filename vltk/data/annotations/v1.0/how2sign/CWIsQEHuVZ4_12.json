@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CWIsQEHuVZ4_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CWIsQEHuVZ4-3-rgb_front.mp4",
+  "duration_sec": 49.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.83,
+      "end": 49.88,
+      "label": "Well, no deal, I'm going to give it another roll.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Well, no deal, I'm going to give it another roll.",
+  "metadata": {
+    "video_id": "CWIsQEHuVZ4",
+    "sentence_id": "CWIsQEHuVZ4_12",
+    "video_name": "CWIsQEHuVZ4-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.517975+00:00Z"
+  }
+}

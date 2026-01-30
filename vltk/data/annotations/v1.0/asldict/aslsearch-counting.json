@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-counting",
+  "dataset": "asldict",
+  "video_relative_path": "videos/counting.mp4",
+  "glosses": [
+    "tally"
+  ],
+  "metadata": {
+    "word": "tally",
+    "entry_word": "counting",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/counting.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tally"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.247095+00:00Z"
+  }
+}

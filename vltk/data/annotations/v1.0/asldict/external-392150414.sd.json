@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392150414.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392150414.sd.mp4?s=0f41f456449291807ba7ea6b2ceca58afe635272&profile_id=164",
+  "glosses": [
+    "travel"
+  ],
+  "metadata": {
+    "word": "travel",
+    "entry_word": "go",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392150414.sd.mp4?s=0f41f456449291807ba7ea6b2ceca58afe635272&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/travel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.906038+00:00Z"
+  }
+}

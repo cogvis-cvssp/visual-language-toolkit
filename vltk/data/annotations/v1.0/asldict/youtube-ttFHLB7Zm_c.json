@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ttFHLB7Zm_c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ttFHLB7Zm_c.mp4",
+  "glosses": [
+    "to and fro"
+  ],
+  "metadata": {
+    "word": "to and fro",
+    "entry_word": "back and forth",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ttFHLB7Zm_c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/to-and-fro"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.680187+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-dbw-ET2saoQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dbw-ET2saoQ.mp4",
+  "glosses": [
+    "walkover"
+  ],
+  "metadata": {
+    "word": "walkover",
+    "entry_word": "breeze",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/dbw-ET2saoQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/walkover"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.885661+00:00Z"
+  }
+}

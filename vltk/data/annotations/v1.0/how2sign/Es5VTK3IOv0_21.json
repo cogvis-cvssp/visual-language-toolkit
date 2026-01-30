@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Es5VTK3IOv0_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Es5VTK3IOv0-5-rgb_front.mp4",
+  "duration_sec": 232.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 223.26,
+      "end": 232.4,
+      "label": "These are just some basic things to know about nails when you're choosing the right nail for whatever type of application you're using them for.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are just some basic things to know about nails when you're choosing the right nail for whatever type of application you're using them for.",
+  "metadata": {
+    "video_id": "Es5VTK3IOv0",
+    "sentence_id": "Es5VTK3IOv0_21",
+    "video_name": "Es5VTK3IOv0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.145449+00:00Z"
+  }
+}

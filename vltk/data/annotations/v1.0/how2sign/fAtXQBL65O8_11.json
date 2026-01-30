@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fAtXQBL65O8_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fAtXQBL65O8-5-rgb_front.mp4",
+  "duration_sec": 73.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.93,
+      "end": 73.06,
+      "label": "A cross between a sports bra and then a regular bra bra.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A cross between a sports bra and then a regular bra bra.",
+  "metadata": {
+    "video_id": "fAtXQBL65O8",
+    "sentence_id": "fAtXQBL65O8_11",
+    "video_name": "fAtXQBL65O8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.567807+00:00Z"
+  }
+}

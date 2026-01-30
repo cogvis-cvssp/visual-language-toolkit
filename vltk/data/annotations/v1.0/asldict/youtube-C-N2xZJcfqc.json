@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-C-N2xZJcfqc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/C-N2xZJcfqc.mp4",
+  "glosses": [
+    "characterization"
+  ],
+  "metadata": {
+    "word": "characterization",
+    "entry_word": "characterisation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/C-N2xZJcfqc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/characterization"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.365094+00:00Z"
+  }
+}

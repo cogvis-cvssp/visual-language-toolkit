@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-INDONESIA-3324",
+  "dataset": "asldict",
+  "video_relative_path": "videos/INDONESIA-3324.mp4",
+  "glosses": [
+    "Republic of Indonesia"
+  ],
+  "metadata": {
+    "word": "Republic of Indonesia",
+    "entry_word": "Indonesia",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/INDONESIA-3324.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-indonesia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.816183+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-auto_receiver_drier_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/auto_receiver_drier_.mp4",
+  "glosses": [
+    "receiverdrier"
+  ],
+  "metadata": {
+    "word": "receiverdrier",
+    "entry_word": "Receiver/Drier",
+    "entry_source": "Austin Community College (Automotive)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/auto_receiver_drier_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/receiverdrier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.511123+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3qf2Ggfmlf4_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3qf2Ggfmlf4-5-rgb_front.mp4",
+  "duration_sec": 31.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.5,
+      "end": 31.67,
+      "label": "Earlier we used a sweep play which is a hand off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Earlier we used a sweep play which is a hand off.",
+  "metadata": {
+    "video_id": "3qf2Ggfmlf4",
+    "sentence_id": "3qf2Ggfmlf4_3",
+    "video_name": "3qf2Ggfmlf4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.776686+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ufLB6Z9FawU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ufLB6Z9FawU.mp4",
+  "glosses": [
+    "voluntarism"
+  ],
+  "metadata": {
+    "word": "voluntarism",
+    "entry_word": "voluntarism",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ufLB6Z9FawU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/voluntarism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.835498+00:00Z"
+  }
+}

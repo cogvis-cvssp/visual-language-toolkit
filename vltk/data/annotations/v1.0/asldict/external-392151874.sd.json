@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392151874.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392151874.sd.mp4?s=9653e3e4511fbc5fada9ff48dd405021bc26b5e1&profile_id=164",
+  "glosses": [
+    "shoot the breeze"
+  ],
+  "metadata": {
+    "word": "shoot the breeze",
+    "entry_word": "Gossip",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392151874.sd.mp4?s=9653e3e4511fbc5fada9ff48dd405021bc26b5e1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/shoot-the-breeze"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.752656+00:00Z"
+  }
+}

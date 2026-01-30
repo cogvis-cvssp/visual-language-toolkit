@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bWmqBLmHqUY_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bWmqBLmHqUY-8-rgb_front.mp4",
+  "duration_sec": 4.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.04,
+      "end": 4.04,
+      "label": "Today we're going to talk about how to choose a depilatory wax for your type of waxing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Today we're going to talk about how to choose a depilatory wax for your type of waxing.",
+  "metadata": {
+    "video_id": "bWmqBLmHqUY",
+    "sentence_id": "bWmqBLmHqUY_0",
+    "video_name": "bWmqBLmHqUY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.753000+00:00Z"
+  }
+}

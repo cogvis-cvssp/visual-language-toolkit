@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XHLD5PjKbUE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XHLD5PjKbUE.mp4",
+  "glosses": [
+    "turbulent"
+  ],
+  "metadata": {
+    "word": "turbulent",
+    "entry_word": "turbulent",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XHLD5PjKbUE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/turbulent"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.043572+00:00Z"
+  }
+}

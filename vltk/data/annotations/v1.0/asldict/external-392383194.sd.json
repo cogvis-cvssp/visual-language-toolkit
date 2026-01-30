@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392383194.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392383194.sd.mp4?s=d05ef1a3ffcd2b8ded7a05737e47a5596db7ec88&profile_id=164",
+  "glosses": [
+    "no wonder"
+  ],
+  "metadata": {
+    "word": "no wonder",
+    "entry_word": "No Wonder",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392383194.sd.mp4?s=d05ef1a3ffcd2b8ded7a05737e47a5596db7ec88&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/no-wonder"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.472461+00:00Z"
+  }
+}

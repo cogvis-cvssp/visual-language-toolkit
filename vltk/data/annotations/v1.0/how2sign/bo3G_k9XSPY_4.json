@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bo3G_k9XSPY_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bo3G_k9XSPY-8-rgb_front.mp4",
+  "duration_sec": 17.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.09,
+      "end": 17.18,
+      "label": "But the most important thing to do when you're landing a fish on a jig rod is, always maintain a straight line.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But the most important thing to do when you're landing a fish on a jig rod is, always maintain a straight line.",
+  "metadata": {
+    "video_id": "bo3G_k9XSPY",
+    "sentence_id": "bo3G_k9XSPY_4",
+    "video_name": "bo3G_k9XSPY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.844791+00:00Z"
+  }
+}

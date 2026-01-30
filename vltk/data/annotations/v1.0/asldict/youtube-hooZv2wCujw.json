@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hooZv2wCujw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hooZv2wCujw.mp4",
+  "glosses": [
+    "wait"
+  ],
+  "metadata": {
+    "word": "wait",
+    "entry_word": "wait",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hooZv2wCujw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wait"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.867697+00:00Z"
+  }
+}

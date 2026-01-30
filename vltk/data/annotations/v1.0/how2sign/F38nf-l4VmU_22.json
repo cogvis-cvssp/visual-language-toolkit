@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F38nf-l4VmU_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F38nf-l4VmU-5-rgb_front.mp4",
+  "duration_sec": 79.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.16,
+      "end": 79.71,
+      "label": "Specially, formulated for lips.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Specially, formulated for lips.",
+  "metadata": {
+    "video_id": "F38nf-l4VmU",
+    "sentence_id": "F38nf-l4VmU_22",
+    "video_name": "F38nf-l4VmU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.185102+00:00Z"
+  }
+}

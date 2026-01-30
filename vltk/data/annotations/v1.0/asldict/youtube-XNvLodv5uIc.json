@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XNvLodv5uIc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XNvLodv5uIc.mp4",
+  "glosses": [
+    "herald"
+  ],
+  "metadata": {
+    "word": "herald",
+    "entry_word": "herald",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XNvLodv5uIc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/herald"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.972715+00:00Z"
+  }
+}

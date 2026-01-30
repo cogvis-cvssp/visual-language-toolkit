@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EeVXp0hN3qY_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EeVXp0hN3qY-5-rgb_front.mp4",
+  "duration_sec": 54.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.94,
+      "end": 54.24,
+      "label": "Tongue piercings are very dangerous when they do get infected, and so I'm not even going to give any other option except for to go see a doctor.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Tongue piercings are very dangerous when they do get infected, and so I'm not even going to give any other option except for to go see a doctor.",
+  "metadata": {
+    "video_id": "EeVXp0hN3qY",
+    "sentence_id": "EeVXp0hN3qY_8",
+    "video_name": "EeVXp0hN3qY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.099625+00:00Z"
+  }
+}

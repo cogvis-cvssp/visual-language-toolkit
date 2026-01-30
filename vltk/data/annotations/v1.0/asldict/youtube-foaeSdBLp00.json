@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-foaeSdBLp00",
+  "dataset": "asldict",
+  "video_relative_path": "videos/foaeSdBLp00.mp4",
+  "glosses": [
+    "truculency"
+  ],
+  "metadata": {
+    "word": "truculency",
+    "entry_word": "truculence",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/foaeSdBLp00.mp4",
+    "word_page_link": "https://www.signasl.org/sign/truculency"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.000220+00:00Z"
+  }
+}

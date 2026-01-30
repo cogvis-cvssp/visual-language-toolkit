@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-kidding",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kidding.mp4",
+  "glosses": [
+    "kidding"
+  ],
+  "metadata": {
+    "word": "kidding",
+    "entry_word": "kidding",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/kidding.mp4",
+    "word_page_link": "https://www.signasl.org/sign/kidding"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.318117+00:00Z"
+  }
+}

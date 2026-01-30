@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391911927.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391911927.sd.mp4?s=d1f79170dc0121c31333041ae4985388ce6d27ff&profile_id=164",
+  "glosses": [
+    "cremation"
+  ],
+  "metadata": {
+    "word": "cremation",
+    "entry_word": "Cremation",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391911927.sd.mp4?s=d1f79170dc0121c31333041ae4985388ce6d27ff&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cremation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.537201+00:00Z"
+  }
+}

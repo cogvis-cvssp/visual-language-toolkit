@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391201029.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391201029.sd.mp4?s=4cd235e57aee4a75a103cdeb68780e5187a1a94a&profile_id=164",
+  "glosses": [
+    "besieged"
+  ],
+  "metadata": {
+    "word": "besieged",
+    "entry_word": "Besieged",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391201029.sd.mp4?s=4cd235e57aee4a75a103cdeb68780e5187a1a94a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/besieged"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.888987+00:00Z"
+  }
+}

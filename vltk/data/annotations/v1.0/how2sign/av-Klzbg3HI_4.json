@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "av-Klzbg3HI_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/av-Klzbg3HI-5-rgb_front.mp4",
+  "duration_sec": 72.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.31,
+      "end": 72.41,
+      "label": "The top part of the collar is just like your regular standard basic old collar and then I have it edge stitched because you're embellishing and you're creating something that has more of a personal look to it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The top part of the collar is just like your regular standard basic old collar and then I have it edge stitched because you're embellishing and you're creating something that has more of a personal look to it.",
+  "metadata": {
+    "video_id": "av-Klzbg3HI",
+    "sentence_id": "av-Klzbg3HI_4",
+    "video_name": "av-Klzbg3HI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.594540+00:00Z"
+  }
+}

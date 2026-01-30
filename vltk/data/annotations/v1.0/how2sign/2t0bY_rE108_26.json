@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2t0bY_rE108_26",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2t0bY_rE108-8-rgb_front.mp4",
+  "duration_sec": 135.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 131.29,
+      "end": 135.45,
+      "label": "If your clock isn't working, right now it's 2:41 here, if it's not working you can click that and then you'll go ahead and type in what time it is.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If your clock isn't working, right now it's 2:41 here, if it's not working you can click that and then you'll go ahead and type in what time it is.",
+  "metadata": {
+    "video_id": "2t0bY_rE108",
+    "sentence_id": "2t0bY_rE108_26",
+    "video_name": "2t0bY_rE108-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.502554+00:00Z"
+  }
+}

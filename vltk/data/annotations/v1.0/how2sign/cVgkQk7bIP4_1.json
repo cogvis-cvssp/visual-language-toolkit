@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cVgkQk7bIP4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cVgkQk7bIP4-5-rgb_front.mp4",
+  "duration_sec": 21.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.99,
+      "end": 21.93,
+      "label": "Myth number 7: my dog fears me and he know who's boss.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Myth number 7: my dog fears me and he know who's boss.",
+  "metadata": {
+    "video_id": "cVgkQk7bIP4",
+    "sentence_id": "cVgkQk7bIP4_1",
+    "video_name": "cVgkQk7bIP4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.039484+00:00Z"
+  }
+}

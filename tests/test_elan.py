@@ -3,10 +3,8 @@
 import tempfile
 from pathlib import Path
 
-import pytest
-
 from vltk.data.core import Segment, SegmentList
-from vltk.io.elan import read_eaf, write_eaf, get_eaf_tiers, get_eaf_metadata
+from vltk.io.elan import get_eaf_metadata, get_eaf_tiers, read_eaf, write_eaf
 
 
 class TestELANWriteRead:
@@ -14,11 +12,13 @@ class TestELANWriteRead:
 
     def test_write_read_roundtrip(self):
         """Test that segments survive write/read cycle."""
-        segments = SegmentList([
-            Segment(start=0.0, end=1.5, label="HELLO", tier="Gloss"),
-            Segment(start=1.5, end=3.0, label="WORLD", tier="Gloss"),
-            Segment(start=0.0, end=3.0, label="Hello world", tier="Translation"),
-        ])
+        segments = SegmentList(
+            [
+                Segment(start=0.0, end=1.5, label="HELLO", tier="Gloss"),
+                Segment(start=1.5, end=3.0, label="WORLD", tier="Gloss"),
+                Segment(start=0.0, end=3.0, label="Hello world", tier="Translation"),
+            ]
+        )
 
         with tempfile.NamedTemporaryFile(suffix=".eaf", delete=False) as f:
             output_path = Path(f.name)
@@ -43,9 +43,11 @@ class TestELANWriteRead:
 
     def test_write_with_video_link(self):
         """Test writing EAF with video link."""
-        segments = SegmentList([
-            Segment(start=0.0, end=1.0, label="TEST", tier="default"),
-        ])
+        segments = SegmentList(
+            [
+                Segment(start=0.0, end=1.0, label="TEST", tier="default"),
+            ]
+        )
 
         with tempfile.NamedTemporaryFile(suffix=".eaf", delete=False) as f:
             output_path = Path(f.name)
@@ -65,11 +67,13 @@ class TestELANWriteRead:
 
     def test_read_specific_tiers(self):
         """Test reading only specific tiers."""
-        segments = SegmentList([
-            Segment(start=0.0, end=1.0, label="A", tier="Tier1"),
-            Segment(start=0.0, end=1.0, label="B", tier="Tier2"),
-            Segment(start=0.0, end=1.0, label="C", tier="Tier3"),
-        ])
+        segments = SegmentList(
+            [
+                Segment(start=0.0, end=1.0, label="A", tier="Tier1"),
+                Segment(start=0.0, end=1.0, label="B", tier="Tier2"),
+                Segment(start=0.0, end=1.0, label="C", tier="Tier3"),
+            ]
+        )
 
         with tempfile.NamedTemporaryFile(suffix=".eaf", delete=False) as f:
             output_path = Path(f.name)
@@ -88,10 +92,12 @@ class TestELANWriteRead:
 
     def test_get_tiers(self):
         """Test getting tier names without loading all data."""
-        segments = SegmentList([
-            Segment(start=0.0, end=1.0, label="A", tier="Gloss"),
-            Segment(start=0.0, end=1.0, label="B", tier="Translation"),
-        ])
+        segments = SegmentList(
+            [
+                Segment(start=0.0, end=1.0, label="A", tier="Gloss"),
+                Segment(start=0.0, end=1.0, label="B", tier="Translation"),
+            ]
+        )
 
         with tempfile.NamedTemporaryFile(suffix=".eaf", delete=False) as f:
             output_path = Path(f.name)
@@ -107,9 +113,11 @@ class TestELANWriteRead:
 
     def test_time_precision(self):
         """Test that time values maintain precision."""
-        segments = SegmentList([
-            Segment(start=0.123, end=0.456, label="TEST", tier="default"),
-        ])
+        segments = SegmentList(
+            [
+                Segment(start=0.123, end=0.456, label="TEST", tier="default"),
+            ]
+        )
 
         with tempfile.NamedTemporaryFile(suffix=".eaf", delete=False) as f:
             output_path = Path(f.name)
@@ -127,10 +135,12 @@ class TestELANWriteRead:
 
     def test_empty_labels(self):
         """Test handling of empty labels."""
-        segments = SegmentList([
-            Segment(start=0.0, end=1.0, label=None, tier="default"),
-            Segment(start=1.0, end=2.0, label="", tier="default"),
-        ])
+        segments = SegmentList(
+            [
+                Segment(start=0.0, end=1.0, label=None, tier="default"),
+                Segment(start=1.0, end=2.0, label="", tier="default"),
+            ]
+        )
 
         with tempfile.NamedTemporaryFile(suffix=".eaf", delete=False) as f:
             output_path = Path(f.name)

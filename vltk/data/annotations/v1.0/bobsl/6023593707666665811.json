@@ -1,0 +1,2897 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "6023593707666665811",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/6023593707666665811.mp4",
+  "duration_sec": 1724.263,
+  "segments": [
+    {
+      "start": 12.856,
+      "end": 16.466,
+      "label": "Every morning, hundreds of thousands of passengers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 16.466,
+      "end": 19.146,
+      "label": "all over the country rely on trains to get to work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 19.146,
+      "end": 23.596,
+      "label": "And that number is growing rapidly every year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 23.596,
+      "end": 26.926,
+      "label": "As we all know, our trains are great when they work,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 26.926,
+      "end": 29.926,
+      "label": "but they are a nightmare when they go wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 31.846,
+      "end": 33.766,
+      "label": "Tonight on Bang,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 33.766,
+      "end": 36.256,
+      "label": "we scrutinize our rail system and ask",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.256,
+      "end": 40.656,
+      "label": "how is it ever going to deal with the surge in passenger numbers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.816,
+      "end": 47.266,
+      "label": "We see how we can squeeze more trains on to the existing tracks...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 47.266,
+      "end": 51.256,
+      "label": "All of this technology is going to revolutionize the way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 51.256,
+      "end": 54.396,
+      "label": "our railways will be run in the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 54.396,
+      "end": 58.006,
+      "label": "..how the weakest link is often the rails themselves...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 58.006,
+      "end": 62.036,
+      "label": "When a tiny crack from a bolt hole deepens,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 62.036,
+      "end": 65.696,
+      "label": "the consequences are not good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 65.696,
+      "end": 70.376,
+      "label": "And the truth behind frustrating delays caused by the \"wrong kind of leaf\"....",
+      "tier": "subtitle"
+    },
+    {
+      "start": 70.376,
+      "end": 73.656,
+      "label": "Wow. That is pretty incredible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 79.756,
+      "end": 85.196,
+      "label": "30 years ago, Britain's rail system was seen as a bit of a disaster.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 85.196,
+      "end": 88.096,
+      "label": "But they've truly turned the corner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.096,
+      "end": 92.736,
+      "label": "1.5 billion people a year use 7.2 million train services",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.736,
+      "end": 96.486,
+      "label": "over 32,000 kilometres of track.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.486,
+      "end": 101.976,
+      "label": "And passenger numbers are predicted to double in the next 30 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 101.976,
+      "end": 105.776,
+      "label": "But even with new lines like Crossrail",
+      "tier": "subtitle"
+    },
+    {
+      "start": 105.776,
+      "end": 109.426,
+      "label": "and possibly HS2 due to come on stream, the real problem is how to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.426,
+      "end": 112.426,
+      "label": "increase the capacity on the tracks we already have.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.026,
+      "end": 117.776,
+      "label": "And one way to do that could be to change the way the signals work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 121.056,
+      "end": 123.916,
+      "label": "Signals are not only used to keep the trains apart -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.916,
+      "end": 127.996,
+      "label": "they maximise capacity by keeping them as close together as is safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.996,
+      "end": 130.106,
+      "label": "For over 100 years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 130.106,
+      "end": 134.226,
+      "label": "the safest and most reliable way of controlling and managing the railways",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.226,
+      "end": 136.666,
+      "label": "has been the Fixed Block system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 136.666,
+      "end": 139.106,
+      "label": "It's actually pretty straightforward.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 139.106,
+      "end": 143.886,
+      "label": "First divide your track up into blocks potentially a few",
+      "tier": "subtitle"
+    },
+    {
+      "start": 143.886,
+      "end": 146.696,
+      "label": "kilometres long, separated by a signal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 146.696,
+      "end": 148.196,
+      "label": "This is the safety zone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.306,
+      "end": 152.796,
+      "label": "Then use the signals to let a train know",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.796,
+      "end": 155.046,
+      "label": "if it can safely enter a block or not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 155.046,
+      "end": 156.686,
+      "label": "And the simple rule is this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.686,
+      "end": 159.076,
+      "label": "If you have got a train in this block,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 159.076,
+      "end": 162.726,
+      "label": "the next train is forbidden from entering it until the train",
+      "tier": "subtitle"
+    },
+    {
+      "start": 162.726,
+      "end": 165.916,
+      "label": "exits the block.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.916,
+      "end": 168.496,
+      "label": "So this signal will stop this train from coming into",
+      "tier": "subtitle"
+    },
+    {
+      "start": 168.496,
+      "end": 171.686,
+      "label": "the block until this signal here has registered that this train has left.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.856,
+      "end": 175.336,
+      "label": "As long as this rule is followed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 175.336,
+      "end": 177.306,
+      "label": "a collision is simply not possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 179.606,
+      "end": 182.656,
+      "label": "The Fixed Block signalling system is safe and successful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 184.576,
+      "end": 186.406,
+      "label": "But it's also somewhat inefficient",
+      "tier": "subtitle"
+    },
+    {
+      "start": 186.406,
+      "end": 189.306,
+      "label": "because to remain safe, all these blocks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 189.306,
+      "end": 193.806,
+      "label": "need to be pretty big so the tracks end up mainly empty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 193.806,
+      "end": 197.416,
+      "label": "With our ever-increasing demand for trains,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 197.416,
+      "end": 201.876,
+      "label": "can the system that governs how our railways operate be improved, safely?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 204.876,
+      "end": 206.986,
+      "label": "Well, perhaps we can learn something",
+      "tier": "subtitle"
+    },
+    {
+      "start": 206.986,
+      "end": 208.996,
+      "label": "from how vehicles flow on our roads.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 214.246,
+      "end": 216.316,
+      "label": "I'm driving at 50 miles an hour",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.316,
+      "end": 218.706,
+      "label": "and if I need to make an emergency stop,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.706,
+      "end": 222.356,
+      "label": "the Highway Code dictates that I would need a total distance of 53 metres -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 222.356,
+      "end": 224.846,
+      "label": "that's 38m of braking distance",
+      "tier": "subtitle"
+    },
+    {
+      "start": 224.846,
+      "end": 227.186,
+      "label": "and 15m of thinking distance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 228.966,
+      "end": 231.216,
+      "label": "And if traffic builds up and I slow down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 231.216,
+      "end": 233.886,
+      "label": "my stopping distance, obviously, falls.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 233.886,
+      "end": 235.716,
+      "label": "The faster I am going,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 235.716,
+      "end": 238.816,
+      "label": "the larger the space in front needs to be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.816,
+      "end": 241.396,
+      "label": "And if I slow down, that space gets smaller.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 242.706,
+      "end": 245.466,
+      "label": "We could increase capacity on the railways",
+      "tier": "subtitle"
+    },
+    {
+      "start": 245.466,
+      "end": 247.906,
+      "label": "by getting trains to follow these principles too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 248.846,
+      "end": 252.316,
+      "label": "It's essentially like turning a fixed block system",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.316,
+      "end": 254.466,
+      "label": "into a moving block.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.466,
+      "end": 254.506,
+      "label": "And that's going to make",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.506,
+      "end": 257.046,
+      "label": "all the difference.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 257.046,
+      "end": 259.066,
+      "label": "So how would you make it work?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 259.066,
+      "end": 262.066,
+      "label": "Well, you'd need to know everything about the train in front -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 262.066,
+      "end": 264.686,
+      "label": "how fast it was moving, and its position.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.146,
+      "end": 268.866,
+      "label": "And if you knew your speed and your position,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 268.866,
+      "end": 272.476,
+      "label": "you could then calculate how close you can travel behind the first train safely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.476,
+      "end": 274.066,
+      "label": "Simple. In theory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 277.766,
+      "end": 279.976,
+      "label": "And it's exactly what they do here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 279.976,
+      "end": 283.066,
+      "label": "at the Docklands Light Railway in East London.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.066,
+      "end": 285.836,
+      "label": "Each train's exact position is worked out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.836,
+      "end": 288.126,
+      "label": "using wires laid out along the track.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 291.366,
+      "end": 294.226,
+      "label": "These wires transmit signals to and from the trains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.286,
+      "end": 301.536,
+      "label": "The loops of cable cross over every 25 metres along the track,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 301.536,
+      "end": 303.556,
+      "label": "and here's one of those points.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.556,
+      "end": 307.396,
+      "label": "Now, the train counts the amount of times that it travels over",
+      "tier": "subtitle"
+    },
+    {
+      "start": 307.396,
+      "end": 310.536,
+      "label": "one of these cross points and that's the crucial part of the system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 312.876,
+      "end": 316.206,
+      "label": "The train can count these cross points",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.206,
+      "end": 319.066,
+      "label": "because the electrical signal changes direction at each twist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 321.786,
+      "end": 324.935,
+      "label": "This is the train's on-board computer system,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.935,
+      "end": 327.095,
+      "label": "the nerve centre of the train,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 327.095,
+      "end": 330.135,
+      "label": "and let me show you what happens when the train passes over",
+      "tier": "subtitle"
+    },
+    {
+      "start": 330.135,
+      "end": 332.015,
+      "label": "one of these crossover points.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.015,
+      "end": 334.635,
+      "label": "The current is running in one direction as the train",
+      "tier": "subtitle"
+    },
+    {
+      "start": 334.635,
+      "end": 336.655,
+      "label": "approaches the crossover.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.655,
+      "end": 341.155,
+      "label": "At the crossover, it flips 180 degrees, what's called a phase change.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.155,
+      "end": 345.185,
+      "label": "This oscilloscope measures the direction of the signal below",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.185,
+      "end": 349.545,
+      "label": "and you can see how it flips as the loop passes underneath the train.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 351.885,
+      "end": 354.605,
+      "label": "And it's this that the train registers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 354.605,
+      "end": 357.465,
+      "label": "and counts every time it passes over a crossover.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 359.625,
+      "end": 364.035,
+      "label": "Each pulse identifies the train's position within the 25-metre loop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 366.655,
+      "end": 368.995,
+      "label": "Then a second system measures",
+      "tier": "subtitle"
+    },
+    {
+      "start": 368.995,
+      "end": 371.105,
+      "label": "how many times each train wheel rotates.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 373.595,
+      "end": 376.735,
+      "label": "Between these two systems, the train position can be tracked",
+      "tier": "subtitle"
+    },
+    {
+      "start": 376.735,
+      "end": 378.465,
+      "label": "down to just a few centimetres.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.905,
+      "end": 384.795,
+      "label": "The exact speed and position of each train is relayed back to this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.795,
+      "end": 388.455,
+      "label": "control centre and the computer system here calculates how",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.455,
+      "end": 391.405,
+      "label": "close to each other the trains can travel safely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.405,
+      "end": 394.505,
+      "label": "That information is then relayed back to the trains",
+      "tier": "subtitle"
+    },
+    {
+      "start": 394.505,
+      "end": 396.325,
+      "label": "so they can move accordingly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 398.295,
+      "end": 402.615,
+      "label": "Using moving block, the DLR's system is able to run more trains,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.615,
+      "end": 406.595,
+      "label": "closer together, than a conventional fixed block system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.595,
+      "end": 409.975,
+      "label": "Which means the line capacity can be far greater.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 412.035,
+      "end": 414.895,
+      "label": "And it's flexible enough to be able to deal with almost any",
+      "tier": "subtitle"
+    },
+    {
+      "start": 414.895,
+      "end": 416.815,
+      "label": "unexpected occurrence with ease.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 417.795,
+      "end": 421.035,
+      "label": "The police just delayed the train at platform two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 421.035,
+      "end": 423.565,
+      "label": "Any idea why that was?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 423.565,
+      "end": 426.655,
+      "label": "And the system is so safe, it's not only done away with all signals,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 426.655,
+      "end": 429.755,
+      "label": "but there's also the need for on-board drivers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 431.065,
+      "end": 433.925,
+      "label": "Thanks to all this technology, moving block is going to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 433.925,
+      "end": 437.165,
+      "label": "revolutionize the way our railways will be run in the future,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 437.165,
+      "end": 440.255,
+      "label": "dramatically increasing rail capacity and efficiency.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 443.115,
+      "end": 445.455,
+      "label": "With the technology now tried and tested,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.455,
+      "end": 448.925,
+      "label": "the moving block system is being considered for roll out over",
+      "tier": "subtitle"
+    },
+    {
+      "start": 448.925,
+      "end": 450.945,
+      "label": "the entire national rail network.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.485,
+      "end": 454.595,
+      "label": "And with this change,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 454.595,
+      "end": 457.505,
+      "label": "we could begin to see more trains and hopefully less overcrowding.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.615,
+      "end": 466.745,
+      "label": "But more and faster trains on the tracks has a serious downside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 466.745,
+      "end": 469.605,
+      "label": "The rails themselves wear out a lot quicker.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 469.605,
+      "end": 473.205,
+      "label": "And this can add up to more inefficiencies, as the tracks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 473.205,
+      "end": 475.465,
+      "label": "are manually checked and mended.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.945,
+      "end": 486.945,
+      "label": "This may not look special, but that train behind me is the fastest engineering train in the UK",
+      "tier": "subtitle"
+    },
+    {
+      "start": 486.945,
+      "end": 488.965,
+      "label": "and it's packed with technology.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.885,
+      "end": 494.305,
+      "label": "On board is the revolutionary rail measurement system called",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.305,
+      "end": 497.445,
+      "label": "Plain Line Pattern Recognition,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 497.445,
+      "end": 501.285,
+      "label": "most of which is carried just centimetres from the track.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 501.285,
+      "end": 504.435,
+      "label": "Underneath the train you've got an array of monitoring equipment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 504.435,
+      "end": 507.945,
+      "label": "Underneath here you've got two lasers which are capturing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.945,
+      "end": 512.635,
+      "label": "the track geometry and then here you've got seven cameras monitoring",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.635,
+      "end": 517.975,
+      "label": "the track from sleeper end to sleeper end in incredible detail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 519.765,
+      "end": 522.195,
+      "label": "This level of scrutiny is required",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.195,
+      "end": 527.165,
+      "label": "because of the unbelievable stresses the rails themselves are under.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 527.165,
+      "end": 531.435,
+      "label": "When the train is moving, the wheels touch a tiny surface area",
+      "tier": "subtitle"
+    },
+    {
+      "start": 531.435,
+      "end": 535.375,
+      "label": "of the track and in fact, if you were to take the entire length of the train,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 535.375,
+      "end": 539.965,
+      "label": "the total area covered is less than two mobile phones put together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 539.965,
+      "end": 543.105,
+      "label": "So you can imagine, with 100 tonnes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 543.105,
+      "end": 549.055,
+      "label": "of train pressing down on that tiny surface area, it's got to take its toll.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.385,
+      "end": 557.265,
+      "label": "Most significant is a phenomenon called rolling contact fatigue,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 557.265,
+      "end": 560.545,
+      "label": "which is a result of stressing the rail as the wheel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.545,
+      "end": 562.745,
+      "label": "presses down over and over again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.045,
+      "end": 567.955,
+      "label": "In fact, over its lifetime, a single rail will end up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 567.955,
+      "end": 570.995,
+      "label": "stressed by over a billion tonnes' worth of trains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.905,
+      "end": 576.815,
+      "label": "And the impact is worse at bends, where",
+      "tier": "subtitle"
+    },
+    {
+      "start": 576.815,
+      "end": 579.385,
+      "label": "the full weight of the train is thrown at the outer rail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 582.385,
+      "end": 584.875,
+      "label": "This is an example of rail fatigue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 584.875,
+      "end": 588.955,
+      "label": "If you look, those tiny cracks may look really innocent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.955,
+      "end": 592.655,
+      "label": "But over time, they are going to deepen and spread.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.655,
+      "end": 596.215,
+      "label": "And eventually, they can become very dangerous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 596.215,
+      "end": 599.685,
+      "label": "The consequences are similar to what happens",
+      "tier": "subtitle"
+    },
+    {
+      "start": 599.685,
+      "end": 604.755,
+      "label": "if I start bending a hacksaw blade, in that initially with that pressure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 604.755,
+      "end": 609.625,
+      "label": "you are OK, but with continued pressure, that's what happens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 609.625,
+      "end": 615.115,
+      "label": "The cracks deepen, the rail splits apart and you are in deep trouble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.325,
+      "end": 622.615,
+      "label": "Good evening. Four people have been killed and dozens injured",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.615,
+      "end": 626.315,
+      "label": "after an Intercity train derailed at high speed in Hertfordshire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.095,
+      "end": 632.685,
+      "label": "On the 17th of October 2000, an Intercity 225 bound for Leeds",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.685,
+      "end": 637.335,
+      "label": "entered a bend just south of Hatfield at around 185kph.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 637.335,
+      "end": 642.395,
+      "label": "As the forces mounted, the outer rail failed and the whole train",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.395,
+      "end": 647.595,
+      "label": "derailed. Four people lost their lives and over 70 were injured.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 648.955,
+      "end": 651.625,
+      "label": "And rails can fail in other ways too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 653.125,
+      "end": 655.425,
+      "label": "This piece of rail had a manufacturing defect",
+      "tier": "subtitle"
+    },
+    {
+      "start": 655.425,
+      "end": 657.625,
+      "label": "and with pressure, it grew",
+      "tier": "subtitle"
+    },
+    {
+      "start": 657.625,
+      "end": 661.235,
+      "label": "and you can see that is not looking healthy at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 661.235,
+      "end": 667.615,
+      "label": "And then here, this is what happens when a tiny crack from a bolt hole deepens",
+      "tier": "subtitle"
+    },
+    {
+      "start": 667.615,
+      "end": 670.895,
+      "label": "and as you can see, the consequences are not good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 670.895,
+      "end": 674.695,
+      "label": "Rails can be vulnerable in a number of other different ways.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 674.695,
+      "end": 678.255,
+      "label": "Their fasteners can come adrift, the joints can be misaligned,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.255,
+      "end": 680.365,
+      "label": "and the clamps go missing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 680.365,
+      "end": 683.315,
+      "label": "Any one of those can cause a disaster.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 685.565,
+      "end": 689.135,
+      "label": "Rail maintenance is a huge commitment for Network Rail,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.135,
+      "end": 691.245,
+      "label": "costing millions of pounds a year",
+      "tier": "subtitle"
+    },
+    {
+      "start": 691.245,
+      "end": 694.425,
+      "label": "and it's one they obviously take very seriously.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 695.785,
+      "end": 699.495,
+      "label": "Up until now, most of the inspection work on the railway",
+      "tier": "subtitle"
+    },
+    {
+      "start": 699.495,
+      "end": 702.355,
+      "label": "has been done by men walking along the track,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 702.355,
+      "end": 705.215,
+      "label": "spending millions of hours",
+      "tier": "subtitle"
+    },
+    {
+      "start": 705.215,
+      "end": 707.885,
+      "label": "checking and rechecking the state of the rails.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 707.885,
+      "end": 711.165,
+      "label": "But that is far from ideal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 711.165,
+      "end": 715.755,
+      "label": "The problem with manual inspection is that it is very slow -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 715.755,
+      "end": 719.975,
+      "label": "each rail has to be scrupulously surveyed by experts every few weeks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 719.975,
+      "end": 720.015,
+      "label": "Inspectors on the tracks is always a",
+      "tier": "subtitle"
+    },
+    {
+      "start": 720.015,
+      "end": 724.435,
+      "label": "safety issue and of course, all this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 724.435,
+      "end": 728.795,
+      "label": "time required for inspection ends up having an impact on passengers too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.195,
+      "end": 734.225,
+      "label": "But the new measurement train should make a real difference.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.225,
+      "end": 737.655,
+      "label": "We're travelling at 100mph and if you take look at that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 737.655,
+      "end": 740.745,
+      "label": "screen there, you can see the live images coming from the cameras",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.745,
+      "end": 742.855,
+      "label": "underneath the train.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 742.895,
+      "end": 746.465,
+      "label": "All of the data is being collated and stored here and then",
+      "tier": "subtitle"
+    },
+    {
+      "start": 746.465,
+      "end": 750.545,
+      "label": "when we get back to base, the drive can be removed and analysed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 752.745,
+      "end": 757.765,
+      "label": "The software then interprets the images and identifies potential problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.765,
+      "end": 762.075,
+      "label": "Those problems can be then checked by inspection experts, who can",
+      "tier": "subtitle"
+    },
+    {
+      "start": 762.075,
+      "end": 764.135,
+      "label": "order the appropriate action.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.135,
+      "end": 768.075,
+      "label": "It could be the start of a crack appearing in a joint or a weld",
+      "tier": "subtitle"
+    },
+    {
+      "start": 768.075,
+      "end": 770.985,
+      "label": "and if it goes unnoticed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 770.985,
+      "end": 774.025,
+      "label": "that weak point will carry on getting damaged.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 774.025,
+      "end": 774.065,
+      "label": "We try to find it early",
+      "tier": "subtitle"
+    },
+    {
+      "start": 774.065,
+      "end": 777.445,
+      "label": "before a problem occurs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 777.445,
+      "end": 780.405,
+      "label": "Do you know, the quality is just astounding,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.405,
+      "end": 783.924,
+      "label": "bearing in mind that the train can be travelling at over 100mph.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.924,
+      "end": 786.414,
+      "label": "Finding cracks and things like that is very easy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 786.414,
+      "end": 789.644,
+      "label": "because you can zoom in so for and the quality is perfect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 791.524,
+      "end": 795.274,
+      "label": "When a fault is found, their position is marked by GPS and",
+      "tier": "subtitle"
+    },
+    {
+      "start": 795.274,
+      "end": 800.054,
+      "label": "repair teams are sent direct to the problem within days or even hours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 800.054,
+      "end": 803.614,
+      "label": "At the moment, the new measurement train is covering",
+      "tier": "subtitle"
+    },
+    {
+      "start": 803.614,
+      "end": 805.444,
+      "label": "over 100,000 miles a year,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.444,
+      "end": 808.204,
+      "label": "and potentially, it can be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 808.204,
+      "end": 811.634,
+      "label": "rolled out across the whole of our railway network,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.634,
+      "end": 814.634,
+      "label": "significantly reducing trackside inspections",
+      "tier": "subtitle"
+    },
+    {
+      "start": 814.634,
+      "end": 818.054,
+      "label": "and ultimately increasing rail capacity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.054,
+      "end": 820.724,
+      "label": "Matt Brassington is the project manager.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 820.724,
+      "end": 823.494,
+      "label": "Can this technology really replace the experienced",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.494,
+      "end": 826.204,
+      "label": "eye of the track inspector?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 826.204,
+      "end": 827.804,
+      "label": "The inspectors on the train",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.804,
+      "end": 830.994,
+      "label": "are actually qualified track inspectors themselves",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.994,
+      "end": 832.964,
+      "label": "and the software that we have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 832.964,
+      "end": 836.004,
+      "label": "replicates what they would do on the ballast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 836.004,
+      "end": 839.944,
+      "label": "The system in its totality is far, far better than you would",
+      "tier": "subtitle"
+    },
+    {
+      "start": 839.944,
+      "end": 842.574,
+      "label": "get from a track patroller.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 842.574,
+      "end": 844.494,
+      "label": "How many hours will this save you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 844.494,
+      "end": 847.494,
+      "label": "Originally it took up to about 1.5 million man hours",
+      "tier": "subtitle"
+    },
+    {
+      "start": 847.494,
+      "end": 850.074,
+      "label": "to inspect national Network Rail's infrastructure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.074,
+      "end": 854.894,
+      "label": "This has now been halved by the introduction of plain line pattern recognition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 854.894,
+      "end": 858.414,
+      "label": "And this has a direct impact on passengers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 858.414,
+      "end": 862.114,
+      "label": "Fewer hours wasted by maintenance patrols on the tracks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.114,
+      "end": 865.964,
+      "label": "means routes are not out of action and can carry more passenger trains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.964,
+      "end": 868.444,
+      "label": "So that's more convenient for passengers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 868.444,
+      "end": 870.884,
+      "label": "and much safer for the inspection crews.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.054,
+      "end": 879.464,
+      "label": "The New Measurement Train is an impressive piece of technology",
+      "tier": "subtitle"
+    },
+    {
+      "start": 879.464,
+      "end": 883.074,
+      "label": "which should put an end to some of those frustrating",
+      "tier": "subtitle"
+    },
+    {
+      "start": 883.074,
+      "end": 887.854,
+      "label": "delays on the line and also prevent faults from becoming tragedies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.854,
+      "end": 892.024,
+      "label": "But there is one problem that not even this train can sort out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 892.024,
+      "end": 895.544,
+      "label": "and that's the age-old issue of leaves on the line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.264,
+      "end": 901.684,
+      "label": "It sounds like the worst excuse imaginable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 901.684,
+      "end": 904.124,
+      "label": "How could something as insignificant as leaves",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.124,
+      "end": 906.184,
+      "label": "affect a 100-tonne train?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.184,
+      "end": 908.484,
+      "label": "But they do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.484,
+      "end": 914.054,
+      "label": "In 2002, leaves caused over 500 days' worth of delays.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 914.054,
+      "end": 915.884,
+      "label": "And it's ultimately",
+      "tier": "subtitle"
+    },
+    {
+      "start": 915.884,
+      "end": 920.104,
+      "label": "because of how the train's wheels roll on the rails themselves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 921.514,
+      "end": 925.124,
+      "label": "One of the reasons that trains are so efficient at pulling heavy loads",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.124,
+      "end": 929.674,
+      "label": "whilst expending very little energy is the fact that their steel wheels,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 929.674,
+      "end": 931.354,
+      "label": "running on a steel rail,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 931.354,
+      "end": 934.634,
+      "label": "produce very little of what's called 'rolling resistance'.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 938.714,
+      "end": 941.154,
+      "label": "When any wheel rolls across a surface,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 941.154,
+      "end": 945.094,
+      "label": "the mass pressing down in it will cause it to deform.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 946.354,
+      "end": 950.294,
+      "label": "The larger that deformation, like in the case of a semi-flat tyre,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 950.294,
+      "end": 952.544,
+      "label": "the greater the rolling resistance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 954.234,
+      "end": 957.284,
+      "label": "As the wheel deforms, energy is lost",
+      "tier": "subtitle"
+    },
+    {
+      "start": 957.284,
+      "end": 960.374,
+      "label": "and I can tell you, it makes it much harder to cycle a bike.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.424,
+      "end": 966.324,
+      "label": "On a train, the deformation in the hard steel wheels",
+      "tier": "subtitle"
+    },
+    {
+      "start": 966.324,
+      "end": 968.864,
+      "label": "and on the rail is incredibly minor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.864,
+      "end": 971.904,
+      "label": "which equates to a tiny amount of rolling resistance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 973.174,
+      "end": 975.614,
+      "label": "But when it comes to stopping and starting,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 975.654,
+      "end": 978.374,
+      "label": "steel on steel presents some real problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.204,
+      "end": 983.344,
+      "label": "Let me show you what I mean using these two steel weights",
+      "tier": "subtitle"
+    },
+    {
+      "start": 983.344,
+      "end": 984.844,
+      "label": "and this steel plate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 984.844,
+      "end": 987.044,
+      "label": "The only difference between these two bits of steel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.044,
+      "end": 990.424,
+      "label": "is that there is a bit of rubber on the underside of this one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.424,
+      "end": 993.144,
+      "label": "Watch what happens when I tip the plate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.354,
+      "end": 996.894,
+      "label": "Of course the one without the rubber beneath it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 996.894,
+      "end": 998.444,
+      "label": "slips to the bottom quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.094,
+      "end": 1005.054,
+      "label": "Luckily, under normal conditions, there is just enough",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1005.054,
+      "end": 1008.474,
+      "label": "grip between the wheels and the track to allow the trains to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1008.474,
+      "end": 1010.254,
+      "label": "start with ease and, more importantly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1010.254,
+      "end": 1011.564,
+      "label": "to stop safely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1015.694,
+      "end": 1019.164,
+      "label": "But when there are leaves on the line it's a different matter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.164,
+      "end": 1021.694,
+      "label": "You see, leaves are made up of about 80% water,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1021.694,
+      "end": 1023.664,
+      "label": "and the rest is a complex combination",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.664,
+      "end": 1026.524,
+      "label": "of other substances, including cellulose, pectin",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1026.524,
+      "end": 1028.344,
+      "label": "and a type of fatty acid which",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1028.344,
+      "end": 1030.974,
+      "label": "happen to have lubricating properties.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1032.664,
+      "end": 1035.994,
+      "label": "Research has shown that soggy, slippy leaves are actually",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1035.994,
+      "end": 1038.754,
+      "label": "sucked onto the track by the passing trains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1039.924,
+      "end": 1043.344,
+      "label": "And once on the track, they are crushed to a pulp by the wheels.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.314,
+      "end": 1049.634,
+      "label": "The result is a thin black layer of crushed leaf matter,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.634,
+      "end": 1051.454,
+      "label": "about 25 microns thick -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.454,
+      "end": 1054.834,
+      "label": "that's thinner than the width of a human hair.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1054.834,
+      "end": 1056.284,
+      "label": "And when you get a little bit of rain,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.284,
+      "end": 1058.674,
+      "label": "this layer becomes incredibly slippery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1060.504,
+      "end": 1064.444,
+      "label": "This means that at peak time in the autumn, to avoid slipping,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.444,
+      "end": 1067.304,
+      "label": "trains have to accelerate and decelerate",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1067.304,
+      "end": 1072.274,
+      "label": "much more slowly than normal, resulting in frustrating delays.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1072.274,
+      "end": 1077.894,
+      "label": "So what does leaves on the line mean in terms of stopping distances?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1077.894,
+      "end": 1082.634,
+      "label": "When Nick and Ian slammed on the brakes at the stop flag over there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1082.634,
+      "end": 1084.414,
+      "label": "this is where they came to a stop,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.414,
+      "end": 1087.644,
+      "label": "and it's roughly where they would end up under normal conditions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1087.644,
+      "end": 1091.254,
+      "label": "But what would happen if there were crushed leaves on the rails?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1092.294,
+      "end": 1094.824,
+      "label": "We'll simulate the slippery effect of leaves by using",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1094.824,
+      "end": 1097.584,
+      "label": "a mix of washing up liquid and water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1097.584,
+      "end": 1101.474,
+      "label": "This stuff is actually less slippery than crushed wet leaves,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1101.474,
+      "end": 1105.224,
+      "label": "but it's easier to apply, which is why rail companies use this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1105.224,
+      "end": 1109.214,
+      "label": "when they are training drivers to handle low-adhesion conditions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1110.574,
+      "end": 1115.214,
+      "label": "Right, let's see what happens now when the train tries to stop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1115.214,
+      "end": 1116.194,
+      "label": "All right, lads.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1124.964,
+      "end": 1128.194,
+      "label": "Here were go - they are about to slam on the brakes at the stop flag.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.714,
+      "end": 1133.264,
+      "label": "Whoa...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1133.264,
+      "end": 1134.294,
+      "label": "Wow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.244,
+      "end": 1142.264,
+      "label": "That it pretty incredible -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1142.264,
+      "end": 1145.964,
+      "label": "three times the distance it stopped originally.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1145.964,
+      "end": 1149.854,
+      "label": "Our test is limited to a train speed of 16 kilometres per hour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1149.854,
+      "end": 1152.624,
+      "label": "and we only prepared 18 metres of line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1152.624,
+      "end": 1155.524,
+      "label": "Imagine what the effect would be on a 200-tonne express",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1155.524,
+      "end": 1158.714,
+      "label": "travelling at 160 kmph.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1160.494,
+      "end": 1163.214,
+      "label": "And this is ultimately why leaves on the track",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1163.214,
+      "end": 1165.134,
+      "label": "is no joke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1165.134,
+      "end": 1167.204,
+      "label": "And you might think to yourself, \"Why not just",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1167.204,
+      "end": 1169.174,
+      "label": "\"cut the trees bordering the railway line?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1169.174,
+      "end": 1170.814,
+      "label": "But it's not as simple as that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1173.294,
+      "end": 1176.484,
+      "label": "The answer goes back over 50 years...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1176.484,
+      "end": 1178.964,
+      "label": "Back in the steam locomotive era,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1178.964,
+      "end": 1182.484,
+      "label": "line-side vegetation was kept down by fires caused by sparks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1182.484,
+      "end": 1184.594,
+      "label": "from the trains engines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1184.594,
+      "end": 1187.924,
+      "label": "But as new diesel and electric trains took over from steam,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.924,
+      "end": 1189.004,
+      "label": "the trees thrived.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1191.574,
+      "end": 1193.594,
+      "label": "Now the trees are mature.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1193.594,
+      "end": 1196.124,
+      "label": "Of course, conservation plays a part here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1196.124,
+      "end": 1198.234,
+      "label": "but even if ecologists agreed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1198.234,
+      "end": 1202.594,
+      "label": "it would cost £2.5 billion to remove the trees along our tracks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1202.594,
+      "end": 1205.224,
+      "label": "making it financially unrealistic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1205.224,
+      "end": 1208.594,
+      "label": "Instead, Network Rail can use high-speed water jets",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1208.594,
+      "end": 1210.894,
+      "label": "which blast the leaves off the track,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1210.894,
+      "end": 1214.224,
+      "label": "and lay a mix of sand and aluminium, to aid traction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1215.344,
+      "end": 1219.004,
+      "label": "But it's not only leaves on the line that cause delays.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1219.004,
+      "end": 1221.724,
+      "label": "There is something else that should never be only the line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1221.724,
+      "end": 1222.704,
+      "label": "And that's us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1225.194,
+      "end": 1228.654,
+      "label": "To give you an example, last year, not a single person was killed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1228.654,
+      "end": 1229.834,
+      "label": "whilst on a train,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1229.834,
+      "end": 1232.874,
+      "label": "but 20 people lost their lives by being accidently",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.874,
+      "end": 1236.624,
+      "label": "hit by a train - and they were all trespassing on the railway lines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.164,
+      "end": 1241.084,
+      "label": "As well as the loss of human life,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1241.084,
+      "end": 1244.414,
+      "label": "the effect on the network of such a tragedy is massive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1246.054,
+      "end": 1250.454,
+      "label": "In January 2013, the cumulative delays caused by reports of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1250.454,
+      "end": 1253.884,
+      "label": "trespasses and collisions was a staggering 45 days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1255.144,
+      "end": 1257.394,
+      "label": "When you analyse the data, the victims were trying to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1257.394,
+      "end": 1260.204,
+      "label": "retrieve a lost phone or wallet, they were taking a short cut,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1260.204,
+      "end": 1264.144,
+      "label": "and the vast majority were young males aged between 16 and 30",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.144,
+      "end": 1267.144,
+      "label": "coming home after a late night on the weekend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1267.144,
+      "end": 1270.334,
+      "label": "Now, bravado and alcohol play a role in those fatalities,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1270.334,
+      "end": 1273.424,
+      "label": "but for all the victims, there might be another factor at play",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.424,
+      "end": 1276.804,
+      "label": "that you might find surprising - hearing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1276.804,
+      "end": 1280.504,
+      "label": "If I was standing on a track, I would be able to hear a train",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1280.504,
+      "end": 1283.084,
+      "label": "coming towards me, definitely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1283.084,
+      "end": 1287.724,
+      "label": "It's echoey and loud. You're going to hear it. It's going fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1287.724,
+      "end": 1290.394,
+      "label": "I'd imagine I would hear a train...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1290.394,
+      "end": 1292.134,
+      "label": "Probably.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1292.134,
+      "end": 1293.864,
+      "label": "They tend to make a bit of noise,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1293.864,
+      "end": 1296.634,
+      "label": "and occasionally they sound a horn, don't they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1301.644,
+      "end": 1304.364,
+      "label": "More than a third of us are convinced we'd be able",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.364,
+      "end": 1307.414,
+      "label": "to hear a train coming soon enough to get out of the way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1311.304,
+      "end": 1313.134,
+      "label": "But could we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1315.474,
+      "end": 1318.904,
+      "label": "Scientists at the University of Salford are finding out how",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.904,
+      "end": 1324.194,
+      "label": "fast people can react to a speeding train using an anechoic chamber.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1327.664,
+      "end": 1330.524,
+      "label": "So this is what an anechoic chamber looks like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.524,
+      "end": 1332.404,
+      "label": "Nice to meet you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.404,
+      "end": 1334.604,
+      "label": "So what are we going to do in here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.604,
+      "end": 1338.214,
+      "label": "So we are testing people's ability to detect an oncoming train",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1338.214,
+      "end": 1340.274,
+      "label": "when they are standing by a rail track.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1340.274,
+      "end": 1343.744,
+      "label": "So I'm going to be your guinea pig. Yes. What do you need me to do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1343.744,
+      "end": 1345.764,
+      "label": "I need you to sit on that chair over there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1345.764,
+      "end": 1348.244,
+      "label": "All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1348.244,
+      "end": 1350.304,
+      "label": "In this completely silent space,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1350.304,
+      "end": 1354.104,
+      "label": "Dr Fazenda will recreate the sound a train makes as it passes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1355.694,
+      "end": 1356.874,
+      "label": "The moment I hear it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1356.874,
+      "end": 1359.733,
+      "label": "I have to press the keyboard to stop the train and then",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1359.733,
+      "end": 1363.013,
+      "label": "identify its direction and speed...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1363.013,
+      "end": 1365.833,
+      "label": "All right, Bruno, let's go for it. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1367.983,
+      "end": 1370.193,
+      "label": "TRAIN APPROACHING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.193,
+      "end": 1373.943,
+      "label": "I think something was coming from the right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1373.943,
+      "end": 1375.343,
+      "label": "TRAIN APPROACHING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1375.343,
+      "end": 1378.623,
+      "label": "Slow. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.453,
+      "end": 1383.693,
+      "label": "TRAIN ON RAILS Left.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1383.693,
+      "end": 1385.233,
+      "label": "That was a fast train.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.413,
+      "end": 1388.193,
+      "label": "OK, so how did I do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1388.193,
+      "end": 1389.693,
+      "label": "You missed one out of three",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.693,
+      "end": 1394.613,
+      "label": "and unfortunately, one miss is one death.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1394.613,
+      "end": 1397.243,
+      "label": "So I would be dead? Yes, on one occasion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1397.243,
+      "end": 1400.143,
+      "label": "It's far more difficult that I would have imagined.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1402.063,
+      "end": 1405.163,
+      "label": "Even with no distractions, I still got one wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.383,
+      "end": 1409.243,
+      "label": "How much harder would it be in the outside world?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1413.463,
+      "end": 1416.603,
+      "label": "What would happen if your hearing was impaired or muffled",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1416.603,
+      "end": 1419.273,
+      "label": "because you were listening to music on headphones,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1419.273,
+      "end": 1421.473,
+      "label": "or had just been at a loud concert or bar?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1422.693,
+      "end": 1425.693,
+      "label": "The reason why sound can become muffled after being exposed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1425.693,
+      "end": 1427.333,
+      "label": "to loud music in a nightclub is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1427.333,
+      "end": 1431.033,
+      "label": "actually due to a protective mechanism within the ear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1431.033,
+      "end": 1435.913,
+      "label": "Your ear is made up of the outer, middle and inner ear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1435.913,
+      "end": 1440.183,
+      "label": "And the eardrum is connected to the inner ear by three little",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1440.183,
+      "end": 1444.253,
+      "label": "bones that lever to allow the sounds to reach the inner ear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.253,
+      "end": 1446.273,
+      "label": "Now when you are exposed to loud music,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1446.273,
+      "end": 1450.023,
+      "label": "the brain registers this loudness and signals to the muscles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1450.023,
+      "end": 1453.023,
+      "label": "attached to these little bones to tense up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1453.023,
+      "end": 1454.993,
+      "label": "And so, the bones don't lever quite so much,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1454.993,
+      "end": 1458.183,
+      "label": "and minimise the amount of sound which reaches the inner ear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1458.183,
+      "end": 1461.743,
+      "label": "LOUD MUSIC AND MUFFLED SPEECH Now this is reversible - it's temporary hearing loss...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.743,
+      "end": 1465.263,
+      "label": "Now this is reversible - it's temporary hearing loss,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1465.263,
+      "end": 1467.833,
+      "label": "but it can last several hours depending on the length",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1467.833,
+      "end": 1470.983,
+      "label": "of exposure and the loudness of the sound you have been exposed to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1476.083,
+      "end": 1479.743,
+      "label": "Because we can't get our subject exposed to loud sound,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1479.743,
+      "end": 1485.553,
+      "label": "we filter the signals to emulate how we would hear the sound as",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.553,
+      "end": 1487.153,
+      "label": "if they had been in a nightclub.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.153,
+      "end": 1488.553,
+      "label": "So it's going to be more muffled?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1488.553,
+      "end": 1490.343,
+      "label": "Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1490.343,
+      "end": 1493.623,
+      "label": "But muffled hearing isn't the only factor at play here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1493.623,
+      "end": 1496.623,
+      "label": "Another hazard is concentration.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1496.623,
+      "end": 1499.903,
+      "label": "In the first test, the train had my full attention.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.903,
+      "end": 1502.993,
+      "label": "But the reality is that much of the time we aren't",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1502.993,
+      "end": 1505.903,
+      "label": "giving our surroundings our full attention because we are",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.903,
+      "end": 1509.933,
+      "label": "listening to music, talking with friends or using our phones.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1511.953,
+      "end": 1513.683,
+      "label": "And I'm thinking, who would realistically",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1513.683,
+      "end": 1516.123,
+      "label": "look at their phone when we are crossing the track?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1516.123,
+      "end": 1518.233,
+      "label": "But we are so used to hearing, \"Beep-beep\",",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1518.233,
+      "end": 1521.653,
+      "label": "you are quite likely to whip it out and see who's been contacting you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1521.653,
+      "end": 1523.103,
+      "label": "as you're doing something.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1525.263,
+      "end": 1528.963,
+      "label": "As I listen to the muffled sound, Dr Fazenda simulates this lack of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.963,
+      "end": 1532.063,
+      "label": "attention by having me read a book.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1532.063,
+      "end": 1534.123,
+      "label": "The book will give us the situation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1534.123,
+      "end": 1536.983,
+      "label": "where your attention is diverted into reading the book.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1536.983,
+      "end": 1539.703,
+      "label": "So you'll have to read a passage of this book out loud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1539.703,
+      "end": 1541.153,
+      "label": "Out loud?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1541.153,
+      "end": 1545.283,
+      "label": "Yes, so I know that you are actually paying attention,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1545.283,
+      "end": 1549.963,
+      "label": "and the task is still to tell me where the train is coming from.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1549.963,
+      "end": 1552.973,
+      "label": "I shall read the chapter on cake and carpentry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.973,
+      "end": 1554.843,
+      "label": "That sounds very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1554.843,
+      "end": 1560.563,
+      "label": "\"Whitstable is wonderful, the sort of place where Enid...\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1560.563,
+      "end": 1562.113,
+      "label": "Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1562.113,
+      "end": 1563.983,
+      "label": "Slowish, I think...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.983,
+      "end": 1567.543,
+      "label": "\"The sort of place where Enid Blyton children still go to buy ginger pop",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1567.543,
+      "end": 1570.223,
+      "label": "\"and paper kites for a shilling...\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1570.223,
+      "end": 1573.543,
+      "label": "Whoa! That was a bit close.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.543,
+      "end": 1575.193,
+      "label": "Am I dead!?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1575.193,
+      "end": 1576.833,
+      "label": "\"With shopping bags, off to buy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1576.833,
+      "end": 1579.833,
+      "label": "\"a bit of haddock for his lordship's tea.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1579.833,
+      "end": 1583.203,
+      "label": "That was right and it was really fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1583.203,
+      "end": 1586.533,
+      "label": "OK. How many times did I die on the tracks?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1586.533,
+      "end": 1589.163,
+      "label": "I'm afraid you have died twice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1590.983,
+      "end": 1592.253,
+      "label": "Why? What did I get wrong?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1592.253,
+      "end": 1596.193,
+      "label": "Both of these trains sneaked up on you before you were able",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.193,
+      "end": 1598.203,
+      "label": "to tell they were there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1598.203,
+      "end": 1599.943,
+      "label": "And what is more interesting is that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1599.943,
+      "end": 1604.253,
+      "label": "you are getting your sides wrong a lot more and the speeds. Really?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1604.253,
+      "end": 1606.643,
+      "label": "So why did I get the direction wrong?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1606.643,
+      "end": 1609.973,
+      "label": "One of the things is because your hearing system",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1609.973,
+      "end": 1612.553,
+      "label": "has been somewhat changed you are",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1612.553,
+      "end": 1616.633,
+      "label": "missing out some of the frequency content which will give you a better",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.633,
+      "end": 1620.523,
+      "label": "estimation of direction and that, of course, is one of the problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1620.523,
+      "end": 1623.803,
+      "label": "The other problem is that your attention is somewhere else,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1623.803,
+      "end": 1627.133,
+      "label": "so to estimate something that is a little bit more critical,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1627.133,
+      "end": 1630.923,
+      "label": "requires a bit more thought and you haven't got that cognitive",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1630.923,
+      "end": 1634.023,
+      "label": "ability any more because you are focusing on something else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1634.023,
+      "end": 1638.663,
+      "label": "It is shocking how dangerous this actually is from being distracted",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1638.663,
+      "end": 1642.273,
+      "label": "a little bit from having been out in a loud place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1642.273,
+      "end": 1644.143,
+      "label": "It's sobering.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1646.823,
+      "end": 1646.863,
+      "label": "Dr Fazenda has repeated",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1646.863,
+      "end": 1649.633,
+      "label": "this experiment with many",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1649.633,
+      "end": 1652.963,
+      "label": "different subjects, and the results are always the same.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1660.933,
+      "end": 1663.743,
+      "label": "It all adds up - the way sound emanates from trains,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1663.743,
+      "end": 1665.893,
+      "label": "listening to loud music, distractions,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1665.893,
+      "end": 1667.633,
+      "label": "they are all a recipe for disaster",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1667.633,
+      "end": 1667.673,
+      "label": "when it comes to accidents",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1667.673,
+      "end": 1670.023,
+      "label": "on rail tracks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1670.023,
+      "end": 1671.943,
+      "label": "Let's face it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1671.943,
+      "end": 1674.613,
+      "label": "there are only two places you should be on the railway -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1674.613,
+      "end": 1678.833,
+      "label": "safely on the platform or on the train.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1678.833,
+      "end": 1683.103,
+      "label": "Even with Crossrail and possibly HS2 coming on stream in the future,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1683.103,
+      "end": 1686.853,
+      "label": "our existing system will continue to be put under huge pressure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1686.853,
+      "end": 1689.623,
+      "label": "as passenger number increases.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1690.933,
+      "end": 1692.333,
+      "label": "The one thing we do know is that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1692.333,
+      "end": 1694.443,
+      "label": "passenger numbers are set to increase,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1694.443,
+      "end": 1698.103,
+      "label": "but with the right investment and the right technology,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1698.103,
+      "end": 1701.383,
+      "label": "the trains will run on time, most of the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1705.373,
+      "end": 1709.353,
+      "label": "Next week, Bang is asking if science can offer any relief",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1709.353,
+      "end": 1712.633,
+      "label": "as the refugee crisis in Syria worsens...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1712.633,
+      "end": 1714.513,
+      "label": "In the meantime, to find",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1714.513,
+      "end": 1718.123,
+      "label": "out about careers in the railways check out the website at /bang.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1718.123,
+      "end": 1720.703,
+      "label": "And to find out more about the science of rail,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1720.703,
+      "end": 1724.263,
+      "label": "follow the links to the Open University's interactive pages.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "6023593707666665811"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/6023593707666665811.vtt",
+    "converted_at": "2026-01-28T11:49:17.958352+00:00Z"
+  }
+}

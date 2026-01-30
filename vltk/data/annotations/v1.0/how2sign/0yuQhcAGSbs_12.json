@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0yuQhcAGSbs_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0yuQhcAGSbs-5-rgb_front.mp4",
+  "duration_sec": 99.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.97,
+      "end": 99.28,
+      "label": "So those are the two things that we're going to take a look at to try to refute the persuasive claim.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So those are the two things that we're going to take a look at to try to refute the persuasive claim.",
+  "metadata": {
+    "video_id": "0yuQhcAGSbs",
+    "sentence_id": "0yuQhcAGSbs_12",
+    "video_name": "0yuQhcAGSbs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.245302+00:00Z"
+  }
+}

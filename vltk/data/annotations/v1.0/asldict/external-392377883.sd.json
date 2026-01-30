@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392377883.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392377883.sd.mp4?s=6b6fffee57778e834cfd0542086b9ae4f2cfad51&profile_id=164",
+  "glosses": [
+    "milton ontario"
+  ],
+  "metadata": {
+    "word": "milton ontario",
+    "entry_word": "Milton (Ontario)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392377883.sd.mp4?s=6b6fffee57778e834cfd0542086b9ae4f2cfad51&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/milton-ontario"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.520931+00:00Z"
+  }
+}

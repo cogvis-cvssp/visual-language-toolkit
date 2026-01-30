@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FSEbzZjZg0A_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FSEbzZjZg0A-5-rgb_front.mp4",
+  "duration_sec": 14.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.82,
+      "end": 14.65,
+      "label": "This how to is on Jump Kick, this is called Heel Kick Double Jump Heel Kick.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This how to is on Jump Kick, this is called Heel Kick Double Jump Heel Kick.",
+  "metadata": {
+    "video_id": "FSEbzZjZg0A",
+    "sentence_id": "FSEbzZjZg0A_2",
+    "video_name": "FSEbzZjZg0A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.239577+00:00Z"
+  }
+}

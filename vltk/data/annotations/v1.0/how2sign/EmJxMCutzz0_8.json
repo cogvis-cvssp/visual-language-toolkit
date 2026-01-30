@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EmJxMCutzz0_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EmJxMCutzz0-5-rgb_front.mp4",
+  "duration_sec": 75.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.11,
+      "end": 75.39,
+      "label": "And now we're going to change it and hold and just jab to one side so the other arm is up as if you were blocking your face.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And now we're going to change it and hold and just jab to one side so the other arm is up as if you were blocking your face.",
+  "metadata": {
+    "video_id": "EmJxMCutzz0",
+    "sentence_id": "EmJxMCutzz0_8",
+    "video_name": "EmJxMCutzz0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.125921+00:00Z"
+  }
+}

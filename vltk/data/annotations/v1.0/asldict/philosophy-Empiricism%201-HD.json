@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "philosophy-Empiricism%201-HD",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Empiricism%201-HD.mp4",
+  "glosses": [
+    "sensationalism"
+  ],
+  "metadata": {
+    "word": "sensationalism",
+    "entry_word": "Empiricism",
+    "entry_source": "ASL Philosophy Resource",
+    "video_link": "https://media.signbsl.com/videos/asl/philosophy/mp4/Empiricism%201-HD.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sensationalism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.546651+00:00Z"
+  }
+}

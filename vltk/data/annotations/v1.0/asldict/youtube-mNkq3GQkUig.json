@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mNkq3GQkUig",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mNkq3GQkUig.mp4",
+  "glosses": [
+    "young woman"
+  ],
+  "metadata": {
+    "word": "young woman",
+    "entry_word": "girl",
+    "entry_source": "Linguistics Girl",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mNkq3GQkUig.mp4",
+    "word_page_link": "https://www.signasl.org/sign/young-woman"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.410194+00:00Z"
+  }
+}

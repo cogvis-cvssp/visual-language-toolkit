@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_arc_strikes_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_arc_strikes_.mp4",
+  "glosses": [
+    "arc strikes"
+  ],
+  "metadata": {
+    "word": "arc strikes",
+    "entry_word": "Arc Strikes",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_arc_strikes_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/arc-strikes"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.023147+00:00Z"
+  }
+}

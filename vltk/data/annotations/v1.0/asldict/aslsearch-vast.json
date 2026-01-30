@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-vast",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vast.mp4",
+  "glosses": [
+    "vast"
+  ],
+  "metadata": {
+    "word": "vast",
+    "entry_word": "vast",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/vast.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vast"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.682389+00:00Z"
+  }
+}

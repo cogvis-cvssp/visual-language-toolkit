@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392196053.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392196053.sd.mp4?s=05621d4e9d004adcf0585e15d8b725e44e700092&profile_id=164",
+  "glosses": [
+    "spontaneously"
+  ],
+  "metadata": {
+    "word": "spontaneously",
+    "entry_word": "Impromptu",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392196053.sd.mp4?s=05621d4e9d004adcf0585e15d8b725e44e700092&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/spontaneously"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.394217+00:00Z"
+  }
+}

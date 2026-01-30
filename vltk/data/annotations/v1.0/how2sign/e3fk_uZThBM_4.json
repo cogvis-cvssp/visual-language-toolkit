@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e3fk_uZThBM_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e3fk_uZThBM-8-rgb_front.mp4",
+  "duration_sec": 59.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.16,
+      "end": 59.35,
+      "label": "The aggressive uh, swimming, aggressive white water swimming is where the guide, or an experienced, um, white water person is taking control of their situation and swimming aggressively, uh, from one side of the river to the other, either to the quickest point on shore or to avoid, uh, a certain obstacle while youâre out there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The aggressive uh, swimming, aggressive white water swimming is where the guide, or an experienced, um, white water person is taking control of their situation and swimming aggressively, uh, from one side of the river to the other, either to the quickest point on shore or to avoid, uh, a certain obstacle while youâre out there.",
+  "metadata": {
+    "video_id": "e3fk_uZThBM",
+    "sentence_id": "e3fk_uZThBM_4",
+    "video_name": "e3fk_uZThBM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.335457+00:00Z"
+  }
+}

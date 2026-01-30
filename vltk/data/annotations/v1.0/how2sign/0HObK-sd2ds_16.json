@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0HObK-sd2ds_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0HObK-sd2ds-5-rgb_front.mp4",
+  "duration_sec": 172.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 167.61,
+      "end": 172.03,
+      "label": "It has a lot of color and it just adds fun zip.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It has a lot of color and it just adds fun zip.",
+  "metadata": {
+    "video_id": "0HObK-sd2ds",
+    "sentence_id": "0HObK-sd2ds_16",
+    "video_name": "0HObK-sd2ds-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.928808+00:00Z"
+  }
+}

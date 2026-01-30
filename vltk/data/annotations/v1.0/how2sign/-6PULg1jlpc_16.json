@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-6PULg1jlpc_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-6PULg1jlpc-5-rgb_front.mp4",
+  "duration_sec": 130.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 124.0,
+      "end": 130.11,
+      "label": "Remember, cleansing your skin is very easy and you can do it yourself at home.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Remember, cleansing your skin is very easy and you can do it yourself at home.",
+  "metadata": {
+    "video_id": "-6PULg1jlpc",
+    "sentence_id": "-6PULg1jlpc_16",
+    "video_name": "-6PULg1jlpc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.090660+00:00Z"
+  }
+}

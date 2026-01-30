@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392757630.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392757630.sd.mp4?s=5de6e68937b2fa8186a1173553603966c6e5e5e9&profile_id=164",
+  "glosses": [
+    "very small"
+  ],
+  "metadata": {
+    "word": "very small",
+    "entry_word": "Very Small",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392757630.sd.mp4?s=5de6e68937b2fa8186a1173553603966c6e5e5e9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/very-small"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.734237+00:00Z"
+  }
+}

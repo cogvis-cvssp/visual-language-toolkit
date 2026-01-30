@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dvbjlbs5rm0_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dvbjlbs5rm0-2-rgb_front.mp4",
+  "duration_sec": 27.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.53,
+      "end": 27.38,
+      "label": "So all you do is you stand somewhere on your floor and you're going to pick an object on the floor, if you have a tile or something like a crack in the floor that you can jump across, makes it a little easier.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So all you do is you stand somewhere on your floor and you're going to pick an object on the floor, if you have a tile or something like a crack in the floor that you can jump across, makes it a little easier.",
+  "metadata": {
+    "video_id": "dvbjlbs5rm0",
+    "sentence_id": "dvbjlbs5rm0_3",
+    "video_name": "dvbjlbs5rm0-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.321889+00:00Z"
+  }
+}

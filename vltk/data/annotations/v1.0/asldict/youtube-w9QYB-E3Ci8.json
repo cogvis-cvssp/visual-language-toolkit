@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-w9QYB-E3Ci8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/w9QYB-E3Ci8.mp4",
+  "glosses": [
+    "pervade"
+  ],
+  "metadata": {
+    "word": "pervade",
+    "entry_word": "pervade",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/w9QYB-E3Ci8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pervade"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.271236+00:00Z"
+  }
+}

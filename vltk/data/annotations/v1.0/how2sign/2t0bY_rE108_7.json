@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2t0bY_rE108_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2t0bY_rE108-8-rgb_front.mp4",
+  "duration_sec": 41.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.95,
+      "end": 41.09,
+      "label": "Whenever you see something that is microwavable, it'll say to microwave it on a medium, high or low, of course, this is the button that you want to press to adjust that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Whenever you see something that is microwavable, it'll say to microwave it on a medium, high or low, of course, this is the button that you want to press to adjust that.",
+  "metadata": {
+    "video_id": "2t0bY_rE108",
+    "sentence_id": "2t0bY_rE108_7",
+    "video_name": "2t0bY_rE108-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.504926+00:00Z"
+  }
+}

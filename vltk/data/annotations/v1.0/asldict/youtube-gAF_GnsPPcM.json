@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gAF_GnsPPcM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gAF_GnsPPcM.mp4",
+  "glosses": [
+    "speech read"
+  ],
+  "metadata": {
+    "word": "speech read",
+    "entry_word": "lip read",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gAF_GnsPPcM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/speech-read"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.324314+00:00Z"
+  }
+}

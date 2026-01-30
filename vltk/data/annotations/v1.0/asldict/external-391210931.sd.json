@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391210931.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391210931.sd.mp4?s=9f2bd387a3c8106dde172a10ef15debf9d839bdf&profile_id=164",
+  "glosses": [
+    "bowtie"
+  ],
+  "metadata": {
+    "word": "bowtie",
+    "entry_word": "Bowtie",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391210931.sd.mp4?s=9f2bd387a3c8106dde172a10ef15debf9d839bdf&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/bowtie"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.428455+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oBJP3CDLQ6Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oBJP3CDLQ6Y.mp4",
+  "glosses": [
+    "cut in dance"
+  ],
+  "metadata": {
+    "word": "cut in dance",
+    "entry_word": "cut in-dance",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oBJP3CDLQ6Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cut-in-dance"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.795363+00:00Z"
+  }
+}

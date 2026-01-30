@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lYCpyY-wHkA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lYCpyY-wHkA.mp4",
+  "glosses": [
+    "Aladdin"
+  ],
+  "metadata": {
+    "word": "Aladdin",
+    "entry_word": "aladdin",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lYCpyY-wHkA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/aladdin"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.523136+00:00Z"
+  }
+}

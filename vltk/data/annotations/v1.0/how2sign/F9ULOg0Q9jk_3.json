@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F9ULOg0Q9jk_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F9ULOg0Q9jk-9-rgb_front.mp4",
+  "duration_sec": 19.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.87,
+      "end": 19.96,
+      "label": "So, starting with your right foot, you're going to step to the side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, starting with your right foot, you're going to step to the side.",
+  "metadata": {
+    "video_id": "F9ULOg0Q9jk",
+    "sentence_id": "F9ULOg0Q9jk_3",
+    "video_name": "F9ULOg0Q9jk-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.205433+00:00Z"
+  }
+}

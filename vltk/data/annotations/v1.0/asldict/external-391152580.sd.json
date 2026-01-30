@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391152580.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391152580.sd.mp4?s=503ca7a28e7dd94e9aa53512c8d611302230a094&profile_id=164",
+  "glosses": [
+    "tributary"
+  ],
+  "metadata": {
+    "word": "tributary",
+    "entry_word": "Affluent",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391152580.sd.mp4?s=503ca7a28e7dd94e9aa53512c8d611302230a094&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tributary"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.947154+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-notice",
+  "dataset": "asldict",
+  "video_relative_path": "videos/notice.mp4",
+  "glosses": [
+    "observe"
+  ],
+  "metadata": {
+    "word": "observe",
+    "entry_word": "notice",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/notice.mp4",
+    "word_page_link": "https://www.signasl.org/sign/observe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.535730+00:00Z"
+  }
+}

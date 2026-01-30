@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-pencils%20down",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pencils%20down.mp4",
+  "glosses": [
+    "pencils down"
+  ],
+  "metadata": {
+    "word": "pencils down",
+    "entry_word": "pencils down",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/pencils%20down.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pencils-down"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.182459+00:00Z"
+  }
+}

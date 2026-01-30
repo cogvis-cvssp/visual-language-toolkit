@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zEr7L_Int84",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zEr7L_Int84.mp4",
+  "glosses": [
+    "automatize"
+  ],
+  "metadata": {
+    "word": "automatize",
+    "entry_word": "automatise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zEr7L_Int84.mp4",
+    "word_page_link": "https://www.signasl.org/sign/automatize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.340969+00:00Z"
+  }
+}

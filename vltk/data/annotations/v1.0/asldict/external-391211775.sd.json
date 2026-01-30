@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391211775.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391211775.sd.mp4?s=f5e7c68b841d753f4cd077ad8471c85de194a06e&profile_id=164",
+  "glosses": [
+    "psyche"
+  ],
+  "metadata": {
+    "word": "psyche",
+    "entry_word": "Brain",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391211775.sd.mp4?s=f5e7c68b841d753f4cd077ad8471c85de194a06e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/psyche"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.110256+00:00Z"
+  }
+}

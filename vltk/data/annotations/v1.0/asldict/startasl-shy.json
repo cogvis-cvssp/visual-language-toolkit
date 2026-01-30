@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-shy",
+  "dataset": "asldict",
+  "video_relative_path": "videos/shy.mp4",
+  "glosses": [
+    "shy"
+  ],
+  "metadata": {
+    "word": "shy",
+    "entry_word": "shy",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/shy.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.810690+00:00Z"
+  }
+}

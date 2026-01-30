@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-HFELj_PR1VM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/HFELj_PR1VM.mp4",
+  "glosses": [
+    "peacetime"
+  ],
+  "metadata": {
+    "word": "peacetime",
+    "entry_word": "peacetime",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/HFELj_PR1VM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/peacetime"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.127876+00:00Z"
+  }
+}

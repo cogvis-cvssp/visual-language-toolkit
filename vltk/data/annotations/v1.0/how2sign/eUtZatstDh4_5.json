@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eUtZatstDh4_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eUtZatstDh4-5-rgb_front.mp4",
+  "duration_sec": 89.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.03,
+      "end": 89.07,
+      "label": "So the elasticity in the heart tissue wears out, and that's when you run into problems with things like congestive heart failure; where you no longer have the ability to pump blood to the rest of your body.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So the elasticity in the heart tissue wears out, and that's when you run into problems with things like congestive heart failure; where you no longer have the ability to pump blood to the rest of your body.",
+  "metadata": {
+    "video_id": "eUtZatstDh4",
+    "sentence_id": "eUtZatstDh4_5",
+    "video_name": "eUtZatstDh4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.463534+00:00Z"
+  }
+}

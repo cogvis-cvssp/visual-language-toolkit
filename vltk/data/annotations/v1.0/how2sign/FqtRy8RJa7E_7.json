@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FqtRy8RJa7E_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FqtRy8RJa7E-3-rgb_front.mp4",
+  "duration_sec": 45.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.83,
+      "end": 45.7,
+      "label": "An Ace is worth one, it needs a queen which is worth twelve.",
+      "tier": "translation"
+    }
+  ],
+  "text": "An Ace is worth one, it needs a queen which is worth twelve.",
+  "metadata": {
+    "video_id": "FqtRy8RJa7E",
+    "sentence_id": "FqtRy8RJa7E_7",
+    "video_name": "FqtRy8RJa7E-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.312328+00:00Z"
+  }
+}

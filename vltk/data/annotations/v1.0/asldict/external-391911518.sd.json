@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391911518.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391911518.sd.mp4?s=73765eaf710437d9ab6aa40fca06bb494082ef0f&profile_id=164",
+  "glosses": [
+    "starter"
+  ],
+  "metadata": {
+    "word": "starter",
+    "entry_word": "Crank",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391911518.sd.mp4?s=73765eaf710437d9ab6aa40fca06bb494082ef0f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/starter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.552208+00:00Z"
+  }
+}

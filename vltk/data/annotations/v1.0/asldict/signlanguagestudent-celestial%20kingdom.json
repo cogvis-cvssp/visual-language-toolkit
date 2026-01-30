@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-celestial%20kingdom",
+  "dataset": "asldict",
+  "video_relative_path": "videos/celestial%20kingdom.mp4",
+  "glosses": [
+    "Celestial Kingdom"
+  ],
+  "metadata": {
+    "word": "Celestial Kingdom",
+    "entry_word": "celestial kingdom",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/celestial%20kingdom.mp4",
+    "word_page_link": "https://www.signasl.org/sign/celestial-kingdom"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.231621+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-value",
+  "dataset": "asldict",
+  "video_relative_path": "videos/value.mp4",
+  "glosses": [
+    "value"
+  ],
+  "metadata": {
+    "word": "value",
+    "entry_word": "value",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/value.mp4",
+    "word_page_link": "https://www.signasl.org/sign/value"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.658359+00:00Z"
+  }
+}

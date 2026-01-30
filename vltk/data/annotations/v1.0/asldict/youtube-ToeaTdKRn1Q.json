@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ToeaTdKRn1Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ToeaTdKRn1Q.mp4",
+  "glosses": [
+    "chop up"
+  ],
+  "metadata": {
+    "word": "chop up",
+    "entry_word": "chop",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ToeaTdKRn1Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/chop-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.531365+00:00Z"
+  }
+}

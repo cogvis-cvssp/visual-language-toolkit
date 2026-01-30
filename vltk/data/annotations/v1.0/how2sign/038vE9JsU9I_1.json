@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "038vE9JsU9I_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/038vE9JsU9I-8-rgb_front.mp4",
+  "duration_sec": 7.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.14,
+      "end": 7.9,
+      "label": "First off I'm going to start off with a little baby powder.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First off I'm going to start off with a little baby powder.",
+  "metadata": {
+    "video_id": "038vE9JsU9I",
+    "sentence_id": "038vE9JsU9I_1",
+    "video_name": "038vE9JsU9I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.597545+00:00Z"
+  }
+}

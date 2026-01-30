@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pxlZNR4c2Ks",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pxlZNR4c2Ks.mp4",
+  "glosses": [
+    "quirkiness"
+  ],
+  "metadata": {
+    "word": "quirkiness",
+    "entry_word": "quirk",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pxlZNR4c2Ks.mp4",
+    "word_page_link": "https://www.signasl.org/sign/quirkiness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.311143+00:00Z"
+  }
+}

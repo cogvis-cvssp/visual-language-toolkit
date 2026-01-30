@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-4223AaC1_sc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/4223AaC1_sc.mp4",
+  "glosses": [
+    "atria"
+  ],
+  "metadata": {
+    "word": "atria",
+    "entry_word": "atria",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/4223AaC1_sc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/atria"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.249630+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-post",
+  "dataset": "asldict",
+  "video_relative_path": "videos/post.mp4",
+  "glosses": [
+    "post"
+  ],
+  "metadata": {
+    "word": "post",
+    "entry_word": "post",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/post.mp4",
+    "word_page_link": "https://www.signasl.org/sign/post"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.719589+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392530681.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392530681.sd.mp4?s=b6b9e6424b592382f9f0d968c28e9caa57e42e6b&profile_id=164",
+  "glosses": [
+    "trust"
+  ],
+  "metadata": {
+    "word": "trust",
+    "entry_word": "Trust",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392530681.sd.mp4?s=b6b9e6424b592382f9f0d968c28e9caa57e42e6b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/trust"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.009790+00:00Z"
+  }
+}

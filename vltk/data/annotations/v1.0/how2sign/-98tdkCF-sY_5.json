@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-98tdkCF-sY_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-98tdkCF-sY-5-rgb_front.mp4",
+  "duration_sec": 69.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.17,
+      "end": 69.36,
+      "label": "And most of those dealers are setup with secondary finance companies that deal strictly with people that have bad credit or non-existent credit as opposed to the bigger dealerships, the big chains, the big Ford dealerships or the big Chevrolet dealerships.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And most of those dealers are setup with secondary finance companies that deal strictly with people that have bad credit or non-existent credit as opposed to the bigger dealerships, the big chains, the big Ford dealerships or the big Chevrolet dealerships.",
+  "metadata": {
+    "video_id": "-98tdkCF-sY",
+    "sentence_id": "-98tdkCF-sY_5",
+    "video_name": "-98tdkCF-sY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.145135+00:00Z"
+  }
+}

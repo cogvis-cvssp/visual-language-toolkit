@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392031020.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392031020.sd.mp4?s=20f66e9c3b38f5f7a2846eb55c91b7e2663fe23b&profile_id=164",
+  "glosses": [
+    "export"
+  ],
+  "metadata": {
+    "word": "export",
+    "entry_word": "Export",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392031020.sd.mp4?s=20f66e9c3b38f5f7a2846eb55c91b7e2663fe23b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/export"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.699215+00:00Z"
+  }
+}

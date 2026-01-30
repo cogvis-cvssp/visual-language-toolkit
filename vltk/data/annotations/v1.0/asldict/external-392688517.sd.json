@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392688517.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392688517.sd.mp4?s=a0f93727cdf8820a6098037b821f3ad56c7e2d41&profile_id=164",
+  "glosses": [
+    "lime"
+  ],
+  "metadata": {
+    "word": "lime",
+    "entry_word": "Lime",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392688517.sd.mp4?s=a0f93727cdf8820a6098037b821f3ad56c7e2d41&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/lime"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.740515+00:00Z"
+  }
+}

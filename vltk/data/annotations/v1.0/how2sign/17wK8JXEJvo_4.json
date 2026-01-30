@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "17wK8JXEJvo_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/17wK8JXEJvo-8-rgb_front.mp4",
+  "duration_sec": 37.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.98,
+      "end": 37.41,
+      "label": "So what I did was just take a piece of elastic and your just going to measure out the same size as your bag.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what I did was just take a piece of elastic and your just going to measure out the same size as your bag.",
+  "metadata": {
+    "video_id": "17wK8JXEJvo",
+    "sentence_id": "17wK8JXEJvo_4",
+    "video_name": "17wK8JXEJvo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.589501+00:00Z"
+  }
+}

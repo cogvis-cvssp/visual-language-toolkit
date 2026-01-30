@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-gone",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gone.mp4",
+  "glosses": [
+    "gone away"
+  ],
+  "metadata": {
+    "word": "gone away",
+    "entry_word": "gone away",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/gone.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gone-away"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.220396+00:00Z"
+  }
+}

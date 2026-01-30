@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "coP58P_n38I_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/coP58P_n38I-1-rgb_front.mp4",
+  "duration_sec": 117.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 107.02,
+      "end": 117.33,
+      "label": "In addition the fit between this neck and the body has to be fairly precise for you to get the appropriate return of vibration and tone.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In addition the fit between this neck and the body has to be fairly precise for you to get the appropriate return of vibration and tone.",
+  "metadata": {
+    "video_id": "coP58P_n38I",
+    "sentence_id": "coP58P_n38I_17",
+    "video_name": "coP58P_n38I-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.119949+00:00Z"
+  }
+}

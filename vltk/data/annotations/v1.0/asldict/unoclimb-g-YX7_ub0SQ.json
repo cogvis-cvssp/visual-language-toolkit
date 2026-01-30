@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-g-YX7_ub0SQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/g-YX7_ub0SQ.mp4",
+  "glosses": [
+    "reversionist"
+  ],
+  "metadata": {
+    "word": "reversionist",
+    "entry_word": "Recidivist",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/g-YX7_ub0SQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reversionist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.953477+00:00Z"
+  }
+}

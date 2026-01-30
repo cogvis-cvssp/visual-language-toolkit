@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bHxo_k3lRcA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bHxo_k3lRcA.mp4",
+  "glosses": [
+    "curly hair"
+  ],
+  "metadata": {
+    "word": "curly hair",
+    "entry_word": "curly hair",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bHxo_k3lRcA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/curly-hair"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.685338+00:00Z"
+  }
+}

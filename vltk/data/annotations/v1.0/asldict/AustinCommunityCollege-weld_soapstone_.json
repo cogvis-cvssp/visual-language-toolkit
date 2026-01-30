@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_soapstone_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_soapstone_.mp4",
+  "glosses": [
+    "steatite"
+  ],
+  "metadata": {
+    "word": "steatite",
+    "entry_word": "Soapstone",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_soapstone_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/steatite"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.591722+00:00Z"
+  }
+}

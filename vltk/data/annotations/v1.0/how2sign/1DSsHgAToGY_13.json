@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DSsHgAToGY_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DSsHgAToGY-5-rgb_front.mp4",
+  "duration_sec": 78.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.95,
+      "end": 78.68,
+      "label": "These are the dark wash. Now these are like the newest fad because everybody right now is wearing the dark jeans and these are called skinny jeans which I will model for you later.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are the dark wash. Now these are like the newest fad because everybody right now is wearing the dark jeans and these are called skinny jeans which I will model for you later.",
+  "metadata": {
+    "video_id": "1DSsHgAToGY",
+    "sentence_id": "1DSsHgAToGY_13",
+    "video_name": "1DSsHgAToGY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.732102+00:00Z"
+  }
+}

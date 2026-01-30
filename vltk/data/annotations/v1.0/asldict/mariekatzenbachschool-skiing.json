@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-skiing",
+  "dataset": "asldict",
+  "video_relative_path": "videos/skiing.mp4",
+  "glosses": [
+    "skiing"
+  ],
+  "metadata": {
+    "word": "skiing",
+    "entry_word": "skiing",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/skiing.mp4",
+    "word_page_link": "https://www.signasl.org/sign/skiing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.933154+00:00Z"
+  }
+}

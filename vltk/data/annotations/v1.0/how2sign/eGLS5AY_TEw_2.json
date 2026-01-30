@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eGLS5AY_TEw_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eGLS5AY_TEw-8-rgb_front.mp4",
+  "duration_sec": 16.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.97,
+      "end": 16.47,
+      "label": "Now, the figure 8 drill is different; a little different than the figure 8 dribble which we'll show you next.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, the figure 8 drill is different; a little different than the figure 8 dribble which we'll show you next.",
+  "metadata": {
+    "video_id": "eGLS5AY_TEw",
+    "sentence_id": "eGLS5AY_TEw_2",
+    "video_name": "eGLS5AY_TEw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.390036+00:00Z"
+  }
+}

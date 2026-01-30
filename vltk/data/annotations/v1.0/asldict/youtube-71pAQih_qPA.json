@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-71pAQih_qPA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/71pAQih_qPA.mp4",
+  "glosses": [
+    "anybodies"
+  ],
+  "metadata": {
+    "word": "anybodies",
+    "entry_word": "anybodies",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/71pAQih_qPA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/anybodies"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.895782+00:00Z"
+  }
+}

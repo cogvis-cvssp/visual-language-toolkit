@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-egEVHmt2Nwg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/egEVHmt2Nwg.mp4",
+  "glosses": [
+    "nonclinical"
+  ],
+  "metadata": {
+    "word": "nonclinical",
+    "entry_word": "nonclinical",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/egEVHmt2Nwg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonclinical"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.353091+00:00Z"
+  }
+}

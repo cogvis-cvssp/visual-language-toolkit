@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-layer",
+  "dataset": "asldict",
+  "video_relative_path": "videos/layer.mp4",
+  "glosses": [
+    "layers"
+  ],
+  "metadata": {
+    "word": "layers",
+    "entry_word": "layer",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/layer.mp4",
+    "word_page_link": "https://www.signasl.org/sign/layers"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.551909+00:00Z"
+  }
+}

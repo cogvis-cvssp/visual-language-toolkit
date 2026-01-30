@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391226794.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391226794.sd.mp4?s=d784ac09a38179c5caf6b9cdb06abbe1b235d164&profile_id=164",
+  "glosses": [
+    "call it even"
+  ],
+  "metadata": {
+    "word": "call it even",
+    "entry_word": "Call It Even",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391226794.sd.mp4?s=d784ac09a38179c5caf6b9cdb06abbe1b235d164&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/call-it-even"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.926277+00:00Z"
+  }
+}

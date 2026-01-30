@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5luHDO0IMx4_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5luHDO0IMx4-5-rgb_front.mp4",
+  "duration_sec": 17.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.97,
+      "end": 17.7,
+      "label": "Once you have the body of your scarecrow stuffed now you can go back in and your spaces are going to be tighter so we're going to fill those back in with hay, especially around the neck you want to have a good crown of hay coming out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once you have the body of your scarecrow stuffed now you can go back in and your spaces are going to be tighter so we're going to fill those back in with hay, especially around the neck you want to have a good crown of hay coming out.",
+  "metadata": {
+    "video_id": "5luHDO0IMx4",
+    "sentence_id": "5luHDO0IMx4_0",
+    "video_name": "5luHDO0IMx4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.158119+00:00Z"
+  }
+}

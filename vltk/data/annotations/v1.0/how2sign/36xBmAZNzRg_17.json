@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "36xBmAZNzRg_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/36xBmAZNzRg-5-rgb_front.mp4",
+  "duration_sec": 211.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 184.04,
+      "end": 211.64,
+      "label": "So, you're basically paying one dollar for each of those bets in every single combination that there is and trust me there's a lot of them, especially with that many numbers, you're basically taking those six positions and writing out every single combination of those numbers in every single way.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, you're basically paying one dollar for each of those bets in every single combination that there is and trust me there's a lot of them, especially with that many numbers, you're basically taking those six positions and writing out every single combination of those numbers in every single way.",
+  "metadata": {
+    "video_id": "36xBmAZNzRg",
+    "sentence_id": "36xBmAZNzRg_17",
+    "video_name": "36xBmAZNzRg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.546651+00:00Z"
+  }
+}

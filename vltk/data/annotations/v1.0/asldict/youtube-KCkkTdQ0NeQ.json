@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-KCkkTdQ0NeQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KCkkTdQ0NeQ.mp4",
+  "glosses": [
+    "subcommittee"
+  ],
+  "metadata": {
+    "word": "subcommittee",
+    "entry_word": "subcommittee",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/KCkkTdQ0NeQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/subcommittee"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.879963+00:00Z"
+  }
+}

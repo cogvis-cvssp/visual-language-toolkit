@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-Indians",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Indians.mp4",
+  "glosses": [
+    "Red Indian"
+  ],
+  "metadata": {
+    "word": "Red Indian",
+    "entry_word": "Indians",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/Indians.mp4",
+    "word_page_link": "https://www.signasl.org/sign/red-indian"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.583790+00:00Z"
+  }
+}

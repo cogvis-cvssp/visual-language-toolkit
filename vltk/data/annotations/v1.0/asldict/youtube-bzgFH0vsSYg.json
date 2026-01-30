@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bzgFH0vsSYg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bzgFH0vsSYg.mp4",
+  "glosses": [
+    "Republic of Moldova"
+  ],
+  "metadata": {
+    "word": "Republic of Moldova",
+    "entry_word": "moldova",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bzgFH0vsSYg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-moldova"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.821567+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MLClcC3FWdE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MLClcC3FWdE.mp4",
+  "glosses": [
+    "valet"
+  ],
+  "metadata": {
+    "word": "valet",
+    "entry_word": "valet",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MLClcC3FWdE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/valet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.651290+00:00Z"
+  }
+}

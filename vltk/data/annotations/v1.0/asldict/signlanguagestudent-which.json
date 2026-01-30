@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-which",
+  "dataset": "asldict",
+  "video_relative_path": "videos/which.mp4",
+  "glosses": [
+    "which"
+  ],
+  "metadata": {
+    "word": "which",
+    "entry_word": "which",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/which.mp4",
+    "word_page_link": "https://www.signasl.org/sign/which"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.084212+00:00Z"
+  }
+}

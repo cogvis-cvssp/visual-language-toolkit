@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4-Jt6C_aKpc_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4-Jt6C_aKpc-5-rgb_front.mp4",
+  "duration_sec": 47.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.45,
+      "end": 47.21,
+      "label": "Slice the onion, going with the lines of the onion one way.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Slice the onion, going with the lines of the onion one way.",
+  "metadata": {
+    "video_id": "4-Jt6C_aKpc",
+    "sentence_id": "4-Jt6C_aKpc_6",
+    "video_name": "4-Jt6C_aKpc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.822888+00:00Z"
+  }
+}

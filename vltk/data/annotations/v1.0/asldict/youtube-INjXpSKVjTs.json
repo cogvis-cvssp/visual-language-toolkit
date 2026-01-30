@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-INjXpSKVjTs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/INjXpSKVjTs.mp4",
+  "glosses": [
+    "subtropical"
+  ],
+  "metadata": {
+    "word": "subtropical",
+    "entry_word": "semitropical",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/INjXpSKVjTs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/subtropical"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.928512+00:00Z"
+  }
+}

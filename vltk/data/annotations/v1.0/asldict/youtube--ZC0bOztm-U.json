@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--ZC0bOztm-U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-ZC0bOztm-U.mp4",
+  "glosses": [
+    "affliction"
+  ],
+  "metadata": {
+    "word": "affliction",
+    "entry_word": "affliction",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-ZC0bOztm-U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/affliction"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.409041+00:00Z"
+  }
+}

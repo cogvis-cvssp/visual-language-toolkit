@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392144052.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392144052.sd.mp4?s=c7f938d8cbc5c78e0e9742723fb7786d6ec90554&profile_id=164",
+  "glosses": [
+    "handout"
+  ],
+  "metadata": {
+    "word": "handout",
+    "entry_word": "give away for free",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392144052.sd.mp4?s=c7f938d8cbc5c78e0e9742723fb7786d6ec90554&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/handout"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.679458+00:00Z"
+  }
+}

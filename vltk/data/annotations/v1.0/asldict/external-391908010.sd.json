@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391908010.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391908010.sd.mp4?s=f69205f78b652b94913ef996576a2d0f03949ce0&profile_id=164",
+  "glosses": [
+    "sound off"
+  ],
+  "metadata": {
+    "word": "sound off",
+    "entry_word": "complain",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391908010.sd.mp4?s=f69205f78b652b94913ef996576a2d0f03949ce0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sound-off"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.251744+00:00Z"
+  }
+}

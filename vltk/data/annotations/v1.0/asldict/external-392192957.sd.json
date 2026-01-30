@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392192957.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392192957.sd.mp4?s=4cac92b80c0b4866b37e439b953cdfabfd28bb53&profile_id=164",
+  "glosses": [
+    "uneducated person"
+  ],
+  "metadata": {
+    "word": "uneducated person",
+    "entry_word": "Ignoramus",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392192957.sd.mp4?s=4cac92b80c0b4866b37e439b953cdfabfd28bb53&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/uneducated-person"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.340325+00:00Z"
+  }
+}

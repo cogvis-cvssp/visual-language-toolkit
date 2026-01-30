@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jkoIEI64TJ0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jkoIEI64TJ0.mp4",
+  "glosses": [
+    "respond"
+  ],
+  "metadata": {
+    "word": "respond",
+    "entry_word": "react",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jkoIEI64TJ0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/respond"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.887976+00:00Z"
+  }
+}

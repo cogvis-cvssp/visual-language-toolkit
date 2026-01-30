@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BWwv9mrgdVU_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BWwv9mrgdVU-5-rgb_front.mp4",
+  "duration_sec": 55.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.57,
+      "end": 55.76,
+      "label": "You want to make sure that you take into account what width fabric you're buying to figure out how much you're going to need when you're estimating how much you're going to need for your couch.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to make sure that you take into account what width fabric you're buying to figure out how much you're going to need when you're estimating how much you're going to need for your couch.",
+  "metadata": {
+    "video_id": "BWwv9mrgdVU",
+    "sentence_id": "BWwv9mrgdVU_5",
+    "video_name": "BWwv9mrgdVU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.297773+00:00Z"
+  }
+}

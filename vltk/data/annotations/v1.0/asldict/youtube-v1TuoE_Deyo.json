@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-v1TuoE_Deyo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/v1TuoE_Deyo.mp4",
+  "glosses": [
+    "reinvest"
+  ],
+  "metadata": {
+    "word": "reinvest",
+    "entry_word": "reinvest",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/v1TuoE_Deyo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reinvest"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.675416+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5sdZhVCmDJ4_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5sdZhVCmDJ4-4-rgb_front.mp4",
+  "duration_sec": 37.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.08,
+      "end": 37.01,
+      "label": "Collect the golf balls until you have several hundred golf balls, maybe even a thousand golf balls, and go to your local pro shop or local golf center and see if they have a refurbished golf ball center or see if they sell golf balls two for a dollar, three for a dollar.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Collect the golf balls until you have several hundred golf balls, maybe even a thousand golf balls, and go to your local pro shop or local golf center and see if they have a refurbished golf ball center or see if they sell golf balls two for a dollar, three for a dollar.",
+  "metadata": {
+    "video_id": "5sdZhVCmDJ4",
+    "sentence_id": "5sdZhVCmDJ4_2",
+    "video_name": "5sdZhVCmDJ4-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.189835+00:00Z"
+  }
+}

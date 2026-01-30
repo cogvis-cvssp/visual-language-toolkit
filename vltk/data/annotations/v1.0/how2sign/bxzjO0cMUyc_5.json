@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bxzjO0cMUyc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bxzjO0cMUyc-8-rgb_front.mp4",
+  "duration_sec": 24.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.04,
+      "end": 24.05,
+      "label": "In this entry way, there are no windows or other way to tell who is on the other side of that door.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this entry way, there are no windows or other way to tell who is on the other side of that door.",
+  "metadata": {
+    "video_id": "bxzjO0cMUyc",
+    "sentence_id": "bxzjO0cMUyc_5",
+    "video_name": "bxzjO0cMUyc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.910108+00:00Z"
+  }
+}

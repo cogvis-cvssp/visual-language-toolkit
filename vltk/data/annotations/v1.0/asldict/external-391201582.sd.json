@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391201582.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391201582.sd.mp4?s=7d41fe169b86085a5a9552a38754cd3c4a57aea2&profile_id=164",
+  "glosses": [
+    "wheel"
+  ],
+  "metadata": {
+    "word": "wheel",
+    "entry_word": "Bicycle",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391201582.sd.mp4?s=7d41fe169b86085a5a9552a38754cd3c4a57aea2&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wheel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.069704+00:00Z"
+  }
+}

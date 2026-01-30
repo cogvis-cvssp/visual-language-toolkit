@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1RxYvOvKHkU_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1RxYvOvKHkU-5-rgb_front.mp4",
+  "duration_sec": 83.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.26,
+      "end": 83.18,
+      "label": "If you try and stay with the same program for week after week or month after month your body is going to get used to it and say this is easy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you try and stay with the same program for week after week or month after month your body is going to get used to it and say this is easy.",
+  "metadata": {
+    "video_id": "1RxYvOvKHkU",
+    "sentence_id": "1RxYvOvKHkU_14",
+    "video_name": "1RxYvOvKHkU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.102316+00:00Z"
+  }
+}

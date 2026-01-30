@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-i4Bcb1Zu3Do",
+  "dataset": "asldict",
+  "video_relative_path": "videos/i4Bcb1Zu3Do.mp4",
+  "glosses": [
+    "poll"
+  ],
+  "metadata": {
+    "word": "poll",
+    "entry_word": "canvas",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/i4Bcb1Zu3Do.mp4",
+    "word_page_link": "https://www.signasl.org/sign/poll"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.648304+00:00Z"
+  }
+}

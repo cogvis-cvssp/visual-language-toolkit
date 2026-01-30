@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-bank",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bank.mp4",
+  "glosses": [
+    "trust"
+  ],
+  "metadata": {
+    "word": "trust",
+    "entry_word": "bank",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/bank.mp4",
+    "word_page_link": "https://www.signasl.org/sign/trust"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.008736+00:00Z"
+  }
+}

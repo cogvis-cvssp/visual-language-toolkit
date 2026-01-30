@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ADLndQvH9sw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ADLndQvH9sw.mp4",
+  "glosses": [
+    "trying to find ones identity"
+  ],
+  "metadata": {
+    "word": "trying to find ones identity",
+    "entry_word": "trying to find one's identity",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ADLndQvH9sw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/trying-to-find-ones-identity"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.018717+00:00Z"
+  }
+}

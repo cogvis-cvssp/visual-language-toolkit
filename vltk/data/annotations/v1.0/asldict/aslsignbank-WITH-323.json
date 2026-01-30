@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-WITH-323",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WITH-323.mp4",
+  "glosses": [
+    "with"
+  ],
+  "metadata": {
+    "word": "with",
+    "entry_word": "with",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/WITH-323.mp4",
+    "word_page_link": "https://www.signasl.org/sign/with"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.210431+00:00Z"
+  }
+}

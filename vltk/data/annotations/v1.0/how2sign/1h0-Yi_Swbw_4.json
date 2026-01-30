@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1h0-Yi_Swbw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1h0-Yi_Swbw-8-rgb_front.mp4",
+  "duration_sec": 22.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.1,
+      "end": 22.62,
+      "label": "Most small businesses are sold as a complete asset sale.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Most small businesses are sold as a complete asset sale.",
+  "metadata": {
+    "video_id": "1h0-Yi_Swbw",
+    "sentence_id": "1h0-Yi_Swbw_4",
+    "video_name": "1h0-Yi_Swbw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.667130+00:00Z"
+  }
+}

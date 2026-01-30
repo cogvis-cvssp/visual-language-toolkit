@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1olaFIqQ10A_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1olaFIqQ10A-8-rgb_front.mp4",
+  "duration_sec": 26.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.37,
+      "end": 26.57,
+      "label": "We consider this part of the horse to be the knee.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We consider this part of the horse to be the knee.",
+  "metadata": {
+    "video_id": "1olaFIqQ10A",
+    "sentence_id": "1olaFIqQ10A_3",
+    "video_name": "1olaFIqQ10A-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.899280+00:00Z"
+  }
+}

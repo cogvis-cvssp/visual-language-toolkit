@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-poor-not%20good",
+  "dataset": "asldict",
+  "video_relative_path": "videos/poor-not%20good.mp4",
+  "glosses": [
+    "poor not good"
+  ],
+  "metadata": {
+    "word": "poor not good",
+    "entry_word": "poor not good",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/poor-not%20good.mp4",
+    "word_page_link": "https://www.signasl.org/sign/poor-not-good"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.671063+00:00Z"
+  }
+}

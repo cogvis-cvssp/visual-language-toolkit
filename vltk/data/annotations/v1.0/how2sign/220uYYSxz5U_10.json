@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "220uYYSxz5U_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/220uYYSxz5U-5-rgb_front.mp4",
+  "duration_sec": 61.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.89,
+      "end": 61.83,
+      "label": "You're going to do your stunts together, jump separate and tumble separate.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You're going to do your stunts together, jump separate and tumble separate.",
+  "metadata": {
+    "video_id": "220uYYSxz5U",
+    "sentence_id": "220uYYSxz5U_10",
+    "video_name": "220uYYSxz5U-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.182134+00:00Z"
+  }
+}

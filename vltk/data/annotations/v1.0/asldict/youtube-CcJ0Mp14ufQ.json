@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CcJ0Mp14ufQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CcJ0Mp14ufQ.mp4",
+  "glosses": [
+    "nicer"
+  ],
+  "metadata": {
+    "word": "nicer",
+    "entry_word": "nicer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CcJ0Mp14ufQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nicer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.256364+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jSMhTi9JlWM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jSMhTi9JlWM.mp4",
+  "glosses": [
+    "zeal"
+  ],
+  "metadata": {
+    "word": "zeal",
+    "entry_word": "ardor",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jSMhTi9JlWM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/zeal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.432069+00:00Z"
+  }
+}

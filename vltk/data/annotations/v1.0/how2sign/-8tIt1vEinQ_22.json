@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-8tIt1vEinQ_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-8tIt1vEinQ-8-rgb_front.mp4",
+  "duration_sec": 106.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.47,
+      "end": 106.96,
+      "label": "If you put them together they're going to vibrate against each other and they're going to get your attention and that's the whole point of putting them together is to get your attention.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you put them together they're going to vibrate against each other and they're going to get your attention and that's the whole point of putting them together is to get your attention.",
+  "metadata": {
+    "video_id": "-8tIt1vEinQ",
+    "sentence_id": "-8tIt1vEinQ_22",
+    "video_name": "-8tIt1vEinQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.133140+00:00Z"
+  }
+}

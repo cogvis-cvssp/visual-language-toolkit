@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392760595.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392760595.sd.mp4?s=659fa98a631144c96aaa049efc6c8a13ce8c6115&profile_id=164",
+  "glosses": [
+    "you think im nothing"
+  ],
+  "metadata": {
+    "word": "you think im nothing",
+    "entry_word": "You Think I'm Nothing",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392760595.sd.mp4?s=659fa98a631144c96aaa049efc6c8a13ce8c6115&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/you-think-im-nothing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.418139+00:00Z"
+  }
+}

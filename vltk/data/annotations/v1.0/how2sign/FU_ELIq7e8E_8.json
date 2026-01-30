@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FU_ELIq7e8E_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FU_ELIq7e8E-4-rgb_front.mp4",
+  "duration_sec": 73.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.48,
+      "end": 73.15,
+      "label": "On the other side of the battery you'll see a ring.",
+      "tier": "translation"
+    }
+  ],
+  "text": "On the other side of the battery you'll see a ring.",
+  "metadata": {
+    "video_id": "FU_ELIq7e8E",
+    "sentence_id": "FU_ELIq7e8E_8",
+    "video_name": "FU_ELIq7e8E-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.251451+00:00Z"
+  }
+}

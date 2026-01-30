@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392524942.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392524942.sd.mp4?s=46b5312cf2bd22b9569c862208ab54a1b1eb00aa&profile_id=164",
+  "glosses": [
+    "tooth"
+  ],
+  "metadata": {
+    "word": "tooth",
+    "entry_word": "Tooth",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392524942.sd.mp4?s=46b5312cf2bd22b9569c862208ab54a1b1eb00aa&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tooth"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.738367+00:00Z"
+  }
+}

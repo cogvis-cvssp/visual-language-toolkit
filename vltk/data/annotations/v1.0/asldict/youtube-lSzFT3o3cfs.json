@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lSzFT3o3cfs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lSzFT3o3cfs.mp4",
+  "glosses": [
+    "monkfish"
+  ],
+  "metadata": {
+    "word": "monkfish",
+    "entry_word": "angler",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lSzFT3o3cfs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/monkfish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.701198+00:00Z"
+  }
+}

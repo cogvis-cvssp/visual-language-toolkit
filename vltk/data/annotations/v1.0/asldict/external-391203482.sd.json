@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391203482.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391203482.sd.mp4?s=b990cb2743e064c489cac379d8ef3c1cb0956aa1&profile_id=164",
+  "glosses": [
+    "black pepper"
+  ],
+  "metadata": {
+    "word": "black pepper",
+    "entry_word": "Black Pepper",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391203482.sd.mp4?s=b990cb2743e064c489cac379d8ef3c1cb0956aa1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/black-pepper"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.054057+00:00Z"
+  }
+}

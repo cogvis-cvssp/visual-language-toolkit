@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-B1PA__Pemg_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-B1PA__Pemg-8-rgb_front.mp4",
+  "duration_sec": 77.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.36,
+      "end": 77.75,
+      "label": "I have a collection of McCoy and what I did on this one, you'll see that I can barely see it but there is an old mirror up here that reflects the yellow back into it and then what I did is I grouped like colors.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I have a collection of McCoy and what I did on this one, you'll see that I can barely see it but there is an old mirror up here that reflects the yellow back into it and then what I did is I grouped like colors.",
+  "metadata": {
+    "video_id": "-B1PA__Pemg",
+    "sentence_id": "-B1PA__Pemg_5",
+    "video_name": "-B1PA__Pemg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.205287+00:00Z"
+  }
+}

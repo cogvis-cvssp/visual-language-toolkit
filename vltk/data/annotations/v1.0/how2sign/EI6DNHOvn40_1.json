@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EI6DNHOvn40_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EI6DNHOvn40-8-rgb_front.mp4",
+  "duration_sec": 15.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.55,
+      "end": 15.5,
+      "label": "You are probably pretty proud of your snake so it could go anywhere, it could go on a table, on a shelf, but there are a couple of other places which would be kind of cool to display as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You are probably pretty proud of your snake so it could go anywhere, it could go on a table, on a shelf, but there are a couple of other places which would be kind of cool to display as well.",
+  "metadata": {
+    "video_id": "EI6DNHOvn40",
+    "sentence_id": "EI6DNHOvn40_1",
+    "video_name": "EI6DNHOvn40-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.997493+00:00Z"
+  }
+}

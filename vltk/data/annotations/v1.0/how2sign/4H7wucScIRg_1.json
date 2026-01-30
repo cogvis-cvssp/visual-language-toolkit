@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4H7wucScIRg_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4H7wucScIRg-8-rgb_front.mp4",
+  "duration_sec": 25.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.27,
+      "end": 25.2,
+      "label": "This is part three of the series and we'll be the second side dish that will be creole style green beans.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is part three of the series and we'll be the second side dish that will be creole style green beans.",
+  "metadata": {
+    "video_id": "4H7wucScIRg",
+    "sentence_id": "4H7wucScIRg_1",
+    "video_name": "4H7wucScIRg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.944811+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-23PZTqtDBw_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-23PZTqtDBw-5-rgb_front.mp4",
+  "duration_sec": 52.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.31,
+      "end": 52.91,
+      "label": "We are going to get the elbow and the knee to touch underneath your body each time, and then get the full extension out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We are going to get the elbow and the knee to touch underneath your body each time, and then get the full extension out.",
+  "metadata": {
+    "video_id": "-23PZTqtDBw",
+    "sentence_id": "-23PZTqtDBw_6",
+    "video_name": "-23PZTqtDBw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.079937+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UVi3qjt8kko",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UVi3qjt8kko.mp4",
+  "glosses": [
+    "enlighten"
+  ],
+  "metadata": {
+    "word": "enlighten",
+    "entry_word": "enlighten",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UVi3qjt8kko.mp4",
+    "word_page_link": "https://www.signasl.org/sign/enlighten"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.367570+00:00Z"
+  }
+}

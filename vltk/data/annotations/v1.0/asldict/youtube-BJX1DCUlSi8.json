@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BJX1DCUlSi8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BJX1DCUlSi8.mp4",
+  "glosses": [
+    "tongue in cheek"
+  ],
+  "metadata": {
+    "word": "tongue in cheek",
+    "entry_word": "facetious",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BJX1DCUlSi8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tongue-in-cheek"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.722794+00:00Z"
+  }
+}

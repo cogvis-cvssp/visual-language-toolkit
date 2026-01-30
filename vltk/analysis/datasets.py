@@ -7,13 +7,17 @@ and computing lexical statistics for sign language corpora.
 
 from __future__ import annotations
 
+import logging
 from collections import Counter
-from typing import Dict, List, Optional, Any, Union
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from typing import Any
+
 import numpy as np
 
-from vltk.data.core import Sample, SegmentList
+from vltk.data.core import Sample
 from vltk.data.datasets.base import BaseDataset
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -26,13 +30,13 @@ class LexicalStatistics:
     hapax_legomena: int  # Signs appearing exactly once
     hapax_ratio: float
     dis_legomena: int  # Signs appearing exactly twice
-    most_common: List[tuple[str, int]]
-    least_common: List[tuple[str, int]]
-    zipf_coefficient: Optional[float]
-    frequency_distribution: Dict[str, int]
-    oov_rate_by_split: Optional[Dict[str, float]] = None
+    most_common: list[tuple[str, int]]
+    least_common: list[tuple[str, int]]
+    zipf_coefficient: float | None
+    frequency_distribution: dict[str, int]
+    oov_rate_by_split: dict[str, float] | None = None
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Convert to dictionary."""
         return {
             "vocabulary_size": self.vocabulary_size,
@@ -52,16 +56,16 @@ class LexicalStatistics:
 class DatasetComparison:
     """Results from comparing multiple datasets."""
 
-    datasets: List[str]
-    vocabulary_sizes: Dict[str, int]
+    datasets: list[str]
+    vocabulary_sizes: dict[str, int]
     vocabulary_overlap: float  # Jaccard similarity
-    shared_glosses: List[str]
-    unique_glosses: Dict[str, List[str]]
-    duration_statistics: Dict[str, Dict[str, float]]
-    sample_counts: Dict[str, int]
-    language_distribution: Dict[str, Dict[str, int]]
+    shared_glosses: list[str]
+    unique_glosses: dict[str, list[str]]
+    duration_statistics: dict[str, dict[str, float]]
+    sample_counts: dict[str, int]
+    language_distribution: dict[str, dict[str, int]]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Convert to dictionary."""
         return {
             "datasets": self.datasets,
@@ -76,8 +80,8 @@ class DatasetComparison:
 
 
 def lexical_statistics(
-    dataset: Union[BaseDataset, List[Sample], List[str]],
-    train_vocab: Optional[set] = None,
+    dataset: BaseDataset | list[Sample] | list[str],
+    train_vocab: set | None = None,
     top_n: int = 20,
 ) -> LexicalStatistics:
     """
@@ -127,7 +131,9 @@ def lexical_statistics(
 
     # Most and least common
     most_common = freq.most_common(top_n)
-    least_common = freq.most_common()[:-top_n-1:-1] if len(freq) > top_n else list(freq.items())
+    least_common = (
+        freq.most_common()[: -top_n - 1 : -1] if len(freq) > top_n else list(freq.items())
+    )
 
     # Zipf coefficient (log-log regression)
     zipf_coef = _compute_zipf_coefficient(freq)
@@ -154,7 +160,7 @@ def lexical_statistics(
 
 
 def compare_datasets(
-    datasets: Dict[str, Union[BaseDataset, List[Sample]]],
+    datasets: dict[str, BaseDataset | list[Sample]],
 ) -> DatasetComparison:
     """
     Compare multiple datasets.
@@ -230,9 +236,9 @@ def compare_datasets(
 
 
 def pos_analysis(
-    glosses: List[str],
-    pos_mapping: Optional[Dict[str, str]] = None,
-) -> Dict[str, Any]:
+    glosses: list[str],
+    pos_mapping: dict[str, str] | None = None,
+) -> dict[str, Any]:
     """
     Analyze parts of speech distribution in glosses.
 
@@ -271,9 +277,9 @@ def pos_analysis(
 
 
 def vocabulary_growth(
-    samples: List[Sample],
+    samples: list[Sample],
     window_size: int = 100,
-) -> Dict[str, List[float]]:
+) -> dict[str, list[float]]:
     """
     Analyze vocabulary growth over samples.
 
@@ -287,6 +293,7 @@ def vocabulary_growth(
         Dictionary with growth curves
     """
     seen_vocab = set()
+    running_freq = Counter()
     hapax_counts = []
     vocab_sizes = []
     sample_indices = []
@@ -294,15 +301,11 @@ def vocabulary_growth(
     for i, sample in enumerate(samples):
         if sample.glosses:
             seen_vocab.update(sample.glosses)
+            running_freq.update(sample.glosses)
 
         if (i + 1) % window_size == 0:
-            # Count current hapax
-            all_glosses = []
-            for s in samples[:i+1]:
-                if s.glosses:
-                    all_glosses.extend(s.glosses)
-            freq = Counter(all_glosses)
-            hapax = sum(1 for c in freq.values() if c == 1)
+            # Count current hapax using running frequency counter
+            hapax = sum(1 for c in running_freq.values() if c == 1)
 
             vocab_sizes.append(len(seen_vocab))
             hapax_counts.append(hapax)
@@ -316,8 +319,8 @@ def vocabulary_growth(
 
 
 def _extract_glosses(
-    dataset: Union[BaseDataset, List[Sample], List[str]],
-) -> List[str]:
+    dataset: BaseDataset | list[Sample] | list[str],
+) -> list[str]:
     """Extract all glosses from a dataset."""
     glosses = []
 
@@ -333,24 +336,50 @@ def _extract_glosses(
                 sample = dataset[i]
                 if sample.glosses:
                     glosses.extend(sample.glosses)
-            except Exception:
+            except (KeyError, IndexError, FileNotFoundError) as e:
+                logger.debug("Could not load sample %d from dataset: %s", i, e)
+                continue
+            except Exception as e:
+                logger.warning("Unexpected error loading sample %d from dataset: %s", i, e)
                 continue
 
     return glosses
 
 
-def _compute_zipf_coefficient(freq: Counter) -> Optional[float]:
-    """Compute Zipf's law coefficient using log-log regression."""
+def _compute_zipf_coefficient(freq: Counter) -> float | None:
+    """
+    Compute Zipf's law coefficient using log-log regression.
+
+    Returns None if there are insufficient data points or if the
+    calculation cannot be performed (e.g., division by zero risk).
+    """
     if len(freq) < 10:
+        logger.debug(
+            "Insufficient data for Zipf coefficient: %d items (need at least 10)", len(freq)
+        )
         return None
 
     # Sort by frequency
     sorted_freq = sorted(freq.values(), reverse=True)
 
+    # Filter out zero frequencies (cannot take log of zero)
+    sorted_freq = [f for f in sorted_freq if f > 0]
+    if len(sorted_freq) < 10:
+        logger.debug(
+            "Insufficient non-zero frequencies for Zipf coefficient: %d items",
+            len(sorted_freq),
+        )
+        return None
+
     # Log-log regression
     ranks = np.arange(1, len(sorted_freq) + 1)
     log_ranks = np.log(ranks)
     log_freqs = np.log(sorted_freq)
+
+    # Check for NaN or Inf values
+    if not np.all(np.isfinite(log_ranks)) or not np.all(np.isfinite(log_freqs)):
+        logger.warning("Non-finite values encountered in Zipf coefficient calculation")
+        return None
 
     # Simple linear regression
     n = len(log_ranks)
@@ -361,6 +390,7 @@ def _compute_zipf_coefficient(freq: Counter) -> Optional[float]:
 
     denominator = n * sum_xx - sum_x * sum_x
     if abs(denominator) < 1e-10:
+        logger.debug("Zipf coefficient denominator too small: %e", denominator)
         return None
 
     slope = (n * sum_xy - sum_x * sum_y) / denominator
@@ -369,8 +399,8 @@ def _compute_zipf_coefficient(freq: Counter) -> Optional[float]:
 
 
 def _compute_duration_stats(
-    dataset: Union[BaseDataset, List[Sample]],
-) -> Dict[str, float]:
+    dataset: BaseDataset | list[Sample],
+) -> dict[str, float]:
     """Compute duration statistics for a dataset."""
     durations = []
 
@@ -380,7 +410,11 @@ def _compute_duration_stats(
                 sample = dataset[i]
                 if sample.duration is not None:
                     durations.append(sample.duration)
-            except Exception:
+            except (KeyError, IndexError, FileNotFoundError) as e:
+                logger.debug("Could not load sample %d for duration stats: %s", i, e)
+                continue
+            except Exception as e:
+                logger.warning("Unexpected error loading sample %d for duration stats: %s", i, e)
                 continue
     else:
         for sample in dataset:
@@ -400,33 +434,39 @@ def _compute_duration_stats(
 
 
 def _compute_language_distribution(
-    dataset: Union[BaseDataset, List[Sample]],
-) -> Dict[str, int]:
+    dataset: BaseDataset | list[Sample],
+) -> dict[str, int]:
     """Compute sign language distribution in dataset."""
     lang_counts = Counter()
 
     if isinstance(dataset, BaseDataset):
-        if hasattr(dataset, 'LANGUAGES'):
+        if hasattr(dataset, "LANGUAGES"):
             for lang in dataset.LANGUAGES:
                 lang_counts[lang] = 0  # Initialize known languages
 
         for i in range(min(len(dataset), 1000)):
             try:
                 sample = dataset[i]
-                if hasattr(sample, 'metadata') and 'sign_language' in sample.metadata:
-                    lang_counts[sample.metadata['sign_language']] += 1
-            except Exception:
+                if hasattr(sample, "metadata") and "sign_language" in sample.metadata:
+                    lang_counts[sample.metadata["sign_language"]] += 1
+            except (KeyError, IndexError, FileNotFoundError) as e:
+                logger.debug("Could not load sample %d for language distribution: %s", i, e)
+                continue
+            except Exception as e:
+                logger.warning(
+                    "Unexpected error loading sample %d for language distribution: %s", i, e
+                )
                 continue
     else:
         for sample in dataset:
-            if isinstance(sample, Sample) and hasattr(sample, 'metadata'):
-                lang = sample.metadata.get('sign_language', 'unknown')
+            if isinstance(sample, Sample) and hasattr(sample, "metadata"):
+                lang = sample.metadata.get("sign_language", "unknown")
                 lang_counts[lang] += 1
 
     return dict(lang_counts)
 
 
-def _heuristic_pos_tagging(glosses: List[str]) -> Dict[str, str]:
+def _heuristic_pos_tagging(glosses: list[str]) -> dict[str, str]:
     """
     Simple heuristic POS tagging for sign language glosses.
 

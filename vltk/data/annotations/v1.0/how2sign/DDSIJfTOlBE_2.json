@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DDSIJfTOlBE_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DDSIJfTOlBE-8-rgb_front.mp4",
+  "duration_sec": 59.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.92,
+      "end": 59.2,
+      "label": "Here's a little tip on making cabbage rolls really easy normally recipes will call for the cabbage to be steamed in order to make the leaves soft enough to roll the cabbage rolls.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Here's a little tip on making cabbage rolls really easy normally recipes will call for the cabbage to be steamed in order to make the leaves soft enough to roll the cabbage rolls.",
+  "metadata": {
+    "video_id": "DDSIJfTOlBE",
+    "sentence_id": "DDSIJfTOlBE_2",
+    "video_name": "DDSIJfTOlBE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.687739+00:00Z"
+  }
+}

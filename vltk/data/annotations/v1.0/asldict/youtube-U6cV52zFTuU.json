@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-U6cV52zFTuU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/U6cV52zFTuU.mp4",
+  "glosses": [
+    "wandering"
+  ],
+  "metadata": {
+    "word": "wandering",
+    "entry_word": "mind wandering",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/U6cV52zFTuU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wandering"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.894506+00:00Z"
+  }
+}

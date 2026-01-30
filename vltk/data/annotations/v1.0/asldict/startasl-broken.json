@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-broken",
+  "dataset": "asldict",
+  "video_relative_path": "videos/broken.mp4",
+  "glosses": [
+    "broken"
+  ],
+  "metadata": {
+    "word": "broken",
+    "entry_word": "broken",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/broken.mp4",
+    "word_page_link": "https://www.signasl.org/sign/broken"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.616551+00:00Z"
+  }
+}

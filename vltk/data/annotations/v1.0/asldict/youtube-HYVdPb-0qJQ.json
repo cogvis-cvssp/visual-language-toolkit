@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-HYVdPb-0qJQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/HYVdPb-0qJQ.mp4",
+  "glosses": [
+    "gymnasium"
+  ],
+  "metadata": {
+    "word": "gymnasium",
+    "entry_word": "gym",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/HYVdPb-0qJQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gymnasium"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.588075+00:00Z"
+  }
+}

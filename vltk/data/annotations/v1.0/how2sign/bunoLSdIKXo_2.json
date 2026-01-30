@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bunoLSdIKXo_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bunoLSdIKXo-8-rgb_front.mp4",
+  "duration_sec": 16.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.13,
+      "end": 16.97,
+      "label": "If you have a son or daughter or know someone with a physical, mental or even psychological disability, sometimes horseback riding can be really beneficial.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you have a son or daughter or know someone with a physical, mental or even psychological disability, sometimes horseback riding can be really beneficial.",
+  "metadata": {
+    "video_id": "bunoLSdIKXo",
+    "sentence_id": "bunoLSdIKXo_2",
+    "video_name": "bunoLSdIKXo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.881036+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391222186.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391222186.sd.mp4?s=169af070313837816148869d14c4917a0a9ad9c7&profile_id=164",
+  "glosses": [
+    "bummer exclamation"
+  ],
+  "metadata": {
+    "word": "bummer exclamation",
+    "entry_word": "Bummer (Exclamation)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391222186.sd.mp4?s=169af070313837816148869d14c4917a0a9ad9c7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/bummer-exclamation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.728987+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-npMFxcaijyY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/npMFxcaijyY.mp4",
+  "glosses": [
+    "yellowish pink"
+  ],
+  "metadata": {
+    "word": "yellowish pink",
+    "entry_word": "peach",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/npMFxcaijyY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/yellowish-pink"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.377409+00:00Z"
+  }
+}

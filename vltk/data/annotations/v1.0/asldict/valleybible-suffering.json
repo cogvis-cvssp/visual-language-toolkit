@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-suffering",
+  "dataset": "asldict",
+  "video_relative_path": "videos/suffering.mp4",
+  "glosses": [
+    "suffering"
+  ],
+  "metadata": {
+    "word": "suffering",
+    "entry_word": "suffering",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/suffering.mp4",
+    "word_page_link": "https://www.signasl.org/sign/suffering"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.947079+00:00Z"
+  }
+}

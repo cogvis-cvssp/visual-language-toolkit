@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1A1mzX1-l9g_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1A1mzX1-l9g-8-rgb_front.mp4",
+  "duration_sec": 37.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.86,
+      "end": 37.3,
+      "label": "We are going to use the soft drier oasis for it because the container has a small little step down here with the pedestal we are going to put a hot glob of glue at the base of it and that will fill it in a little bit and then you need to put a top one in and cut the corners off that you measured to stick on the top of that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We are going to use the soft drier oasis for it because the container has a small little step down here with the pedestal we are going to put a hot glob of glue at the base of it and that will fill it in a little bit and then you need to put a top one in and cut the corners off that you measured to stick on the top of that.",
+  "metadata": {
+    "video_id": "1A1mzX1-l9g",
+    "sentence_id": "1A1mzX1-l9g_1",
+    "video_name": "1A1mzX1-l9g-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.646828+00:00Z"
+  }
+}

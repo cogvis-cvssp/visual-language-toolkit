@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392682116.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392682116.sd.mp4?s=440ff79c54e4ea57349401535b22a575b7b9c86e&profile_id=164",
+  "glosses": [
+    "vast"
+  ],
+  "metadata": {
+    "word": "vast",
+    "entry_word": "Huge",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392682116.sd.mp4?s=440ff79c54e4ea57349401535b22a575b7b9c86e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/vast"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.682694+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BQB19k5_s3I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BQB19k5_s3I.mp4",
+  "glosses": [
+    "campfire"
+  ],
+  "metadata": {
+    "word": "campfire",
+    "entry_word": "campfire",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BQB19k5_s3I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/campfire"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.959927+00:00Z"
+  }
+}

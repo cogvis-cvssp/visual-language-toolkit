@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wdF0wtchVgc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wdF0wtchVgc.mp4",
+  "glosses": [
+    "neither"
+  ],
+  "metadata": {
+    "word": "neither",
+    "entry_word": "neither",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wdF0wtchVgc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/neither"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.171489+00:00Z"
+  }
+}

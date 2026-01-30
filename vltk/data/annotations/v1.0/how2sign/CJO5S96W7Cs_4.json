@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CJO5S96W7Cs_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CJO5S96W7Cs-8-rgb_front.mp4",
+  "duration_sec": 15.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.08,
+      "end": 15.34,
+      "label": "If you look at this example here, we've got a lot of cast shadow going on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you look at this example here, we've got a lot of cast shadow going on.",
+  "metadata": {
+    "video_id": "CJO5S96W7Cs",
+    "sentence_id": "CJO5S96W7Cs_4",
+    "video_name": "CJO5S96W7Cs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.471226+00:00Z"
+  }
+}

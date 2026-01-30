@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ns6XiwMA2Bs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ns6XiwMA2Bs.mp4",
+  "glosses": [
+    "fledge"
+  ],
+  "metadata": {
+    "word": "fledge",
+    "entry_word": "fledge",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ns6XiwMA2Bs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fledge"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.225672+00:00Z"
+  }
+}

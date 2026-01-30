@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0-4j8fghNOE_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0-4j8fghNOE-5-rgb_front.mp4",
+  "duration_sec": 26.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.36,
+      "end": 26.11,
+      "label": "So now were going to get fresh garlic here's our fresh garlic definitely go out and get some fresh garlic.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So now were going to get fresh garlic here's our fresh garlic definitely go out and get some fresh garlic.",
+  "metadata": {
+    "video_id": "0-4j8fghNOE",
+    "sentence_id": "0-4j8fghNOE_1",
+    "video_name": "0-4j8fghNOE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.466246+00:00Z"
+  }
+}

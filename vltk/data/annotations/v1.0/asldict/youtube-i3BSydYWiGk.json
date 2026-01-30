@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-i3BSydYWiGk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/i3BSydYWiGk.mp4",
+  "glosses": [
+    "nongovernmental"
+  ],
+  "metadata": {
+    "word": "nongovernmental",
+    "entry_word": "nongovernmental",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/i3BSydYWiGk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nongovernmental"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.375127+00:00Z"
+  }
+}

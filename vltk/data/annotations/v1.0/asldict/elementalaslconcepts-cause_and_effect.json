@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-cause_and_effect",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cause_and_effect.mp4",
+  "glosses": [
+    "cause and effect"
+  ],
+  "metadata": {
+    "word": "cause and effect",
+    "entry_word": "cause and effect",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/cause_and_effect.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cause-and-effect"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.209396+00:00Z"
+  }
+}

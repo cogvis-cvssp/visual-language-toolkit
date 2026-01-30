@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391154500.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391154500.sd.mp4?s=c2cb06986a013abc15d296c65fe95ab57c816f36&profile_id=164",
+  "glosses": [
+    "souse"
+  ],
+  "metadata": {
+    "word": "souse",
+    "entry_word": "Alcoholic",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391154500.sd.mp4?s=c2cb06986a013abc15d296c65fe95ab57c816f36&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/souse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.260616+00:00Z"
+  }
+}

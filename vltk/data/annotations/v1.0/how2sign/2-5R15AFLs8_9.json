@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2-5R15AFLs8_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2-5R15AFLs8-8-rgb_front.mp4",
+  "duration_sec": 55.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.91,
+      "end": 55.1,
+      "label": "And if you decide to do this in a larger pot just increase the amount of your liquor as you would increase the amount of your coffee.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And if you decide to do this in a larger pot just increase the amount of your liquor as you would increase the amount of your coffee.",
+  "metadata": {
+    "video_id": "2-5R15AFLs8",
+    "sentence_id": "2-5R15AFLs8_9",
+    "video_name": "2-5R15AFLs8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.113153+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "adMkalTFbgc_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/adMkalTFbgc-8-rgb_front.mp4",
+  "duration_sec": 15.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.25,
+      "end": 15.35,
+      "label": "They've got to be able to move around and follow the ball, know where the ball is all the time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They've got to be able to move around and follow the ball, know where the ball is all the time.",
+  "metadata": {
+    "video_id": "adMkalTFbgc",
+    "sentence_id": "adMkalTFbgc_1",
+    "video_name": "adMkalTFbgc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.531910+00:00Z"
+  }
+}

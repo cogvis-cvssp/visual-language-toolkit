@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YgYrWIJz2Ks",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YgYrWIJz2Ks.mp4",
+  "glosses": [
+    "yachtswoman"
+  ],
+  "metadata": {
+    "word": "yachtswoman",
+    "entry_word": "yachtsman",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YgYrWIJz2Ks.mp4",
+    "word_page_link": "https://www.signasl.org/sign/yachtswoman"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.350804+00:00Z"
+  }
+}

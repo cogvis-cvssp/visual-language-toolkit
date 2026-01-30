@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DFNcceDcYY_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DFNcceDcYY-5-rgb_front.mp4",
+  "duration_sec": 71.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 58.43,
+      "end": 71.03,
+      "label": "The crew, my camera girl said just don't eat any cause I want to get my final shot and I'm telling you, we're all waiting to dig in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The crew, my camera girl said just don't eat any cause I want to get my final shot and I'm telling you, we're all waiting to dig in.",
+  "metadata": {
+    "video_id": "1DFNcceDcYY",
+    "sentence_id": "1DFNcceDcYY_10",
+    "video_name": "1DFNcceDcYY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.717920+00:00Z"
+  }
+}

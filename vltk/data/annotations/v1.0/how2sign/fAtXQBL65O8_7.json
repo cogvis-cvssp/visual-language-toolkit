@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fAtXQBL65O8_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fAtXQBL65O8-5-rgb_front.mp4",
+  "duration_sec": 60.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.42,
+      "end": 60.25,
+      "label": "And with this bra I decided not to do any under wire shaping.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And with this bra I decided not to do any under wire shaping.",
+  "metadata": {
+    "video_id": "fAtXQBL65O8",
+    "sentence_id": "fAtXQBL65O8_7",
+    "video_name": "fAtXQBL65O8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.570998+00:00Z"
+  }
+}

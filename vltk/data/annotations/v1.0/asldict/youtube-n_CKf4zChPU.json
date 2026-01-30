@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-n_CKf4zChPU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/n_CKf4zChPU.mp4",
+  "glosses": [
+    "interior decoration"
+  ],
+  "metadata": {
+    "word": "interior decoration",
+    "entry_word": "decor",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/n_CKf4zChPU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/interior-decoration"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.930766+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f1R7MZSlOOg_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f1R7MZSlOOg-5-rgb_front.mp4",
+  "duration_sec": 57.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.63,
+      "end": 57.11,
+      "label": "We have emptied all the water out and put the bean that we just cooked for 2 minutes and we went ahead and put it back in the pressure cooker with 6 cups of water.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We have emptied all the water out and put the bean that we just cooked for 2 minutes and we went ahead and put it back in the pressure cooker with 6 cups of water.",
+  "metadata": {
+    "video_id": "f1R7MZSlOOg",
+    "sentence_id": "f1R7MZSlOOg_6",
+    "video_name": "f1R7MZSlOOg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.538690+00:00Z"
+  }
+}

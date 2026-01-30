@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "00DKFksyVnQ_11_12_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/00DKFksyVnQ-5-rgb_front.mp4",
+  "duration_sec": 93.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.04,
+      "end": 93.1,
+      "label": "Not your spread, I'm sorry. The size to about sixteen pixels and the spread at zero. So, as you can see, my-right here, distance: five; opacity: fifty; spread: zero; size: sixteen.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Not your spread, I'm sorry. The size to about sixteen pixels and the spread at zero. So, as you can see, my-right here, distance: five; opacity: fifty; spread: zero; size: sixteen.",
+  "metadata": {
+    "video_id": "00DKFksyVnQ",
+    "sentence_id": "00DKFksyVnQ_11_12_13",
+    "video_name": "00DKFksyVnQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.509767+00:00Z"
+  }
+}

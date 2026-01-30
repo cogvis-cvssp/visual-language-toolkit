@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ib_NnOrt6A_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ib_NnOrt6A-8-rgb_front.mp4",
+  "duration_sec": 27.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.94,
+      "end": 27.84,
+      "label": "And you want to have pencil in hand with paper and you want to just make a list.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you want to have pencil in hand with paper and you want to just make a list.",
+  "metadata": {
+    "video_id": "1ib_NnOrt6A",
+    "sentence_id": "1ib_NnOrt6A_3",
+    "video_name": "1ib_NnOrt6A-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.703825+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BY6CdEUqqp0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BY6CdEUqqp0.mp4",
+  "glosses": [
+    "responsibility"
+  ],
+  "metadata": {
+    "word": "responsibility",
+    "entry_word": "duties",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BY6CdEUqqp0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/responsibility"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.889598+00:00Z"
+  }
+}

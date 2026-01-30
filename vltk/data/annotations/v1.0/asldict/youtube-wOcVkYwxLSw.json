@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wOcVkYwxLSw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wOcVkYwxLSw.mp4",
+  "glosses": [
+    "rock garden"
+  ],
+  "metadata": {
+    "word": "rock garden",
+    "entry_word": "rockery",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wOcVkYwxLSw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rock-garden"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.053965+00:00Z"
+  }
+}

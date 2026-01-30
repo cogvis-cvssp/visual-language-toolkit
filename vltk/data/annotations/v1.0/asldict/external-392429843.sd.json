@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392429843.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392429843.sd.mp4?s=1eb0b1b3efd21a9c59bda596cfc94da6d59247ba&profile_id=164",
+  "glosses": [
+    "reference letter"
+  ],
+  "metadata": {
+    "word": "reference letter",
+    "entry_word": "Reference Letter",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392429843.sd.mp4?s=1eb0b1b3efd21a9c59bda596cfc94da6d59247ba&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/reference-letter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.608747+00:00Z"
+  }
+}

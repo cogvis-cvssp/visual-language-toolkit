@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1-Y7znCfSNs_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1-Y7znCfSNs-5-rgb_front.mp4",
+  "duration_sec": 77.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.86,
+      "end": 77.01,
+      "label": "I'll either use a double zero or a triple zero sable brush.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'll either use a double zero or a triple zero sable brush.",
+  "metadata": {
+    "video_id": "1-Y7znCfSNs",
+    "sentence_id": "1-Y7znCfSNs_7",
+    "video_name": "1-Y7znCfSNs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.292394+00:00Z"
+  }
+}

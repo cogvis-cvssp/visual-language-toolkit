@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3w6uqjQ1Kks",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3w6uqjQ1Kks.mp4",
+  "glosses": [
+    "look at me"
+  ],
+  "metadata": {
+    "word": "look at me",
+    "entry_word": "look at me",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3w6uqjQ1Kks.mp4",
+    "word_page_link": "https://www.signasl.org/sign/look-at-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.910326+00:00Z"
+  }
+}

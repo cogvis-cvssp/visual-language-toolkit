@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lOw8cOXxCho",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lOw8cOXxCho.mp4",
+  "glosses": [
+    "zucchini"
+  ],
+  "metadata": {
+    "word": "zucchini",
+    "entry_word": "Zucchini",
+    "entry_source": "Obscure ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lOw8cOXxCho.mp4",
+    "word_page_link": "https://www.signasl.org/sign/zucchini"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.458971+00:00Z"
+  }
+}

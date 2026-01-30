@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hf8FDJp-OsE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hf8FDJp-OsE.mp4",
+  "glosses": [
+    "littlelittlerlittlest smallersmallest amount"
+  ],
+  "metadata": {
+    "word": "littlelittlerlittlest smallersmallest amount",
+    "entry_word": "little,littler,littlest, smaller,smallest-amount",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hf8FDJp-OsE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/littlelittlerlittlest-smallersmallest-amount"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.817045+00:00Z"
+  }
+}

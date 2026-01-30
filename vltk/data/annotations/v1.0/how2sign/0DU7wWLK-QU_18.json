@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0DU7wWLK-QU_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0DU7wWLK-QU-8-rgb_front.mp4",
+  "duration_sec": 62.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.24,
+      "end": 62.9,
+      "label": "The heat also is a way to bring new blood and nutrition to the area so it helps the person heal, but not during the first 48 hours.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The heat also is a way to bring new blood and nutrition to the area so it helps the person heal, but not during the first 48 hours.",
+  "metadata": {
+    "video_id": "0DU7wWLK-QU",
+    "sentence_id": "0DU7wWLK-QU_18",
+    "video_name": "0DU7wWLK-QU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.828167+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392438137.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392438137.sd.mp4?s=7f74f5bbdb14acc602e54688483f3e9b307d3e42&profile_id=164",
+  "glosses": [
+    "vivify"
+  ],
+  "metadata": {
+    "word": "vivify",
+    "entry_word": "Repair",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392438137.sd.mp4?s=7f74f5bbdb14acc602e54688483f3e9b307d3e42&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/vivify"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.817486+00:00Z"
+  }
+}

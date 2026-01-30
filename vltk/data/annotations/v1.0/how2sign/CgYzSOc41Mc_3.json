@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CgYzSOc41Mc_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CgYzSOc41Mc-5-rgb_front.mp4",
+  "duration_sec": 43.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.18,
+      "end": 43.13,
+      "label": "Now the modern street style maneuver is exactly the same, except now you ollie up onto the ledge above it, land in the smith grind, and then pop off, land, and roll away.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now the modern street style maneuver is exactly the same, except now you ollie up onto the ledge above it, land in the smith grind, and then pop off, land, and roll away.",
+  "metadata": {
+    "video_id": "CgYzSOc41Mc",
+    "sentence_id": "CgYzSOc41Mc_3",
+    "video_name": "CgYzSOc41Mc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.551687+00:00Z"
+  }
+}

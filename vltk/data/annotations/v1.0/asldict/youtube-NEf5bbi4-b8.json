@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NEf5bbi4-b8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NEf5bbi4-b8.mp4",
+  "glosses": [
+    "code of law"
+  ],
+  "metadata": {
+    "word": "code of law",
+    "entry_word": "code of law",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NEf5bbi4-b8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/code-of-law"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.798386+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-D5v6H1RAdXQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/D5v6H1RAdXQ.mp4",
+  "glosses": [
+    "representative"
+  ],
+  "metadata": {
+    "word": "representative",
+    "entry_word": "congressman",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/D5v6H1RAdXQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/representative"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.788961+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "thefamilyvocab-spinach",
+  "dataset": "asldict",
+  "video_relative_path": "videos/spinach.mp4",
+  "glosses": [
+    "spinach"
+  ],
+  "metadata": {
+    "word": "spinach",
+    "entry_word": "spinach",
+    "entry_source": "thefamilyvocab",
+    "video_link": "https://media.signbsl.com/videos/asl/thefamilyvocab/mp4/spinach.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spinach"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.351425+00:00Z"
+  }
+}

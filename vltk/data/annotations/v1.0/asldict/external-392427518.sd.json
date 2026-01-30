@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392427518.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392427518.sd.mp4?s=a567dae0bab4cee5365f9b30a312c4f4fd46ca74&profile_id=164",
+  "glosses": [
+    "proportionality"
+  ],
+  "metadata": {
+    "word": "proportionality",
+    "entry_word": "Proportion",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392427518.sd.mp4?s=a567dae0bab4cee5365f9b30a312c4f4fd46ca74&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/proportionality"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.066408+00:00Z"
+  }
+}

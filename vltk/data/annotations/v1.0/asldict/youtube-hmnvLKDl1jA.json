@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hmnvLKDl1jA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hmnvLKDl1jA.mp4",
+  "glosses": [
+    "train"
+  ],
+  "metadata": {
+    "word": "train",
+    "entry_word": "condition",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hmnvLKDl1jA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/train"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.845806+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "07ViW5BdEsw_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/07ViW5BdEsw-1-rgb_front.mp4",
+  "duration_sec": 53.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.02,
+      "end": 53.89,
+      "label": "One of the common problems we have is people use too much wax.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One of the common problems we have is people use too much wax.",
+  "metadata": {
+    "video_id": "07ViW5BdEsw",
+    "sentence_id": "07ViW5BdEsw_7",
+    "video_name": "07ViW5BdEsw-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.716021+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oopTrAKaNqU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oopTrAKaNqU.mp4",
+  "glosses": [
+    "claw"
+  ],
+  "metadata": {
+    "word": "claw",
+    "entry_word": "claw",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oopTrAKaNqU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/claw"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.660406+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-caq48KWDnPg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/caq48KWDnPg.mp4",
+  "glosses": [
+    "musicologist"
+  ],
+  "metadata": {
+    "word": "musicologist",
+    "entry_word": "musicologist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/caq48KWDnPg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/musicologist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.014638+00:00Z"
+  }
+}

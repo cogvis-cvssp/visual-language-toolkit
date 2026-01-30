@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lsf0UcKDS0Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lsf0UcKDS0Q.mp4",
+  "glosses": [
+    "knife"
+  ],
+  "metadata": {
+    "word": "knife",
+    "entry_word": "Knife",
+    "entry_source": "ASL Kids",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lsf0UcKDS0Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/knife"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.375993+00:00Z"
+  }
+}

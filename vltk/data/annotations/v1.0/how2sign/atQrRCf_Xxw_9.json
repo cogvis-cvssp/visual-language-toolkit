@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "atQrRCf_Xxw_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/atQrRCf_Xxw-8-rgb_front.mp4",
+  "duration_sec": 53.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.92,
+      "end": 53.24,
+      "label": "A lot of people make that mistake.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A lot of people make that mistake.",
+  "metadata": {
+    "video_id": "atQrRCf_Xxw",
+    "sentence_id": "atQrRCf_Xxw_9",
+    "video_name": "atQrRCf_Xxw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.587805+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fm8dQO2A6PY_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fm8dQO2A6PY-5-rgb_front.mp4",
+  "duration_sec": 20.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.32,
+      "end": 20.65,
+      "label": "Generally there are two different ways to re-grip your racket.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Generally there are two different ways to re-grip your racket.",
+  "metadata": {
+    "video_id": "Fm8dQO2A6PY",
+    "sentence_id": "Fm8dQO2A6PY_3",
+    "video_name": "Fm8dQO2A6PY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.299205+00:00Z"
+  }
+}

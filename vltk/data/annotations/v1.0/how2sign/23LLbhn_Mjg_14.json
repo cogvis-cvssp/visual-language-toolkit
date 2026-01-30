@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23LLbhn_Mjg_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23LLbhn_Mjg-5-rgb_front.mp4",
+  "duration_sec": 93.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 90.04,
+      "end": 93.9,
+      "label": "Just because a lot of times that, those two things inform each other.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just because a lot of times that, those two things inform each other.",
+  "metadata": {
+    "video_id": "23LLbhn_Mjg",
+    "sentence_id": "23LLbhn_Mjg_14",
+    "video_name": "23LLbhn_Mjg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.224081+00:00Z"
+  }
+}

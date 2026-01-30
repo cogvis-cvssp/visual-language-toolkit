@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FTuTLRq7014_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FTuTLRq7014-8-rgb_front.mp4",
+  "duration_sec": 9.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 3.91,
+      "end": 9.55,
+      "label": "The reason a bra size is so important is because it keeps the breast tissue from breaking down too quickly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The reason a bra size is so important is because it keeps the breast tissue from breaking down too quickly.",
+  "metadata": {
+    "video_id": "FTuTLRq7014",
+    "sentence_id": "FTuTLRq7014_1",
+    "video_name": "FTuTLRq7014-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.246661+00:00Z"
+  }
+}

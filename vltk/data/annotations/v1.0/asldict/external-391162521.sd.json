@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391162521.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391162521.sd.mp4?s=c93408893702eaf71c9c2b919df4db6e5ce5237a&profile_id=164",
+  "glosses": [
+    "ancient"
+  ],
+  "metadata": {
+    "word": "ancient",
+    "entry_word": "Ancient",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391162521.sd.mp4?s=c93408893702eaf71c9c2b919df4db6e5ce5237a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/ancient"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.742589+00:00Z"
+  }
+}

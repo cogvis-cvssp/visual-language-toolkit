@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-can-you-fingerspell-that-again",
+  "dataset": "asldict",
+  "video_relative_path": "videos/can-you-fingerspell-that-again.mp4",
+  "glosses": [
+    "can you fingerspell that again"
+  ],
+  "metadata": {
+    "word": "can you fingerspell that again",
+    "entry_word": "can you fingerspell that again",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/can-you-fingerspell-that-again.mp4",
+    "word_page_link": "https://www.signasl.org/sign/can-you-fingerspell-that-again"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.014285+00:00Z"
+  }
+}

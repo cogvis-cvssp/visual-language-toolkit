@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3TrDv2IX-cY_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3TrDv2IX-cY-5-rgb_front.mp4",
+  "duration_sec": 39.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.4,
+      "end": 39.1,
+      "label": "And you tend to get spots, because as you're pulling on that cap, it's becoming looser on your head, so you tend to get spots.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you tend to get spots, because as you're pulling on that cap, it's becoming looser on your head, so you tend to get spots.",
+  "metadata": {
+    "video_id": "3TrDv2IX-cY",
+    "sentence_id": "3TrDv2IX-cY_3",
+    "video_name": "3TrDv2IX-cY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.689039+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "alF9DejhzXM_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/alF9DejhzXM-8-rgb_front.mp4",
+  "duration_sec": 6.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.53,
+      "end": 6.63,
+      "label": "This next exercise is part of a mid back series that is also done on the reformer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This next exercise is part of a mid back series that is also done on the reformer.",
+  "metadata": {
+    "video_id": "alF9DejhzXM",
+    "sentence_id": "alF9DejhzXM_0",
+    "video_name": "alF9DejhzXM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.553130+00:00Z"
+  }
+}

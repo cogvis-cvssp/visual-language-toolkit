@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EBmoqACA2tE_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EBmoqACA2tE-8-rgb_front.mp4",
+  "duration_sec": 32.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.99,
+      "end": 32.54,
+      "label": "These are real nice because you don't have to do any folding of the ground cloth or anything like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are real nice because you don't have to do any folding of the ground cloth or anything like that.",
+  "metadata": {
+    "video_id": "EBmoqACA2tE",
+    "sentence_id": "EBmoqACA2tE_5",
+    "video_name": "EBmoqACA2tE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.969148+00:00Z"
+  }
+}

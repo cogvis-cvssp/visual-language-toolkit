@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1VrnikyRfO0_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1VrnikyRfO0-5-rgb_front.mp4",
+  "duration_sec": 65.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.38,
+      "end": 65.89,
+      "label": "The reason I chose broccoli today is because broccoli is very good for antioxidants, it has a lot of calcium, and there is just a lot of flavor in it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The reason I chose broccoli today is because broccoli is very good for antioxidants, it has a lot of calcium, and there is just a lot of flavor in it.",
+  "metadata": {
+    "video_id": "1VrnikyRfO0",
+    "sentence_id": "1VrnikyRfO0_7",
+    "video_name": "1VrnikyRfO0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.260331+00:00Z"
+  }
+}

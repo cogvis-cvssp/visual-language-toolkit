@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-4-FrL86gJFo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/4-FrL86gJFo.mp4",
+  "glosses": [
+    "how"
+  ],
+  "metadata": {
+    "word": "how",
+    "entry_word": "how",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/4-FrL86gJFo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/how"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.280081+00:00Z"
+  }
+}

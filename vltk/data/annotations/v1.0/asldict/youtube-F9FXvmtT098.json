@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-F9FXvmtT098",
+  "dataset": "asldict",
+  "video_relative_path": "videos/F9FXvmtT098.mp4",
+  "glosses": [
+    "Tegucigalpa"
+  ],
+  "metadata": {
+    "word": "Tegucigalpa",
+    "entry_word": "Tegucigalpa",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/F9FXvmtT098.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tegucigalpa"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.318347+00:00Z"
+  }
+}

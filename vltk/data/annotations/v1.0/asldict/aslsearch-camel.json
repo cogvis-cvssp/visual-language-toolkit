@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-camel",
+  "dataset": "asldict",
+  "video_relative_path": "videos/camel.mp4",
+  "glosses": [
+    "camel"
+  ],
+  "metadata": {
+    "word": "camel",
+    "entry_word": "camel",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/camel.mp4",
+    "word_page_link": "https://www.signasl.org/sign/camel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.948054+00:00Z"
+  }
+}

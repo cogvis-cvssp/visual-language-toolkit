@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392288401.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392288401.sd.mp4?s=2ef632cf18fbe1dddc4cfafda9e42efdd0fbb6c9&profile_id=164",
+  "glosses": [
+    "mascot"
+  ],
+  "metadata": {
+    "word": "mascot",
+    "entry_word": "Mascot",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392288401.sd.mp4?s=2ef632cf18fbe1dddc4cfafda9e42efdd0fbb6c9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/mascot"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.257710+00:00Z"
+  }
+}

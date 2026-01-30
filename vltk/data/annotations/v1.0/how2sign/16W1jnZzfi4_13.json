@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "16W1jnZzfi4_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/16W1jnZzfi4-8-rgb_front.mp4",
+  "duration_sec": 95.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 87.28,
+      "end": 95.46,
+      "label": "I like to take a coat hanger and fabricate me a little bracket for holding the body so I don't have to touch it with my hands.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I like to take a coat hanger and fabricate me a little bracket for holding the body so I don't have to touch it with my hands.",
+  "metadata": {
+    "video_id": "16W1jnZzfi4",
+    "sentence_id": "16W1jnZzfi4_13",
+    "video_name": "16W1jnZzfi4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.532117+00:00Z"
+  }
+}

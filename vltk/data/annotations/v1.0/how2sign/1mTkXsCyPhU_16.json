@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mTkXsCyPhU_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mTkXsCyPhU-8-rgb_front.mp4",
+  "duration_sec": 65.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.56,
+      "end": 65.99,
+      "label": "Do you use a baseball knee slide?",
+      "tier": "translation"
+    }
+  ],
+  "text": "Do you use a baseball knee slide?",
+  "metadata": {
+    "video_id": "1mTkXsCyPhU",
+    "sentence_id": "1mTkXsCyPhU_16",
+    "video_name": "1mTkXsCyPhU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.823509+00:00Z"
+  }
+}

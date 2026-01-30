@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cmYF1Bi1FJo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cmYF1Bi1FJo.mp4",
+  "glosses": [
+    "culpable"
+  ],
+  "metadata": {
+    "word": "culpable",
+    "entry_word": "censurable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cmYF1Bi1FJo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/culpable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.657636+00:00Z"
+  }
+}

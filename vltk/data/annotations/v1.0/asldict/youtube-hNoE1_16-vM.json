@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hNoE1_16-vM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hNoE1_16-vM.mp4",
+  "glosses": [
+    "get to me"
+  ],
+  "metadata": {
+    "word": "get to me",
+    "entry_word": "get to me",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hNoE1_16-vM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/get-to-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.896499+00:00Z"
+  }
+}

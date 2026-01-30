@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-AG0v4yQa-ao",
+  "dataset": "asldict",
+  "video_relative_path": "videos/AG0v4yQa-ao.mp4",
+  "glosses": [
+    "antiviral drug"
+  ],
+  "metadata": {
+    "word": "antiviral drug",
+    "entry_word": "antiviral",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/AG0v4yQa-ao.mp4",
+    "word_page_link": "https://www.signasl.org/sign/antiviral-drug"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.883595+00:00Z"
+  }
+}

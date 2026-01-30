@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391908615.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391908615.sd.mp4?s=61f0d8528e0c13d35a88f538a83ff203e47f7bdd&profile_id=164",
+  "glosses": [
+    "cooky"
+  ],
+  "metadata": {
+    "word": "cooky",
+    "entry_word": "cookie",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391908615.sd.mp4?s=61f0d8528e0c13d35a88f538a83ff203e47f7bdd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cooky"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.261906+00:00Z"
+  }
+}

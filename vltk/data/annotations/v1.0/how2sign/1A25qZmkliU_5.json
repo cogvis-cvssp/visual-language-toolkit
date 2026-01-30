@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1A25qZmkliU_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1A25qZmkliU-8-rgb_front.mp4",
+  "duration_sec": 43.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.59,
+      "end": 43.11,
+      "label": "It doesn't have to be right on the edge, just near the edge, and place your other piece of felt on top.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It doesn't have to be right on the edge, just near the edge, and place your other piece of felt on top.",
+  "metadata": {
+    "video_id": "1A25qZmkliU",
+    "sentence_id": "1A25qZmkliU_5",
+    "video_name": "1A25qZmkliU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.652753+00:00Z"
+  }
+}

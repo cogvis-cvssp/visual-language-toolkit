@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-E9eiE_LyU8c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/E9eiE_LyU8c.mp4",
+  "glosses": [
+    "rebind"
+  ],
+  "metadata": {
+    "word": "rebind",
+    "entry_word": "rebind",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/E9eiE_LyU8c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rebind"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.492656+00:00Z"
+  }
+}

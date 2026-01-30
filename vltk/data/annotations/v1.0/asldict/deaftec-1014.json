@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-1014",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1014.mp4",
+  "glosses": [
+    "mac address"
+  ],
+  "metadata": {
+    "word": "mac address",
+    "entry_word": "MAC Address",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/1014.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mac-address"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.048379+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e6kaamScxwY_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e6kaamScxwY-8-rgb_front.mp4",
+  "duration_sec": 99.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 90.41,
+      "end": 99.87,
+      "label": "All of these things, when running projects for groups, are very important things that you have to really keep in mind and take an accounting for when planning the projects.",
+      "tier": "translation"
+    }
+  ],
+  "text": "All of these things, when running projects for groups, are very important things that you have to really keep in mind and take an accounting for when planning the projects.",
+  "metadata": {
+    "video_id": "e6kaamScxwY",
+    "sentence_id": "e6kaamScxwY_10",
+    "video_name": "e6kaamScxwY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.339760+00:00Z"
+  }
+}

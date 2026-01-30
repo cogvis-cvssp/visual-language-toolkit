@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4K_f93M-BrA_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4K_f93M-BrA-8-rgb_front.mp4",
+  "duration_sec": 75.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 69.59,
+      "end": 75.89,
+      "label": "Usually you want like a seventy five watt night bulb and a hundred watt day bulb, something like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Usually you want like a seventy five watt night bulb and a hundred watt day bulb, something like that.",
+  "metadata": {
+    "video_id": "4K_f93M-BrA",
+    "sentence_id": "4K_f93M-BrA_13",
+    "video_name": "4K_f93M-BrA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.961088+00:00Z"
+  }
+}

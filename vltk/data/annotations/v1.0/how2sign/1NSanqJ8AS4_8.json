@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1NSanqJ8AS4_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1NSanqJ8AS4-5-rgb_front.mp4",
+  "duration_sec": 83.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.71,
+      "end": 83.14,
+      "label": "You will see, if you are looking at it flat on, you will see from this top looking at it that it curves like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You will see, if you are looking at it flat on, you will see from this top looking at it that it curves like that.",
+  "metadata": {
+    "video_id": "1NSanqJ8AS4",
+    "sentence_id": "1NSanqJ8AS4_8",
+    "video_name": "1NSanqJ8AS4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.958896+00:00Z"
+  }
+}

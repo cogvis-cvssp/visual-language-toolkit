@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-11nTLix3MC0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/11nTLix3MC0.mp4",
+  "glosses": [
+    "im down"
+  ],
+  "metadata": {
+    "word": "im down",
+    "entry_word": "i'm down",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/11nTLix3MC0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/im-down"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.513513+00:00Z"
+  }
+}

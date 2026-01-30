@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cd6_MRFSaBg_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cd6_MRFSaBg-5-rgb_front.mp4",
+  "duration_sec": 75.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.18,
+      "end": 75.07,
+      "label": "It gives it a nice effect, even if it's not fully spread out, so that it lays completely flat, and the tissue paper, will also be a fun activity for the kids, that can give them more time to glue and paste.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It gives it a nice effect, even if it's not fully spread out, so that it lays completely flat, and the tissue paper, will also be a fun activity for the kids, that can give them more time to glue and paste.",
+  "metadata": {
+    "video_id": "cd6_MRFSaBg",
+    "sentence_id": "cd6_MRFSaBg_4",
+    "video_name": "cd6_MRFSaBg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.079881+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eK4B85cNKOo_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eK4B85cNKOo-8-rgb_front.mp4",
+  "duration_sec": 35.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.48,
+      "end": 35.85,
+      "label": "There are also these very small jawed nail trimmers, which are quite tiny and easy, very easy for some people to use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There are also these very small jawed nail trimmers, which are quite tiny and easy, very easy for some people to use.",
+  "metadata": {
+    "video_id": "eK4B85cNKOo",
+    "sentence_id": "eK4B85cNKOo_6",
+    "video_name": "eK4B85cNKOo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.424536+00:00Z"
+  }
+}

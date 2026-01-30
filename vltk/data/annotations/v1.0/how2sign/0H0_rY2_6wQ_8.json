@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0H0_rY2_6wQ_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0H0_rY2_6wQ-5-rgb_front.mp4",
+  "duration_sec": 143.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 121.33,
+      "end": 143.05,
+      "label": "So, this step is a key step in the kite making when you're organizing projects for kids, or anybody for that matter, and it helps you really stick to a type of time schedule that meets your needs.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, this step is a key step in the kite making when you're organizing projects for kids, or anybody for that matter, and it helps you really stick to a type of time schedule that meets your needs.",
+  "metadata": {
+    "video_id": "0H0_rY2_6wQ",
+    "sentence_id": "0H0_rY2_6wQ_8",
+    "video_name": "0H0_rY2_6wQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.916748+00:00Z"
+  }
+}

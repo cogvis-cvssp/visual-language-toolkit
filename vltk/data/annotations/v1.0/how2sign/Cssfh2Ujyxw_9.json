@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Cssfh2Ujyxw_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Cssfh2Ujyxw-5-rgb_front.mp4",
+  "duration_sec": 86.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.91,
+      "end": 86.7,
+      "label": "Whenever it's your turn to hit your shot, you need to make sure that you're ready and you take your time when hitting the shot, but do not take any more time than you need.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Whenever it's your turn to hit your shot, you need to make sure that you're ready and you take your time when hitting the shot, but do not take any more time than you need.",
+  "metadata": {
+    "video_id": "Cssfh2Ujyxw",
+    "sentence_id": "Cssfh2Ujyxw_9",
+    "video_name": "Cssfh2Ujyxw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.603474+00:00Z"
+  }
+}

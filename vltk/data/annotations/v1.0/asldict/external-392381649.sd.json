@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392381649.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392381649.sd.mp4?s=dcd407b73f30a4eee8fa5172c143d137dc2f72ec&profile_id=164",
+  "glosses": [
+    "New Brunswick"
+  ],
+  "metadata": {
+    "word": "New Brunswick",
+    "entry_word": "New Brunswick",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392381649.sd.mp4?s=dcd407b73f30a4eee8fa5172c143d137dc2f72ec&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/new-brunswick"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.222460+00:00Z"
+  }
+}

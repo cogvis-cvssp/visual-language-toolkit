@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-community",
+  "dataset": "asldict",
+  "video_relative_path": "videos/community.mp4",
+  "glosses": [
+    "community"
+  ],
+  "metadata": {
+    "word": "community",
+    "entry_word": "community",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/community.mp4",
+    "word_page_link": "https://www.signasl.org/sign/community"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.965523+00:00Z"
+  }
+}

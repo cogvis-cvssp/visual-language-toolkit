@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-KINDERGARTEN-2223",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KINDERGARTEN-2223.mp4",
+  "glosses": [
+    "kindergarten"
+  ],
+  "metadata": {
+    "word": "kindergarten",
+    "entry_word": "kindergarten",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/KINDERGARTEN-2223.mp4",
+    "word_page_link": "https://www.signasl.org/sign/kindergarten"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.327585+00:00Z"
+  }
+}

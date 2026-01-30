@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ChTrqV8j3Fk_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ChTrqV8j3Fk-8-rgb_front.mp4",
+  "duration_sec": 29.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.01,
+      "end": 29.12,
+      "label": "The maximum working distance is from eight to twelve feet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The maximum working distance is from eight to twelve feet.",
+  "metadata": {
+    "video_id": "ChTrqV8j3Fk",
+    "sentence_id": "ChTrqV8j3Fk_5",
+    "video_name": "ChTrqV8j3Fk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.563927+00:00Z"
+  }
+}

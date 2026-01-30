@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DK4Orp3D7wA_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DK4Orp3D7wA-8-rgb_front.mp4",
+  "duration_sec": 12.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.77,
+      "end": 12.39,
+      "label": "When people think of a sleep disorder, I think insomnia commonly pops into the head.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When people think of a sleep disorder, I think insomnia commonly pops into the head.",
+  "metadata": {
+    "video_id": "DK4Orp3D7wA",
+    "sentence_id": "DK4Orp3D7wA_1",
+    "video_name": "DK4Orp3D7wA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.717413+00:00Z"
+  }
+}

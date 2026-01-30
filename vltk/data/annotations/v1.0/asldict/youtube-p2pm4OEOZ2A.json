@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-p2pm4OEOZ2A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/p2pm4OEOZ2A.mp4",
+  "glosses": [
+    "vanish"
+  ],
+  "metadata": {
+    "word": "vanish",
+    "entry_word": "disappear",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/p2pm4OEOZ2A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vanish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.664709+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-Boulevard",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Boulevard.mp4",
+  "glosses": [
+    "boulevard"
+  ],
+  "metadata": {
+    "word": "boulevard",
+    "entry_word": "Boulevard",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/Boulevard.mp4",
+    "word_page_link": "https://www.signasl.org/sign/boulevard"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.395827+00:00Z"
+  }
+}

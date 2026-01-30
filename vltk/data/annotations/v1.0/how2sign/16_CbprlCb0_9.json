@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "16_CbprlCb0_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/16_CbprlCb0-8-rgb_front.mp4",
+  "duration_sec": 99.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.2,
+      "end": 99.5,
+      "label": "Also too, if you don't have access to a mouth rinse, what you can do; a natural way to kind of maintain a a fresh breath is chewing on cloves, which you can easily purchase at the food store.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Also too, if you don't have access to a mouth rinse, what you can do; a natural way to kind of maintain a a fresh breath is chewing on cloves, which you can easily purchase at the food store.",
+  "metadata": {
+    "video_id": "16_CbprlCb0",
+    "sentence_id": "16_CbprlCb0_9",
+    "video_name": "16_CbprlCb0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.539338+00:00Z"
+  }
+}

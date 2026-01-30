@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0C_NjyLtHwc_67_68_69",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0C_NjyLtHwc-8-rgb_front.mp4",
+  "duration_sec": 232.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 223.26,
+      "end": 232.08,
+      "label": "So you pull, put your thumb on top, pull away. And now I'm going to clip the thread. I'm just going to clip it maybe like a fourth of an inch from the knot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you pull, put your thumb on top, pull away. And now I'm going to clip the thread. I'm just going to clip it maybe like a fourth of an inch from the knot.",
+  "metadata": {
+    "video_id": "0C_NjyLtHwc",
+    "sentence_id": "0C_NjyLtHwc_67_68_69",
+    "video_name": "0C_NjyLtHwc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.811544+00:00Z"
+  }
+}

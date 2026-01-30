@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2uw1MV-N3Ec_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2uw1MV-N3Ec-3-rgb_front.mp4",
+  "duration_sec": 46.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.49,
+      "end": 46.83,
+      "label": "In indoor volleyball it's very effective, because you have a hard ground, and a lot of times you need to sprawl out for a ball, so when you're sprawling out for a ball, you want to dive, and like I said, stretch out your body, and stretch out your arm, and make sure your hand is under, flat on the ground, and underneath the ball, so the ball pops straight up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In indoor volleyball it's very effective, because you have a hard ground, and a lot of times you need to sprawl out for a ball, so when you're sprawling out for a ball, you want to dive, and like I said, stretch out your body, and stretch out your arm, and make sure your hand is under, flat on the ground, and underneath the ball, so the ball pops straight up.",
+  "metadata": {
+    "video_id": "2uw1MV-N3Ec",
+    "sentence_id": "2uw1MV-N3Ec_3",
+    "video_name": "2uw1MV-N3Ec-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.517204+00:00Z"
+  }
+}

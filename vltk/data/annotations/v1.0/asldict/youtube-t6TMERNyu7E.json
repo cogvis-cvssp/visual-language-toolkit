@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-t6TMERNyu7E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/t6TMERNyu7E.mp4",
+  "glosses": [
+    "colourize"
+  ],
+  "metadata": {
+    "word": "colourize",
+    "entry_word": "colorise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/t6TMERNyu7E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/colourize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.867611+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TIn4REUMfAI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TIn4REUMfAI.mp4",
+  "glosses": [
+    "scurrilous"
+  ],
+  "metadata": {
+    "word": "scurrilous",
+    "entry_word": "abusive",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TIn4REUMfAI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/scurrilous"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.425151+00:00Z"
+  }
+}

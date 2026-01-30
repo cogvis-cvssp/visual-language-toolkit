@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392627131.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392627131.sd.mp4?s=63f7744f9079e64b017701f58d90f1e4ab2eb66c&profile_id=164",
+  "glosses": [
+    "wont"
+  ],
+  "metadata": {
+    "word": "wont",
+    "entry_word": "Will Not",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392627131.sd.mp4?s=63f7744f9079e64b017701f58d90f1e4ab2eb66c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wont"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.243159+00:00Z"
+  }
+}

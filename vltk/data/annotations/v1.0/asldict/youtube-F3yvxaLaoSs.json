@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-F3yvxaLaoSs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/F3yvxaLaoSs.mp4",
+  "glosses": [
+    "red blood cell"
+  ],
+  "metadata": {
+    "word": "red blood cell",
+    "entry_word": "erythrocyte",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/F3yvxaLaoSs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/red-blood-cell"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.567632+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yNS2boLSw5M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yNS2boLSw5M.mp4",
+  "glosses": [
+    "main supply gaswaterelectricity"
+  ],
+  "metadata": {
+    "word": "main supply gaswaterelectricity",
+    "entry_word": "main supply-gas,water,electricity",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yNS2boLSw5M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/main-supply-gaswaterelectricity"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.096082+00:00Z"
+  }
+}

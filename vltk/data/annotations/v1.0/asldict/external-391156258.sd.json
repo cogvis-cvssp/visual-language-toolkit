@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391156258.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391156258.sd.mp4?s=5ffe5f208158b3efb626bf109dcb600e18c07f4f&profile_id=164",
+  "glosses": [
+    "ambivalent"
+  ],
+  "metadata": {
+    "word": "ambivalent",
+    "entry_word": "Ambivalent",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391156258.sd.mp4?s=5ffe5f208158b3efb626bf109dcb600e18c07f4f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/ambivalent"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.670399+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zUyPAa_xWmU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zUyPAa_xWmU.mp4",
+  "glosses": [
+    "British"
+  ],
+  "metadata": {
+    "word": "British",
+    "entry_word": "british",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zUyPAa_xWmU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/british"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.599652+00:00Z"
+  }
+}

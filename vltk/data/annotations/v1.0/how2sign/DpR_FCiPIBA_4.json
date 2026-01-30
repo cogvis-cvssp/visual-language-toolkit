@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DpR_FCiPIBA_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DpR_FCiPIBA-1-rgb_front.mp4",
+  "duration_sec": 30.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.23,
+      "end": 30.09,
+      "label": "We will even add texture using the teeth side of the wax comb.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We will even add texture using the teeth side of the wax comb.",
+  "metadata": {
+    "video_id": "DpR_FCiPIBA",
+    "sentence_id": "DpR_FCiPIBA_4",
+    "video_name": "DpR_FCiPIBA-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.869809+00:00Z"
+  }
+}

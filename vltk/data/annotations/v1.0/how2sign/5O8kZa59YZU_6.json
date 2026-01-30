@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5O8kZa59YZU_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5O8kZa59YZU-8-rgb_front.mp4",
+  "duration_sec": 40.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.84,
+      "end": 40.64,
+      "label": "Now, many parents are giving their kids soda, and tea, and fruit juices, and forgetting how important milk is.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, many parents are giving their kids soda, and tea, and fruit juices, and forgetting how important milk is.",
+  "metadata": {
+    "video_id": "5O8kZa59YZU",
+    "sentence_id": "5O8kZa59YZU_6",
+    "video_name": "5O8kZa59YZU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.065214+00:00Z"
+  }
+}

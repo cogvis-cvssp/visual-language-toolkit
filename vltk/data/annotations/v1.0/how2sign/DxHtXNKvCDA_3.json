@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DxHtXNKvCDA_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DxHtXNKvCDA-5-rgb_front.mp4",
+  "duration_sec": 13.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.02,
+      "end": 13.71,
+      "label": "So why is customer service so important to your business?",
+      "tier": "translation"
+    }
+  ],
+  "text": "So why is customer service so important to your business?",
+  "metadata": {
+    "video_id": "DxHtXNKvCDA",
+    "sentence_id": "DxHtXNKvCDA_3",
+    "video_name": "DxHtXNKvCDA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.913300+00:00Z"
+  }
+}

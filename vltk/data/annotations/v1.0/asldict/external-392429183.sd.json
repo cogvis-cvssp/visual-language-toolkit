@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392429183.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392429183.sd.mp4?s=c862581227f22e5f74a1142ea0f99b08919d5ef5&profile_id=164",
+  "glosses": [
+    "public figure"
+  ],
+  "metadata": {
+    "word": "public figure",
+    "entry_word": "Public Figure",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392429183.sd.mp4?s=c862581227f22e5f74a1142ea0f99b08919d5ef5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/public-figure"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.124356+00:00Z"
+  }
+}

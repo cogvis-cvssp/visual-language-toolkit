@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "caSH1HZRhZA_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/caSH1HZRhZA-5-rgb_front.mp4",
+  "duration_sec": 99.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.59,
+      "end": 99.68,
+      "label": "And then we'll bring it down a little bit so we have a little bit of room and enough slack so that we can bend it again and push it through.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then we'll bring it down a little bit so we have a little bit of room and enough slack so that we can bend it again and push it through.",
+  "metadata": {
+    "video_id": "caSH1HZRhZA",
+    "sentence_id": "caSH1HZRhZA_11",
+    "video_name": "caSH1HZRhZA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.064289+00:00Z"
+  }
+}

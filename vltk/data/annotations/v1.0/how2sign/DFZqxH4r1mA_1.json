@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DFZqxH4r1mA_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DFZqxH4r1mA-8-rgb_front.mp4",
+  "duration_sec": 10.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.53,
+      "end": 10.13,
+      "label": "Magazines sometimes will print poetry, and even sometimes will pay for poetry.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Magazines sometimes will print poetry, and even sometimes will pay for poetry.",
+  "metadata": {
+    "video_id": "DFZqxH4r1mA",
+    "sentence_id": "DFZqxH4r1mA_1",
+    "video_name": "DFZqxH4r1mA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.703030+00:00Z"
+  }
+}

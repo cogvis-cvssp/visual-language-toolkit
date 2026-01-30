@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0t19eYsWPyg_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0t19eYsWPyg-8-rgb_front.mp4",
+  "duration_sec": 7.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.47,
+      "end": 7.63,
+      "label": "Now that you have the focal flowers in, the next thing we need to do is to add some accent flowers along with this.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now that you have the focal flowers in, the next thing we need to do is to add some accent flowers along with this.",
+  "metadata": {
+    "video_id": "0t19eYsWPyg",
+    "sentence_id": "0t19eYsWPyg_0",
+    "video_name": "0t19eYsWPyg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.091843+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3tyfxL2wO-M_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3tyfxL2wO-M-8-rgb_front.mp4",
+  "duration_sec": 84.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.63,
+      "end": 84.71,
+      "label": "Braiding can be a little bit harder with hand coordination because of the movements of the hair.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Braiding can be a little bit harder with hand coordination because of the movements of the hair.",
+  "metadata": {
+    "video_id": "3tyfxL2wO-M",
+    "sentence_id": "3tyfxL2wO-M_16",
+    "video_name": "3tyfxL2wO-M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.792563+00:00Z"
+  }
+}

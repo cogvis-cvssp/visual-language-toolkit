@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392194764.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392194764.sd.mp4?s=854b92cf77702579c7f6dc9d0f3d242dae5d6334&profile_id=164",
+  "glosses": [
+    "impatient"
+  ],
+  "metadata": {
+    "word": "impatient",
+    "entry_word": "Impatient",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392194764.sd.mp4?s=854b92cf77702579c7f6dc9d0f3d242dae5d6334&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/impatient"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.551263+00:00Z"
+  }
+}

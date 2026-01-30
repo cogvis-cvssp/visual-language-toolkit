@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391162957.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391162957.sd.mp4?s=907f26b9012d0a4b4ccac4fc008ddcfc4ef9a1cd&profile_id=164",
+  "glosses": [
+    "inunct"
+  ],
+  "metadata": {
+    "word": "inunct",
+    "entry_word": "anoint",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391162957.sd.mp4?s=907f26b9012d0a4b4ccac4fc008ddcfc4ef9a1cd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/inunct"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.994475+00:00Z"
+  }
+}

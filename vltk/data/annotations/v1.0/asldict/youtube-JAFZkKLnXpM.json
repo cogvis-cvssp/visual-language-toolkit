@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JAFZkKLnXpM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JAFZkKLnXpM.mp4",
+  "glosses": [
+    "wont"
+  ],
+  "metadata": {
+    "word": "wont",
+    "entry_word": "won't",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JAFZkKLnXpM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wont"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.243326+00:00Z"
+  }
+}

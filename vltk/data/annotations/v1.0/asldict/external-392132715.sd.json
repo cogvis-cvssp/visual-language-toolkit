@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392132715.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392132715.sd.mp4?s=58ef4bab44480c90e2207c63ab4bb9a06e1e3eac&profile_id=164",
+  "glosses": [
+    "freestyle"
+  ],
+  "metadata": {
+    "word": "freestyle",
+    "entry_word": "Freestyle",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392132715.sd.mp4?s=58ef4bab44480c90e2207c63ab4bb9a06e1e3eac&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/freestyle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.544305+00:00Z"
+  }
+}

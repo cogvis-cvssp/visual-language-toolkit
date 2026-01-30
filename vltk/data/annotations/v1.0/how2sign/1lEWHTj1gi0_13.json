@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1lEWHTj1gi0_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1lEWHTj1gi0-8-rgb_front.mp4",
+  "duration_sec": 64.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.86,
+      "end": 64.11,
+      "label": "Relax your shoulders so you have a nice separate carriage, keeping your body nice and in line with itself.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Relax your shoulders so you have a nice separate carriage, keeping your body nice and in line with itself.",
+  "metadata": {
+    "video_id": "1lEWHTj1gi0",
+    "sentence_id": "1lEWHTj1gi0_13",
+    "video_name": "1lEWHTj1gi0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.782622+00:00Z"
+  }
+}

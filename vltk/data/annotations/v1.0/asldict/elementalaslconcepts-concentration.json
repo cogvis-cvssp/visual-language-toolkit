@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-concentration",
+  "dataset": "asldict",
+  "video_relative_path": "videos/concentration.mp4",
+  "glosses": [
+    "concentration"
+  ],
+  "metadata": {
+    "word": "concentration",
+    "entry_word": "concentration",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/concentration.mp4",
+    "word_page_link": "https://www.signasl.org/sign/concentration"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.050098+00:00Z"
+  }
+}

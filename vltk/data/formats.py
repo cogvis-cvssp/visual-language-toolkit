@@ -11,17 +11,19 @@ New formats can be registered using the @register_format decorator.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
-from typing import Union, Dict, Callable, Any, Optional, List
+from typing import Any
+
 import numpy as np
 
 from vltk.data.core import PoseSequence
-
+from vltk.exceptions import FeatureNotFoundError, FormatError, UnsupportedFormatError
 
 # Format registry
-_FORMAT_LOADERS: Dict[str, Callable] = {}
-_FORMAT_SAVERS: Dict[str, Callable] = {}
-_FORMAT_INFO: Dict[str, Dict[str, Any]] = {}
+_FORMAT_LOADERS: dict[str, Callable] = {}
+_FORMAT_SAVERS: dict[str, Callable] = {}
+_FORMAT_INFO: dict[str, dict[str, Any]] = {}
 
 
 def register_format(name: str, **info):
@@ -52,7 +54,7 @@ def register_format(name: str, **info):
 
 
 def load_poses(
-    path: Union[str, Path],
+    path: str | Path,
     format: str,
     fps: float,
     **kwargs,
@@ -78,7 +80,7 @@ def load_poses(
     return _load_generic(path, format, fps, **kwargs)
 
 
-def save_poses(poses: PoseSequence, path: Union[str, Path], **kwargs):
+def save_poses(poses: PoseSequence, path: str | Path, **kwargs):
     """Save poses to file."""
     path = Path(path)
 
@@ -107,7 +109,7 @@ def convert_poses(poses: PoseSequence, target_format: str) -> PoseSequence:
     )
 
 
-def list_formats() -> Dict[str, Dict[str, Any]]:
+def list_formats() -> dict[str, dict[str, Any]]:
     """List registered formats and their capabilities."""
     result = {}
     all_formats = set(_FORMAT_LOADERS.keys()) | set(_FORMAT_SAVERS.keys())
@@ -132,18 +134,18 @@ def _load_generic(path: Path, format: str, fps: float, **kwargs) -> PoseSequence
         loaded = np.load(path)
         data = loaded.get("poses", loaded.get("data", loaded[loaded.files[0]]))
     elif suffix == ".pkl":
-        import pickle
-
-        with open(path, "rb") as f:
-            loaded = pickle.load(f)
-        if isinstance(loaded, np.ndarray):
-            data = loaded
-        elif isinstance(loaded, dict):
-            data = loaded.get("poses", loaded.get("data"))
-        else:
-            raise ValueError(f"Cannot extract poses from pickle: {type(loaded)}")
+        # SECURITY: Pickle deserialization is disabled due to RCE vulnerability.
+        # Pickle files can execute arbitrary code during deserialization.
+        # Convert pickle files to .npy or .npz format instead:
+        #   import pickle, numpy as np
+        #   data = pickle.load(open('file.pkl', 'rb'))
+        #   np.save('file.npy', data['poses'])  # or data if it's already an array
+        raise UnsupportedFormatError(
+            ".pkl",
+            supported_formats=[".npy", ".npz", ".h5"],
+        )
     else:
-        raise ValueError(f"Unsupported file type: {suffix}")
+        raise UnsupportedFormatError(suffix, supported_formats=[".npy", ".npz", ".h5", ".pkl"])
 
     # Ensure 3D if needed
     if data.ndim == 2:
@@ -165,7 +167,7 @@ def _save_generic(poses: PoseSequence, path: Path, **kwargs):
     elif suffix == ".npz":
         np.savez(path, poses=poses.data, fps=poses.fps)
     else:
-        raise ValueError(f"Unsupported file type for generic save: {suffix}")
+        raise UnsupportedFormatError(suffix, supported_formats=[".npy", ".npz"])
 
 
 # ============================================================================
@@ -210,6 +212,10 @@ class WiLoRFormat:
             keypoints: '2d' or '3d'
             hand: 'left', 'right', or 'both'
         """
+        try:
+            import hdf5plugin  # For LZ4 compression support
+        except ImportError:
+            pass
         import h5py
 
         with h5py.File(path, "r") as f:
@@ -218,7 +224,7 @@ class WiLoRFormat:
 
             kpts_key = f"kpts_{keypoints}"
             if kpts_key not in f:
-                raise KeyError(f"Key '{kpts_key}' not found in {path}")
+                raise FeatureNotFoundError(kpts_key)
 
             kpts = f[kpts_key][:]
             right_flags = f["right"][:] if "right" in f else None
@@ -248,6 +254,7 @@ class WiLoRFormat:
 
         for frame_num in range(num_frames):
             start_idx, count = frame_idx[frame_num]
+            start_idx, count = int(start_idx), int(count)
             if start_idx < 0 or count == 0:
                 continue
 
@@ -271,8 +278,9 @@ class WiLoRFormat:
                 else:
                     mask = np.ones(len(frame_kpts), dtype=bool)
 
-                if mask.any():
-                    data[frame_num] = frame_kpts[mask][0]
+                filtered = frame_kpts[mask]
+                if len(filtered) > 0:
+                    data[frame_num] = filtered[0]
 
             confidence[frame_num] = 1.0
 
@@ -319,6 +327,10 @@ class SMPLXFormat:
             fps: Frames per second
             keypoints: '2d' or '3d'
         """
+        try:
+            import hdf5plugin  # For LZ4 compression support
+        except ImportError:
+            pass
         import h5py
 
         with h5py.File(path, "r") as f:
@@ -327,7 +339,7 @@ class SMPLXFormat:
 
             joints_key = f"joints{keypoints}"
             if joints_key not in f:
-                raise KeyError(f"Key '{joints_key}' not found in {path}")
+                raise FeatureNotFoundError(joints_key)
 
             joints = f[joints_key][:]
 
@@ -352,6 +364,7 @@ class SMPLXFormat:
 
         for frame_num in range(num_frames):
             start_idx, count = frame_idx[frame_num]
+            start_idx, count = int(start_idx), int(count)
             if start_idx < 0 or count == 0:
                 continue
 

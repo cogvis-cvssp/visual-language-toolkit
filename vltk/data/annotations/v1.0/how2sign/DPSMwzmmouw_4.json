@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DPSMwzmmouw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DPSMwzmmouw-8-rgb_front.mp4",
+  "duration_sec": 26.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.73,
+      "end": 26.41,
+      "label": "All these different types of collars that you can choose, having never seen them, you might think to yourself, I have no idea what this person is talking about.",
+      "tier": "translation"
+    }
+  ],
+  "text": "All these different types of collars that you can choose, having never seen them, you might think to yourself, I have no idea what this person is talking about.",
+  "metadata": {
+    "video_id": "DPSMwzmmouw",
+    "sentence_id": "DPSMwzmmouw_4",
+    "video_name": "DPSMwzmmouw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.736318+00:00Z"
+  }
+}

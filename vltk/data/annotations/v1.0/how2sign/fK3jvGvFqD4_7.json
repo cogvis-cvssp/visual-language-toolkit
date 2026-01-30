@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fK3jvGvFqD4_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fK3jvGvFqD4-5-rgb_front.mp4",
+  "duration_sec": 85.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.44,
+      "end": 85.43,
+      "label": "Now you've created a password for your account and when it's time to login your child will not be able to access your account if they don't have the password.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now you've created a password for your account and when it's time to login your child will not be able to access your account if they don't have the password.",
+  "metadata": {
+    "video_id": "fK3jvGvFqD4",
+    "sentence_id": "fK3jvGvFqD4_7",
+    "video_name": "fK3jvGvFqD4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.620626+00:00Z"
+  }
+}

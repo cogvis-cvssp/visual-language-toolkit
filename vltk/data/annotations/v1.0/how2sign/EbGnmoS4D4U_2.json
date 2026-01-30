@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EbGnmoS4D4U_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EbGnmoS4D4U-8-rgb_front.mp4",
+  "duration_sec": 17.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.72,
+      "end": 17.28,
+      "label": "You can see that this plant is really not happy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can see that this plant is really not happy.",
+  "metadata": {
+    "video_id": "EbGnmoS4D4U",
+    "sentence_id": "EbGnmoS4D4U_2",
+    "video_name": "EbGnmoS4D4U-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.083466+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1IYEEiLMaa8_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1IYEEiLMaa8-5-rgb_front.mp4",
+  "duration_sec": 85.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.28,
+      "end": 85.94,
+      "label": "There's also a granite dichroic bevels, which are these little; you can see that iridized, dichroic glass in the center of that bevel and on the bevel; actually, if you can get a close up of that, it's, you can see the levels of glass and how it's been polished to a raised surface.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's also a granite dichroic bevels, which are these little; you can see that iridized, dichroic glass in the center of that bevel and on the bevel; actually, if you can get a close up of that, it's, you can see the levels of glass and how it's been polished to a raised surface.",
+  "metadata": {
+    "video_id": "1IYEEiLMaa8",
+    "sentence_id": "1IYEEiLMaa8_6",
+    "video_name": "1IYEEiLMaa8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.888539+00:00Z"
+  }
+}

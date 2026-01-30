@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1TeEIBmVeDI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1TeEIBmVeDI.mp4",
+  "glosses": [
+    "outlander"
+  ],
+  "metadata": {
+    "word": "outlander",
+    "entry_word": "foreigner",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1TeEIBmVeDI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/outlander"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.816180+00:00Z"
+  }
+}

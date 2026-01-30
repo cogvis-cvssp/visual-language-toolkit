@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392510697.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392510697.sd.mp4?s=ba149970def7d241347c242b2c23caafe5107885&profile_id=164",
+  "glosses": [
+    "thieve"
+  ],
+  "metadata": {
+    "word": "thieve",
+    "entry_word": "thieve",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392510697.sd.mp4?s=ba149970def7d241347c242b2c23caafe5107885&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thieve"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.458391+00:00Z"
+  }
+}

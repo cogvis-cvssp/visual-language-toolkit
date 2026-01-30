@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e9UWZ3kkA7Y_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e9UWZ3kkA7Y-8-rgb_front.mp4",
+  "duration_sec": 76.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.82,
+      "end": 76.75,
+      "label": "I'll demonstrate with my hand, lift, flip up, and make the cast.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'll demonstrate with my hand, lift, flip up, and make the cast.",
+  "metadata": {
+    "video_id": "e9UWZ3kkA7Y",
+    "sentence_id": "e9UWZ3kkA7Y_11",
+    "video_name": "e9UWZ3kkA7Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.346967+00:00Z"
+  }
+}

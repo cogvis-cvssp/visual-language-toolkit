@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3BMKbpgned0_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3BMKbpgned0-3-rgb_front.mp4",
+  "duration_sec": 108.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 104.16,
+      "end": 108.2,
+      "label": "It has a nice little organic looking knob.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It has a nice little organic looking knob.",
+  "metadata": {
+    "video_id": "3BMKbpgned0",
+    "sentence_id": "3BMKbpgned0_14",
+    "video_name": "3BMKbpgned0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.569839+00:00Z"
+  }
+}

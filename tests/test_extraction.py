@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from vltk.data.core import PoseSequence
+from vltk.exceptions import ConfigurationError
 
 
 def _check_mediapipe_available():
@@ -158,8 +159,8 @@ class TestWiLoRExtractor:
 
     def test_bundled_weights_resolved(self):
         """Test that bundled weights are automatically resolved."""
-        from vltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
         from vltk.extraction.weights import get_weight_path
+        from vltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
 
         # Config should auto-resolve bundled weights
         config = WiLoRConfig()
@@ -204,7 +205,7 @@ class TestNLFExtractor:
 
         extractor = NLFExtractor()
 
-        with pytest.raises(ValueError, match="model_path required"):
+        with pytest.raises(ConfigurationError, match="model_path required"):
             extractor.load_model()
 
 

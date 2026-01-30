@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392184551.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392184551.sd.mp4?s=0de4f153f5e5ea4322af18a949d7390a35a9144e&profile_id=164",
+  "glosses": [
+    "honda"
+  ],
+  "metadata": {
+    "word": "honda",
+    "entry_word": "Honda",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392184551.sd.mp4?s=0de4f153f5e5ea4322af18a949d7390a35a9144e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/honda"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.171873+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bSr7V1-5eUI_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bSr7V1-5eUI-8-rgb_front.mp4",
+  "duration_sec": 39.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.16,
+      "end": 39.2,
+      "label": "I can?t stress enough that the key to keeping fish happy and healthy is research.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I can?t stress enough that the key to keeping fish happy and healthy is research.",
+  "metadata": {
+    "video_id": "bSr7V1-5eUI",
+    "sentence_id": "bSr7V1-5eUI_5",
+    "video_name": "bSr7V1-5eUI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.737209+00:00Z"
+  }
+}

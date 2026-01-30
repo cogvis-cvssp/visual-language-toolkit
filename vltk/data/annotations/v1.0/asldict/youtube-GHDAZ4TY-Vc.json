@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GHDAZ4TY-Vc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GHDAZ4TY-Vc.mp4",
+  "glosses": [
+    "underwear"
+  ],
+  "metadata": {
+    "word": "underwear",
+    "entry_word": "underwear",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GHDAZ4TY-Vc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/underwear"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.317325+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5vVHwQy2tgg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5vVHwQy2tgg.mp4",
+  "glosses": [
+    "spacewoman"
+  ],
+  "metadata": {
+    "word": "spacewoman",
+    "entry_word": "spacewoman",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5vVHwQy2tgg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spacewoman"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.276233+00:00Z"
+  }
+}

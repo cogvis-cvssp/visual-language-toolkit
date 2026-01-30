@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-IAL1Qrs5LCs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IAL1Qrs5LCs.mp4",
+  "glosses": [
+    "a lot of text on page"
+  ],
+  "metadata": {
+    "word": "a lot of text on page",
+    "entry_word": "a lot of text on page",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/IAL1Qrs5LCs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/a-lot-of-text-on-page"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.616197+00:00Z"
+  }
+}

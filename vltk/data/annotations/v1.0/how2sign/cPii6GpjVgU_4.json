@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cPii6GpjVgU_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cPii6GpjVgU-3-rgb_front.mp4",
+  "duration_sec": 53.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.72,
+      "end": 53.85,
+      "label": "It does take a little while, alright we final have our 1/4 cup of orange zest we're now going to add this to the rest of our dough.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It does take a little while, alright we final have our 1/4 cup of orange zest we're now going to add this to the rest of our dough.",
+  "metadata": {
+    "video_id": "cPii6GpjVgU",
+    "sentence_id": "cPii6GpjVgU_4",
+    "video_name": "cPii6GpjVgU-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.009336+00:00Z"
+  }
+}

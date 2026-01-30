@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391989557.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391989557.sd.mp4?s=b9363b0352c6fd281082a20bd0c62b86a3d9afc7&profile_id=164",
+  "glosses": [
+    "sink"
+  ],
+  "metadata": {
+    "word": "sink",
+    "entry_word": "Drop",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391989557.sd.mp4?s=b9363b0352c6fd281082a20bd0c62b86a3d9afc7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sink"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.891077+00:00Z"
+  }
+}

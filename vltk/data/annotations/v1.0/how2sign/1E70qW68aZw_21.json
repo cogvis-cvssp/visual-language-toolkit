@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1E70qW68aZw_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1E70qW68aZw-5-rgb_front.mp4",
+  "duration_sec": 192.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 166.22,
+      "end": 192.69,
+      "label": "Now that all of these are folded like this you're just going to take your petal, that's what this is right here, you're going to fold it all the way down where you leave those guys sticking up like that, flip it over.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now that all of these are folded like this you're just going to take your petal, that's what this is right here, you're going to fold it all the way down where you leave those guys sticking up like that, flip it over.",
+  "metadata": {
+    "video_id": "1E70qW68aZw",
+    "sentence_id": "1E70qW68aZw_21",
+    "video_name": "1E70qW68aZw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.760287+00:00Z"
+  }
+}

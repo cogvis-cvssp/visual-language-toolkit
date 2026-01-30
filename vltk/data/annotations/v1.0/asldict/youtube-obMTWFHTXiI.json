@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-obMTWFHTXiI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/obMTWFHTXiI.mp4",
+  "glosses": [
+    "elasticise"
+  ],
+  "metadata": {
+    "word": "elasticise",
+    "entry_word": "elasticise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/obMTWFHTXiI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/elasticise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.176629+00:00Z"
+  }
+}

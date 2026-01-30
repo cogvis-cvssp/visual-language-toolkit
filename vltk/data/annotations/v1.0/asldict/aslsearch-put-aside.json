@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-put-aside",
+  "dataset": "asldict",
+  "video_relative_path": "videos/put-aside.mp4",
+  "glosses": [
+    "put aside"
+  ],
+  "metadata": {
+    "word": "put aside",
+    "entry_word": "put aside",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/put-aside.mp4",
+    "word_page_link": "https://www.signasl.org/sign/put-aside"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.216904+00:00Z"
+  }
+}

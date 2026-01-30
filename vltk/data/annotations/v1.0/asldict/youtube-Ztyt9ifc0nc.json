@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ztyt9ifc0nc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ztyt9ifc0nc.mp4",
+  "glosses": [
+    "loaf of bread"
+  ],
+  "metadata": {
+    "word": "loaf of bread",
+    "entry_word": "loaf",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ztyt9ifc0nc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/loaf-of-bread"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.846104+00:00Z"
+  }
+}

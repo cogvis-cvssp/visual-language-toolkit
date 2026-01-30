@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-772",
+  "dataset": "asldict",
+  "video_relative_path": "videos/772.mp4",
+  "glosses": [
+    "below zero"
+  ],
+  "metadata": {
+    "word": "below zero",
+    "entry_word": "below zero",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/772.mp4",
+    "word_page_link": "https://www.signasl.org/sign/below-zero"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.856489+00:00Z"
+  }
+}

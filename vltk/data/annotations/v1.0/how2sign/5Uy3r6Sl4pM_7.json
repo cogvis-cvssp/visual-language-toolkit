@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5Uy3r6Sl4pM_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5Uy3r6Sl4pM-8-rgb_front.mp4",
+  "duration_sec": 87.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.7,
+      "end": 87.81,
+      "label": "That's the ideal method of making an amicable divorce.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That's the ideal method of making an amicable divorce.",
+  "metadata": {
+    "video_id": "5Uy3r6Sl4pM",
+    "sentence_id": "5Uy3r6Sl4pM_7",
+    "video_name": "5Uy3r6Sl4pM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.095533+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392877058.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392877058.sd.mp4?s=c37adac3c134b5fd75ad67bd367b54a80c45b38f&profile_id=164",
+  "glosses": [
+    "Zimbabwe"
+  ],
+  "metadata": {
+    "word": "Zimbabwe",
+    "entry_word": "Zimbabwe",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392877058.sd.mp4?s=c37adac3c134b5fd75ad67bd367b54a80c45b38f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/zimbabwe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.444093+00:00Z"
+  }
+}

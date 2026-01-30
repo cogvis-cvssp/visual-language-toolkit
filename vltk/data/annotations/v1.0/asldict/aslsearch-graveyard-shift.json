@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-graveyard-shift",
+  "dataset": "asldict",
+  "video_relative_path": "videos/graveyard-shift.mp4",
+  "glosses": [
+    "night shift"
+  ],
+  "metadata": {
+    "word": "night shift",
+    "entry_word": "graveyard shift",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/graveyard-shift.mp4",
+    "word_page_link": "https://www.signasl.org/sign/night-shift"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.280186+00:00Z"
+  }
+}

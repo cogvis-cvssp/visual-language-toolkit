@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5x3CorS_t30_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5x3CorS_t30-5-rgb_front.mp4",
+  "duration_sec": 63.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.39,
+      "end": 63.72,
+      "label": "What I know about it is that it's amazing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What I know about it is that it's amazing.",
+  "metadata": {
+    "video_id": "5x3CorS_t30",
+    "sentence_id": "5x3CorS_t30_8",
+    "video_name": "5x3CorS_t30-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.218316+00:00Z"
+  }
+}

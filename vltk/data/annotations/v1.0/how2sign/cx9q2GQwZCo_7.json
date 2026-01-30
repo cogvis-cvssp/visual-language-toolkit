@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cx9q2GQwZCo_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cx9q2GQwZCo-8-rgb_front.mp4",
+  "duration_sec": 38.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.67,
+      "end": 38.63,
+      "label": "The headrest can move, this chest plate can move up and down, and there are definitely lots of movable parts on the chair.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The headrest can move, this chest plate can move up and down, and there are definitely lots of movable parts on the chair.",
+  "metadata": {
+    "video_id": "cx9q2GQwZCo",
+    "sentence_id": "cx9q2GQwZCo_7",
+    "video_name": "cx9q2GQwZCo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.145936+00:00Z"
+  }
+}

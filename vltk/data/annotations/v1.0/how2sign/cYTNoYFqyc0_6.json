@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cYTNoYFqyc0_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cYTNoYFqyc0-8-rgb_front.mp4",
+  "duration_sec": 40.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.43,
+      "end": 40.91,
+      "label": "To be able to get the ball deep into the court you are going to have to have the racket open so you can hit the ball with some loft so the grip is really the foundation of everything.",
+      "tier": "translation"
+    }
+  ],
+  "text": "To be able to get the ball deep into the court you are going to have to have the racket open so you can hit the ball with some loft so the grip is really the foundation of everything.",
+  "metadata": {
+    "video_id": "cYTNoYFqyc0",
+    "sentence_id": "cYTNoYFqyc0_6",
+    "video_name": "cYTNoYFqyc0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.047576+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aD7Kmdiuigo_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aD7Kmdiuigo-5-rgb_front.mp4",
+  "duration_sec": 27.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.49,
+      "end": 27.95,
+      "label": "Now we're getting electronic with it so you have palm pilots and other places that you can write a story.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now we're getting electronic with it so you have palm pilots and other places that you can write a story.",
+  "metadata": {
+    "video_id": "aD7Kmdiuigo",
+    "sentence_id": "aD7Kmdiuigo_3",
+    "video_name": "aD7Kmdiuigo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.436686+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-14yQmh1FUVk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/14yQmh1FUVk.mp4",
+  "glosses": [
+    "united"
+  ],
+  "metadata": {
+    "word": "united",
+    "entry_word": "concerted",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/14yQmh1FUVk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/united"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.405671+00:00Z"
+  }
+}

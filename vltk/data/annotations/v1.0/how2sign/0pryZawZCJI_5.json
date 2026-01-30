@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0pryZawZCJI_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0pryZawZCJI-5-rgb_front.mp4",
+  "duration_sec": 68.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.81,
+      "end": 68.26,
+      "label": "It's a nice blueish green flavor, and then you're going to take some soda water and you're going to top it off, just like so.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's a nice blueish green flavor, and then you're going to take some soda water and you're going to top it off, just like so.",
+  "metadata": {
+    "video_id": "0pryZawZCJI",
+    "sentence_id": "0pryZawZCJI_5",
+    "video_name": "0pryZawZCJI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.022940+00:00Z"
+  }
+}

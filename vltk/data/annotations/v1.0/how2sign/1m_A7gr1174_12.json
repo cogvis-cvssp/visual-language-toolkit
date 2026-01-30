@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1m_A7gr1174_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1m_A7gr1174-8-rgb_front.mp4",
+  "duration_sec": 92.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.35,
+      "end": 92.04,
+      "label": "This bike, or my bike, is primarily motocross, but a lot of guys they cut down their seats.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This bike, or my bike, is primarily motocross, but a lot of guys they cut down their seats.",
+  "metadata": {
+    "video_id": "1m_A7gr1174",
+    "sentence_id": "1m_A7gr1174_12",
+    "video_name": "1m_A7gr1174-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.828963+00:00Z"
+  }
+}

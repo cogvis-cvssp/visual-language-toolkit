@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "477ZE29Y6eU_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/477ZE29Y6eU-8-rgb_front.mp4",
+  "duration_sec": 165.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 159.03,
+      "end": 165.55,
+      "label": "So that's why you would use a net cover to keep their hair coat short or to keep out the elements from inside their blanket.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that's why you would use a net cover to keep their hair coat short or to keep out the elements from inside their blanket.",
+  "metadata": {
+    "video_id": "477ZE29Y6eU",
+    "sentence_id": "477ZE29Y6eU_19",
+    "video_name": "477ZE29Y6eU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.873577+00:00Z"
+  }
+}

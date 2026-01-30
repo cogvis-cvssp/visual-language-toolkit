@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1WIZH2vgOJE_11_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1WIZH2vgOJE-5-rgb_front.mp4",
+  "duration_sec": 101.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 84.49,
+      "end": 101.05,
+      "label": "And you want to think about placing the lower part of your head onto the mat. And you want to perform that exercise anywhere between eight to ten reps. That is the double straight leg stretch.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you want to think about placing the lower part of your head onto the mat. And you want to perform that exercise anywhere between eight to ten reps. That is the double straight leg stretch.",
+  "metadata": {
+    "video_id": "1WIZH2vgOJE",
+    "sentence_id": "1WIZH2vgOJE_11_12",
+    "video_name": "1WIZH2vgOJE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.270648+00:00Z"
+  }
+}

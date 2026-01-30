@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-C2TzgrHd7Dk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/C2TzgrHd7Dk.mp4",
+  "glosses": [
+    "whirlwind"
+  ],
+  "metadata": {
+    "word": "whirlwind",
+    "entry_word": "whirlwind",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/C2TzgrHd7Dk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/whirlwind"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.095504+00:00Z"
+  }
+}

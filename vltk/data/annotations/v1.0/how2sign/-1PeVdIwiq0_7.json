@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1PeVdIwiq0_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1PeVdIwiq0-8-rgb_front.mp4",
+  "duration_sec": 46.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.19,
+      "end": 46.66,
+      "label": "Depending on the desirability of that new car, which means how hot it is in the market, that's exactly what's going to determine whether you get a great deal on your new car purchase or not necessarily a great deal.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Depending on the desirability of that new car, which means how hot it is in the market, that's exactly what's going to determine whether you get a great deal on your new car purchase or not necessarily a great deal.",
+  "metadata": {
+    "video_id": "-1PeVdIwiq0",
+    "sentence_id": "-1PeVdIwiq0_7",
+    "video_name": "-1PeVdIwiq0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.057846+00:00Z"
+  }
+}

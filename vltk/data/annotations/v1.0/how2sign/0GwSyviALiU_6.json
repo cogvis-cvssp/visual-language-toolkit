@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0GwSyviALiU_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0GwSyviALiU-11-rgb_front.mp4",
+  "duration_sec": 87.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.54,
+      "end": 87.18,
+      "label": "So you can fix it ahead of time where those things are harder to fix when you are on your feet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you can fix it ahead of time where those things are harder to fix when you are on your feet.",
+  "metadata": {
+    "video_id": "0GwSyviALiU",
+    "sentence_id": "0GwSyviALiU_6",
+    "video_name": "0GwSyviALiU-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.911386+00:00Z"
+  }
+}

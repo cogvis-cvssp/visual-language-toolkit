@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391226558.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391226558.sd.mp4?s=1e3fa42cd34f175055c359b1a5fb69f1d4ebda51&profile_id=164",
+  "glosses": [
+    "cakewalk"
+  ],
+  "metadata": {
+    "word": "cakewalk",
+    "entry_word": "Cakewalk",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391226558.sd.mp4?s=1e3fa42cd34f175055c359b1a5fb69f1d4ebda51&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cakewalk"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.891421+00:00Z"
+  }
+}

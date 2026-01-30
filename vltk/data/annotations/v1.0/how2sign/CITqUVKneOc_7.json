@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CITqUVKneOc_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CITqUVKneOc-8-rgb_front.mp4",
+  "duration_sec": 43.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.14,
+      "end": 43.96,
+      "label": "It happens to be a 13mm wrench.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It happens to be a 13mm wrench.",
+  "metadata": {
+    "video_id": "CITqUVKneOc",
+    "sentence_id": "CITqUVKneOc_7",
+    "video_name": "CITqUVKneOc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.460386+00:00Z"
+  }
+}

@@ -32,6 +32,7 @@ class PoseSequence:
         format: Source format identifier (e.g., 'mediapipe', 'wilor', 'smplx')
         confidence: Optional confidence scores, shape (T, N) or (T,)
         metadata: Optional additional information (video_id, etc.)
+        strict_validation: If True, raise ValueError if NaN ratio exceeds nan_threshold
 
     Example:
         >>> poses = PoseSequence.load("poses.h5", format="wilor", fps=25)
@@ -46,6 +47,8 @@ class PoseSequence:
     format: str
     confidence: np.ndarray | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
+    strict_validation: bool = False
+    nan_threshold: float = 0.05  # 5% NaN threshold for strict validation
 
     def __post_init__(self):
         # Validate fps
@@ -75,6 +78,15 @@ class PoseSequence:
             nan_count = np.sum(np.isnan(self.data))
             total_elements = self.data.size
             nan_ratio = nan_count / total_elements
+
+            if self.strict_validation and nan_ratio > self.nan_threshold:
+                raise ValueError(
+                    f"PoseSequence data contains {nan_count} NaN values "
+                    f"({nan_ratio * 100:.1f}% of data), exceeding threshold of "
+                    f"{self.nan_threshold * 100:.1f}%. Set strict_validation=False "
+                    f"to allow NaN values or increase nan_threshold."
+                )
+
             logger.warning(
                 "PoseSequence data contains %d NaN values (%.1f%% of data)",
                 nan_count,
@@ -508,7 +520,12 @@ class Sample:
         return self.poses is not None
 
     def has_video(self) -> bool:
-        return self.video_path is not None and self.video_path.exists()
+        if self.video_path is None:
+            return False
+        try:
+            return self.video_path.exists()
+        except (OSError, PermissionError):
+            return False
 
     def has_segments(self) -> bool:
         return self.segments is not None and len(self.segments) > 0

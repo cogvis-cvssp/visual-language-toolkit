@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1D29htgrRv4_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1D29htgrRv4-5-rgb_front.mp4",
+  "duration_sec": 89.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.23,
+      "end": 89.6,
+      "label": "These are ideal if you're using a water-soluble plant food, or if you're using some type of fish emulsion.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are ideal if you're using a water-soluble plant food, or if you're using some type of fish emulsion.",
+  "metadata": {
+    "video_id": "1D29htgrRv4",
+    "sentence_id": "1D29htgrRv4_10",
+    "video_name": "1D29htgrRv4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.706483+00:00Z"
+  }
+}

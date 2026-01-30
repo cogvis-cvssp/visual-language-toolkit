@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392522553.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392522553.sd.mp4?s=f05e9d3db13d8aec7a9419a4e546fa96e9f05f37&profile_id=164",
+  "glosses": [
+    "toaster"
+  ],
+  "metadata": {
+    "word": "toaster",
+    "entry_word": "Toaster",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392522553.sd.mp4?s=f05e9d3db13d8aec7a9419a4e546fa96e9f05f37&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/toaster"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.682052+00:00Z"
+  }
+}

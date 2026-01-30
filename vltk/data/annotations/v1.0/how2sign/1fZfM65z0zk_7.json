@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1fZfM65z0zk_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1fZfM65z0zk-8-rgb_front.mp4",
+  "duration_sec": 42.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.09,
+      "end": 42.68,
+      "label": "This covers up as we call it, those skunk eyes...raccoon eyes is what I mean.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This covers up as we call it, those skunk eyes...raccoon eyes is what I mean.",
+  "metadata": {
+    "video_id": "1fZfM65z0zk",
+    "sentence_id": "1fZfM65z0zk_7",
+    "video_name": "1fZfM65z0zk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.597368+00:00Z"
+  }
+}

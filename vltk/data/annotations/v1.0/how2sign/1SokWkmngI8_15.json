@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1SokWkmngI8_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1SokWkmngI8-5-rgb_front.mp4",
+  "duration_sec": 154.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 123.7,
+      "end": 154.9,
+      "label": "Seal that edge, slide it in your crimper, back and forth, two or three times, to help seal that edge, and there we have two sour cream containers already prefilled with chocolate.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Seal that edge, slide it in your crimper, back and forth, two or three times, to help seal that edge, and there we have two sour cream containers already prefilled with chocolate.",
+  "metadata": {
+    "video_id": "1SokWkmngI8",
+    "sentence_id": "1SokWkmngI8_15",
+    "video_name": "1SokWkmngI8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.118132+00:00Z"
+  }
+}

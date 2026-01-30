@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FFwwrRhqSTE_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FFwwrRhqSTE-5-rgb_front.mp4",
+  "duration_sec": 61.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.82,
+      "end": 61.91,
+      "label": "Any of these corners would get in to any corner on type of stone that you have.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Any of these corners would get in to any corner on type of stone that you have.",
+  "metadata": {
+    "video_id": "FFwwrRhqSTE",
+    "sentence_id": "FFwwrRhqSTE_8",
+    "video_name": "FFwwrRhqSTE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.215043+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-c-tRAvDvtqM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/c-tRAvDvtqM.mp4",
+  "glosses": [
+    "empower"
+  ],
+  "metadata": {
+    "word": "empower",
+    "entry_word": "empower",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/c-tRAvDvtqM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/empower"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.282017+00:00Z"
+  }
+}

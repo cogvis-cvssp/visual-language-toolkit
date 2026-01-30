@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-new-years",
+  "dataset": "asldict",
+  "video_relative_path": "videos/new-years.mp4",
+  "glosses": [
+    "New Years Day"
+  ],
+  "metadata": {
+    "word": "New Years Day",
+    "entry_word": "new years",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/new-years.mp4",
+    "word_page_link": "https://www.signasl.org/sign/new-years-day"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.240990+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1rM0t5FMiE_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1rM0t5FMiE-5-rgb_front.mp4",
+  "duration_sec": 33.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.01,
+      "end": 33.89,
+      "label": "First I'm going to straighten up her leg, to where I position the leg where I want it and then I'm going to go down the backside of the leg.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First I'm going to straighten up her leg, to where I position the leg where I want it and then I'm going to go down the backside of the leg.",
+  "metadata": {
+    "video_id": "-1rM0t5FMiE",
+    "sentence_id": "-1rM0t5FMiE_3",
+    "video_name": "-1rM0t5FMiE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.075664+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ElkLut10fCQ_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ElkLut10fCQ-8-rgb_front.mp4",
+  "duration_sec": 5.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.21,
+      "end": 5.57,
+      "label": "In this series, there is going to be clips involving working the heavy bag.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this series, there is going to be clips involving working the heavy bag.",
+  "metadata": {
+    "video_id": "ElkLut10fCQ",
+    "sentence_id": "ElkLut10fCQ_0",
+    "video_name": "ElkLut10fCQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.118205+00:00Z"
+  }
+}

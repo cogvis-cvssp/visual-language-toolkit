@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0IEzAXxCjO4_0_1_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0IEzAXxCjO4-5-rgb_front.mp4",
+  "duration_sec": 20.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.26,
+      "end": 20.12,
+      "label": "Hi! I'm Dr. Eric Sayer from Sayer Family Chiropractic. In this segment, we're going to be talking about some of the herbal or nutritional types of things that can be used to treat low back strains.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi! I'm Dr. Eric Sayer from Sayer Family Chiropractic. In this segment, we're going to be talking about some of the herbal or nutritional types of things that can be used to treat low back strains.",
+  "metadata": {
+    "video_id": "0IEzAXxCjO4",
+    "sentence_id": "0IEzAXxCjO4_0_1_3",
+    "video_name": "0IEzAXxCjO4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.961790+00:00Z"
+  }
+}

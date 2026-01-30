@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sIZINMi6jM_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sIZINMi6jM-8-rgb_front.mp4",
+  "duration_sec": 111.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 92.77,
+      "end": 111.0,
+      "label": "Then bend your front leg nice and deep, take your hands to your front knee, do big inner spiral in the back leg, so to do that bow forward and move your groins back, move your thighs back, and as they go back, you feel the whole left hip will spin around.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then bend your front leg nice and deep, take your hands to your front knee, do big inner spiral in the back leg, so to do that bow forward and move your groins back, move your thighs back, and as they go back, you feel the whole left hip will spin around.",
+  "metadata": {
+    "video_id": "0sIZINMi6jM",
+    "sentence_id": "0sIZINMi6jM_10",
+    "video_name": "0sIZINMi6jM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.061705+00:00Z"
+  }
+}

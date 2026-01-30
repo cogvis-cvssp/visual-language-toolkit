@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BfO5lPSEraA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BfO5lPSEraA.mp4",
+  "glosses": [
+    "unprotected"
+  ],
+  "metadata": {
+    "word": "unprotected",
+    "entry_word": "unprotected",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BfO5lPSEraA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unprotected"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.475365+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392142154.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392142154.sd.mp4?s=6d1e3f780d5296774299a1d1d24de28711db8843&profile_id=164",
+  "glosses": [
+    "petrol"
+  ],
+  "metadata": {
+    "word": "petrol",
+    "entry_word": "Gasoline",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392142154.sd.mp4?s=6d1e3f780d5296774299a1d1d24de28711db8843&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/petrol"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.282460+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BbBdxWO88-I_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BbBdxWO88-I-8-rgb_front.mp4",
+  "duration_sec": 83.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.42,
+      "end": 83.06,
+      "label": "And you have to rub it in really good, obviously, because it looks like milk and you don't want to go out with anything white on you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you have to rub it in really good, obviously, because it looks like milk and you don't want to go out with anything white on you.",
+  "metadata": {
+    "video_id": "BbBdxWO88-I",
+    "sentence_id": "BbBdxWO88-I_18",
+    "video_name": "BbBdxWO88-I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.313759+00:00Z"
+  }
+}

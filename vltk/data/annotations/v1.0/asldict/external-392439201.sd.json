@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392439201.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392439201.sd.mp4?s=4e6c20e8612335a92d4e63897b2438d3d4b56036&profile_id=164",
+  "glosses": [
+    "Republican Party"
+  ],
+  "metadata": {
+    "word": "Republican Party",
+    "entry_word": "Republican Party",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392439201.sd.mp4?s=4e6c20e8612335a92d4e63897b2438d3d4b56036&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/republican-party"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.800277+00:00Z"
+  }
+}

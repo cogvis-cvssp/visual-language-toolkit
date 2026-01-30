@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-ice%20skates",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ice%20skates.mp4",
+  "glosses": [
+    "ice skates"
+  ],
+  "metadata": {
+    "word": "ice skates",
+    "entry_word": "ice skates",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/ice%20skates.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ice-skates"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.429648+00:00Z"
+  }
+}

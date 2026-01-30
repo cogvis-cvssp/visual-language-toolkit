@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LHv0sOnOPfE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LHv0sOnOPfE.mp4",
+  "glosses": [
+    "Yugoslavia"
+  ],
+  "metadata": {
+    "word": "Yugoslavia",
+    "entry_word": "yugoslavia",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LHv0sOnOPfE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/yugoslavia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.424560+00:00Z"
+  }
+}

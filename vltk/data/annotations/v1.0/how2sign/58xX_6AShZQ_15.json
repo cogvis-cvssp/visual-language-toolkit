@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "58xX_6AShZQ_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/58xX_6AShZQ-5-rgb_front.mp4",
+  "duration_sec": 131.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 130.33,
+      "end": 131.78,
+      "label": "You can come up with any kind of different games.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can come up with any kind of different games.",
+  "metadata": {
+    "video_id": "58xX_6AShZQ",
+    "sentence_id": "58xX_6AShZQ_15",
+    "video_name": "58xX_6AShZQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.035264+00:00Z"
+  }
+}

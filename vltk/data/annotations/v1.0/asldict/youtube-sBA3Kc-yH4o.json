@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sBA3Kc-yH4o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sBA3Kc-yH4o.mp4",
+  "glosses": [
+    "kid"
+  ],
+  "metadata": {
+    "word": "kid",
+    "entry_word": "chaff",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sBA3Kc-yH4o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/kid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.317812+00:00Z"
+  }
+}

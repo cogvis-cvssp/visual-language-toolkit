@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-dMiu8bJuCM_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-dMiu8bJuCM-5-rgb_front.mp4",
+  "duration_sec": 49.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.05,
+      "end": 49.93,
+      "label": "Watch your horse for signs of reaction, watch your horse for flinching and be feeling with your hand while you are doing it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Watch your horse for signs of reaction, watch your horse for flinching and be feeling with your hand while you are doing it.",
+  "metadata": {
+    "video_id": "-dMiu8bJuCM",
+    "sentence_id": "-dMiu8bJuCM_5",
+    "video_name": "-dMiu8bJuCM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.371808+00:00Z"
+  }
+}

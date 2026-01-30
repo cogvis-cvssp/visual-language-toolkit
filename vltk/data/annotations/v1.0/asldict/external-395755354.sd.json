@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395755354.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395755354.sd.mp4?s=4220bab8f41ea95758f19344dd0db9bf8745a85c&profile_id=164",
+  "glosses": [
+    "circumstance"
+  ],
+  "metadata": {
+    "word": "circumstance",
+    "entry_word": "Circumstance",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395755354.sd.mp4?s=4220bab8f41ea95758f19344dd0db9bf8745a85c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/circumstance"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.597501+00:00Z"
+  }
+}

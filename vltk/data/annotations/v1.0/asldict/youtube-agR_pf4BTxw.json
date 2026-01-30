@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-agR_pf4BTxw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/agR_pf4BTxw.mp4",
+  "glosses": [
+    "float on water"
+  ],
+  "metadata": {
+    "word": "float on water",
+    "entry_word": "float on water",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/agR_pf4BTxw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/float-on-water"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.265136+00:00Z"
+  }
+}

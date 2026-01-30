@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "13SBIjnC5qA_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/13SBIjnC5qA-8-rgb_front.mp4",
+  "duration_sec": 95.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 91.03,
+      "end": 95.57,
+      "label": "He uses very thin lines where it's very light, he uses very thick lines where it's dark.",
+      "tier": "translation"
+    }
+  ],
+  "text": "He uses very thin lines where it's very light, he uses very thick lines where it's dark.",
+  "metadata": {
+    "video_id": "13SBIjnC5qA",
+    "sentence_id": "13SBIjnC5qA_8",
+    "video_name": "13SBIjnC5qA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.409695+00:00Z"
+  }
+}

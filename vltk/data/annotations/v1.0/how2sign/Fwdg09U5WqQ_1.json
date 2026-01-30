@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fwdg09U5WqQ_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fwdg09U5WqQ-1-rgb_front.mp4",
+  "duration_sec": 6.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 3.27,
+      "end": 6.33,
+      "label": "First I want to talk about glass.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First I want to talk about glass.",
+  "metadata": {
+    "video_id": "Fwdg09U5WqQ",
+    "sentence_id": "Fwdg09U5WqQ_1",
+    "video_name": "Fwdg09U5WqQ-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.322060+00:00Z"
+  }
+}

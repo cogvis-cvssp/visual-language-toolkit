@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "13yrKJ6yOPQ_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/13yrKJ6yOPQ-8-rgb_front.mp4",
+  "duration_sec": 44.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.59,
+      "end": 44.96,
+      "label": "Now from here, she's going to advance forward with her left foot and throw a left jab out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now from here, she's going to advance forward with her left foot and throw a left jab out.",
+  "metadata": {
+    "video_id": "13yrKJ6yOPQ",
+    "sentence_id": "13yrKJ6yOPQ_11",
+    "video_name": "13yrKJ6yOPQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.421138+00:00Z"
+  }
+}

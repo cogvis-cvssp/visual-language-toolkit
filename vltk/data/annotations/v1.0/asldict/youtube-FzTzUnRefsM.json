@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FzTzUnRefsM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FzTzUnRefsM.mp4",
+  "glosses": [
+    "flail"
+  ],
+  "metadata": {
+    "word": "flail",
+    "entry_word": "flail",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FzTzUnRefsM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/flail"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.198547+00:00Z"
+  }
+}

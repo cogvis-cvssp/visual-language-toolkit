@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1g93sGtZViI_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1g93sGtZViI-8-rgb_front.mp4",
+  "duration_sec": 13.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.43,
+      "end": 13.84,
+      "label": "This is Mark Bowers from bowersphotography.com in Utah, and this segment is flash photography lighting gels.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is Mark Bowers from bowersphotography.com in Utah, and this segment is flash photography lighting gels.",
+  "metadata": {
+    "video_id": "1g93sGtZViI",
+    "sentence_id": "1g93sGtZViI_0",
+    "video_name": "1g93sGtZViI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.611180+00:00Z"
+  }
+}

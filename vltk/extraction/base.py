@@ -63,6 +63,18 @@ class PoseExtractor(ABC):
         self._model = None
         self._initialized = False
 
+    def __del__(self):
+        """Destructor to ensure resources are released."""
+        try:
+            self.close()
+        except Exception:
+            pass
+
+    def close(self) -> None:
+        """Release resources. Override in subclasses for specific cleanup."""
+        self._model = None
+        self._initialized = False
+
     @property
     @abstractmethod
     def name(self) -> str:
@@ -198,7 +210,7 @@ class PoseExtractor(ABC):
                 results[str(video_path)] = ExtractionResult(errors=[error_msg])
                 if self.config.verbose:
                     print(f"  Error: {error_msg}")
-            except (OSError, IOError) as e:
+            except OSError as e:
                 error_msg = f"IO error processing video: {e}"
                 logger.error(error_msg)
                 results[str(video_path)] = ExtractionResult(errors=[error_msg])

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-August",
+  "dataset": "asldict",
+  "video_relative_path": "videos/August.mp4",
+  "glosses": [
+    "August"
+  ],
+  "metadata": {
+    "word": "August",
+    "entry_word": "August",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/August.mp4",
+    "word_page_link": "https://www.signasl.org/sign/august"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.299228+00:00Z"
+  }
+}

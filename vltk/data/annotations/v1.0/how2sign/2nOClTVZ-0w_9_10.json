@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2nOClTVZ-0w_9_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2nOClTVZ-0w-8-rgb_front.mp4",
+  "duration_sec": 91.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.4,
+      "end": 91.24,
+      "label": "These are a great way to reduce eye puffiness, but it also looks very spa-like. Another remedy is to make sure that you analyze the eye very well, and figure out the reason why you may be puffy, or why you may have under-eye circles.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are a great way to reduce eye puffiness, but it also looks very spa-like. Another remedy is to make sure that you analyze the eye very well, and figure out the reason why you may be puffy, or why you may have under-eye circles.",
+  "metadata": {
+    "video_id": "2nOClTVZ-0w",
+    "sentence_id": "2nOClTVZ-0w_9_10",
+    "video_name": "2nOClTVZ-0w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.470413+00:00Z"
+  }
+}

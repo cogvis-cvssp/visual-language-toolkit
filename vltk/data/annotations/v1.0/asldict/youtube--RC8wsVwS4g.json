@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--RC8wsVwS4g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-RC8wsVwS4g.mp4",
+  "glosses": [
+    "desk"
+  ],
+  "metadata": {
+    "word": "desk",
+    "entry_word": "desk",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-RC8wsVwS4g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/desk"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.271610+00:00Z"
+  }
+}

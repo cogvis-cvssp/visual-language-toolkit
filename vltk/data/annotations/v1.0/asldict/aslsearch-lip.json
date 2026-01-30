@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-lip",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lip.mp4",
+  "glosses": [
+    "lips"
+  ],
+  "metadata": {
+    "word": "lips",
+    "entry_word": "lip",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/lip.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lips"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.789914+00:00Z"
+  }
+}

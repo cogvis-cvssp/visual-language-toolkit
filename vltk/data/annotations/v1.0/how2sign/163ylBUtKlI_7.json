@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "163ylBUtKlI_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/163ylBUtKlI-8-rgb_front.mp4",
+  "duration_sec": 83.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.75,
+      "end": 83.11,
+      "label": "How many students come up ten, twenty, thirty years later and talk about the activities, the things that they learned when they were taught to the test?",
+      "tier": "translation"
+    }
+  ],
+  "text": "How many students come up ten, twenty, thirty years later and talk about the activities, the things that they learned when they were taught to the test?",
+  "metadata": {
+    "video_id": "163ylBUtKlI",
+    "sentence_id": "163ylBUtKlI_7",
+    "video_name": "163ylBUtKlI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.528726+00:00Z"
+  }
+}

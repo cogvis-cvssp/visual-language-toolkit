@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-I%20am%20sorry",
+  "dataset": "asldict",
+  "video_relative_path": "videos/I%20am%20sorry.mp4",
+  "glosses": [
+    "I am sorry"
+  ],
+  "metadata": {
+    "word": "I am sorry",
+    "entry_word": "I am sorry",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/I%20am%20sorry.mp4",
+    "word_page_link": "https://www.signasl.org/sign/i-am-sorry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.416319+00:00Z"
+  }
+}

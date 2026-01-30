@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PVl7adkn4sM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PVl7adkn4sM.mp4",
+  "glosses": [
+    "vent"
+  ],
+  "metadata": {
+    "word": "vent",
+    "entry_word": "outlet",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PVl7adkn4sM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vent"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.705424+00:00Z"
+  }
+}

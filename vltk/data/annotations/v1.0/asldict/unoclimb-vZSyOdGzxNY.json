@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-vZSyOdGzxNY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vZSyOdGzxNY.mp4",
+  "glosses": [
+    "business relationship"
+  ],
+  "metadata": {
+    "word": "business relationship",
+    "entry_word": "Account",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/vZSyOdGzxNY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/business-relationship"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.800335+00:00Z"
+  }
+}

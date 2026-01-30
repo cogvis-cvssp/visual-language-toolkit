@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-down-payment",
+  "dataset": "asldict",
+  "video_relative_path": "videos/down-payment.mp4",
+  "glosses": [
+    "down payment"
+  ],
+  "metadata": {
+    "word": "down payment",
+    "entry_word": "down payment",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/down-payment.mp4",
+    "word_page_link": "https://www.signasl.org/sign/down-payment"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.777031+00:00Z"
+  }
+}

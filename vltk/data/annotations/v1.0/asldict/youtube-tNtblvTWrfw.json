@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tNtblvTWrfw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tNtblvTWrfw.mp4",
+  "glosses": [
+    "conformity"
+  ],
+  "metadata": {
+    "word": "conformity",
+    "entry_word": "compliance",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tNtblvTWrfw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/conformity"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.108977+00:00Z"
+  }
+}

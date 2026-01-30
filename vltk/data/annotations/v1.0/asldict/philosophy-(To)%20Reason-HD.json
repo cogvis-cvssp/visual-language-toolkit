@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "philosophy-(To)%20Reason-HD",
+  "dataset": "asldict",
+  "video_relative_path": "videos/(To)%20Reason-HD.mp4",
+  "glosses": [
+    "theoretical reasoning"
+  ],
+  "metadata": {
+    "word": "theoretical reasoning",
+    "entry_word": "theoretical reasoning",
+    "entry_source": "ASL Philosophy Resource",
+    "video_link": "https://media.signbsl.com/videos/asl/philosophy/mp4/(To)%20Reason-HD.mp4",
+    "word_page_link": "https://www.signasl.org/sign/theoretical-reasoning"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.437817+00:00Z"
+  }
+}

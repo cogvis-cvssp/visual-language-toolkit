@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1PeVdIwiq0_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1PeVdIwiq0-8-rgb_front.mp4",
+  "duration_sec": 7.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.85,
+      "end": 7.48,
+      "label": "Today we're going to be talking about buying a new car.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Today we're going to be talking about buying a new car.",
+  "metadata": {
+    "video_id": "-1PeVdIwiq0",
+    "sentence_id": "-1PeVdIwiq0_1",
+    "video_name": "-1PeVdIwiq0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.052856+00:00Z"
+  }
+}

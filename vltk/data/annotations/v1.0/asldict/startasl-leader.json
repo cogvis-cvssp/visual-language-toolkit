@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-leader",
+  "dataset": "asldict",
+  "video_relative_path": "videos/leader.mp4",
+  "glosses": [
+    "leader"
+  ],
+  "metadata": {
+    "word": "leader",
+    "entry_word": "leader",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/leader.mp4",
+    "word_page_link": "https://www.signasl.org/sign/leader"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.565240+00:00Z"
+  }
+}

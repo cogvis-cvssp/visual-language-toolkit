@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1XE5LtnrkWk_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1XE5LtnrkWk-5-rgb_front.mp4",
+  "duration_sec": 62.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 55.65,
+      "end": 62.03,
+      "label": "They are well known in Texas as a yard shaped tree.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They are well known in Texas as a yard shaped tree.",
+  "metadata": {
+    "video_id": "1XE5LtnrkWk",
+    "sentence_id": "1XE5LtnrkWk_5",
+    "video_name": "1XE5LtnrkWk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.292033+00:00Z"
+  }
+}

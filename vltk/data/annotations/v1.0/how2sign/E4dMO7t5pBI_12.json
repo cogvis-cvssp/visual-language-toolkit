@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E4dMO7t5pBI_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E4dMO7t5pBI-8-rgb_front.mp4",
+  "duration_sec": 138.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 123.82,
+      "end": 138.44,
+      "label": "Now, the abscess is only painful if you bite hard on it or if your; if you become infirmed enough that your normal immune system doesn't attack it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, the abscess is only painful if you bite hard on it or if your; if you become infirmed enough that your normal immune system doesn't attack it.",
+  "metadata": {
+    "video_id": "E4dMO7t5pBI",
+    "sentence_id": "E4dMO7t5pBI_12",
+    "video_name": "E4dMO7t5pBI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.943328+00:00Z"
+  }
+}

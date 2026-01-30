@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aGITFRfpMJA_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aGITFRfpMJA-8-rgb_front.mp4",
+  "duration_sec": 3.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.39,
+      "end": 3.57,
+      "label": "Alright we're going to explain a little bit about making spares.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Alright we're going to explain a little bit about making spares.",
+  "metadata": {
+    "video_id": "aGITFRfpMJA",
+    "sentence_id": "aGITFRfpMJA_0",
+    "video_name": "aGITFRfpMJA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.450652+00:00Z"
+  }
+}

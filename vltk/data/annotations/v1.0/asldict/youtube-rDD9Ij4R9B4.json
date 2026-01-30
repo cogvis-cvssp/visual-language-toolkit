@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-rDD9Ij4R9B4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rDD9Ij4R9B4.mp4",
+  "glosses": [
+    "planets"
+  ],
+  "metadata": {
+    "word": "planets",
+    "entry_word": "planet",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/rDD9Ij4R9B4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/planets"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.496088+00:00Z"
+  }
+}

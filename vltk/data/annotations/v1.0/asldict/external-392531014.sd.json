@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392531014.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392531014.sd.mp4?s=21f99214e39c03e94e0275a0007d2c7ad5118b92&profile_id=164",
+  "glosses": [
+    "tsk tsk"
+  ],
+  "metadata": {
+    "word": "tsk tsk",
+    "entry_word": "Tsk Tsk",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392531014.sd.mp4?s=21f99214e39c03e94e0275a0007d2c7ad5118b92&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tsk-tsk"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.021712+00:00Z"
+  }
+}

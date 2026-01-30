@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392382990.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392382990.sd.mp4?s=3c94bb4ba7cc3651eab6cf2f7fefcfef0478e0b9&profile_id=164",
+  "glosses": [
+    "nip"
+  ],
+  "metadata": {
+    "word": "nip",
+    "entry_word": "nip",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392382990.sd.mp4?s=3c94bb4ba7cc3651eab6cf2f7fefcfef0478e0b9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/nip"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.305965+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Tbh59ooElm8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Tbh59ooElm8.mp4",
+  "glosses": [
+    "put something on page"
+  ],
+  "metadata": {
+    "word": "put something on page",
+    "entry_word": "put something on page",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Tbh59ooElm8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/put-something-on-page"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.236533+00:00Z"
+  }
+}

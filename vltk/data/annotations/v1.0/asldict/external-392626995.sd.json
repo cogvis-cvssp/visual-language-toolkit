@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392626995.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392626995.sd.mp4?s=3d366bbf6f0685875f9d9b1d3a9906f83f9cd4c1&profile_id=164",
+  "glosses": [
+    "wholly"
+  ],
+  "metadata": {
+    "word": "wholly",
+    "entry_word": "Wholly",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392626995.sd.mp4?s=3d366bbf6f0685875f9d9b1d3a9906f83f9cd4c1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wholly"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.128712+00:00Z"
+  }
+}

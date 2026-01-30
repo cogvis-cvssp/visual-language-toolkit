@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1qcAv9Uiu00",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1qcAv9Uiu00.mp4",
+  "glosses": [
+    "hoops"
+  ],
+  "metadata": {
+    "word": "hoops",
+    "entry_word": "basketball",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1qcAv9Uiu00.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hoops"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.201931+00:00Z"
+  }
+}

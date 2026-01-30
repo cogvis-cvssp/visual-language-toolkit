@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fGOgdMxbrbk_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fGOgdMxbrbk-3-rgb_front.mp4",
+  "duration_sec": 34.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.8,
+      "end": 34.51,
+      "label": "The shades are described in alphabetical order starting from D. Now here if you look at the design, there are D, E, F, G, H, I, J, and it goes up to Zed.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The shades are described in alphabetical order starting from D. Now here if you look at the design, there are D, E, F, G, H, I, J, and it goes up to Zed.",
+  "metadata": {
+    "video_id": "fGOgdMxbrbk",
+    "sentence_id": "fGOgdMxbrbk_3",
+    "video_name": "fGOgdMxbrbk-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.600892+00:00Z"
+  }
+}

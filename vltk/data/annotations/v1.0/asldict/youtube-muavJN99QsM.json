@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-muavJN99QsM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/muavJN99QsM.mp4",
+  "glosses": [
+    "Senegal"
+  ],
+  "metadata": {
+    "word": "Senegal",
+    "entry_word": "senegal",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/muavJN99QsM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/senegal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.540712+00:00Z"
+  }
+}

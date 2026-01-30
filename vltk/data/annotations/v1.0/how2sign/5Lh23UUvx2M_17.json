@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5Lh23UUvx2M_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5Lh23UUvx2M-8-rgb_front.mp4",
+  "duration_sec": 75.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.05,
+      "end": 75.58,
+      "label": "My name is Dean Hale.",
+      "tier": "translation"
+    }
+  ],
+  "text": "My name is Dean Hale.",
+  "metadata": {
+    "video_id": "5Lh23UUvx2M",
+    "sentence_id": "5Lh23UUvx2M_17",
+    "video_name": "5Lh23UUvx2M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.061631+00:00Z"
+  }
+}

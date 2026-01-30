@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a8zoNzPmXik_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a8zoNzPmXik-8-rgb_front.mp4",
+  "duration_sec": 24.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.16,
+      "end": 24.22,
+      "label": "This vehicle came with a towing package installed on it so because it came with a towing package it also has trailer brakes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This vehicle came with a towing package installed on it so because it came with a towing package it also has trailer brakes.",
+  "metadata": {
+    "video_id": "a8zoNzPmXik",
+    "sentence_id": "a8zoNzPmXik_3",
+    "video_name": "a8zoNzPmXik-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.407184+00:00Z"
+  }
+}

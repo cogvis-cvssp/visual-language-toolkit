@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-LIVE-1642",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LIVE-1642.mp4",
+  "glosses": [
+    "live"
+  ],
+  "metadata": {
+    "word": "live",
+    "entry_word": "live",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/LIVE-1642.mp4",
+    "word_page_link": "https://www.signasl.org/sign/live"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.823569+00:00Z"
+  }
+}

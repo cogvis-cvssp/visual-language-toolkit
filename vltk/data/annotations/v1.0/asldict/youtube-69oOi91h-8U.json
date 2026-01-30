@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-69oOi91h-8U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/69oOi91h-8U.mp4",
+  "glosses": [
+    "mild"
+  ],
+  "metadata": {
+    "word": "mild",
+    "entry_word": "mild",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/69oOi91h-8U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mild"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.496399+00:00Z"
+  }
+}

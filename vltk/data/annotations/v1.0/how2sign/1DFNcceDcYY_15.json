@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DFNcceDcYY_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DFNcceDcYY-5-rgb_front.mp4",
+  "duration_sec": 89.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 88.63,
+      "end": 89.14,
+      "label": "A little drizzle of olive oil over the whole top.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A little drizzle of olive oil over the whole top.",
+  "metadata": {
+    "video_id": "1DFNcceDcYY",
+    "sentence_id": "1DFNcceDcYY_15",
+    "video_name": "1DFNcceDcYY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.718899+00:00Z"
+  }
+}

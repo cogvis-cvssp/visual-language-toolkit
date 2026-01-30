@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Ull4-M-sh8_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Ull4-M-sh8-5-rgb_front.mp4",
+  "duration_sec": 76.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 66.86,
+      "end": 76.17,
+      "label": "I don't really have them, I don't, when I'm rocking on the idle, I'm having it from here to here, pretty much.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I don't really have them, I don't, when I'm rocking on the idle, I'm having it from here to here, pretty much.",
+  "metadata": {
+    "video_id": "1Ull4-M-sh8",
+    "sentence_id": "1Ull4-M-sh8_8",
+    "video_name": "1Ull4-M-sh8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.213936+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5z6E_azb1Dg_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5z6E_azb1Dg-3-rgb_front.mp4",
+  "duration_sec": 73.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.68,
+      "end": 73.84,
+      "label": "Instead of going and pulling on it and yank, yank, yank, yank, what you do is you go and you let it off the hook and you pull that stitch down there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Instead of going and pulling on it and yank, yank, yank, yank, what you do is you go and you let it off the hook and you pull that stitch down there.",
+  "metadata": {
+    "video_id": "5z6E_azb1Dg",
+    "sentence_id": "5z6E_azb1Dg_19",
+    "video_name": "5z6E_azb1Dg-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.224663+00:00Z"
+  }
+}

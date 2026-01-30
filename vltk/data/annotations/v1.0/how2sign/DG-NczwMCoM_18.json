@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DG-NczwMCoM_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DG-NczwMCoM-5-rgb_front.mp4",
+  "duration_sec": 125.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 115.64,
+      "end": 125.62,
+      "label": "Sooner or later this chicken is going to get a lot hotter when it goes into the oven, so don't worry about it being cool.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Sooner or later this chicken is going to get a lot hotter when it goes into the oven, so don't worry about it being cool.",
+  "metadata": {
+    "video_id": "DG-NczwMCoM",
+    "sentence_id": "DG-NczwMCoM_18",
+    "video_name": "DG-NczwMCoM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.706907+00:00Z"
+  }
+}

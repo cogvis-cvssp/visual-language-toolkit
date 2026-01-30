@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0CAt2QlIcco_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0CAt2QlIcco-8-rgb_front.mp4",
+  "duration_sec": 8.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.07,
+      "end": 8.76,
+      "label": "You might want to first start off with.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You might want to first start off with.",
+  "metadata": {
+    "video_id": "0CAt2QlIcco",
+    "sentence_id": "0CAt2QlIcco_2",
+    "video_name": "0CAt2QlIcco-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.787048+00:00Z"
+  }
+}

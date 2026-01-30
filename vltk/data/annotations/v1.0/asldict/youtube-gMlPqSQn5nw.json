@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gMlPqSQn5nw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gMlPqSQn5nw.mp4",
+  "glosses": [
+    "give to me"
+  ],
+  "metadata": {
+    "word": "give to me",
+    "entry_word": "give to me",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gMlPqSQn5nw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/give-to-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.059847+00:00Z"
+  }
+}

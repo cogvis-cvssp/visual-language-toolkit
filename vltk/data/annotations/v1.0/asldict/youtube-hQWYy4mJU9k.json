@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hQWYy4mJU9k",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hQWYy4mJU9k.mp4",
+  "glosses": [
+    "stop dead"
+  ],
+  "metadata": {
+    "word": "stop dead",
+    "entry_word": "freeze (machine)",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hQWYy4mJU9k.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stop-dead"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.764096+00:00Z"
+  }
+}

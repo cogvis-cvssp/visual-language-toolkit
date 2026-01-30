@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391206189.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391206189.sd.mp4?s=f65d8dafe34cc70567092502cc27920e3a28d9e5&profile_id=164",
+  "glosses": [
+    "blood"
+  ],
+  "metadata": {
+    "word": "blood",
+    "entry_word": "Blood",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391206189.sd.mp4?s=f65d8dafe34cc70567092502cc27920e3a28d9e5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/blood"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.122122+00:00Z"
+  }
+}

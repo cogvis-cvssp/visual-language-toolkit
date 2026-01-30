@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "20eFgtWq9-I_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/20eFgtWq9-I-8-rgb_front.mp4",
+  "duration_sec": 58.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 55.52,
+      "end": 58.75,
+      "label": "We are going to be roasting our vegetables in this pan.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We are going to be roasting our vegetables in this pan.",
+  "metadata": {
+    "video_id": "20eFgtWq9-I",
+    "sentence_id": "20eFgtWq9-I_11",
+    "video_name": "20eFgtWq9-I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.149026+00:00Z"
+  }
+}

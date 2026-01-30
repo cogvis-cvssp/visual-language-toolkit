@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-aVG5XeG_WlE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aVG5XeG_WlE.mp4",
+  "glosses": [
+    "ghettoization"
+  ],
+  "metadata": {
+    "word": "ghettoization",
+    "entry_word": "ghettoization",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/aVG5XeG_WlE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ghettoization"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.903285+00:00Z"
+  }
+}

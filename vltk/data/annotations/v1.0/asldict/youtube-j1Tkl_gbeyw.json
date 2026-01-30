@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-j1Tkl_gbeyw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/j1Tkl_gbeyw.mp4",
+  "glosses": [
+    "regulation"
+  ],
+  "metadata": {
+    "word": "regulation",
+    "entry_word": "regularisation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/j1Tkl_gbeyw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/regulation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.662671+00:00Z"
+  }
+}

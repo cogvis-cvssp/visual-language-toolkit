@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c0uMDWywVf0_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c0uMDWywVf0-5-rgb_front.mp4",
+  "duration_sec": 75.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.46,
+      "end": 75.91,
+      "label": "But because this was more of an abstract piece, because this was more of a just purely collaged random piece it wasn't necessary for me to think oh I need to have a highlight here and a shadow there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But because this was more of an abstract piece, because this was more of a just purely collaged random piece it wasn't necessary for me to think oh I need to have a highlight here and a shadow there.",
+  "metadata": {
+    "video_id": "c0uMDWywVf0",
+    "sentence_id": "c0uMDWywVf0_11",
+    "video_name": "c0uMDWywVf0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.923857+00:00Z"
+  }
+}

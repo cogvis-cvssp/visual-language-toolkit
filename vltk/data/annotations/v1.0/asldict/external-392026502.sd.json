@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392026502.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392026502.sd.mp4?s=7c47f43a46427fd9bd3f87078f3fc8c5461f67b1&profile_id=164",
+  "glosses": [
+    "self justification"
+  ],
+  "metadata": {
+    "word": "self justification",
+    "entry_word": "Excuse",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392026502.sd.mp4?s=7c47f43a46427fd9bd3f87078f3fc8c5461f67b1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/self-justification"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.515377+00:00Z"
+  }
+}

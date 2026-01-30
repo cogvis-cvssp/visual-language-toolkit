@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ahki1p2lqPI_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ahki1p2lqPI-8-rgb_front.mp4",
+  "duration_sec": 31.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.07,
+      "end": 31.81,
+      "label": "Because then you will miss that ball and again you might look a little funny if you are out there with your friends.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Because then you will miss that ball and again you might look a little funny if you are out there with your friends.",
+  "metadata": {
+    "video_id": "ahki1p2lqPI",
+    "sentence_id": "ahki1p2lqPI_4",
+    "video_name": "ahki1p2lqPI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.547358+00:00Z"
+  }
+}

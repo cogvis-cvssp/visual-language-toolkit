@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jYH4xFFzqfQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jYH4xFFzqfQ.mp4",
+  "glosses": [
+    "remaster"
+  ],
+  "metadata": {
+    "word": "remaster",
+    "entry_word": "remaster",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jYH4xFFzqfQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/remaster"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.724933+00:00Z"
+  }
+}

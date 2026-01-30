@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-institution_-_organization",
+  "dataset": "asldict",
+  "video_relative_path": "videos/institution_-_organization.mp4",
+  "glosses": [
+    "insitution organization"
+  ],
+  "metadata": {
+    "word": "insitution organization",
+    "entry_word": "insitution (organization)",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/institution_-_organization.mp4",
+    "word_page_link": "https://www.signasl.org/sign/insitution-organization"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.860757+00:00Z"
+  }
+}

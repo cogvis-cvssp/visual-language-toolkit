@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tZ-40CJ5miY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tZ-40CJ5miY.mp4",
+  "glosses": [
+    "ran on"
+  ],
+  "metadata": {
+    "word": "ran on",
+    "entry_word": "ran on",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tZ-40CJ5miY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ran-on"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.399686+00:00Z"
+  }
+}

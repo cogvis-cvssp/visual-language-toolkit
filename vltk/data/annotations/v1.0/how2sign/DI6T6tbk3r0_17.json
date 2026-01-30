@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DI6T6tbk3r0_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DI6T6tbk3r0-5-rgb_front.mp4",
+  "duration_sec": 162.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 155.98,
+      "end": 162.29,
+      "label": "This is basically what the court boundaries are about.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is basically what the court boundaries are about.",
+  "metadata": {
+    "video_id": "DI6T6tbk3r0",
+    "sentence_id": "DI6T6tbk3r0_17",
+    "video_name": "DI6T6tbk3r0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.712879+00:00Z"
+  }
+}

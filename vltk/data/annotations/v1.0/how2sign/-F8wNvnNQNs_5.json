@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-F8wNvnNQNs_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-F8wNvnNQNs-8-rgb_front.mp4",
+  "duration_sec": 46.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.34,
+      "end": 46.68,
+      "label": "Now I'm doing, I'm centering, but I'm doing a very miniature version of it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now I'm doing, I'm centering, but I'm doing a very miniature version of it.",
+  "metadata": {
+    "video_id": "-F8wNvnNQNs",
+    "sentence_id": "-F8wNvnNQNs_5",
+    "video_name": "-F8wNvnNQNs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.285948+00:00Z"
+  }
+}

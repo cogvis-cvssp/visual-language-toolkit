@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-pipeline",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pipeline.mp4",
+  "glosses": [
+    "pipeline"
+  ],
+  "metadata": {
+    "word": "pipeline",
+    "entry_word": "pipeline",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/pipeline.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pipeline"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.427927+00:00Z"
+  }
+}

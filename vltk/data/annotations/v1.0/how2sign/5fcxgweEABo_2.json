@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5fcxgweEABo_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5fcxgweEABo-8-rgb_front.mp4",
+  "duration_sec": 22.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.75,
+      "end": 22.94,
+      "label": "Now the cool thing about this is this appears to be a completely normal deck of cards but there is some sneaky stuff about it that I'm going to tell you about in a little while.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now the cool thing about this is this appears to be a completely normal deck of cards but there is some sneaky stuff about it that I'm going to tell you about in a little while.",
+  "metadata": {
+    "video_id": "5fcxgweEABo",
+    "sentence_id": "5fcxgweEABo_2",
+    "video_name": "5fcxgweEABo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.144557+00:00Z"
+  }
+}

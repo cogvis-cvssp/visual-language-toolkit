@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391916547.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391916547.sd.mp4?s=02b1720ae07b8d3d4d954e5a3795330b77e9a434&profile_id=164",
+  "glosses": [
+    "hardihood"
+  ],
+  "metadata": {
+    "word": "hardihood",
+    "entry_word": "daring",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391916547.sd.mp4?s=02b1720ae07b8d3d4d954e5a3795330b77e9a434&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hardihood"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.722978+00:00Z"
+  }
+}

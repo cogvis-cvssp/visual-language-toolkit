@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0DhJ9bK49RM_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0DhJ9bK49RM-8-rgb_front.mp4",
+  "duration_sec": 94.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.58,
+      "end": 94.76,
+      "label": "And just apply a little bit to your, again we use a paper towel, you can use a soft cloth if you wish and just a little bit of the furniture polish, not very much.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And just apply a little bit to your, again we use a paper towel, you can use a soft cloth if you wish and just a little bit of the furniture polish, not very much.",
+  "metadata": {
+    "video_id": "0DhJ9bK49RM",
+    "sentence_id": "0DhJ9bK49RM_11",
+    "video_name": "0DhJ9bK49RM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.833643+00:00Z"
+  }
+}

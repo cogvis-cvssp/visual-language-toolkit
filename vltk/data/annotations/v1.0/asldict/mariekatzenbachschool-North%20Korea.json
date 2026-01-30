@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-North%20Korea",
+  "dataset": "asldict",
+  "video_relative_path": "videos/North%20Korea.mp4",
+  "glosses": [
+    "North Korea"
+  ],
+  "metadata": {
+    "word": "North Korea",
+    "entry_word": "North Korea",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/North%20Korea.mp4",
+    "word_page_link": "https://www.signasl.org/sign/north-korea"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.426792+00:00Z"
+  }
+}

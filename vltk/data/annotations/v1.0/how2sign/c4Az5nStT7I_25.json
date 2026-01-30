@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c4Az5nStT7I_25",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c4Az5nStT7I-2-rgb_front.mp4",
+  "duration_sec": 184.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 160.26,
+      "end": 184.75,
+      "label": "Once your cat gets to be eight years old you really want to take that cat in once every six months to get a little blood work done, get these things checked out because a lot of things, there are a lot of illnesses that your vet can catch early that don't have to be terminal but if you catch them late, if you wait for your cat to point you to the symptoms, you may find that by that time it is really too late.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once your cat gets to be eight years old you really want to take that cat in once every six months to get a little blood work done, get these things checked out because a lot of things, there are a lot of illnesses that your vet can catch early that don't have to be terminal but if you catch them late, if you wait for your cat to point you to the symptoms, you may find that by that time it is really too late.",
+  "metadata": {
+    "video_id": "c4Az5nStT7I",
+    "sentence_id": "c4Az5nStT7I_25",
+    "video_name": "c4Az5nStT7I-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.942969+00:00Z"
+  }
+}

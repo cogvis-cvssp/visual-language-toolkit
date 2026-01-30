@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BzklGhb_lPw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BzklGhb_lPw.mp4",
+  "glosses": [
+    "aagh"
+  ],
+  "metadata": {
+    "word": "aagh",
+    "entry_word": "aagh",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BzklGhb_lPw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/aagh"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.015065+00:00Z"
+  }
+}

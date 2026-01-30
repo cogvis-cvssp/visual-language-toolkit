@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1kMcBHJ2IPM_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1kMcBHJ2IPM-8-rgb_front.mp4",
+  "duration_sec": 11.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.45,
+      "end": 11.68,
+      "label": "Part of putting the wheel on, I just want to remind you what we're showing you for our video training purposes is on the one side of the car.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Part of putting the wheel on, I just want to remind you what we're showing you for our video training purposes is on the one side of the car.",
+  "metadata": {
+    "video_id": "1kMcBHJ2IPM",
+    "sentence_id": "1kMcBHJ2IPM_1",
+    "video_name": "1kMcBHJ2IPM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.761547+00:00Z"
+  }
+}

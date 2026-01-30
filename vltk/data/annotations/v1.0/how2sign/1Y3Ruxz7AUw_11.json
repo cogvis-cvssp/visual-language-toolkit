@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Y3Ruxz7AUw_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Y3Ruxz7AUw-8-rgb_front.mp4",
+  "duration_sec": 105.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 92.37,
+      "end": 105.61,
+      "label": "Now this particular product doesn't do anything for ticks, and so you may have to do some other thing for ticks if you're finding ticks in your neighborhood, or if you take your puppy out on a hike and you come back with ticks.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now this particular product doesn't do anything for ticks, and so you may have to do some other thing for ticks if you're finding ticks in your neighborhood, or if you take your puppy out on a hike and you come back with ticks.",
+  "metadata": {
+    "video_id": "1Y3Ruxz7AUw",
+    "sentence_id": "1Y3Ruxz7AUw_11",
+    "video_name": "1Y3Ruxz7AUw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.318412+00:00Z"
+  }
+}

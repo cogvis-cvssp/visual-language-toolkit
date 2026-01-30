@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1fdWdKorgkA_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1fdWdKorgkA-8-rgb_front.mp4",
+  "duration_sec": 28.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.85,
+      "end": 28.73,
+      "label": "You will want to bring one foot up, right up in front of you, it should be straight out and this will add an extra obstacle to help to keep you, where you have to maintain your balance.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You will want to bring one foot up, right up in front of you, it should be straight out and this will add an extra obstacle to help to keep you, where you have to maintain your balance.",
+  "metadata": {
+    "video_id": "1fdWdKorgkA",
+    "sentence_id": "1fdWdKorgkA_3",
+    "video_name": "1fdWdKorgkA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.602140+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eI9bNFa07x4_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eI9bNFa07x4-8-rgb_front.mp4",
+  "duration_sec": 88.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.12,
+      "end": 88.12,
+      "label": "And now you can see we have a nice surface to attach the clay to, we also have created a little ring here so that when we lay the clay down on the bat we can see it's almost centered just sitting there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And now you can see we have a nice surface to attach the clay to, we also have created a little ring here so that when we lay the clay down on the bat we can see it's almost centered just sitting there.",
+  "metadata": {
+    "video_id": "eI9bNFa07x4",
+    "sentence_id": "eI9bNFa07x4_14",
+    "video_name": "eI9bNFa07x4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.396912+00:00Z"
+  }
+}

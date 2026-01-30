@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0x-kl7MK6fc_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0x-kl7MK6fc-5-rgb_front.mp4",
+  "duration_sec": 91.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.02,
+      "end": 91.63,
+      "label": "This one is very important because it's a major life threat and you could die from it very quickly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This one is very important because it's a major life threat and you could die from it very quickly.",
+  "metadata": {
+    "video_id": "0x-kl7MK6fc",
+    "sentence_id": "0x-kl7MK6fc_11",
+    "video_name": "0x-kl7MK6fc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.196987+00:00Z"
+  }
+}

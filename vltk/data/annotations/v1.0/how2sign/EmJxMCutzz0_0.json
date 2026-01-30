@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EmJxMCutzz0_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EmJxMCutzz0-5-rgb_front.mp4",
+  "duration_sec": 6.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.92,
+      "end": 6.11,
+      "label": "SHANAY NORVELL: Jabs and punches are great because they immediately engage your upper body.",
+      "tier": "translation"
+    }
+  ],
+  "text": "SHANAY NORVELL: Jabs and punches are great because they immediately engage your upper body.",
+  "metadata": {
+    "video_id": "EmJxMCutzz0",
+    "sentence_id": "EmJxMCutzz0_0",
+    "video_name": "EmJxMCutzz0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.123371+00:00Z"
+  }
+}

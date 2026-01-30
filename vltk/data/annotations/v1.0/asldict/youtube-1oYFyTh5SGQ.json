@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1oYFyTh5SGQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1oYFyTh5SGQ.mp4",
+  "glosses": [
+    "mealymouthed"
+  ],
+  "metadata": {
+    "word": "mealymouthed",
+    "entry_word": "mealy mouthed",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1oYFyTh5SGQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mealymouthed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.313684+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392376907.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392376907.sd.mp4?s=16b0178db47cab574e7dd3c1d15c4bf911f1bb74&profile_id=164",
+  "glosses": [
+    "measuring system"
+  ],
+  "metadata": {
+    "word": "measuring system",
+    "entry_word": "Measuring Device",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392376907.sd.mp4?s=16b0178db47cab574e7dd3c1d15c4bf911f1bb74&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/measuring-system"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.329752+00:00Z"
+  }
+}

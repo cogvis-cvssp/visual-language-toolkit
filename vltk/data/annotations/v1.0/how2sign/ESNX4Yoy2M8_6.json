@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ESNX4Yoy2M8_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ESNX4Yoy2M8-5-rgb_front.mp4",
+  "duration_sec": 45.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.76,
+      "end": 45.66,
+      "label": "Secondly it's going to be very sticky.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Secondly it's going to be very sticky.",
+  "metadata": {
+    "video_id": "ESNX4Yoy2M8",
+    "sentence_id": "ESNX4Yoy2M8_6",
+    "video_name": "ESNX4Yoy2M8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.050946+00:00Z"
+  }
+}

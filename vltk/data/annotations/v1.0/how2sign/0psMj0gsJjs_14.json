@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0psMj0gsJjs_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0psMj0gsJjs-5-rgb_front.mp4",
+  "duration_sec": 87.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 84.3,
+      "end": 87.01,
+      "label": "Teri: What do you mean there might be?",
+      "tier": "translation"
+    }
+  ],
+  "text": "Teri: What do you mean there might be?",
+  "metadata": {
+    "video_id": "0psMj0gsJjs",
+    "sentence_id": "0psMj0gsJjs_14",
+    "video_name": "0psMj0gsJjs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.025140+00:00Z"
+  }
+}

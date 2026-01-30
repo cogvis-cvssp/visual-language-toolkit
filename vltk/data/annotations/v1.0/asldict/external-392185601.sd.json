@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392185601.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392185601.sd.mp4?s=3a47476a75ab7b64645495ecdd71052aea40dcfe&profile_id=164",
+  "glosses": [
+    "wienerwurst"
+  ],
+  "metadata": {
+    "word": "wienerwurst",
+    "entry_word": "hot dog",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392185601.sd.mp4?s=3a47476a75ab7b64645495ecdd71052aea40dcfe&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wienerwurst"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.150516+00:00Z"
+  }
+}

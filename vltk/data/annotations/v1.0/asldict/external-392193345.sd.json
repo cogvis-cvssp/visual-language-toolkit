@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392193345.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392193345.sd.mp4?s=bf0ca9b5093a82991bf7e383bdc32d9787dcee6a&profile_id=164",
+  "glosses": [
+    "imagine"
+  ],
+  "metadata": {
+    "word": "imagine",
+    "entry_word": "Imagine",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392193345.sd.mp4?s=bf0ca9b5093a82991bf7e383bdc32d9787dcee6a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/imagine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.505794+00:00Z"
+  }
+}

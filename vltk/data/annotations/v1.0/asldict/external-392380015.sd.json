@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392380015.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392380015.sd.mp4?s=e65d01ec4bbf24f06ec92dd4f4899f9df4ba62d3&profile_id=164",
+  "glosses": [
+    "the Little Corporal"
+  ],
+  "metadata": {
+    "word": "the Little Corporal",
+    "entry_word": "Napoleon Bonaparte",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392380015.sd.mp4?s=e65d01ec4bbf24f06ec92dd4f4899f9df4ba62d3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/the-little-corporal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.426239+00:00Z"
+  }
+}

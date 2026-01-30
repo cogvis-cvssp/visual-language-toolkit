@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-1sUJJOPznTQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1sUJJOPznTQ.mp4",
+  "glosses": [
+    "credibleness"
+  ],
+  "metadata": {
+    "word": "credibleness",
+    "entry_word": "Credibility",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/1sUJJOPznTQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/credibleness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.530247+00:00Z"
+  }
+}

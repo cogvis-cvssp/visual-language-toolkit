@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392127290.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392127290.sd.mp4?s=1dba65e7ef8e1950a868f9fc36e471e0d5365918&profile_id=164",
+  "glosses": [
+    "first nations"
+  ],
+  "metadata": {
+    "word": "first nations",
+    "entry_word": "First Nations",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392127290.sd.mp4?s=1dba65e7ef8e1950a868f9fc36e471e0d5365918&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/first-nations"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.157988+00:00Z"
+  }
+}

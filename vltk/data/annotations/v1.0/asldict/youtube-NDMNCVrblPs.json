@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NDMNCVrblPs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NDMNCVrblPs.mp4",
+  "glosses": [
+    "horticulturalist"
+  ],
+  "metadata": {
+    "word": "horticulturalist",
+    "entry_word": "horticulturalist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NDMNCVrblPs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/horticulturalist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.237035+00:00Z"
+  }
+}

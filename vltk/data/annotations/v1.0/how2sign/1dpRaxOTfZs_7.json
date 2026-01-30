@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1dpRaxOTfZs_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1dpRaxOTfZs-8-rgb_front.mp4",
+  "duration_sec": 35.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.5,
+      "end": 35.39,
+      "label": "They have got a legally binding contract that says they've got to be there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They have got a legally binding contract that says they've got to be there.",
+  "metadata": {
+    "video_id": "1dpRaxOTfZs",
+    "sentence_id": "1dpRaxOTfZs_7",
+    "video_name": "1dpRaxOTfZs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.545104+00:00Z"
+  }
+}

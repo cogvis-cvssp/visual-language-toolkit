@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PYKMerO-WBE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PYKMerO-WBE.mp4",
+  "glosses": [
+    "unmanageable"
+  ],
+  "metadata": {
+    "word": "unmanageable",
+    "entry_word": "uncontrollable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PYKMerO-WBE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unmanageable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.440272+00:00Z"
+  }
+}

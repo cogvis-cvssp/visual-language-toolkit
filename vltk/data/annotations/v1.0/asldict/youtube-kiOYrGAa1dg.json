@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kiOYrGAa1dg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kiOYrGAa1dg.mp4",
+  "glosses": [
+    "drily"
+  ],
+  "metadata": {
+    "word": "drily",
+    "entry_word": "drily",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kiOYrGAa1dg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/drily"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.898461+00:00Z"
+  }
+}

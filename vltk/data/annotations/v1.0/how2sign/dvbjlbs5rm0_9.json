@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dvbjlbs5rm0_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dvbjlbs5rm0-2-rgb_front.mp4",
+  "duration_sec": 56.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.97,
+      "end": 56.93,
+      "label": "If you want to get a little more advanced, you can actually add a squat into your side hop.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you want to get a little more advanced, you can actually add a squat into your side hop.",
+  "metadata": {
+    "video_id": "dvbjlbs5rm0",
+    "sentence_id": "dvbjlbs5rm0_9",
+    "video_name": "dvbjlbs5rm0-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.323218+00:00Z"
+  }
+}

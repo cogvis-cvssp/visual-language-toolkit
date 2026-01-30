@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3dO7BI93adU_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3dO7BI93adU-5-rgb_front.mp4",
+  "duration_sec": 70.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.36,
+      "end": 70.75,
+      "label": "And I will say teams like the Red Sox, Yankees sell out fast so it's important to look at the schedule ahead of time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And I will say teams like the Red Sox, Yankees sell out fast so it's important to look at the schedule ahead of time.",
+  "metadata": {
+    "video_id": "3dO7BI93adU",
+    "sentence_id": "3dO7BI93adU_7",
+    "video_name": "3dO7BI93adU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.723443+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mOC52dYaUk_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mOC52dYaUk-8-rgb_front.mp4",
+  "duration_sec": 76.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.88,
+      "end": 76.34,
+      "label": "Of course if you want to use your book ever again, your best option is to have slightly distorted pages in order for you to be able to read them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Of course if you want to use your book ever again, your best option is to have slightly distorted pages in order for you to be able to read them.",
+  "metadata": {
+    "video_id": "1mOC52dYaUk",
+    "sentence_id": "1mOC52dYaUk_9",
+    "video_name": "1mOC52dYaUk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.818904+00:00Z"
+  }
+}

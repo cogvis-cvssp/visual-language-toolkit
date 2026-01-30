@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-hannukah",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hannukah.mp4",
+  "glosses": [
+    "Hanukkah"
+  ],
+  "metadata": {
+    "word": "Hanukkah",
+    "entry_word": "hannukah",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/hannukah.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hanukkah"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.700942+00:00Z"
+  }
+}

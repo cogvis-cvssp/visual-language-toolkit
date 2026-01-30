@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EsiznYw5CVA_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EsiznYw5CVA-5-rgb_front.mp4",
+  "duration_sec": 37.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.1,
+      "end": 37.68,
+      "label": "As you notice, I'm pulling my toes up as I'm hopping I'm keeping my heels off the floor.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you notice, I'm pulling my toes up as I'm hopping I'm keeping my heels off the floor.",
+  "metadata": {
+    "video_id": "EsiznYw5CVA",
+    "sentence_id": "EsiznYw5CVA_6",
+    "video_name": "EsiznYw5CVA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.147827+00:00Z"
+  }
+}

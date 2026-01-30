@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pBwUm_szbYk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pBwUm_szbYk.mp4",
+  "glosses": [
+    "decorating"
+  ],
+  "metadata": {
+    "word": "decorating",
+    "entry_word": "Decorating",
+    "entry_source": "ASL Kids",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pBwUm_szbYk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/decorating"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.034410+00:00Z"
+  }
+}

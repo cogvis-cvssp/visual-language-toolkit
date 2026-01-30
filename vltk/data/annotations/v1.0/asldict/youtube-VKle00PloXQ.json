@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VKle00PloXQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VKle00PloXQ.mp4",
+  "glosses": [
+    "space biology"
+  ],
+  "metadata": {
+    "word": "space biology",
+    "entry_word": "exobiologies",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VKle00PloXQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/space-biology"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.275047+00:00Z"
+  }
+}

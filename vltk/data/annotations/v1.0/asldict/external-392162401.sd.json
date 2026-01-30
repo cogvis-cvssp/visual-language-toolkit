@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392162401.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392162401.sd.mp4?s=7e3b6c28368a2fbe32c3bf7483ed1fb1e66501c4&profile_id=164",
+  "glosses": [
+    "midway"
+  ],
+  "metadata": {
+    "word": "midway",
+    "entry_word": "Halfway",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392162401.sd.mp4?s=7e3b6c28368a2fbe32c3bf7483ed1fb1e66501c4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/midway"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.488329+00:00Z"
+  }
+}

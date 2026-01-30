@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EhkIOccpxGw_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EhkIOccpxGw-5-rgb_front.mp4",
+  "duration_sec": 11.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.72,
+      "end": 11.26,
+      "label": "Today we would be talking about table coverings in particular a table runner.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Today we would be talking about table coverings in particular a table runner.",
+  "metadata": {
+    "video_id": "EhkIOccpxGw",
+    "sentence_id": "EhkIOccpxGw_1",
+    "video_name": "EhkIOccpxGw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.109785+00:00Z"
+  }
+}

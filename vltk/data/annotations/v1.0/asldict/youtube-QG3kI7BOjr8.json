@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QG3kI7BOjr8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QG3kI7BOjr8.mp4",
+  "glosses": [
+    "homestead"
+  ],
+  "metadata": {
+    "word": "homestead",
+    "entry_word": "homestead",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QG3kI7BOjr8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/homestead"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.161021+00:00Z"
+  }
+}

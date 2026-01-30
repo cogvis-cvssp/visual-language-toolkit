@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Az2H4I1v2I_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Az2H4I1v2I-1-rgb_front.mp4",
+  "duration_sec": 3.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.4,
+      "end": 3.38,
+      "label": "Hi, this is Sean Hobson.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, this is Sean Hobson.",
+  "metadata": {
+    "video_id": "2Az2H4I1v2I",
+    "sentence_id": "2Az2H4I1v2I_0",
+    "video_name": "2Az2H4I1v2I-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.288729+00:00Z"
+  }
+}

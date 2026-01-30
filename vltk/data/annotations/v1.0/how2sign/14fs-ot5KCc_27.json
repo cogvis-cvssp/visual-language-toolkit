@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14fs-ot5KCc_27",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14fs-ot5KCc-8-rgb_front.mp4",
+  "duration_sec": 165.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 160.11,
+      "end": 165.9,
+      "label": "After you've mastered your layout, you can start doing fulls which are the most fun tumbling.",
+      "tier": "translation"
+    }
+  ],
+  "text": "After you've mastered your layout, you can start doing fulls which are the most fun tumbling.",
+  "metadata": {
+    "video_id": "14fs-ot5KCc",
+    "sentence_id": "14fs-ot5KCc_27",
+    "video_name": "14fs-ot5KCc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.463194+00:00Z"
+  }
+}

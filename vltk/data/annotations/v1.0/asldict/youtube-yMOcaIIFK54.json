@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yMOcaIIFK54",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yMOcaIIFK54.mp4",
+  "glosses": [
+    "sexual"
+  ],
+  "metadata": {
+    "word": "sexual",
+    "entry_word": "sexual",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yMOcaIIFK54.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sexual"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.653037+00:00Z"
+  }
+}

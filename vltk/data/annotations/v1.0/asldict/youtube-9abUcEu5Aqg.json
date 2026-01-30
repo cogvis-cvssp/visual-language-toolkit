@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-9abUcEu5Aqg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9abUcEu5Aqg.mp4",
+  "glosses": [
+    "off topic"
+  ],
+  "metadata": {
+    "word": "off topic",
+    "entry_word": "off topic",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/9abUcEu5Aqg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/off-topic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.594255+00:00Z"
+  }
+}

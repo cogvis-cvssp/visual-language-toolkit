@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-pleasesignslower",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pleasesignslower.mp4",
+  "glosses": [
+    "please sign slower"
+  ],
+  "metadata": {
+    "word": "please sign slower",
+    "entry_word": "please sign slower",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/pleasesignslower.mp4",
+    "word_page_link": "https://www.signasl.org/sign/please-sign-slower"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.546561+00:00Z"
+  }
+}

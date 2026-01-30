@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392637699.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392637699.sd.mp4?s=2575dcc6f1f15de2ab97a57f1ac2a91a171f9ba9&profile_id=164",
+  "glosses": [
+    "yum yum"
+  ],
+  "metadata": {
+    "word": "yum yum",
+    "entry_word": "Yum Yum",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392637699.sd.mp4?s=2575dcc6f1f15de2ab97a57f1ac2a91a171f9ba9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/yum-yum"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.425577+00:00Z"
+  }
+}

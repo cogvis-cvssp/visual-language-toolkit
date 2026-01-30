@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wgWPAvCfI50",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wgWPAvCfI50.mp4",
+  "glosses": [
+    "soulless"
+  ],
+  "metadata": {
+    "word": "soulless",
+    "entry_word": "soulless",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wgWPAvCfI50.mp4",
+    "word_page_link": "https://www.signasl.org/sign/soulless"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.248638+00:00Z"
+  }
+}

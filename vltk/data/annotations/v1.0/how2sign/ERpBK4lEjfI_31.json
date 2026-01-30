@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ERpBK4lEjfI_31",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ERpBK4lEjfI-8-rgb_front.mp4",
+  "duration_sec": 170.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 163.31,
+      "end": 170.42,
+      "label": "And you can set parameters and parental controls for each of the accounts you have as well, so that's always a good thing to keep in mind if you've got younger children on the computer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you can set parameters and parental controls for each of the accounts you have as well, so that's always a good thing to keep in mind if you've got younger children on the computer.",
+  "metadata": {
+    "video_id": "ERpBK4lEjfI",
+    "sentence_id": "ERpBK4lEjfI_31",
+    "video_name": "ERpBK4lEjfI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.046380+00:00Z"
+  }
+}

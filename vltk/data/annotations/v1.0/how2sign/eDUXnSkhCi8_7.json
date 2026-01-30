@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eDUXnSkhCi8_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eDUXnSkhCi8-5-rgb_front.mp4",
+  "duration_sec": 66.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.89,
+      "end": 66.86,
+      "label": "And you can catch it on the fly, which means just catch it in the air, one, two, shot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you can catch it on the fly, which means just catch it in the air, one, two, shot.",
+  "metadata": {
+    "video_id": "eDUXnSkhCi8",
+    "sentence_id": "eDUXnSkhCi8_7",
+    "video_name": "eDUXnSkhCi8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.383916+00:00Z"
+  }
+}

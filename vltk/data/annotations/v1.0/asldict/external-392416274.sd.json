@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392416274.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392416274.sd.mp4?s=3f4cecd1e89d66b4b8b82d3956dc657a0e6b94c8&profile_id=164",
+  "glosses": [
+    "tractile"
+  ],
+  "metadata": {
+    "word": "tractile",
+    "entry_word": "Pliable",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392416274.sd.mp4?s=3f4cecd1e89d66b4b8b82d3956dc657a0e6b94c8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tractile"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.821221+00:00Z"
+  }
+}

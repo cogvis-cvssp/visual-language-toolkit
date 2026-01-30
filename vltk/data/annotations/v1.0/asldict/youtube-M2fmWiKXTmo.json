@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-M2fmWiKXTmo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/M2fmWiKXTmo.mp4",
+  "glosses": [
+    "biological"
+  ],
+  "metadata": {
+    "word": "biological",
+    "entry_word": "biologic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/M2fmWiKXTmo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/biological"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.989615+00:00Z"
+  }
+}

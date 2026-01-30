@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-M9fSKnxDTnM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/M9fSKnxDTnM.mp4",
+  "glosses": [
+    "pro forma"
+  ],
+  "metadata": {
+    "word": "pro forma",
+    "entry_word": "perfunctorily",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/M9fSKnxDTnM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pro-forma"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.997729+00:00Z"
+  }
+}

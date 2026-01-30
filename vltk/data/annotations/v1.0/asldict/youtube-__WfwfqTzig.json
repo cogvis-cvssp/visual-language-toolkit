@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-__WfwfqTzig",
+  "dataset": "asldict",
+  "video_relative_path": "videos/__WfwfqTzig.mp4",
+  "glosses": [
+    "undignified"
+  ],
+  "metadata": {
+    "word": "undignified",
+    "entry_word": "undignified",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/__WfwfqTzig.mp4",
+    "word_page_link": "https://www.signasl.org/sign/undignified"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.323816+00:00Z"
+  }
+}

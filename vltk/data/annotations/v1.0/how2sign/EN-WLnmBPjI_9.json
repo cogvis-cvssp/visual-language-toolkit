@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EN-WLnmBPjI_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EN-WLnmBPjI-3-rgb_front.mp4",
+  "duration_sec": 66.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.69,
+      "end": 66.05,
+      "label": "You also have a lot of tools available to you as well whether it may be a computer system, maybe you may have data base that you can pull up different information on your customer, maybe you have very specific tools of the trade whether it be a wrench or a hammer or your pen.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You also have a lot of tools available to you as well whether it may be a computer system, maybe you may have data base that you can pull up different information on your customer, maybe you have very specific tools of the trade whether it be a wrench or a hammer or your pen.",
+  "metadata": {
+    "video_id": "EN-WLnmBPjI",
+    "sentence_id": "EN-WLnmBPjI_9",
+    "video_name": "EN-WLnmBPjI-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.012186+00:00Z"
+  }
+}

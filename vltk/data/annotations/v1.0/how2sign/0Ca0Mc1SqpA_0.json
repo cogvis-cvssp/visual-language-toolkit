@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Ca0Mc1SqpA_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Ca0Mc1SqpA-8-rgb_front.mp4",
+  "duration_sec": 6.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.44,
+      "end": 6.58,
+      "label": "Waste not what not, ends up being a good directive and it can lead to some exciting art.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Waste not what not, ends up being a good directive and it can lead to some exciting art.",
+  "metadata": {
+    "video_id": "0Ca0Mc1SqpA",
+    "sentence_id": "0Ca0Mc1SqpA_0",
+    "video_name": "0Ca0Mc1SqpA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.813904+00:00Z"
+  }
+}

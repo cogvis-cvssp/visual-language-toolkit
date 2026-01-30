@@ -7,11 +7,11 @@ enabling fair comparisons and better model generalization.
 
 from __future__ import annotations
 
-from typing import Literal, Optional, Union
+from typing import Literal
+
 import numpy as np
 
 from vltk.data.core import PoseSequence
-
 
 # Standard keypoint indices for different pose formats
 KEYPOINT_INDICES = {
@@ -52,7 +52,7 @@ def normalize_poses(
     method: CenterMethod = "shoulder_centered",
     scale: ScaleMethod = "unit_torso",
     align_facing: bool = True,
-    keypoint_indices: Optional[dict] = None,
+    keypoint_indices: dict | None = None,
 ) -> PoseSequence:
     """
     Normalize poses to a consistent coordinate system.
@@ -141,7 +141,7 @@ def shoulder_center(
         # Fallback: center at mean of all keypoints
         center = np.mean(data, axis=1, keepdims=True)
     else:
-        center = (data[:, left_idx:left_idx+1, :] + data[:, right_idx:right_idx+1, :]) / 2
+        center = (data[:, left_idx : left_idx + 1, :] + data[:, right_idx : right_idx + 1, :]) / 2
 
     return data - center
 
@@ -154,13 +154,15 @@ def hip_center(
     pelvis_idx = indices.get("pelvis")
 
     if pelvis_idx is not None:
-        center = data[:, pelvis_idx:pelvis_idx+1, :]
+        center = data[:, pelvis_idx : pelvis_idx + 1, :]
     else:
         left_idx = indices.get("left_hip")
         right_idx = indices.get("right_hip")
 
         if left_idx is not None and right_idx is not None:
-            center = (data[:, left_idx:left_idx+1, :] + data[:, right_idx:right_idx+1, :]) / 2
+            center = (
+                data[:, left_idx : left_idx + 1, :] + data[:, right_idx : right_idx + 1, :]
+            ) / 2
         else:
             center = np.mean(data, axis=1, keepdims=True)
 
@@ -175,14 +177,16 @@ def face_center(
     nose_idx = indices.get("nose")
 
     if nose_idx is not None:
-        center = data[:, nose_idx:nose_idx+1, :]
+        center = data[:, nose_idx : nose_idx + 1, :]
     else:
         # Try ear midpoint as fallback
         left_ear = indices.get("left_ear")
         right_ear = indices.get("right_ear")
 
         if left_ear is not None and right_ear is not None:
-            center = (data[:, left_ear:left_ear+1, :] + data[:, right_ear:right_ear+1, :]) / 2
+            center = (
+                data[:, left_ear : left_ear + 1, :] + data[:, right_ear : right_ear + 1, :]
+            ) / 2
         else:
             center = np.mean(data, axis=1, keepdims=True)
 
@@ -195,7 +199,7 @@ def wrist_center(
 ) -> np.ndarray:
     """Center poses at the wrist (for hand-only data)."""
     wrist_idx = indices.get("wrist", 0)
-    center = data[:, wrist_idx:wrist_idx+1, :]
+    center = data[:, wrist_idx : wrist_idx + 1, :]
     return data - center
 
 
@@ -289,11 +293,7 @@ def align_facing_direction(
 
         # Create rotation matrix (around Z-axis)
         cos_a, sin_a = np.cos(-angle), np.sin(-angle)
-        rot_matrix = np.array([
-            [cos_a, -sin_a, 0],
-            [sin_a, cos_a, 0],
-            [0, 0, 1]
-        ])
+        rot_matrix = np.array([[cos_a, -sin_a, 0], [sin_a, cos_a, 0], [0, 0, 1]])
 
         # Apply rotation to all frames and keypoints
         original_shape = data.shape
@@ -324,7 +324,7 @@ def compute_velocity(poses: PoseSequence, smooth_window: int = 5) -> np.ndarray:
         smoothed = np.zeros_like(velocity)
         for i in range(velocity.shape[1]):
             for j in range(velocity.shape[2]):
-                smoothed[:, i, j] = np.convolve(velocity[:, i, j], kernel, mode='same')
+                smoothed[:, i, j] = np.convolve(velocity[:, i, j], kernel, mode="same")
         velocity = smoothed
 
     return velocity
@@ -350,7 +350,7 @@ def compute_acceleration(poses: PoseSequence, smooth_window: int = 5) -> np.ndar
         smoothed = np.zeros_like(acceleration)
         for i in range(acceleration.shape[1]):
             for j in range(acceleration.shape[2]):
-                smoothed[:, i, j] = np.convolve(acceleration[:, i, j], kernel, mode='same')
+                smoothed[:, i, j] = np.convolve(acceleration[:, i, j], kernel, mode="same")
         acceleration = smoothed
 
     return acceleration

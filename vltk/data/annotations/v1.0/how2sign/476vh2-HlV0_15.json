@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "476vh2-HlV0_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/476vh2-HlV0-8-rgb_front.mp4",
+  "duration_sec": 111.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 109.64,
+      "end": 111.1,
+      "label": "This should be one of the easier steps.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This should be one of the easier steps.",
+  "metadata": {
+    "video_id": "476vh2-HlV0",
+    "sentence_id": "476vh2-HlV0_15",
+    "video_name": "476vh2-HlV0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.867662+00:00Z"
+  }
+}

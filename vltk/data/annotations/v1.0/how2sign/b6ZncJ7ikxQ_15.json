@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "b6ZncJ7ikxQ_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/b6ZncJ7ikxQ-8-rgb_front.mp4",
+  "duration_sec": 83.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.54,
+      "end": 83.53,
+      "label": "Start with one, add two and then work your way up to three.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Start with one, add two and then work your way up to three.",
+  "metadata": {
+    "video_id": "b6ZncJ7ikxQ",
+    "sentence_id": "b6ZncJ7ikxQ_15",
+    "video_name": "b6ZncJ7ikxQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.658698+00:00Z"
+  }
+}

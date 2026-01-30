@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JR_jLYYf2kM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JR_jLYYf2kM.mp4",
+  "glosses": [
+    "mineral"
+  ],
+  "metadata": {
+    "word": "mineral",
+    "entry_word": "mineral",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JR_jLYYf2kM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mineral"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.534802+00:00Z"
+  }
+}

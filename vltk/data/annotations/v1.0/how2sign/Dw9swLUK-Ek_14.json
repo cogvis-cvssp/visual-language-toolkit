@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dw9swLUK-Ek_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dw9swLUK-Ek-5-rgb_front.mp4",
+  "duration_sec": 133.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 116.1,
+      "end": 133.21,
+      "label": "And then we'll add our fuzzy hair and then we'll finish off with we're going to dot some glue, just some little dots of glue here and there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then we'll add our fuzzy hair and then we'll finish off with we're going to dot some glue, just some little dots of glue here and there.",
+  "metadata": {
+    "video_id": "Dw9swLUK-Ek",
+    "sentence_id": "Dw9swLUK-Ek_14",
+    "video_name": "Dw9swLUK-Ek-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.895796+00:00Z"
+  }
+}

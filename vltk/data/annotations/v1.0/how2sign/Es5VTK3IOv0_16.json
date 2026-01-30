@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Es5VTK3IOv0_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Es5VTK3IOv0-5-rgb_front.mp4",
+  "duration_sec": 156.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 151.67,
+      "end": 156.95,
+      "label": "This is basically just another variety of a ring shank nail.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is basically just another variety of a ring shank nail.",
+  "metadata": {
+    "video_id": "Es5VTK3IOv0",
+    "sentence_id": "Es5VTK3IOv0_16",
+    "video_name": "Es5VTK3IOv0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.144285+00:00Z"
+  }
+}

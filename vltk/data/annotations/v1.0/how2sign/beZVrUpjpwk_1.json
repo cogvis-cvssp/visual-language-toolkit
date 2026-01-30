@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "beZVrUpjpwk_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/beZVrUpjpwk-8-rgb_front.mp4",
+  "duration_sec": 12.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.84,
+      "end": 12.37,
+      "label": "Now, it doesn't matter if you've got all of your body form perfectly correct ready to make a shot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, it doesn't matter if you've got all of your body form perfectly correct ready to make a shot.",
+  "metadata": {
+    "video_id": "beZVrUpjpwk",
+    "sentence_id": "beZVrUpjpwk_1",
+    "video_name": "beZVrUpjpwk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.794890+00:00Z"
+  }
+}

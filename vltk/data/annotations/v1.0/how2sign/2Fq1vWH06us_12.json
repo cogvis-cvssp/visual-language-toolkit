@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Fq1vWH06us_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Fq1vWH06us-5-rgb_front.mp4",
+  "duration_sec": 104.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 92.99,
+      "end": 104.94,
+      "label": "To switch into it, you're doing horizontal circles, catch in the center, follow the crystal stick out, over, under, over, under.",
+      "tier": "translation"
+    }
+  ],
+  "text": "To switch into it, you're doing horizontal circles, catch in the center, follow the crystal stick out, over, under, over, under.",
+  "metadata": {
+    "video_id": "2Fq1vWH06us",
+    "sentence_id": "2Fq1vWH06us_12",
+    "video_name": "2Fq1vWH06us-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.305638+00:00Z"
+  }
+}

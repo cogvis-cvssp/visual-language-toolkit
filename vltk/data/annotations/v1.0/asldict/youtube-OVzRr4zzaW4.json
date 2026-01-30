@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OVzRr4zzaW4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OVzRr4zzaW4.mp4",
+  "glosses": [
+    "wideband"
+  ],
+  "metadata": {
+    "word": "wideband",
+    "entry_word": "broadband",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OVzRr4zzaW4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wideband"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.141795+00:00Z"
+  }
+}

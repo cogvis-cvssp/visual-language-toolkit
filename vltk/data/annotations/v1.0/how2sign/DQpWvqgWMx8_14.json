@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DQpWvqgWMx8_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DQpWvqgWMx8-8-rgb_front.mp4",
+  "duration_sec": 137.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 126.75,
+      "end": 137.56,
+      "label": "Now we've got our transfer on a on a blank piece of paper and I'm ready to print this out on my transfer paper because I like the way this is looking so far.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now we've got our transfer on a on a blank piece of paper and I'm ready to print this out on my transfer paper because I like the way this is looking so far.",
+  "metadata": {
+    "video_id": "DQpWvqgWMx8",
+    "sentence_id": "DQpWvqgWMx8_14",
+    "video_name": "DQpWvqgWMx8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.745759+00:00Z"
+  }
+}

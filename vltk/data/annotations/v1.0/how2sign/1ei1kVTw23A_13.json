@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ei1kVTw23A_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ei1kVTw23A-8-rgb_front.mp4",
+  "duration_sec": 101.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.26,
+      "end": 101.29,
+      "label": "If you're too looping, you're going to hit the outside of the coat hanger, and that's what we don't want.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're too looping, you're going to hit the outside of the coat hanger, and that's what we don't want.",
+  "metadata": {
+    "video_id": "1ei1kVTw23A",
+    "sentence_id": "1ei1kVTw23A_13",
+    "video_name": "1ei1kVTw23A-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.565550+00:00Z"
+  }
+}

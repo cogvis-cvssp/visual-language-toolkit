@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2fThEtRYq7c_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2fThEtRYq7c-3-rgb_front.mp4",
+  "duration_sec": 11.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.15,
+      "end": 11.13,
+      "label": "I'm going to be talking about different gift ideas for a co-worker.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm going to be talking about different gift ideas for a co-worker.",
+  "metadata": {
+    "video_id": "2fThEtRYq7c",
+    "sentence_id": "2fThEtRYq7c_1",
+    "video_name": "2fThEtRYq7c-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.436786+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392186676.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392186676.sd.mp4?s=1b1e456a9e7331a6b445848905f8e8e7b74a27dd&profile_id=164",
+  "glosses": [
+    "monotonous"
+  ],
+  "metadata": {
+    "word": "monotonous",
+    "entry_word": "Humdrum",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392186676.sd.mp4?s=1b1e456a9e7331a6b445848905f8e8e7b74a27dd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/monotonous"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.708727+00:00Z"
+  }
+}

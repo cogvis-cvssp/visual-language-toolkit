@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "006DXpJ9erw_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/006DXpJ9erw-5-rgb_front.mp4",
+  "duration_sec": 86.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.38,
+      "end": 86.27,
+      "label": "Now the headshot is going to cover about that much of your head, its not a full body shot, its more like a Â¾ length shot, you want to have your shoulders in the headshot in order to submit it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now the headshot is going to cover about that much of your head, its not a full body shot, its more like a Â¾ length shot, you want to have your shoulders in the headshot in order to submit it.",
+  "metadata": {
+    "video_id": "006DXpJ9erw",
+    "sentence_id": "006DXpJ9erw_5",
+    "video_name": "006DXpJ9erw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.504001+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GQ1MGWHFbC8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GQ1MGWHFbC8.mp4",
+  "glosses": [
+    "superfine"
+  ],
+  "metadata": {
+    "word": "superfine",
+    "entry_word": "superfine",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GQ1MGWHFbC8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/superfine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.993588+00:00Z"
+  }
+}

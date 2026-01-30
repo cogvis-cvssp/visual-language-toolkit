@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CTi9z6x-x90_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CTi9z6x-x90-3-rgb_front.mp4",
+  "duration_sec": 23.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.79,
+      "end": 23.68,
+      "label": "You can go from the outside to the inside quickly, and if you can really get some speed going, you can put that shoulder down, come up for a nice good block, and hit the girl right off the track.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can go from the outside to the inside quickly, and if you can really get some speed going, you can put that shoulder down, come up for a nice good block, and hit the girl right off the track.",
+  "metadata": {
+    "video_id": "CTi9z6x-x90",
+    "sentence_id": "CTi9z6x-x90_3",
+    "video_name": "CTi9z6x-x90-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.509270+00:00Z"
+  }
+}

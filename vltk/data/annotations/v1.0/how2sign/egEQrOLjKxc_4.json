@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "egEQrOLjKxc_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/egEQrOLjKxc-8-rgb_front.mp4",
+  "duration_sec": 32.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.53,
+      "end": 32.5,
+      "label": "That way it's you do have a little more control with your thumb than you can think of.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That way it's you do have a little more control with your thumb than you can think of.",
+  "metadata": {
+    "video_id": "egEQrOLjKxc",
+    "sentence_id": "egEQrOLjKxc_4",
+    "video_name": "egEQrOLjKxc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.499294+00:00Z"
+  }
+}

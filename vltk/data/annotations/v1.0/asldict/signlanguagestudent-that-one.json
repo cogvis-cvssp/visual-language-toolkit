@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-that-one",
+  "dataset": "asldict",
+  "video_relative_path": "videos/that-one.mp4",
+  "glosses": [
+    "that one"
+  ],
+  "metadata": {
+    "word": "that one",
+    "entry_word": "that one",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/that-one.mp4",
+    "word_page_link": "https://www.signasl.org/sign/that-one"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.418571+00:00Z"
+  }
+}

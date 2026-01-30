@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-jkM_ABgJf5o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jkM_ABgJf5o.mp4",
+  "glosses": [
+    "notarize"
+  ],
+  "metadata": {
+    "word": "notarize",
+    "entry_word": "Notarize",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/jkM_ABgJf5o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/notarize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.442948+00:00Z"
+  }
+}

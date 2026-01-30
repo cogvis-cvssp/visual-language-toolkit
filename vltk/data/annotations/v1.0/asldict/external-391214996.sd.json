@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391214996.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391214996.sd.mp4?s=137668f97276ae71870bc35736dfe7e6f139f2ca&profile_id=164",
+  "glosses": [
+    "maid of honor"
+  ],
+  "metadata": {
+    "word": "maid of honor",
+    "entry_word": "Bridesmaid",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391214996.sd.mp4?s=137668f97276ae71870bc35736dfe7e6f139f2ca&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/maid-of-honor"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.085904+00:00Z"
+  }
+}

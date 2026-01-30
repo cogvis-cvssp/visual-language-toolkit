@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-koH9PIXn8og",
+  "dataset": "asldict",
+  "video_relative_path": "videos/koH9PIXn8og.mp4",
+  "glosses": [
+    "ventricle"
+  ],
+  "metadata": {
+    "word": "ventricle",
+    "entry_word": "ventricle",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/koH9PIXn8og.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ventricle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.708699+00:00Z"
+  }
+}

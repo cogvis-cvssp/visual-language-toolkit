@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RzHXC9qP26A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RzHXC9qP26A.mp4",
+  "glosses": [
+    "heliocentric"
+  ],
+  "metadata": {
+    "word": "heliocentric",
+    "entry_word": "heliocentric",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RzHXC9qP26A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/heliocentric"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.931421+00:00Z"
+  }
+}

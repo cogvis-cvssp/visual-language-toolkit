@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-e3QUevCph3w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/e3QUevCph3w.mp4",
+  "glosses": [
+    "blow the whistle"
+  ],
+  "metadata": {
+    "word": "blow the whistle",
+    "entry_word": "blow the whistle",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/e3QUevCph3w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/blow-the-whistle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.161250+00:00Z"
+  }
+}

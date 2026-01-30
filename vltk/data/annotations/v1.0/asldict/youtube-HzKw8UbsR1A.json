@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-HzKw8UbsR1A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/HzKw8UbsR1A.mp4",
+  "glosses": [
+    "alack"
+  ],
+  "metadata": {
+    "word": "alack",
+    "entry_word": "alack",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/HzKw8UbsR1A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/alack"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.522957+00:00Z"
+  }
+}

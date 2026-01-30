@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1eA1cI1yI7w_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1eA1cI1yI7w-8-rgb_front.mp4",
+  "duration_sec": 10.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.08,
+      "end": 10.66,
+      "label": "In this clip, we're going to talk about the proper way to remove and replace worn front brake hoses on a nineteen ninety-one Ford Explorer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this clip, we're going to talk about the proper way to remove and replace worn front brake hoses on a nineteen ninety-one Ford Explorer.",
+  "metadata": {
+    "video_id": "1eA1cI1yI7w",
+    "sentence_id": "1eA1cI1yI7w_0",
+    "video_name": "1eA1cI1yI7w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.548383+00:00Z"
+  }
+}

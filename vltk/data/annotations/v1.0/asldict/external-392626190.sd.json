@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392626190.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392626190.sd.mp4?s=6b034282543b5b5e123829f15b818209ce2a2668&profile_id=164",
+  "glosses": [
+    "unmarried"
+  ],
+  "metadata": {
+    "word": "unmarried",
+    "entry_word": "Unmarried",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392626190.sd.mp4?s=6b034282543b5b5e123829f15b818209ce2a2668&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/unmarried"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.444421+00:00Z"
+  }
+}

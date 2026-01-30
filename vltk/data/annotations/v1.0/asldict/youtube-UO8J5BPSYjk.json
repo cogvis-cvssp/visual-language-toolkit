@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UO8J5BPSYjk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UO8J5BPSYjk.mp4",
+  "glosses": [
+    "adapt"
+  ],
+  "metadata": {
+    "word": "adapt",
+    "entry_word": "accommodate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UO8J5BPSYjk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/adapt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.283892+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1OURLZ-4Xeo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1OURLZ-4Xeo-8-rgb_front.mp4",
+  "duration_sec": 13.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.59,
+      "end": 13.45,
+      "label": "Today I have chosen one specific type that I might make my ride a little bit more challenging in some of the other bikes that you could choose.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Today I have chosen one specific type that I might make my ride a little bit more challenging in some of the other bikes that you could choose.",
+  "metadata": {
+    "video_id": "1OURLZ-4Xeo",
+    "sentence_id": "1OURLZ-4Xeo_1",
+    "video_name": "1OURLZ-4Xeo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.973702+00:00Z"
+  }
+}

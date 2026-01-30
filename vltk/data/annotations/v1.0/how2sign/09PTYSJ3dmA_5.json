@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "09PTYSJ3dmA_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/09PTYSJ3dmA-8-rgb_front.mp4",
+  "duration_sec": 61.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.81,
+      "end": 61.98,
+      "label": "On, you know, this impact vest here, it can be a bit of a pain because you know a feature like this, a clip or a zipper, can get kind of in the way when you're using it with your harness, but let it be known, we're doing all these tricks these days that are throwing you into the water sometimes at high speeds and you have no control of how you're going to land.",
+      "tier": "translation"
+    }
+  ],
+  "text": "On, you know, this impact vest here, it can be a bit of a pain because you know a feature like this, a clip or a zipper, can get kind of in the way when you're using it with your harness, but let it be known, we're doing all these tricks these days that are throwing you into the water sometimes at high speeds and you have no control of how you're going to land.",
+  "metadata": {
+    "video_id": "09PTYSJ3dmA",
+    "sentence_id": "09PTYSJ3dmA_5",
+    "video_name": "09PTYSJ3dmA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.757851+00:00Z"
+  }
+}

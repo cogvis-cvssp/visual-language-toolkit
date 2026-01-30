@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0KSak51yxUA_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0KSak51yxUA-5-rgb_front.mp4",
+  "duration_sec": 82.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.24,
+      "end": 82.28,
+      "label": "It is very important that you get that water up to that temperature before you begin mixing it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It is very important that you get that water up to that temperature before you begin mixing it.",
+  "metadata": {
+    "video_id": "0KSak51yxUA",
+    "sentence_id": "0KSak51yxUA_12",
+    "video_name": "0KSak51yxUA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.982698+00:00Z"
+  }
+}

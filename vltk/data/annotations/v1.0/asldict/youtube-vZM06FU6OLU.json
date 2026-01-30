@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-vZM06FU6OLU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vZM06FU6OLU.mp4",
+  "glosses": [
+    "Kingdom of Belgium"
+  ],
+  "metadata": {
+    "word": "Kingdom of Belgium",
+    "entry_word": "Belgium",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/vZM06FU6OLU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/kingdom-of-belgium"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.338280+00:00Z"
+  }
+}

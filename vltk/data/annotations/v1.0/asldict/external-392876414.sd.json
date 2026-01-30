@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392876414.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392876414.sd.mp4?s=11f4e5f9e4bd5afeb3dc199fae58c6b0a2da37c3&profile_id=164",
+  "glosses": [
+    "Valentine"
+  ],
+  "metadata": {
+    "word": "Valentine",
+    "entry_word": "Valentine",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392876414.sd.mp4?s=11f4e5f9e4bd5afeb3dc199fae58c6b0a2da37c3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/valentine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.649625+00:00Z"
+  }
+}

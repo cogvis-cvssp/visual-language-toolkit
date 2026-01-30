@@ -1,18 +1,16 @@
 """Tests for pose normalization module."""
 
 import numpy as np
-import pytest
 
 from vltk.data.core import PoseSequence
 from vltk.processing.normalization import (
-    normalize_poses,
-    shoulder_center,
-    hip_center,
-    scale_to_unit_torso,
-    scale_to_unit_shoulders,
-    compute_velocity,
-    compute_acceleration,
     KEYPOINT_INDICES,
+    compute_acceleration,
+    compute_velocity,
+    normalize_poses,
+    scale_to_unit_shoulders,
+    scale_to_unit_torso,
+    shoulder_center,
 )
 
 
@@ -37,12 +35,8 @@ class TestShoulderCenter:
         expected_left = [-1.0, 0.0, 0.0]  # [1, 2, 0] - [2, 2, 0]
         expected_right = [1.0, 0.0, 0.0]  # [3, 2, 0] - [2, 2, 0]
 
-        np.testing.assert_array_almost_equal(
-            centered[0, left_shoulder_idx, :], expected_left
-        )
-        np.testing.assert_array_almost_equal(
-            centered[0, right_shoulder_idx, :], expected_right
-        )
+        np.testing.assert_array_almost_equal(centered[0, left_shoulder_idx, :], expected_left)
+        np.testing.assert_array_almost_equal(centered[0, right_shoulder_idx, :], expected_right)
 
 
 class TestScaling:
@@ -62,9 +56,7 @@ class TestScaling:
         scaled = scale_to_unit_shoulders(data, KEYPOINT_INDICES["smplx"])
 
         # After scaling, shoulder width should be 1.0
-        scaled_width = np.linalg.norm(
-            scaled[0, right_idx, :] - scaled[0, left_idx, :]
-        )
+        scaled_width = np.linalg.norm(scaled[0, right_idx, :] - scaled[0, left_idx, :])
         np.testing.assert_almost_equal(scaled_width, 1.0)
 
     def test_scale_to_unit_torso(self):
@@ -81,9 +73,7 @@ class TestScaling:
         scaled = scale_to_unit_torso(data, KEYPOINT_INDICES["smplx"])
 
         # After scaling, torso height should be 1.0
-        scaled_height = np.linalg.norm(
-            scaled[0, left_shoulder, :] - scaled[0, left_hip, :]
-        )
+        scaled_height = np.linalg.norm(scaled[0, left_shoulder, :] - scaled[0, left_hip, :])
         np.testing.assert_almost_equal(scaled_height, 1.0)
 
 
@@ -144,7 +134,7 @@ class TestVelocityAcceleration:
         # Quadratic motion: position = t^2
         t = np.arange(100).astype(np.float32)
         data = np.zeros((100, 10, 3), dtype=np.float32)
-        data[:, :, 0] = (t ** 2)[:, None]
+        data[:, :, 0] = (t**2)[:, None]
 
         poses = PoseSequence(data=data, fps=25.0, format="test")
         acceleration = compute_acceleration(poses, smooth_window=1)

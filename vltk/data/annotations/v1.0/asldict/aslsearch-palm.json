@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-palm",
+  "dataset": "asldict",
+  "video_relative_path": "videos/palm.mp4",
+  "glosses": [
+    "ribbon"
+  ],
+  "metadata": {
+    "word": "ribbon",
+    "entry_word": "palm",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/palm.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ribbon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.978257+00:00Z"
+  }
+}

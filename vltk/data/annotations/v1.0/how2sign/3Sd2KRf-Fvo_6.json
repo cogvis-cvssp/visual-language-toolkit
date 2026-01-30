@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Sd2KRf-Fvo_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Sd2KRf-Fvo-5-rgb_front.mp4",
+  "duration_sec": 56.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.35,
+      "end": 56.92,
+      "label": "So, if we go back to the \"Blue Moon,\"\" every sort of chord starts with the root.\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, if we go back to the \"Blue Moon,\"\" every sort of chord starts with the root.\"",
+  "metadata": {
+    "video_id": "3Sd2KRf-Fvo",
+    "sentence_id": "3Sd2KRf-Fvo_6",
+    "video_name": "3Sd2KRf-Fvo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.678347+00:00Z"
+  }
+}

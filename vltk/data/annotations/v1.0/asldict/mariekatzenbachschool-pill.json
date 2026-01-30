@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-pill",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pill.mp4",
+  "glosses": [
+    "tablet"
+  ],
+  "metadata": {
+    "word": "tablet",
+    "entry_word": "pill",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/pill.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tablet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.166091+00:00Z"
+  }
+}

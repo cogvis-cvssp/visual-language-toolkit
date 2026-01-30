@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-AFTER-1971",
+  "dataset": "asldict",
+  "video_relative_path": "videos/AFTER-1971.mp4",
+  "glosses": [
+    "across"
+  ],
+  "metadata": {
+    "word": "across",
+    "entry_word": "across",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/AFTER-1971.mp4",
+    "word_page_link": "https://www.signasl.org/sign/across"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.259105+00:00Z"
+  }
+}

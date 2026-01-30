@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Fq1vWH06us_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Fq1vWH06us-5-rgb_front.mp4",
+  "duration_sec": 120.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 105.22,
+      "end": 120.02,
+      "label": "If you see, I'm always keeping my control stick ninety degrees perpendicular to the crystal stick, just following the stick around with my wrist like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you see, I'm always keeping my control stick ninety degrees perpendicular to the crystal stick, just following the stick around with my wrist like that.",
+  "metadata": {
+    "video_id": "2Fq1vWH06us",
+    "sentence_id": "2Fq1vWH06us_13",
+    "video_name": "2Fq1vWH06us-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.305858+00:00Z"
+  }
+}

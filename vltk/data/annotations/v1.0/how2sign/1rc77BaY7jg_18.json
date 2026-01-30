@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1rc77BaY7jg_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1rc77BaY7jg-8-rgb_front.mp4",
+  "duration_sec": 109.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 100.74,
+      "end": 109.35,
+      "label": "So, designing a logo has certain requirements and one of them is that it's a design that needs to go up and it needs to go down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, designing a logo has certain requirements and one of them is that it's a design that needs to go up and it needs to go down.",
+  "metadata": {
+    "video_id": "1rc77BaY7jg",
+    "sentence_id": "1rc77BaY7jg_18",
+    "video_name": "1rc77BaY7jg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.980292+00:00Z"
+  }
+}

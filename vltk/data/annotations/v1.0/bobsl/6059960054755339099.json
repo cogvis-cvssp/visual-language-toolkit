@@ -1,0 +1,5633 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "6059960054755339099",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/6059960054755339099.mp4",
+  "duration_sec": 3597.039,
+  "segments": [
+    {
+      "start": 10.403,
+      "end": 12.413,
+      "label": "CHILD COUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 14.573,
+      "end": 16.773,
+      "label": "We are in the middle of an allergy epidemic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 16.773,
+      "end": 18.323,
+      "label": "MAN: Look up, lift your chin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 19.163,
+      "end": 22.023,
+      "label": "One in three of us suffer from allergies like eczema,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 22.023,
+      "end": 24.133,
+      "label": "asthma or hay fever...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 24.133,
+      "end": 27.193,
+      "label": "CHILD COUGHS Just going to do the last bit on your face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.193,
+      "end": 30.753,
+      "label": "..and they send more than 20,000 of us to hospital every year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 35.953,
+      "end": 37.363,
+      "label": "To find out why,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 37.363,
+      "end": 40.413,
+      "label": "Horizon has pushed the very latest science to the limits...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 43.273,
+      "end": 45.563,
+      "label": "..with an extraordinary experiment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 47.673,
+      "end": 50.863,
+      "label": "Every aspect of the lives of two allergic families",
+      "tier": "subtitle"
+    },
+    {
+      "start": 50.863,
+      "end": 53.203,
+      "label": "have been put under the microscope...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 53.203,
+      "end": 54.563,
+      "label": "BOY: Jasper!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 56.393,
+      "end": 57.523,
+      "label": "MAN: Aah! No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.523,
+      "end": 57.563,
+      "label": "..in order to find out why",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.563,
+      "end": 62.533,
+      "label": "so many of us are becoming allergic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 77.533,
+      "end": 80.073,
+      "label": "MAN: And jump! Yeah, good boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 82.033,
+      "end": 84.993,
+      "label": "We've rigged our two families' homes, and everyone in them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 84.993,
+      "end": 86.493,
+      "label": "with mini cameras.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.973,
+      "end": 91.273,
+      "label": "And we've tracked their movements with GPS.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 91.273,
+      "end": 92.543,
+      "label": "Morning!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.543,
+      "end": 93.663,
+      "label": "CHILD: Morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.613,
+      "end": 101.443,
+      "label": "We're going to follow Caroline, Freya, Joe and Danny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 102.473,
+      "end": 104.303,
+      "label": "JOE: This is me doing my medicines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.973,
+      "end": 111.993,
+      "label": "And Dana, Paul, Morgan and his baby brother, Jenson.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.153,
+      "end": 115.553,
+      "label": "You can have some Piriton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 117.013,
+      "end": 121.183,
+      "label": "Between them, they have an impressive array of allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 124.793,
+      "end": 126.713,
+      "label": "I've got nuts...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 126.713,
+      "end": 130.743,
+      "label": "I've got cats and dogs, and dust mites.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.333,
+      "end": 133.373,
+      "label": "Eggs...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.733,
+      "end": 136.233,
+      "label": "The...kiwi...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 137.543,
+      "end": 138.523,
+      "label": "Avocado...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 139.553,
+      "end": 140.633,
+      "label": "Banana.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 142.323,
+      "end": 146.493,
+      "label": "Can you eat dairy? What about nuts and soya?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 146.493,
+      "end": 148.183,
+      "label": "Is that everything?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.183,
+      "end": 150.153,
+      "label": "More. More? Is there anything else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.153,
+      "end": 151.463,
+      "label": "Lots more. Lots more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 151.463,
+      "end": 153.713,
+      "label": "MORGAN SQUEAKS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 153.713,
+      "end": 158.873,
+      "label": "Latex, dust, cats, dogs, pollen and horses?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 158.873,
+      "end": 163.273,
+      "label": "Yes...I think that's it. So quite an extensive list!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 163.273,
+      "end": 166.233,
+      "label": "Boo! Boo! JENSON GURGLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.233,
+      "end": 170.173,
+      "label": "Extensive it may be, but it's the impact it has on their daily lives",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.173,
+      "end": 172.603,
+      "label": "that's both surprising and shocking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 177.713,
+      "end": 182.683,
+      "label": "I wash and clean and Hoover twice a day, and sweep as much as I can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 183.993,
+      "end": 187.043,
+      "label": "Well, literally, all of his clothing are 100% cotton",
+      "tier": "subtitle"
+    },
+    {
+      "start": 187.043,
+      "end": 191.263,
+      "label": "and he's got this all-in-one eczema top that covers his hands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 191.263,
+      "end": 194.263,
+      "label": "We had this bed built so it was much higher up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.263,
+      "end": 196.753,
+      "label": "so he wasn't at dust level.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.753,
+      "end": 196.793,
+      "label": "He's also got all-in-one",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.793,
+      "end": 199.183,
+      "label": "sort of leggings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 199.183,
+      "end": 203.873,
+      "label": "They even do a balaclava, but he wouldn't wear that now at his age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.873,
+      "end": 206.223,
+      "label": "As soon as he's up, out of bed in the mornings,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 206.223,
+      "end": 208.793,
+      "label": "I have to take all the bedding off, give it a Hoover.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 208.793,
+      "end": 212.503,
+      "label": "And he has to soak in the bath for about ten to 15 minutes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 212.503,
+      "end": 214.513,
+      "label": "And all his soft toys we have to wash as well,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 214.513,
+      "end": 216.583,
+      "label": "just to make sure that there's no dust on them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.583,
+      "end": 218.683,
+      "label": "And then go in the living room and do his creams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.563,
+      "end": 227.173,
+      "label": "It is hard to fit it all in, but I think it does become",
+      "tier": "subtitle"
+    },
+    {
+      "start": 227.173,
+      "end": 229.943,
+      "label": "a way of life that, you know, we just get used to doing it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 232.983,
+      "end": 236.083,
+      "label": "Because we're following our families 24 hours a day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.083,
+      "end": 238.613,
+      "label": "we'll know where they go and what they do...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 240.253,
+      "end": 243.913,
+      "label": "..allowing us to try and shed light on why they may be allergic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.983,
+      "end": 246.483,
+      "label": "SHOUTS: Coming, ready or not!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.483,
+      "end": 248.503,
+      "label": "JOE EXHALES DEEPLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 250.753,
+      "end": 254.363,
+      "label": "DANNY: 'Yeah, I've never heard of this like this, years and years ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.363,
+      "end": 256.893,
+      "label": "'so why is it all happening now?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.893,
+      "end": 259.843,
+      "label": "DANA: Ready... jump! Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 259.843,
+      "end": 262.803,
+      "label": "And it makes you wonder is there something that we're doing or",
+      "tier": "subtitle"
+    },
+    {
+      "start": 262.803,
+      "end": 268.663,
+      "label": "is it something that we're putting on our kids without us even knowing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.883,
+      "end": 274.423,
+      "label": "CAROLINE: 'I kind of think to myself,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.423,
+      "end": 277.613,
+      "label": "' \"Was it the births that could have caused his problems?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 277.613,
+      "end": 279.673,
+      "label": "'because his birth was quite traumatic.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 281.173,
+      "end": 283.383,
+      "label": "I'm convinced it might have something to do with it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.383,
+      "end": 286.103,
+      "label": "cos that's the only thing I can think that I've done differently.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 286.103,
+      "end": 286.143,
+      "label": "CHILD PANTS Might be a good time to...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 286.143,
+      "end": 289.283,
+      "label": "Do you need your pump?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.283,
+      "end": 292.663,
+      "label": "Do you need your pump? I'll get his pump.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.663,
+      "end": 295.143,
+      "label": "As our families search for answers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.143,
+      "end": 298.423,
+      "label": "so too are scientists around the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 298.423,
+      "end": 300.443,
+      "label": "SEAGULLS SQUAWK",
+      "tier": "subtitle"
+    },
+    {
+      "start": 311.363,
+      "end": 314.883,
+      "label": "Scientists like Professor Syed Hasan Arshad",
+      "tier": "subtitle"
+    },
+    {
+      "start": 314.883,
+      "end": 317.043,
+      "label": "from the University of Southampton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.883,
+      "end": 324.303,
+      "label": "He has studied the allergic health of people across Britain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.303,
+      "end": 326.693,
+      "label": "for the past 20 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 335.883,
+      "end": 339.403,
+      "label": "So allergic diseases have gone up significantly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.403,
+      "end": 341.793,
+      "label": "in the last three decades.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.793,
+      "end": 346.383,
+      "label": "Asthma, for example, was 1% or less in the 1950s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 347.373,
+      "end": 353.043,
+      "label": "In the 1980s, most studies show that asthma prevalence has gone up to 10%",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.043,
+      "end": 358.853,
+      "label": "or, even 12% to 13% in children and about 7% to 8% in adults.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 358.853,
+      "end": 358.893,
+      "label": "There has been a tenfold increase",
+      "tier": "subtitle"
+    },
+    {
+      "start": 358.893,
+      "end": 363.733,
+      "label": "over a 30-year period.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.273,
+      "end": 369.543,
+      "label": "Today, between 25% and 30% of people in the UK",
+      "tier": "subtitle"
+    },
+    {
+      "start": 369.543,
+      "end": 371.603,
+      "label": "suffer from one or more allergies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 371.603,
+      "end": 375.873,
+      "label": "from hay fever to asthma, eczema to food allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 378.163,
+      "end": 382.103,
+      "label": "'Allergies which used to be rare are now part and parcel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.103,
+      "end": 384.213,
+      "label": "'of our daily life.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.213,
+      "end": 389.513,
+      "label": "Now, that increase cannot be assigned to genetics",
+      "tier": "subtitle"
+    },
+    {
+      "start": 389.513,
+      "end": 393.963,
+      "label": "because our genetics doesn't change over three decades.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 393.963,
+      "end": 396.733,
+      "label": "It takes thousands of years to change,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.733,
+      "end": 400.713,
+      "label": "so something must have changed in our environment",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.713,
+      "end": 403.813,
+      "label": "that influenced our genetics in such a way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 403.813,
+      "end": 406.903,
+      "label": "that the allergic diseases developed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 413.463,
+      "end": 415.293,
+      "label": "But that environmental change",
+      "tier": "subtitle"
+    },
+    {
+      "start": 415.293,
+      "end": 419.093,
+      "label": "is specific only to Westernised countries like the UK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 420.403,
+      "end": 423.593,
+      "label": "The studies have shown very intriguing findings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 423.593,
+      "end": 428.283,
+      "label": "If a family moves from a developing world to a developed country,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.283,
+      "end": 431.423,
+      "label": "the risk of allergy generally goes up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.153,
+      "end": 441.833,
+      "label": "This pattern is seen across the Western world,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 441.833,
+      "end": 445.253,
+      "label": "from America to Italy, Australia to the UK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 446.843,
+      "end": 450.873,
+      "label": "One study found that immigrants' risk of developing allergies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 450.873,
+      "end": 453.923,
+      "label": "rocketed more than threefold after living in a developed country",
+      "tier": "subtitle"
+    },
+    {
+      "start": 453.923,
+      "end": 455.983,
+      "label": "for ten years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 461.283,
+      "end": 465.033,
+      "label": "So there is something with the urbanisation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 465.033,
+      "end": 467.473,
+      "label": "something with the Western lifestyle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 467.473,
+      "end": 470.843,
+      "label": "that tends to influence the risk of allergy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.913,
+      "end": 477.643,
+      "label": "In the last few years, a new theory has emerged that could help explain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.643,
+      "end": 480.833,
+      "label": "why not just our families, but one in three of all of us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.833,
+      "end": 482.003,
+      "label": "are becoming allergic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 483.033,
+      "end": 484.113,
+      "label": "Where was it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.113,
+      "end": 486.313,
+      "label": "There's got to be some deer poo here somewhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 488.243,
+      "end": 490.113,
+      "label": "I can't find any now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 491.563,
+      "end": 493.113,
+      "label": "There's some poo of some sort there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 497.563,
+      "end": 500.473,
+      "label": "This is immunologist, Professor Graham Rook.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 503.473,
+      "end": 507.273,
+      "label": "And he believes that the most prolific organisms on the planet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.273,
+      "end": 509.853,
+      "label": "are behind the allergy epidemic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 509.853,
+      "end": 510.883,
+      "label": "Deer poo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 511.963,
+      "end": 516.783,
+      "label": "Micro-organisms, like bacteria and fungi.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 517.823,
+      "end": 522.933,
+      "label": "It is calculated that the animal kingdom deposits on this planet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.933,
+      "end": 527.003,
+      "label": "something like 14 billion tonnes of faeces per year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 527.003,
+      "end": 529.683,
+      "label": "Now, faeces contain an enormous number of bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 529.683,
+      "end": 532.303,
+      "label": "and also an enormous number of bacterial spores.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.273,
+      "end": 537.363,
+      "label": "But these bacteria aren't just found in faeces.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 537.363,
+      "end": 540.463,
+      "label": "Well, of course, the micro-organisms in bacteria in particular",
+      "tier": "subtitle"
+    },
+    {
+      "start": 540.463,
+      "end": 542.153,
+      "label": "are absolutely everywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 542.153,
+      "end": 544.113,
+      "label": "Even the air is full of bacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.543,
+      "end": 556.443,
+      "label": "I mean, there are at least, on a day like this, in this park,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 556.443,
+      "end": 557.623,
+      "label": "I don't know...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 557.623,
+      "end": 560.713,
+      "label": "100,000, or maybe even a million per cubic metre of air.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 561.833,
+      "end": 563.623,
+      "label": "And if you're in the vicinity of animals,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.623,
+      "end": 565.873,
+      "label": "if one were in amongst the herd of deer over there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.873,
+      "end": 568.303,
+      "label": "there would probably be... ten million.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 574.873,
+      "end": 578.903,
+      "label": "The problem is, modern living is separating us from microbiota,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.903,
+      "end": 580.773,
+      "label": "like these.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 583.023,
+      "end": 585.653,
+      "label": "Nowadays we live in a world where those organisms",
+      "tier": "subtitle"
+    },
+    {
+      "start": 585.653,
+      "end": 588.563,
+      "label": "from the natural environment are almost completely absent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.563,
+      "end": 592.023,
+      "label": "You eat your squeaky-clean apple from the supermarket",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.023,
+      "end": 596.103,
+      "label": "and you live in a steel and glass enclosure with air-conditioning,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 596.103,
+      "end": 599.523,
+      "label": "and you're just not encountering the right microbiota.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.883,
+      "end": 607.543,
+      "label": "It's this reduced exposure to microbes that Rook believes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 607.543,
+      "end": 611.203,
+      "label": "is impacting our immune systems and making us more allergic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 612.323,
+      "end": 616.173,
+      "label": "Now Horizon is seeing if the theory plays out in the real world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 618.093,
+      "end": 621.603,
+      "label": "CAROLINE: Right now, take it out. Do it slowly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.603,
+      "end": 624.703,
+      "label": "Then concentrate on putting it back in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.013,
+      "end": 629.623,
+      "label": "As part of our experiment, we're not only tracking our families...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 629.623,
+      "end": 631.643,
+      "label": "CAROLINE: Very quick at that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 631.643,
+      "end": 634.963,
+      "label": "..we've also asked them to swab the bacteria on their bodies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 634.963,
+      "end": 636.233,
+      "label": "and throughout their homes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 645.983,
+      "end": 647.483,
+      "label": "Over the coming weeks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.483,
+      "end": 652.593,
+      "label": "microbiologist Dr Lindsay Hall is going to examine the results.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 652.593,
+      "end": 655.543,
+      "label": "What happens is that we basically take these samples,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 655.543,
+      "end": 659.583,
+      "label": "we mash them all up and then we extract the microbial DNA.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 659.583,
+      "end": 662.903,
+      "label": "We then put this DNA into a sequencing machine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 662.903,
+      "end": 665.673,
+      "label": "that's able to tell us what the DNA sequence is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 665.673,
+      "end": 668.813,
+      "label": "We can then do some very fancy analysis on this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 668.813,
+      "end": 672.003,
+      "label": "that then will be able to tell us exactly what bacterial species",
+      "tier": "subtitle"
+    },
+    {
+      "start": 672.003,
+      "end": 675.093,
+      "label": "are present in each of our family members.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 675.093,
+      "end": 679.693,
+      "label": "So I'll know then, we'll know their bacterial communities before I actually meet them face-to-face,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 679.693,
+      "end": 681.423,
+      "label": "so I'm really looking forward to that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 682.733,
+      "end": 685.033,
+      "label": "Lindsay is hoping that these bacterial communities",
+      "tier": "subtitle"
+    },
+    {
+      "start": 685.033,
+      "end": 690.283,
+      "label": "will give our families some answers as to why they may be allergic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 695.479,
+      "end": 696.789,
+      "label": "To understand this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 696.789,
+      "end": 700.779,
+      "label": "we need to understand what happens during an allergic reaction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 703.079,
+      "end": 704.999,
+      "label": "Whatever it is that triggers the response,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.999,
+      "end": 707.999,
+      "label": "whether it's eggs, nuts or dust mites,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 708.039,
+      "end": 710.389,
+      "label": "the reaction in the body is very similar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 711.979,
+      "end": 716.299,
+      "label": "So, first of all, I'm just going to write some marks on here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.299,
+      "end": 723.229,
+      "label": "One, two, three, ten, 11, 12...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 725.909,
+      "end": 729.659,
+      "label": "This is consultant paediatric allergist, Dr Adam Fox.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 731.579,
+      "end": 735.939,
+      "label": "This first one, we're actually going to use fresh milk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 735.939,
+      "end": 739.359,
+      "label": "and also some fresh raw egg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.629,
+      "end": 742.689,
+      "label": "Today, he is using a skin prick test",
+      "tier": "subtitle"
+    },
+    {
+      "start": 742.689,
+      "end": 745.639,
+      "label": "to initiate a very small allergic reaction in his patient",
+      "tier": "subtitle"
+    },
+    {
+      "start": 745.639,
+      "end": 747.749,
+      "label": "to find out exactly what she's allergic to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 750.279,
+      "end": 753.609,
+      "label": "Next, we've got some tahini, which is a pure form of sesame,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 753.609,
+      "end": 754.779,
+      "label": "all crushed up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 754.779,
+      "end": 757.269,
+      "label": "So, I'm just going to put a little bit of that there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.269,
+      "end": 760.879,
+      "label": "'An allergy is an inappropriate response by our immune system -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 760.879,
+      "end": 762.709,
+      "label": "'which is really designed to protect us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 762.709,
+      "end": 764.809,
+      "label": "'from things such as germs and viruses,'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.809,
+      "end": 767.059,
+      "label": "to something that's supposed to be harmless.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 767.059,
+      "end": 770.059,
+      "label": "For example, pollen or foods like peanut or milk,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 770.059,
+      "end": 772.639,
+      "label": "and this can cause a whole variety of different symptoms,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 772.639,
+      "end": 774.849,
+      "label": "some of which can be potentially life-threatening.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 778.779,
+      "end": 780.989,
+      "label": "Let me know if it hurts - I'll be as gentle as I can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.989,
+      "end": 783.709,
+      "label": "If you are allergic to say, eggs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.709,
+      "end": 785.579,
+      "label": "when you come into contact with them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 785.579,
+      "end": 787.689,
+      "label": "your immune system goes into overdrive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.689,
+      "end": 789.239,
+      "label": "You OK there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.239,
+      "end": 790.409,
+      "label": "Yeah. Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 790.409,
+      "end": 792.849,
+      "label": "If there is an allergy, what will normally happen is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 792.849,
+      "end": 795.469,
+      "label": "what's called a wheal and flare reaction,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 795.469,
+      "end": 799.359,
+      "label": "which is a little itchy bump with some redness round it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 799.359,
+      "end": 803.349,
+      "label": "This localised reaction happens just under the skin's surface,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 803.349,
+      "end": 807.049,
+      "label": "where in this case, the egg allergen binds to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 807.049,
+      "end": 810.569,
+      "label": "its specific allergic antibody, called IgE...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.789,
+      "end": 814.829,
+      "label": "..and this triggers the release of histamine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 820.549,
+      "end": 824.069,
+      "label": "The effect that histamine has depends on which parts of the body it's acting on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.069,
+      "end": 827.069,
+      "label": "So, for example, histamine in the skin will cause itchy spots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.069,
+      "end": 830.119,
+      "label": "If it's released more deeply in the skin then it may cause swelling,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.119,
+      "end": 833.019,
+      "label": "something we call angioedema, and that could be quite dangerous",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.019,
+      "end": 835.409,
+      "label": "if, for example, it's around the tongue or the throat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 836.629,
+      "end": 839.209,
+      "label": "But if you're unlucky and you have a more severe reaction",
+      "tier": "subtitle"
+    },
+    {
+      "start": 839.209,
+      "end": 841.319,
+      "label": "that we refer to as anaphylaxis,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.319,
+      "end": 843.519,
+      "label": "then it could involve difficulty in breathing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 843.519,
+      "end": 846.009,
+      "label": "so particularly wheeziness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 846.009,
+      "end": 848.259,
+      "label": "or sometimes again in severe reactions,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 848.259,
+      "end": 851.629,
+      "label": "a drop in blood pressure and that can be very serious indeed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 861.059,
+      "end": 865.789,
+      "label": "In the UK, asthma attacks prove fatal for three people every day...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.789,
+      "end": 867.059,
+      "label": "Mummy, Dad thinks...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 867.059,
+      "end": 870.009,
+      "label": "..evidence that sometimes no matter how hard you try,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 870.009,
+      "end": 872.069,
+      "label": "allergies can't always be avoided.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 873.379,
+      "end": 876.199,
+      "label": "And as our families know first-hand,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.199,
+      "end": 879.199,
+      "label": "allergic reactions can be terrifying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.759,
+      "end": 885.669,
+      "label": "It was just a normal day, I'd booked an appointment at the doctors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 885.669,
+      "end": 889.039,
+      "label": "My father-in-law came with me, didn't even have his shoes on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 889.039,
+      "end": 890.449,
+      "label": "He was just driving us in the car.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 891.429,
+      "end": 894.389,
+      "label": "And at the time we were told he wasn't allergic to dairy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 894.389,
+      "end": 896.399,
+      "label": "and he'd had a Mini Milk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 896.399,
+      "end": 900.009,
+      "label": "And literally within half an hour of waiting for the doctors, he just deteriorated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 900.009,
+      "end": 901.559,
+      "label": "He couldn't breathe properly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 901.559,
+      "end": 904.279,
+      "label": "And then within, I suppose it was seconds, I looked at him",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.279,
+      "end": 907.039,
+      "label": "and I could see that his lip was starting to swell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.039,
+      "end": 909.109,
+      "label": "I've never seen somebody so small with you know -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 909.109,
+      "end": 910.979,
+      "label": "sorry for being on the camera -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 910.979,
+      "end": 913.609,
+      "label": "I've never seen somebody so small be so sick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 913.609,
+      "end": 915.579,
+      "label": "Within seconds of being in the ambulance,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 915.579,
+      "end": 918.199,
+      "label": "Joe was on the nebuliser and they kind of controlled it for me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.199,
+      "end": 922.039,
+      "label": "but it was so scary because I wasn't aware of what was going on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 922.079,
+      "end": 924.059,
+      "label": "Anything to do with the mouth, the airways,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 924.059,
+      "end": 925.509,
+      "label": "could affect his breathing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.509,
+      "end": 927.619,
+      "label": "It was one of those scary moments when I thought,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.619,
+      "end": 930.619,
+      "label": "\"OK, this is really serious, and we have to deal with this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 930.619,
+      "end": 932.729,
+      "label": "\"like, this could be life-threatening.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 934.089,
+      "end": 935.689,
+      "label": "MORGAN COUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 935.689,
+      "end": 937.799,
+      "label": "Oh, dear, you're coughing a fair amount.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.799,
+      "end": 941.729,
+      "label": "Oh, darling... Oh, darling! Ugh..",
+      "tier": "subtitle"
+    },
+    {
+      "start": 941.729,
+      "end": 945.439,
+      "label": "HE CONTINUES COUGHING Ohhhhh, it's exhausting, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 945.439,
+      "end": 949.279,
+      "label": "In recent years, many theories have tried to explain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.279,
+      "end": 951.019,
+      "label": "why more children like Morgan",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.019,
+      "end": 953.499,
+      "label": "are suffering from allergies than ever before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 954.439,
+      "end": 957.669,
+      "label": "But Graham Rook believes that the evidence for them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 957.669,
+      "end": 959.779,
+      "label": "just doesn't stack up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 959.779,
+      "end": 961.799,
+      "label": "It doesn't look as though it's the genes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 961.799,
+      "end": 963.809,
+      "label": "It doesn't look as though it's pollution.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.809,
+      "end": 966.439,
+      "label": "It doesn't look as though you can explain it just by vitamin D",
+      "tier": "subtitle"
+    },
+    {
+      "start": 966.439,
+      "end": 968.169,
+      "label": "and lack of sunlight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.169,
+      "end": 970.419,
+      "label": "It doesn't look as though it's exposure to allergens",
+      "tier": "subtitle"
+    },
+    {
+      "start": 970.419,
+      "end": 972.669,
+      "label": "because people were always exposed to allergens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.669,
+      "end": 974.359,
+      "label": "So, what is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.359,
+      "end": 978.439,
+      "label": "Something in the environment has changed that is causing allergies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 978.439,
+      "end": 979.749,
+      "label": "to become more common.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.389,
+      "end": 994.609,
+      "label": "Rook believes it's changes to the bacteria in the environment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 996.389,
+      "end": 998.319,
+      "label": "But this idea isn't entirely new.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.529,
+      "end": 1005.909,
+      "label": "25 years ago, the \"hygiene hypothesis\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1005.909,
+      "end": 1009.609,
+      "label": "suggested that improved levels of hygiene and cleanliness",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.609,
+      "end": 1012.849,
+      "label": "reduced children's exposure to bacteria and viruses,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1012.849,
+      "end": 1014.109,
+      "label": "and so, infections.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1015.939,
+      "end": 1018.519,
+      "label": "This supposedly deprived their immune systems",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1018.519,
+      "end": 1021.519,
+      "label": "from the training they needed to resist allergies...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.019,
+      "end": 1026.819,
+      "label": "..and the idea that we were all too clean was born.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1029.719,
+      "end": 1033.379,
+      "label": "In fact, that just doesn't hold water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1034.549,
+      "end": 1038.579,
+      "label": "Largely, one of the most important reasons for rejecting that notion",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.579,
+      "end": 1040.739,
+      "label": "is the fact that those kinds of infection",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.739,
+      "end": 1044.489,
+      "label": "are commonest in the inner cities, commonest amongst the very people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1044.489,
+      "end": 1047.869,
+      "label": "in whom the increases in allergic disorders are the most frequent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1047.869,
+      "end": 1050.349,
+      "label": "It simply didn't fit epidemiologically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1052.039,
+      "end": 1054.989,
+      "label": "Rook believes a much broader range of micro-organisms",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1054.989,
+      "end": 1057.709,
+      "label": "than childhood infections are to blame.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.709,
+      "end": 1060.239,
+      "label": "Micro-organisms that our ancient ancestors",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1060.239,
+      "end": 1062.069,
+      "label": "were continually exposed to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1063.619,
+      "end": 1065.819,
+      "label": "Humans are really a grassland species.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1065.819,
+      "end": 1068.629,
+      "label": "Two and a half million years ago we were hunting and gathering",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.629,
+      "end": 1071.399,
+      "label": "and scavenging in this sort of environment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.399,
+      "end": 1073.509,
+      "label": "and in constant contact with the soil",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1073.509,
+      "end": 1074.869,
+      "label": "and with the organisms",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.869,
+      "end": 1076.789,
+      "label": "from the animals they were killing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1076.789,
+      "end": 1080.209,
+      "label": "and so enormous exposure to types of micro-organism",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1080.209,
+      "end": 1081.989,
+      "label": "that we simply don't encounter any more,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1081.989,
+      "end": 1084.709,
+      "label": "because we live in these concrete blocks made of glass",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.709,
+      "end": 1089.489,
+      "label": "and steel and strange materials treated with biocides and glues.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1097.369,
+      "end": 1101.069,
+      "label": "It's changes to all of these old microbes, be they bacteria,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1101.069,
+      "end": 1104.589,
+      "label": "fungi or viruses, that is at the crux of this new theory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1109.459,
+      "end": 1111.479,
+      "label": "We've been suggesting",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1111.479,
+      "end": 1114.059,
+      "label": "that a term that could replace the hygiene hypothesis",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.059,
+      "end": 1116.069,
+      "label": "is the \"Old Friends mechanism\",",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1116.069,
+      "end": 1119.449,
+      "label": "because the problem is not a lack of exposure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1119.449,
+      "end": 1121.889,
+      "label": "to the childhood infections,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1121.889,
+      "end": 1126.009,
+      "label": "it's actually a lack of exposure to those old organisms",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1126.009,
+      "end": 1129.619,
+      "label": "that we had to tolerate throughout our evolution.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.619,
+      "end": 1133.609,
+      "label": "They're the ones that provide the data that the immune system needs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1133.609,
+      "end": 1136.279,
+      "label": "to correctly set up its regulatory pathways,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1136.279,
+      "end": 1139.089,
+      "label": "correctly set up the police force that stops the immune system",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.089,
+      "end": 1140.639,
+      "label": "from doing anything stupid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1145.649,
+      "end": 1147.059,
+      "label": "A bit more?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.059,
+      "end": 1149.359,
+      "label": "Yeah. Oh, yeah, a bit more than that. Tip it in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1149.359,
+      "end": 1151.189,
+      "label": "The Old Friends mechanism",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.189,
+      "end": 1153.619,
+      "label": "may explain not only the increase in allergies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1153.619,
+      "end": 1156.579,
+      "label": "but other chronic inflammatory disorders as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.579,
+      "end": 1160.189,
+      "label": "Did it just in time. You did, didn't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1160.189,
+      "end": 1161.969,
+      "label": "And as our families continue to have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1161.969,
+      "end": 1163.889,
+      "label": "every aspect of their lives monitored,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1163.889,
+      "end": 1167.549,
+      "label": "we want to see if there's evidence for it in the real world too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1172.889,
+      "end": 1176.449,
+      "label": "It's only in recent years that scientists have come to understand",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1176.449,
+      "end": 1180.579,
+      "label": "the extent to which bacteria are a vital component of the human body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1184.329,
+      "end": 1187.139,
+      "label": "One of the leaders in the field is gastroenterologist,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.139,
+      "end": 1188.919,
+      "label": "Professor Fergus Shanahan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.159,
+      "end": 1197.499,
+      "label": "We call them microbes because they're tiny,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1197.499,
+      "end": 1200.779,
+      "label": "we can't see them, but they're there all right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.779,
+      "end": 1204.299,
+      "label": "Most of the bacteria are on the skin, in the mouths,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1204.299,
+      "end": 1207.299,
+      "label": "in body cavities, but the vast majority are present",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1207.299,
+      "end": 1210.299,
+      "label": "in the large intestine, otherwise known as the colon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.219,
+      "end": 1215.029,
+      "label": "The degree to which we're covered in our bacterial associates",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1215.029,
+      "end": 1216.159,
+      "label": "is staggering.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1218.499,
+      "end": 1223.659,
+      "label": "People use loose numbers to describe the vast numbers of organisms,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1223.659,
+      "end": 1227.459,
+      "label": "but it's something in the range of tenfold the number of human cells.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1227.459,
+      "end": 1231.539,
+      "label": "This is equivalent to hundreds and hundreds of billions of bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1231.539,
+      "end": 1232.989,
+      "label": "in and on the human body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1237.439,
+      "end": 1239.129,
+      "label": "Bacteria are so numerous,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.129,
+      "end": 1241.939,
+      "label": "they make up the bulk of living matter on Earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.969,
+      "end": 1245.879,
+      "label": "But they're not merely bystanders.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.739,
+      "end": 1251.969,
+      "label": "We think of bacteria generally as being something harmful,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.969,
+      "end": 1255.019,
+      "label": "something that could cause disease, something that could spoil food,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1255.019,
+      "end": 1256.329,
+      "label": "but the truth is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1256.329,
+      "end": 1258.869,
+      "label": "bacteria are actually predominantly beneficial to us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1259.899,
+      "end": 1263.509,
+      "label": "They produce vital nutrients, they help us digest food",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1263.509,
+      "end": 1268.479,
+      "label": "and they provide protection for us against infectious organisms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1268.479,
+      "end": 1270.769,
+      "label": "They're an active participant in human life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1274.339,
+      "end": 1277.899,
+      "label": "It doesn't work very well, but it's the best they've got at the moment",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.899,
+      "end": 1280.429,
+      "label": "cos we just don't... I know, that's the problem... Yeah...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1280.429,
+      "end": 1283.099,
+      "label": "Bacteria are now known to do so much in the human body",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1283.099,
+      "end": 1286.766,
+      "label": "that they're often referred to as the \"forgotten organ\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1288.076,
+      "end": 1291.076,
+      "label": "And for our families, their bacteria are no different.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1292.626,
+      "end": 1295.436,
+      "label": "Dr Lindsay Hall has brought them together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1295.436,
+      "end": 1298.626,
+      "label": "because the results from their bacterial swabs are back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1298.626,
+      "end": 1301.486,
+      "label": "Though, unfortunately, Morgan wasn't well enough to join.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1301.486,
+      "end": 1303.546,
+      "label": "The last couple of years we've designed...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1303.546,
+      "end": 1306.306,
+      "label": "Interestingly, the first and most obvious thing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1306.306,
+      "end": 1307.906,
+      "label": "that Lindsay's discovered",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1307.906,
+      "end": 1311.696,
+      "label": "is with regards to the diversity of their samples.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1311.696,
+      "end": 1314.416,
+      "label": "So what does diversity mean in terms of bacteria?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1314.416,
+      "end": 1317.096,
+      "label": "Well, if you look at this picture here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1317.096,
+      "end": 1319.206,
+      "label": "this is a picture of our intestine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1319.206,
+      "end": 1322.856,
+      "label": "and these are all the different types of bacteria that call it home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1322.856,
+      "end": 1326.416,
+      "label": "So, it's an unbelievably complex ecosystem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1326.416,
+      "end": 1329.606,
+      "label": "So, if we think about ecosystems, we think about the oceans,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1329.606,
+      "end": 1331.816,
+      "label": "maybe, you know, the rainforests, things like that,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1331.816,
+      "end": 1334.906,
+      "label": "but actually, the most densely kind of colonised ecosystem",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.906,
+      "end": 1338.426,
+      "label": "and the most diverse in the world is our gut.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1341.986,
+      "end": 1345.406,
+      "label": "The problem is, like the rest of us in the Western world,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1345.406,
+      "end": 1349.016,
+      "label": "both our families had a relatively low diversity of bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1349.016,
+      "end": 1350.846,
+      "label": "in their guts...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1352.436,
+      "end": 1354.786,
+      "label": "..especially when compared to a tribe of people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1354.786,
+      "end": 1357.876,
+      "label": "who live as close to the lifestyles of our ancient ancestors",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1357.876,
+      "end": 1359.656,
+      "label": "as it's possible to get.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1362.606,
+      "end": 1364.906,
+      "label": "These are the Hadza.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1366.216,
+      "end": 1368.466,
+      "label": "In the Rift Valley of northern Tanzania,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1368.466,
+      "end": 1371.466,
+      "label": "they hunt game, gather honey",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1371.466,
+      "end": 1375.216,
+      "label": "and forage for berries, fruits and plants to survive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.346,
+      "end": 1378.266,
+      "label": "Yeah, so I don't know if, Paul and Danny,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.266,
+      "end": 1380.236,
+      "label": "this is how you go out to go and get your lunch?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.236,
+      "end": 1382.256,
+      "label": "SHE LAUGHS It's close.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1382.256,
+      "end": 1385.016,
+      "label": "It's just got... It's just got a Pret round the corner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1385.016,
+      "end": 1386.566,
+      "label": "DR HALL LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.566,
+      "end": 1389.186,
+      "label": "But it looks like tribes like the Hadza",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.186,
+      "end": 1392.236,
+      "label": "have this high diversity of their good bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.236,
+      "end": 1395.236,
+      "label": "and they don't have many allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1396.456,
+      "end": 1398.196,
+      "label": "In one hunter-gatherer tribe,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1398.196,
+      "end": 1402.266,
+      "label": "just one in every 1,500 people had an allergy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1402.266,
+      "end": 1405.596,
+      "label": "compared to one in three in the UK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.126,
+      "end": 1411.316,
+      "label": "And it seems the diversity of microbes in the gut",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1411.316,
+      "end": 1413.516,
+      "label": "is key when it comes to allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.626,
+      "end": 1421.626,
+      "label": "It was interesting for me looking at your samples,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.626,
+      "end": 1429.416,
+      "label": "that Joe and Morgan had lower total bacterial diversity than...you guys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1430.816,
+      "end": 1433.636,
+      "label": "And there's lots of studies out there that show that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.636,
+      "end": 1436.916,
+      "label": "individuals that have got allergies, they have a lower diversity",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.916,
+      "end": 1439.496,
+      "label": "in comparison to healthy... healthy people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1439.496,
+      "end": 1441.136,
+      "label": "So individuals that have got...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.136,
+      "end": 1443.946,
+      "label": "Not only do people in the West have lower bacterial diversity,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1443.946,
+      "end": 1446.806,
+      "label": "but those with allergies have even less.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1446.806,
+      "end": 1448.166,
+      "label": "..Allergies, and so...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1448.166,
+      "end": 1452.566,
+      "label": "And incredibly, brand-new research is proving how this lack of bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1452.566,
+      "end": 1454.866,
+      "label": "may be making us more allergic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.976,
+      "end": 1472.356,
+      "label": "This is Associate Professor Ben Marsland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1474.416,
+      "end": 1478.116,
+      "label": "He's undertaken a unique experiment here in the Swiss Alps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1479.336,
+      "end": 1480.506,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1483.646,
+      "end": 1486.976,
+      "label": "This is the Ecole Polytechnique Federale de Lausanne.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1496.866,
+      "end": 1500.006,
+      "label": "And the creatures that call this place home,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1500.006,
+      "end": 1503.616,
+      "label": "show what happens when you grow up without any bacteria at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1507.836,
+      "end": 1510.516,
+      "label": "MICE SQUEAK",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1510.516,
+      "end": 1512.716,
+      "label": "These are germ-free mice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.666,
+      "end": 1519.466,
+      "label": "Well, a germ-free mouse has no bacteria, no viruses,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1519.466,
+      "end": 1523.446,
+      "label": "no fungi at all, so it's absolutely pure and clean.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1523.446,
+      "end": 1524.946,
+      "label": "For all intents and purposes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1524.946,
+      "end": 1527.526,
+      "label": "a germ-free mouse like this looks like a normal mouse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1527.526,
+      "end": 1531.096,
+      "label": "It breathes normally, it grows normally, it looks normal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.096,
+      "end": 1535.546,
+      "label": "The only difference is there are no microbes there at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.986,
+      "end": 1545.816,
+      "label": "The mice may look quite normal, but keeping them free of any bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1545.816,
+      "end": 1550.876,
+      "label": "has astonishing consequences when they're exposed to common allergens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.076,
+      "end": 1555.706,
+      "label": "So we took house dust mite allergens,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.706,
+      "end": 1559.026,
+      "label": "which is one of the most common types of allergens found in the household,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1559.026,
+      "end": 1561.796,
+      "label": "and we put them down the nose of the mice",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1561.796,
+      "end": 1564.096,
+      "label": "to see what type of response they would have.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1564.096,
+      "end": 1567.566,
+      "label": "And we compared that between a germ-free mouse and a normal mouse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.546,
+      "end": 1574.966,
+      "label": "The difference between the two types of mice is profound.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.126,
+      "end": 1583.786,
+      "label": "Some of the ways that we can measure an allergic response is by looking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1583.786,
+      "end": 1585.516,
+      "label": "at the lung tissue itself,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1585.516,
+      "end": 1588.706,
+      "label": "and in this picture we've got airways in a normal mouse",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1588.706,
+      "end": 1593.536,
+      "label": "where the main air is being inhaled and alveoli around it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1593.536,
+      "end": 1595.646,
+      "label": "So this is quite a healthy lung.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.576,
+      "end": 1598.266,
+      "label": "Now, if we look at a germ-free mouse,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1598.266,
+      "end": 1600.616,
+      "label": "you can see that the picture has changed dramatically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.616,
+      "end": 1603.146,
+      "label": "The purple staining, which is the mucus production,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1603.146,
+      "end": 1606.046,
+      "label": "and so we know that in that setting in the absence of these microbes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1606.046,
+      "end": 1608.486,
+      "label": "there's much more mucus production in the airway,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1608.486,
+      "end": 1610.406,
+      "label": "so it's much more difficult to breathe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.406,
+      "end": 1613.876,
+      "label": "Also around these airways, we're finding inflammatory cells",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.876,
+      "end": 1616.506,
+      "label": "and these are some of the most dangerous cells",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.506,
+      "end": 1619.546,
+      "label": "involved in an allergic asthma response.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1619.546,
+      "end": 1621.946,
+      "label": "So with that very first simple experiment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1621.946,
+      "end": 1625.696,
+      "label": "what we've found was that in the absence of any microbes at all,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1625.696,
+      "end": 1627.986,
+      "label": "the mice were more prone to allergy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1637.126,
+      "end": 1639.706,
+      "label": "Normally, exposure to harmless bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1639.706,
+      "end": 1641.916,
+      "label": "helps to dampen down the immune system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.286,
+      "end": 1650.536,
+      "label": "So, as we get exposed to microbes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1650.536,
+      "end": 1653.726,
+      "label": "this teaches the immune system to develop appropriately,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1653.726,
+      "end": 1656.536,
+      "label": "so that it knows how to respond against pathogens",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1656.536,
+      "end": 1658.556,
+      "label": "when they are encountered.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1662.536,
+      "end": 1666.336,
+      "label": "And importantly, not respond to harmless things in the environment",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1666.336,
+      "end": 1668.636,
+      "label": "like pollen or peanuts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1670.416,
+      "end": 1672.706,
+      "label": "And if you don't have that education,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1672.706,
+      "end": 1675.246,
+      "label": "or the education is not complete,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1675.246,
+      "end": 1680.066,
+      "label": "perhaps that's why there's more of a chance to develop allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1684.386,
+      "end": 1687.616,
+      "label": "Without everyday exposure to bacteria,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1687.616,
+      "end": 1690.106,
+      "label": "our immune systems can overreact.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1693.996,
+      "end": 1697.466,
+      "label": "And it seems that perhaps the most important window of opportunity",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1697.466,
+      "end": 1700.696,
+      "label": "for this education, is right at the beginning of life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1704.866,
+      "end": 1709.186,
+      "label": "It's well-documented that people who grow up on traditional farms",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1709.186,
+      "end": 1711.056,
+      "label": "are often protected from allergies...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1711.056,
+      "end": 1712.556,
+      "label": "SHEEP BLEAT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1712.556,
+      "end": 1715.136,
+      "label": "..perhaps because of the huge variety of bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1715.136,
+      "end": 1716.726,
+      "label": "surrounding them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1717.996,
+      "end": 1718.036,
+      "label": "But for farmers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1718.036,
+      "end": 1720.906,
+      "label": "and in fact all of us,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1720.906,
+      "end": 1722.306,
+      "label": "it's the first year of life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1722.306,
+      "end": 1725.496,
+      "label": "that is the most critical for microbial health.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1727.416,
+      "end": 1729.626,
+      "label": "So, she's getting down now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1729.626,
+      "end": 1731.916,
+      "label": "It starts at the moment of birth itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1733.466,
+      "end": 1736.236,
+      "label": "These sheep have carried their lambs for five months,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1736.236,
+      "end": 1740.356,
+      "label": "but like humans, life in the womb is very different to the outside world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1740.356,
+      "end": 1742.516,
+      "label": "You can see she's sort of straining a bit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1743.776,
+      "end": 1745.986,
+      "label": "Whilst in the womb, babies are thought to be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1745.986,
+      "end": 1750.346,
+      "label": "almost completely sterile, but that all changes during birth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1751.516,
+      "end": 1753.626,
+      "label": "SHEEP BLEATS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1754.606,
+      "end": 1756.666,
+      "label": "It's all right, darling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1757.746,
+      "end": 1758.876,
+      "label": "You ready?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1761.166,
+      "end": 1766.846,
+      "label": "In humans, the microbiota of the vagina changes before birth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1766.846,
+      "end": 1769.326,
+      "label": "It's coming the right way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1772.706,
+      "end": 1776.456,
+      "label": "A group of bacteria called lactobacillus starts to dominate,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1776.456,
+      "end": 1779.876,
+      "label": "bacteria that have been shown to protect against allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1782.446,
+      "end": 1786.206,
+      "label": "So, as with a new-born lamb, when the baby travels down through",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1786.206,
+      "end": 1790.936,
+      "label": "the birth canal, it gets covered in these bacteria from head to toe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1794.456,
+      "end": 1797.926,
+      "label": "In effect, our first allergy-protecting microbiome",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1797.926,
+      "end": 1799.376,
+      "label": "is born when we are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1807.066,
+      "end": 1810.346,
+      "label": "But 25% of babies in the UK",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1810.346,
+      "end": 1813.116,
+      "label": "are now born by Caesarean section every year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1814.616,
+      "end": 1817.986,
+      "label": "They're more typically colonised by bacteria found on the skin",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1817.986,
+      "end": 1820.526,
+      "label": "and hospital surfaces than the vagina.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1820.526,
+      "end": 1825.586,
+      "label": "This may explain why a study of 1.7 million Norwegian children",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1825.586,
+      "end": 1829.896,
+      "label": "found that those born by Caesarean were 52% more likely to become",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1829.896,
+      "end": 1832.666,
+      "label": "asthmatic than those delivered vaginally.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1834.586,
+      "end": 1839.276,
+      "label": "And it's now understood that breast milk contains up to 700 species",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1839.276,
+      "end": 1843.916,
+      "label": "of bacteria, possibly explaining why exclusively breast-fed babies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1843.916,
+      "end": 1846.726,
+      "label": "are less likely to be allergic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1846.726,
+      "end": 1849.166,
+      "label": "Is that funny? Whee!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1849.166,
+      "end": 1853.526,
+      "label": "But perhaps the greatest threat to children's microbes comes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1853.526,
+      "end": 1856.436,
+      "label": "when the few bacteria they do have come under attack.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1861.126,
+      "end": 1866.376,
+      "label": "As with any ecosystem, diversity is the key to a healthy gut flora.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1868.436,
+      "end": 1871.526,
+      "label": "Yet one of the greatest advances in modern medicine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1871.526,
+      "end": 1873.306,
+      "label": "is destroying that diversity...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1876.266,
+      "end": 1879.406,
+      "label": "..often with devastating consequences.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1893.846,
+      "end": 1895.626,
+      "label": "Well, antibiotics are designed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1895.626,
+      "end": 1898.676,
+      "label": "to target infectious or harmful bacteria,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1898.676,
+      "end": 1902.136,
+      "label": "which we've grown here on this laboratory Petri dish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1902.136,
+      "end": 1905.326,
+      "label": "We put this particular antibiotic into the centre,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1905.326,
+      "end": 1908.896,
+      "label": "and you see a zone of clearance of the pathogen,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1908.896,
+      "end": 1911.466,
+      "label": "the infectious agent, and that's good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1911.466,
+      "end": 1914.426,
+      "label": "That's a major advance that helps an awful lot of patients.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1916.246,
+      "end": 1919.486,
+      "label": "The problem with this is the antibiotic is damaging",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1919.486,
+      "end": 1921.076,
+      "label": "the surrounding ecosystem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1921.076,
+      "end": 1924.596,
+      "label": "It's killing the beneficial harmless bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1924.596,
+      "end": 1926.516,
+      "label": "that we all have in our body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1930.216,
+      "end": 1933.826,
+      "label": "The diversity of our microbes is decimated following a course",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1933.826,
+      "end": 1937.956,
+      "label": "of antibiotics, not only leaving us vulnerable to attack",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1937.956,
+      "end": 1940.256,
+      "label": "by other infections,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1940.256,
+      "end": 1943.346,
+      "label": "but threatening our long-term microbial health too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1947.516,
+      "end": 1950.566,
+      "label": "The microbiome is required to educate",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1950.566,
+      "end": 1952.536,
+      "label": "and help the immune system mature,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1952.536,
+      "end": 1956.706,
+      "label": "so anything that threatens the microbiome tends to create a risk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1956.706,
+      "end": 1961.396,
+      "label": "of some sort of abnormality of the immune system, and it has been shown",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1961.396,
+      "end": 1966.456,
+      "label": "several times now that the greater the number of antibiotic courses",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1966.456,
+      "end": 1969.406,
+      "label": "that one has, and particularly the earlier in life,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.406,
+      "end": 1969.446,
+      "label": "particularly in infancy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.446,
+      "end": 1972.266,
+      "label": "the first year of life,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1972.266,
+      "end": 1974.096,
+      "label": "the greater then the risk of allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1976.586,
+      "end": 1980.286,
+      "label": "One study found that giving babies under the age of one antibiotics",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1980.286,
+      "end": 1984.226,
+      "label": "increases their risk of developing eczema by 40%...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1985.166,
+      "end": 1989.666,
+      "label": "..with every extra course increasing that risk by a further 7%.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1990.886,
+      "end": 1993.976,
+      "label": "Are you watching me, Jenson?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1993.976,
+      "end": 1998.056,
+      "label": "Of course, we mustn't abandon antibiotics all together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1998.056,
+      "end": 2000.866,
+      "label": "but if we are to preserve our microbial diversity,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2000.866,
+      "end": 2002.276,
+      "label": "doctors must be mindful",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2002.276,
+      "end": 2005.456,
+      "label": "not to prescribe unnecessary courses of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2010.246,
+      "end": 2013.946,
+      "label": "# Gently down the stream... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2013.946,
+      "end": 2016.476,
+      "label": "All this research suggests that modern living",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2016.476,
+      "end": 2019.566,
+      "label": "is denying children today the bacteria their immune systems require.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2021.676,
+      "end": 2025.806,
+      "label": "This problem is particularly acute in those children with allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2025.806,
+      "end": 2030.026,
+      "label": "Lindsay has discovered the most allergic children in our families,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2030.026,
+      "end": 2034.106,
+      "label": "Joe and Morgan, are missing some vital microbes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2034.106,
+      "end": 2038.136,
+      "label": "One of the bacteria that actually was similar for Joe and Morgan,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2038.136,
+      "end": 2042.776,
+      "label": "in terms of it had far lower levels than what everybody else had within",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2042.776,
+      "end": 2047.886,
+      "label": "the families, was this bacterium here, which is acinetobacter,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2047.886,
+      "end": 2051.866,
+      "label": "and there's some really interesting, very new studies that have suggested",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2051.866,
+      "end": 2055.336,
+      "label": "that individuals that have got asthma or eczema have low levels of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2055.336,
+      "end": 2059.276,
+      "label": "this bacteria and that maybe relates to why they've got allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2059.276,
+      "end": 2061.906,
+      "label": "So these are one of the types of bacteria that's able",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2061.906,
+      "end": 2063.356,
+      "label": "to educate our immune system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2065.086,
+      "end": 2068.376,
+      "label": "But acinetobacter isn't the only type of bacteria that helps",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2068.376,
+      "end": 2069.876,
+      "label": "to educate our immune systems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2070.946,
+      "end": 2073.626,
+      "label": "The furry one that Freya is holding is bifidobacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2073.626,
+      "end": 2075.266,
+      "label": "You've probably heard of that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2075.266,
+      "end": 2077.986,
+      "label": "because it's in a lot of probiotic kind of drinks and yoghurts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2077.986,
+      "end": 2080.836,
+      "label": "Look, it even looks friendly as well. That's excellent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2080.836,
+      "end": 2083.326,
+      "label": "Thanks, Freya. Hold it up for everyone to see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2083.326,
+      "end": 2084.406,
+      "label": "Brilliant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2084.406,
+      "end": 2086.236,
+      "label": "It's quite interesting",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2086.236,
+      "end": 2089.416,
+      "label": "because we looked at bifidobacteria levels in Morgan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2091.056,
+      "end": 2095.936,
+      "label": "He's not got any, and Joe did have some bifidobacteria,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2095.936,
+      "end": 2099.876,
+      "label": "but at far lower levels in comparison to what you guys have got.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2099.876,
+      "end": 2104.046,
+      "label": "One study found that five-year-olds with eczema had 28% fewer",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2104.046,
+      "end": 2107.796,
+      "label": "bifidobacteria as babies, compared to healthy children.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2107.796,
+      "end": 2111.736,
+      "label": "It's possible that an early life experience may have reduced",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2111.736,
+      "end": 2115.576,
+      "label": "these allergy-protecting bacteria in Joe and Morgan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2116.656,
+      "end": 2119.326,
+      "label": "Can you think of any kind of early-life events",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2119.326,
+      "end": 2121.436,
+      "label": "that maybe happened to Morgan?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2121.436,
+      "end": 2124.246,
+      "label": "Well, Morgan's been on antibiotics from a very young age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2124.246,
+      "end": 2126.926,
+      "label": "I know at about ten months, he had tonsillitis",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2126.926,
+      "end": 2128.986,
+      "label": "and they gave him antibiotics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2128.986,
+      "end": 2131.426,
+      "label": "Now, antibiotics are absolutely amazing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2131.426,
+      "end": 2134.606,
+      "label": "and we need to take them to combat infections, we need that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2134.606,
+      "end": 2137.186,
+      "label": "But the problem is that they cause collateral damage,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2137.186,
+      "end": 2139.676,
+      "label": "so they come in and get rid of the bad guys, but again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2139.676,
+      "end": 2142.816,
+      "label": "we're losing the good guys that are going to programme our immune system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2142.816,
+      "end": 2148.576,
+      "label": "And interestingly, Joe's birth may well have impacted his bacteria too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2148.576,
+      "end": 2152.186,
+      "label": "I kind of work it back to when he was born.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2152.186,
+      "end": 2154.066,
+      "label": "His birth was really traumatic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2154.066,
+      "end": 2157.726,
+      "label": "He was starved of oxygen, he had the cord round his neck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2157.726,
+      "end": 2160.346,
+      "label": "He was sent off and it took quite a few days for him to become",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2160.346,
+      "end": 2163.256,
+      "label": "you know, become quite a normal child, as I see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2164.566,
+      "end": 2165.786,
+      "label": "Babies like Joe",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2165.786,
+      "end": 2168.456,
+      "label": "who spend their first hours of life in intensive care",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2168.456,
+      "end": 2171.176,
+      "label": "can miss out on their first flush",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2171.176,
+      "end": 2173.846,
+      "label": "of good bacteria from their mothers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2173.846,
+      "end": 2177.736,
+      "label": "And it can expose them to some less friendly microbes too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2179.896,
+      "end": 2182.516,
+      "label": "Like enterobacteriaceae.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2182.516,
+      "end": 2186.176,
+      "label": "Interestingly, if you swab intensive care units in hospitals,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2186.176,
+      "end": 2188.196,
+      "label": "this is what you find on the surfaces.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2189.556,
+      "end": 2194.566,
+      "label": "And individuals that have allergies have higher levels of this bacteria,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2194.566,
+      "end": 2196.396,
+      "label": "so that fits quite well with...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2196.396,
+      "end": 2200.096,
+      "label": "Joe's got quite high levels of this, and if that's how Joe was born,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2200.096,
+      "end": 2203.336,
+      "label": "then obviously this bacteria would maybe have colonised his gut.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2208.676,
+      "end": 2211.916,
+      "label": "Our families' results are compelling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2211.916,
+      "end": 2214.676,
+      "label": "Clearly, there is something going on that's different to us,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2214.676,
+      "end": 2214.716,
+      "label": "but we've never really understood",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2214.716,
+      "end": 2217.676,
+      "label": "how things are different",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2217.676,
+      "end": 2221.286,
+      "label": "internally for him, and understanding that, you know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2221.286,
+      "end": 2224.426,
+      "label": "there's certain bacteria that both myself, Caroline and Freya have,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2224.426,
+      "end": 2228.136,
+      "label": "that Joe's lacking, it really brings it to light.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2228.136,
+      "end": 2230.992,
+      "label": "Those 24 hours are vital in the first stages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2230.992,
+      "end": 2232.592,
+      "label": "and you're not made aware of that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2232.592,
+      "end": 2235.632,
+      "label": "You don't think about that, you know, and the first time you start",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2235.632,
+      "end": 2237.842,
+      "label": "breast-feeding and then you stop breast-feeding",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2237.842,
+      "end": 2240.562,
+      "label": "and you put them onto formula, you don't think about any of this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2240.562,
+      "end": 2242.572,
+      "label": "You just think it's the natural thing to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2245.762,
+      "end": 2248.622,
+      "label": "I think the biggest surprise was the bifidobacteria,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2248.622,
+      "end": 2250.212,
+      "label": "where Morgan, you know...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2250.212,
+      "end": 2253.262,
+      "label": "The average person has 40 million or so in their intestines",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2253.262,
+      "end": 2254.572,
+      "label": "and Morgan's got none.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2256.352,
+      "end": 2261.002,
+      "label": "'That shows that it could be a huge part of why he suffers so badly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2261.002,
+      "end": 2262.682,
+      "label": "'with the eczema and his allergies.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2264.322,
+      "end": 2267.282,
+      "label": "Luckily, there's just enough jam left, isn't there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2267.282,
+      "end": 2272.152,
+      "label": "With researchers from around the world studying the bacteria we rely on...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2272.152,
+      "end": 2274.072,
+      "label": "Ta-dah! Your flapjacks!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2274.072,
+      "end": 2276.182,
+      "label": "..we now have a better picture than ever before",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2276.182,
+      "end": 2280.262,
+      "label": "of how the modern world is impacting our old microbial friends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2295.452,
+      "end": 2298.782,
+      "label": "But interestingly, our lifestyles seem to be impacting",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2298.782,
+      "end": 2300.982,
+      "label": "some of our old microbial enemies too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2305.482,
+      "end": 2308.392,
+      "label": "Enemies that we've lived with for thousands of years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2315.052,
+      "end": 2317.622,
+      "label": "Humans in Palaeolithic times",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2317.622,
+      "end": 2320.912,
+      "label": "used to live in very small hunter-gatherer groups,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2320.912,
+      "end": 2323.952,
+      "label": "sometimes probably only 20 to 30 people, and so only",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2323.952,
+      "end": 2327.562,
+      "label": "certain types of infection could persist within such groups.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2329.252,
+      "end": 2331.832,
+      "label": "Graham Rook calls them the old infections",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2331.832,
+      "end": 2335.632,
+      "label": "and it's possible to get a glimpse of some of them here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2335.632,
+      "end": 2338.392,
+      "label": "at the Wellcome Collection in London.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2341.772,
+      "end": 2345.702,
+      "label": "Home to a project called London's Pulse...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2345.702,
+      "end": 2351.942,
+      "label": "a collection of 120 years of medical records from 1848 until 1972,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2351.942,
+      "end": 2356.162,
+      "label": "recording births, deaths and diseases across the capital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2357.612,
+      "end": 2362.442,
+      "label": "This one in front of me is from the Metropolitan Borough of Finsbury,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2362.442,
+      "end": 2365.352,
+      "label": "annual report for the year 1927.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2366.612,
+      "end": 2368.352,
+      "label": "And it says here, \"worms\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2369.752,
+      "end": 2373.742,
+      "label": "Here's another one, 1918, East Ham.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2373.742,
+      "end": 2375.242,
+      "label": "This one, \"tapeworm\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2375.242,
+      "end": 2376.272,
+      "label": "\"Physis...\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2376.272,
+      "end": 2377.582,
+      "label": "\"Verminus heads\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2377.582,
+      "end": 2380.112,
+      "label": "\"TB in Stepney\", and so it goes on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2380.112,
+      "end": 2383.632,
+      "label": "Down here we have \"threadworms\" and \"roundworms.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2383.632,
+      "end": 2386.542,
+      "label": "Now, roundworms, we just don't see those nowadays.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2387.852,
+      "end": 2391.552,
+      "label": "OK, this is the year I was born, so this is exciting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2391.552,
+      "end": 2393.992,
+      "label": "\"Tapeworm and TB\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2393.992,
+      "end": 2396.852,
+      "label": "As far as I know, I was never exposed to tapeworm ova,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2396.852,
+      "end": 2398.912,
+      "label": "but I could have been in 1946.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2398.912,
+      "end": 2400.792,
+      "label": "That's fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2403.742,
+      "end": 2403.782,
+      "label": "Old infections like parasitic worms",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2403.782,
+      "end": 2408.192,
+      "label": "and tuberculosis had to behave",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2408.192,
+      "end": 2411.332,
+      "label": "in a very specific way to survive in their hosts,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2411.332,
+      "end": 2417.192,
+      "label": "be they early 20th-century Londoners or our more ancient ancestors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2417.192,
+      "end": 2419.912,
+      "label": "One, they had to not kill the individual,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2419.912,
+      "end": 2423.482,
+      "label": "because obviously otherwise you just wipe out the hunter-gatherer group",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2423.482,
+      "end": 2426.192,
+      "label": "and that's the end of the career of that infection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2426.192,
+      "end": 2431.162,
+      "label": "And secondly, they had to be tolerated by the individual",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2431.162,
+      "end": 2434.162,
+      "label": "and the individual mustn't be able to eliminate them completely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2436.092,
+      "end": 2438.242,
+      "label": "The ability of these worms and infections",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2438.242,
+      "end": 2439.882,
+      "label": "to persist in their hosts was key.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2442.792,
+      "end": 2446.682,
+      "label": "They evolved ways of quietening down the immune system,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2446.682,
+      "end": 2448.882,
+      "label": "so that there wasn't massive inflammation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2448.882,
+      "end": 2452.772,
+      "label": "causing permanent damage, and so our immune system sort of evolved to be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2452.772,
+      "end": 2456.202,
+      "label": "rather dependent upon the presence of these organisms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2464.402,
+      "end": 2467.312,
+      "label": "So our immune system became less sensitive",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2467.312,
+      "end": 2470.122,
+      "label": "and ignored the old infections.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2472.462,
+      "end": 2478.562,
+      "label": "But as a consequence, it ignored allergens in the environment too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2478.602,
+      "end": 2482.212,
+      "label": "In effect, old infections made us less allergic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2494.172,
+      "end": 2496.282,
+      "label": "This doesn't happen any more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2496.282,
+      "end": 2499.752,
+      "label": "Modern health care has wiped out the old infections.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2501.672,
+      "end": 2505.892,
+      "label": "But living in groups of millions of people has allowed a new breed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2505.892,
+      "end": 2509.122,
+      "label": "of crowd infections, like measles, to take their place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2514.282,
+      "end": 2515.732,
+      "label": "So the crowd infections,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2515.732,
+      "end": 2519.112,
+      "label": "because they either killed you or you became immune to them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2519.112,
+      "end": 2523.142,
+      "label": "didn't evolve this ability to down-regulate the immune system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2523.142,
+      "end": 2526.702,
+      "label": "So it's a completely different host-parasite relationship,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2526.702,
+      "end": 2529.562,
+      "label": "and of course what's happened nowadays is that modern medicine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2529.562,
+      "end": 2532.422,
+      "label": "is starting to eliminate the old infections.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2534.202,
+      "end": 2537.812,
+      "label": "We clearly don't want the persistent old infections like worms",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2537.812,
+      "end": 2539.222,
+      "label": "and TB in our lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2542.122,
+      "end": 2544.562,
+      "label": "So what can we do to combat allergies?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2546.202,
+      "end": 2550.142,
+      "label": "Can we reverse the damage done by the modern world to our old friends?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2556.892,
+      "end": 2559.892,
+      "label": "Fergus Shanahan believes it is possible to improve",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2559.892,
+      "end": 2561.722,
+      "label": "the health of our bacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2561.762,
+      "end": 2564.352,
+      "label": "Two bananas, two onions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2567.302,
+      "end": 2568.942,
+      "label": "Yeah, that's good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2571.422,
+      "end": 2575.642,
+      "label": "And perhaps the easiest way to do this is to reconsider what we eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2578.922,
+      "end": 2583.052,
+      "label": "Well, probiotics are generally commercially available",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2583.052,
+      "end": 2584.922,
+      "label": "bacteria in the form of a food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2584.922,
+      "end": 2587.742,
+      "label": "People have been consuming products similar to this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2587.742,
+      "end": 2590.082,
+      "label": "for centuries, in the form of yoghurts and cheeses",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2590.082,
+      "end": 2592.752,
+      "label": "and other fermented food products, so it's not novel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2592.752,
+      "end": 2596.132,
+      "label": "These kinds of products can confer some health benefit,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2596.132,
+      "end": 2599.362,
+      "label": "but it's important not to assume that they'll also treat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2599.362,
+      "end": 2602.932,
+      "label": "a variety of non-specific claims that have been made for them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2602.932,
+      "end": 2605.502,
+      "label": "There is some science behind these, however.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2605.502,
+      "end": 2607.292,
+      "label": "They're not completely snake oil,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2607.292,
+      "end": 2609.862,
+      "label": "but one has to be judicious in the selection of these.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2611.462,
+      "end": 2614.932,
+      "label": "The probiotics industry is now huge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2614.932,
+      "end": 2617.132,
+      "label": "Fergus is a scientific adviser for it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2617.132,
+      "end": 2619.152,
+      "label": "and his group at University College Cork",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2619.152,
+      "end": 2622.942,
+      "label": "have even patented their own strain of probiotic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2624.912,
+      "end": 2628.852,
+      "label": "But probiotics aren't the only tool out there to change gut bacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2630.162,
+      "end": 2633.442,
+      "label": "Another way of achieving the same thing is to take something",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2633.442,
+      "end": 2636.072,
+      "label": "in the food that can stimulate the natural growth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2636.072,
+      "end": 2639.072,
+      "label": "of the naturally occurring bacteria, and that would be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2639.072,
+      "end": 2643.102,
+      "label": "in the form of a diverse array of fruit and vegetables, for example.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2643.102,
+      "end": 2646.242,
+      "label": "They contain essentially what scientists called prebiotics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2646.242,
+      "end": 2648.872,
+      "label": "These are generally of a carbohydrate nature,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2648.872,
+      "end": 2650.412,
+      "label": "so when we consume these,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2650.412,
+      "end": 2653.412,
+      "label": "we're actually promoting the growth of natural bacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2653.412,
+      "end": 2656.092,
+      "label": "We're also helping ourselves in terms of the absorption",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2656.092,
+      "end": 2657.492,
+      "label": "of essential nutrients.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2657.492,
+      "end": 2661.382,
+      "label": "Changing our diet with pre- and probiotics only works",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2661.382,
+      "end": 2666.022,
+      "label": "as long as you keep it up, and even then, it's still not a wonder cure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2666.022,
+      "end": 2670.102,
+      "label": "Well, there is controversy about prebiotics and probiotics,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2670.102,
+      "end": 2673.242,
+      "label": "and much of that controversy arises because of the assumption",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2673.242,
+      "end": 2677.092,
+      "label": "that a single bacterium can do everything for everyone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2677.092,
+      "end": 2678.352,
+      "label": "That's just not the case.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2678.352,
+      "end": 2680.982,
+      "label": "It's the diversity that counts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2680.982,
+      "end": 2684.542,
+      "label": "No one food substance, no one bacterium,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2684.542,
+      "end": 2687.212,
+      "label": "no one chemical in the food is sufficient",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2687.212,
+      "end": 2690.452,
+      "label": "to confer this diversity of the microbiome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2694.012,
+      "end": 2697.062,
+      "label": "One research trial has found that giving probiotics to babies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2697.062,
+      "end": 2701.142,
+      "label": "reduced their chance of developing eczema at two years old.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2702.732,
+      "end": 2705.362,
+      "label": "But others have found they make no difference.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2707.462,
+      "end": 2710.932,
+      "label": "Whether they may help chronic health problems like allergies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2710.932,
+      "end": 2712.202,
+      "label": "remains to be seen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2714.452,
+      "end": 2719.092,
+      "label": "Well, I don't think that prebiotics or probiotics can cure an allergy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2719.092,
+      "end": 2722.332,
+      "label": "I think they can help prevent against infections.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2722.332,
+      "end": 2725.792,
+      "label": "I think the most important point is that the microbiota,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2725.792,
+      "end": 2729.542,
+      "label": "if it's diverse and healthy at an early stage in life when the",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2729.542,
+      "end": 2731.562,
+      "label": "immune system is developing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2731.562,
+      "end": 2734.472,
+      "label": "then you can prevent allergies occurring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2734.472,
+      "end": 2737.472,
+      "label": "I doubt very much if these kinds of products can actually cure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2737.472,
+      "end": 2738.922,
+      "label": "existing allergies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2745.162,
+      "end": 2749.512,
+      "label": "Surprisingly, one hope for helping those with allergies in the future",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2749.512,
+      "end": 2753.732,
+      "label": "may lie in actually replacing your gut bacteria with someone else's.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2755.282,
+      "end": 2758.662,
+      "label": "This is exactly what doctors are doing to treat the aggressive",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2758.662,
+      "end": 2761.472,
+      "label": "gut infection, Clostridium difficile,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2761.472,
+      "end": 2764.522,
+      "label": "and they're doing it with human faeces.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2768.032,
+      "end": 2773.282,
+      "label": "Well, the sample is weighed first, and then gently homogenised.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2775.302,
+      "end": 2779.052,
+      "label": "And this is then...sieved, for a better word...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2779.052,
+      "end": 2781.062,
+      "label": "double-sieved.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2785.852,
+      "end": 2790.169,
+      "label": "The faeces is processed in an anaerobic, or oxygen-free, chamber",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2790.169,
+      "end": 2792.179,
+      "label": "to mimic the inside of the gut.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2793.349,
+      "end": 2797.529,
+      "label": "And after it's sieved, the volume is then topped up to the maximum,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2797.529,
+      "end": 2800.949,
+      "label": "so as to leave no air spaces in the bottle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2803.429,
+      "end": 2807.599,
+      "label": "This healthy donor faeces is then transplanted into the patient,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2807.599,
+      "end": 2813.139,
+      "label": "replenishing their bacteria and curing up to 90% of infections.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2816.559,
+      "end": 2820.119,
+      "label": "It's early days and there's been no research into this technique",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2820.119,
+      "end": 2823.919,
+      "label": "for allergies yet, but it may lead to a treatment in the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2831.319,
+      "end": 2834.889,
+      "label": "In the meantime, if we're to combat the allergy epidemic,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2834.889,
+      "end": 2838.679,
+      "label": "we must reduce our risk of becoming allergic in the first place",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2838.679,
+      "end": 2841.449,
+      "label": "by re-engaging with the bacteria that's around us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2843.279,
+      "end": 2848.759,
+      "label": "But we must do so carefully because not all bacteria are good bacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2854.059,
+      "end": 2856.119,
+      "label": "So germs are everywhere in our home,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2856.119,
+      "end": 2859.079,
+      "label": "but there are places where we're more likely to find them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2861.889,
+      "end": 2865.689,
+      "label": "Professor Sally Bloomfield is trying to educate people how best",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2865.689,
+      "end": 2868.409,
+      "label": "to safely re-engage with the right microbes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2869.719,
+      "end": 2872.299,
+      "label": "So what I'm going to do is to prepare fried chicken",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2872.299,
+      "end": 2873.979,
+      "label": "and a salad to go with it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2876.699,
+      "end": 2881.999,
+      "label": "When you take a chicken, we know that probably up to 60%, 70%",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2881.999,
+      "end": 2886.549,
+      "label": "of the chickens are contaminated with either salmonella or campylobacter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2888.559,
+      "end": 2890.999,
+      "label": "This gel mimics those germs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2890.999,
+      "end": 2893.949,
+      "label": "So there it is, I'm going to chop it up on my chopping board",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2893.949,
+      "end": 2896.529,
+      "label": "into my saucepan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2897.889,
+      "end": 2901.779,
+      "label": "Right, so what I want to do now is I want to prepare the salad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2907.169,
+      "end": 2912.049,
+      "label": "We may not be aware of it, but as we go about our daily lives,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2912.049,
+      "end": 2915.469,
+      "label": "our hands come into contact with all manner of surfaces,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2915.469,
+      "end": 2922.029,
+      "label": "something that becomes evident when Sally turns off the lights.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2927.989,
+      "end": 2930.799,
+      "label": "The gel, which was invisible when we put it on the chicken,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2930.799,
+      "end": 2933.329,
+      "label": "now we can see it glows under ultraviolet light.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2933.329,
+      "end": 2935.629,
+      "label": "We can see exactly where the germs have gone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2935.629,
+      "end": 2938.069,
+      "label": "We have a look at the chopping board,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2938.069,
+      "end": 2941.629,
+      "label": "you can see that even though we tried to clean it by wiping it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2941.629,
+      "end": 2945.049,
+      "label": "with a cloth, there's still lots of germs on the surface",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2945.049,
+      "end": 2946.179,
+      "label": "and on the knife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2946.219,
+      "end": 2949.689,
+      "label": "Both of my hands are heavily contaminated with the germs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2949.689,
+      "end": 2952.549,
+      "label": "I wiped my hands on my pinafore",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2952.549,
+      "end": 2955.599,
+      "label": "and you can see I put it on my face,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2955.599,
+      "end": 2957.469,
+      "label": "so I've even got germs on my face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2957.469,
+      "end": 2960.099,
+      "label": "And of course, the result of all of that is that you can now see",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2960.099,
+      "end": 2963.009,
+      "label": "there's plenty of germs have gone into the salad, and remember,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2963.009,
+      "end": 2964.459,
+      "label": "that's going to be eaten raw.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2973.689,
+      "end": 2977.679,
+      "label": "As Sally's demonstration shows, if we're not careful,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2977.679,
+      "end": 2981.759,
+      "label": "we can very easily re-engage with the wrong type of bacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2984.189,
+      "end": 2987.709,
+      "label": "So good hygiene is about recognising that there are certain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2987.709,
+      "end": 2987.749,
+      "label": "superhighways by which",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2987.749,
+      "end": 2991.179,
+      "label": "germs are spread,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2991.179,
+      "end": 2993.899,
+      "label": "and by which we become exposed to them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2993.899,
+      "end": 2997.649,
+      "label": "and targeting our hygiene at those surfaces at the right time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3000.089,
+      "end": 3003.179,
+      "label": "From thoroughly washing everything after cooking...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3004.629,
+      "end": 3007.449,
+      "label": "Where you can, rinsing germs away with running water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3007.449,
+      "end": 3011.709,
+      "label": "And where you can't, using antibacterial sprays,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3011.709,
+      "end": 3015.179,
+      "label": "to using and binning tissues and washing your hands",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3015.179,
+      "end": 3016.779,
+      "label": "after going to the loo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3016.779,
+      "end": 3018.839,
+      "label": "There we go, let's get that under there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3018.839,
+      "end": 3020.479,
+      "label": "Or before you eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3024.559,
+      "end": 3028.919,
+      "label": "But we needn't apply this level of rigour to every aspect of our lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3030.179,
+      "end": 3031.679,
+      "label": "Look where you're going!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3036.179,
+      "end": 3038.899,
+      "label": "The challenge is to find a healthy balance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3038.899,
+      "end": 3040.169,
+      "label": "Pedal!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3040.169,
+      "end": 3045.039,
+      "label": "One where we nurture our good bacteria whilst protecting ourselves",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3045.039,
+      "end": 3048.229,
+      "label": "from harmful micro-organisms that cause disease.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3048.229,
+      "end": 3049.639,
+      "label": "Cover your brakes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3050.759,
+      "end": 3053.199,
+      "label": "So it's not about whether we're clean.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3053.199,
+      "end": 3056.669,
+      "label": "It's about the fact that we've become afraid of getting dirty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3056.669,
+      "end": 3060.089,
+      "label": "of going out and engaging with our microbial world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3061.399,
+      "end": 3063.609,
+      "label": "Morning! CHILD: Morning!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3064.869,
+      "end": 3065.759,
+      "label": "I'm on TV!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3067.029,
+      "end": 3068.619,
+      "label": "Right, OK, so let's get your bike.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3068.619,
+      "end": 3071.109,
+      "label": "HE RINGS BELL, HE SQUEAKS HORN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3073.219,
+      "end": 3075.649,
+      "label": "Horizon's experiment is coming to an end.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3079.359,
+      "end": 3082.449,
+      "label": "And as our families relive their experience,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3082.449,
+      "end": 3086.009,
+      "label": "Lindsay has one final finding to share with them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3090.979,
+      "end": 3093.089,
+      "label": "One which proves just how disconnected",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3093.089,
+      "end": 3095.249,
+      "label": "from the microbial world we've all become.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3100.829,
+      "end": 3104.769,
+      "label": "We put GPS on all of you, and we followed you for 24 hours",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3104.769,
+      "end": 3108.519,
+      "label": "to see how much time you spent indoors and outdoors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3109.639,
+      "end": 3112.689,
+      "label": "This graph shows the 20 hours and 58 minutes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3112.689,
+      "end": 3116.389,
+      "label": "that Danny spent indoors in one day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3116.389,
+      "end": 3121.739,
+      "label": "We figured out that it was about 85% of your time spent indoors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3121.739,
+      "end": 3125.349,
+      "label": "But that's normal. There was a study done a couple of years ago",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3125.349,
+      "end": 3128.809,
+      "label": "that showed that on average we spent about 90% of our time indoors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3128.809,
+      "end": 3130.879,
+      "label": "which we don't really think about, do we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3130.879,
+      "end": 3133.459,
+      "label": "I pretty much live most of my life indoors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3133.459,
+      "end": 3135.239,
+      "label": "my work dictates that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3135.239,
+      "end": 3137.249,
+      "label": "So that's the hours of commuting,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3137.249,
+      "end": 3139.829,
+      "label": "probably popping out at lunch",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3139.829,
+      "end": 3142.179,
+      "label": "and then back in the office until I leave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3142.179,
+      "end": 3145.129,
+      "label": "Yeah, for your hunter-gathering? Yeah, that's about it, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.239,
+      "end": 3149.769,
+      "label": "But this indoor lifestyle has consequences",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3149.769,
+      "end": 3151.739,
+      "label": "for the diversity of our microbes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3153.889,
+      "end": 3157.499,
+      "label": "The swabs our families did of their TV remotes, kitchen tables",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3157.499,
+      "end": 3160.879,
+      "label": "and floors, shows that these surfaces are covered in skin",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3160.879,
+      "end": 3164.679,
+      "label": "and gut bacteria like staphylococcus and bifidobacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3171.659,
+      "end": 3174.519,
+      "label": "You live inside, you share those bacteria with each other",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3174.519,
+      "end": 3177.239,
+      "label": "and then you share it by kind of, you know, touching something",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3177.239,
+      "end": 3179.869,
+      "label": "and then someone else comes and touches it and picks it up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3179.869,
+      "end": 3182.019,
+      "label": "and just by personal contact and stuff as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3182.019,
+      "end": 3186.149,
+      "label": "And if we're inside, then we're all just sharing what we've got indoors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3186.149,
+      "end": 3187.509,
+      "label": "And if you're outside,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3187.509,
+      "end": 3190.689,
+      "label": "you start to pick up a bit more kind of environmental bacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3192.709,
+      "end": 3195.149,
+      "label": "For personal trainer, Paul...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3195.149,
+      "end": 3197.869,
+      "label": "And jump! Yeah, good boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3197.869,
+      "end": 3200.439,
+      "label": "..spending a lifetime outdoors does seem to have had",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3200.439,
+      "end": 3202.979,
+      "label": "an impact on the diversity of his bacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3204.339,
+      "end": 3205.739,
+      "label": "Look where you're going.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3205.739,
+      "end": 3208.739,
+      "label": "Really interesting, Paul, that you had loads of environmental",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3208.739,
+      "end": 3213.659,
+      "label": "bacteria on your skin, but we also, when we did swabs of inside,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3213.659,
+      "end": 3216.759,
+      "label": "there was loads of environmental bacteria inside your house as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3216.759,
+      "end": 3219.619,
+      "label": "So you're obviously picking it up outside with your work",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3219.619,
+      "end": 3222.009,
+      "label": "and then bringing it in and spreading it around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3224.539,
+      "end": 3227.119,
+      "label": "However, as Morgan's allergies demonstrate,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3227.119,
+      "end": 3231.809,
+      "label": "no one factor is able to answer what's behind the allergy epidemic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3231.809,
+      "end": 3233.779,
+      "label": "Though genes are important,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3233.779,
+      "end": 3236.449,
+      "label": "it's becoming increasingly clear that changes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3236.449,
+      "end": 3239.639,
+      "label": "to our environment may also hold the key to the rise in allergies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3239.639,
+      "end": 3242.679,
+      "label": "and as scientists around the world start to discover",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3242.679,
+      "end": 3244.929,
+      "label": "exactly what these changes are,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3244.929,
+      "end": 3248.729,
+      "label": "it's giving hope for children like Morgan in the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3249.949,
+      "end": 3252.529,
+      "label": "I worry so much about his asthma, running around too much",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3252.529,
+      "end": 3254.399,
+      "label": "and overexerting himself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3254.399,
+      "end": 3257.309,
+      "label": "Definitely taking that away with me, that I need to sort of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3257.309,
+      "end": 3260.679,
+      "label": "encourage him to be outside a hell of a lot more than what he is now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3260.679,
+      "end": 3262.319,
+      "label": "Coming ready or not!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3268.979,
+      "end": 3272.729,
+      "label": "I think we live too much of a chemical life now, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3272.729,
+      "end": 3275.639,
+      "label": "Going back to being a bit more natural, being outside,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3275.639,
+      "end": 3277.039,
+      "label": "climbing trees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3279.429,
+      "end": 3282.439,
+      "label": "We need to go a bit further back to that as we can",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3282.439,
+      "end": 3284.829,
+      "label": "in this sort of modern world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3287.259,
+      "end": 3289.939,
+      "label": "I hope that we can take what we've learned today",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3289.939,
+      "end": 3293.729,
+      "label": "and hope to improve Joe's lifestyle in any way which we can,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3293.729,
+      "end": 3297.619,
+      "label": "and also the other families that are suffering in the same way too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3307.979,
+      "end": 3310.839,
+      "label": "Look, we may be able to pull this off like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3310.839,
+      "end": 3312.199,
+      "label": "How about that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3312.199,
+      "end": 3314.449,
+      "label": "Is there anything there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3317.499,
+      "end": 3320.639,
+      "label": "Like our families, perhaps the best thing all of us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3320.639,
+      "end": 3324.249,
+      "label": "can do to improve our microbial health is simply reconnect",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3324.249,
+      "end": 3327.199,
+      "label": "with those old friends that we evolved with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3327.199,
+      "end": 3329.879,
+      "label": "That's your idea of big, is it, Emma?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3329.879,
+      "end": 3331.889,
+      "label": "This is Harry, the cocker spaniel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3333.529,
+      "end": 3336.299,
+      "label": "Harry! This is brilliant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3336.299,
+      "end": 3338.269,
+      "label": "He's helping his proud owners,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3338.269,
+      "end": 3340.989,
+      "label": "Graham Rook's grandchildren - Emma and Ollie -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3340.989,
+      "end": 3342.299,
+      "label": "to find bugs and beasties.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3342.299,
+      "end": 3346.339,
+      "label": "Wonderful. Thank you, Harry. That's a huge beast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3346.339,
+      "end": 3348.399,
+      "label": "There's got to be a bug under there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3348.399,
+      "end": 3350.979,
+      "label": "Oh, look, that little centipede.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3350.979,
+      "end": 3353.879,
+      "label": "We've got two millipedes and lots more woodlice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3353.879,
+      "end": 3355.849,
+      "label": "And these little guys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3357.169,
+      "end": 3360.399,
+      "label": "Digging in the dirt is admittedly more of a canine pastime,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3360.399,
+      "end": 3363.119,
+      "label": "but we could learn a thing or two from Harry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3364.529,
+      "end": 3368.369,
+      "label": "Well, we just saw Harry, for reasons I am unable to understand,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3368.369,
+      "end": 3370.339,
+      "label": "digging holes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3370.339,
+      "end": 3373.429,
+      "label": "You know, I mean, he's got to pick up all sorts of interesting organisms",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3373.429,
+      "end": 3374.889,
+      "label": "from the environment there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3377.229,
+      "end": 3379.899,
+      "label": "He's managed to get some gubbins onto the lens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3381.819,
+      "end": 3385.759,
+      "label": "Studies suggest that reconnecting with bacteria in the natural world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3385.759,
+      "end": 3387.219,
+      "label": "is good for our health.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3389.089,
+      "end": 3390.819,
+      "label": "Ooh, you finding anything else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3394.339,
+      "end": 3398.139,
+      "label": "We can't all have dogs, but there are other ways to re-engage with",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3398.139,
+      "end": 3402.919,
+      "label": "green spaces, no matter how small they may be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3405.919,
+      "end": 3408.869,
+      "label": "Well, first we need to know more about what the ideal",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3408.869,
+      "end": 3411.969,
+      "label": "small green space would be, and what are the right plants",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3411.969,
+      "end": 3416.049,
+      "label": "to have in it to encourage the right micro-organisms and so on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3416.049,
+      "end": 3418.009,
+      "label": "Oh, look, there's a millipede.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3418.009,
+      "end": 3422.189,
+      "label": "It might mean then that to get the health benefit of green space,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3422.189,
+      "end": 3426.169,
+      "label": "you don't have to have places the size of Richmond Park here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3426.169,
+      "end": 3426.209,
+      "label": "It might be possible to have much",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3426.209,
+      "end": 3429.169,
+      "label": "smaller green spaces",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3429.169,
+      "end": 3432.689,
+      "label": "that are specifically designed to contain and release",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3432.689,
+      "end": 3436.339,
+      "label": "into the environment the right micro-organism.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3436.339,
+      "end": 3439.999,
+      "label": "It'll come. You know, there are going to be ways ahead for all of this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3439.999,
+      "end": 3443.419,
+      "label": "Come on, let's go for a walk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3448.489,
+      "end": 3451.669,
+      "label": "Scientists may still be on the cusp of understanding precisely",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3451.669,
+      "end": 3453.829,
+      "label": "which bacteria we need to reconnect with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3453.829,
+      "end": 3456.269,
+      "label": "Hey, what sort of poo is that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3456.269,
+      "end": 3459.919,
+      "label": "But Graham has no doubt about how important they are for our health.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3466.809,
+      "end": 3470.099,
+      "label": "There are still of course a few people left on planet Earth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3470.099,
+      "end": 3473.239,
+      "label": "who think of humans as some sort of plastic creature",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3473.239,
+      "end": 3476.419,
+      "label": "that arrived from space, and was plonked onto a world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3476.419,
+      "end": 3480.129,
+      "label": "and is completely separate from that world, but of course we aren't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3480.129,
+      "end": 3482.709,
+      "label": "We evolved within this biosphere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3482.709,
+      "end": 3485.279,
+      "label": "We are a part of this biosphere,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3485.279,
+      "end": 3490.349,
+      "label": "and in a way this realisation that humans are in fact ecosystems",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3490.349,
+      "end": 3493.719,
+      "label": "and that we depend so much on these micro-organisms is probably",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3493.719,
+      "end": 3498.179,
+      "label": "the most important advance in medicine in the last hundred years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3498.179,
+      "end": 3500.899,
+      "label": "I would regard it as more important in a way than",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3500.899,
+      "end": 3503.429,
+      "label": "the solving of the genetic code.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3503.429,
+      "end": 3507.509,
+      "label": "For a start, most of our genes are not human anyway.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3507.509,
+      "end": 3508.909,
+      "label": "Come on, then!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3542.569,
+      "end": 3542.609,
+      "label": "I'm a friend of the Archbishop",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3542.609,
+      "end": 3545.519,
+      "label": "of Canterbury.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3545.519,
+      "end": 3547.539,
+      "label": "What are you qualified to do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3547.539,
+      "end": 3549.879,
+      "label": "Manage Stoke City. Or be a vicar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3549.879,
+      "end": 3552.459,
+      "label": "What exactly does it entail, this job?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3552.459,
+      "end": 3555.739,
+      "label": "There aren't many mums who'd let their sons run off to join",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3555.739,
+      "end": 3558.129,
+      "label": "the circus. Welcome to Keele University.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3558.129,
+      "end": 3562.869,
+      "label": "You can't just get things by asking. I can. Is Tony Benn in today?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3562.869,
+      "end": 3565.399,
+      "label": "How do you fancy coming to work for me? Kit man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3565.399,
+      "end": 3567.089,
+      "label": "'Toby Jones...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3567.089,
+      "end": 3570.319,
+      "label": "I've always wanted to be happy. '..in the network premiere...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3570.319,
+      "end": 3574.779,
+      "label": "So I decided to be. What's the Neil Baldwin Football Club? My own team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3574.779,
+      "end": 3576.279,
+      "label": "I'm just the club president.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3582.279,
+      "end": 3583.069,
+      "label": "# Mr Blue Sky",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3583.069,
+      "end": 3584.479,
+      "label": "# Please tell us why",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3584.479,
+      "end": 3586.449,
+      "label": "# You had to hide away",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3586.449,
+      "end": 3588.179,
+      "label": "# For so long... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3588.179,
+      "end": 3591.319,
+      "label": "If you missed the brilliant set from Jeff Lynne's ELO",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3591.319,
+      "end": 3595.169,
+      "label": "at BBC Radio 2 Live In Hyde Park, don't panic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3595.169,
+      "end": 3597.039,
+      "label": "Watch it on the Red Button now.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "6059960054755339099"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/6059960054755339099.vtt",
+    "converted_at": "2026-01-28T11:20:38.842062+00:00Z"
+  }
+}

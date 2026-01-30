@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eS58monGmKo_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eS58monGmKo-8-rgb_front.mp4",
+  "duration_sec": 11.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.55,
+      "end": 11.6,
+      "label": "This advanced pilates exercise is called the hot potato so I want you to really think about your feet being really hot so you have got to bounce back and forth.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This advanced pilates exercise is called the hot potato so I want you to really think about your feet being really hot so you have got to bounce back and forth.",
+  "metadata": {
+    "video_id": "eS58monGmKo",
+    "sentence_id": "eS58monGmKo_0",
+    "video_name": "eS58monGmKo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.439638+00:00Z"
+  }
+}

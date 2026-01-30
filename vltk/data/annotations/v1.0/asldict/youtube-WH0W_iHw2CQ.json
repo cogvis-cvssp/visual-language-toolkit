@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WH0W_iHw2CQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WH0W_iHw2CQ.mp4",
+  "glosses": [
+    "cosmetician"
+  ],
+  "metadata": {
+    "word": "cosmetician",
+    "entry_word": "beautician",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WH0W_iHw2CQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cosmetician"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.345402+00:00Z"
+  }
+}

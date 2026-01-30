@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391989735.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391989735.sd.mp4?s=d56b68f17c0213e25f39645319d44df9629dfb3a&profile_id=164",
+  "glosses": [
+    "sot"
+  ],
+  "metadata": {
+    "word": "sot",
+    "entry_word": "Drunk",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391989735.sd.mp4?s=d56b68f17c0213e25f39645319d44df9629dfb3a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sot"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.242517+00:00Z"
+  }
+}

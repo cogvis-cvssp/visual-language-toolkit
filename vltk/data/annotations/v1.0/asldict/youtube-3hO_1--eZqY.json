@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3hO_1--eZqY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3hO_1--eZqY.mp4",
+  "glosses": [
+    "subjugation"
+  ],
+  "metadata": {
+    "word": "subjugation",
+    "entry_word": "conquest",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3hO_1--eZqY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/subjugation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.888817+00:00Z"
+  }
+}

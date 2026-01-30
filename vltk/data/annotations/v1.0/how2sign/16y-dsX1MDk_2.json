@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "16y-dsX1MDk_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/16y-dsX1MDk-8-rgb_front.mp4",
+  "duration_sec": 18.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.7,
+      "end": 18.31,
+      "label": "We sell this custom frame here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We sell this custom frame here.",
+  "metadata": {
+    "video_id": "16y-dsX1MDk",
+    "sentence_id": "16y-dsX1MDk_2",
+    "video_name": "16y-dsX1MDk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.553221+00:00Z"
+  }
+}

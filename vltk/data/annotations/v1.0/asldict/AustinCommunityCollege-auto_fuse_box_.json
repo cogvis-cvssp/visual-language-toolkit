@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-auto_fuse_box_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/auto_fuse_box_.mp4",
+  "glosses": [
+    "fuse box"
+  ],
+  "metadata": {
+    "word": "fuse box",
+    "entry_word": "Fuse box",
+    "entry_source": "Austin Community College (Automotive)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/auto_fuse_box_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fuse-box"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.688098+00:00Z"
+  }
+}

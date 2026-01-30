@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392868561.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392868561.sd.mp4?s=f2c6740f9bcf4602cd68a9ddc3a626a554f3fc84&profile_id=164",
+  "glosses": [
+    "untimely"
+  ],
+  "metadata": {
+    "word": "untimely",
+    "entry_word": "Premature",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392868561.sd.mp4?s=f2c6740f9bcf4602cd68a9ddc3a626a554f3fc84&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/untimely"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.546413+00:00Z"
+  }
+}

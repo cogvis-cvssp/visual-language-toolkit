@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0HW3SuQbV7g_13_14_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0HW3SuQbV7g-5-rgb_front.mp4",
+  "duration_sec": 125.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 109.99,
+      "end": 125.63,
+      "label": "But there is a silver lining. Most people would say, \"I'm throwing it away. It's got mold on it,\"\" but look, there's an eye right here on it and it's still good.\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "But there is a silver lining. Most people would say, \"I'm throwing it away. It's got mold on it,\"\" but look, there's an eye right here on it and it's still good.\"",
+  "metadata": {
+    "video_id": "0HW3SuQbV7g",
+    "sentence_id": "0HW3SuQbV7g_13_14_15",
+    "video_name": "0HW3SuQbV7g-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.936460+00:00Z"
+  }
+}

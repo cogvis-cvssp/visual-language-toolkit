@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YQhHO9zGuVE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YQhHO9zGuVE.mp4",
+  "glosses": [
+    "dartboard"
+  ],
+  "metadata": {
+    "word": "dartboard",
+    "entry_word": "dartboard",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YQhHO9zGuVE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dartboard"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.907953+00:00Z"
+  }
+}

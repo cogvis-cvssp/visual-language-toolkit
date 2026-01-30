@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392517757.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392517757.sd.mp4?s=9966995e7515082147e791e7a882d8ef48b270b4&profile_id=164",
+  "glosses": [
+    "tide"
+  ],
+  "metadata": {
+    "word": "tide",
+    "entry_word": "Tide",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392517757.sd.mp4?s=9966995e7515082147e791e7a882d8ef48b270b4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tide"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.588041+00:00Z"
+  }
+}

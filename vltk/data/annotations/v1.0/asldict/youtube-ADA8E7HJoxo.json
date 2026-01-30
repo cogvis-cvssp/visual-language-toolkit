@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ADA8E7HJoxo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ADA8E7HJoxo.mp4",
+  "glosses": [
+    "dyke"
+  ],
+  "metadata": {
+    "word": "dyke",
+    "entry_word": "butch",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ADA8E7HJoxo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dyke"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.033662+00:00Z"
+  }
+}

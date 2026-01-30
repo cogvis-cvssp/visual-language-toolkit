@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "anxhVQxvPGs_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/anxhVQxvPGs-5-rgb_front.mp4",
+  "duration_sec": 51.79,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.63,
+      "end": 51.79,
+      "label": "I still gave it a good stir, just to make sure.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I still gave it a good stir, just to make sure.",
+  "metadata": {
+    "video_id": "anxhVQxvPGs",
+    "sentence_id": "anxhVQxvPGs_6",
+    "video_name": "anxhVQxvPGs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.561154+00:00Z"
+  }
+}

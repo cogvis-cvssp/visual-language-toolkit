@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-K57ofWBvdsE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/K57ofWBvdsE.mp4",
+  "glosses": [
+    "cool to"
+  ],
+  "metadata": {
+    "word": "cool to",
+    "entry_word": "cool to",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/K57ofWBvdsE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cool-to"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.271007+00:00Z"
+  }
+}

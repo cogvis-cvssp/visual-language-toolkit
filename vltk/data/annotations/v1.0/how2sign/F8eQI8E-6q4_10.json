@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F8eQI8E-6q4_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F8eQI8E-6q4-5-rgb_front.mp4",
+  "duration_sec": 97.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.52,
+      "end": 97.91,
+      "label": "That crosses a completely different line so you have to stay calm, stay professional most times just by doing that and using the proper professional tone you can defuse a situation and you will calm a customer down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That crosses a completely different line so you have to stay calm, stay professional most times just by doing that and using the proper professional tone you can defuse a situation and you will calm a customer down.",
+  "metadata": {
+    "video_id": "F8eQI8E-6q4",
+    "sentence_id": "F8eQI8E-6q4_10",
+    "video_name": "F8eQI8E-6q4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.203125+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tvE5mGEvKms",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tvE5mGEvKms.mp4",
+  "glosses": [
+    "indian reservation"
+  ],
+  "metadata": {
+    "word": "indian reservation",
+    "entry_word": "Indian reservation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tvE5mGEvKms.mp4",
+    "word_page_link": "https://www.signasl.org/sign/indian-reservation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.687353+00:00Z"
+  }
+}

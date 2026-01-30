@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bRkUI98OdoQ_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bRkUI98OdoQ-1-rgb_front.mp4",
+  "duration_sec": 17.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.5,
+      "end": 17.78,
+      "label": "I really like open hand strikes because you have less damage to your hand and also you don't really have to condition your hand to use that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I really like open hand strikes because you have less damage to your hand and also you don't really have to condition your hand to use that.",
+  "metadata": {
+    "video_id": "bRkUI98OdoQ",
+    "sentence_id": "bRkUI98OdoQ_1",
+    "video_name": "bRkUI98OdoQ-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.733247+00:00Z"
+  }
+}

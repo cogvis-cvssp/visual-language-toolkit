@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dWfNzU-OFZw_8_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dWfNzU-OFZw-8-rgb_front.mp4",
+  "duration_sec": 93.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 87.87,
+      "end": 93.22,
+      "label": "Now it's o.k. if the napkin wrinkles a bit, it gives it a little bit of an antiquey look and pat that in place.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now it's o.k. if the napkin wrinkles a bit, it gives it a little bit of an antiquey look and pat that in place.",
+  "metadata": {
+    "video_id": "dWfNzU-OFZw",
+    "sentence_id": "dWfNzU-OFZw_8_9",
+    "video_name": "dWfNzU-OFZw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.220921+00:00Z"
+  }
+}

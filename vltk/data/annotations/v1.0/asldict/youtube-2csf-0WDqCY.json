@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2csf-0WDqCY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2csf-0WDqCY.mp4",
+  "glosses": [
+    "mannikin"
+  ],
+  "metadata": {
+    "word": "mannikin",
+    "entry_word": "mannequin",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2csf-0WDqCY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mannikin"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.185535+00:00Z"
+  }
+}

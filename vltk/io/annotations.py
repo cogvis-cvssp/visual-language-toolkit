@@ -11,10 +11,11 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Union, Optional, List, Dict, Any, Tuple
+from typing import Any
 
 from vltk.data.core import Sample, Segment, SegmentList
-
+from vltk.exceptions import ConfigurationError
+from vltk.exceptions import FileNotFoundError as VLTKFileNotFoundError
 
 # Schema version
 SCHEMA_VERSION = "1.0.0"
@@ -44,9 +45,9 @@ STANDARD_TIERS = {
 
 
 def read_unified_annotation(
-    path: Union[str, Path],
+    path: str | Path,
     load_video_path: bool = False,
-    video_root: Optional[Path] = None,
+    video_root: Path | None = None,
 ) -> Sample:
     """
     Read a unified annotation file and return a Sample.
@@ -69,9 +70,9 @@ def read_unified_annotation(
     path = Path(path)
 
     if not path.exists():
-        raise FileNotFoundError(f"Annotation file not found: {path}")
+        raise VLTKFileNotFoundError(str(path))
 
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         data = json.load(f)
 
     # Parse segments
@@ -94,7 +95,7 @@ def read_unified_annotation(
     video_path = None
     if load_video_path and data.get("video_relative_path"):
         if video_root is None:
-            raise ValueError("video_root required when load_video_path=True")
+            raise ConfigurationError("video_root required when load_video_path=True")
         video_path = video_root / data["video_relative_path"]
 
     # Build metadata
@@ -122,12 +123,12 @@ def read_unified_annotation(
 
 def write_unified_annotation(
     sample: Sample,
-    path: Union[str, Path],
-    source_format: Optional[str] = None,
-    source_path: Optional[str] = None,
-    video_relative_path: Optional[str] = None,
-    duration_sec: Optional[float] = None,
-    fps: Optional[float] = None,
+    path: str | Path,
+    source_format: str | None = None,
+    source_path: str | None = None,
+    video_relative_path: str | None = None,
+    duration_sec: float | None = None,
+    fps: float | None = None,
 ) -> Path:
     """
     Write a Sample to a unified annotation file.
@@ -162,10 +163,10 @@ def write_unified_annotation(
         fps = sample.metadata.get("fps")
 
     # Build segments list
-    segments_data = []
+    segments_data: list[dict[str, Any]] = []
     if sample.segments:
         for seg in sample.segments:
-            seg_data = {
+            seg_data: dict[str, Any] = {
                 "start": seg.start,
                 "end": seg.end,
             }
@@ -180,7 +181,7 @@ def write_unified_annotation(
             segments_data.append(seg_data)
 
     # Build the annotation document
-    data = {
+    data: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "sample_id": sample.id,
         "dataset": sample.dataset or "unknown",
@@ -207,8 +208,7 @@ def write_unified_annotation(
     # Add metadata (excluding internal fields)
     if sample.metadata:
         metadata = {
-            k: v for k, v in sample.metadata.items()
-            if k not in {"source", "duration_sec", "fps"}
+            k: v for k, v in sample.metadata.items() if k not in {"source", "duration_sec", "fps"}
         }
         if metadata:
             data["metadata"] = metadata
@@ -228,9 +228,9 @@ def write_unified_annotation(
 
 
 def validate_annotation(
-    data: Union[Dict[str, Any], str, Path],
+    data: dict[str, Any] | str | Path,
     strict: bool = False,
-) -> Tuple[bool, List[str]]:
+) -> tuple[bool, list[str]]:
     """
     Validate an annotation document against the schema.
 
@@ -253,7 +253,7 @@ def validate_annotation(
         path = Path(data)
         if path.exists():
             try:
-                with open(path, "r", encoding="utf-8") as f:
+                with open(path, encoding="utf-8") as f:
                     data = json.load(f)
             except json.JSONDecodeError as e:
                 return False, [f"Invalid JSON in file {path}: {e}"]
@@ -323,7 +323,7 @@ def validate_annotation(
     return len(errors) == 0, errors
 
 
-def _validate_segment(seg: Dict[str, Any], index: int) -> List[str]:
+def _validate_segment(seg: dict[str, Any], index: int) -> list[str]:
     """Validate a single segment."""
     errors = []
     prefix = f"Segment {index}"
@@ -365,7 +365,7 @@ def _validate_segment(seg: Dict[str, Any], index: int) -> List[str]:
     return errors
 
 
-def read_manifest(path: Union[str, Path]) -> Dict[str, Any]:
+def read_manifest(path: str | Path) -> dict[str, Any]:
     """
     Read a dataset manifest file.
 
@@ -378,20 +378,20 @@ def read_manifest(path: Union[str, Path]) -> Dict[str, Any]:
     path = Path(path)
 
     if not path.exists():
-        raise FileNotFoundError(f"Manifest not found: {path}")
+        raise VLTKFileNotFoundError(str(path))
 
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
 def write_manifest(
     dataset: str,
-    samples: List[Dict[str, Any]],
-    output_path: Union[str, Path],
-    source_format: Optional[str] = None,
-    tier_mapping: Optional[Dict[str, str]] = None,
-    statistics: Optional[Dict[str, Any]] = None,
-    notes: Optional[str] = None,
+    samples: list[dict[str, Any]],
+    output_path: str | Path,
+    source_format: str | None = None,
+    tier_mapping: dict[str, str] | None = None,
+    statistics: dict[str, Any] | None = None,
+    notes: str | None = None,
 ) -> Path:
     """
     Write a dataset manifest file.
@@ -434,11 +434,11 @@ def write_manifest(
 
 
 def generate_manifest(
-    annotation_dir: Union[str, Path],
+    annotation_dir: str | Path,
     dataset: str,
-    source_format: Optional[str] = None,
-    tier_mapping: Optional[Dict[str, str]] = None,
-) -> Dict[str, Any]:
+    source_format: str | None = None,
+    tier_mapping: dict[str, str] | None = None,
+) -> dict[str, Any]:
     """
     Generate a manifest from a directory of annotation files.
 
@@ -454,7 +454,7 @@ def generate_manifest(
     annotation_dir = Path(annotation_dir)
 
     if not annotation_dir.exists():
-        raise FileNotFoundError(f"Annotation directory not found: {annotation_dir}")
+        raise VLTKFileNotFoundError(str(annotation_dir))
 
     samples = []
     all_glosses = set()
@@ -462,14 +462,14 @@ def generate_manifest(
     all_tiers = set()
     total_segments = 0
     total_duration = 0.0
-    splits_count: Dict[str, int] = {}
+    splits_count: dict[str, int] = {}
 
     # Process all annotation files
     for json_file in sorted(annotation_dir.glob("*.json")):
         if json_file.name == "manifest.json":
             continue
 
-        with open(json_file, "r", encoding="utf-8") as f:
+        with open(json_file, encoding="utf-8") as f:
             data = json.load(f)
 
         sample_info = {
@@ -537,9 +537,9 @@ def generate_manifest(
 
 
 def list_samples(
-    annotation_dir: Union[str, Path],
-    split: Optional[str] = None,
-) -> List[str]:
+    annotation_dir: str | Path,
+    split: str | None = None,
+) -> list[str]:
     """
     List sample IDs from a dataset's unified annotations.
 
@@ -569,7 +569,7 @@ def list_samples(
             continue
 
         if split:
-            with open(json_file, "r", encoding="utf-8") as f:
+            with open(json_file, encoding="utf-8") as f:
                 data = json.load(f)
             if data.get("split") == split:
                 sample_ids.append(data["sample_id"])

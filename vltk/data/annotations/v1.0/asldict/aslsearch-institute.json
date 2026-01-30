@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-institute",
+  "dataset": "asldict",
+  "video_relative_path": "videos/institute.mp4",
+  "glosses": [
+    "institute"
+  ],
+  "metadata": {
+    "word": "institute",
+    "entry_word": "institute",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/institute.mp4",
+    "word_page_link": "https://www.signasl.org/sign/institute"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.880911+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391907374.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391907374.sd.mp4?s=76149c693c3d4c9215f79d2bbed21382b5c53e15&profile_id=164",
+  "glosses": [
+    "sacramental manduction"
+  ],
+  "metadata": {
+    "word": "sacramental manduction",
+    "entry_word": "Communion",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391907374.sd.mp4?s=76149c693c3d4c9215f79d2bbed21382b5c53e15&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sacramental-manduction"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.198699+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CJVGVGHeBjY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CJVGVGHeBjY.mp4",
+  "glosses": [
+    "varicoloured"
+  ],
+  "metadata": {
+    "word": "varicoloured",
+    "entry_word": "multicolored",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CJVGVGHeBjY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/varicoloured"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.675207+00:00Z"
+  }
+}

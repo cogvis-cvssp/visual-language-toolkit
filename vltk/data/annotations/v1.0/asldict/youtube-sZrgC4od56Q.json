@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sZrgC4od56Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sZrgC4od56Q.mp4",
+  "glosses": [
+    "attractive"
+  ],
+  "metadata": {
+    "word": "attractive",
+    "entry_word": "attractive",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sZrgC4od56Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/attractive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.279630+00:00Z"
+  }
+}

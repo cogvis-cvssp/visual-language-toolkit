@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-z6cSHL0XXzQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/z6cSHL0XXzQ.mp4",
+  "glosses": [
+    "born"
+  ],
+  "metadata": {
+    "word": "born",
+    "entry_word": "born",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/z6cSHL0XXzQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/born"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.368262+00:00Z"
+  }
+}

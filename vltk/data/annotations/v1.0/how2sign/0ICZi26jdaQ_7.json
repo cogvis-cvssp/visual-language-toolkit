@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0ICZi26jdaQ_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0ICZi26jdaQ-5-rgb_front.mp4",
+  "duration_sec": 83.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.03,
+      "end": 83.72,
+      "label": "And now with that computer you can look up lots of different things, you can get on the websites, look at as far as the county booking sheets and things like that to find out where people live or some of our suspects are and the computer is a great tool that you can use, not even being out in the car you can track someone down through the computer programs.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And now with that computer you can look up lots of different things, you can get on the websites, look at as far as the county booking sheets and things like that to find out where people live or some of our suspects are and the computer is a great tool that you can use, not even being out in the car you can track someone down through the computer programs.",
+  "metadata": {
+    "video_id": "0ICZi26jdaQ",
+    "sentence_id": "0ICZi26jdaQ_7",
+    "video_name": "0ICZi26jdaQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.961163+00:00Z"
+  }
+}

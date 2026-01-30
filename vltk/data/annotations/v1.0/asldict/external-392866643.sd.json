@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392866643.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392866643.sd.mp4?s=206eeb98f3fdd878b630d2a1503c29e1eb1ba618&profile_id=164",
+  "glosses": [
+    "scroll saw"
+  ],
+  "metadata": {
+    "word": "scroll saw",
+    "entry_word": "Jigsaw",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392866643.sd.mp4?s=206eeb98f3fdd878b630d2a1503c29e1eb1ba618&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/scroll-saw"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.414780+00:00Z"
+  }
+}

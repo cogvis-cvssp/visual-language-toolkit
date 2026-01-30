@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a7BqyLnTfqo_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a7BqyLnTfqo-5-rgb_front.mp4",
+  "duration_sec": 116.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 112.59,
+      "end": 116.31,
+      "label": "Iâve embellished it with a few little snowflakes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Iâve embellished it with a few little snowflakes.",
+  "metadata": {
+    "video_id": "a7BqyLnTfqo",
+    "sentence_id": "a7BqyLnTfqo_15",
+    "video_name": "a7BqyLnTfqo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.399502+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BPoz4-sxQZY_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BPoz4-sxQZY-5-rgb_front.mp4",
+  "duration_sec": 86.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 63.55,
+      "end": 86.91,
+      "label": "You don't really use film, you use electricity from the battery and it goes onto a memory that's within your digital camera, so that really you're not paying a lot, and you don't have to go out and buy film, and you don't really have to go develop it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You don't really use film, you use electricity from the battery and it goes onto a memory that's within your digital camera, so that really you're not paying a lot, and you don't have to go out and buy film, and you don't really have to go develop it.",
+  "metadata": {
+    "video_id": "BPoz4-sxQZY",
+    "sentence_id": "BPoz4-sxQZY_5",
+    "video_name": "BPoz4-sxQZY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.268955+00:00Z"
+  }
+}

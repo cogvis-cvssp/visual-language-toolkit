@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2sJ9mg1QsBs_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2sJ9mg1QsBs-5-rgb_front.mp4",
+  "duration_sec": 70.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.57,
+      "end": 70.95,
+      "label": "I do when I blow dry, but you can use it for every day, and it doesn't leave the hair oily.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I do when I blow dry, but you can use it for every day, and it doesn't leave the hair oily.",
+  "metadata": {
+    "video_id": "2sJ9mg1QsBs",
+    "sentence_id": "2sJ9mg1QsBs_7",
+    "video_name": "2sJ9mg1QsBs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.496588+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11ysPjNRN4Y_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11ysPjNRN4Y-1-rgb_front.mp4",
+  "duration_sec": 32.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.95,
+      "end": 32.48,
+      "label": "I would say that the upper zone is the most pronounced.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I would say that the upper zone is the most pronounced.",
+  "metadata": {
+    "video_id": "11ysPjNRN4Y",
+    "sentence_id": "11ysPjNRN4Y_4",
+    "video_name": "11ysPjNRN4Y-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.384472+00:00Z"
+  }
+}

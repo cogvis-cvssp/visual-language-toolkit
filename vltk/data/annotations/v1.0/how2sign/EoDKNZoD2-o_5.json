@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EoDKNZoD2-o_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EoDKNZoD2-o-8-rgb_front.mp4",
+  "duration_sec": 42.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.0,
+      "end": 42.2,
+      "label": "Another helpful tip in preserving your picket fence, is to remove the dirt or any wet debris at the bottom of your fence.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Another helpful tip in preserving your picket fence, is to remove the dirt or any wet debris at the bottom of your fence.",
+  "metadata": {
+    "video_id": "EoDKNZoD2-o",
+    "sentence_id": "EoDKNZoD2-o_5",
+    "video_name": "EoDKNZoD2-o-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.140581+00:00Z"
+  }
+}

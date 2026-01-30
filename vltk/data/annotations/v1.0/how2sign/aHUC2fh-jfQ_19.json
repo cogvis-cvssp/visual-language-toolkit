@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aHUC2fh-jfQ_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aHUC2fh-jfQ-8-rgb_front.mp4",
+  "duration_sec": 109.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 105.51,
+      "end": 109.49,
+      "label": "And we'll go ahead and then we'll do our thing for a couple of minutes and then we move on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And we'll go ahead and then we'll do our thing for a couple of minutes and then we move on.",
+  "metadata": {
+    "video_id": "aHUC2fh-jfQ",
+    "sentence_id": "aHUC2fh-jfQ_19",
+    "video_name": "aHUC2fh-jfQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.459581+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-spend2",
+  "dataset": "asldict",
+  "video_relative_path": "videos/spend2.mp4",
+  "glosses": [
+    "purchase"
+  ],
+  "metadata": {
+    "word": "purchase",
+    "entry_word": "buy",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/spend2.mp4",
+    "word_page_link": "https://www.signasl.org/sign/purchase"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.186517+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1kABqM38yjw_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1kABqM38yjw-8-rgb_front.mp4",
+  "duration_sec": 45.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.72,
+      "end": 45.81,
+      "label": "If you're trying to power your whole house, and you had air conditioning, and stoves, and lighting, and computers, and the normal things a normal house has, and you wanted to run it all by solar, you'd be using quite a few of these, or these, and some of the systems we install have up to seventy panels or more, and unfortunately, they're maybe a thousand dollars each, so you can see the price goes up, with the amount of load you wish to take over.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're trying to power your whole house, and you had air conditioning, and stoves, and lighting, and computers, and the normal things a normal house has, and you wanted to run it all by solar, you'd be using quite a few of these, or these, and some of the systems we install have up to seventy panels or more, and unfortunately, they're maybe a thousand dollars each, so you can see the price goes up, with the amount of load you wish to take over.",
+  "metadata": {
+    "video_id": "1kABqM38yjw",
+    "sentence_id": "1kABqM38yjw_3",
+    "video_name": "1kABqM38yjw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.759240+00:00Z"
+  }
+}

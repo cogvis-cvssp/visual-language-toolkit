@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yN6sgI0Bw_o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yN6sgI0Bw_o.mp4",
+  "glosses": [
+    "snap off"
+  ],
+  "metadata": {
+    "word": "snap off",
+    "entry_word": "break off",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yN6sgI0Bw_o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/snap-off"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.088606+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-778",
+  "dataset": "asldict",
+  "video_relative_path": "videos/778.mp4",
+  "glosses": [
+    "discount"
+  ],
+  "metadata": {
+    "word": "discount",
+    "entry_word": "discount",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/778.mp4",
+    "word_page_link": "https://www.signasl.org/sign/discount"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.494048+00:00Z"
+  }
+}

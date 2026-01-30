@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dq9LGNzm2Mo_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dq9LGNzm2Mo-8-rgb_front.mp4",
+  "duration_sec": 5.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.69,
+      "end": 5.21,
+      "label": "CLANCY ROSE: So the next thing that we're going to talk about is your espresso grinder.",
+      "tier": "translation"
+    }
+  ],
+  "text": "CLANCY ROSE: So the next thing that we're going to talk about is your espresso grinder.",
+  "metadata": {
+    "video_id": "dq9LGNzm2Mo",
+    "sentence_id": "dq9LGNzm2Mo_0",
+    "video_name": "dq9LGNzm2Mo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.303461+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-BrxzwEb3E8_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-BrxzwEb3E8-8-rgb_front.mp4",
+  "duration_sec": 88.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 69.32,
+      "end": 88.52,
+      "label": "When she moves the weight forward that puts a lot more stress on the wrists, so we'll come back, and all of your arm bouncing will generally have, will bend the elbow to keep this crease at a ninety degree angle, so when we come forward bending the elbow; stop right there, so you can see there's a ninety degree angle here and through the shoulder.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When she moves the weight forward that puts a lot more stress on the wrists, so we'll come back, and all of your arm bouncing will generally have, will bend the elbow to keep this crease at a ninety degree angle, so when we come forward bending the elbow; stop right there, so you can see there's a ninety degree angle here and through the shoulder.",
+  "metadata": {
+    "video_id": "-BrxzwEb3E8",
+    "sentence_id": "-BrxzwEb3E8_7",
+    "video_name": "-BrxzwEb3E8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.232717+00:00Z"
+  }
+}

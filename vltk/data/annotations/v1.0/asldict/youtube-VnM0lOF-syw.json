@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VnM0lOF-syw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VnM0lOF-syw.mp4",
+  "glosses": [
+    "fishiness"
+  ],
+  "metadata": {
+    "word": "fishiness",
+    "entry_word": "fishiness",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VnM0lOF-syw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fishiness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.168333+00:00Z"
+  }
+}

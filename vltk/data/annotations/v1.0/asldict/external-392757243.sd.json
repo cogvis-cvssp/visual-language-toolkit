@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392757243.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392757243.sd.mp4?s=9a238a63006b23163a0afbac68cadfa7f2f79d3c&profile_id=164",
+  "glosses": [
+    "turn signal left and right"
+  ],
+  "metadata": {
+    "word": "turn signal left and right",
+    "entry_word": "Turn Signal (Left And Right)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392757243.sd.mp4?s=9a238a63006b23163a0afbac68cadfa7f2f79d3c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/turn-signal-left-and-right"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.079850+00:00Z"
+  }
+}

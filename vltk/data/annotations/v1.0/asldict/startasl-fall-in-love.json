@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-fall-in-love",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fall-in-love.mp4",
+  "glosses": [
+    "fall in love"
+  ],
+  "metadata": {
+    "word": "fall in love",
+    "entry_word": "fall in love",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/fall-in-love.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fall-in-love"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.834375+00:00Z"
+  }
+}

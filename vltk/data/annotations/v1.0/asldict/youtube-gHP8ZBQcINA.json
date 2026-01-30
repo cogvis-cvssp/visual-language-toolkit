@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gHP8ZBQcINA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gHP8ZBQcINA.mp4",
+  "glosses": [
+    "mix"
+  ],
+  "metadata": {
+    "word": "mix",
+    "entry_word": "fuse",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gHP8ZBQcINA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mix"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.622877+00:00Z"
+  }
+}

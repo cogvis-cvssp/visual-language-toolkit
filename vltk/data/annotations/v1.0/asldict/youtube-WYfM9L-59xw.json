@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WYfM9L-59xw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WYfM9L-59xw.mp4",
+  "glosses": [
+    "eating with a fork"
+  ],
+  "metadata": {
+    "word": "eating with a fork",
+    "entry_word": "eating with a fork",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WYfM9L-59xw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/eating-with-a-fork"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.087907+00:00Z"
+  }
+}

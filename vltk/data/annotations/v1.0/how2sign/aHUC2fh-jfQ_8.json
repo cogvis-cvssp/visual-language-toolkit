@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aHUC2fh-jfQ_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aHUC2fh-jfQ-8-rgb_front.mp4",
+  "duration_sec": 52.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.24,
+      "end": 52.71,
+      "label": "Because typically on a wedding day, what happens is the photographer is the one that should be in control; the one that is screaming out the demands, telling people where to stand, telling people how to pose.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Because typically on a wedding day, what happens is the photographer is the one that should be in control; the one that is screaming out the demands, telling people where to stand, telling people how to pose.",
+  "metadata": {
+    "video_id": "aHUC2fh-jfQ",
+    "sentence_id": "aHUC2fh-jfQ_8",
+    "video_name": "aHUC2fh-jfQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.461961+00:00Z"
+  }
+}

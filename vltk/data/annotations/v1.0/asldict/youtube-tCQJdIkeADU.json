@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tCQJdIkeADU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tCQJdIkeADU.mp4",
+  "glosses": [
+    "sanctuary"
+  ],
+  "metadata": {
+    "word": "sanctuary",
+    "entry_word": "sanctuaries",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tCQJdIkeADU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sanctuary"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.256022+00:00Z"
+  }
+}

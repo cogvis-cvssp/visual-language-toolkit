@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-a1HIguW14M_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-a1HIguW14M-8-rgb_front.mp4",
+  "duration_sec": 83.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.6,
+      "end": 83.12,
+      "label": "On the smaller pieces you can do the whole thing but on a larger piece you might want to do a little section at a time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "On the smaller pieces you can do the whole thing but on a larger piece you might want to do a little section at a time.",
+  "metadata": {
+    "video_id": "-a1HIguW14M",
+    "sentence_id": "-a1HIguW14M_6",
+    "video_name": "-a1HIguW14M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.303572+00:00Z"
+  }
+}

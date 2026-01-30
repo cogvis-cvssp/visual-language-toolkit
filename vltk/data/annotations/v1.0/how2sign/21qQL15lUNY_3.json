@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "21qQL15lUNY_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/21qQL15lUNY-5-rgb_front.mp4",
+  "duration_sec": 32.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.28,
+      "end": 32.68,
+      "label": "I have, I walk several dogs at a time and I can mix them up any way I want and change who walks next to who and however I want to do it because I am the pack leader and I get to decide what it is I want to do with the dogs.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I have, I walk several dogs at a time and I can mix them up any way I want and change who walks next to who and however I want to do it because I am the pack leader and I get to decide what it is I want to do with the dogs.",
+  "metadata": {
+    "video_id": "21qQL15lUNY",
+    "sentence_id": "21qQL15lUNY_3",
+    "video_name": "21qQL15lUNY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.180644+00:00Z"
+  }
+}

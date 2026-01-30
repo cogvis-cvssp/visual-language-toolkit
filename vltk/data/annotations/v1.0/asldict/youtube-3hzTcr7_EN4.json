@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3hzTcr7_EN4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3hzTcr7_EN4.mp4",
+  "glosses": [
+    "build a better mousetrap and the world will beat a path to your door"
+  ],
+  "metadata": {
+    "word": "build a better mousetrap and the world will beat a path to your door",
+    "entry_word": "build a better mousetrap and the world will beat a path to your door",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3hzTcr7_EN4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/build-a-better-mousetrap-and-the-world-will-beat-a-path-to-your-door"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.705616+00:00Z"
+  }
+}

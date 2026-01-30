@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cJiL_aARPL0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cJiL_aARPL0.mp4",
+  "glosses": [
+    "burn make a dvd"
+  ],
+  "metadata": {
+    "word": "burn make a dvd",
+    "entry_word": "burn-make a DVD",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cJiL_aARPL0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/burn-make-a-dvd"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.768399+00:00Z"
+  }
+}

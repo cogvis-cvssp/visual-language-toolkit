@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-wand",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wand.mp4",
+  "glosses": [
+    "wand"
+  ],
+  "metadata": {
+    "word": "wand",
+    "entry_word": "wand",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/wand.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wand"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.892045+00:00Z"
+  }
+}

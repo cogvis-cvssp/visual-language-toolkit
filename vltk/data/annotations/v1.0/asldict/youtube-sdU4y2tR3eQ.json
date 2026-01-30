@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sdU4y2tR3eQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sdU4y2tR3eQ.mp4",
+  "glosses": [
+    "kid"
+  ],
+  "metadata": {
+    "word": "kid",
+    "entry_word": "kid",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sdU4y2tR3eQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/kid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.317969+00:00Z"
+  }
+}

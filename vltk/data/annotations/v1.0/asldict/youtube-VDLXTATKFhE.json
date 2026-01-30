@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VDLXTATKFhE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VDLXTATKFhE.mp4",
+  "glosses": [
+    "moth"
+  ],
+  "metadata": {
+    "word": "moth",
+    "entry_word": "moth",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VDLXTATKFhE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/moth"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.768161+00:00Z"
+  }
+}

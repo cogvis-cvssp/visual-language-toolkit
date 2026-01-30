@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-stuck",
+  "dataset": "asldict",
+  "video_relative_path": "videos/stuck.mp4",
+  "glosses": [
+    "stuck"
+  ],
+  "metadata": {
+    "word": "stuck",
+    "entry_word": "stuck",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/stuck.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stuck"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.846700+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bfY_3UCUOxE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bfY_3UCUOxE.mp4",
+  "glosses": [
+    "plus"
+  ],
+  "metadata": {
+    "word": "plus",
+    "entry_word": "plus",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bfY_3UCUOxE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/plus"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.585586+00:00Z"
+  }
+}

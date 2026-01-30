@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-dE8T2Quw3I_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-dE8T2Quw3I-5-rgb_front.mp4",
+  "duration_sec": 108.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.99,
+      "end": 108.43,
+      "label": "Also if you get a tangle, you can actually use that needle to stick in there and kind of untangle the knot you have in your line.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Also if you get a tangle, you can actually use that needle to stick in there and kind of untangle the knot you have in your line.",
+  "metadata": {
+    "video_id": "-dE8T2Quw3I",
+    "sentence_id": "-dE8T2Quw3I_9",
+    "video_name": "-dE8T2Quw3I-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.367967+00:00Z"
+  }
+}

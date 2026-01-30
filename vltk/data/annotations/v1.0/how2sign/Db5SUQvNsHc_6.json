@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Db5SUQvNsHc_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Db5SUQvNsHc-1-rgb_front.mp4",
+  "duration_sec": 29.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.62,
+      "end": 29.7,
+      "label": "Sometimes I feel like playing fire, sometimes I feel like playing water.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Sometimes I feel like playing fire, sometimes I feel like playing water.",
+  "metadata": {
+    "video_id": "Db5SUQvNsHc",
+    "sentence_id": "Db5SUQvNsHc_6",
+    "video_name": "Db5SUQvNsHc-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.816861+00:00Z"
+  }
+}

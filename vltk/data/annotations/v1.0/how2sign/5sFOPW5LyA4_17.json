@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5sFOPW5LyA4_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5sFOPW5LyA4-8-rgb_front.mp4",
+  "duration_sec": 59.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.93,
+      "end": 59.42,
+      "label": "If there are ladies watching, this is probably the size of bat that you would use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If there are ladies watching, this is probably the size of bat that you would use.",
+  "metadata": {
+    "video_id": "5sFOPW5LyA4",
+    "sentence_id": "5sFOPW5LyA4_17",
+    "video_name": "5sFOPW5LyA4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.186193+00:00Z"
+  }
+}

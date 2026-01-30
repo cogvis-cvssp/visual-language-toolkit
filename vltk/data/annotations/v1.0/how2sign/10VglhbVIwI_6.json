@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "10VglhbVIwI_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/10VglhbVIwI-5-rgb_front.mp4",
+  "duration_sec": 151.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 136.95,
+      "end": 151.59,
+      "label": "I don't want any cement over the top of my pee trap if in the future we ever need to get back into this and remove the pee trap for whatever reason we want to have access to it so that?s why I have set up these damns.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I don't want any cement over the top of my pee trap if in the future we ever need to get back into this and remove the pee trap for whatever reason we want to have access to it so that?s why I have set up these damns.",
+  "metadata": {
+    "video_id": "10VglhbVIwI",
+    "sentence_id": "10VglhbVIwI_6",
+    "video_name": "10VglhbVIwI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.310254+00:00Z"
+  }
+}

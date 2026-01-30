@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BmNKRJjjDls",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BmNKRJjjDls.mp4",
+  "glosses": [
+    "presence"
+  ],
+  "metadata": {
+    "word": "presence",
+    "entry_word": "presence",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BmNKRJjjDls.mp4",
+    "word_page_link": "https://www.signasl.org/sign/presence"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.856406+00:00Z"
+  }
+}

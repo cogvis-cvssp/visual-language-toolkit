@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392517875.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392517875.sd.mp4?s=4a2f1291f64d72ad1b2bf2cd77fc93007b8bb987&profile_id=164",
+  "glosses": [
+    "tie down"
+  ],
+  "metadata": {
+    "word": "tie down",
+    "entry_word": "Tie Down",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392517875.sd.mp4?s=4a2f1291f64d72ad1b2bf2cd77fc93007b8bb987&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tie-down"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.597238+00:00Z"
+  }
+}

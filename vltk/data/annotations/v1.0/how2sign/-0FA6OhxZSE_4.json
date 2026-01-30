@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0FA6OhxZSE_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0FA6OhxZSE-5-rgb_front.mp4",
+  "duration_sec": 59.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.35,
+      "end": 59.87,
+      "label": "And now, when you mix the red and white in big areas, if it's too much red and you don't move it fast enough, you'll start to get pink so I want to try and keep the integrity of the white and I'm just going to move that fast, and see how--I don't know if you can see it, but since the paint has kind of dried quickly on this paint on the wood, it's already created a texture underneath of it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And now, when you mix the red and white in big areas, if it's too much red and you don't move it fast enough, you'll start to get pink so I want to try and keep the integrity of the white and I'm just going to move that fast, and see how--I don't know if you can see it, but since the paint has kind of dried quickly on this paint on the wood, it's already created a texture underneath of it.",
+  "metadata": {
+    "video_id": "-0FA6OhxZSE",
+    "sentence_id": "-0FA6OhxZSE_4",
+    "video_name": "-0FA6OhxZSE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.032139+00:00Z"
+  }
+}

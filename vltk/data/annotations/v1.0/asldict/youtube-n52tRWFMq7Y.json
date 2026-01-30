@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-n52tRWFMq7Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/n52tRWFMq7Y.mp4",
+  "glosses": [
+    "loss"
+  ],
+  "metadata": {
+    "word": "loss",
+    "entry_word": "loss",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/n52tRWFMq7Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/loss"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.953294+00:00Z"
+  }
+}

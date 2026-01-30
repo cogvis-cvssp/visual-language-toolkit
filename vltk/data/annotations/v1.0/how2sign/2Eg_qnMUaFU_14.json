@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Eg_qnMUaFU_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Eg_qnMUaFU-1-rgb_front.mp4",
+  "duration_sec": 99.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 94.07,
+      "end": 99.54,
+      "label": "So make sure that you use your lower half and your core section throughout your swing, and you get in the appropriate sequence.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So make sure that you use your lower half and your core section throughout your swing, and you get in the appropriate sequence.",
+  "metadata": {
+    "video_id": "2Eg_qnMUaFU",
+    "sentence_id": "2Eg_qnMUaFU_14",
+    "video_name": "2Eg_qnMUaFU-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.296721+00:00Z"
+  }
+}

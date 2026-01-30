@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bI9sG5CfYTs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bI9sG5CfYTs.mp4",
+  "glosses": [
+    "comport"
+  ],
+  "metadata": {
+    "word": "comport",
+    "entry_word": "comport",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bI9sG5CfYTs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/comport"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.010767+00:00Z"
+  }
+}

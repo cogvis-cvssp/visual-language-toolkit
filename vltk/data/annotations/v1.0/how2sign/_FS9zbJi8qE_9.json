@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_FS9zbJi8qE_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_FS9zbJi8qE-8-rgb_front.mp4",
+  "duration_sec": 44.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.39,
+      "end": 44.53,
+      "label": "It also creates a definition that's going to last all day.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It also creates a definition that's going to last all day.",
+  "metadata": {
+    "video_id": "_FS9zbJi8qE",
+    "sentence_id": "_FS9zbJi8qE_9",
+    "video_name": "_FS9zbJi8qE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.366000+00:00Z"
+  }
+}

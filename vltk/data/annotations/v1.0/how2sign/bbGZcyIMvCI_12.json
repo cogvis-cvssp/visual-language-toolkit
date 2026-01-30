@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bbGZcyIMvCI_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bbGZcyIMvCI-2-rgb_front.mp4",
+  "duration_sec": 85.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.23,
+      "end": 85.61,
+      "label": "If you use these names when you are playing with your dog repeatedly, the dog will learn the difference between these objects and then you can lay them out on the floor and send your dog after different objects.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you use these names when you are playing with your dog repeatedly, the dog will learn the difference between these objects and then you can lay them out on the floor and send your dog after different objects.",
+  "metadata": {
+    "video_id": "bbGZcyIMvCI",
+    "sentence_id": "bbGZcyIMvCI_12",
+    "video_name": "bbGZcyIMvCI-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.770243+00:00Z"
+  }
+}

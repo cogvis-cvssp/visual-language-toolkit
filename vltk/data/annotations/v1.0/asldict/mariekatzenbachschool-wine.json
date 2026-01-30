@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-wine",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wine.mp4",
+  "glosses": [
+    "wine"
+  ],
+  "metadata": {
+    "word": "wine",
+    "entry_word": "wine",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/wine.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.184534+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1gOQLPDtr3c_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1gOQLPDtr3c-8-rgb_front.mp4",
+  "duration_sec": 94.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 82.14,
+      "end": 94.68,
+      "label": "It's really important, whatever position you're in here, that you're pushing through your shoulder blades, pushing them into the ground, dropping your shoulders, pushing your arms, reaching with your hips.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's really important, whatever position you're in here, that you're pushing through your shoulder blades, pushing them into the ground, dropping your shoulders, pushing your arms, reaching with your hips.",
+  "metadata": {
+    "video_id": "1gOQLPDtr3c",
+    "sentence_id": "1gOQLPDtr3c_15",
+    "video_name": "1gOQLPDtr3c-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.620767+00:00Z"
+  }
+}

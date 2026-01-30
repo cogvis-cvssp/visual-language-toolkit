@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1uXVMh-7lmI_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1uXVMh-7lmI-8-rgb_front.mp4",
+  "duration_sec": 139.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 130.72,
+      "end": 139.52,
+      "label": "This Cleopatra canna-lily is of course one of my most favorite plants in my garden, and I've got some in the garden, I've got some in containers, I love the striped leaves.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This Cleopatra canna-lily is of course one of my most favorite plants in my garden, and I've got some in the garden, I've got some in containers, I love the striped leaves.",
+  "metadata": {
+    "video_id": "1uXVMh-7lmI",
+    "sentence_id": "1uXVMh-7lmI_9",
+    "video_name": "1uXVMh-7lmI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.060936+00:00Z"
+  }
+}

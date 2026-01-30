@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392129309.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392129309.sd.mp4?s=3a19b4d3ea8cdf2a7bd2bef3c92bf24b46872eba&profile_id=164",
+  "glosses": [
+    "sparkle"
+  ],
+  "metadata": {
+    "word": "sparkle",
+    "entry_word": "Foam",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392129309.sd.mp4?s=3a19b4d3ea8cdf2a7bd2bef3c92bf24b46872eba&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sparkle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.286468+00:00Z"
+  }
+}

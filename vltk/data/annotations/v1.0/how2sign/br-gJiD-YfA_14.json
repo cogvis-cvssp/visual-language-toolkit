@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "br-gJiD-YfA_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/br-gJiD-YfA-5-rgb_front.mp4",
+  "duration_sec": 158.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 140.18,
+      "end": 158.33,
+      "label": "And that's important because if this tractor is in gear and a neighbor kid comes up and turns the key on, if it doesn't have this feature the tractor will start, and it's in gear, it will immediately start moving and people get crushed in that manner.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And that's important because if this tractor is in gear and a neighbor kid comes up and turns the key on, if it doesn't have this feature the tractor will start, and it's in gear, it will immediately start moving and people get crushed in that manner.",
+  "metadata": {
+    "video_id": "br-gJiD-YfA",
+    "sentence_id": "br-gJiD-YfA_14",
+    "video_name": "br-gJiD-YfA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.853001+00:00Z"
+  }
+}

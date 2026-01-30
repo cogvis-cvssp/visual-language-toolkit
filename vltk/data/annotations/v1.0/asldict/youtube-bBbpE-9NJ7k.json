@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bBbpE-9NJ7k",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bBbpE-9NJ7k.mp4",
+  "glosses": [
+    "hazelnut tree"
+  ],
+  "metadata": {
+    "word": "hazelnut tree",
+    "entry_word": "hazel",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bBbpE-9NJ7k.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hazelnut-tree"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.798125+00:00Z"
+  }
+}

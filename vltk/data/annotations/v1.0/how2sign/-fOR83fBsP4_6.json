@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fOR83fBsP4_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fOR83fBsP4-3-rgb_front.mp4",
+  "duration_sec": 96.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.17,
+      "end": 96.37,
+      "label": "Always make sure don't end that session with the bird doesn't get it you're frustrated you're angry and you just put the bird away that is the very worst way that you could ever end that for one you're not going to try training your bird again anytime soon and your bird's certainly not going to want to be trained again anytime soon because last time he tried and set out in that location and was with you he didn't have a good time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Always make sure don't end that session with the bird doesn't get it you're frustrated you're angry and you just put the bird away that is the very worst way that you could ever end that for one you're not going to try training your bird again anytime soon and your bird's certainly not going to want to be trained again anytime soon because last time he tried and set out in that location and was with you he didn't have a good time.",
+  "metadata": {
+    "video_id": "-fOR83fBsP4",
+    "sentence_id": "-fOR83fBsP4_6",
+    "video_name": "-fOR83fBsP4-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.445067+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yN1lW1lnQZ8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yN1lW1lnQZ8.mp4",
+  "glosses": [
+    "minute of arc"
+  ],
+  "metadata": {
+    "word": "minute of arc",
+    "entry_word": "minute",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yN1lW1lnQZ8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/minute-of-arc"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.557143+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7K6OlWwR1as",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7K6OlWwR1as.mp4",
+  "glosses": [
+    "dime"
+  ],
+  "metadata": {
+    "word": "dime",
+    "entry_word": "dime",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7K6OlWwR1as.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dime"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.398996+00:00Z"
+  }
+}

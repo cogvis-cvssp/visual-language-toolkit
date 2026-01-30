@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391226410.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391226410.sd.mp4?s=d977b66599884702655ddeb77108f69d6d28c4db&profile_id=164",
+  "glosses": [
+    "plebe"
+  ],
+  "metadata": {
+    "word": "plebe",
+    "entry_word": "Cadet",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391226410.sd.mp4?s=d977b66599884702655ddeb77108f69d6d28c4db&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/plebe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.549201+00:00Z"
+  }
+}

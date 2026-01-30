@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f6LINKBu7io_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f6LINKBu7io-8-rgb_front.mp4",
+  "duration_sec": 18.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.79,
+      "end": 18.36,
+      "label": "If I was to walk into Wal-Mart and buy new oil such as canola or corn oil or different things, there's one problem.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If I was to walk into Wal-Mart and buy new oil such as canola or corn oil or different things, there's one problem.",
+  "metadata": {
+    "video_id": "f6LINKBu7io",
+    "sentence_id": "f6LINKBu7io_2",
+    "video_name": "f6LINKBu7io-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.551330+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0ot_-8n4zNk_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0ot_-8n4zNk-5-rgb_front.mp4",
+  "duration_sec": 39.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.24,
+      "end": 39.63,
+      "label": "You can probably put some and hand toiletry things is here or find some silk plants and put them in, just an easy way to decorate your house.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can probably put some and hand toiletry things is here or find some silk plants and put them in, just an easy way to decorate your house.",
+  "metadata": {
+    "video_id": "0ot_-8n4zNk",
+    "sentence_id": "0ot_-8n4zNk_3",
+    "video_name": "0ot_-8n4zNk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.005982+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14309WSFpWg_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14309WSFpWg-8-rgb_front.mp4",
+  "duration_sec": 19.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.81,
+      "end": 19.81,
+      "label": "If you want someone to say that guy or that girl has amazing stage presence, all you have to do is have confidence.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you want someone to say that guy or that girl has amazing stage presence, all you have to do is have confidence.",
+  "metadata": {
+    "video_id": "14309WSFpWg",
+    "sentence_id": "14309WSFpWg_4",
+    "video_name": "14309WSFpWg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.430383+00:00Z"
+  }
+}

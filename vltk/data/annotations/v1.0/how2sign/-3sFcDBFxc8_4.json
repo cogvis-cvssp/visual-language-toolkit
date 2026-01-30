@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-3sFcDBFxc8_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-3sFcDBFxc8-5-rgb_front.mp4",
+  "duration_sec": 44.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.36,
+      "end": 44.62,
+      "label": "Well, you should light all around the fire, two, three, four spots if you can.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Well, you should light all around the fire, two, three, four spots if you can.",
+  "metadata": {
+    "video_id": "-3sFcDBFxc8",
+    "sentence_id": "-3sFcDBFxc8_4",
+    "video_name": "-3sFcDBFxc8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.085716+00:00Z"
+  }
+}

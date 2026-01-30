@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-AVtT8Kl-fs_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-AVtT8Kl-fs-8-rgb_front.mp4",
+  "duration_sec": 95.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.88,
+      "end": 95.86,
+      "label": "See how far off we are or how on we are and you can see we're right on with that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "See how far off we are or how on we are and you can see we're right on with that.",
+  "metadata": {
+    "video_id": "-AVtT8Kl-fs",
+    "sentence_id": "-AVtT8Kl-fs_17",
+    "video_name": "-AVtT8Kl-fs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.185203+00:00Z"
+  }
+}

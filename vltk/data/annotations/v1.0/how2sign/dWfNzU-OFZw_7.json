@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dWfNzU-OFZw_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dWfNzU-OFZw-8-rgb_front.mp4",
+  "duration_sec": 87.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.97,
+      "end": 87.72,
+      "label": "And again you want to start at the corner and work your way down to the, where it's joined; o.k... Place that down and then just pat the napkin in place.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And again you want to start at the corner and work your way down to the, where it's joined; o.k... Place that down and then just pat the napkin in place.",
+  "metadata": {
+    "video_id": "dWfNzU-OFZw",
+    "sentence_id": "dWfNzU-OFZw_7",
+    "video_name": "dWfNzU-OFZw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.220720+00:00Z"
+  }
+}

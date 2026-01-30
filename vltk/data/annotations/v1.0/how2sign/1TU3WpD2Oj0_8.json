@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1TU3WpD2Oj0_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1TU3WpD2Oj0-5-rgb_front.mp4",
+  "duration_sec": 48.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.36,
+      "end": 48.4,
+      "label": "We go ahead and do the other side the same with the windows.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We go ahead and do the other side the same with the windows.",
+  "metadata": {
+    "video_id": "1TU3WpD2Oj0",
+    "sentence_id": "1TU3WpD2Oj0_8",
+    "video_name": "1TU3WpD2Oj0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.144500+00:00Z"
+  }
+}

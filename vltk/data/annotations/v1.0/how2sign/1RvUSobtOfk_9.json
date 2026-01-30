@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1RvUSobtOfk_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1RvUSobtOfk-5-rgb_front.mp4",
+  "duration_sec": 77.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.96,
+      "end": 77.9,
+      "label": "So, that is no longer flat wash, but it becomes a graded wash.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, that is no longer flat wash, but it becomes a graded wash.",
+  "metadata": {
+    "video_id": "1RvUSobtOfk",
+    "sentence_id": "1RvUSobtOfk_9",
+    "video_name": "1RvUSobtOfk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.096739+00:00Z"
+  }
+}

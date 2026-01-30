@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-K4NO4YYYmYY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/K4NO4YYYmYY.mp4",
+  "glosses": [
+    "madam"
+  ],
+  "metadata": {
+    "word": "madam",
+    "entry_word": "gentlewoman",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/K4NO4YYYmYY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/madam"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.064664+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "De2llnXYz1U_12_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/De2llnXYz1U-5-rgb_front.mp4",
+  "duration_sec": 114.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.36,
+      "end": 114.65,
+      "label": "So don't yell, know the number that you're going to call. Know if it's national that you have to dial 1 before the telephone number and speaks softly, speaks clearly; Kathy Pabst Robshaw, Telephone Effectiveness.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So don't yell, know the number that you're going to call. Know if it's national that you have to dial 1 before the telephone number and speaks softly, speaks clearly; Kathy Pabst Robshaw, Telephone Effectiveness.",
+  "metadata": {
+    "video_id": "De2llnXYz1U",
+    "sentence_id": "De2llnXYz1U_12_13",
+    "video_name": "De2llnXYz1U-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.833675+00:00Z"
+  }
+}

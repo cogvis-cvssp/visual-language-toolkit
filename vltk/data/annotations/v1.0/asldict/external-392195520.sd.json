@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392195520.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392195520.sd.mp4?s=b4448fa38fe7ce85bea94fc5561ed1fda19541fc&profile_id=164",
+  "glosses": [
+    "of import"
+  ],
+  "metadata": {
+    "word": "of import",
+    "entry_word": "Important",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392195520.sd.mp4?s=b4448fa38fe7ce85bea94fc5561ed1fda19541fc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/of-import"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.595067+00:00Z"
+  }
+}

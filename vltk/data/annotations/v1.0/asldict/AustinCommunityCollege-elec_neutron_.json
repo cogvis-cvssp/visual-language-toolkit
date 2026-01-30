@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-elec_neutron_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/elec_neutron_.mp4",
+  "glosses": [
+    "neutron"
+  ],
+  "metadata": {
+    "word": "neutron",
+    "entry_word": "Neutron",
+    "entry_source": "Austin Community College (Electrical)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/elec_neutron_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/neutron"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.212784+00:00Z"
+  }
+}

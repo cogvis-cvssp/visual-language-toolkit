@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BCtE6AS7Cv4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BCtE6AS7Cv4.mp4",
+  "glosses": [
+    "necklace"
+  ],
+  "metadata": {
+    "word": "necklace",
+    "entry_word": "necklace",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BCtE6AS7Cv4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/necklace"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.146499+00:00Z"
+  }
+}

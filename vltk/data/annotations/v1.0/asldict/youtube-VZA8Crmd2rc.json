@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VZA8Crmd2rc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VZA8Crmd2rc.mp4",
+  "glosses": [
+    "jaunty"
+  ],
+  "metadata": {
+    "word": "jaunty",
+    "entry_word": "chipper",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VZA8Crmd2rc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/jaunty"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.127551+00:00Z"
+  }
+}

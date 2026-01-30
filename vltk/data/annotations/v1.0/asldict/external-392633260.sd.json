@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392633260.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392633260.sd.mp4?s=80e1a7646ed97359553ad4f82170f952bf255ce6&profile_id=164",
+  "glosses": [
+    "woodcarving"
+  ],
+  "metadata": {
+    "word": "woodcarving",
+    "entry_word": "Woodcarving",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392633260.sd.mp4?s=80e1a7646ed97359553ad4f82170f952bf255ce6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/woodcarving"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.245398+00:00Z"
+  }
+}

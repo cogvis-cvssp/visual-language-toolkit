@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cP4ZkVUIKGE_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cP4ZkVUIKGE-9-rgb_front.mp4",
+  "duration_sec": 58.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.61,
+      "end": 58.39,
+      "label": "The plant still seems to survive.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The plant still seems to survive.",
+  "metadata": {
+    "video_id": "cP4ZkVUIKGE",
+    "sentence_id": "cP4ZkVUIKGE_13",
+    "video_name": "cP4ZkVUIKGE-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.006290+00:00Z"
+  }
+}

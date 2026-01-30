@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-E2jFWjNHt5g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/E2jFWjNHt5g.mp4",
+  "glosses": [
+    "predestinationist"
+  ],
+  "metadata": {
+    "word": "predestinationist",
+    "entry_word": "fatalist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/E2jFWjNHt5g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/predestinationist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.815225+00:00Z"
+  }
+}

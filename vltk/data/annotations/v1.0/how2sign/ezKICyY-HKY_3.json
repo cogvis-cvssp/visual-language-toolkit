@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ezKICyY-HKY_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ezKICyY-HKY-2-rgb_front.mp4",
+  "duration_sec": 37.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.84,
+      "end": 37.16,
+      "label": "If you're in trying to keep volume, what you're going to do is put a root lifter, if you have one, and then you can just spray that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're in trying to keep volume, what you're going to do is put a root lifter, if you have one, and then you can just spray that.",
+  "metadata": {
+    "video_id": "ezKICyY-HKY",
+    "sentence_id": "ezKICyY-HKY_3",
+    "video_name": "ezKICyY-HKY-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.533412+00:00Z"
+  }
+}

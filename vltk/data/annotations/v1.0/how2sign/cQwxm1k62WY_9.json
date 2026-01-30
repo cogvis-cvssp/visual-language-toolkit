@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cQwxm1k62WY_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cQwxm1k62WY-5-rgb_front.mp4",
+  "duration_sec": 70.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.76,
+      "end": 70.61,
+      "label": "And it's just enough light for all the plants to have light at night as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And it's just enough light for all the plants to have light at night as well.",
+  "metadata": {
+    "video_id": "cQwxm1k62WY",
+    "sentence_id": "cQwxm1k62WY_9",
+    "video_name": "cQwxm1k62WY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.022904+00:00Z"
+  }
+}

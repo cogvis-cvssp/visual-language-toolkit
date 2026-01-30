@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ku1x_9EC3Y0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ku1x_9EC3Y0.mp4",
+  "glosses": [
+    "leger"
+  ],
+  "metadata": {
+    "word": "leger",
+    "entry_word": "ledger",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ku1x_9EC3Y0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/leger"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.618656+00:00Z"
+  }
+}

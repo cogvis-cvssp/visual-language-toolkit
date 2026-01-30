@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CKO9_7Msf9c_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CKO9_7Msf9c-5-rgb_front.mp4",
+  "duration_sec": 22.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.81,
+      "end": 22.04,
+      "label": "If you look at a taper you will see that there is a small size and a larger size.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you look at a taper you will see that there is a small size and a larger size.",
+  "metadata": {
+    "video_id": "CKO9_7Msf9c",
+    "sentence_id": "CKO9_7Msf9c_2",
+    "video_name": "CKO9_7Msf9c-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.473944+00:00Z"
+  }
+}

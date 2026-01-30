@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14vF1lPQCgc_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14vF1lPQCgc-8-rgb_front.mp4",
+  "duration_sec": 135.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 127.62,
+      "end": 135.92,
+      "label": "Let me cut the knot off of the pre-strung beads and pull that up and go to our next marked off section.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Let me cut the knot off of the pre-strung beads and pull that up and go to our next marked off section.",
+  "metadata": {
+    "video_id": "14vF1lPQCgc",
+    "sentence_id": "14vF1lPQCgc_21",
+    "video_name": "14vF1lPQCgc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.478077+00:00Z"
+  }
+}

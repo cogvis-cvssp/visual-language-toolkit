@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392280709.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392280709.sd.mp4?s=f9a3fcdc9cd4cefd07d66d8221b6f2a7b77d2d1f&profile_id=164",
+  "glosses": [
+    "lynx"
+  ],
+  "metadata": {
+    "word": "lynx",
+    "entry_word": "Lynx",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392280709.sd.mp4?s=f9a3fcdc9cd4cefd07d66d8221b6f2a7b77d2d1f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/lynx"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.043629+00:00Z"
+  }
+}

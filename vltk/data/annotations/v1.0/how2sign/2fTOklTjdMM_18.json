@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2fTOklTjdMM_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2fTOklTjdMM-1-rgb_front.mp4",
+  "duration_sec": 98.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.24,
+      "end": 98.35,
+      "label": "Sometimes you can find corrosion inside one of your battery cables by using a razor and slicing open the rubber shielding on the cable.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Sometimes you can find corrosion inside one of your battery cables by using a razor and slicing open the rubber shielding on the cable.",
+  "metadata": {
+    "video_id": "2fTOklTjdMM",
+    "sentence_id": "2fTOklTjdMM_18",
+    "video_name": "2fTOklTjdMM-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.433215+00:00Z"
+  }
+}

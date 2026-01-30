@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XjJpYLkYVII",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XjJpYLkYVII.mp4",
+  "glosses": [
+    "pass"
+  ],
+  "metadata": {
+    "word": "pass",
+    "entry_word": "clear",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XjJpYLkYVII.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pass"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.058322+00:00Z"
+  }
+}

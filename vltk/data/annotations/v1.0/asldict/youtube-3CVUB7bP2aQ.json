@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3CVUB7bP2aQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3CVUB7bP2aQ.mp4",
+  "glosses": [
+    "nonmagnetic"
+  ],
+  "metadata": {
+    "word": "nonmagnetic",
+    "entry_word": "nonmagnetic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3CVUB7bP2aQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonmagnetic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.382355+00:00Z"
+  }
+}

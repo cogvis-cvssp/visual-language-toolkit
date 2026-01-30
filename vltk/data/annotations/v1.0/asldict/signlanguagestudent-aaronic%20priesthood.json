@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-aaronic%20priesthood",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aaronic%20priesthood.mp4",
+  "glosses": [
+    "aaronic priesthood"
+  ],
+  "metadata": {
+    "word": "aaronic priesthood",
+    "entry_word": "aaronic priesthood",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/aaronic%20priesthood.mp4",
+    "word_page_link": "https://www.signasl.org/sign/aaronic-priesthood"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.015415+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xyM45H1ajFA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xyM45H1ajFA.mp4",
+  "glosses": [
+    "nonstrategic"
+  ],
+  "metadata": {
+    "word": "nonstrategic",
+    "entry_word": "nonstrategic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xyM45H1ajFA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonstrategic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.401679+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1AaO0RFu9j8_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1AaO0RFu9j8-8-rgb_front.mp4",
+  "duration_sec": 50.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.01,
+      "end": 50.31,
+      "label": "There's always excuses, always excuses.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's always excuses, always excuses.",
+  "metadata": {
+    "video_id": "1AaO0RFu9j8",
+    "sentence_id": "1AaO0RFu9j8_15",
+    "video_name": "1AaO0RFu9j8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.661221+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "097l3R1JCFQ_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/097l3R1JCFQ-5-rgb_front.mp4",
+  "duration_sec": 71.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.67,
+      "end": 71.21,
+      "label": "Let's get some nice tortillas, at least get some flour ones.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Let's get some nice tortillas, at least get some flour ones.",
+  "metadata": {
+    "video_id": "097l3R1JCFQ",
+    "sentence_id": "097l3R1JCFQ_13",
+    "video_name": "097l3R1JCFQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.745013+00:00Z"
+  }
+}

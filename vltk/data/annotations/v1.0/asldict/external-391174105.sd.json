@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391174105.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391174105.sd.mp4?s=719c5d79a8f96ad9331936c84a72bc478c00a0d4&profile_id=164",
+  "glosses": [
+    "Commonwealth of Australia"
+  ],
+  "metadata": {
+    "word": "Commonwealth of Australia",
+    "entry_word": "Australia",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391174105.sd.mp4?s=719c5d79a8f96ad9331936c84a72bc478c00a0d4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/commonwealth-of-australia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.955984+00:00Z"
+  }
+}

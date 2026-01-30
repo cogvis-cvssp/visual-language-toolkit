@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14vF1lPQCgc_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14vF1lPQCgc-8-rgb_front.mp4",
+  "duration_sec": 48.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.15,
+      "end": 48.21,
+      "label": "And, hold that taut and just slide the needle through the beads.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, hold that taut and just slide the needle through the beads.",
+  "metadata": {
+    "video_id": "14vF1lPQCgc",
+    "sentence_id": "14vF1lPQCgc_7",
+    "video_name": "14vF1lPQCgc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.481497+00:00Z"
+  }
+}

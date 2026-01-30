@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D2nOIpFXjYE_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D2nOIpFXjYE-5-rgb_front.mp4",
+  "duration_sec": 106.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 98.89,
+      "end": 106.44,
+      "label": "It makes you as an investment that you're going to have a five or ten year warranty for the product you're going to buy, it's going to last.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It makes you as an investment that you're going to have a five or ten year warranty for the product you're going to buy, it's going to last.",
+  "metadata": {
+    "video_id": "D2nOIpFXjYE",
+    "sentence_id": "D2nOIpFXjYE_15",
+    "video_name": "D2nOIpFXjYE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.648425+00:00Z"
+  }
+}

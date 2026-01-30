@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-vare3yiY1ls",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vare3yiY1ls.mp4",
+  "glosses": [
+    "leastwise"
+  ],
+  "metadata": {
+    "word": "leastwise",
+    "entry_word": "leastwise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/vare3yiY1ls.mp4",
+    "word_page_link": "https://www.signasl.org/sign/leastwise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.588958+00:00Z"
+  }
+}

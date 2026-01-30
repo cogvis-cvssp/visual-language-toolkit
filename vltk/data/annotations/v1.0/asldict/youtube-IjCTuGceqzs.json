@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-IjCTuGceqzs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IjCTuGceqzs.mp4",
+  "glosses": [
+    "charge phone"
+  ],
+  "metadata": {
+    "word": "charge phone",
+    "entry_word": "charge phone",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/IjCTuGceqzs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/charge-phone"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.371114+00:00Z"
+  }
+}

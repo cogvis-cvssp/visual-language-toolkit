@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-EdUkSqns3U_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-EdUkSqns3U-3-rgb_front.mp4",
+  "duration_sec": 81.19,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.04,
+      "end": 81.19,
+      "label": "Next segment.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Next segment.",
+  "metadata": {
+    "video_id": "-EdUkSqns3U",
+    "sentence_id": "-EdUkSqns3U_11",
+    "video_name": "-EdUkSqns3U-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.270141+00:00Z"
+  }
+}

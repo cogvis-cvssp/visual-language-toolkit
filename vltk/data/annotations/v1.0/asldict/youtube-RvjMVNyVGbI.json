@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RvjMVNyVGbI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RvjMVNyVGbI.mp4",
+  "glosses": [
+    "centrepiece"
+  ],
+  "metadata": {
+    "word": "centrepiece",
+    "entry_word": "centerpiece",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RvjMVNyVGbI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/centrepiece"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.270772+00:00Z"
+  }
+}

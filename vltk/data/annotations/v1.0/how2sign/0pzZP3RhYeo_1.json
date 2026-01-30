@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0pzZP3RhYeo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0pzZP3RhYeo-5-rgb_front.mp4",
+  "duration_sec": 40.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.52,
+      "end": 40.9,
+      "label": "Now come on down to your side and you want your elbows directly underneath your shoulders so you are resting on your forearm, lift up out of your rib cage, abdominals in, your hips are stacked, one on top of the other and your bottom leg is turned out and anchored.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now come on down to your side and you want your elbows directly underneath your shoulders so you are resting on your forearm, lift up out of your rib cage, abdominals in, your hips are stacked, one on top of the other and your bottom leg is turned out and anchored.",
+  "metadata": {
+    "video_id": "0pzZP3RhYeo",
+    "sentence_id": "0pzZP3RhYeo_1",
+    "video_name": "0pzZP3RhYeo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.032088+00:00Z"
+  }
+}

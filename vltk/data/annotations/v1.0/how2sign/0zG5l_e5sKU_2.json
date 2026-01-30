@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0zG5l_e5sKU_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0zG5l_e5sKU-5-rgb_front.mp4",
+  "duration_sec": 26.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.8,
+      "end": 26.64,
+      "label": "So when we are talking about loops, we are talking about letters such as h, where you see there is an upper loop or g, where there is a lower loop.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So when we are talking about loops, we are talking about letters such as h, where you see there is an upper loop or g, where there is a lower loop.",
+  "metadata": {
+    "video_id": "0zG5l_e5sKU",
+    "sentence_id": "0zG5l_e5sKU_2",
+    "video_name": "0zG5l_e5sKU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.258120+00:00Z"
+  }
+}

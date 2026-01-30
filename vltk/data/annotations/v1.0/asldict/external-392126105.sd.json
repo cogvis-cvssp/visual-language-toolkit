@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392126105.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392126105.sd.mp4?s=77827ff0bf234b27b67b774b2bc553496d741092&profile_id=164",
+  "glosses": [
+    "make full"
+  ],
+  "metadata": {
+    "word": "make full",
+    "entry_word": "Fill Up",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392126105.sd.mp4?s=77827ff0bf234b27b67b774b2bc553496d741092&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/make-full"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.117035+00:00Z"
+  }
+}

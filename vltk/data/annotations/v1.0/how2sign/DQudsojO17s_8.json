@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DQudsojO17s_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DQudsojO17s-8-rgb_front.mp4",
+  "duration_sec": 27.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.24,
+      "end": 27.75,
+      "label": "We're going to start by lifting the hip up and we're going to do a little step down in two parts.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to start by lifting the hip up and we're going to do a little step down in two parts.",
+  "metadata": {
+    "video_id": "DQudsojO17s",
+    "sentence_id": "DQudsojO17s_8",
+    "video_name": "DQudsojO17s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.755629+00:00Z"
+  }
+}

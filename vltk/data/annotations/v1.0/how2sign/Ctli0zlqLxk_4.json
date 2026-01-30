@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Ctli0zlqLxk_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Ctli0zlqLxk-3-rgb_front.mp4",
+  "duration_sec": 26.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.52,
+      "end": 26.59,
+      "label": "You can drink tea and coffee but if you are going to go out to one of the night club versions such as are we, expect kind of a different experience.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can drink tea and coffee but if you are going to go out to one of the night club versions such as are we, expect kind of a different experience.",
+  "metadata": {
+    "video_id": "Ctli0zlqLxk",
+    "sentence_id": "Ctli0zlqLxk_4",
+    "video_name": "Ctli0zlqLxk-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.604783+00:00Z"
+  }
+}

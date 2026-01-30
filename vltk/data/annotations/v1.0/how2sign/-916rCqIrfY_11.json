@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-916rCqIrfY_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-916rCqIrfY-5-rgb_front.mp4",
+  "duration_sec": 76.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.15,
+      "end": 76.04,
+      "label": "What I might want to do, instead of kicking the body like I said, here, (demo) is come in and kick the leg out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What I might want to do, instead of kicking the body like I said, here, (demo) is come in and kick the leg out.",
+  "metadata": {
+    "video_id": "-916rCqIrfY",
+    "sentence_id": "-916rCqIrfY_11",
+    "video_name": "-916rCqIrfY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.139226+00:00Z"
+  }
+}

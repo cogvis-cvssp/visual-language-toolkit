@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "csEuySpZgAo_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/csEuySpZgAo-5-rgb_front.mp4",
+  "duration_sec": 35.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.82,
+      "end": 35.11,
+      "label": "This was due to the fact that vaudeville, it's main venue, ceased to exist.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This was due to the fact that vaudeville, it's main venue, ceased to exist.",
+  "metadata": {
+    "video_id": "csEuySpZgAo",
+    "sentence_id": "csEuySpZgAo_3",
+    "video_name": "csEuySpZgAo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.128479+00:00Z"
+  }
+}

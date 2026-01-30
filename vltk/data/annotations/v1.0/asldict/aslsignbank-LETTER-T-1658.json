@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-LETTER-T-1658",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LETTER-T-1658.mp4",
+  "glosses": [
+    "thyroxine"
+  ],
+  "metadata": {
+    "word": "thyroxine",
+    "entry_word": "T",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/LETTER-T-1658.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thyroxine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.573561+00:00Z"
+  }
+}

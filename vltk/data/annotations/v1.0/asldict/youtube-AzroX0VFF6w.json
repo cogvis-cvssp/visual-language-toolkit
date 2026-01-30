@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-AzroX0VFF6w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/AzroX0VFF6w.mp4",
+  "glosses": [
+    "crown"
+  ],
+  "metadata": {
+    "word": "crown",
+    "entry_word": "coronate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/AzroX0VFF6w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/crown"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.601673+00:00Z"
+  }
+}

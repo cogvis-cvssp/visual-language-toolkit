@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aPlDljTG2Bo_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aPlDljTG2Bo-1-rgb_front.mp4",
+  "duration_sec": 96.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.63,
+      "end": 96.06,
+      "label": "Every time you do this, soon the bird will learn that you leaving the room means that there's going to be treats in the cage.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Every time you do this, soon the bird will learn that you leaving the room means that there's going to be treats in the cage.",
+  "metadata": {
+    "video_id": "aPlDljTG2Bo",
+    "sentence_id": "aPlDljTG2Bo_19",
+    "video_name": "aPlDljTG2Bo-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.491489+00:00Z"
+  }
+}

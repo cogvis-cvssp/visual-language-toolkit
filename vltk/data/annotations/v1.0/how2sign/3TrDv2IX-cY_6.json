@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3TrDv2IX-cY_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3TrDv2IX-cY-5-rgb_front.mp4",
+  "duration_sec": 61.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.11,
+      "end": 61.67,
+      "label": "And you can just section your hair off, grab some hair, and you can use foil, wax paper, you could even just paint it on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you can just section your hair off, grab some hair, and you can use foil, wax paper, you could even just paint it on.",
+  "metadata": {
+    "video_id": "3TrDv2IX-cY",
+    "sentence_id": "3TrDv2IX-cY_6",
+    "video_name": "3TrDv2IX-cY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.689600+00:00Z"
+  }
+}

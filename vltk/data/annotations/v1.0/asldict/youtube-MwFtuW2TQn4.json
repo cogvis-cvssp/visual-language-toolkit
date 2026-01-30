@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MwFtuW2TQn4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MwFtuW2TQn4.mp4",
+  "glosses": [
+    "leviathan"
+  ],
+  "metadata": {
+    "word": "leviathan",
+    "entry_word": "leviathan",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MwFtuW2TQn4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/leviathan"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.668497+00:00Z"
+  }
+}

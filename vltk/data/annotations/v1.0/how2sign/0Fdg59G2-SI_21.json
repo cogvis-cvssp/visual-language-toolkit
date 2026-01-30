@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Fdg59G2-SI_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Fdg59G2-SI-2-rgb_front.mp4",
+  "duration_sec": 100.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 94.73,
+      "end": 100.98,
+      "label": "In the mean time let's make sure that we have drained our rice thoroughly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In the mean time let's make sure that we have drained our rice thoroughly.",
+  "metadata": {
+    "video_id": "0Fdg59G2-SI",
+    "sentence_id": "0Fdg59G2-SI_21",
+    "video_name": "0Fdg59G2-SI-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.880089+00:00Z"
+  }
+}

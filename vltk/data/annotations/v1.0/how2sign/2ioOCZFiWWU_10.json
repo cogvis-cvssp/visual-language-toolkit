@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2ioOCZFiWWU_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2ioOCZFiWWU-5-rgb_front.mp4",
+  "duration_sec": 106.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.58,
+      "end": 106.88,
+      "label": "Now we're going to put our G string on, same thing as before put it in that slot on the tail piece.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now we're going to put our G string on, same thing as before put it in that slot on the tail piece.",
+  "metadata": {
+    "video_id": "2ioOCZFiWWU",
+    "sentence_id": "2ioOCZFiWWU_10",
+    "video_name": "2ioOCZFiWWU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.450331+00:00Z"
+  }
+}

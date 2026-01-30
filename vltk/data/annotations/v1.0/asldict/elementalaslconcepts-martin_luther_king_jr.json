@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-martin_luther_king_jr",
+  "dataset": "asldict",
+  "video_relative_path": "videos/martin_luther_king_jr.mp4",
+  "glosses": [
+    "Martin Luther King"
+  ],
+  "metadata": {
+    "word": "Martin Luther King",
+    "entry_word": "Dr. Martin Luther King",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/martin_luther_king_jr.mp4",
+    "word_page_link": "https://www.signasl.org/sign/martin-luther-king"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.251201+00:00Z"
+  }
+}

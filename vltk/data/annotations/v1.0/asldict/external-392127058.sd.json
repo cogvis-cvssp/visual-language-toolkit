@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392127058.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392127058.sd.mp4?s=b34309e38f69de6064c31fecfdf51f8489fc441d&profile_id=164",
+  "glosses": [
+    "terminate"
+  ],
+  "metadata": {
+    "word": "terminate",
+    "entry_word": "finish",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392127058.sd.mp4?s=b34309e38f69de6064c31fecfdf51f8489fc441d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/terminate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.371965+00:00Z"
+  }
+}

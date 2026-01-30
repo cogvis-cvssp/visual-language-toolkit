@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-nsTXA4aPcN8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nsTXA4aPcN8.mp4",
+  "glosses": [
+    "freakier"
+  ],
+  "metadata": {
+    "word": "freakier",
+    "entry_word": "freakier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/nsTXA4aPcN8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/freakier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.532416+00:00Z"
+  }
+}

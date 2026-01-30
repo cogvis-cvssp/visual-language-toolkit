@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392876870.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392876870.sd.mp4?s=b49a4ac6dc437600037a10d7aa56d72c18e72840&profile_id=164",
+  "glosses": [
+    "worthless"
+  ],
+  "metadata": {
+    "word": "worthless",
+    "entry_word": "Worthless",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392876870.sd.mp4?s=b49a4ac6dc437600037a10d7aa56d72c18e72840&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/worthless"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.302858+00:00Z"
+  }
+}

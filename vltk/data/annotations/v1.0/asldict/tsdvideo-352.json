@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-352",
+  "dataset": "asldict",
+  "video_relative_path": "videos/352.mp4",
+  "glosses": [
+    "transposition"
+  ],
+  "metadata": {
+    "word": "transposition",
+    "entry_word": "substitution",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/352.mp4",
+    "word_page_link": "https://www.signasl.org/sign/transposition"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.894943+00:00Z"
+  }
+}

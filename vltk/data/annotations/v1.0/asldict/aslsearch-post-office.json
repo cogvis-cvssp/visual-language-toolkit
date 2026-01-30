@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-post-office",
+  "dataset": "asldict",
+  "video_relative_path": "videos/post-office.mp4",
+  "glosses": [
+    "post office"
+  ],
+  "metadata": {
+    "word": "post office",
+    "entry_word": "post office",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/post-office.mp4",
+    "word_page_link": "https://www.signasl.org/sign/post-office"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.730173+00:00Z"
+  }
+}

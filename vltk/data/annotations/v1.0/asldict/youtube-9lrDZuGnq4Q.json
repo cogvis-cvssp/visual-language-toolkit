@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-9lrDZuGnq4Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9lrDZuGnq4Q.mp4",
+  "glosses": [
+    "fillet"
+  ],
+  "metadata": {
+    "word": "fillet",
+    "entry_word": "filet",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/9lrDZuGnq4Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fillet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.076534+00:00Z"
+  }
+}

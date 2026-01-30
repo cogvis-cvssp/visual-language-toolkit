@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-55Ilrbkq2uk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/55Ilrbkq2uk.mp4",
+  "glosses": [
+    "priestliness"
+  ],
+  "metadata": {
+    "word": "priestliness",
+    "entry_word": "priestliness",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/55Ilrbkq2uk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/priestliness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.917467+00:00Z"
+  }
+}

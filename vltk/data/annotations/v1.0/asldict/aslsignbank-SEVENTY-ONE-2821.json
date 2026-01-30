@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-SEVENTY-ONE-2821",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SEVENTY-ONE-2821.mp4",
+  "glosses": [
+    "seventy one"
+  ],
+  "metadata": {
+    "word": "seventy one",
+    "entry_word": "71",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/SEVENTY-ONE-2821.mp4",
+    "word_page_link": "https://www.signasl.org/sign/seventy-one"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.641481+00:00Z"
+  }
+}

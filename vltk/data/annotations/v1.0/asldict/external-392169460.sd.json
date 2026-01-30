@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392169460.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392169460.sd.mp4?s=01587ee927f86b78904eaae0470e25b9dd98f63f&profile_id=164",
+  "glosses": [
+    "hearing aids"
+  ],
+  "metadata": {
+    "word": "hearing aids",
+    "entry_word": "Hearing Aid",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392169460.sd.mp4?s=01587ee927f86b78904eaae0470e25b9dd98f63f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hearing-aids"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.849112+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-anger",
+  "dataset": "asldict",
+  "video_relative_path": "videos/anger.mp4",
+  "glosses": [
+    "wrath"
+  ],
+  "metadata": {
+    "word": "wrath",
+    "entry_word": "anger",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/anger.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wrath"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.312952+00:00Z"
+  }
+}

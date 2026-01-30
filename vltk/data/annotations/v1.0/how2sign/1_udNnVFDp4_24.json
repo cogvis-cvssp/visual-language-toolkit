@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1_udNnVFDp4_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1_udNnVFDp4-8-rgb_front.mp4",
+  "duration_sec": 75.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.95,
+      "end": 75.08,
+      "label": "Now, again this technique takes a little bit of timing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, again this technique takes a little bit of timing.",
+  "metadata": {
+    "video_id": "1_udNnVFDp4",
+    "sentence_id": "1_udNnVFDp4_24",
+    "video_name": "1_udNnVFDp4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.405531+00:00Z"
+  }
+}

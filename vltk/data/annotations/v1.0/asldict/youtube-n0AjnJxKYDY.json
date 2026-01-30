@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-n0AjnJxKYDY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/n0AjnJxKYDY.mp4",
+  "glosses": [
+    "severity"
+  ],
+  "metadata": {
+    "word": "severity",
+    "entry_word": "hardship",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/n0AjnJxKYDY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/severity"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.645888+00:00Z"
+  }
+}

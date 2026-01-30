@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3S3CGwIQgVk_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3S3CGwIQgVk-5-rgb_front.mp4",
+  "duration_sec": 186.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 178.22,
+      "end": 186.83,
+      "label": "And now we go ahead and place the picture in between both pieces of cardboard and cover it with the plastic and we'll have a nice seal for our picture frame.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And now we go ahead and place the picture in between both pieces of cardboard and cover it with the plastic and we'll have a nice seal for our picture frame.",
+  "metadata": {
+    "video_id": "3S3CGwIQgVk",
+    "sentence_id": "3S3CGwIQgVk_13",
+    "video_name": "3S3CGwIQgVk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.672235+00:00Z"
+  }
+}

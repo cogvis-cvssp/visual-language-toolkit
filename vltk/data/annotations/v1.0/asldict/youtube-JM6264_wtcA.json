@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JM6264_wtcA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JM6264_wtcA.mp4",
+  "glosses": [
+    "Republic of Cape Verde"
+  ],
+  "metadata": {
+    "word": "Republic of Cape Verde",
+    "entry_word": "Cape Verde",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JM6264_wtcA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-cape-verde"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.805022+00:00Z"
+  }
+}

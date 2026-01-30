@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sb9quJRdQpE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sb9quJRdQpE.mp4",
+  "glosses": [
+    "vulgar"
+  ],
+  "metadata": {
+    "word": "vulgar",
+    "entry_word": "dirty (profane)",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sb9quJRdQpE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vulgar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.849626+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391193096.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391193096.sd.mp4?s=cde6df4c24b6ac038b93ca7bfa73a1845975e6fd&profile_id=164",
+  "glosses": [
+    "Barbados"
+  ],
+  "metadata": {
+    "word": "Barbados",
+    "entry_word": "Barbados",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391193096.sd.mp4?s=cde6df4c24b6ac038b93ca7bfa73a1845975e6fd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/barbados"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.593563+00:00Z"
+  }
+}

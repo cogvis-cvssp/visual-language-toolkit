@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-under",
+  "dataset": "asldict",
+  "video_relative_path": "videos/under.mp4",
+  "glosses": [
+    "under"
+  ],
+  "metadata": {
+    "word": "under",
+    "entry_word": "under",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/under.mp4",
+    "word_page_link": "https://www.signasl.org/sign/under"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.276918+00:00Z"
+  }
+}

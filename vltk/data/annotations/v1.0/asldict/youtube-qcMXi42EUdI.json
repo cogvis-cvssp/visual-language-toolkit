@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qcMXi42EUdI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qcMXi42EUdI.mp4",
+  "glosses": [
+    "bah"
+  ],
+  "metadata": {
+    "word": "bah",
+    "entry_word": "bah",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qcMXi42EUdI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bah"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.514874+00:00Z"
+  }
+}

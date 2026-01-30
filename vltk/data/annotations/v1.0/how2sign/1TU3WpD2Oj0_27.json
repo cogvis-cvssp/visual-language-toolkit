@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1TU3WpD2Oj0_27",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1TU3WpD2Oj0-5-rgb_front.mp4",
+  "duration_sec": 317.77,
+  "split": "train",
+  "segments": [
+    {
+      "start": 305.52,
+      "end": 317.77,
+      "label": "And here, we see that once the boat is placed into water it actually does float.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And here, we see that once the boat is placed into water it actually does float.",
+  "metadata": {
+    "video_id": "1TU3WpD2Oj0",
+    "sentence_id": "1TU3WpD2Oj0_27",
+    "video_name": "1TU3WpD2Oj0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.142748+00:00Z"
+  }
+}

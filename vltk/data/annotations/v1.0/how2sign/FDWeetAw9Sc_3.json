@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FDWeetAw9Sc_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FDWeetAw9Sc-1-rgb_front.mp4",
+  "duration_sec": 21.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.69,
+      "end": 21.72,
+      "label": "Chris is coming down field, he knows to execute the stiff arm move, and once he gets upfield, he's got to draw a direct line to the end zone.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Chris is coming down field, he knows to execute the stiff arm move, and once he gets upfield, he's got to draw a direct line to the end zone.",
+  "metadata": {
+    "video_id": "FDWeetAw9Sc",
+    "sentence_id": "FDWeetAw9Sc_3",
+    "video_name": "FDWeetAw9Sc-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.212198+00:00Z"
+  }
+}

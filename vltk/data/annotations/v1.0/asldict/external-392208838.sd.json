@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392208838.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392208838.sd.mp4?s=8f5e021cca6e020f195282d7c27798de0e852dee&profile_id=164",
+  "glosses": [
+    "infantry"
+  ],
+  "metadata": {
+    "word": "infantry",
+    "entry_word": "Infantry",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392208838.sd.mp4?s=8f5e021cca6e020f195282d7c27798de0e852dee&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/infantry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.756190+00:00Z"
+  }
+}

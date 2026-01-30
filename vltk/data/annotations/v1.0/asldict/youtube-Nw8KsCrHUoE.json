@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Nw8KsCrHUoE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Nw8KsCrHUoE.mp4",
+  "glosses": [
+    "bearish"
+  ],
+  "metadata": {
+    "word": "bearish",
+    "entry_word": "bearish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Nw8KsCrHUoE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bearish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.729680+00:00Z"
+  }
+}

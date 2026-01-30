@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5agwuoxNssM_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5agwuoxNssM-5-rgb_front.mp4",
+  "duration_sec": 42.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.39,
+      "end": 42.2,
+      "label": "Then I'm going to go to the far end of the balloon where the knot is and make a small bubble.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then I'm going to go to the far end of the balloon where the knot is and make a small bubble.",
+  "metadata": {
+    "video_id": "5agwuoxNssM",
+    "sentence_id": "5agwuoxNssM_7",
+    "video_name": "5agwuoxNssM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.124842+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-DaHgBVseEjc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DaHgBVseEjc.mp4",
+  "glosses": [
+    "plural"
+  ],
+  "metadata": {
+    "word": "plural",
+    "entry_word": "plural",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/DaHgBVseEjc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/plural"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.584846+00:00Z"
+  }
+}

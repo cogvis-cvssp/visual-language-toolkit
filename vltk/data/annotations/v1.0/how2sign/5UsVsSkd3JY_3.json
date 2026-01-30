@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5UsVsSkd3JY_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5UsVsSkd3JY-3-rgb_front.mp4",
+  "duration_sec": 37.19,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.52,
+      "end": 37.19,
+      "label": "Make sure that your horse is not in a cranky sort of a mood if you are doing that, if their muscles are tight or if they are tired it's going to be harder for them to do the stretches and ultimately you want these to be a benefit to your horse.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make sure that your horse is not in a cranky sort of a mood if you are doing that, if their muscles are tight or if they are tired it's going to be harder for them to do the stretches and ultimately you want these to be a benefit to your horse.",
+  "metadata": {
+    "video_id": "5UsVsSkd3JY",
+    "sentence_id": "5UsVsSkd3JY_3",
+    "video_name": "5UsVsSkd3JY-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.093459+00:00Z"
+  }
+}

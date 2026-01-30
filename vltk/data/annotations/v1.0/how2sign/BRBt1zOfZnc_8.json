@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BRBt1zOfZnc_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BRBt1zOfZnc-3-rgb_front.mp4",
+  "duration_sec": 58.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.91,
+      "end": 58.05,
+      "label": "As you can see, today these murals, graffiti murals were done by artists who cam from New York City and it was promoted by the Varga Gallery, which is right next door to the cinema.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you can see, today these murals, graffiti murals were done by artists who cam from New York City and it was promoted by the Varga Gallery, which is right next door to the cinema.",
+  "metadata": {
+    "video_id": "BRBt1zOfZnc",
+    "sentence_id": "BRBt1zOfZnc_8",
+    "video_name": "BRBt1zOfZnc-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.280769+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5TIHwgy4F1s_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5TIHwgy4F1s-3-rgb_front.mp4",
+  "duration_sec": 26.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.9,
+      "end": 26.99,
+      "label": "One person is going to stand right there on the front of the stage and the other person is either going to be off to the side of the stage or down below so that he's off stage or off frame.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One person is going to stand right there on the front of the stage and the other person is either going to be off to the side of the stage or down below so that he's off stage or off frame.",
+  "metadata": {
+    "video_id": "5TIHwgy4F1s",
+    "sentence_id": "5TIHwgy4F1s_4",
+    "video_name": "5TIHwgy4F1s-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.088760+00:00Z"
+  }
+}

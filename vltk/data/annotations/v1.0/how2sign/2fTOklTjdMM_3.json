@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2fTOklTjdMM_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2fTOklTjdMM-1-rgb_front.mp4",
+  "duration_sec": 16.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.32,
+      "end": 16.66,
+      "label": "Some cars will have the battery in different locations.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some cars will have the battery in different locations.",
+  "metadata": {
+    "video_id": "2fTOklTjdMM",
+    "sentence_id": "2fTOklTjdMM_3",
+    "video_name": "2fTOklTjdMM-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.435695+00:00Z"
+  }
+}

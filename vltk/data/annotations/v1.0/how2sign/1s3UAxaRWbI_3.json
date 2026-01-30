@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1s3UAxaRWbI_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1s3UAxaRWbI-8-rgb_front.mp4",
+  "duration_sec": 31.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.86,
+      "end": 31.63,
+      "label": "So what I like to do is try to take any basic skill that I can about the game of basketball, and somehow find a way to do conditioning.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what I like to do is try to take any basic skill that I can about the game of basketball, and somehow find a way to do conditioning.",
+  "metadata": {
+    "video_id": "1s3UAxaRWbI",
+    "sentence_id": "1s3UAxaRWbI_3",
+    "video_name": "1s3UAxaRWbI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.007056+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zXlBfgOj_No",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zXlBfgOj_No.mp4",
+  "glosses": [
+    "pageantry"
+  ],
+  "metadata": {
+    "word": "pageantry",
+    "entry_word": "pageant",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zXlBfgOj_No.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pageantry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.935346+00:00Z"
+  }
+}

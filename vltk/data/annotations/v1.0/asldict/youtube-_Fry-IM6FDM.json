@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_Fry-IM6FDM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_Fry-IM6FDM.mp4",
+  "glosses": [
+    "molasses"
+  ],
+  "metadata": {
+    "word": "molasses",
+    "entry_word": "molasses",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_Fry-IM6FDM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/molasses"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.663235+00:00Z"
+  }
+}

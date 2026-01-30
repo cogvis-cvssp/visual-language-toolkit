@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-close-zipper",
+  "dataset": "asldict",
+  "video_relative_path": "videos/close-zipper.mp4",
+  "glosses": [
+    "close zipper"
+  ],
+  "metadata": {
+    "word": "close zipper",
+    "entry_word": "close zipper",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/close-zipper.mp4",
+    "word_page_link": "https://www.signasl.org/sign/close-zipper"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.732396+00:00Z"
+  }
+}

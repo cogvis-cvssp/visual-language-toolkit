@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TXO3R5puCQo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TXO3R5puCQo.mp4",
+  "glosses": [
+    "big word"
+  ],
+  "metadata": {
+    "word": "big word",
+    "entry_word": "big word",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TXO3R5puCQo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/big-word"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.958319+00:00Z"
+  }
+}

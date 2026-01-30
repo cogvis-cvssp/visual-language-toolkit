@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DK4Orp3D7wA_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DK4Orp3D7wA-8-rgb_front.mp4",
+  "duration_sec": 46.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.27,
+      "end": 46.05,
+      "label": "Generally, insomnia resolves itself.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Generally, insomnia resolves itself.",
+  "metadata": {
+    "video_id": "DK4Orp3D7wA",
+    "sentence_id": "DK4Orp3D7wA_7",
+    "video_name": "DK4Orp3D7wA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.718981+00:00Z"
+  }
+}

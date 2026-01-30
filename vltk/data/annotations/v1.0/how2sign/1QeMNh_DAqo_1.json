@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1QeMNh_DAqo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1QeMNh_DAqo-5-rgb_front.mp4",
+  "duration_sec": 6.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 3.18,
+      "end": 6.96,
+      "label": "And wood is probably one of the oldest forms of sculpture.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And wood is probably one of the oldest forms of sculpture.",
+  "metadata": {
+    "video_id": "1QeMNh_DAqo",
+    "sentence_id": "1QeMNh_DAqo_1",
+    "video_name": "1QeMNh_DAqo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.060535+00:00Z"
+  }
+}

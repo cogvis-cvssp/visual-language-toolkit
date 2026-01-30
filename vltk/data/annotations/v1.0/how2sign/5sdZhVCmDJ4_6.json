@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5sdZhVCmDJ4_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5sdZhVCmDJ4-4-rgb_front.mp4",
+  "duration_sec": 60.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 55.04,
+      "end": 60.04,
+      "label": "Be sure to check with your local golf course before doing so, but it should not be a problem.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Be sure to check with your local golf course before doing so, but it should not be a problem.",
+  "metadata": {
+    "video_id": "5sdZhVCmDJ4",
+    "sentence_id": "5sdZhVCmDJ4_6",
+    "video_name": "5sdZhVCmDJ4-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.190626+00:00Z"
+  }
+}

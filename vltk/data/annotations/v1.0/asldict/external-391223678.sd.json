@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391223678.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391223678.sd.mp4?s=aebfe3ed65e703e38ea131cb7dc283f3a40859af&profile_id=164",
+  "glosses": [
+    "omnibus"
+  ],
+  "metadata": {
+    "word": "omnibus",
+    "entry_word": "Bus",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391223678.sd.mp4?s=aebfe3ed65e703e38ea131cb7dc283f3a40859af&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/omnibus"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.639181+00:00Z"
+  }
+}

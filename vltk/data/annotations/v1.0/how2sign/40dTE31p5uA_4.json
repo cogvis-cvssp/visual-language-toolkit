@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "40dTE31p5uA_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/40dTE31p5uA-5-rgb_front.mp4",
+  "duration_sec": 22.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.18,
+      "end": 22.52,
+      "label": "For example, this alcove, we see the key elements of light and shadow.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For example, this alcove, we see the key elements of light and shadow.",
+  "metadata": {
+    "video_id": "40dTE31p5uA",
+    "sentence_id": "40dTE31p5uA_4",
+    "video_name": "40dTE31p5uA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.828567+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392755522.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392755522.sd.mp4?s=3113fff02808994013ed13da0982e8bef76348d7&profile_id=164",
+  "glosses": [
+    "time change"
+  ],
+  "metadata": {
+    "word": "time change",
+    "entry_word": "Time Change",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392755522.sd.mp4?s=3113fff02808994013ed13da0982e8bef76348d7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/time-change"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.623122+00:00Z"
+  }
+}

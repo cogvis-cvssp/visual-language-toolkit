@@ -1,0 +1,2285 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5778026805059422520",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5778026805059422520.mp4",
+  "duration_sec": 1446.207,
+  "segments": [
+    {
+      "start": 4.592,
+      "end": 6.612,
+      "label": "# Gather round one and all",
+      "tier": "subtitle"
+    },
+    {
+      "start": 8.292,
+      "end": 11.292,
+      "label": "# You've gotta answer the call",
+      "tier": "subtitle"
+    },
+    {
+      "start": 12.792,
+      "end": 14.672,
+      "label": "# Listen out, look around you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 14.672,
+      "end": 19.032,
+      "label": "# There's a magical world to explore",
+      "tier": "subtitle"
+    },
+    {
+      "start": 24.892,
+      "end": 30.002,
+      "label": "# There's a major adventure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 30.002,
+      "end": 33.802,
+      "label": "# Coming your way soon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 33.802,
+      "end": 38.062,
+      "label": "# So come and join us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.062,
+      "end": 41.252,
+      "label": "# In this green balloon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 41.252,
+      "end": 45.282,
+      "label": "# And when we fly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 45.282,
+      "end": 48.842,
+      "label": "# We're higher than the moon. # Moo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 48.842,
+      "end": 51.892,
+      "label": "# So join us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 51.892,
+      "end": 55.882,
+      "label": "# A-A-A-ll",
+      "tier": "subtitle"
+    },
+    {
+      "start": 55.882,
+      "end": 60.05,
+      "label": "# In our green balloo-o-o-on. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 64.79,
+      "end": 69.57,
+      "label": "I wonder if there are any marvellous mini beasts hiding in here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 69.57,
+      "end": 75.06,
+      "label": "Now, that's what I call a marvellous mini beast. Just kidding!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 75.06,
+      "end": 76.79,
+      "label": "Come on in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.79,
+      "end": 79.37,
+      "label": "They're here, everyone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 79.37,
+      "end": 81.2,
+      "label": "Hello! Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 81.2,
+      "end": 85.84,
+      "label": "Welcome to the Green Balloon Club. Is everybody here? Jay?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 85.84,
+      "end": 89.4,
+      "label": "Crouch down low, reach to the moon,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 89.4,
+      "end": 91.51,
+      "label": "Jay is in the green balloon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 91.51,
+      "end": 92.96,
+      "label": "Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.96,
+      "end": 94.65,
+      "label": "Skye?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.65,
+      "end": 96.85,
+      "label": "Crouch down low,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.85,
+      "end": 98.26,
+      "label": "reach to the moon,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 98.26,
+      "end": 100.56,
+      "label": "Skye is in the green balloon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 100.56,
+      "end": 102.48,
+      "label": "Lily-Rose?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.07,
+      "end": 106.74,
+      "label": "Crouch down low. Reach to the moon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.74,
+      "end": 109.09,
+      "label": "Lily-Rose is in the green balloon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.09,
+      "end": 111.29,
+      "label": "So you are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 111.29,
+      "end": 115.14,
+      "label": "Ant? Crouch down low, reach to the moon,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 115.14,
+      "end": 118.46,
+      "label": "Ant is in the green balloon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.46,
+      "end": 120.95,
+      "label": "Now, who else is there? Oh. Me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 122.26,
+      "end": 125.07,
+      "label": "Crouch down low, reach to the moon,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 125.07,
+      "end": 127.28,
+      "label": "Cat is in the green balloon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 129.62,
+      "end": 131.03,
+      "label": "Skipper?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 131.03,
+      "end": 133.56,
+      "label": "Crouch down low,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.56,
+      "end": 135.86,
+      "label": "reach to the moon,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 135.86,
+      "end": 138.76,
+      "label": "Skipper's in the green balloon. Good girl.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 141.34,
+      "end": 144.86,
+      "label": "Now, how about you? Let's all do the rhyme together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.86,
+      "end": 146.5,
+      "label": "ALL: Crouch down low,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 146.5,
+      "end": 148.47,
+      "label": "reach to the moon,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.47,
+      "end": 152.26,
+      "label": "we are in the green balloon!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.26,
+      "end": 156.34,
+      "label": "That was great. Now, let's do the Green Balloon Club chant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.34,
+      "end": 157.94,
+      "label": "ALL: Yay!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 163.0,
+      "end": 165.53,
+      "label": "# We love animals, plants and birds",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.53,
+      "end": 167.55,
+      "label": "# We love snails and slugs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 167.55,
+      "end": 170.41,
+      "label": "# Large and small, we love them all",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.41,
+      "end": 172.66,
+      "label": "# We never, ever step on bugs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.66,
+      "end": 176.36,
+      "label": "# Cos we are the Green Balloon Clu-u-u-b. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.36,
+      "end": 178.56,
+      "label": "Great. Now, stations, everyone!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 178.56,
+      "end": 182.36,
+      "label": "Let's look out for some Green Balloon Club members.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 182.36,
+      "end": 186.53,
+      "label": "Oh, wow, that's amazing. Is it a Green Balloon Club member?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 186.53,
+      "end": 191.64,
+      "label": "No, it's a bee. It's just landed on the end of the telescope.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 191.64,
+      "end": 194.03,
+      "label": "Let me see. ..It's flown away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.52,
+      "end": 199.33,
+      "label": "Ha! I spy some Green Balloon Club members.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 199.33,
+      "end": 200.88,
+      "label": "It's Essin and Eryl.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 200.88,
+      "end": 202.66,
+      "label": "Hello! Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 202.66,
+      "end": 204.72,
+      "label": "Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 204.72,
+      "end": 206.69,
+      "label": "Come on, do the secret sign.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 211.14,
+      "end": 213.49,
+      "label": "Hello! Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.49,
+      "end": 217.71,
+      "label": "Today we are visiting our cousin's house for a very yummy treat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 228.35,
+      "end": 229.99,
+      "label": "'At this time of year,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 229.99,
+      "end": 237.11,
+      "label": "'the brambles in the back garden are full with tasty blackberries.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.36,
+      "end": 242.79,
+      "label": "Look at all these blackberries. Mmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 242.79,
+      "end": 246.68,
+      "label": "'The light pink flowers on the bramble",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.68,
+      "end": 250.29,
+      "label": "'turn into these dark purple fruits.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.02,
+      "end": 254.93,
+      "label": "'We're going to go brambling,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.93,
+      "end": 259.15,
+      "label": "'which means picking the blackberries.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 259.15,
+      "end": 263.18,
+      "label": "Remember, you have to be careful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.18,
+      "end": 267.35,
+      "label": "'Brambles have sharp pointed thorns",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.35,
+      "end": 269.93,
+      "label": "'which can scratch and hurt you.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 269.93,
+      "end": 272.98,
+      "label": "'You should wear some clothes to protect you.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.98,
+      "end": 277.33,
+      "label": "'We have to work together to pick the juiciest fruit.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.43,
+      "end": 285.54,
+      "label": "I'm picking this one because it's different-coloured.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.52,
+      "end": 292.99,
+      "label": "'Be careful not to squash any blackberries,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.99,
+      "end": 297.35,
+      "label": "'because they leave a dark, purpley-red mark.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 297.35,
+      "end": 300.82,
+      "label": "I like...that black one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.82,
+      "end": 303.02,
+      "label": "That black one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.02,
+      "end": 306.12,
+      "label": "'Now, we need to wash the blackberries.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 308.74,
+      "end": 313.01,
+      "label": "We're mixing them all up, so that you can eat them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 313.01,
+      "end": 315.92,
+      "label": "'You can bake them in a pie,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 315.92,
+      "end": 318.68,
+      "label": "'make jam...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.28,
+      "end": 322.67,
+      "label": "'..or have them in ice lollies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.96,
+      "end": 326.93,
+      "label": "'Or just eat them whole.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 326.93,
+      "end": 328.85,
+      "label": "I like them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.85,
+      "end": 331.71,
+      "label": "'They taste sour and sweet.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 331.71,
+      "end": 334.48,
+      "label": "Ha ha ha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 334.48,
+      "end": 338.75,
+      "label": "Thanks for coming to pick blackberries with us. Bye! Bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.45,
+      "end": 341.28,
+      "label": "Bye! Bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.28,
+      "end": 346.62,
+      "label": "Blackberries are delicious, aren't they, Skye? Definitely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 346.62,
+      "end": 349.57,
+      "label": "Jay, I've got a puzzle for you to do. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.57,
+      "end": 353.89,
+      "label": "Is it tricky? Mmm, I think you should know the answer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.89,
+      "end": 355.67,
+      "label": "See if you know it too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 355.67,
+      "end": 358.11,
+      "label": "Can you see what animal this is?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 358.11,
+      "end": 361.25,
+      "label": "It looks very mixed up. Is it a bird?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 361.25,
+      "end": 362.61,
+      "label": "Yes, it's a bird.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 362.61,
+      "end": 365.61,
+      "label": "I know. It's a kingfisher.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.61,
+      "end": 369.31,
+      "label": "That's right. A beautiful, colourful kingfisher.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 369.31,
+      "end": 371.42,
+      "label": "King of the river. Well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.14,
+      "end": 377.42,
+      "label": "Look what I've found, Jay. Wow. What is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 377.42,
+      "end": 380.28,
+      "label": "I think it might be a skull of a rat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.28,
+      "end": 383.84,
+      "label": "It looks like a skull of a rat or a squirrel to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.84,
+      "end": 388.67,
+      "label": "Why do you think it's a rat? Because it's the right size,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.67,
+      "end": 392.8,
+      "label": "and from what I know about rat teeth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 392.8,
+      "end": 396.03,
+      "label": "it could just be a rat skull.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.03,
+      "end": 397.53,
+      "label": "Do you want to hold it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 397.53,
+      "end": 400.3,
+      "label": "Have you washed it? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.3,
+      "end": 402.03,
+      "label": "Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.03,
+      "end": 404.19,
+      "label": "Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 404.19,
+      "end": 406.77,
+      "label": "I know some things about rats. What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.77,
+      "end": 410.94,
+      "label": "I know they have no canines. They just have the front teeth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 410.94,
+      "end": 414.03,
+      "label": "and the back teeth. So, this could be a rat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 414.03,
+      "end": 419.61,
+      "label": "Did you know their teeth are so strong, they can bite through",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.61,
+      "end": 422.09,
+      "label": "a piece of metal that thick,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 422.09,
+      "end": 425.42,
+      "label": "erm...concrete...and bricks?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.42,
+      "end": 429.6,
+      "label": "You need very strong front teeth, and rats have that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 429.6,
+      "end": 432.92,
+      "label": "I also know that if they don't eat and nibble",
+      "tier": "subtitle"
+    },
+    {
+      "start": 432.92,
+      "end": 435.83,
+      "label": "that these teeth will grow very long.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 435.83,
+      "end": 439.72,
+      "label": "So, that's why they nibble everything. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.72,
+      "end": 443.56,
+      "label": "They grow up to 13cm each year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 443.56,
+      "end": 447.32,
+      "label": "If they didn't eat, their teeth would touch the floor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 447.32,
+      "end": 449.57,
+      "label": "It'd be like they were on stilts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 449.57,
+      "end": 452.71,
+      "label": "They'd trip over all the time as well. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.71,
+      "end": 457.68,
+      "label": "You can tell this one hasn't been washed cos look, they're orange.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 457.68,
+      "end": 462.08,
+      "label": "Hey! We've had an e-mail in from some Green Balloon Club members.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.08,
+      "end": 463.77,
+      "label": "What does it say?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 463.77,
+      "end": 468.5,
+      "label": "It's from Tara, Poppy and Harry, who live on an army base.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.5,
+      "end": 472.68,
+      "label": "Surely they don't have any wildlife on an army base?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.68,
+      "end": 475.82,
+      "label": "Actually, they've got some amazing flowers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 475.82,
+      "end": 479.05,
+      "label": "It's time to send a mission out to the ground crew.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.05,
+      "end": 482.66,
+      "label": "Can I do it? Of course. Great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 482.66,
+      "end": 487.49,
+      "label": "As it's on an army base, why don't we send them on an assault course?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 491.52,
+      "end": 494.76,
+      "label": "Hmm. Ah. This one will do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.76,
+      "end": 498.04,
+      "label": "Complete the assault course to explore",
+      "tier": "subtitle"
+    },
+    {
+      "start": 498.04,
+      "end": 500.85,
+      "label": "the nature behind your army camp door.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 513.27,
+      "end": 514.44,
+      "label": "BELL RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 514.44,
+      "end": 519.6,
+      "label": "We've got our secret sign and I think we've got our mission.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 519.6,
+      "end": 523.16,
+      "label": "What's on there, then, Tara? A flower.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 523.16,
+      "end": 526.26,
+      "label": "What does it say our mission is, Harry?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 526.26,
+      "end": 529.26,
+      "label": "Complete the assault course to explore",
+      "tier": "subtitle"
+    },
+    {
+      "start": 529.26,
+      "end": 532.63,
+      "label": "the nature you find behind your army camp door.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 532.63,
+      "end": 534.51,
+      "label": "Behind your army camp door?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.51,
+      "end": 538.77,
+      "label": "It looks like we've got an assault course to do. Better get ready!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 557.85,
+      "end": 560.71,
+      "label": "Ah, I'm stuck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.71,
+      "end": 564.46,
+      "label": "What's this, Harry? A thistle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 564.46,
+      "end": 568.26,
+      "label": "A thistle. That's right. What do you think these are?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.26,
+      "end": 571.26,
+      "label": "They're kind of ball-y stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 571.26,
+      "end": 574.78,
+      "label": "And what do you think they might be? Flowers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 574.78,
+      "end": 579.61,
+      "label": "Yes. These will turn into the flowers with a lovely purple head,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 579.61,
+      "end": 581.34,
+      "label": "just like these ones over here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.34,
+      "end": 584.53,
+      "label": "What about the leaves? Prickly at the ends,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 584.53,
+      "end": 588.89,
+      "label": "so animals can't eat them so the flowers don't die.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.89,
+      "end": 592.03,
+      "label": "Yes. These thistles are tough, wild flowers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.03,
+      "end": 594.93,
+      "label": "and they must be tough to survive out here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 594.93,
+      "end": 599.29,
+      "label": "We'll better \"hoop\" to it, and get to our second task. Come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 606.33,
+      "end": 608.95,
+      "label": "Nature Chris, look at these daisies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 608.95,
+      "end": 610.83,
+      "label": "What does a daisy look like?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.83,
+      "end": 615.98,
+      "label": "Yellow and orange bits, and then they've got a green stem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 615.98,
+      "end": 618.33,
+      "label": "They're big and tall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 618.33,
+      "end": 620.67,
+      "label": "Sometimes you get small ones on grass.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 620.67,
+      "end": 623.01,
+      "label": "That's because we cut the grass and daisies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 623.01,
+      "end": 628.79,
+      "label": "But this field is an army field so only army people come here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.79,
+      "end": 632.07,
+      "label": "and we don't cut the grass, so the daisies grow tall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.07,
+      "end": 633.57,
+      "label": "Aren't they lovely?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 633.57,
+      "end": 637.04,
+      "label": "Come on, soldiers, it's the last task.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 637.04,
+      "end": 638.73,
+      "label": "Right. We'd better go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 651.15,
+      "end": 654.76,
+      "label": "What's this? That's a very good find.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.76,
+      "end": 658.41,
+      "label": "That's a special plant called a pyramidal orchid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.41,
+      "end": 663.1,
+      "label": "Why do you think it's called that? Cos it looks like a pyramid",
+      "tier": "subtitle"
+    },
+    {
+      "start": 663.1,
+      "end": 667.04,
+      "label": "and it's called orchid. It's a pyramid shape, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 667.04,
+      "end": 670.32,
+      "label": "There aren't many in this country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 670.32,
+      "end": 673.23,
+      "label": "There aren't many around here either, so it's special.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.23,
+      "end": 676.74,
+      "label": "If we were on a real survival mission in the jungle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.74,
+      "end": 678.38,
+      "label": "we'd come across a lot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.38,
+      "end": 680.82,
+      "label": "That's our nature assault course complete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 680.82,
+      "end": 684.53,
+      "label": "We'd better march off and find the others.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 686.92,
+      "end": 692.07,
+      "label": "Well done, children, on completing the nature assault course. Yeah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.07,
+      "end": 695.31,
+      "label": "It's back to boot camp for you, Nature Chris.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 696.67,
+      "end": 697.7,
+      "label": "THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 699.06,
+      "end": 705.29,
+      "label": "Mission complete. Back to you in the green balloon! Bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.89,
+      "end": 710.92,
+      "label": "Cat, what are we making today? Lavender bags. Lavender bags?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 710.92,
+      "end": 713.87,
+      "label": "We've got real lavender here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.17,
+      "end": 718.04,
+      "label": "It smells lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 719.03,
+      "end": 722.78,
+      "label": "OK. I'll put that there. So, what do we do to start?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 722.78,
+      "end": 725.03,
+      "label": "You get this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 725.03,
+      "end": 728.22,
+      "label": "A round piece of material. And it's green!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.22,
+      "end": 730.89,
+      "label": "Yeah. Then we'll get some lavenders.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.89,
+      "end": 736.56,
+      "label": "OK. Would you like to hold them? Hold it up like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 736.56,
+      "end": 741.2,
+      "label": "Can you put it in the middle? Then...you fold it like this. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 741.2,
+      "end": 744.44,
+      "label": "Shall I hold the top bits? Yes, please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.44,
+      "end": 747.39,
+      "label": "And do that. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 749.17,
+      "end": 751.05,
+      "label": "Oh, it looks really pretty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 751.05,
+      "end": 754.52,
+      "label": "Do I have to make sure it's very secure? Yes, please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 754.52,
+      "end": 757.47,
+      "label": "Then...maybe I'll tie this...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.47,
+      "end": 761.36,
+      "label": "round there to make it nice and tight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.36,
+      "end": 764.45,
+      "label": "Are you going to make a bow with that? Yep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.45,
+      "end": 767.22,
+      "label": "It's going to look really pretty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 772.8,
+      "end": 775.89,
+      "label": "Aw! That's really pretty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 775.89,
+      "end": 778.09,
+      "label": "Oh, and it smells lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 778.09,
+      "end": 783.11,
+      "label": "Hey, I can put that in my drawer to make my clothes smell nice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.11,
+      "end": 786.91,
+      "label": "Especially your socks. My socks? My socks aren't smelly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 790.52,
+      "end": 792.77,
+      "label": "Pick of the Bunch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 794.55,
+      "end": 797.46,
+      "label": "Pick of the Bunch today is lavender.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 797.46,
+      "end": 800.13,
+      "label": "Lavender has bluey-purple flowers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 800.13,
+      "end": 804.21,
+      "label": "that grow in bunches at the top of the long, thin stalk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 804.21,
+      "end": 810.39,
+      "label": "It grows pretty much everywhere - in pots, gardens and even on farms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 810.39,
+      "end": 813.11,
+      "label": "It smells really, really nice,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 813.11,
+      "end": 815.13,
+      "label": "like a sweet perfume.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.13,
+      "end": 818.13,
+      "label": "Some people say it's a very relaxing smell,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.13,
+      "end": 821.93,
+      "label": "and even put lavender oil in their bath.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.93,
+      "end": 824.69,
+      "label": "Insects love lavender too,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.69,
+      "end": 827.32,
+      "label": "especially bees and butterflies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.32,
+      "end": 832.75,
+      "label": "who like flying around the flowers collecting nectar all day long.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 838.24,
+      "end": 841.9,
+      "label": "Look what me and Skye made. It's a lavender bag.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.9,
+      "end": 844.38,
+      "label": "Smell it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 847.71,
+      "end": 851.79,
+      "label": "I've got a surprise. It's a song about lavenders and you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 851.79,
+      "end": 853.24,
+      "label": "What is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 853.24,
+      "end": 854.32,
+      "label": "Ha ha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 854.32,
+      "end": 856.38,
+      "label": "# Lavender's blue, Lily, Lily",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.38,
+      "end": 857.69,
+      "label": "# Lavender's green",
+      "tier": "subtitle"
+    },
+    {
+      "start": 857.69,
+      "end": 859.62,
+      "label": "# If I was king, Lily, Lily",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.62,
+      "end": 862.19,
+      "label": "# You would be queen. # Come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 863.18,
+      "end": 865.9,
+      "label": "# We love to dance, Lily, Lily",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.9,
+      "end": 867.54,
+      "label": "# Jay loves to sing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 867.54,
+      "end": 869.88,
+      "label": "# Ant loves his dogs, Lily, Lily",
+      "tier": "subtitle"
+    },
+    {
+      "start": 869.88,
+      "end": 871.62,
+      "label": "# Skipper loves digging",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.62,
+      "end": 875.04,
+      "label": "# Lavender's blue, Lily, Lily Lavender's green",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.04,
+      "end": 880.62,
+      "label": "# If I was king, Lily, Lily You would be queen. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 880.62,
+      "end": 882.77,
+      "label": "Special report. Special report.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.77,
+      "end": 886.2,
+      "label": "That's Jelly. I heard she was with Bill today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 889.76,
+      "end": 892.2,
+      "label": "Yap! Oh! Oh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 894.35,
+      "end": 896.42,
+      "label": "I'm in Bill Oddie's garden.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 896.42,
+      "end": 899.13,
+      "label": "Ah! Do-do-do do-do-do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 899.13,
+      "end": 904.1,
+      "label": "Nobody come near it. No! No! Keep back. Keep back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.1,
+      "end": 905.42,
+      "label": "I'm in charge. Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 905.42,
+      "end": 908.84,
+      "label": "Ooh, sorry. What are you doing? What am I doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.84,
+      "end": 912.4,
+      "label": "I'm defending our pumpkin plant. From what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 912.4,
+      "end": 916.34,
+      "label": "From the slugs. Yeah, slugs keep coming in the night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 916.34,
+      "end": 920.65,
+      "label": "They nibble away and the flowers fall off, but they won't get past me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 920.65,
+      "end": 923.32,
+      "label": "Don't worry, I'm here now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 923.32,
+      "end": 926.42,
+      "label": "We can defend them together. Together? Mmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 926.42,
+      "end": 930.54,
+      "label": "So, they'll be all right. Oh, look. It's got flowers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 930.54,
+      "end": 935.37,
+      "label": "Yes, they're lovely. I bet you didn't know pumpkins had flowers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 935.37,
+      "end": 938.28,
+      "label": "No. These petals will fall off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 938.28,
+      "end": 941.61,
+      "label": "And this little bit here eventually grow into",
+      "tier": "subtitle"
+    },
+    {
+      "start": 941.61,
+      "end": 943.86,
+      "label": "a nice big, round, juicy pumpkin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 943.86,
+      "end": 947.47,
+      "label": "Oh, yes. I like this one. You forgot this one, Bill!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.47,
+      "end": 949.86,
+      "label": "Right here. It's a baby pumpkin!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.86,
+      "end": 952.95,
+      "label": "Jelly, Jelly. I'm sorry to tell you this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 952.95,
+      "end": 958.62,
+      "label": "This one won't grow any bigger. What's happened? Well, it fell off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 958.62,
+      "end": 962.75,
+      "label": "I can't use that for my Hallowe'en lantern, can I? No, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 962.75,
+      "end": 965.33,
+      "label": "What are we going to do now, Bill?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.33,
+      "end": 970.67,
+      "label": "We're going to hope, or try and make sure, that these flowers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 970.67,
+      "end": 974.14,
+      "label": "turn into pumpkins. We've just got to be patient.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.14,
+      "end": 979.16,
+      "label": "I'm very patient, but can we make them grow faster,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 979.16,
+      "end": 981.87,
+      "label": "so I can have my pumpkin a lot quicker?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 981.87,
+      "end": 985.91,
+      "label": "We can feed it. Feed them? Ha ha! Don't be silly, Bill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.91,
+      "end": 990.83,
+      "label": "You can't feed a plant. They haven't got any teeth. Ha ha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.83,
+      "end": 994.67,
+      "label": "No, they haven't got any teeth, but we can still feed it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.67,
+      "end": 1000.587,
+      "label": "For example, we can give it juice. Like apple juice or orange juice?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1000.587,
+      "end": 1003.907,
+      "label": "No, not like apple juice. Juice from a wormery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.907,
+      "end": 1009.727,
+      "label": "A wormery! I've seen one of those. We can feed them worm wee. Mmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.727,
+      "end": 1013.287,
+      "label": "Worm wee? Yes. No, I don't think it is worm wee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1013.287,
+      "end": 1017.367,
+      "label": "Yes, it is. I know exactly how it works. Do you? I can tell you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1017.367,
+      "end": 1021.017,
+      "label": "You see the wormery over there, Bill? Behind me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1021.017,
+      "end": 1023.177,
+      "label": "Yeah, take the lid off. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.177,
+      "end": 1025.617,
+      "label": "And inside, what can you see, Bill?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1025.617,
+      "end": 1030.117,
+      "label": "Bits of old banana, bit of lettuce, onions...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1030.117,
+      "end": 1034.197,
+      "label": "Yes and the worms in there, when they eat all the stuff up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1034.197,
+      "end": 1036.637,
+      "label": "and then they poo it and wee it out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1036.637,
+      "end": 1039.487,
+      "label": "and then you can put it on your plants.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1039.487,
+      "end": 1043.197,
+      "label": "Yeah, absolutely. I'm not really sure it is worm wee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1043.197,
+      "end": 1044.697,
+      "label": "Can you see the worms?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1044.697,
+      "end": 1049.337,
+      "label": "No, because they live at the bottom where it's dark, under there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.337,
+      "end": 1051.637,
+      "label": "I'll get the watering can. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.637,
+      "end": 1053.977,
+      "label": "And we can get the worm wee out. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1053.977,
+      "end": 1058.757,
+      "label": "And...there you go. The worm wee comes out, you see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1058.757,
+      "end": 1062.927,
+      "label": "I don't know what it is. Now, it'll make my pumpkin grow bigger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.927,
+      "end": 1067.477,
+      "label": "Bill? It's funny, isn't it, that all the things we throw away",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1067.477,
+      "end": 1071.367,
+      "label": "because we don't want to eat them can turn the plants",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.367,
+      "end": 1073.717,
+      "label": "into something we DO want,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1073.717,
+      "end": 1078.117,
+      "label": "like a pumpkin, because I really want a pumpkin, don't I?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.117,
+      "end": 1080.037,
+      "label": "I always think, Jelly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1080.037,
+      "end": 1085.387,
+      "label": "that everything is of some use to something else, know what I mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1085.387,
+      "end": 1090.307,
+      "label": "But...Bill, we will have a pumpkin in time for Hallowe'en, won't we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1090.307,
+      "end": 1092.557,
+      "label": "Jelly, I promise we will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1092.557,
+      "end": 1097.527,
+      "label": "But it'll depend on me defending this plant from the slugs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1097.527,
+      "end": 1100.297,
+      "label": "Oh, yes. I will come back at Hallowe'en",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.297,
+      "end": 1103.617,
+      "label": "and see him then, then. OK, bye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.617,
+      "end": 1106.717,
+      "label": "Jelly? it's not a person. It's a vegetable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.717,
+      "end": 1111.027,
+      "label": "It's not the pumpkin's garden, it's my garden. Come and see ME.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1116.837,
+      "end": 1120.217,
+      "label": "We're just looking at the Green Balloon Club website.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.217,
+      "end": 1124.577,
+      "label": "If you have a computer, you can go on the CBeebies website",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1124.577,
+      "end": 1126.357,
+      "label": "and click the Green Balloon Club.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1126.357,
+      "end": 1129.217,
+      "label": "But to get in, you need the secret picture password.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.217,
+      "end": 1135.737,
+      "label": "This week, you'll have to choose between lavender and blackberries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.737,
+      "end": 1140.277,
+      "label": "Let me see. Would I choose the lavender or the blackberries?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.277,
+      "end": 1143.557,
+      "label": "Why don't we choose the lavender for Lily-Rose? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1145.017,
+      "end": 1149.887,
+      "label": "We're in. Remember, this week's secret picture password is lavender.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.487,
+      "end": 1154.157,
+      "label": "I spy some Green Balloon Club members.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.157,
+      "end": 1156.877,
+      "label": "They must be here with this week's Spot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1159.027,
+      "end": 1161.137,
+      "label": "This week's Spot...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1161.137,
+      "end": 1164.237,
+      "label": "..is slow worms. Let's get spotting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1166.207,
+      "end": 1170.237,
+      "label": "Here are some clues to help you spot one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1171.877,
+      "end": 1173.237,
+      "label": "Look, here's one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1173.237,
+      "end": 1177.927,
+      "label": "'Slow worms look like little snakes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1177.927,
+      "end": 1182.237,
+      "label": "'But they are actually lizards without legs.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1183.407,
+      "end": 1185.987,
+      "label": "'They have smooth and shiny bodies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.297,
+      "end": 1191.897,
+      "label": "'Males are usually grey, light brown or bronze",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1191.897,
+      "end": 1194.147,
+      "label": "'with a pale belly.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1194.147,
+      "end": 1200.617,
+      "label": "'Females are often browner than the males with a dark belly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.617,
+      "end": 1204.787,
+      "label": "'and a black stripe running along their back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1204.787,
+      "end": 1209.427,
+      "label": "'Slow worms like to live in warm, damp places,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1209.427,
+      "end": 1212.427,
+      "label": "'under rocks and logs.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.427,
+      "end": 1216.787,
+      "label": "'They feed on slugs, snails, spiders and earthworms.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1216.787,
+      "end": 1220.817,
+      "label": "'Only handle a slow worm if you are with a grown-up.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1220.817,
+      "end": 1223.157,
+      "label": "So, remember the clues.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1224.337,
+      "end": 1226.767,
+      "label": "They have smooth and shiny bodies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1226.767,
+      "end": 1231.547,
+      "label": "They feed on slugs, snails, spiders and earthworms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1231.547,
+      "end": 1236.477,
+      "label": "Slow worms like to live in warm, damp places.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1236.477,
+      "end": 1239.097,
+      "label": "Now, you spot one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.097,
+      "end": 1240.367,
+      "label": "Bye! Bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1240.367,
+      "end": 1245.847,
+      "label": "That's a really hard Spot this week. We'll have to keep our eyes open.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1245.847,
+      "end": 1248.197,
+      "label": "If you spot a slow worm this week,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.197,
+      "end": 1252.037,
+      "label": "why not go on our website and get yourself a green star?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1252.037,
+      "end": 1254.337,
+      "label": "Hang on, everyone. We're coming in to land.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1254.337,
+      "end": 1257.287,
+      "label": "CREAK!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.317,
+      "end": 1271.067,
+      "label": "And wherever we land, it's time for a song.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1278.667,
+      "end": 1284.247,
+      "label": "# It's our world We're the children of tomorrow",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1284.247,
+      "end": 1290.337,
+      "label": "# Yes, it's our world We want the trees and grass to grow",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1290.337,
+      "end": 1292.537,
+      "label": "# Though we are young",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1292.537,
+      "end": 1294.747,
+      "label": "# We all realise",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1294.747,
+      "end": 1298.827,
+      "label": "# The little things we do make a difference",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1298.827,
+      "end": 1303.227,
+      "label": "# So let's all care for our world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1303.227,
+      "end": 1305.057,
+      "label": "# Care for the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1305.057,
+      "end": 1310.117,
+      "label": "# By not wasting precious water... # Oh, yes! That's right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1310.117,
+      "end": 1311.527,
+      "label": "# Care for the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1311.527,
+      "end": 1315.837,
+      "label": "# Saving energy So let's all pull together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1315.837,
+      "end": 1317.437,
+      "label": "# Every boy and girl",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1317.437,
+      "end": 1323.157,
+      "label": "# Let's make sure that we recycle every day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1324.047,
+      "end": 1327.507,
+      "label": "Plastic, paper, clothes and bottles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1327.507,
+      "end": 1329.907,
+      "label": "# Don't throw them away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1329.907,
+      "end": 1331.497,
+      "label": "# Cos it's our world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1331.497,
+      "end": 1335.717,
+      "label": "# Everybody everywhere",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1335.717,
+      "end": 1337.497,
+      "label": "# Yes, it's our world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1337.497,
+      "end": 1341.057,
+      "label": "# Let's all show how much we care",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1341.057,
+      "end": 1343.167,
+      "label": "# Though we are young",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1343.167,
+      "end": 1345.227,
+      "label": "# We all realise",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1345.227,
+      "end": 1348.417,
+      "label": "# There's so much we can do",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1348.417,
+      "end": 1350.907,
+      "label": "# And we promise that we'll care",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1350.907,
+      "end": 1353.907,
+      "label": "# Cos it's our world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.907,
+      "end": 1356.157,
+      "label": "# Care for the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1356.157,
+      "end": 1360.797,
+      "label": "# By not wasting precious water",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1360.797,
+      "end": 1363.047,
+      "label": "# Care for the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1363.047,
+      "end": 1364.827,
+      "label": "# Saving energy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.827,
+      "end": 1366.887,
+      "label": "# So let's all pull together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1366.887,
+      "end": 1369.327,
+      "label": "# Every boy and girl",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.327,
+      "end": 1374.717,
+      "label": "# Let's make sure that we recycle every day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.077,
+      "end": 1380.997,
+      "label": "# Plastic, paper, clothes and bottles... # Well done! Recycle!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.997,
+      "end": 1382.967,
+      "label": "# Cos it's our world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1382.967,
+      "end": 1386.957,
+      "label": "# We're the children of tomorrow",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.957,
+      "end": 1389.067,
+      "label": "# Yes, it's our world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.067,
+      "end": 1393.137,
+      "label": "# We want the trees and grass to grow",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1393.137,
+      "end": 1397.077,
+      "label": "# Though we are young We all realise",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1397.077,
+      "end": 1399.937,
+      "label": "# The little things we do",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1399.937,
+      "end": 1401.537,
+      "label": "# Make a difference",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1401.537,
+      "end": 1405.747,
+      "label": "# So let's all care for our world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1405.747,
+      "end": 1408.377,
+      "label": "# And we promise that we'll care",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.377,
+      "end": 1412.737,
+      "label": "# Cos it's our world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1412.737,
+      "end": 1416.397,
+      "label": "# Yes, it's up to you and me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1416.397,
+      "end": 1421.217,
+      "label": "# As it's our world. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1429.567,
+      "end": 1431.207,
+      "label": "ALL: Bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1431.207,
+      "end": 1434.727,
+      "label": "Come fly with us again soon! We may be heading your way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1434.727,
+      "end": 1437.487,
+      "label": "Don't forget to visit our website too!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1437.487,
+      "end": 1441.007,
+      "label": "See you next week. ALL: Bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.007,
+      "end": 1443.627,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1443.627,
+      "end": 1446.207,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5778026805059422520"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5778026805059422520.vtt",
+    "converted_at": "2026-01-28T11:22:42.681136+00:00Z"
+  }
+}

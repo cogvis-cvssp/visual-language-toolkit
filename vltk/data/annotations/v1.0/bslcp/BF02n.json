@@ -1,0 +1,1452 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BF02n",
+  "dataset": "bslcp",
+  "duration_sec": 228.665,
+  "segments": [
+    {
+      "start": 5.6,
+      "end": 6.798,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a1"
+      }
+    },
+    {
+      "start": 8.639,
+      "end": 10.062,
+      "label": "NEW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a2"
+      }
+    },
+    {
+      "start": 64.311,
+      "end": 65.571,
+      "label": "DSEW(1-VERT)-MOVE:HUMAN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a3"
+      }
+    },
+    {
+      "start": 71.001,
+      "end": 72.91,
+      "label": "BABY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a4"
+      }
+    },
+    {
+      "start": 79.645,
+      "end": 79.957,
+      "label": "MEANING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a5"
+      }
+    },
+    {
+      "start": 98.052,
+      "end": 98.504,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a6"
+      }
+    },
+    {
+      "start": 141.14,
+      "end": 143.121,
+      "label": "SURPRISE04",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a7"
+      }
+    },
+    {
+      "start": 165.797,
+      "end": 167.114,
+      "label": "FANTASTIC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a8"
+      }
+    },
+    {
+      "start": 184.327,
+      "end": 185.217,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a9"
+      }
+    },
+    {
+      "start": 185.765,
+      "end": 186.516,
+      "label": "SURPRISE04",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a10"
+      }
+    },
+    {
+      "start": 186.528,
+      "end": 186.711,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a11"
+      }
+    },
+    {
+      "start": 186.725,
+      "end": 187.831,
+      "label": "ADD-TO-SIGNBANK(LOVELY3)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a12"
+      }
+    },
+    {
+      "start": 187.848,
+      "end": 189.274,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a13"
+      }
+    },
+    {
+      "start": 189.288,
+      "end": 190.081,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a14"
+      }
+    },
+    {
+      "start": 190.091,
+      "end": 190.601,
+      "label": "SAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a15"
+      }
+    },
+    {
+      "start": 190.62,
+      "end": 191.199,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a16"
+      }
+    },
+    {
+      "start": 191.21,
+      "end": 191.701,
+      "label": "ADD-TO-SIGNBANK(REMEMBER5)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a17"
+      }
+    },
+    {
+      "start": 191.721,
+      "end": 191.836,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a18"
+      }
+    },
+    {
+      "start": 191.85,
+      "end": 192.119,
+      "label": "WHEN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a19"
+      }
+    },
+    {
+      "start": 192.119,
+      "end": 192.27,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a20"
+      }
+    },
+    {
+      "start": 192.27,
+      "end": 192.717,
+      "label": "GO02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a21"
+      }
+    },
+    {
+      "start": 192.74,
+      "end": 193.576,
+      "label": "SN:MARY-HARE(FS:M-MARY^FS:H-HARE)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a22"
+      }
+    },
+    {
+      "start": 193.591,
+      "end": 193.958,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a24"
+      }
+    },
+    {
+      "start": 193.971,
+      "end": 194.239,
+      "label": "HAVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a25"
+      }
+    },
+    {
+      "start": 194.249,
+      "end": 194.997,
+      "label": "?TOO-MUCH/MANY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a26"
+      }
+    },
+    {
+      "start": 195.009,
+      "end": 195.397,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a27"
+      }
+    },
+    {
+      "start": 195.405,
+      "end": 195.919,
+      "label": "ADD-TO-SIGNBANK(REMEMBER5)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a28"
+      }
+    },
+    {
+      "start": 195.937,
+      "end": 196.238,
+      "label": "ADD-TO-SIGNBANK(BUT2)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a29"
+      }
+    },
+    {
+      "start": 196.252,
+      "end": 196.677,
+      "label": "ONE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a30"
+      }
+    },
+    {
+      "start": 196.692,
+      "end": 197.269,
+      "label": "TOP",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a31"
+      }
+    },
+    {
+      "start": 197.283,
+      "end": 198.399,
+      "label": "ALL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a32"
+      }
+    },
+    {
+      "start": 198.407,
+      "end": 198.762,
+      "label": "WHAT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a33"
+      }
+    },
+    {
+      "start": 198.783,
+      "end": 199.134,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a34"
+      }
+    },
+    {
+      "start": 199.144,
+      "end": 199.394,
+      "label": "PT:DET",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a35"
+      }
+    },
+    {
+      "start": 199.403,
+      "end": 200.037,
+      "label": "TIME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a36"
+      }
+    },
+    {
+      "start": 200.049,
+      "end": 200.899,
+      "label": "PARENTS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a37"
+      }
+    },
+    {
+      "start": 200.912,
+      "end": 201.614,
+      "label": "FS:R-REVIEW",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a38"
+      }
+    },
+    {
+      "start": 201.629,
+      "end": 201.876,
+      "label": "MUST",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a39"
+      }
+    },
+    {
+      "start": 201.894,
+      "end": 202.395,
+      "label": "FROM-TO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a40"
+      }
+    },
+    {
+      "start": 202.413,
+      "end": 202.957,
+      "label": "VISIT02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a41"
+      }
+    },
+    {
+      "start": 202.975,
+      "end": 203.357,
+      "label": "FOR",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a42"
+      }
+    },
+    {
+      "start": 203.379,
+      "end": 203.851,
+      "label": "DISCUSS02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a43"
+      }
+    },
+    {
+      "start": 203.87,
+      "end": 204.317,
+      "label": "FOR",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a44"
+      }
+    },
+    {
+      "start": 204.334,
+      "end": 204.483,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a45"
+      }
+    },
+    {
+      "start": 204.495,
+      "end": 206.157,
+      "label": "FS:GCSE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a46"
+      }
+    },
+    {
+      "start": 206.164,
+      "end": 206.673,
+      "label": "MATHS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a47"
+      }
+    },
+    {
+      "start": 206.687,
+      "end": 207.125,
+      "label": "ENGLAND",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a48"
+      }
+    },
+    {
+      "start": 207.134,
+      "end": 207.249,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a49"
+      }
+    },
+    {
+      "start": 207.254,
+      "end": 207.673,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a50"
+      }
+    },
+    {
+      "start": 207.687,
+      "end": 208.236,
+      "label": "WORK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a51"
+      }
+    },
+    {
+      "start": 208.259,
+      "end": 208.499,
+      "label": "GO-IN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a52"
+      }
+    },
+    {
+      "start": 208.514,
+      "end": 208.84,
+      "label": "SCHOOL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a53"
+      }
+    },
+    {
+      "start": 208.855,
+      "end": 209.241,
+      "label": "ONE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a54"
+      }
+    },
+    {
+      "start": 209.253,
+      "end": 209.68,
+      "label": "DAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a55"
+      }
+    },
+    {
+      "start": 209.69,
+      "end": 209.915,
+      "label": "WHEN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a56"
+      }
+    },
+    {
+      "start": 209.932,
+      "end": 210.398,
+      "label": "PARENTS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a57"
+      }
+    },
+    {
+      "start": 210.413,
+      "end": 210.838,
+      "label": "FROM-TO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a58"
+      }
+    },
+    {
+      "start": 210.855,
+      "end": 211.399,
+      "label": "VISIT02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a59"
+      }
+    },
+    {
+      "start": 211.413,
+      "end": 211.797,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a60"
+      }
+    },
+    {
+      "start": 211.807,
+      "end": 212.668,
+      "label": "AVOID02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a61"
+      }
+    },
+    {
+      "start": 212.687,
+      "end": 213.359,
+      "label": "MATHS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a62"
+      }
+    },
+    {
+      "start": 213.362,
+      "end": 213.836,
+      "label": "SCHOOL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a63"
+      }
+    },
+    {
+      "start": 213.847,
+      "end": 214.115,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a64"
+      }
+    },
+    {
+      "start": 214.123,
+      "end": 214.92,
+      "label": "AVOID02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a65"
+      }
+    },
+    {
+      "start": 214.937,
+      "end": 215.392,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a66"
+      }
+    },
+    {
+      "start": 215.408,
+      "end": 215.756,
+      "label": "WITH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a67"
+      }
+    },
+    {
+      "start": 215.778,
+      "end": 216.321,
+      "label": "PARENTS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a68"
+      }
+    },
+    {
+      "start": 216.341,
+      "end": 216.681,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a69"
+      }
+    },
+    {
+      "start": 216.701,
+      "end": 216.984,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a70"
+      }
+    },
+    {
+      "start": 216.998,
+      "end": 217.269,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a71"
+      }
+    },
+    {
+      "start": 217.285,
+      "end": 217.713,
+      "label": "ADD-TO-SIGNBANK(CLASS2)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a72"
+      }
+    },
+    {
+      "start": 217.728,
+      "end": 217.998,
+      "label": "ROOM",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a73"
+      }
+    },
+    {
+      "start": 218.019,
+      "end": 218.312,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a74"
+      }
+    },
+    {
+      "start": 218.326,
+      "end": 218.793,
+      "label": "DISCUSS02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a75"
+      }
+    },
+    {
+      "start": 218.803,
+      "end": 219.719,
+      "label": "?TALK02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a76"
+      }
+    },
+    {
+      "start": 219.74,
+      "end": 220.203,
+      "label": "FINISH03",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a77"
+      }
+    },
+    {
+      "start": 220.219,
+      "end": 220.474,
+      "label": "WHEN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a78"
+      }
+    },
+    {
+      "start": 220.488,
+      "end": 221.118,
+      "label": "PT:LOC/PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a79"
+      }
+    },
+    {
+      "start": 221.128,
+      "end": 221.562,
+      "label": "MATHS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a80"
+      }
+    },
+    {
+      "start": 221.573,
+      "end": 222.035,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a81"
+      }
+    },
+    {
+      "start": 222.047,
+      "end": 222.409,
+      "label": "SAY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a82"
+      }
+    },
+    {
+      "start": 222.423,
+      "end": 222.557,
+      "label": "PT:POSS1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a83"
+      }
+    },
+    {
+      "start": 222.565,
+      "end": 223.153,
+      "label": "PARENTS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a84"
+      }
+    },
+    {
+      "start": 223.165,
+      "end": 223.478,
+      "label": "PT: PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a85"
+      }
+    },
+    {
+      "start": 223.495,
+      "end": 223.916,
+      "label": "?PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a86"
+      }
+    },
+    {
+      "start": 223.927,
+      "end": 224.276,
+      "label": "WITH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a87"
+      }
+    },
+    {
+      "start": 224.286,
+      "end": 224.797,
+      "label": "FRIEND",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a88"
+      }
+    },
+    {
+      "start": 224.807,
+      "end": 225.346,
+      "label": "TALK02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a89"
+      }
+    },
+    {
+      "start": 225.36,
+      "end": 225.494,
+      "label": "WITH",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a90"
+      }
+    },
+    {
+      "start": 225.509,
+      "end": 225.887,
+      "label": "FRIEND",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a91"
+      }
+    },
+    {
+      "start": 225.905,
+      "end": 226.673,
+      "label": "PT:PRO3PL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a92"
+      }
+    },
+    {
+      "start": 226.687,
+      "end": 227.198,
+      "label": "PARENTS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a93"
+      }
+    },
+    {
+      "start": 227.206,
+      "end": 227.876,
+      "label": "ALRIGHT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a94"
+      }
+    },
+    {
+      "start": 227.889,
+      "end": 228.063,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a95"
+      }
+    },
+    {
+      "start": 228.079,
+      "end": 228.665,
+      "label": "?LOOK/LOOK02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a96"
+      }
+    },
+    {
+      "start": 8.639,
+      "end": 10.062,
+      "label": "NEW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a97"
+      }
+    },
+    {
+      "start": 71.001,
+      "end": 72.91,
+      "label": "BABY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a98"
+      }
+    },
+    {
+      "start": 79.645,
+      "end": 79.957,
+      "label": "MEANING",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a99"
+      }
+    },
+    {
+      "start": 79.957,
+      "end": 80.637,
+      "label": "GIRL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a100"
+      }
+    },
+    {
+      "start": 80.649,
+      "end": 80.932,
+      "label": "SELF",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a101"
+      }
+    },
+    {
+      "start": 80.947,
+      "end": 82.431,
+      "label": "GIRL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a102"
+      }
+    },
+    {
+      "start": 156.368,
+      "end": 160.108,
+      "label": "?G:(OH-MY-GOD)/(OH-NO)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a103"
+      }
+    },
+    {
+      "start": 165.797,
+      "end": 167.114,
+      "label": "FANTASTIC",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a104"
+      }
+    },
+    {
+      "start": 192.27,
+      "end": 192.717,
+      "label": "GO02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a105"
+      }
+    },
+    {
+      "start": 192.74,
+      "end": 193.576,
+      "label": "SN:MARY-HARE(FS:M-MARY^FS:H-HARE)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a180"
+      }
+    },
+    {
+      "start": 193.971,
+      "end": 194.239,
+      "label": "HAVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a108"
+      }
+    },
+    {
+      "start": 194.249,
+      "end": 194.997,
+      "label": "?TOO-MUCH/MANY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a109"
+      }
+    },
+    {
+      "start": 195.937,
+      "end": 196.238,
+      "label": "ADD-TO-SIGNBANK(BUT2)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a110"
+      }
+    },
+    {
+      "start": 196.692,
+      "end": 197.274,
+      "label": "TOP",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a111"
+      }
+    },
+    {
+      "start": 199.403,
+      "end": 200.037,
+      "label": "TIME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a112"
+      }
+    },
+    {
+      "start": 200.049,
+      "end": 200.899,
+      "label": "PARENTS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a113"
+      }
+    },
+    {
+      "start": 200.912,
+      "end": 201.614,
+      "label": "FS:R-REVIEW",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a114"
+      }
+    },
+    {
+      "start": 201.629,
+      "end": 201.876,
+      "label": "MUST",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a115"
+      }
+    },
+    {
+      "start": 201.894,
+      "end": 202.395,
+      "label": "FROM-TO",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a116"
+      }
+    },
+    {
+      "start": 202.413,
+      "end": 202.957,
+      "label": "VISIT02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a117"
+      }
+    },
+    {
+      "start": 203.379,
+      "end": 203.851,
+      "label": "DISCUSS02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a118"
+      }
+    },
+    {
+      "start": 204.495,
+      "end": 206.157,
+      "label": "FS:GCSE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a119"
+      }
+    },
+    {
+      "start": 206.164,
+      "end": 206.673,
+      "label": "MATHS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a120"
+      }
+    },
+    {
+      "start": 206.687,
+      "end": 207.125,
+      "label": "ENGLAND",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a121"
+      }
+    },
+    {
+      "start": 207.254,
+      "end": 207.673,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a122"
+      }
+    },
+    {
+      "start": 207.687,
+      "end": 208.236,
+      "label": "WORK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a123"
+      }
+    },
+    {
+      "start": 208.259,
+      "end": 208.499,
+      "label": "GO-IN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a124"
+      }
+    },
+    {
+      "start": 209.253,
+      "end": 209.68,
+      "label": "DAY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a125"
+      }
+    },
+    {
+      "start": 209.932,
+      "end": 210.398,
+      "label": "PARENTS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a126"
+      }
+    },
+    {
+      "start": 210.855,
+      "end": 211.399,
+      "label": "VISIT02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a127"
+      }
+    },
+    {
+      "start": 211.807,
+      "end": 212.668,
+      "label": "AVOID02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a128"
+      }
+    },
+    {
+      "start": 212.687,
+      "end": 213.359,
+      "label": "MATHS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a129"
+      }
+    },
+    {
+      "start": 214.123,
+      "end": 214.92,
+      "label": "AVOID02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a130"
+      }
+    },
+    {
+      "start": 215.408,
+      "end": 215.756,
+      "label": "WITH",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a131"
+      }
+    },
+    {
+      "start": 215.778,
+      "end": 216.321,
+      "label": "PARENTS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a132"
+      }
+    },
+    {
+      "start": 216.341,
+      "end": 216.681,
+      "label": "PT:PRO3PL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a170"
+      }
+    },
+    {
+      "start": 218.326,
+      "end": 218.793,
+      "label": "DISCUSS02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a135"
+      }
+    },
+    {
+      "start": 218.803,
+      "end": 219.719,
+      "label": "?TALK02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a136"
+      }
+    },
+    {
+      "start": 219.74,
+      "end": 220.203,
+      "label": "FINISH03",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a137"
+      }
+    },
+    {
+      "start": 221.128,
+      "end": 221.562,
+      "label": "MATHS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a139"
+      }
+    },
+    {
+      "start": 222.565,
+      "end": 223.153,
+      "label": "PARENTS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a140"
+      }
+    },
+    {
+      "start": 223.927,
+      "end": 224.276,
+      "label": "WITH",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a141"
+      }
+    },
+    {
+      "start": 224.286,
+      "end": 224.797,
+      "label": "FRIEND",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a142"
+      }
+    },
+    {
+      "start": 224.807,
+      "end": 225.346,
+      "label": "TALK02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a143"
+      }
+    },
+    {
+      "start": 225.36,
+      "end": 225.494,
+      "label": "WITH",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a144"
+      }
+    },
+    {
+      "start": 225.509,
+      "end": 225.887,
+      "label": "FRIEND",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a145"
+      }
+    },
+    {
+      "start": 225.905,
+      "end": 226.673,
+      "label": "PT:PRO3PL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a146"
+      }
+    },
+    {
+      "start": 226.687,
+      "end": 227.198,
+      "label": "PARENTS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a147"
+      }
+    }
+  ],
+  "glosses": [
+    "GOOD",
+    "NEW",
+    "NEW",
+    "DSEW(1-VERT)-MOVE:HUMAN",
+    "BABY",
+    "BABY",
+    "MEANING",
+    "MEANING",
+    "GIRL",
+    "SELF",
+    "GIRL",
+    "GOOD",
+    "SURPRISE04",
+    "?G:(OH-MY-GOD)/(OH-NO)",
+    "FANTASTIC",
+    "FANTASTIC",
+    "GOOD",
+    "SURPRISE04",
+    "GOOD",
+    "ADD-TO-SIGNBANK(LOVELY3)",
+    "PT:PRO1SG",
+    "PT:PRO1SG",
+    "SAY",
+    "PT:PRO1SG",
+    "ADD-TO-SIGNBANK(REMEMBER5)",
+    "PT:PRO1SG",
+    "WHEN",
+    "PT:PRO1SG",
+    "GO02",
+    "GO02",
+    "SN:MARY-HARE(FS:M-MARY^FS:H-HARE)",
+    "SN:MARY-HARE(FS:M-MARY^FS:H-HARE)",
+    "PT:PRO1SG",
+    "HAVE",
+    "HAVE",
+    "?TOO-MUCH/MANY",
+    "?TOO-MUCH/MANY",
+    "GOOD",
+    "ADD-TO-SIGNBANK(REMEMBER5)",
+    "ADD-TO-SIGNBANK(BUT2)",
+    "ADD-TO-SIGNBANK(BUT2)",
+    "ONE",
+    "TOP",
+    "TOP",
+    "ALL",
+    "WHAT",
+    "PT:PRO1SG",
+    "PT:DET",
+    "TIME",
+    "TIME",
+    "PARENTS",
+    "PARENTS",
+    "FS:R-REVIEW",
+    "FS:R-REVIEW",
+    "MUST",
+    "MUST",
+    "FROM-TO",
+    "FROM-TO",
+    "VISIT02",
+    "VISIT02",
+    "FOR",
+    "DISCUSS02",
+    "DISCUSS02",
+    "FOR",
+    "PT:PRO3SG",
+    "FS:GCSE",
+    "FS:GCSE",
+    "MATHS",
+    "MATHS",
+    "ENGLAND",
+    "ENGLAND",
+    "PT:PRO3SG",
+    "GOOD",
+    "GOOD",
+    "WORK",
+    "WORK",
+    "GO-IN",
+    "GO-IN",
+    "SCHOOL",
+    "ONE",
+    "DAY",
+    "DAY",
+    "WHEN",
+    "PARENTS",
+    "PARENTS",
+    "FROM-TO",
+    "VISIT02",
+    "VISIT02",
+    "PT:PRO1SG",
+    "AVOID02",
+    "AVOID02",
+    "MATHS",
+    "MATHS",
+    "SCHOOL",
+    "PT:PRO1SG",
+    "AVOID02",
+    "AVOID02",
+    "PT:PRO1SG",
+    "WITH",
+    "WITH",
+    "PARENTS",
+    "PARENTS",
+    "PT:LOC",
+    "PT:PRO3PL",
+    "PT:LOC",
+    "PT:LOC",
+    "ADD-TO-SIGNBANK(CLASS2)",
+    "ROOM",
+    "PT:LOC",
+    "DISCUSS02",
+    "DISCUSS02",
+    "?TALK02",
+    "?TALK02",
+    "FINISH03",
+    "FINISH03",
+    "WHEN",
+    "PT:LOC/PT:PRO3SG",
+    "MATHS",
+    "MATHS",
+    "PT:PRO1SG",
+    "SAY",
+    "PT:POSS1SG",
+    "PARENTS",
+    "PARENTS",
+    "PT: PRO1SG",
+    "?PT:LOC",
+    "WITH",
+    "WITH",
+    "FRIEND",
+    "FRIEND",
+    "TALK02",
+    "TALK02",
+    "WITH",
+    "WITH",
+    "FRIEND",
+    "FRIEND",
+    "PT:PRO3PL",
+    "PT:PRO3PL",
+    "PARENTS",
+    "PARENTS",
+    "ALRIGHT",
+    "PT:PRO1SG",
+    "?LOOK/LOOK02"
+  ],
+  "metadata": {
+    "elan_tiers": [
+      "RH-IDgloss",
+      "LH-IDgloss"
+    ],
+    "elan_author": ""
+  },
+  "source": {
+    "format": "elan",
+    "path": "/vol/research/datasets/multiview/BSLCP/original_annotations/BF02n.eaf",
+    "converted_at": "2026-01-28T11:05:23.743719+00:00Z"
+  }
+}

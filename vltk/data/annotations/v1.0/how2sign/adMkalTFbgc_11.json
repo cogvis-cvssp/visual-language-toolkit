@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "adMkalTFbgc_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/adMkalTFbgc-8-rgb_front.mp4",
+  "duration_sec": 78.79,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.99,
+      "end": 78.79,
+      "label": "Then he's going to flash up high to the elbow area, and that's going to give him a limited area to shoot in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then he's going to flash up high to the elbow area, and that's going to give him a limited area to shoot in.",
+  "metadata": {
+    "video_id": "adMkalTFbgc",
+    "sentence_id": "adMkalTFbgc_11",
+    "video_name": "adMkalTFbgc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.532319+00:00Z"
+  }
+}

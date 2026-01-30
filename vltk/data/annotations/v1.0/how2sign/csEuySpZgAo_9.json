@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "csEuySpZgAo_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/csEuySpZgAo-5-rgb_front.mp4",
+  "duration_sec": 97.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.84,
+      "end": 97.27,
+      "label": "I started bringing this art form back into popularity through performances, recordings, lecture demonstrations, but mostly through working with composers of today, urging them to incorporate the musical saw in new works.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I started bringing this art form back into popularity through performances, recordings, lecture demonstrations, but mostly through working with composers of today, urging them to incorporate the musical saw in new works.",
+  "metadata": {
+    "video_id": "csEuySpZgAo",
+    "sentence_id": "csEuySpZgAo_9",
+    "video_name": "csEuySpZgAo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.129591+00:00Z"
+  }
+}

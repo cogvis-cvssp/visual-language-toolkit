@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "06St8W_JHok_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/06St8W_JHok-5-rgb_front.mp4",
+  "duration_sec": 131.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 118.74,
+      "end": 131.11,
+      "label": "And you have a really cool geological, basically, out cropping here which has been eroded around by the water but it's so tall it has fertile soil on the top.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you have a really cool geological, basically, out cropping here which has been eroded around by the water but it's so tall it has fertile soil on the top.",
+  "metadata": {
+    "video_id": "06St8W_JHok",
+    "sentence_id": "06St8W_JHok_24",
+    "video_name": "06St8W_JHok-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.663949+00:00Z"
+  }
+}

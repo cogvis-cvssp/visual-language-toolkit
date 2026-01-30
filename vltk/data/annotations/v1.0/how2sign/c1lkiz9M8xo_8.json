@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c1lkiz9M8xo_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c1lkiz9M8xo-9-rgb_front.mp4",
+  "duration_sec": 42.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.4,
+      "end": 42.48,
+      "label": "You want to punch straight to the solar plexis as you twist your hips.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to punch straight to the solar plexis as you twist your hips.",
+  "metadata": {
+    "video_id": "c1lkiz9M8xo",
+    "sentence_id": "c1lkiz9M8xo_8",
+    "video_name": "c1lkiz9M8xo-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.933913+00:00Z"
+  }
+}

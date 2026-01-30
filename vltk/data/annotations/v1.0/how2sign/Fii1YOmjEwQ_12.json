@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fii1YOmjEwQ_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fii1YOmjEwQ-9-rgb_front.mp4",
+  "duration_sec": 95.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.13,
+      "end": 95.26,
+      "label": "In other words, that even though this wine is very tart and very acidic and refreshing, it should be smooth and soft because the bubbles kind of melt into one another and make like a cashmere blanket over your tongue.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In other words, that even though this wine is very tart and very acidic and refreshing, it should be smooth and soft because the bubbles kind of melt into one another and make like a cashmere blanket over your tongue.",
+  "metadata": {
+    "video_id": "Fii1YOmjEwQ",
+    "sentence_id": "Fii1YOmjEwQ_12",
+    "video_name": "Fii1YOmjEwQ-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.286300+00:00Z"
+  }
+}

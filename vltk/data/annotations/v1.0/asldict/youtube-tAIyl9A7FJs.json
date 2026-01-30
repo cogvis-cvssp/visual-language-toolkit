@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tAIyl9A7FJs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tAIyl9A7FJs.mp4",
+  "glosses": [
+    "Bible"
+  ],
+  "metadata": {
+    "word": "Bible",
+    "entry_word": "bible",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tAIyl9A7FJs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bible"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.931999+00:00Z"
+  }
+}

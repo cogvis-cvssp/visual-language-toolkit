@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TPXeRt-6Axs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TPXeRt-6Axs.mp4",
+  "glosses": [
+    "dumb as a fox"
+  ],
+  "metadata": {
+    "word": "dumb as a fox",
+    "entry_word": "dumb as a fox",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TPXeRt-6Axs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dumb-as-a-fox"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.995836+00:00Z"
+  }
+}

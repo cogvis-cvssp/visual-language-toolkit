@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kVGZ5uwWe50",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kVGZ5uwWe50.mp4",
+  "glosses": [
+    "nonappearance"
+  ],
+  "metadata": {
+    "word": "nonappearance",
+    "entry_word": "nonappearance",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kVGZ5uwWe50.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonappearance"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.348960+00:00Z"
+  }
+}

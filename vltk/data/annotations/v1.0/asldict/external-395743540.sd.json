@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395743540.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395743540.sd.mp4?s=f44dd935a97bca5fba5d70105ffc0635d1d8f7ed&profile_id=164",
+  "glosses": [
+    "chemistry"
+  ],
+  "metadata": {
+    "word": "chemistry",
+    "entry_word": "Chemistry",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395743540.sd.mp4?s=f44dd935a97bca5fba5d70105ffc0635d1d8f7ed&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/chemistry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.432486+00:00Z"
+  }
+}

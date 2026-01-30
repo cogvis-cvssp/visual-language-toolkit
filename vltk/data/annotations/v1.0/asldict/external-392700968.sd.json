@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392700968.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392700968.sd.mp4?s=7718426dc3593578ea2b9ec27e5baeade0050d48&profile_id=164",
+  "glosses": [
+    "power outage"
+  ],
+  "metadata": {
+    "word": "power outage",
+    "entry_word": "Power Failure",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392700968.sd.mp4?s=7718426dc3593578ea2b9ec27e5baeade0050d48&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/power-outage"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.767666+00:00Z"
+  }
+}

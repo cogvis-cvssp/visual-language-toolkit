@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "07mFG9turoU_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/07mFG9turoU-5-rgb_front.mp4",
+  "duration_sec": 75.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.73,
+      "end": 75.25,
+      "label": "So breathing is very important on this next exercise as well as the others.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So breathing is very important on this next exercise as well as the others.",
+  "metadata": {
+    "video_id": "07mFG9turoU",
+    "sentence_id": "07mFG9turoU_20",
+    "video_name": "07mFG9turoU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.718911+00:00Z"
+  }
+}

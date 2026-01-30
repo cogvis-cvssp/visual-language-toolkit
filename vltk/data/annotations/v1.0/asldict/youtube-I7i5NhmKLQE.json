@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-I7i5NhmKLQE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/I7i5NhmKLQE.mp4",
+  "glosses": [
+    "firebug"
+  ],
+  "metadata": {
+    "word": "firebug",
+    "entry_word": "firebug",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/I7i5NhmKLQE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/firebug"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.131765+00:00Z"
+  }
+}

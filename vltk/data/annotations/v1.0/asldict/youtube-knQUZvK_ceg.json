@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-knQUZvK_ceg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/knQUZvK_ceg.mp4",
+  "glosses": [
+    "large"
+  ],
+  "metadata": {
+    "word": "large",
+    "entry_word": "Big",
+    "entry_source": "Linguistics Girl",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/knQUZvK_ceg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/large"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.475783+00:00Z"
+  }
+}

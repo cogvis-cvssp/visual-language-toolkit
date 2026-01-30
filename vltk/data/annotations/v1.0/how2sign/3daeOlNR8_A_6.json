@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3daeOlNR8_A_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3daeOlNR8_A-5-rgb_front.mp4",
+  "duration_sec": 70.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.59,
+      "end": 70.59,
+      "label": "Which means you can take the cat to the vet run a blood test to see if your cat actually has toxoplasmosis.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Which means you can take the cat to the vet run a blood test to see if your cat actually has toxoplasmosis.",
+  "metadata": {
+    "video_id": "3daeOlNR8_A",
+    "sentence_id": "3daeOlNR8_A_6",
+    "video_name": "3daeOlNR8_A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.730596+00:00Z"
+  }
+}

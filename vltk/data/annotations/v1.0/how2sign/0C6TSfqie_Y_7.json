@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0C6TSfqie_Y_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0C6TSfqie_Y-8-rgb_front.mp4",
+  "duration_sec": 86.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.59,
+      "end": 86.99,
+      "label": "So, it worth trying to get that right, right out of the gate since it is the very first thing you do in the mission and then that's one least guy you have to worry about.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, it worth trying to get that right, right out of the gate since it is the very first thing you do in the mission and then that's one least guy you have to worry about.",
+  "metadata": {
+    "video_id": "0C6TSfqie_Y",
+    "sentence_id": "0C6TSfqie_Y_7",
+    "video_name": "0C6TSfqie_Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.781625+00:00Z"
+  }
+}

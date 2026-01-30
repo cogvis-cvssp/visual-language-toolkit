@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EZA0R3KNbYc_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EZA0R3KNbYc-5-rgb_front.mp4",
+  "duration_sec": 80.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.85,
+      "end": 80.38,
+      "label": "This year on our family reunion a lot of them where not going to be able to attend on Sunday so we had a concert on Friday night that my daughter did at the church and a lot of them went and heard her sing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This year on our family reunion a lot of them where not going to be able to attend on Sunday so we had a concert on Friday night that my daughter did at the church and a lot of them went and heard her sing.",
+  "metadata": {
+    "video_id": "EZA0R3KNbYc",
+    "sentence_id": "EZA0R3KNbYc_3",
+    "video_name": "EZA0R3KNbYc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.073438+00:00Z"
+  }
+}

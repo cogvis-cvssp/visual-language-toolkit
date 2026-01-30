@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392701657.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392701657.sd.mp4?s=44823d9d615e85c5e7e74fef82a3cbc85d634f38&profile_id=164",
+  "glosses": [
+    "receiver football"
+  ],
+  "metadata": {
+    "word": "receiver football",
+    "entry_word": "Receiver (Football)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392701657.sd.mp4?s=44823d9d615e85c5e7e74fef82a3cbc85d634f38&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/receiver-football"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.511261+00:00Z"
+  }
+}

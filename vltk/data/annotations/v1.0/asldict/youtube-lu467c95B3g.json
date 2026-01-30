@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lu467c95B3g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lu467c95B3g.mp4",
+  "glosses": [
+    "unleash"
+  ],
+  "metadata": {
+    "word": "unleash",
+    "entry_word": "unleash",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lu467c95B3g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unleash"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.432714+00:00Z"
+  }
+}

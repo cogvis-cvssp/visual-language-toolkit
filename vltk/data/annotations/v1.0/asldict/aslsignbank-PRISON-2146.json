@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-PRISON-2146",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PRISON-2146.mp4",
+  "glosses": [
+    "parallel bars"
+  ],
+  "metadata": {
+    "word": "parallel bars",
+    "entry_word": "bars",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/PRISON-2146.mp4",
+    "word_page_link": "https://www.signasl.org/sign/parallel-bars"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.004369+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-stall-horse",
+  "dataset": "asldict",
+  "video_relative_path": "videos/stall-horse.mp4",
+  "glosses": [
+    "stall horse"
+  ],
+  "metadata": {
+    "word": "stall horse",
+    "entry_word": "stall horse",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/stall-horse.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stall-horse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.513614+00:00Z"
+  }
+}

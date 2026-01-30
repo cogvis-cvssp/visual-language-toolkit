@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FU_ELIq7e8E_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FU_ELIq7e8E-4-rgb_front.mp4",
+  "duration_sec": 102.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.25,
+      "end": 102.78,
+      "label": "So that helps me know that the ring slides into that ridge.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that helps me know that the ring slides into that ridge.",
+  "metadata": {
+    "video_id": "FU_ELIq7e8E",
+    "sentence_id": "FU_ELIq7e8E_13",
+    "video_name": "FU_ELIq7e8E-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.250064+00:00Z"
+  }
+}

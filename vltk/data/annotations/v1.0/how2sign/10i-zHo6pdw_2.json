@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "10i-zHo6pdw_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/10i-zHo6pdw-8-rgb_front.mp4",
+  "duration_sec": 29.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.89,
+      "end": 29.82,
+      "label": "There is always the easiest way which is after each use, you want to wait for it to cool down, because it's hot and you don't want to burn yourself.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There is always the easiest way which is after each use, you want to wait for it to cool down, because it's hot and you don't want to burn yourself.",
+  "metadata": {
+    "video_id": "10i-zHo6pdw",
+    "sentence_id": "10i-zHo6pdw_2",
+    "video_name": "10i-zHo6pdw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.321292+00:00Z"
+  }
+}

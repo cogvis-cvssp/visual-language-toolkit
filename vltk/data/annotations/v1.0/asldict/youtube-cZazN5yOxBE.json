@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cZazN5yOxBE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cZazN5yOxBE.mp4",
+  "glosses": [
+    "inmate"
+  ],
+  "metadata": {
+    "word": "inmate",
+    "entry_word": "inmate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cZazN5yOxBE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/inmate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.824292+00:00Z"
+  }
+}

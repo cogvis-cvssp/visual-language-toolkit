@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1h0-Yi_Swbw_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1h0-Yi_Swbw-8-rgb_front.mp4",
+  "duration_sec": 61.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.65,
+      "end": 61.53,
+      "label": "So if you do have a separate division of your business, or a product line that you do want to sell, it's really crucial to represent that accurately, in terms, of how much revenue does that product generate, and what the expenses are associated with that product, or different division of the company, so that you can fully represent, what exactly you're trying to sell.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So if you do have a separate division of your business, or a product line that you do want to sell, it's really crucial to represent that accurately, in terms, of how much revenue does that product generate, and what the expenses are associated with that product, or different division of the company, so that you can fully represent, what exactly you're trying to sell.",
+  "metadata": {
+    "video_id": "1h0-Yi_Swbw",
+    "sentence_id": "1h0-Yi_Swbw_7",
+    "video_name": "1h0-Yi_Swbw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.667709+00:00Z"
+  }
+}

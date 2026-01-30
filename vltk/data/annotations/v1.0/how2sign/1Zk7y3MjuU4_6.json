@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Zk7y3MjuU4_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Zk7y3MjuU4-8-rgb_front.mp4",
+  "duration_sec": 65.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.29,
+      "end": 65.44,
+      "label": "The other thing it is going to do is the heat is going to expand the air on the inside of this dome and it is going to cause a little bit of pressure that is going to push against the walls of the dome so when we go back with our rib to smooth it that will actually help us out a lot to keep the dome from collapsing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The other thing it is going to do is the heat is going to expand the air on the inside of this dome and it is going to cause a little bit of pressure that is going to push against the walls of the dome so when we go back with our rib to smooth it that will actually help us out a lot to keep the dome from collapsing.",
+  "metadata": {
+    "video_id": "1Zk7y3MjuU4",
+    "sentence_id": "1Zk7y3MjuU4_6",
+    "video_name": "1Zk7y3MjuU4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.371368+00:00Z"
+  }
+}

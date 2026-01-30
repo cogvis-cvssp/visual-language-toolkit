@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "18O8TyLgjtg_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/18O8TyLgjtg-8-rgb_front.mp4",
+  "duration_sec": 61.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.52,
+      "end": 61.4,
+      "label": "Of course, this always had a bell on the steeple as well because, unless you were near by this church, you couldn't read the time on the face, you had to listen for the bells and know what time it was.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Of course, this always had a bell on the steeple as well because, unless you were near by this church, you couldn't read the time on the face, you had to listen for the bells and know what time it was.",
+  "metadata": {
+    "video_id": "18O8TyLgjtg",
+    "sentence_id": "18O8TyLgjtg_5",
+    "video_name": "18O8TyLgjtg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.605027+00:00Z"
+  }
+}

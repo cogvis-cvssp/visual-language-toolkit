@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5O8kZa59YZU_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5O8kZa59YZU-8-rgb_front.mp4",
+  "duration_sec": 12.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.45,
+      "end": 12.67,
+      "label": "The blue triangle right here represents the milk category.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The blue triangle right here represents the milk category.",
+  "metadata": {
+    "video_id": "5O8kZa59YZU",
+    "sentence_id": "5O8kZa59YZU_1",
+    "video_name": "5O8kZa59YZU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.063555+00:00Z"
+  }
+}

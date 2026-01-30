@@ -1,0 +1,5453 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5138091711137870315",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5138091711137870315.mp4",
+  "duration_sec": 3493.676,
+  "segments": [
+    {
+      "start": 11.3,
+      "end": 14.77,
+      "label": "'Britain's wild places.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 14.77,
+      "end": 18.38,
+      "label": "'It's bogs, moors, and heathlands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 18.38,
+      "end": 22.36,
+      "label": "'These are some of our most dramatic landscapes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 22.36,
+      "end": 25.64,
+      "label": "'and sadly, some of our most threatened.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 25.64,
+      "end": 30.28,
+      "label": "These places have some of our rarest and most special plants and animals,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 30.28,
+      "end": 31.92,
+      "label": "but they're far from wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 31.92,
+      "end": 35.63,
+      "label": "We humans have been shaping this landscape for centuries,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 35.63,
+      "end": 38.3,
+      "label": "and now, we're fighting hard to protect it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.3,
+      "end": 41.58,
+      "label": "Welcome to the User's Guide to Wilderness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 71.58,
+      "end": 73.74,
+      "label": "Hello, from the top of Dunkery Beacon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 73.74,
+      "end": 78.19,
+      "label": "At 519 metres, this is the highest point on Exmoor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 78.19,
+      "end": 81.66,
+      "label": "and on a clear day, you can see over to the Brecon Beacons in Wales,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 81.66,
+      "end": 84.05,
+      "label": "get a view of part of Cornwall, and, of course,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 84.05,
+      "end": 86.67,
+      "label": "a fantastic vista over Exmoor itself,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 86.67,
+      "end": 88.64,
+      "label": "and in the south of England,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.64,
+      "end": 92.06,
+      "label": "this is about as far as you can get from the madding crowd.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.06,
+      "end": 94.03,
+      "label": "Now, out and about here somewhere",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.03,
+      "end": 96.8,
+      "label": "is some tremendous wildlife, but I've also got to say",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.8,
+      "end": 99.7,
+      "label": "that these places can be very fragile environments.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 99.7,
+      "end": 103.45,
+      "label": "In this User's Guide, we're going to show you that, at their best,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 103.45,
+      "end": 106.6,
+      "label": "they can provide a five star natural history experience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.6,
+      "end": 110.25,
+      "label": "Our reporters will be out, looking for the very best of that wildlife,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 110.25,
+      "end": 113.39,
+      "label": "and meeting the people that keep these places special.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.56,
+      "end": 118.55,
+      "label": "'Later, we'll travel across highlands and lowlands,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.55,
+      "end": 120.66,
+      "label": "'to bring you snakes that fake.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 120.66,
+      "end": 123.94,
+      "label": "I'm glad she's not venomous. She's not. She's hissing away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.94,
+      "end": 126.89,
+      "label": "Yeah, she's trying to scare us off. She's bluffing a bit,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 126.89,
+      "end": 130.17,
+      "label": "she's pretending she's a lot more fierce than she really is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 130.17,
+      "end": 132.94,
+      "label": "'And, the real deal.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.94,
+      "end": 139.97,
+      "label": "This is an arena of barbaric activity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 141.56,
+      "end": 145.36,
+      "label": "OK. This is it. This is the peat bog.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 145.36,
+      "end": 150.14,
+      "label": "It's not the sexiest sounding piece of habitat we've got in the UK,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.14,
+      "end": 153.38,
+      "label": "nor is it the most attractive part of our landscape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 153.38,
+      "end": 156.05,
+      "label": "but, you know, from a naturalist point of view,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.05,
+      "end": 159.1,
+      "label": "it's an absolute haven because it has a highly specialised",
+      "tier": "subtitle"
+    },
+    {
+      "start": 159.1,
+      "end": 162.28,
+      "label": "flora and fauna, which is absolutely fascinating.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 162.28,
+      "end": 166.08,
+      "label": "Lots of small things, like insects, we'll take a look at them later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.08,
+      "end": 168.56,
+      "label": "But it's also a highly endangered habitat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 168.56,
+      "end": 172.88,
+      "label": "We've destroyed, and we're still destroying, lots of our peat bogs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.88,
+      "end": 176.11,
+      "label": "Sanjida O'Connell, though, has been out in the Peak District,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.11,
+      "end": 179.02,
+      "label": "looking at a little piece there that's been preserved,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 179.02,
+      "end": 181.64,
+      "label": "and that's paying dividends for the local wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 188.91,
+      "end": 194.49,
+      "label": "'This dramatic landscape has been popular with walkers for many years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.49,
+      "end": 198.66,
+      "label": "'but parts of this stunning landscape are under threat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 198.66,
+      "end": 202.03,
+      "label": "'The pressure of too many walkers, forest fires,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 202.03,
+      "end": 206.16,
+      "label": "'pollution and climate change has all taken its toll.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 206.16,
+      "end": 209.63,
+      "label": "'This fragile habitat is in danger of disappearing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.63,
+      "end": 213.56,
+      "label": "'and taking with it precious moorland wildlife.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.3,
+      "end": 217.83,
+      "label": "And, this is the problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 217.83,
+      "end": 222.05,
+      "label": "Up here, where this heather is, is the level that the moor once was,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 222.05,
+      "end": 225.94,
+      "label": "so all this area has been",
+      "tier": "subtitle"
+    },
+    {
+      "start": 225.94,
+      "end": 228.14,
+      "label": "and it's not just this one gully.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 228.14,
+      "end": 232.64,
+      "label": "There are gullies like it, of eroded peat all the way across the moor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 232.64,
+      "end": 236.06,
+      "label": "So, if we're not careful, we might lose our moorlands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.06,
+      "end": 239.72,
+      "label": "Now, fortunately some local people are tackling the issue,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.72,
+      "end": 241.74,
+      "label": "so I'm off to see what they're up to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.69,
+      "end": 248.44,
+      "label": "'A helicopter sets off to the hills, carrying a cargo of heather seed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 248.44,
+      "end": 251.35,
+      "label": "'to be dropped onto the moors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 251.35,
+      "end": 254.72,
+      "label": "'It's all part of the Moors for the Future Programme,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.72,
+      "end": 261.66,
+      "label": "'a £5 million project which started three years ago to save these moors.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.66,
+      "end": 266.02,
+      "label": "This landscape is really, really internationally important.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.02,
+      "end": 269.63,
+      "label": "It's as threatened as rainforests are,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 269.63,
+      "end": 273.19,
+      "label": "is this particular landscape of blanket bogs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.19,
+      "end": 276.66,
+      "label": "and we have a real international responsibility",
+      "tier": "subtitle"
+    },
+    {
+      "start": 276.66,
+      "end": 279.24,
+      "label": "to actually do something about conserving it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.78,
+      "end": 283.97,
+      "label": "I think people can understand about saving rainforests,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.97,
+      "end": 285.47,
+      "label": "but it's a bit harder to grasp",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.47,
+      "end": 290.35,
+      "label": "why we should save a peat bog? Absolutely,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 290.35,
+      "end": 292.88,
+      "label": "but there are bird populations that rely",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.88,
+      "end": 295.08,
+      "label": "on this type of landscape, wading birds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.08,
+      "end": 299.02,
+      "label": "there are plant communities that rely on this type of landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.61,
+      "end": 304.27,
+      "label": "'Dunlins, golden plovers and meadow pippets,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 304.27,
+      "end": 308.06,
+      "label": "'all need this moorland habitat to survive,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 308.06,
+      "end": 311.3,
+      "label": "'and one of the key plants is sphagnum moss.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 311.3,
+      "end": 315.7,
+      "label": "Now, this stuff is a key component of the peat bog, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 315.7,
+      "end": 317.58,
+      "label": "It is. So wet!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 317.58,
+      "end": 325.97,
+      "label": "Yeah, it acts like a huge sponge, it's fantastic, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 325.97,
+      "end": 329.58,
+      "label": "It holds so much water that plant material, when it dies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 329.58,
+      "end": 332.39,
+      "label": "plus the sphagnum and other things growing amongst it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.39,
+      "end": 335.58,
+      "label": "it doesn't rot, it just builds up in these deep layers of peat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 342.28,
+      "end": 346.08,
+      "label": "'Seeing a curlew, soaring across the tops of the moors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 346.08,
+      "end": 351.1,
+      "label": "'makes me realise just how important it is to preserve this habitat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 351.1,
+      "end": 354.28,
+      "label": "'so I'm off to find out what's being done.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 356.02,
+      "end": 359.06,
+      "label": "What are we doing with this? We've got to drag it along here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 359.06,
+      "end": 360.7,
+      "label": "and then drape it across here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 360.7,
+      "end": 363.24,
+      "label": "And then...? And then peg it in, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.24,
+      "end": 366.33,
+      "label": "So, will this jute and these pegs biodegrade eventually?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 366.33,
+      "end": 370.45,
+      "label": "Eventually, and then, when the rains come, it will wash this away,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.45,
+      "end": 374.77,
+      "label": "and hopefully the peat will form a skin to keep it here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.77,
+      "end": 380.35,
+      "label": "'The strips of material are pinned to the hillside to stabilise the peat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.35,
+      "end": 382.74,
+      "label": "'It will also help fertilise the new seed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.74,
+      "end": 385.27,
+      "label": "'that was dropped earlier by the helicopter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 385.27,
+      "end": 388.45,
+      "label": "'Fabric blocks are placed into gullies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.45,
+      "end": 390.99,
+      "label": "'to stop the peat running off the moors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 390.99,
+      "end": 396.1,
+      "label": "'and it's hoped, by planting grasses directly into the most damaged areas,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.1,
+      "end": 398.91,
+      "label": "'new vegetation will start to grow quickly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 398.91,
+      "end": 403.27,
+      "label": "'stopping further erosion, and this is good news",
+      "tier": "subtitle"
+    },
+    {
+      "start": 403.27,
+      "end": 407.49,
+      "label": "'for the habitat of the Peak District's most timid mammal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 410.86,
+      "end": 415.27,
+      "label": "This area boasts the only population of mountain hare in England,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 415.27,
+      "end": 417.94,
+      "label": "'and other wildlife is also benefiting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 417.94,
+      "end": 423.56,
+      "label": "'A bird, which died out in the 1980s is now returning.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 424.41,
+      "end": 428.35,
+      "label": "It's been called the emblem of the Peak District.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.35,
+      "end": 430.645,
+      "label": "It's the black grouse. Now, unfortunately,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 430.645,
+      "end": 435.976,
+      "label": "its numbers have been declining dramatically since the early 1900s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 435.976,
+      "end": 440.586,
+      "label": "But a few years ago a reintroduction scheme was launched in this area,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 440.586,
+      "end": 444.086,
+      "label": "and I've been hearing black grouse all day, so I'm hoping",
+      "tier": "subtitle"
+    },
+    {
+      "start": 444.086,
+      "end": 446.946,
+      "label": "that I'm going to get a glimpse of some of the chicks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 446.946,
+      "end": 449.106,
+      "label": "that have been reintroduced here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 451.166,
+      "end": 455.196,
+      "label": "Gordon, can you tell me how you're using the aerial to track the birds?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 455.196,
+      "end": 458.566,
+      "label": "What we're doing is... The black grouse which is released",
+      "tier": "subtitle"
+    },
+    {
+      "start": 458.566,
+      "end": 462.086,
+      "label": "have got these little radio tags on that are fitted around the necks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.086,
+      "end": 465.366,
+      "label": "necklace tags, and each one of them has their own frequency,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 465.366,
+      "end": 469.396,
+      "label": "so we know which each bird is. So, that little pip",
+      "tier": "subtitle"
+    },
+    {
+      "start": 469.396,
+      "end": 473.476,
+      "label": "that we're hearing is a particular bird that's out there? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 473.476,
+      "end": 477.226,
+      "label": "'Gordon and Christine Bowker are passionate about this bird.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.226,
+      "end": 479.896,
+      "label": "'They've been working with Severn Trent Water",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.896,
+      "end": 483.276,
+      "label": "'and the National Trust for the last three years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 483.276,
+      "end": 487.026,
+      "label": "'to re-establish a breeding population in the upper Derwent Valley.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.026,
+      "end": 488.806,
+      "label": "That's the young male.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.956,
+      "end": 493.306,
+      "label": "What number's that one? 613. 613.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.146,
+      "end": 496.166,
+      "label": "Oh, look at you. Aren't you gorgeous?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.166,
+      "end": 499.536,
+      "label": "So, this is one of the grouse that you've caught today,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.536,
+      "end": 501.316,
+      "label": "and you're going to re-release it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 501.316,
+      "end": 505.446,
+      "label": "Yes, this is one of the first wild bred grouse since the 1980s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 505.446,
+      "end": 508.026,
+      "label": "It's only about nine weeks old.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 508.026,
+      "end": 511.916,
+      "label": "What we're going to do is fit a tag, 16, 17 grams in weight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 511.916,
+      "end": 516.556,
+      "label": "That's so light. So, this isn't going to bother him at all? No, not at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.556,
+      "end": 518.616,
+      "label": "And, that means that once the tag's on,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 518.616,
+      "end": 522.276,
+      "label": "you'll be able to track him and see how he's doing? Exactly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.276,
+      "end": 524.196,
+      "label": "We just slip it over the head...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 525.746,
+      "end": 527.566,
+      "label": "tuck it in under the feathers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 527.566,
+      "end": 530.706,
+      "label": "And the antenna just lies down his back. It just lies there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.706,
+      "end": 534.696,
+      "label": "And that's him. That's him done. Let's just put him away for now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.696,
+      "end": 535.956,
+      "label": "This is the female.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 541.446,
+      "end": 543.696,
+      "label": "Oh, yeah. Oh, she's lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 543.696,
+      "end": 547.816,
+      "label": "We've released 119,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 547.816,
+      "end": 553.816,
+      "label": "we've probably lost 50% so far,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.816,
+      "end": 558.506,
+      "label": "and the behaviour of the birds, which we've been able to counter,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 558.506,
+      "end": 562.396,
+      "label": "because now we release the males in the spring, in April,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 562.396,
+      "end": 565.446,
+      "label": "and they stay loyal to the site, and females in the summer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.446,
+      "end": 567.136,
+      "label": "and they stay loyal to the site.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 571.956,
+      "end": 574.776,
+      "label": "So, what are their chances of survival, do you think?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 574.776,
+      "end": 578.196,
+      "label": "Hopefully they'll survive quite well, these two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.196,
+      "end": 579.456,
+      "label": "Well, I hope so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 579.456,
+      "end": 581.996,
+      "label": "Good luck!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.996,
+      "end": 583.726,
+      "label": "All right petal, off you go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 589.816,
+      "end": 592.256,
+      "label": "How d'you feel? Brilliant, super.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.256,
+      "end": 594.456,
+      "label": "Look at them go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 600.456,
+      "end": 604.066,
+      "label": "Great to see black grouse making a comeback. And who'd have thought it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 604.066,
+      "end": 608.336,
+      "label": "Electronically tagging birds, we'll be giving herring gulls, ASBOs next!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 608.336,
+      "end": 609.976,
+      "label": "Back here at the peat bog,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 609.976,
+      "end": 613.256,
+      "label": "it's life on the small scale that's caught my eye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 613.256,
+      "end": 615.226,
+      "label": "This place is alive with insects.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 615.226,
+      "end": 617.336,
+      "label": "Look at all these whirligigs down here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.336,
+      "end": 619.586,
+      "label": "living up to their name and going berserk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.586,
+      "end": 622.446,
+      "label": "We've also got pond skaters on the surface,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.446,
+      "end": 626.476,
+      "label": "familiar predators of your garden pond, and then over here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.476,
+      "end": 628.206,
+      "label": "we've got some dragonflies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.206,
+      "end": 633.226,
+      "label": "and that looks like a hawker there... it's a female,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 633.226,
+      "end": 635.756,
+      "label": "and she looks to be egg laying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 635.756,
+      "end": 640.776,
+      "label": "She's dipping her abdomen down into that moss...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 640.776,
+      "end": 642.886,
+      "label": "and laying her eggs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.886,
+      "end": 645.976,
+      "label": "In fact... some more, no, they've gone,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 645.976,
+      "end": 647.246,
+      "label": "oh, no, they haven't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.246,
+      "end": 651.786,
+      "label": "There they are, look, there's a pair in what we call in tandem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 651.786,
+      "end": 654.696,
+      "label": "The male is gripping hold of the female behind the head,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.696,
+      "end": 658.256,
+      "label": "holding onto her, and he'll be transferring his sperm to her,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.256,
+      "end": 661.916,
+      "label": "so she can perhaps come back here and lay more eggs like this one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 661.916,
+      "end": 667.116,
+      "label": "Peat bogs face a problem. We've been digging them up for centuries,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 667.116,
+      "end": 670.676,
+      "label": "all over the UK, and Exmoor here hasn't escaped.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 670.676,
+      "end": 673.676,
+      "label": "You see, the thing is, peat isn't only good for wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.676,
+      "end": 677.566,
+      "label": "For centuries, people thought that it's good for their gardens too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 677.566,
+      "end": 681.176,
+      "label": "Matt Baker has been out and about to find out more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.476,
+      "end": 693.606,
+      "label": "'On the north west tip of Cumbria are vast areas",
+      "tier": "subtitle"
+    },
+    {
+      "start": 693.606,
+      "end": 697.026,
+      "label": "'of peat bog, but the British obsession with gardening",
+      "tier": "subtitle"
+    },
+    {
+      "start": 697.026,
+      "end": 700.496,
+      "label": "'means we all play a role in ripping this delicate landscape apart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.496,
+      "end": 703.256,
+      "label": "'Every time we buy a bag of compost with peat in it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 703.256,
+      "end": 705.556,
+      "label": "'we are sacrificing a unique habitat.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.586,
+      "end": 712.496,
+      "label": "These huge machines used to rip up the bogs to get at the peat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 712.496,
+      "end": 715.776,
+      "label": "That has now stopped, and ironically, it's these very diggers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 715.776,
+      "end": 718.256,
+      "label": "that are now putting right the damage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 719.616,
+      "end": 723.176,
+      "label": "'Even though several metres of peat is being scraped away,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 723.176,
+      "end": 727.116,
+      "label": "'by building and lining new dams, it's hoped the land will wet up again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 727.116,
+      "end": 730.866,
+      "label": "'and the mosses will return. It can't come soon enough",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.866,
+      "end": 734.006,
+      "label": "'for the creatures and plants that call a bog their home.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.896,
+      "end": 744.416,
+      "label": "So, Tony, tell me, what are we doing here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.416,
+      "end": 748.756,
+      "label": "Right, well we've got a ditch which is running across the mire here...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.756,
+      "end": 752.956,
+      "label": "Uh-huh. ..which was put in in days of yore...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 752.956,
+      "end": 756.706,
+      "label": "to drain it, so it could be used for agricultural purposes. Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 756.706,
+      "end": 761.296,
+      "label": "But, we want to reverse that and keep the water on the mire,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.296,
+      "end": 764.206,
+      "label": "so we've put this piling in across this ditch... Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.206,
+      "end": 766.926,
+      "label": "..which will hold the water back,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 766.926,
+      "end": 770.346,
+      "label": "and then it will go out sideways into the peat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 770.346,
+      "end": 772.546,
+      "label": "Lads, look at this it's working! Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 773.576,
+      "end": 775.596,
+      "label": "Hopefully it will go back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 775.596,
+      "end": 780.006,
+      "label": "to as it has been in the past, a proper peat bog,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.006,
+      "end": 781.366,
+      "label": "nice and wet,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 781.366,
+      "end": 783.286,
+      "label": "and it will be a wonderful place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.286,
+      "end": 785.676,
+      "label": "not only for the plants but for the wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 786.616,
+      "end": 791.156,
+      "label": "'Patience certainly is a virtue if you're a volunteer out on the bogs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 791.156,
+      "end": 796.126,
+      "label": "'but by playing close attention, you can spot signs of success.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.126,
+      "end": 798.426,
+      "label": "Susan, here's one here. Oh, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 798.426,
+      "end": 801.896,
+      "label": "What's that one, then? That's one of the blue damsel flies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 801.896,
+      "end": 804.326,
+      "label": "Look, it's washing it's head.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 804.326,
+      "end": 812.116,
+      "label": "That's amazing. He's a very flexible chap. He is, isn't he?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.116,
+      "end": 814.946,
+      "label": "and it's amazing how quickly they can just disappear,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 814.946,
+      "end": 819.066,
+      "label": "when they're so bright, they just disappear behind a leaf",
+      "tier": "subtitle"
+    },
+    {
+      "start": 819.066,
+      "end": 819.396,
+      "label": "and they're gone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 822.066,
+      "end": 825.536,
+      "label": "I walk around the reserve about once a week, or once a fortnight",
+      "tier": "subtitle"
+    },
+    {
+      "start": 825.536,
+      "end": 829.566,
+      "label": "on the same route, looking out for dragonflies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 829.566,
+      "end": 832.426,
+      "label": "just to see how many have emerged.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 832.426,
+      "end": 836.596,
+      "label": "There's another one. That's a Four Spot Chaser. A what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 836.596,
+      "end": 841.286,
+      "label": "Four Spot Chaser. Much bigger than the damsel fly we saw just now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.286,
+      "end": 843.916,
+      "label": "Look carefully, it's got four spots on its wings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 843.916,
+      "end": 848.976,
+      "label": "Oh, yeah. Four spots each side, so I suppose it's eight spots, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 848.976,
+      "end": 853.146,
+      "label": "15 years ago, there were only three species on the moss,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 853.146,
+      "end": 858.256,
+      "label": "but now there are... 15 have been seen, of which 11 are regular. Wow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 858.256,
+      "end": 860.596,
+      "label": "So that's improved a lot",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.596,
+      "end": 862.336,
+      "label": "since the moss has been wetted up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.336,
+      "end": 864.486,
+      "label": "there's more water for the dragonflies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 864.486,
+      "end": 867.256,
+      "label": "and the dragonflies are an indicator species.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 867.256,
+      "end": 871.006,
+      "label": "If they're there, then lots of other things will be as well. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.006,
+      "end": 873.776,
+      "label": "And how long have you been looking at dragonflies?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.596,
+      "end": 879.446,
+      "label": "Since 2002, and it's been interesting to learn about them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 879.446,
+      "end": 882.676,
+      "label": "Did you know anything about them before? Nothing at all,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.676,
+      "end": 885.676,
+      "label": "apart from that they were pretty things that flew around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 885.676,
+      "end": 888.206,
+      "label": "Well, Val, you're pretty new here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.206,
+      "end": 892.286,
+      "label": "I am, yes. I just started coming here in September, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 892.286,
+      "end": 896.136,
+      "label": "So, really enjoying it here. And, what inspired you to come and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 896.136,
+      "end": 898.096,
+      "label": "work in a bog?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 899.596,
+      "end": 903.586,
+      "label": "Yeah, well, it's something we need to do",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.586,
+      "end": 906.816,
+      "label": "in this particular area here...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.816,
+      "end": 911.226,
+      "label": "Yeah. And it was something that I wanted to be involved in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 914.276,
+      "end": 916.146,
+      "label": "It's really lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 916.146,
+      "end": 918.586,
+      "label": "We've got birds out here on the moss,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.586,
+      "end": 921.346,
+      "label": "the skylark up in the sky, as you can hear,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 921.346,
+      "end": 925.946,
+      "label": "we've got meadow pippets and a buzzard flying out across the woods.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.946,
+      "end": 928.946,
+      "label": "It's absolutely lovely, it's really lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 934.096,
+      "end": 937.006,
+      "label": "Wile we've been out here, we've seen all kinds of things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.006,
+      "end": 940.096,
+      "label": "I've been keeping an eye on a sparrowhawk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 941.786,
+      "end": 945.116,
+      "label": "'Out here, he's at the top of the food chain,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 945.116,
+      "end": 947.176,
+      "label": "'and his next meal is sorted.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 953.556,
+      "end": 955.806,
+      "label": "Well, if you're enjoying this wilderness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 955.806,
+      "end": 958.616,
+      "label": "and perhaps you'd like to explore some of it yourself,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 958.616,
+      "end": 959.886,
+      "label": "here are a few ideas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 962.226,
+      "end": 966.166,
+      "label": "'Ballynahone Bog is Northern Ireland's largest raised bog,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 966.166,
+      "end": 970.006,
+      "label": "'Darryl Grimason met one of its most glamorous residents.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 971.646,
+      "end": 972.776,
+      "label": "I had to show you this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.776,
+      "end": 976.096,
+      "label": "It is a Green Hairstreak butterfly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.096,
+      "end": 979.006,
+      "label": "a really beautiful thing, and I've just caught it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 979.006,
+      "end": 982.616,
+      "label": "If you look at it, the backs of the wings",
+      "tier": "subtitle"
+    },
+    {
+      "start": 982.616,
+      "end": 984.486,
+      "label": "seem to be the wrong way round for butterflies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 984.486,
+      "end": 986.926,
+      "label": "because they're a bright, iridescent green,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 986.926,
+      "end": 989.456,
+      "label": "and whenever it opens its wings, they're brown,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 989.456,
+      "end": 991.286,
+      "label": "the same colour as the bog.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 991.286,
+      "end": 994.146,
+      "label": "You're really unlikely to see this in your back garden.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.146,
+      "end": 996.206,
+      "label": "This is a creature of the open bog,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 996.206,
+      "end": 998.736,
+      "label": "and pretty much just the edges, and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 998.736,
+      "end": 1001.556,
+      "label": "man, that is just beautiful!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.146,
+      "end": 1007.976,
+      "label": "'Paul Hudson took a trip to Thorne and Hatfield Moors, near Doncaster,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1007.976,
+      "end": 1013.136,
+      "label": "'to see and hear the nightjars nightly display.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1013.136,
+      "end": 1015.096,
+      "label": "Why are they out this time of night?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1015.096,
+      "end": 1017.306,
+      "label": "They're crepuscular by nature, that's a fancy word.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1017.306,
+      "end": 1019.276,
+      "label": "It means they come out of an evening,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.276,
+      "end": 1021.006,
+      "label": "because the food source is here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1021.006,
+      "end": 1023.256,
+      "label": "You get key species, like large moths,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.256,
+      "end": 1025.786,
+      "label": "which is a key prey species, but also the midges,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1025.786,
+      "end": 1030.286,
+      "label": "they will glide through the air and trawl, like a basking shark,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1030.286,
+      "end": 1033.526,
+      "label": "with a big gape on them, and they open up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.526,
+      "end": 1037.086,
+      "label": "and trawl through all these midges, and suck them in and feed on them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1037.086,
+      "end": 1041.166,
+      "label": "'And, in Wales, the Snowdonia Mammal Atlas Project",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1041.166,
+      "end": 1045.566,
+      "label": "'needs volunteer detectives to help reveal which mammals live where.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.566,
+      "end": 1049.506,
+      "label": "'Sometimes, the clues come neatly packaged.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.506,
+      "end": 1053.306,
+      "label": "The best mammalogists we have are actually the owls and the predators,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1053.306,
+      "end": 1056.776,
+      "label": "so the owl's been hunting over this area, finding the mammals for us,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.776,
+      "end": 1061.136,
+      "label": "and as it coughs up its pellet, it reveals what mammals occur here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1061.136,
+      "end": 1062.866,
+      "label": "so as I gently tease it apart,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1066.096,
+      "end": 1071.116,
+      "label": "and we have a large skull with big bright orange teeth of a field vole,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.116,
+      "end": 1074.726,
+      "label": "and this pointed little skull is one of a shrew.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.726,
+      "end": 1078.286,
+      "label": "All of the places we visited on this programme are open to the public.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.286,
+      "end": 1082.836,
+      "label": "So if you'd like to get along there and find out what they're like,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1082.836,
+      "end": 1087.616,
+      "label": "check out the website for more information -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1094.646,
+      "end": 1098.256,
+      "label": "And, with me now is Janet Sumner, from the Open University,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1098.256,
+      "end": 1100.696,
+      "label": "rummaging in peat, a familiar habit, Janet?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.696,
+      "end": 1104.726,
+      "label": "I don't do it all the time! I'm glad you're doing it, cos I have a few questions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.726,
+      "end": 1108.006,
+      "label": "First and foremost, how do these peat bogs form?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1108.006,
+      "end": 1112.646,
+      "label": "Well, peat is the partially decomposed remains of plants,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1112.646,
+      "end": 1113.866,
+      "label": "things like sphagnum moss and sedges,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1113.866,
+      "end": 1116.676,
+      "label": "and the reason they're only partially decomposed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1116.676,
+      "end": 1120.666,
+      "label": "is because peat is waterlogged. There's high rainfall here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.666,
+      "end": 1123.426,
+      "label": "and that water logging means that there is no oxygen,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1123.426,
+      "end": 1126.666,
+      "label": "and so there's no micro-organisms, like bacteria or fungi",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1126.666,
+      "end": 1132.006,
+      "label": "to rapidly decompose the plants. They kind of grow or get thicker",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1132.006,
+      "end": 1135.846,
+      "label": "because the accumulation rate of the plant material is faster",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.846,
+      "end": 1139.886,
+      "label": "than the rate that it decomposes, but it's not a terribly rapid process,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.886,
+      "end": 1144.616,
+      "label": "because it takes about ten years to make one centimetre of peat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.616,
+      "end": 1148.086,
+      "label": "but over thousands of years, it builds up layer on layer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1148.086,
+      "end": 1150.666,
+      "label": "It can be very deep, can't it? I've dug down about a metre and a half,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.666,
+      "end": 1154.136,
+      "label": "and there's another metre down below here, so it can get quite thick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.136,
+      "end": 1157.836,
+      "label": "We know they have a highly specialised and important flora and fauna.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1157.836,
+      "end": 1160.926,
+      "label": "They're great for wildlife, What else are they useful for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1160.926,
+      "end": 1164.536,
+      "label": "Peat bogs are fed by rainwater, which hasn't got many nutrients in it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1164.536,
+      "end": 1168.946,
+      "label": "so they're quite acidic, which makes them great for preserving things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1168.946,
+      "end": 1172.226,
+      "label": "You can think of them as sort of picklers of the past, if you like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1172.226,
+      "end": 1176.446,
+      "label": "So, they're a really important key to unlocking our past vegetation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1176.446,
+      "end": 1178.676,
+      "label": "our past climate, and even our ancestors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1178.676,
+      "end": 1182.096,
+      "label": "I remember, when I was a kid, the Tolland Man,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1182.096,
+      "end": 1184.276,
+      "label": "they dug up in Scandinavia. He was perfectly preserved.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1184.276,
+      "end": 1187.816,
+      "label": "You haven't found one of his mates? No, I've dug down but not found him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.816,
+      "end": 1191.056,
+      "label": "But what else is there locked up, then? If you think about it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1191.056,
+      "end": 1194.386,
+      "label": "the surface of a peat bog is not just home to the plants and animals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1194.386,
+      "end": 1197.306,
+      "label": "living on it, but it also acts as a giant collecting tray",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1197.306,
+      "end": 1200.166,
+      "label": "for any small particle that would land on the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.166,
+      "end": 1203.986,
+      "label": "Things like pollen. Now, pollen is virtually indestructible,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1203.986,
+      "end": 1207.556,
+      "label": "so in here there'll be thousands of microscopic grains of pollen,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1207.556,
+      "end": 1211.446,
+      "label": "and each pollen is specific to a certain type of plant,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1211.446,
+      "end": 1214.446,
+      "label": "so we can use it to work out how the plant communities,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1214.446,
+      "end": 1218.426,
+      "label": "and even how the climate has changed over thousands of years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1218.426,
+      "end": 1221.986,
+      "label": "So, you've got a perfect chronology of our flora in here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1221.986,
+      "end": 1224.476,
+      "label": "Absolutely. Locked up in the pollen particles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1224.476,
+      "end": 1226.586,
+      "label": "which we can look at under a microscope.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1226.586,
+      "end": 1229.586,
+      "label": "We're not terribly good at looking after our peat bogs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1229.586,
+      "end": 1232.396,
+      "label": "we certainly haven't been in the past. We're not,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.396,
+      "end": 1236.286,
+      "label": "and it could be really bad news, because this is solid carbon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1236.286,
+      "end": 1239.986,
+      "label": "Peat bogs are one of the largest carbon sinks on earth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.986,
+      "end": 1243.136,
+      "label": "and if they get damaged or destroyed, then all of that carbon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1243.136,
+      "end": 1246.366,
+      "label": "will be released and will contribute towards global warming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1246.366,
+      "end": 1251.096,
+      "label": "There's a double whammy effect, as the climate starts to warm up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.096,
+      "end": 1253.636,
+      "label": "the peat bogs start to dry out, they decay faster,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1253.636,
+      "end": 1257.146,
+      "label": "and the whole process accelerates. What we've got here, Chris,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1257.146,
+      "end": 1260.616,
+      "label": "is a carbon time bomb. Well, that's all doom and gloom,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1260.616,
+      "end": 1262.586,
+      "label": "but you've been out on your local patch,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.586,
+      "end": 1266.096,
+      "label": "and there is some good news there. Yes, people are starting to realise",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.096,
+      "end": 1268.776,
+      "label": "how important peat bogs are and are reviving them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1268.776,
+      "end": 1272.846,
+      "label": "In Roudsea Moss in the North West, they've dammed up the drainage ditches,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1272.846,
+      "end": 1277.486,
+      "label": "they're wetting up the moss, and they're introducing some key animals and plant species.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1290.846,
+      "end": 1294.416,
+      "label": "'Roudsea is Danish for \"island in the sea\",",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1294.416,
+      "end": 1297.736,
+      "label": "'and the nature reserve is situated on the flood plain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1297.736,
+      "end": 1302.096,
+      "label": "'of the river Leven, just up from Morecombe Bay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.096,
+      "end": 1306.596,
+      "label": "'Covering 476 hectares of woodland, mosses and salt marsh,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1306.596,
+      "end": 1310.066,
+      "label": "Roudsea is teeming with wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.316,
+      "end": 1315.836,
+      "label": "'But even here nature needs a helping hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1315.836,
+      "end": 1318.276,
+      "label": "'For many years, people tried to drain the bog",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.276,
+      "end": 1322.116,
+      "label": "'and use it for agriculture, but that's all changing now.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1324.926,
+      "end": 1327.696,
+      "label": "So, Rob, what kind of work have you been doing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1327.696,
+      "end": 1330.416,
+      "label": "out on the moss to try and reclaim it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.416,
+      "end": 1334.346,
+      "label": "We've been spending an awful lot of time and money",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.346,
+      "end": 1338.526,
+      "label": "blocking something like 45 miles of drainage ditches",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1338.526,
+      "end": 1342.596,
+      "label": "that have been put in historically across the surface of the mire...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1342.596,
+      "end": 1346.536,
+      "label": "Right. ..and that's basically to keep water on the mire,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1346.536,
+      "end": 1349.166,
+      "label": "so as to keep it nice and wet. If you jump up and down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1349.166,
+      "end": 1352.256,
+      "label": "you'll see how wet it is, it's actually got a bit of a bounce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1352.256,
+      "end": 1355.116,
+      "label": "It sort of sends out ripples across the surface. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1355.116,
+      "end": 1359.196,
+      "label": "It looks a bit barren really though, doesn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1359.196,
+      "end": 1361.346,
+      "label": "It does, but really, to appreciate this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.346,
+      "end": 1364.776,
+      "label": "you've got to get down on your hands and knees, to see it's full glory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.776,
+      "end": 1367.536,
+      "label": "It's a bit like looking into a miniature rainforest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1367.536,
+      "end": 1370.446,
+      "label": "and in there you've got a jungle's lot of wildlife,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.446,
+      "end": 1373.116,
+      "label": "and it's mostly invertebrates,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1373.116,
+      "end": 1375.976,
+      "label": "so all sorts of things like grazers like caterpillars and whatever,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1375.976,
+      "end": 1377.146,
+      "label": "eating the grasses,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1377.146,
+      "end": 1380.846,
+      "label": "and then hovering above the whole of the forest canopy, as it were,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.846,
+      "end": 1384.276,
+      "label": "you've got the aerial predators, like these lovely dragonflies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1384.276,
+      "end": 1386.236,
+      "label": "There's one. A four spotted chaser?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.236,
+      "end": 1388.586,
+      "label": "And that is catching poor little creatures",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1388.586,
+      "end": 1392.146,
+      "label": "flying up out of the canopy, it's grabbing creatures",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.146,
+      "end": 1394.536,
+      "label": "off the tops of the surfaces like this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1394.536,
+      "end": 1396.366,
+      "label": "and you just watch these for hours,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1396.366,
+      "end": 1400.026,
+      "label": "and they are such precision hunters, they're really successful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1400.026,
+      "end": 1403.026,
+      "label": "So, it really is a jungle out here? It really is a jungle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.026,
+      "end": 1406.636,
+      "label": "very rich in wildlife, and I'd like to now show you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.636,
+      "end": 1407.526,
+      "label": "the very best of that wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1422.146,
+      "end": 1424.066,
+      "label": "OK, this is the plant I was going to show you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1424.066,
+      "end": 1426.646,
+      "label": "This is bog myrtle, very special plant,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1426.646,
+      "end": 1429.926,
+      "label": "grows on the bogs in abundance, and it smells great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1429.926,
+      "end": 1432.786,
+      "label": "It's got a lovely scent, but it's also special",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1432.786,
+      "end": 1436.636,
+      "label": "because it's the food plant of our best creature",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.636,
+      "end": 1438.886,
+      "label": "that lives in the bog. Here we go. Oh, wow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1438.886,
+      "end": 1442.396,
+      "label": "And, this is the caterpillar of the rosy marsh moth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1442.396,
+      "end": 1446.096,
+      "label": "In its state like this as a caterpillar, it's nocturnal,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1446.096,
+      "end": 1449.146,
+      "label": "so it feeds during the night on the leaves of this bush.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1449.146,
+      "end": 1450.736,
+      "label": "Why is it so special, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1450.736,
+      "end": 1454.816,
+      "label": "This is the only place in England where it occurs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1454.816,
+      "end": 1457.816,
+      "label": "Better than that, it was formerly thought to be extinct,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1457.816,
+      "end": 1460.166,
+      "label": "it had died out in Cambridgeshire in 1860,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1460.166,
+      "end": 1464.146,
+      "label": "and then I found it here again in 2005,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1464.146,
+      "end": 1466.026,
+      "label": "and it's probably always been here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.026,
+      "end": 1469.916,
+      "label": "It shows that this is a really wild place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1469.916,
+      "end": 1474.136,
+      "label": "that's retained its wildness, through the last few centuries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1474.136,
+      "end": 1475.636,
+      "label": "Thank you for showing it to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1476.946,
+      "end": 1482.336,
+      "label": "Places like Roudsea and Exmoor don't only have their upland boggy bits.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1482.336,
+      "end": 1484.206,
+      "label": "They also have quite large expanses",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1484.206,
+      "end": 1487.676,
+      "label": "of dry heathland and moorland, like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.676,
+      "end": 1491.946,
+      "label": "Primarily it's composed of heather, and it's what we tend to think of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1491.946,
+      "end": 1496.256,
+      "label": "as some of our wilder landscapes. But the term \"wild\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1496.256,
+      "end": 1499.066,
+      "label": "is a bit of a misnomer there, for the simple reason",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.066,
+      "end": 1501.226,
+      "label": "that we MADE this landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1501.226,
+      "end": 1505.116,
+      "label": "This was once a forest which we cleared, and it's only kept clear of trees",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.116,
+      "end": 1510.136,
+      "label": "by the grazing action of animals like these Exmoor ponies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1510.136,
+      "end": 1512.146,
+      "label": "But it's still a very endangered habitat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1512.146,
+      "end": 1515.706,
+      "label": "as Richard Daniel found out, when he went out and about in the east.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.416,
+      "end": 1531.176,
+      "label": "'This is Dunwich, on the Suffolk coast,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.176,
+      "end": 1536.096,
+      "label": "'a remnant of a vast, unbroken heath which once stretched",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1536.096,
+      "end": 1540.646,
+      "label": "'from North Suffolk to Ipswich,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.646,
+      "end": 1543.136,
+      "label": "'almost the entire length of the Suffolk coastline.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1543.136,
+      "end": 1546.416,
+      "label": "This place is just around the corner from where I live.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1546.416,
+      "end": 1550.446,
+      "label": "I come here a lot, because there's always something different to see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1550.446,
+      "end": 1555.136,
+      "label": "At this time of the year, when the heather is in full bloom,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.136,
+      "end": 1556.956,
+      "label": "it's absolutely stunning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1558.036,
+      "end": 1562.116,
+      "label": "'There are three types of heather found here, the bell...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1562.116,
+      "end": 1564.646,
+      "label": "'the ling...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1564.646,
+      "end": 1568.066,
+      "label": "'and the cross leaf. The brightly coloured flowers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1568.066,
+      "end": 1573.176,
+      "label": "'attract the insects, which in turn draw in the birds.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.116,
+      "end": 1581.896,
+      "label": "Oh, and there, nearby, are a pair of stonechats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1581.896,
+      "end": 1586.636,
+      "label": "Perhaps they're together at the moment, just safety in numbers really from predators.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.706,
+      "end": 1590.986,
+      "label": "You hear stonechats before you see them. They sound like this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1590.986,
+      "end": 1594.456,
+      "label": "CLICKING two stones coming together, hence their name.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.646,
+      "end": 1602.096,
+      "label": "'But they are under threat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1602.096,
+      "end": 1607.116,
+      "label": "'In the past century, 80% of lowland heath in the area",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.116,
+      "end": 1608.806,
+      "label": "'has been lost to development, and all that's left",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1608.806,
+      "end": 1613.636,
+      "label": "'is a patchwork of 42 heaths, known as the Sandlings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.636,
+      "end": 1619.536,
+      "label": "'But here at Hoseley, they're trying to turn the clock back.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1619.536,
+      "end": 1622.256,
+      "label": "You know, people get hot under the collar seeing you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1622.256,
+      "end": 1624.976,
+      "label": "chop down trees, but if you didn't do this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1624.976,
+      "end": 1628.066,
+      "label": "the trees would take over and there would be no heather left.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1630.416,
+      "end": 1632.706,
+      "label": "'and once the trees have been cleared,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1632.706,
+      "end": 1637.026,
+      "label": "'the wildlife can start moving back in.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1640.346,
+      "end": 1642.836,
+      "label": "John, a stunning creature.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1642.836,
+      "end": 1644.986,
+      "label": "Yeah, this one's absolutely fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1644.986,
+      "end": 1649.206,
+      "label": "We're lucky to find this one. This is an adder? It's a black adder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1649.206,
+      "end": 1651.456,
+      "label": "Normally adders are either grey or brown,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1651.456,
+      "end": 1653.896,
+      "label": "with a black or very dark brown zigzag stripe,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1653.896,
+      "end": 1656.426,
+      "label": "This is only the third black adder I've seen here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1656.426,
+      "end": 1659.806,
+      "label": "but occasionally you get almost completely black individuals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1659.806,
+      "end": 1662.286,
+      "label": "What makes the heathland so ideal for her?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1663.786,
+      "end": 1667.066,
+      "label": "and so a heathland environment actually allows the sun in,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1667.066,
+      "end": 1669.226,
+      "label": "so there's plenty of warm places for her,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1669.226,
+      "end": 1672.646,
+      "label": "but reptiles also need to escape from their predators,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1672.646,
+      "end": 1674.666,
+      "label": "so the fact that the heath also provides cover",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1674.666,
+      "end": 1677.146,
+      "label": "means that she can be in a warm environment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1677.146,
+      "end": 1679.166,
+      "label": "but somewhere safe and close to cover.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1683.196,
+      "end": 1689.006,
+      "label": "'The Suffolk Reptile and Amphibian Group regularly carry out surveys",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1689.006,
+      "end": 1693.136,
+      "label": "'to pinpoint where adders are hibernating,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1693.136,
+      "end": 1695.986,
+      "label": "'so they can ensure those sites are not disturbed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1697.586,
+      "end": 1703.446,
+      "label": "'The warm, sandy heath also provides a vital refuge for grass snakes...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1707.946,
+      "end": 1712.956,
+      "label": "'..and slow worms, but they",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1716.096,
+      "end": 1718.396,
+      "label": "Oh, a grass snake? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1718.396,
+      "end": 1721.636,
+      "label": "How unusual to find her here on a sandy track,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1721.636,
+      "end": 1723.696,
+      "label": "and she's got a funny coloured eye, too. Is she all right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1723.696,
+      "end": 1726.646,
+      "label": "Yeah, she's fine, actually.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1726.646,
+      "end": 1730.866,
+      "label": "It is unusual to find her out in the open like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1730.866,
+      "end": 1733.866,
+      "label": "That's because she's coming up to slough, or shed her skin,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1733.866,
+      "end": 1736.636,
+      "label": "so the old skin's coming away from the eyes there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1736.636,
+      "end": 1740.146,
+      "label": "In a few days she'll crawl out of the old skin and look shiny and new,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1740.146,
+      "end": 1743.286,
+      "label": "but it is unusual, because normally when they're like this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1743.286,
+      "end": 1747.646,
+      "label": "they probably can't see too well, so they normally just stay away warm,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1747.646,
+      "end": 1752.146,
+      "label": "tucked away from predators. She looks disorientated. She could be,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1752.146,
+      "end": 1754.256,
+      "label": "I think it's probably just the weather we had today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1754.256,
+      "end": 1758.146,
+      "label": "We've got some gaps between the showers so she's been tempted out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1758.146,
+      "end": 1760.866,
+      "label": "I'm glad she's not venomous. She's not. She's hissing away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1760.866,
+      "end": 1764.146,
+      "label": "She's trying to scare us off, really. She's bluffing a bit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1764.146,
+      "end": 1766.866,
+      "label": "She's pretending she's more fierce than she really is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1766.866,
+      "end": 1770.386,
+      "label": "She stinks! Yeah. She's very frightened, when they're frightened,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1770.386,
+      "end": 1774.646,
+      "label": "they poo themselves, and produce this horrible smelling liquid",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1774.646,
+      "end": 1777.786,
+      "label": "from the glands in the cloaca, that's a defence against predators.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1777.786,
+      "end": 1780.556,
+      "label": "Shall we let her go on her way? Yeah, we can let her go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1780.556,
+      "end": 1782.236,
+      "label": "Let her get back somewhere safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1787.676,
+      "end": 1792.456,
+      "label": "The story of our heathland can be seen as a particularly tragic one,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1792.456,
+      "end": 1795.416,
+      "label": "because over the years we've lost vast amounts of it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1795.416,
+      "end": 1798.036,
+      "label": "whether it's lowland heath, like that in the east,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1798.036,
+      "end": 1801.456,
+      "label": "or upland moorland, like this here, on Exmoor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1801.456,
+      "end": 1805.116,
+      "label": "It's a real shame, because the bird fauna alone is worth preserving.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1805.116,
+      "end": 1809.616,
+      "label": "On a nice day, here you get plenty of meadow pippets, stonechats,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1809.616,
+      "end": 1812.336,
+      "label": "there'd be things like woodlark in other places,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1812.336,
+      "end": 1815.706,
+      "label": "nightjars, and, down in the south, that heathland specialist,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1815.706,
+      "end": 1818.426,
+      "label": "the Dartford Warbler. But I'm really pleased to say",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1818.426,
+      "end": 1820.916,
+      "label": "it's not all doom and gloom, because these days",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1820.916,
+      "end": 1823.486,
+      "label": "we're developing new technologies that allow us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1823.486,
+      "end": 1826.636,
+      "label": "to put old habitats back in new places,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1826.636,
+      "end": 1829.026,
+      "label": "as Miranda Krestovnikov found out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1829.026,
+      "end": 1832.116,
+      "label": "when she visited Prees Heath in the West Midlands,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1832.116,
+      "end": 1834.646,
+      "label": "a place that was once a concrete jungle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1834.646,
+      "end": 1838.446,
+      "label": "and now could become a decent piece of heathland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1857.526,
+      "end": 1860.146,
+      "label": "Here in the West Midlands, there's very little",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1860.146,
+      "end": 1862.636,
+      "label": "in the way of genuine wilderness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1862.636,
+      "end": 1866.426,
+      "label": "It's our rarest habitat. But there are pockets of the landscape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1866.426,
+      "end": 1869.146,
+      "label": "like here, at Prees Heath in Shropshire,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1869.146,
+      "end": 1872.526,
+      "label": "where you can come and experience the wonderful solitude,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1872.526,
+      "end": 1876.136,
+      "label": "and unique isolation that typifies this habitat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1876.136,
+      "end": 1878.896,
+      "label": "But you're never really alone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1881.756,
+      "end": 1885.276,
+      "label": "'These places feel wild, because there are so few signs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1885.276,
+      "end": 1888.786,
+      "label": "'of the presence of people. The land wasn't rich enough",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1888.786,
+      "end": 1891.646,
+      "label": "'for agriculture, which meant no-one settled here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1891.646,
+      "end": 1894.276,
+      "label": "'but all around you, nature has taken hold",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1894.276,
+      "end": 1896.336,
+      "label": "'on this apparent wasteland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1901.346,
+      "end": 1904.676,
+      "label": "'The silver studded blue has a special relationship",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1904.676,
+      "end": 1907.396,
+      "label": "'with the black ants which also live on Prees Heath.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1907.396,
+      "end": 1911.386,
+      "label": "'It's allowing the ants to feed off the sugary substance it's covered in",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1911.386,
+      "end": 1913.346,
+      "label": "'after emerging from its chrysalis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1914.426,
+      "end": 1917.976,
+      "label": "'It's a kind of reward for the ant, for protecting it from predators",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1917.976,
+      "end": 1921.646,
+      "label": "'like wasps and spiders, earlier in its life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1921.646,
+      "end": 1924.646,
+      "label": "'When it was a caterpillar, the ants had carried it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1924.646,
+      "end": 1927.206,
+      "label": "'into a tiny chamber beneath the rocks to keep it safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1927.206,
+      "end": 1930.866,
+      "label": "'Now, it's the butterfly's turn to return the favour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1930.866,
+      "end": 1930.926,
+      "label": "'by giving the ants nourishment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1930.926,
+      "end": 1933.646,
+      "label": "'Once all the sugary substance has been licked off,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1936.866,
+      "end": 1939.256,
+      "label": "'it's free to fly away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1944.006,
+      "end": 1947.596,
+      "label": "'Jenny Joy has made it her mission to protect this habitat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1947.596,
+      "end": 1951.306,
+      "label": "'for the silver studded blue. She's part of Butterfly Conservation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1951.306,
+      "end": 1955.146,
+      "label": "'which owns the heath, and encourages volunteers of all ages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1955.146,
+      "end": 1956.646,
+      "label": "'to get involved.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1956.646,
+      "end": 1958.336,
+      "label": "So, what's going on here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1958.336,
+      "end": 1961.286,
+      "label": "We're looking for silver studded blue eggs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1961.286,
+      "end": 1965.366,
+      "label": "You're obviously monitoring numbers of the butterflies? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1965.366,
+      "end": 1968.556,
+      "label": "Why look for the eggs? They tell you what they're breeding on,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1968.556,
+      "end": 1970.006,
+      "label": "which is really important.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1970.006,
+      "end": 1972.726,
+      "label": "So here... And they're not only using the heathers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1972.726,
+      "end": 1975.206,
+      "label": "but they're also using the birdsfoot trefoil,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1975.206,
+      "end": 1978.506,
+      "label": "so when you're managing a site, you want to look at the wider picture,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1978.506,
+      "end": 1982.196,
+      "label": "so not just the textbook what they're using,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1982.196,
+      "end": 1985.706,
+      "label": "cos all sites are different, and they adapt to what's on the site.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1985.706,
+      "end": 1988.196,
+      "label": "Many of what's known about butterflies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1988.196,
+      "end": 1991.006,
+      "label": "is done on southern sites, and in the Midlands",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1991.006,
+      "end": 1994.566,
+      "label": "things can be very different. So the more knowledge we can get",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1994.566,
+      "end": 1997.146,
+      "label": "on what it is using on this site, the better.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1997.146,
+      "end": 1998.836,
+      "label": "Looking at the site as a whole,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1998.836,
+      "end": 2001.276,
+      "label": "why is the site so special and important to you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2001.276,
+      "end": 2004.276,
+      "label": "Because of the history. It was used as airfields",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2004.276,
+      "end": 2006.566,
+      "label": "in both the First and the Second World War,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2006.566,
+      "end": 2010.786,
+      "label": "and then they removed everything and put it back to heathland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2010.786,
+      "end": 2015.706,
+      "label": "but the only things that remained were the old airfield runways,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2015.706,
+      "end": 2018.336,
+      "label": "and it's because those runways were not removed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2018.336,
+      "end": 2020.536,
+      "label": "why the silver studded blue is still here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2020.536,
+      "end": 2024.986,
+      "label": "and the nice mosaic of habitats, because you've got the old boulders under here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2024.986,
+      "end": 2028.736,
+      "label": "They didn't remove them, and that was the saving grace.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2028.736,
+      "end": 2031.176,
+      "label": "It's fantastic that the concrete of the runway",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2031.176,
+      "end": 2034.556,
+      "label": "has actually been the saviour of this butterfly. That's right!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2039.336,
+      "end": 2042.806,
+      "label": "'Prees Heath isn't just a great place to visit in the day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2042.806,
+      "end": 2045.146,
+      "label": "'It's a magnet for people with an interest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2045.146,
+      "end": 2047.816,
+      "label": "'in the insects which come out at night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2047.816,
+      "end": 2051.096,
+      "label": "'Adrian Mills has a rather unusual way of attracting them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2051.096,
+      "end": 2052.926,
+      "label": "'and we'll catch up with him later,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2052.926,
+      "end": 2057.386,
+      "label": "'but Jenny and the children are using a more modern method.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2057.386,
+      "end": 2060.386,
+      "label": "Hey, you've got a moth trap going on, that's fantastic!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2060.386,
+      "end": 2064.176,
+      "label": "When we come back tomorrow, what would be the best thing to find in the trap?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2064.176,
+      "end": 2066.476,
+      "label": "A hawk moth. A hawk moth?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2066.476,
+      "end": 2068.726,
+      "label": "Fingers crossed for tomorrow, yeah? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2069.336,
+      "end": 2071.776,
+      "label": "ALL: Hooray!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2071.776,
+      "end": 2075.706,
+      "label": "Shall we go and see what Adrian's been doing, with the sticky stuff?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2082.176,
+      "end": 2086.166,
+      "label": "Adrian? Hello. What were you doing earlier, painting trees?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2086.166,
+      "end": 2090.236,
+      "label": "The Victorian people used to do this before the advent of moth lights,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2090.236,
+      "end": 2091.926,
+      "label": "that seemed an easy way to do it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2091.926,
+      "end": 2094.926,
+      "label": "They had all various concoctions, but this is a mixture",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2094.926,
+      "end": 2096.896,
+      "label": "of Demerara sugar, black treacle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2096.896,
+      "end": 2100.416,
+      "label": "and nice sort of slightly gone off raspberry jam or strawberry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2100.416,
+      "end": 2102.986,
+      "label": "They obviously love it. They're lapping it up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2102.986,
+      "end": 2107.636,
+      "label": "It's a very visual way of seeing what's around, and how they feed too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2107.636,
+      "end": 2112.176,
+      "label": "There's a large yellow one, the proboscis straight in the liquid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2112.176,
+      "end": 2114.616,
+      "label": "Can you see that? Can you see them feeding?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2114.616,
+      "end": 2117.616,
+      "label": "That's magical, isn't it? There's another large yellow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2117.616,
+      "end": 2122.166,
+      "label": "followed by another large one, and simply hundreds of small black ants.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2122.166,
+      "end": 2124.136,
+      "label": "Fantastic. Aren't they great?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2126.566,
+      "end": 2128.396,
+      "label": "That's fantastic!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2131.816,
+      "end": 2134.956,
+      "label": "'When morning comes, there's plenty to see in the moth trap.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2134.956,
+      "end": 2138.666,
+      "label": "'We don't get a hawk moth, but there's lots to get the children excited,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2138.666,
+      "end": 2142.176,
+      "label": "'and giving them a passion for nature now",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2142.176,
+      "end": 2144.616,
+      "label": "'means that places like Prees Heath",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2144.616,
+      "end": 2148.366,
+      "label": "'will have a good supply of volunteers for the future.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2156.146,
+      "end": 2159.476,
+      "label": "If you're anything like me, the subtle nuances of nature",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2159.476,
+      "end": 2163.886,
+      "label": "never cease to amaze me, those ants and butterflies working together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2163.886,
+      "end": 2167.026,
+      "label": "remarkable, but if you want to do your bit for nature,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2167.026,
+      "end": 2170.536,
+      "label": "you don't have to form a bond, like an ant with a silver studded blue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2170.536,
+      "end": 2173.396,
+      "label": "There are plenty of things that you can do, to form a bond",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2173.396,
+      "end": 2176.396,
+      "label": "with the great outdoors, and here are a few ideas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2181.596,
+      "end": 2184.736,
+      "label": "'At Aylesbeare Common in East Devon, controlled burning",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2184.736,
+      "end": 2188.536,
+      "label": "'makes for a healthy heath, by encouraging new plant growth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2188.536,
+      "end": 2190.736,
+      "label": "'This benefits all kinds of wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2190.736,
+      "end": 2195.386,
+      "label": "'Dave Boyce took Sam Smith to meet one of the heath's smaller animals.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2195.386,
+      "end": 2198.146,
+      "label": "OK, Dave, let's see what we've got. OK...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2198.146,
+      "end": 2200.066,
+      "label": "Right, now...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2200.066,
+      "end": 2204.896,
+      "label": "Let's just pick a few things out. This is my real passion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2204.896,
+      "end": 2207.526,
+      "label": "Yeah, this is a green tiger beetle. He's a beauty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2207.526,
+      "end": 2210.526,
+      "label": "He's a day hunting predator, with these very long legs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2210.526,
+      "end": 2213.196,
+      "label": "It means he can run very fast. He's got very big eyes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2213.196,
+      "end": 2216.526,
+      "label": "you can see on the front there, and so he's finding things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2216.526,
+      "end": 2218.446,
+      "label": "He sees insects from a distance,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2218.446,
+      "end": 2220.736,
+      "label": "and he'll either run them down, or even fly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2220.736,
+      "end": 2223.316,
+      "label": "Beetles, you don't think of as being good fliers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2223.316,
+      "end": 2225.476,
+      "label": "but tiger beetles are terrific fliers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2225.476,
+      "end": 2228.616,
+      "label": "The bully boy of the heathland? Very much so, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2229.926,
+      "end": 2233.916,
+      "label": "'Stonechats are thriving at Ashdown Forest in East Sussex.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2233.916,
+      "end": 2238.736,
+      "label": "'Kaddy Lee-Preston joined the volunteers, giving them a helping hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2238.736,
+      "end": 2242.066,
+      "label": "The gorse is really valuable for insects and birds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2242.066,
+      "end": 2244.316,
+      "label": "but when it's got old and tall, it's no good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2248.206,
+      "end": 2250.786,
+      "label": "Whereas over here, is a bush we cut a few years ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2250.786,
+      "end": 2253.766,
+      "label": "now grown up into ideal size, nice and compact and bushy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2253.766,
+      "end": 2256.486,
+      "label": "perfect for birds, such as stonechat and linnet,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2256.486,
+      "end": 2259.146,
+      "label": "various insects and spiders, and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2259.146,
+      "end": 2262.846,
+      "label": "Oh! There's a spider on its web, just there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2268.466,
+      "end": 2271.516,
+      "label": "There's a chance that our grazing livestock",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2271.516,
+      "end": 2273.766,
+      "label": "might nibble that soft, new growth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2273.766,
+      "end": 2277.746,
+      "label": "so we're going to cut partway through this other stem here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2277.746,
+      "end": 2280.236,
+      "label": "and just fold it down, still living,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2280.236,
+      "end": 2283.326,
+      "label": "to protect the new growth from those hungry mouths.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2283.326,
+      "end": 2286.096,
+      "label": "Brilliant. And that still gets enough sunlight?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2286.096,
+      "end": 2287.546,
+      "label": "Well, it works anyway. Yeah,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2289.796,
+      "end": 2293.406,
+      "label": "'And so the stonechats are happy. There'll be plenty of gorse bushes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2293.406,
+      "end": 2297.296,
+      "label": "'just right for feeding and building nests.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2298.796,
+      "end": 2302.406,
+      "label": "'And, here on Exmoor, Mike Dilger booked himself on a tour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2302.406,
+      "end": 2307.096,
+      "label": "'to see an animal that's the real symbol of the moor.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2307.096,
+      "end": 2309.436,
+      "label": "'It's October. The rutting season.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2309.436,
+      "end": 2311.926,
+      "label": "'The deer are at their most active.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2312.976,
+      "end": 2317.266,
+      "label": "Bingo, three hinds in this field just here, can you see that? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2317.266,
+      "end": 2320.966,
+      "label": "Why does it look like the hinds are chasing the other hinds?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2320.966,
+      "end": 2325.726,
+      "label": "The dominant hind is actually chasing her last year's calf.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2325.726,
+      "end": 2328.116,
+      "label": "Yes. And... It looks like they're playing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2328.116,
+      "end": 2332.426,
+      "label": "That's right, they're dancing the whole time, jumping up on her legs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2332.426,
+      "end": 2334.586,
+      "label": "It's as if she's trying to move her on,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2334.586,
+      "end": 2336.926,
+      "label": "for some reason, whether it's because",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2336.926,
+      "end": 2339.506,
+      "label": "she wants to get more food for her calf... Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2339.506,
+      "end": 2343.446,
+      "label": "..or like the rest of us, trying to get our kids to leave home!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2343.446,
+      "end": 2346.916,
+      "label": "All of the places featured in this programme are open to the public.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2346.916,
+      "end": 2349.816,
+      "label": "If you'd like to go along, and perhaps when you arrive,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2349.816,
+      "end": 2352.446,
+      "label": "think about conserving some of the species there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2352.446,
+      "end": 2355.116,
+      "label": "by joining in with our Breathing Places Campaign,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2355.116,
+      "end": 2357.696,
+      "label": "then check out our website for more information -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2357.696,
+      "end": 2361.866,
+      "label": "bbc.co.uk/natureofbritain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2361.866,
+      "end": 2364.116,
+      "label": "You can also go down to your local library,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2364.116,
+      "end": 2367.536,
+      "label": "and pick up one of these free BBC Open University calendars.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2367.536,
+      "end": 2370.446,
+      "label": "It's packed with events through the course of the year,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2370.446,
+      "end": 2372.786,
+      "label": "all over the country that you can join in with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2380.146,
+      "end": 2384.596,
+      "label": "Now, although I'm miles away from anywhere, in the middle of Exmoor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2384.596,
+      "end": 2386.706,
+      "label": "you CAN have a wilderness experience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2386.706,
+      "end": 2389.846,
+      "label": "All right, just a little one, just a smidgeon of one",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2389.846,
+      "end": 2394.206,
+      "label": "in the heart of a city, as Steve Backshaw found out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2394.206,
+      "end": 2396.126,
+      "label": "just a stone's throw from the centre of London.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2404.986,
+      "end": 2407.516,
+      "label": "'In London, we're blessed with areas of parkland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2407.516,
+      "end": 2413.706,
+      "label": "'which provide the city with much needed green spaces for all to enjoy.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2413.706,
+      "end": 2415.586,
+      "label": "However, although this is a common,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2415.586,
+      "end": 2417.736,
+      "label": "it's not your common or garden common.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2417.736,
+      "end": 2422.096,
+      "label": "This is Wimbledon Common, and it is a little bit special.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2428.146,
+      "end": 2432.596,
+      "label": "'That's because amongst its patchwork of mixed woodland scrub,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2432.596,
+      "end": 2436.916,
+      "label": "'ponds, bogs and streams, there's a rare area of land - heathland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2436.916,
+      "end": 2441.316,
+      "label": "'which has all but disappeared from London, and that's devastating",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2441.316,
+      "end": 2443.946,
+      "label": "to the wildlife which relies upon it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2443.946,
+      "end": 2447.226,
+      "label": "'like this day flying silver Y moth.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2449.516,
+      "end": 2452.376,
+      "label": "Wimbledon Common is as close to a heathland wilderness",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2452.376,
+      "end": 2454.726,
+      "label": "as you'll find in the whole of greater London,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2454.726,
+      "end": 2457.766,
+      "label": "and the reason for that is something special in the soil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2457.766,
+      "end": 2460.256,
+      "label": "I'm going to show you about that, and to do that,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2460.256,
+      "end": 2462.786,
+      "label": "I've got one of these gardener's soil test kits.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2462.786,
+      "end": 2464.286,
+      "label": "Let's have a little look.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2470.666,
+      "end": 2473.476,
+      "label": "Very dry at the moment, obviously,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2473.476,
+      "end": 2476.516,
+      "label": "and all tangled with roots, but it'll still work fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2485.056,
+      "end": 2489.456,
+      "label": "Right, we just need to wait for this soil to settle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2489.456,
+      "end": 2491.336,
+      "label": "and you should see at the top here...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2491.336,
+      "end": 2496.256,
+      "label": "There, yes, the soil here is very heavily acidic,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2496.256,
+      "end": 2498.226,
+      "label": "and all the gardeners of you will know",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2498.226,
+      "end": 2500.806,
+      "label": "that not all plants can tolerate that kind of soil,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2500.806,
+      "end": 2504.086,
+      "label": "but there are some that love it. The gorse, the birch,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2504.086,
+      "end": 2505.486,
+      "label": "and this glorious heather.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2510.126,
+      "end": 2512.846,
+      "label": "'Although it looks natural, most heathland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2512.846,
+      "end": 2516.316,
+      "label": "'was created by the actions of humans around 4,000 years ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2516.316,
+      "end": 2518.336,
+      "label": "'through farming and grazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2518.336,
+      "end": 2521.566,
+      "label": "'Today, heather cannot flourish unless it's given some help",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2521.566,
+      "end": 2523.816,
+      "label": "'by willing volunteers, like these people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2523.816,
+      "end": 2527.476,
+      "label": "'who are working to ensure that the soil remains acidic,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2527.476,
+      "end": 2530.516,
+      "label": "'and that other plants don't crowd it out.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2530.516,
+      "end": 2533.376,
+      "label": "We're a bit like 21st Century sheep,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2533.376,
+      "end": 2537.036,
+      "label": "because over 100 years ago, there would have been sheep on the common,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2537.036,
+      "end": 2539.846,
+      "label": "and they would have kept the saplings down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2539.846,
+      "end": 2542.706,
+      "label": "but now there are no sheep,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2542.706,
+      "end": 2545.706,
+      "label": "and if we want to keep the heather,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2545.706,
+      "end": 2549.416,
+      "label": "we have to take the saplings away, otherwise the heather would vanish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2549.416,
+      "end": 2552.836,
+      "label": "'Tony is not only a volunteer here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2552.836,
+      "end": 2556.016,
+      "label": "'but also one of the common's elected conservatives,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2556.016,
+      "end": 2558.176,
+      "label": "'responsible for managing the heath.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2558.176,
+      "end": 2561.266,
+      "label": "'We bring up parties of schoolchildren or adults",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2561.266,
+      "end": 2564.926,
+      "label": "'to literally pull these birch saplings out.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2564.926,
+      "end": 2566.946,
+      "label": "Oh, gosh, look at this!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2566.946,
+      "end": 2569.666,
+      "label": "'We're doing this as part of our Duke of Edinburgh,'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2569.666,
+      "end": 2572.236,
+      "label": "we can use it as our community service section.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2572.236,
+      "end": 2576.086,
+      "label": "'We didn't realise that it takes quite a lot to maintain Wimbledon Common.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2576.086,
+      "end": 2581.006,
+      "label": "It's just great to help sort of preserve the Wimbledon Common.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2581.006,
+      "end": 2584.096,
+      "label": "It's great because there are so many things you can do here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2584.096,
+      "end": 2586.956,
+      "label": "and you, sort of, don't appreciate it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2586.956,
+      "end": 2590.516,
+      "label": "until you see that people actually do something to help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2590.516,
+      "end": 2594.366,
+      "label": "'We also have a weed wiping machine,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2594.366,
+      "end": 2597.316,
+      "label": "'that's a tractor with a sort of roller at the back,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2597.316,
+      "end": 2600.126,
+      "label": "'which is treated with a special chemical,'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2600.126,
+      "end": 2602.336,
+      "label": "and that will move over the heathland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2602.336,
+      "end": 2606.696,
+      "label": "basically taking out the birch saplings which are there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2606.696,
+      "end": 2610.726,
+      "label": "and you can see lots of brown examples of these, where the leaves have died.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2610.726,
+      "end": 2613.066,
+      "label": "'It may seem like they're going to extraordinary lengths,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2613.066,
+      "end": 2616.916,
+      "label": "'but there's no other way of ensuring that the heath survives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2616.916,
+      "end": 2619.726,
+      "label": "'Their work has already made a huge difference.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2621.976,
+      "end": 2624.366,
+      "label": "You can see on the left, the silver birches,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2624.366,
+      "end": 2626.336,
+      "label": "which are probably 20 or 30 years old,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2626.336,
+      "end": 2628.626,
+      "label": "and that would be the state of our heathland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2628.626,
+      "end": 2631.206,
+      "label": "were it not cleared properly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2631.206,
+      "end": 2634.256,
+      "label": "So, these are now our main areas of heather,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2634.256,
+      "end": 2638.236,
+      "label": "the Erica, the Calluna heath, which is pristine, pristine condition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2638.236,
+      "end": 2640.866,
+      "label": "You can hardly see a single birch",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2640.866,
+      "end": 2643.486,
+      "label": "or other piece of weed growing up there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2643.486,
+      "end": 2646.016,
+      "label": "So, as I say, we leave that part over there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2646.016,
+      "end": 2650.876,
+      "label": "because that's a good habitat for the kestrels to nest in,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2650.876,
+      "end": 2653.146,
+      "label": "so this is the ideal start of the heathland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2653.146,
+      "end": 2655.516,
+      "label": "it shows you exactly what it should look like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2662.226,
+      "end": 2665.666,
+      "label": "'And, when the heath thrives, so do the many creatures which call it home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2665.666,
+      "end": 2669.956,
+      "label": "'It's literally alive with insects of all kinds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2669.956,
+      "end": 2672.956,
+      "label": "'This Purple Hairstreak butterfly is a common sight here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2672.956,
+      "end": 2675.626,
+      "label": "'but when the heath gets too hot to handle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2675.626,
+      "end": 2681.226,
+      "label": "'it escapes to one of the common's bogs and streams for a cool drink.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2681.226,
+      "end": 2684.486,
+      "label": "'Damselflies and dragonflies hunt over the heath,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2684.486,
+      "end": 2687.626,
+      "label": "'but they too seek cooler air down by the water,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2687.626,
+      "end": 2691.706,
+      "label": "'but one heathland resident which definitely enjoys the warm areas",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2691.706,
+      "end": 2695.086,
+      "label": "'is the slow worm. Neither a worm or a snake,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2695.086,
+      "end": 2697.056,
+      "label": "'it's actually a beautiful lizard",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2697.056,
+      "end": 2700.756,
+      "label": "'that's becoming an all too rare sight around the UK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2700.756,
+      "end": 2703.166,
+      "label": "in clearing away the scrub",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2703.166,
+      "end": 2705.626,
+      "label": "'and allowing the heathland to thrive'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2705.626,
+      "end": 2708.486,
+      "label": "has had wonderful effects for the local wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2708.486,
+      "end": 2712.706,
+      "label": "In the late summer, the air is thick with the stridulating or singing sounds",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2712.706,
+      "end": 2716.666,
+      "label": "of crickets and grasshoppers, like this common green grasshopper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2718.706,
+      "end": 2720.676,
+      "label": "Look at that? Isn't that wonderful?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2720.676,
+      "end": 2725.036,
+      "label": "Glorious orange colouration here at the rear of the abdomen,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2725.036,
+      "end": 2729.166,
+      "label": "and he's just going to sit there, good as gold, you little beauty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2732.396,
+      "end": 2736.286,
+      "label": "'This is a long winged conehead bush-cricket.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2736.286,
+      "end": 2740.226,
+      "label": "'This one is a girl. You can see",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2740.226,
+      "end": 2742.616,
+      "label": "'the long, brown-coloured tube at the bottom of her body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2742.616,
+      "end": 2744.916,
+      "label": "'This is used to lay her eggs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2744.916,
+      "end": 2748.896,
+      "label": "'but it's not just insects that are thriving here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2748.896,
+      "end": 2751.896,
+      "label": "'Their abundance is good news for another vital part",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2751.896,
+      "end": 2754.706,
+      "label": "'of the habitat - frogs and toads.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2754.706,
+      "end": 2757.616,
+      "label": "That's a young toad, it's probably last year's toad,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2757.616,
+      "end": 2761.036,
+      "label": "and he won't go back to the water for two or three years to breed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2761.036,
+      "end": 2765.016,
+      "label": "They walk all over the heath, feeding on insects.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2765.016,
+      "end": 2768.256,
+      "label": "And these, of course, in turn are preyed upon by the kestrels.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2768.256,
+      "end": 2771.626,
+      "label": "The kestrels will hover, see this little toad prancing around,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2771.626,
+      "end": 2773.416,
+      "label": "and that's it, that's lunch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2782.366,
+      "end": 2788.226,
+      "label": "'It's very rare to get such a clear, fantastic view of a kestrel as this.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2788.226,
+      "end": 2792.206,
+      "label": "This bird has chosen the absolute, perfect tree for us to see it in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2792.206,
+      "end": 2796.476,
+      "label": "'You'd be more likely to see one hovering along the motorway verges, hunting,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2796.476,
+      "end": 2799.756,
+      "label": "'but here, on Wimbledon Common, they seem to be doing very well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2799.756,
+      "end": 2807.206,
+      "label": "'There's been five pairs breeding here.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2807.446,
+      "end": 2810.766,
+      "label": "If we're really lucky, we might see her come back up again...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2810.766,
+      "end": 2812.226,
+      "label": "with some food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2816.206,
+      "end": 2819.016,
+      "label": "'Fantastic! It looks like she's caught a lizard.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2820.706,
+      "end": 2824.176,
+      "label": "I've got a kestrel of my own here now, just gone down...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2826.196,
+      "end": 2828.486,
+      "label": "onto that grass. No, it's up again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2828.486,
+      "end": 2830.506,
+      "label": "and it hasn't caught anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2832.616,
+      "end": 2836.176,
+      "label": "It doesn't look like it was as successful",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2836.176,
+      "end": 2839.596,
+      "label": "as that lucky kestrel on Wimbledon Common with that lizard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2839.596,
+      "end": 2843.206,
+      "label": "I mean, who needs Henman Hill? And it's just like that out here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2843.206,
+      "end": 2846.306,
+      "label": "If you're out, there's always a chance you'll see something,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2846.306,
+      "end": 2848.266,
+      "label": "and on a piece of moorland like this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2848.266,
+      "end": 2850.896,
+      "label": "there are stonechats in springtime, summertime,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2850.896,
+      "end": 2853.286,
+      "label": "meadow pippets, and of course kestrels, too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2853.286,
+      "end": 2856.096,
+      "label": "But you know, this whole place is a battleground,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2856.096,
+      "end": 2858.346,
+      "label": "and if you get down on your hands and knees,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2858.346,
+      "end": 2860.976,
+      "label": "there's murder taking place out here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2860.976,
+      "end": 2864.066,
+      "label": "as I found out when I went to Arne earlier in the year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2876.066,
+      "end": 2879.346,
+      "label": "Take a look at this sandy bank here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2879.346,
+      "end": 2882.626,
+      "label": "This is an arena of barbaric activity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2882.626,
+      "end": 2885.206,
+      "label": "There are lots of different hunting wasps here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2885.206,
+      "end": 2887.836,
+      "label": "Fierce predators that will go out onto the heath,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2887.836,
+      "end": 2890.876,
+      "label": "catch spiders, caterpillars, bees, flies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2890.876,
+      "end": 2894.916,
+      "label": "bring them back and entomb them in the burrows that they've dug here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2894.916,
+      "end": 2898.096,
+      "label": "and at the moment there's a little spider hunting wasp there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2898.096,
+      "end": 2900.486,
+      "label": "digging furiously.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2903.816,
+      "end": 2906.486,
+      "label": "Here though, is a caterpillar-hunting wasp.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2906.486,
+      "end": 2909.066,
+      "label": "You can see it's got that long, thin caterpillar,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2909.066,
+      "end": 2911.696,
+      "label": "which it's found out on the heathland somewhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2911.696,
+      "end": 2916.196,
+      "label": "It's called a sand-lover wasp,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2916.196,
+      "end": 2919.706,
+      "label": "what a fantastic insect. It's dragging that caterpillar,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2919.706,
+      "end": 2923.416,
+      "label": "and it must have a burrow somewhere on this sandy face here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2923.416,
+      "end": 2926.266,
+      "label": "There it is. It's found its burrow. It's unplugging it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2926.266,
+      "end": 2929.836,
+      "label": "they leave the burrow plugged, so no other wasps can get in,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2929.836,
+      "end": 2932.226,
+      "label": "It's going to turn around,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2932.226,
+      "end": 2935.416,
+      "label": "and it's going to drag that caterpillar down into the burrow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2935.416,
+      "end": 2937.986,
+      "label": "where it'll lay an egg on it, and when it hatches,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2937.986,
+      "end": 2939.816,
+      "label": "it's got this fresh supply of food,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2939.816,
+      "end": 2943.566,
+      "label": "because that caterpillar isn't dead, it's merely paralysed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2943.566,
+      "end": 2947.556,
+      "label": "and as soon as it hatches, it will eat the non-essential organs first,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2947.556,
+      "end": 2951.726,
+      "label": "so that caterpillar will stay alive as long as possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2951.726,
+      "end": 2956.786,
+      "label": "It will be being eaten alive, down in that burrow, by the wasp's larvae.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2956.786,
+      "end": 2959.226,
+      "label": "Now, that's gruesome.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2959.226,
+      "end": 2962.836,
+      "label": "One more job it's got to do, of course, is to seal that burrow up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2962.836,
+      "end": 2967.096,
+      "label": "because it doesn't want any other wasp to come and lay its egg on the caterpillar,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2967.096,
+      "end": 2972.306,
+      "label": "and it's going around, picking up and weighing all of those small stones,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2972.306,
+      "end": 2976.806,
+      "label": "and it's trying to find one exactly the right size and diameter to plug the burrow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2976.806,
+      "end": 2978.866,
+      "label": "and what about that, and there it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2978.866,
+      "end": 2981.726,
+      "label": "It's got the stone,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2981.726,
+      "end": 2986.736,
+      "label": "and it's plugging the hole, and it will now completely hide that tomb.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2995.226,
+      "end": 2996.626,
+      "label": "It's just like the Valley of the Kings here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2996.626,
+      "end": 3002.166,
+      "label": "a veritable wall of insect catacombs. Fantastic!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3008.676,
+      "end": 3011.206,
+      "label": "I know you're going to think I'm pretty macabre,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3011.206,
+      "end": 3012.986,
+      "label": "but I love those murderous wasps,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3012.986,
+      "end": 3015.146,
+      "label": "a real highlight of my summer, that was,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3015.146,
+      "end": 3018.706,
+      "label": "but what you didn't see in the film was all the tremendously hard work",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3018.706,
+      "end": 3021.286,
+      "label": "that the volunteers have been putting in there",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3021.286,
+      "end": 3023.766,
+      "label": "to make Arne such a wildlife friendly place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3023.766,
+      "end": 3025.736,
+      "label": "and a real jewel in the RSPB's crown,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3025.736,
+      "end": 3027.946,
+      "label": "but it's no different here on Exmoor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3027.946,
+      "end": 3031.646,
+      "label": "The volunteers have been active right here and what they've been doing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3031.646,
+      "end": 3036.146,
+      "label": "is putting stones like this one alongside the path here to make it difficult to walk,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3036.146,
+      "end": 3041.016,
+      "label": "to stop people from straying off the official path onto the heather and damaging it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3041.016,
+      "end": 3044.166,
+      "label": "You see, we all love this place so much, there's a real danger",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3044.166,
+      "end": 3046.126,
+      "label": "that we're going to love it to death,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3046.126,
+      "end": 3049.926,
+      "label": "as Hermione Cockburn found out when she went out in the north of Scotland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3049.926,
+      "end": 3053.536,
+      "label": "to a place that we've damaged, but we're making real efforts to repair.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3068.766,
+      "end": 3072.756,
+      "label": "The Mar Lodge Estate is at the southern edge of the Cairngorms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3072.756,
+      "end": 3078.706,
+      "label": "Within it's boundaries lie four of the country's highest mountains, large expanses of heather moorland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3078.706,
+      "end": 3083.916,
+      "label": "and nationally important remnants of the Caledonian pine forests.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3085.456,
+      "end": 3089.816,
+      "label": "And it's simply oozing with wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3092.536,
+      "end": 3098.396,
+      "label": "Today, I'm joining eleven volunteers who have come from all over Britain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3098.396,
+      "end": 3101.206,
+      "label": "to experience a working holiday with a difference.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3101.206,
+      "end": 3104.116,
+      "label": "They're on a National Trust for Scotland Thistle Camp.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3104.116,
+      "end": 3107.916,
+      "label": "Now, I've been told all I need are some sturdy boots and strong legs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3107.916,
+      "end": 3113.816,
+      "label": "because there's only one way to get where we're going, and that's on foot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3113.816,
+      "end": 3117.476,
+      "label": "Everybody ready then? Got all the kit then? Let's go then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3120.196,
+      "end": 3125.066,
+      "label": "The Mar Lodge Estate is a very popular place and frequently visited by the public,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3125.066,
+      "end": 3128.916,
+      "label": "but a combination of the impact of thousands of pairs of feet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3128.916,
+      "end": 3134.206,
+      "label": "and rainfall washing away the soil means that many parts are simply wearing out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3134.206,
+      "end": 3140.676,
+      "label": "and if they're not repaired, the damage can spread rapidly, with devastating effects.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3140.676,
+      "end": 3147.056,
+      "label": "You can see how easily the path gets eroded, and as people try to avoid the worst of it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.056,
+      "end": 3153.666,
+      "label": "they walk off either side, so the area of damage, the width, stretches up to five metres or more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3153.666,
+      "end": 3157.226,
+      "label": "If you think about it, over a one kilometre stretch,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3157.226,
+      "end": 3159.946,
+      "label": "that's the area the size of a football pitch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3161.916,
+      "end": 3167.206,
+      "label": "The best way to combat this problem is by installing drains,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3167.206,
+      "end": 3171.096,
+      "label": "so that the water can run off without washing the soil away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3172.506,
+      "end": 3174.566,
+      "label": "I tell you, it's not as easy as it looks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3174.566,
+      "end": 3178.876,
+      "label": "'Surfacing and landscaping helps clearly define the paths,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3178.876,
+      "end": 3182.206,
+      "label": "'so walkers are less likely to stray from them.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3182.206,
+      "end": 3187.226,
+      "label": "This is a bit of an unusual choice of holiday, why do you come?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3187.226,
+      "end": 3190.226,
+      "label": "Well, you walk the hills for many years",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3190.226,
+      "end": 3196.366,
+      "label": "and you're only a tourist here, you take all these paths for granted, but when you start to do this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3196.366,
+      "end": 3200.726,
+      "label": "you feel a part of it, and you own a little bit of this path.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3200.726,
+      "end": 3203.586,
+      "label": "You belong in the Cairngorms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3203.586,
+      "end": 3207.896,
+      "label": "Is this something you'd recommend to your friends? Yes. They think I'm a bit mad,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3207.896,
+      "end": 3209.446,
+      "label": "coming on holiday to work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3209.446,
+      "end": 3212.916,
+      "label": "It doesn't matter what age you are, how fit you are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3212.916,
+      "end": 3217.126,
+      "label": "It's just brilliant and you get to places that normally you'd never come.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3217.126,
+      "end": 3220.506,
+      "label": "I mean, I would probably never come into a place as remote as this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3221.586,
+      "end": 3225.706,
+      "label": "It's important we protect wet bogs and flushes like these,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3225.706,
+      "end": 3228.376,
+      "label": "as they provide excellent conditions for plants to grow",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3228.376,
+      "end": 3231.286,
+      "label": "and a home for insects and small animals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3231.286,
+      "end": 3233.916,
+      "label": "which the moorland birds can feed on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3238.226,
+      "end": 3240.516,
+      "label": "As well as fabulous plant life,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3240.516,
+      "end": 3248.206,
+      "label": "the Mar Lodge Estate also holds one of the largest remaining Caledonian pine woods in Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3248.206,
+      "end": 3251.536,
+      "label": "In Britain today, less than 1% of the original forest survives,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3251.536,
+      "end": 3254.586,
+      "label": "so these trees are becoming increasingly rare,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3254.586,
+      "end": 3258.236,
+      "label": "and their regeneration is an ongoing project here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3259.036,
+      "end": 3263.166,
+      "label": "Their biggest menace is our largest land mammal, the red deer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3263.166,
+      "end": 3267.806,
+      "label": "and the problem is they have a hearty appetite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3267.806,
+      "end": 3271.736,
+      "label": "They browse on young trees like this and they like them so much",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3271.736,
+      "end": 3275.256,
+      "label": "that there's been no natural regeneration of the forests",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3275.256,
+      "end": 3277.126,
+      "label": "here at Mar Lodge for at least 70 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3279.286,
+      "end": 3284.256,
+      "label": "Ever since 1743, when the last wild wolf in Scotland was shot,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3284.256,
+      "end": 3287.166,
+      "label": "these deer have had no natural predators,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3287.166,
+      "end": 3290.956,
+      "label": "so their numbers have to be controlled by culling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3296.726,
+      "end": 3300.376,
+      "label": "Today, the volunteers are helping the ranger estimate deer density in the forest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3300.376,
+      "end": 3306.566,
+      "label": "so they can work out which trees are in danger, and make decisions about the level of culling required.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3306.566,
+      "end": 3309.056,
+      "label": "So, Peter, what are we looking out for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3309.056,
+      "end": 3312.006,
+      "label": "We're going to be searching for animal dung.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3312.006,
+      "end": 3314.766,
+      "label": "Animal dung?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3314.766,
+      "end": 3316.176,
+      "label": "Yeah, dung. Ready, let's go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3316.176,
+      "end": 3318.706,
+      "label": "This is crazy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3320.626,
+      "end": 3323.346,
+      "label": "'By searching for deer dung in the cordoned off area,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3323.346,
+      "end": 3326.956,
+      "label": "'it's possible to tell how many animals are grazing there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3326.956,
+      "end": 3330.426,
+      "label": "'and what impact they may have on the rare pine forests.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3330.426,
+      "end": 3334.976,
+      "label": "So, Peter, what you'd really like is a fresh, steaming pile of dung?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3334.976,
+      "end": 3336.946,
+      "label": "Yes, preferably, that would be good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3336.946,
+      "end": 3341.346,
+      "label": "I imagine how the police search teams feel when they're looking for murder weapons.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3341.346,
+      "end": 3344.066,
+      "label": "It's like forensic science, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3344.066,
+      "end": 3348.196,
+      "label": "Oh, well, I've found something black and round.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3348.196,
+      "end": 3350.206,
+      "label": "Let's have a look.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3350.206,
+      "end": 3352.266,
+      "label": "OK, yeah, there's a pellet group.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3352.266,
+      "end": 3354.146,
+      "label": "Just one little dump there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3354.146,
+      "end": 3358.126,
+      "label": "Reasonably fresh cos they're still quite dark. They've not gone very fibrous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3358.126,
+      "end": 3360.756,
+      "label": "This is almost certainly red deer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3360.756,
+      "end": 3363.516,
+      "label": "Hey, Pete? Yeah? I've got a pile for you here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3363.516,
+      "end": 3365.066,
+      "label": "You've got some there, Mary?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3365.066,
+      "end": 3370.506,
+      "label": "OK, let's take a look. That's great, ah, fantastic, here we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3370.506,
+      "end": 3373.876,
+      "label": "I can't believe I'm getting excited about poo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3373.876,
+      "end": 3376.266,
+      "label": "That's very different. Isn't it wonderful?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3376.266,
+      "end": 3380.116,
+      "label": "Noticeably smaller, not as chunky. So, who's this from then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3380.116,
+      "end": 3384.146,
+      "label": "I'd be pretty confident in saying that's from roe deer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3384.146,
+      "end": 3386.766,
+      "label": "but they'll feed in this area then they'll move on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3389.116,
+      "end": 3395.816,
+      "label": "Well, I counted almost forty pellets of dung today, not the most glamorous of jobs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3395.816,
+      "end": 3401.766,
+      "label": "but it is vitally important for the running of the estate, because without monitoring the deer grazing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3401.766,
+      "end": 3408.196,
+      "label": "these trees would gradually thin and die out, and so would all the animals and insects that live here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3417.876,
+      "end": 3419.286,
+      "label": "Collecting deer dung?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3419.286,
+      "end": 3422.756,
+      "label": "Well, I've picked up some poo in my time, but I'm not sure about that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3422.756,
+      "end": 3425.376,
+      "label": "Well, having said that, it's a very valuable tool",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3425.376,
+      "end": 3430.206,
+      "label": "in monitoring the numbers of these animals and keeping them in check to protect the habitat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3430.206,
+      "end": 3432.836,
+      "label": "and if we've stressed one thing in this programme,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3432.836,
+      "end": 3436.926,
+      "label": "I hope it's to explain just how fragile these wild areas are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3436.926,
+      "end": 3441.596,
+      "label": "They face all sorts of threats, climate change, building, too many visitors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3441.596,
+      "end": 3444.086,
+      "label": "either us or the deer, in this instance,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3444.086,
+      "end": 3449.336,
+      "label": "and this brings me to a neat juncture to tell you about the last in our series of User's Guides.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3449.336,
+      "end": 3449.426,
+      "label": "It's a personal take of mine on the state of contemporary conservation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3449.426,
+      "end": 3454.116,
+      "label": "and how we're using that conservation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3456.226,
+      "end": 3461.096,
+      "label": "to protect beautiful areas like Exmoor, so until next time, goodbye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3487.626,
+      "end": 3490.676,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3490.676,
+      "end": 3493.676,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5138091711137870315"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5138091711137870315.vtt",
+    "converted_at": "2026-01-28T11:17:44.565678+00:00Z"
+  }
+}

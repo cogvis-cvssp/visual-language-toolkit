@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cmFd-YkgJ0w_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cmFd-YkgJ0w-9-rgb_front.mp4",
+  "duration_sec": 3.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.28,
+      "end": 3.89,
+      "label": "In this clip were going to talk about the importance of the spray skirt.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this clip were going to talk about the importance of the spray skirt.",
+  "metadata": {
+    "video_id": "cmFd-YkgJ0w",
+    "sentence_id": "cmFd-YkgJ0w_0",
+    "video_name": "cmFd-YkgJ0w-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.109104+00:00Z"
+  }
+}

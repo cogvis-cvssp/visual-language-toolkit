@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "47oJoR2BC34_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/47oJoR2BC34-8-rgb_front.mp4",
+  "duration_sec": 96.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 95.38,
+      "end": 96.62,
+      "label": "So that's one way.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that's one way.",
+  "metadata": {
+    "video_id": "47oJoR2BC34",
+    "sentence_id": "47oJoR2BC34_11",
+    "video_name": "47oJoR2BC34-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.883433+00:00Z"
+  }
+}

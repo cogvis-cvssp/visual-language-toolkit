@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EoDKNZoD2-o_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EoDKNZoD2-o-8-rgb_front.mp4",
+  "duration_sec": 30.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.99,
+      "end": 30.57,
+      "label": "Now if you find that your fence is looking a little dingy in between your paintings, you can easily get a pressure washer and pressure wash your fence to return it to your like-new condition.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now if you find that your fence is looking a little dingy in between your paintings, you can easily get a pressure washer and pressure wash your fence to return it to your like-new condition.",
+  "metadata": {
+    "video_id": "EoDKNZoD2-o",
+    "sentence_id": "EoDKNZoD2-o_4",
+    "video_name": "EoDKNZoD2-o-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.140397+00:00Z"
+  }
+}

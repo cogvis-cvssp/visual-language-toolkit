@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-a-yLDETZOhk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/a-yLDETZOhk.mp4",
+  "glosses": [
+    "paper shredder"
+  ],
+  "metadata": {
+    "word": "paper shredder",
+    "entry_word": "paper shredder",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/a-yLDETZOhk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/paper-shredder"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.993877+00:00Z"
+  }
+}

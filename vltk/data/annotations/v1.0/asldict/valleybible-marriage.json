@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-marriage",
+  "dataset": "asldict",
+  "video_relative_path": "videos/marriage.mp4",
+  "glosses": [
+    "married couple"
+  ],
+  "metadata": {
+    "word": "married couple",
+    "entry_word": "marriage",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/marriage.mp4",
+    "word_page_link": "https://www.signasl.org/sign/married-couple"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.240462+00:00Z"
+  }
+}

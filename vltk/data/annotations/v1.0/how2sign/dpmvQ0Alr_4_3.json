@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dpmvQ0Alr_4_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dpmvQ0Alr_4-8-rgb_front.mp4",
+  "duration_sec": 17.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.21,
+      "end": 17.86,
+      "label": "There's also another option which you're going to really want to consider if you live in a snowy area, they're snow tires.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's also another option which you're going to really want to consider if you live in a snowy area, they're snow tires.",
+  "metadata": {
+    "video_id": "dpmvQ0Alr_4",
+    "sentence_id": "dpmvQ0Alr_4_3",
+    "video_name": "dpmvQ0Alr_4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.302075+00:00Z"
+  }
+}

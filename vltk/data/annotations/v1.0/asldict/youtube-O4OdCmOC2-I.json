@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-O4OdCmOC2-I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/O4OdCmOC2-I.mp4",
+  "glosses": [
+    "as the crow flies"
+  ],
+  "metadata": {
+    "word": "as the crow flies",
+    "entry_word": "as the crow flies",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/O4OdCmOC2-I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/as-the-crow-flies"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.207214+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0C6TSfqie_Y_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0C6TSfqie_Y-8-rgb_front.mp4",
+  "duration_sec": 60.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.33,
+      "end": 60.29,
+      "label": "So, we want to get this guy close enough to the rail that we can just push him over and take him out in one go and there we done it and it has to be done quickly because some of the other sailors come around the corner like that guy right there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, we want to get this guy close enough to the rail that we can just push him over and take him out in one go and there we done it and it has to be done quickly because some of the other sailors come around the corner like that guy right there.",
+  "metadata": {
+    "video_id": "0C6TSfqie_Y",
+    "sentence_id": "0C6TSfqie_Y_4",
+    "video_name": "0C6TSfqie_Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.781055+00:00Z"
+  }
+}

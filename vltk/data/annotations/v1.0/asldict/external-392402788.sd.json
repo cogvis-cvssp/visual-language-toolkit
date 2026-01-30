@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392402788.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392402788.sd.mp4?s=ad006786ab82141f6de64721054069cf5a83d7f6&profile_id=164",
+  "glosses": [
+    "peel off"
+  ],
+  "metadata": {
+    "word": "peel off",
+    "entry_word": "Peel Off",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392402788.sd.mp4?s=ad006786ab82141f6de64721054069cf5a83d7f6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/peel-off"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.164675+00:00Z"
+  }
+}

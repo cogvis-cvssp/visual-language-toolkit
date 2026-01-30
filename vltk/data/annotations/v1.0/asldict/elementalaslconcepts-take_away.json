@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-take_away",
+  "dataset": "asldict",
+  "video_relative_path": "videos/take_away.mp4",
+  "glosses": [
+    "take away"
+  ],
+  "metadata": {
+    "word": "take away",
+    "entry_word": "take away",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/take_away.mp4",
+    "word_page_link": "https://www.signasl.org/sign/take-away"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.200185+00:00Z"
+  }
+}

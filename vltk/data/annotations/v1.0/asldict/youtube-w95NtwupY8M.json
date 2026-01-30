@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-w95NtwupY8M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/w95NtwupY8M.mp4",
+  "glosses": [
+    "Republic of Mali"
+  ],
+  "metadata": {
+    "word": "Republic of Mali",
+    "entry_word": "Mali",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/w95NtwupY8M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-mali"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.821414+00:00Z"
+  }
+}

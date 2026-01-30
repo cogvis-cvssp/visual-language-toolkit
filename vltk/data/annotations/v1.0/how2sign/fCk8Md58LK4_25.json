@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fCk8Md58LK4_25",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fCk8Md58LK4-4-rgb_front.mp4",
+  "duration_sec": 130.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 127.76,
+      "end": 130.16,
+      "label": "So, this is a little \"yes, or\"\" demonstration.\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, this is a little \"yes, or\"\" demonstration.\"",
+  "metadata": {
+    "video_id": "fCk8Md58LK4",
+    "sentence_id": "fCk8Md58LK4_25",
+    "video_name": "fCk8Md58LK4-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.580354+00:00Z"
+  }
+}

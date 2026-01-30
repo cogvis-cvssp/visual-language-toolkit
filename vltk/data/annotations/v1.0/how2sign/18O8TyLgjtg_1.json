@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "18O8TyLgjtg_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/18O8TyLgjtg-8-rgb_front.mp4",
+  "duration_sec": 29.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.79,
+      "end": 29.03,
+      "label": "It was a sign of prestige in Europe and then in America, if your town had a public clock and eventually you got to where there were many public clocks in the town often dueling bells, where the church's and the town halls were fighting over who had the correct time, which often had to be established by the use of a sundial, oddly enough.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It was a sign of prestige in Europe and then in America, if your town had a public clock and eventually you got to where there were many public clocks in the town often dueling bells, where the church's and the town halls were fighting over who had the correct time, which often had to be established by the use of a sundial, oddly enough.",
+  "metadata": {
+    "video_id": "18O8TyLgjtg",
+    "sentence_id": "18O8TyLgjtg_1",
+    "video_name": "18O8TyLgjtg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.603350+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bypEEFgkWyw_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bypEEFgkWyw-8-rgb_front.mp4",
+  "duration_sec": 47.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.45,
+      "end": 47.09,
+      "label": "But then, of course, when test time comes around.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But then, of course, when test time comes around.",
+  "metadata": {
+    "video_id": "bypEEFgkWyw",
+    "sentence_id": "bypEEFgkWyw_17",
+    "video_name": "bypEEFgkWyw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.915997+00:00Z"
+  }
+}

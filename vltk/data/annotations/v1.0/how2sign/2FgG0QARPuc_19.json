@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2FgG0QARPuc_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2FgG0QARPuc-8-rgb_front.mp4",
+  "duration_sec": 80.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.4,
+      "end": 80.86,
+      "label": "We want, so you know like, she wants to see a confident, relaxed guy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We want, so you know like, she wants to see a confident, relaxed guy.",
+  "metadata": {
+    "video_id": "2FgG0QARPuc",
+    "sentence_id": "2FgG0QARPuc_19",
+    "video_name": "2FgG0QARPuc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.302203+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aomlhMR9PLQ_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aomlhMR9PLQ-8-rgb_front.mp4",
+  "duration_sec": 77.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.81,
+      "end": 77.5,
+      "label": "So make sure, all you've got to do, boom, you make contact, keep driving through and that was the point of contact and after the point of contact.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So make sure, all you've got to do, boom, you make contact, keep driving through and that was the point of contact and after the point of contact.",
+  "metadata": {
+    "video_id": "aomlhMR9PLQ",
+    "sentence_id": "aomlhMR9PLQ_12",
+    "video_name": "aomlhMR9PLQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.569301+00:00Z"
+  }
+}

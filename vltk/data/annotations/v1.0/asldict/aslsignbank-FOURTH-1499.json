@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-FOURTH-1499",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FOURTH-1499.mp4",
+  "glosses": [
+    "four"
+  ],
+  "metadata": {
+    "word": "four",
+    "entry_word": "four",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/FOURTH-1499.mp4",
+    "word_page_link": "https://www.signasl.org/sign/four"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.482244+00:00Z"
+  }
+}

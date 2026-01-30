@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392141331.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392141331.sd.mp4?s=efd41f1d5d21cab10bcb7a637757b92b628a2472&profile_id=164",
+  "glosses": [
+    "funny bone"
+  ],
+  "metadata": {
+    "word": "funny bone",
+    "entry_word": "Funny Bone",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392141331.sd.mp4?s=efd41f1d5d21cab10bcb7a637757b92b628a2472&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/funny-bone"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.674820+00:00Z"
+  }
+}

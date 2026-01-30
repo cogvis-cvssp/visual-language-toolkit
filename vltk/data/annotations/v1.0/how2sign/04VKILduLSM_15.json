@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "04VKILduLSM_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/04VKILduLSM-8-rgb_front.mp4",
+  "duration_sec": 82.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.27,
+      "end": 82.59,
+      "label": "My name is Dean Hale and I've just given you the best advice you can get about winning at craps.",
+      "tier": "translation"
+    }
+  ],
+  "text": "My name is Dean Hale and I've just given you the best advice you can get about winning at craps.",
+  "metadata": {
+    "video_id": "04VKILduLSM",
+    "sentence_id": "04VKILduLSM_15",
+    "video_name": "04VKILduLSM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.634836+00:00Z"
+  }
+}

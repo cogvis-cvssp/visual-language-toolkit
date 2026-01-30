@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_JkxFb5udBk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_JkxFb5udBk.mp4",
+  "glosses": [
+    "shirt"
+  ],
+  "metadata": {
+    "word": "shirt",
+    "entry_word": "shirt",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_JkxFb5udBk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shirt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.722612+00:00Z"
+  }
+}

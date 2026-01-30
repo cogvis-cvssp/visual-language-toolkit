@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-gate",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gate.mp4",
+  "glosses": [
+    "gate"
+  ],
+  "metadata": {
+    "word": "gate",
+    "entry_word": "gate",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/gate.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.766788+00:00Z"
+  }
+}

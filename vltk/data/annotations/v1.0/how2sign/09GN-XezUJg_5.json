@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "09GN-XezUJg_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/09GN-XezUJg-8-rgb_front.mp4",
+  "duration_sec": 24.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.61,
+      "end": 24.9,
+      "label": "There is easier scheduling.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There is easier scheduling.",
+  "metadata": {
+    "video_id": "09GN-XezUJg",
+    "sentence_id": "09GN-XezUJg_5",
+    "video_name": "09GN-XezUJg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.751593+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eZampqelfrw_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eZampqelfrw-4-rgb_front.mp4",
+  "duration_sec": 96.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.26,
+      "end": 96.02,
+      "label": "The next step we're going to look at is if there's any cut edges.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The next step we're going to look at is if there's any cut edges.",
+  "metadata": {
+    "video_id": "eZampqelfrw",
+    "sentence_id": "eZampqelfrw_11",
+    "video_name": "eZampqelfrw-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.479408+00:00Z"
+  }
+}

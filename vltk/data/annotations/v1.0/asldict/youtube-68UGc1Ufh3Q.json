@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-68UGc1Ufh3Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/68UGc1Ufh3Q.mp4",
+  "glosses": [
+    "close but no cigar"
+  ],
+  "metadata": {
+    "word": "close but no cigar",
+    "entry_word": "close but no cigar",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/68UGc1Ufh3Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/close-but-no-cigar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.719135+00:00Z"
+  }
+}

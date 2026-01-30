@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6ZD0hD5ZUAk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6ZD0hD5ZUAk.mp4",
+  "glosses": [
+    "retrofit"
+  ],
+  "metadata": {
+    "word": "retrofit",
+    "entry_word": "retrofit",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6ZD0hD5ZUAk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/retrofit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.930696+00:00Z"
+  }
+}

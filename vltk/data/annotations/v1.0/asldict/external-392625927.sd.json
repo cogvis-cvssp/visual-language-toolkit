@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392625927.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392625927.sd.mp4?s=5c3a1df1b557df1853a8ff2c5c8148131394ccde&profile_id=164",
+  "glosses": [
+    "union"
+  ],
+  "metadata": {
+    "word": "union",
+    "entry_word": "union",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392625927.sd.mp4?s=5c3a1df1b557df1853a8ff2c5c8148131394ccde&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/union"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.399982+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6qCxNMYDWXw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6qCxNMYDWXw.mp4",
+  "glosses": [
+    "pat your head"
+  ],
+  "metadata": {
+    "word": "pat your head",
+    "entry_word": "pat your head",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6qCxNMYDWXw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pat-your-head"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.107799+00:00Z"
+  }
+}

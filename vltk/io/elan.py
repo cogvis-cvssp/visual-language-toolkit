@@ -9,18 +9,19 @@ References:
     - EAF format: https://www.mpi.nl/tools/elan/EAF_Annotation_Format_3.0_and_ELAN.pdf
 """
 
-from pathlib import Path
-from typing import Union, Optional, List, Dict, Any
-from xml.etree import ElementTree as ET
-from xml.dom import minidom
 from datetime import datetime
+from pathlib import Path
+from typing import Any
+from xml.dom import minidom
+from xml.etree import ElementTree as ET
 
 from vltk.data.core import Segment, SegmentList
+from vltk.exceptions import FileNotFoundError as VLTKFileNotFoundError
 
 
 def read_eaf(
-    path: Union[str, Path],
-    tiers: Optional[List[str]] = None,
+    path: str | Path,
+    tiers: list[str] | None = None,
     include_empty: bool = False,
 ) -> SegmentList:
     """
@@ -42,13 +43,13 @@ def read_eaf(
     path = Path(path)
 
     if not path.exists():
-        raise FileNotFoundError(f"ELAN file not found: {path}")
+        raise VLTKFileNotFoundError(str(path))
 
     tree = ET.parse(path)
     root = tree.getroot()
 
     # Build time slot mapping (ms -> seconds)
-    time_slots: Dict[str, float] = {}
+    time_slots: dict[str, float] = {}
     for ts in root.findall(".//TIME_SLOT"):
         ts_id = ts.get("TIME_SLOT_ID")
         ts_value = ts.get("TIME_VALUE")
@@ -99,10 +100,10 @@ def read_eaf(
 
 def write_eaf(
     segments: SegmentList,
-    output_path: Union[str, Path],
-    video_path: Optional[Union[str, Path]] = None,
+    output_path: str | Path,
+    video_path: str | Path | None = None,
     author: str = "VLTK",
-    tier_types: Optional[Dict[str, str]] = None,
+    tier_types: dict[str, str] | None = None,
 ) -> Path:
     """
     Write segments to an ELAN .eaf file.
@@ -153,7 +154,7 @@ def write_eaf(
 
     # Build time slots
     time_order = ET.SubElement(root, "TIME_ORDER")
-    time_slot_map: Dict[float, str] = {}  # time_sec -> slot_id
+    time_slot_map: dict[float, str] = {}  # time_sec -> slot_id
     slot_counter = 1
 
     # Collect all unique times
@@ -173,7 +174,7 @@ def write_eaf(
         slot_counter += 1
 
     # Group segments by tier
-    tier_segments: Dict[str, List[Segment]] = {}
+    tier_segments: dict[str, list[Segment]] = {}
     for seg in segments:
         if seg.tier not in tier_segments:
             tier_segments[seg.tier] = []
@@ -221,7 +222,7 @@ def write_eaf(
     return output_path
 
 
-def get_eaf_tiers(path: Union[str, Path]) -> List[str]:
+def get_eaf_tiers(path: str | Path) -> list[str]:
     """
     Get list of tier names from an ELAN file without loading all annotations.
 
@@ -244,7 +245,7 @@ def get_eaf_tiers(path: Union[str, Path]) -> List[str]:
     return tiers
 
 
-def get_eaf_metadata(path: Union[str, Path]) -> Dict[str, Any]:
+def get_eaf_metadata(path: str | Path) -> dict[str, Any]:
     """
     Get metadata from an ELAN file.
 

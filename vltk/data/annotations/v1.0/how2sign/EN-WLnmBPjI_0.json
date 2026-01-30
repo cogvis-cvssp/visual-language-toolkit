@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EN-WLnmBPjI_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EN-WLnmBPjI-3-rgb_front.mp4",
+  "duration_sec": 1.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.9,
+      "end": 1.66,
+      "label": "Welcome!",
+      "tier": "translation"
+    }
+  ],
+  "text": "Welcome!",
+  "metadata": {
+    "video_id": "EN-WLnmBPjI",
+    "sentence_id": "EN-WLnmBPjI_0",
+    "video_name": "EN-WLnmBPjI-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.010262+00:00Z"
+  }
+}

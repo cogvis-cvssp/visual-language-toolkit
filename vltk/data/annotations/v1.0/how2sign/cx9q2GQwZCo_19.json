@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cx9q2GQwZCo_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cx9q2GQwZCo-8-rgb_front.mp4",
+  "duration_sec": 99.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 92.57,
+      "end": 99.36,
+      "label": "So those are just four quick and very simple things to consider when considering which chair to buy for your chair massage.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So those are just four quick and very simple things to consider when considering which chair to buy for your chair massage.",
+  "metadata": {
+    "video_id": "cx9q2GQwZCo",
+    "sentence_id": "cx9q2GQwZCo_19",
+    "video_name": "cx9q2GQwZCo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.144433+00:00Z"
+  }
+}

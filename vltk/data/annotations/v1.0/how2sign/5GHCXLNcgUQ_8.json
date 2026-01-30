@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5GHCXLNcgUQ_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5GHCXLNcgUQ-5-rgb_front.mp4",
+  "duration_sec": 46.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.54,
+      "end": 46.99,
+      "label": "If he's doing any one thing particular that seems out of the ordinary, make sure you look into that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If he's doing any one thing particular that seems out of the ordinary, make sure you look into that.",
+  "metadata": {
+    "video_id": "5GHCXLNcgUQ",
+    "sentence_id": "5GHCXLNcgUQ_8",
+    "video_name": "5GHCXLNcgUQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.053943+00:00Z"
+  }
+}

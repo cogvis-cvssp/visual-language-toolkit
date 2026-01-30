@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bKa3LekgYS8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bKa3LekgYS8.mp4",
+  "glosses": [
+    "exigent"
+  ],
+  "metadata": {
+    "word": "exigent",
+    "entry_word": "exigent",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bKa3LekgYS8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/exigent"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.651015+00:00Z"
+  }
+}

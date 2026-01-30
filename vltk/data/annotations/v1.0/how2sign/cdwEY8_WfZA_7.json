@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cdwEY8_WfZA_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cdwEY8_WfZA-8-rgb_front.mp4",
+  "duration_sec": 77.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 55.92,
+      "end": 77.21,
+      "label": "We have water like I showed you earlier in the ground here and when it, this tarp heats up it creates the green house effect and the dew from that water will start to form on the underneath of this V, V tarp, and funnel tarp.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We have water like I showed you earlier in the ground here and when it, this tarp heats up it creates the green house effect and the dew from that water will start to form on the underneath of this V, V tarp, and funnel tarp.",
+  "metadata": {
+    "video_id": "cdwEY8_WfZA",
+    "sentence_id": "cdwEY8_WfZA_7",
+    "video_name": "cdwEY8_WfZA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.082847+00:00Z"
+  }
+}

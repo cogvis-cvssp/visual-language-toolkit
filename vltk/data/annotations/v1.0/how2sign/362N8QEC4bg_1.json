@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "362N8QEC4bg_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/362N8QEC4bg-3-rgb_front.mp4",
+  "duration_sec": 12.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.76,
+      "end": 12.25,
+      "label": "And I got about a 1 1/2 cup of rice that I have already washed in this bowl.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And I got about a 1 1/2 cup of rice that I have already washed in this bowl.",
+  "metadata": {
+    "video_id": "362N8QEC4bg",
+    "sentence_id": "362N8QEC4bg_1",
+    "video_name": "362N8QEC4bg-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.543372+00:00Z"
+  }
+}

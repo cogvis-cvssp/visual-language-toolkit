@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f9OsarAxuIQ_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f9OsarAxuIQ-8-rgb_front.mp4",
+  "duration_sec": 73.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.86,
+      "end": 73.3,
+      "label": "Your dealers, most people who sell tires, can find out the proper tire for your car, according to your driving conditions.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Your dealers, most people who sell tires, can find out the proper tire for your car, according to your driving conditions.",
+  "metadata": {
+    "video_id": "f9OsarAxuIQ",
+    "sentence_id": "f9OsarAxuIQ_13",
+    "video_name": "f9OsarAxuIQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.564886+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bFEg8c3SOaU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bFEg8c3SOaU.mp4",
+  "glosses": [
+    "wire"
+  ],
+  "metadata": {
+    "word": "wire",
+    "entry_word": "wire",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bFEg8c3SOaU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wire"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.198076+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CdaX8MDsJkc_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CdaX8MDsJkc-5-rgb_front.mp4",
+  "duration_sec": 62.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.21,
+      "end": 62.05,
+      "label": "Just cut it in half.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just cut it in half.",
+  "metadata": {
+    "video_id": "CdaX8MDsJkc",
+    "sentence_id": "CdaX8MDsJkc_12",
+    "video_name": "CdaX8MDsJkc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.536622+00:00Z"
+  }
+}

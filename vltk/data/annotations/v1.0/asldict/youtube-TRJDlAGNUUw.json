@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TRJDlAGNUUw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TRJDlAGNUUw.mp4",
+  "glosses": [
+    "cow pen"
+  ],
+  "metadata": {
+    "word": "cow pen",
+    "entry_word": "corral",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TRJDlAGNUUw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cow-pen"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.450307+00:00Z"
+  }
+}

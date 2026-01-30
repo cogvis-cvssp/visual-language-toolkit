@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OBQZCOJ35tM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OBQZCOJ35tM.mp4",
+  "glosses": [
+    "nine hours"
+  ],
+  "metadata": {
+    "word": "nine hours",
+    "entry_word": "nine hours",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OBQZCOJ35tM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nine-hours"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.293242+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EIpx6DCSGFA_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EIpx6DCSGFA-5-rgb_front.mp4",
+  "duration_sec": 9.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.43,
+      "end": 9.36,
+      "label": "Now, Iâm going to show you about dealing the cards, weâre going to always start from the left, going to the right player.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, Iâm going to show you about dealing the cards, weâre going to always start from the left, going to the right player.",
+  "metadata": {
+    "video_id": "EIpx6DCSGFA",
+    "sentence_id": "EIpx6DCSGFA_0",
+    "video_name": "EIpx6DCSGFA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.998733+00:00Z"
+  }
+}

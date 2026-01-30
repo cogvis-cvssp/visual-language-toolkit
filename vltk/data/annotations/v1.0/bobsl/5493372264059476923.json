@@ -1,0 +1,2609 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5493372264059476923",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5493372264059476923.mp4",
+  "duration_sec": 1647.524,
+  "segments": [
+    {
+      "start": 22.56,
+      "end": 23.12,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 23.12,
+      "end": 25.75,
+      "label": "Who's there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 28.56,
+      "end": 30.15,
+      "label": "The Nun!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 30.15,
+      "end": 32.31,
+      "label": "Help me! She's here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.76,
+      "end": 38.22,
+      "label": "The nun!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 39.34,
+      "end": 40.79,
+      "label": "The nun!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.72,
+      "end": 59.92,
+      "label": "My Nan and Mrs Randall go way back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 59.92,
+      "end": 62.83,
+      "label": "She lived next door until her old feller died.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 62.83,
+      "end": 66.16,
+      "label": "Nan says Mrs Randall doesn't see things or make things up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 66.16,
+      "end": 69.3,
+      "label": "It's not just her that's been scared by this ghostly nun?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 69.3,
+      "end": 70.98,
+      "label": "Other residents have seen it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 70.98,
+      "end": 74.69,
+      "label": "Yeah, always at night, in their rooms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.33,
+      "end": 78.77,
+      "label": "Nora Connelly saw her first.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 78.77,
+      "end": 80.92,
+      "label": "She'd been to the loo...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 80.92,
+      "end": 84.2,
+      "label": "dreadful trouble she has with her waterworks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 84.2,
+      "end": 86.08,
+      "label": "Three or four times every night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 86.08,
+      "end": 90.72,
+      "label": "She comes out of the bathroom, and there she is... the nun...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 90.72,
+      "end": 93.02,
+      "label": "by her chest of drawers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 93.02,
+      "end": 94.56,
+      "label": "And what happened?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.56,
+      "end": 98.27,
+      "label": "Well, she fainted clean away like a schoolgirl.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 98.27,
+      "end": 100.28,
+      "label": "No constitution at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 100.28,
+      "end": 103.28,
+      "label": "Surprised, the amount of times she's been married.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 103.28,
+      "end": 106.85,
+      "label": "Since then, most of us have seen her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.85,
+      "end": 109.89,
+      "label": "Them that's not too ga-ga not to notice, anyways.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.89,
+      "end": 112.94,
+      "label": "Well, thank you for your help, Mrs Randall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 112.94,
+      "end": 116.08,
+      "label": "So, will there be a photographer?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 116.08,
+      "end": 120.72,
+      "label": "You wouldn't think it, but I was in all the papers once.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 120.72,
+      "end": 123.16,
+      "label": "Miss Ealing of 1951.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.16,
+      "end": 127.24,
+      "label": "Well, it depends... I have to talk to the manager first.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.24,
+      "end": 132.44,
+      "label": "While you do that, I've got a few little jobs for Clyde to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.44,
+      "end": 136.0,
+      "label": "Your grandma said you wouldn't mind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 140.83,
+      "end": 141.77,
+      "label": "Delicious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.02,
+      "end": 146.18,
+      "label": "It's his own stupid fault.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 146.18,
+      "end": 148.29,
+      "label": "If he hadn't spent so much time in the office,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.29,
+      "end": 150.77,
+      "label": "I wouldn't have gone to salsa classes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.77,
+      "end": 154.43,
+      "label": "Salsa? Ivan gets the hump, gets all possessive. Next thing I know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 154.43,
+      "end": 157.57,
+      "label": "Carlos is on the ballroom floor with a bloody nose.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 157.57,
+      "end": 160.01,
+      "label": "Carlos? Hmm. My salsa teacher.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 160.01,
+      "end": 161.93,
+      "label": "So Ivan's got the push, has he?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 161.93,
+      "end": 164.27,
+      "label": "Don't get your hopes up, it's just a nudge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 164.27,
+      "end": 167.23,
+      "label": "Let him know what he stands to lose unless he sharpens up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 167.23,
+      "end": 168.73,
+      "label": "And you plan to stay here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 168.73,
+      "end": 172.66,
+      "label": "Well, where else am I going to go? It'll be like old times.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.66,
+      "end": 173.88,
+      "label": "Mum!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.24,
+      "end": 184.85,
+      "label": "The Colonel won't believe us, darling. But who would?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 184.85,
+      "end": 186.63,
+      "label": "Better to keep mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 186.63,
+      "end": 190.01,
+      "label": "Yes, better that way...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 190.01,
+      "end": 192.96,
+      "label": "Are you all right? Yes, yes, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 192.96,
+      "end": 195.4,
+      "label": "Quite all right, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 195.4,
+      "end": 198.31,
+      "label": "Are you one of the... one of the...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 198.31,
+      "end": 200.6,
+      "label": "Colonel's chaps? The Colonel?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 200.6,
+      "end": 203.79,
+      "label": "No, I... I'm Bea Nelson-Stanley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.79,
+      "end": 206.27,
+      "label": "I'm looking for my husband, the Professor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 206.27,
+      "end": 209.8,
+      "label": "He said to meet him between the paws of the...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.8,
+      "end": 214.2,
+      "label": "oh, what do you call it, the blessed thing... em, the Sphinx. The Sphinx?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 214.2,
+      "end": 216.36,
+      "label": "Yes. That's in Egypt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.33,
+      "end": 220.16,
+      "label": "You're the boy in the window.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.16,
+      "end": 223.35,
+      "label": "My name's Luke. We were visiting Mrs Randall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.35,
+      "end": 226.72,
+      "label": "She says this place is haunted by a nun. Have you seen her?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 226.72,
+      "end": 231.17,
+      "label": "Yes. I have, and she's no ghost.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 231.17,
+      "end": 233.28,
+      "label": "There's something different about you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 233.28,
+      "end": 234.92,
+      "label": "Oh, don't be afraid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.92,
+      "end": 236.94,
+      "label": "It's all right, I've seen...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.94,
+      "end": 240.36,
+      "label": "unusual people before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 240.36,
+      "end": 242.24,
+      "label": "Perhaps you can help me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 242.24,
+      "end": 247.07,
+      "label": "I understand you're looking for a good story, Miss...er...Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 247.07,
+      "end": 250.72,
+      "label": "I suggest you try Westminster for something rather more newsworthy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 250.72,
+      "end": 253.68,
+      "label": "You don't believe Lavender Lawns is haunted, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 253.68,
+      "end": 255.88,
+      "label": "One of the old dears has a nightmare,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 255.88,
+      "end": 258.04,
+      "label": "she tells her friend she's seen a ghost,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.04,
+      "end": 261.74,
+      "label": "then, next thing, what do you know? They've all seen one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.74,
+      "end": 263.71,
+      "label": "It's hysteria, Miss Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.71,
+      "end": 266.85,
+      "label": "It's as simple as that. Perhaps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.85,
+      "end": 269.15,
+      "label": "Or maybe it's a cry for attention.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.1,
+      "end": 273.97,
+      "label": "We have to be quick, Luke...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.97,
+      "end": 275.85,
+      "label": "in case anyone's watching.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 275.85,
+      "end": 278.9,
+      "label": "Who's watching? The...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 278.9,
+      "end": 281.38,
+      "label": "Oh, for goodness' sake...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 281.38,
+      "end": 286.02,
+      "label": "I have these gaps... Um, hold this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 291.83,
+      "end": 295.68,
+      "label": "I knew they might find me one day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.68,
+      "end": 298.12,
+      "label": "But I couldn't be parted from it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 298.12,
+      "end": 300.93,
+      "label": "Foolish old woman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.93,
+      "end": 302.9,
+      "label": "What is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.88,
+      "end": 309.37,
+      "label": "Never you mind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 309.37,
+      "end": 310.96,
+      "label": "Just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 310.96,
+      "end": 312.79,
+      "label": "Promise me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 312.79,
+      "end": 316.91,
+      "label": "you will not tell anyone you have the talisman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.91,
+      "end": 321.27,
+      "label": "And, whatever you do, do not let her get it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 321.27,
+      "end": 324.98,
+      "label": "Do not let her get it. Who?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 326.81,
+      "end": 328.35,
+      "label": "Put it away...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.35,
+      "end": 332.24,
+      "label": "and promise me! I promise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.24,
+      "end": 334.54,
+      "label": "But who's after it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 340.45,
+      "end": 341.76,
+      "label": "Do I know you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.76,
+      "end": 342.98,
+      "label": "What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 359.9,
+      "end": 362.11,
+      "label": "Anything I can help with?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 362.11,
+      "end": 363.98,
+      "label": "You and maths? I don't think so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.98,
+      "end": 366.09,
+      "label": "At school the only figures I was interested in were",
+      "tier": "subtitle"
+    },
+    {
+      "start": 366.09,
+      "end": 367.97,
+      "label": "fellas' phone numbers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 367.97,
+      "end": 371.06,
+      "label": "Maybe we can do something together after you've finished?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 371.06,
+      "end": 373.64,
+      "label": "Go into town, do some more maths on my credit card?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 373.64,
+      "end": 376.97,
+      "label": "I'd like to, Mum, but I said I'd go over Sarah Jane's later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 376.97,
+      "end": 380.01,
+      "label": "Sarah Jane's? Maria, come on, I'm your mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.01,
+      "end": 383.44,
+      "label": "Why are you always gallivanting with those weirdos over the road?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.44,
+      "end": 385.97,
+      "label": "Sarah Jane and Luke aren't weirdos.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 385.97,
+      "end": 388.36,
+      "label": "It's weird how much time you spend with her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.36,
+      "end": 391.83,
+      "label": "There's something about that boy. I hope you don't fancy him,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.83,
+      "end": 394.26,
+      "label": "I don't know what it is, but he's not right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 394.26,
+      "end": 397.5,
+      "label": "Well, you don't know anything about them! I'm your mum, Maria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 397.5,
+      "end": 399.0,
+      "label": "I'm just trying to protect you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 399.0,
+      "end": 400.73,
+      "label": "I don't need you to protect me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.73,
+      "end": 403.55,
+      "label": "Come on, darling, every girl needs her mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 403.55,
+      "end": 405.47,
+      "label": "How come you walked out on me, then?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 405.47,
+      "end": 407.86,
+      "label": "Maria... Get out!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 407.86,
+      "end": 409.41,
+      "label": "Get out!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 417.0,
+      "end": 420.47,
+      "label": "Why is it old people want you to do everything for them?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 420.47,
+      "end": 421.83,
+      "label": "Turn the mattress over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 421.83,
+      "end": 425.11,
+      "label": "Move things around on the shelf. Take that spider out the bath.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.11,
+      "end": 427.36,
+      "label": "I came here looking for spooks, not jobs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.36,
+      "end": 429.28,
+      "label": "Everyone gets old, Clyde. Even you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 429.28,
+      "end": 432.84,
+      "label": "Ah, no, not me. Way technology's moving, by the time I'm 40",
+      "tier": "subtitle"
+    },
+    {
+      "start": 432.84,
+      "end": 435.66,
+      "label": "I can get my brain put in a robot and live for ever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 435.66,
+      "end": 437.25,
+      "label": "Oh...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 438.28,
+      "end": 440.58,
+      "label": "Where have you been? Just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 440.58,
+      "end": 442.36,
+      "label": "looking around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 442.36,
+      "end": 444.1,
+      "label": "Come on. Let's get going.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 444.1,
+      "end": 445.97,
+      "label": "So is this place haunted, or what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.97,
+      "end": 450.47,
+      "label": "I don't know. But there's something about it here I don't like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 463.93,
+      "end": 465.94,
+      "label": "What's the problem?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 465.94,
+      "end": 468.38,
+      "label": "She doesn't like me seeing Sarah Jane and Luke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.38,
+      "end": 470.11,
+      "label": "She knows nothing about them!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.11,
+      "end": 472.5,
+      "label": "We'll be back to normal in a few days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.5,
+      "end": 474.89,
+      "label": "You mean she'll be back with Ivan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 474.89,
+      "end": 477.43,
+      "label": "Unless he sees sense and do a runner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.54,
+      "end": 484.74,
+      "label": "Doesn't it bother you? Maria, your mum and me...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.74,
+      "end": 487.93,
+      "label": "you know that's all over. That's great for you, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.93,
+      "end": 490.88,
+      "label": "Some solicitor gives you a bit of paper and it's all over!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.88,
+      "end": 493.83,
+      "label": "What good is that to me? She's always going to be my mum!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 493.83,
+      "end": 497.26,
+      "label": "Of course she is. Well, maybe I want her to get to know my friends,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 497.26,
+      "end": 499.65,
+      "label": "so she doesn't think they're weird,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.65,
+      "end": 501.85,
+      "label": "and maybe I don't want her to go with Ivan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 501.85,
+      "end": 505.41,
+      "label": "But that's never going to happen, because you've got a bit of paper!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.66,
+      "end": 517.88,
+      "label": "KNOCKS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 521.63,
+      "end": 524.02,
+      "label": "I've come to see Sister Helena.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 529.51,
+      "end": 532.09,
+      "label": "Mr Smith, I need you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 541.18,
+      "end": 544.18,
+      "label": "Yes, Sarah Jane. What can I do for you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.18,
+      "end": 547.79,
+      "label": "The Lavender Lawns Rest Home is apparently being haunted by a nun.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 547.79,
+      "end": 550.56,
+      "label": "I need you to access central land registry database,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 550.56,
+      "end": 553.88,
+      "label": "see if anything supports the possibility. Of a haunting?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.88,
+      "end": 556.37,
+      "label": "Just run the check, Mr Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 556.37,
+      "end": 558.9,
+      "label": "Very well. Doesn't Mr Smith believe in ghosts?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 558.9,
+      "end": 560.68,
+      "label": "Not as such. And neither do I.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.68,
+      "end": 563.68,
+      "label": "There is no record of any past ecclesiastical building",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.68,
+      "end": 565.56,
+      "label": "on the site of Lavender Lawns.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.56,
+      "end": 568.32,
+      "label": "No obvious reason for the home to be haunted by a nun?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.32,
+      "end": 572.03,
+      "label": "I assume that by haunting you mean the projection of energies imprinted",
+      "tier": "subtitle"
+    },
+    {
+      "start": 572.03,
+      "end": 573.95,
+      "label": "on psychic-assimilating matter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.95,
+      "end": 577.75,
+      "label": "Obviously. Come again? Events get recorded on their surroundings,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 577.75,
+      "end": 580.89,
+      "label": "then, under certain circumstances, they get played back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 580.89,
+      "end": 583.61,
+      "label": "Sarah Jane, Luke has brought an unidentified element",
+      "tier": "subtitle"
+    },
+    {
+      "start": 583.61,
+      "end": 587.64,
+      "label": "of alien technology into the attic? What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 587.64,
+      "end": 591.2,
+      "label": "Whoa, Luke! No way did that come off the Shopping Channel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 591.2,
+      "end": 592.18,
+      "label": "Give it to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.18,
+      "end": 597.11,
+      "label": "One of the residents, Mrs Nelson-Stanley, gave it to me. Sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 597.11,
+      "end": 598.79,
+      "label": "Was that wrong?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 598.79,
+      "end": 601.89,
+      "label": "I don't know. Mr Smith, is it safe?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 604.56,
+      "end": 609.76,
+      "label": "Insufficient data. I'd like to carry out a detailed analysis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.7,
+      "end": 615.15,
+      "label": "Do you mind? There's a lot of sensitive equipment in here. Sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 615.15,
+      "end": 618.67,
+      "label": "So what's going on? Some old biddy's given Luke an alien gizmo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 618.67,
+      "end": 622.51,
+      "label": "She said the nun wasn't a ghost and it's looking for the talisman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.51,
+      "end": 626.64,
+      "label": "Well, I'd better go back and talk to Mrs Nelson-Stanley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.64,
+      "end": 628.98,
+      "label": "Do you want to come with me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.98,
+      "end": 631.05,
+      "label": "You two stay here. But she gave it to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 631.05,
+      "end": 633.67,
+      "label": "And I brought you in on this, it's like...my case.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 633.67,
+      "end": 635.27,
+      "label": "No arguments.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 635.27,
+      "end": 636.81,
+      "label": "Are you all right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 636.81,
+      "end": 638.17,
+      "label": "Mum's back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 641.45,
+      "end": 642.81,
+      "label": "'It isn't like my Maria,'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.81,
+      "end": 646.0,
+      "label": "running off like this. She never used to be such a drama queen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 646.0,
+      "end": 649.19,
+      "label": "No. Thank goodness. That's another gene she managed to miss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 649.19,
+      "end": 651.58,
+      "label": "She'll be over there, with that Sally Jane.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 651.58,
+      "end": 654.53,
+      "label": "We all need a friend. You've got your salsa teacher.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.53,
+      "end": 656.74,
+      "label": "There's nothing going on with Carlos.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 657.06,
+      "end": 659.31,
+      "label": "I've got too good a thing going on with Ivan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 659.31,
+      "end": 660.91,
+      "label": "You hadn't with me and Maria?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.91,
+      "end": 663.16,
+      "label": "If you want to pick a fight over dirty old laundry,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 663.16,
+      "end": 666.53,
+      "label": "do it some other washday. I'm too worried about our daughter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 666.53,
+      "end": 669.21,
+      "label": "You're worried now? What's that supposed to mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 669.21,
+      "end": 671.74,
+      "label": "It means, why didn't you think before you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 671.74,
+      "end": 674.83,
+      "label": "dumped yourself on us today, like nothing had happened?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 674.83,
+      "end": 676.8,
+      "label": "It isn't your home, Chrissie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.8,
+      "end": 679.05,
+      "label": "You took our home apart six months ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 679.05,
+      "end": 684.02,
+      "label": "Showing up like that, with your bags, it has consequences.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 688.06,
+      "end": 691.39,
+      "label": "And you're sure it was the talisman? Absolutely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 691.39,
+      "end": 693.5,
+      "label": "I saw her give it to the boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 693.5,
+      "end": 696.5,
+      "label": "Why would she give it to the boy unless she knew",
+      "tier": "subtitle"
+    },
+    {
+      "start": 696.5,
+      "end": 697.9,
+      "label": "we were looking for it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 697.9,
+      "end": 700.53,
+      "label": "You told us she barely knows her own name.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.53,
+      "end": 702.45,
+      "label": "I know where you can find him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 702.45,
+      "end": 707.04,
+      "label": "All the same, we have paid you well for your assistance, Mrs Gribbins,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 707.04,
+      "end": 709.95,
+      "label": "but this just complicates everything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.95,
+      "end": 713.98,
+      "label": "The Abbess will want to see you. The Abbess?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.84,
+      "end": 730.58,
+      "label": "CLEARS THROAT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 737.37,
+      "end": 739.39,
+      "label": "LOUD SCREAM",
+      "tier": "subtitle"
+    },
+    {
+      "start": 739.39,
+      "end": 742.53,
+      "label": "Poor Bea, she can't really tell you anything, Miss Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 742.53,
+      "end": 745.06,
+      "label": "It's the Alzheimer's, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 745.06,
+      "end": 747.31,
+      "label": "Such a tragedy. After the life she led.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 747.31,
+      "end": 750.17,
+      "label": "She's been everywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 750.17,
+      "end": 751.77,
+      "label": "Was this her husband?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 751.77,
+      "end": 754.2,
+      "label": "Archaeologist, so the nurses reckon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 754.2,
+      "end": 757.25,
+      "label": "They went all over the world together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.25,
+      "end": 759.03,
+      "label": "What happened to him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 759.03,
+      "end": 761.28,
+      "label": "He died about five years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.28,
+      "end": 765.31,
+      "label": "Bea started to lose it after that. That's when she washed up here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 765.31,
+      "end": 768.17,
+      "label": "The talisman!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 768.17,
+      "end": 774.22,
+      "label": "Talisman? I thought you wanted to talk to her about the ghost?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 774.22,
+      "end": 777.31,
+      "label": "Bea, you've got visitors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 777.31,
+      "end": 778.86,
+      "label": "Do I know you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 778.86,
+      "end": 782.14,
+      "label": "I'm sorry, these days I'm not very good with faces.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 782.14,
+      "end": 784.81,
+      "label": "This is Miss Sarah Jane Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 784.81,
+      "end": 788.71,
+      "label": "She's a reporter. Oh, oh, well it's my husband you want to talk to, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 788.71,
+      "end": 790.49,
+      "label": "It's you I need to talk to, Bea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 790.49,
+      "end": 792.88,
+      "label": "Can you tell me where you got this talisman?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 792.88,
+      "end": 795.27,
+      "label": "That's my Edgar. Your husband?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 795.27,
+      "end": 796.82,
+      "label": "Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.82,
+      "end": 802.77,
+      "label": "He used to say the Sontarans were the silliest-looking race in the galaxy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 802.77,
+      "end": 807.69,
+      "label": "What did you say? She's always going on about monsters and spacemen...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 807.69,
+      "end": 810.08,
+      "label": "She's seen Sontarans! What's a Sontaran?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 810.08,
+      "end": 812.33,
+      "label": "The silliest race in the galaxy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.33,
+      "end": 813.97,
+      "label": "That's what Edgar used to say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 813.97,
+      "end": 821.15,
+      "label": "Like a huge... potato with a... a ray gun.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.15,
+      "end": 824.19,
+      "label": "Quite nasty blighters they were, all the same.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.19,
+      "end": 826.07,
+      "label": "Yes, Bea, they are! You're right!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 826.07,
+      "end": 830.15,
+      "label": "You're absolutely right. You shouldn't encourage her, Miss Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.15,
+      "end": 833.71,
+      "label": "She'll go on and on about monsters, and especially the Gorgon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.71,
+      "end": 837.13,
+      "label": "I saw that years ago at the flicks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 837.13,
+      "end": 840.32,
+      "label": "with Christopher Lee and, er, Barbara Shelley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 852.88,
+      "end": 856.49,
+      "label": "Hello. Hello, I'm Sister Helena from St Agnes's Abbey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.49,
+      "end": 859.02,
+      "label": "And who might you be? He's Luke. I'm Clyde.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.02,
+      "end": 862.35,
+      "label": "And which one of you fine young men were at Lavender Lawns today",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.35,
+      "end": 865.12,
+      "label": "and left with a gift from one of the old ladies?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.12,
+      "end": 869.24,
+      "label": "Don't know what you mean. How do you know she gave me anything?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 869.29,
+      "end": 873.09,
+      "label": "Can it, Luke. Why are you looking for the talisman? Luke!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 873.09,
+      "end": 876.13,
+      "label": "Boys, you don't understand what you've got your hands on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.13,
+      "end": 879.56,
+      "label": "You're not getting your hands on it, either. Give me the talisman!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 879.56,
+      "end": 882.65,
+      "label": "Hello, Sister. Collection, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.65,
+      "end": 886.49,
+      "label": "Abbey roofs don't fix themselves. We're still working on that miracle!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 886.49,
+      "end": 888.27,
+      "label": "I always give to needy causes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.27,
+      "end": 891.74,
+      "label": "You could say it's a good HABIT of mine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 897.74,
+      "end": 899.95,
+      "label": "I was after Maria. She was upset earlier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 899.95,
+      "end": 903.23,
+      "label": "You haven't seen her, have you? She's gone out with Sarah Jane.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.23,
+      "end": 906.65,
+      "label": "Look, do me a big favour, will you? When they get back,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.65,
+      "end": 909.32,
+      "label": "tell her I was looking? Please. Of course.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 909.32,
+      "end": 912.04,
+      "label": "Cheers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 912.04,
+      "end": 915.79,
+      "label": "Listen, Luke. When weirdo nuns turn up on your doorstep",
+      "tier": "subtitle"
+    },
+    {
+      "start": 915.79,
+      "end": 919.82,
+      "label": "asking about freaky glowing alien gizmos, one thing you never do",
+      "tier": "subtitle"
+    },
+    {
+      "start": 919.82,
+      "end": 923.81,
+      "label": "is tell them you got one. I didn't. We should call Mum and tell her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 923.81,
+      "end": 925.78,
+      "label": "We should go round there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.78,
+      "end": 928.82,
+      "label": "Isn't phoning quicker? Sure we could phone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 928.82,
+      "end": 932.15,
+      "label": "Or we could go round there and get back in on the action. Yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 942.0,
+      "end": 947.29,
+      "label": "If Bea's wearing the alien talisman, and she's seen these Sontarans,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.86,
+      "end": 951.51,
+      "label": "she isn't just talking about horror movies, like Mrs Randall thinks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.51,
+      "end": 954.61,
+      "label": "Aliens have been coming to Earth for centuries, Maria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 954.61,
+      "end": 958.73,
+      "label": "Maybe Bea's adventures with her archaeologist husband involved a lot",
+      "tier": "subtitle"
+    },
+    {
+      "start": 958.73,
+      "end": 960.75,
+      "label": "more than just old pots and bones.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 960.75,
+      "end": 965.3,
+      "label": "This was our song.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.3,
+      "end": 969.28,
+      "label": "Edgar had such a lovely voice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 969.28,
+      "end": 971.77,
+      "label": "Did he? I'm sure he was quite a man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 971.77,
+      "end": 974.48,
+      "label": "It's so sad. The things she must have seen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.48,
+      "end": 976.87,
+      "label": "And now everyone just thinks she's crazy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 978.38,
+      "end": 980.3,
+      "label": "Who knows where any of us will end up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.3,
+      "end": 983.02,
+      "label": "Someone doesn't think you're crazy, do they, Bea?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 983.02,
+      "end": 985.64,
+      "label": "Someone knows what the talisman is and they want it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.28,
+      "end": 990.42,
+      "label": "The talisman? Yes, Bea. The talisman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.42,
+      "end": 993.19,
+      "label": "Tell me what you know. I promise I'll believe you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 993.19,
+      "end": 997.55,
+      "label": "People have thought I've been mad. But I've seen things, too. Like you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.55,
+      "end": 999.75,
+      "label": "Edgar unearthed it in a dig in...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 999.75,
+      "end": 1005.8,
+      "label": "..in Syria and he gave it to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1007.44,
+      "end": 1010.96,
+      "label": "He had no idea what it was. He had no idea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1010.96,
+      "end": 1014.1,
+      "label": "So, what is it? They mustn't find it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1014.1,
+      "end": 1017.57,
+      "label": "They mustn't find it! Who, Bea? Who do you mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1017.57,
+      "end": 1019.67,
+      "label": "The Sisters! The nuns?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.67,
+      "end": 1023.38,
+      "label": "They protect her. Protect who?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1027.6,
+      "end": 1028.68,
+      "label": "The Gorgon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1036.08,
+      "end": 1038.9,
+      "label": "It's all in here, I know it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.9,
+      "end": 1040.35,
+      "label": "A Gorgon - snakes for hair",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.35,
+      "end": 1043.02,
+      "label": "and turning people to stone by looking at them?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1043.02,
+      "end": 1045.46,
+      "label": "It's a fairy story, isn't it? A myth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.46,
+      "end": 1048.74,
+      "label": "A Greek myth. There's a big difference.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1048.74,
+      "end": 1051.65,
+      "label": "And, incidentally, for future reference, Maria,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.65,
+      "end": 1054.65,
+      "label": "even some fairy tales have a foundation in fact.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1054.65,
+      "end": 1056.66,
+      "label": "Here it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.66,
+      "end": 1058.07,
+      "label": "There were three Gorgons.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1058.07,
+      "end": 1061.02,
+      "label": "The hideous daughters of Phorcys the sea god and Ceto.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1061.02,
+      "end": 1064.77,
+      "label": "Stheno, Euryale and Medusa. That's right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.77,
+      "end": 1068.85,
+      "label": "But in some versions of the story there was just one - Medusa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.85,
+      "end": 1070.54,
+      "label": "And she wasn't always ugly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1070.54,
+      "end": 1073.12,
+      "label": "She was a beautiful nymph with golden hair,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1073.12,
+      "end": 1075.27,
+      "label": "but Poseidon fell in love with her",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1075.27,
+      "end": 1078.04,
+      "label": "and jealous Athena turned her into a Gorgon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1081.13,
+      "end": 1083.9,
+      "label": "Medusa was killed by Perseus as a challenge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1083.9,
+      "end": 1087.13,
+      "label": "The Greeks were always dishing out challenges to each other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1087.13,
+      "end": 1091.68,
+      "label": "It must be a man-thing. But this one really had to be a tough call.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.68,
+      "end": 1095.66,
+      "label": "Warriors tried to slay the Gorgons, but all of them turned to stone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1095.66,
+      "end": 1099.416,
+      "label": "Because they had to look at them to kill them. Perfect defence mechanism.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1099.416,
+      "end": 1102.516,
+      "label": "Once you laid eyes on a Gorgon, You couldn't run or attack.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1102.516,
+      "end": 1104.576,
+      "label": "Your body was already turning to stone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.576,
+      "end": 1106.966,
+      "label": "And there was nothing you could do to stop it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.966,
+      "end": 1109.496,
+      "label": "One glance is all it took... Terrifying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1111.696,
+      "end": 1114.046,
+      "label": "Does Bea believe Gorgons existed?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.046,
+      "end": 1116.946,
+      "label": "I think she believes one still does.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1122.806,
+      "end": 1124.266,
+      "label": "It's Sister Sinister again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1127.126,
+      "end": 1129.886,
+      "label": "Don't run away, Luke. I won't hurt you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.886,
+      "end": 1131.486,
+      "label": "I just want a little chat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.486,
+      "end": 1134.716,
+      "label": "What about? Don't listen to her. No way is she really a nun.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.716,
+      "end": 1136.966,
+      "label": "Whatever else would I be? I don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1136.966,
+      "end": 1139.076,
+      "label": "I bet you ain't got legs under there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.076,
+      "end": 1141.746,
+      "label": "just a bunch of slimy tentacles, or something.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1141.746,
+      "end": 1144.606,
+      "label": "Your friend watches too much TV.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.606,
+      "end": 1147.886,
+      "label": "I think we could talk a little more sensibly without him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.886,
+      "end": 1150.796,
+      "label": "Jump in the car. We'll go to the abbey. I don't think so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.796,
+      "end": 1153.746,
+      "label": "You're safe with me. We're not going anywhere with you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1153.746,
+      "end": 1155.956,
+      "label": "It's not an open invitation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1155.956,
+      "end": 1160.176,
+      "label": "Listen to your friend here and you'll be in far more danger, I guarantee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1160.176,
+      "end": 1164.486,
+      "label": "But I can help you. I want to help you. The talisman's dangerous?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1164.486,
+      "end": 1166.456,
+      "label": "More than you can imagine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1167.106,
+      "end": 1169.646,
+      "label": "No way. Luke!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1173.856,
+      "end": 1177.426,
+      "label": "Clyde! Clyde!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1178.126,
+      "end": 1180.466,
+      "label": "Clyde!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1181.826,
+      "end": 1183.936,
+      "label": "So it's an alien? Remember what I said.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1183.936,
+      "end": 1186.846,
+      "label": "Aliens have been coming here for thousands of years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1186.846,
+      "end": 1189.756,
+      "label": "And one's survived all this time? Yeah, perhaps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1189.756,
+      "end": 1192.706,
+      "label": "How can it turn people to stone just by looking horrible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1192.706,
+      "end": 1193.826,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1193.826,
+      "end": 1195.986,
+      "label": "I doubt that's quite how it works. Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.986,
+      "end": 1199.366,
+      "label": "Luke's been nabbed by a nun. What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1199.366,
+      "end": 1202.226,
+      "label": "I warned him not to talk to that freaky nun!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1202.226,
+      "end": 1205.736,
+      "label": "It just happened so fast. They pull up, and, bam! Clyde, calm down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1205.736,
+      "end": 1208.366,
+      "label": "She was after the talisman. Where's she gone? Any idea?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1208.366,
+      "end": 1212.116,
+      "label": "She was from some abbey. Well, she's a nun, Clyde! Which one? Think!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.116,
+      "end": 1214.786,
+      "label": "I'm trying to! I dunno, some old woman's name...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1214.786,
+      "end": 1217.736,
+      "label": "Like the lady writer... The old lady detective... Miss Marple?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1217.736,
+      "end": 1219.566,
+      "label": "Agatha Christie? St Agatha?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1219.566,
+      "end": 1222.616,
+      "label": "Agnes! St Agnes' Abbey! Get in the car!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1252.996,
+      "end": 1255.096,
+      "label": "Oh, hello, my name is Felicity Barnes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1255.096,
+      "end": 1258.386,
+      "label": "I'm doing a story for The Times on religion in the 21st century.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1258.386,
+      "end": 1262.746,
+      "label": "Is there anyone I can talk to? Oh, perhaps Sister Helena?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1292.746,
+      "end": 1294.616,
+      "label": "So much for fake ID.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1325.276,
+      "end": 1328.136,
+      "label": "Now what? Where do we go? I don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.136,
+      "end": 1330.296,
+      "label": "What do nuns do with kids they kidnap?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.026,
+      "end": 1334.986,
+      "label": "Let's start here. Hold on. What if it's in there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.986,
+      "end": 1336.666,
+      "label": "This Gorgon thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1338.216,
+      "end": 1340.846,
+      "label": "Just keep your eyes closed and hold my hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1357.486,
+      "end": 1361.046,
+      "label": "Luke! Are you all right? Yeah, I'm fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.046,
+      "end": 1364.656,
+      "label": "What do you think you're doing, getting into a stranger's car?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.656,
+      "end": 1368.176,
+      "label": "For an intelligent boy, sometimes I can't believe how stupid you are!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1368.176,
+      "end": 1372.346,
+      "label": "I didn't just get in... Luke was never in any danger, Miss Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1372.346,
+      "end": 1377.406,
+      "label": "Bringing him here was the fastest way of attracting your attention.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1377.406,
+      "end": 1381.436,
+      "label": "Although your other two young friends were a surprise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1381.436,
+      "end": 1384.486,
+      "label": "We found Mrs Gribbins... She's been turned to stone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1384.486,
+      "end": 1389.176,
+      "label": "Unfortunately Mrs Gribbins always was something of a useless old fossil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.176,
+      "end": 1392.456,
+      "label": "Are you really protecting a Gorgon here? A creature...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.456,
+      "end": 1395.646,
+      "label": "with writhing serpents for hair?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1395.646,
+      "end": 1401.266,
+      "label": "Those melodramatic Greeks. They never could resist embellishing a story,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1401.266,
+      "end": 1407.316,
+      "label": "but, yes, as you've seen, the myth isn't entirely without foundation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1410.126,
+      "end": 1412.796,
+      "label": "But it's an alien. Right? The Gorgons travelled",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1412.796,
+      "end": 1415.986,
+      "label": "to our world 3,000 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1415.986,
+      "end": 1418.656,
+      "label": "Once there was three. Now only one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.656,
+      "end": 1420.626,
+      "label": "A real live Gorgon?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1420.626,
+      "end": 1424.986,
+      "label": "Generations of our Sisters protected the Gorgons down the centuries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1424.986,
+      "end": 1428.736,
+      "label": "If she's survived 3,000 years, what happened to the other two?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.736,
+      "end": 1432.586,
+      "label": "One was killed during ancient days, when our sisterhood served Demeter,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1432.586,
+      "end": 1434.266,
+      "label": "when the key was stolen...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1434.266,
+      "end": 1436.946,
+      "label": "The key to whatever brought the Gorgons to Earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.946,
+      "end": 1440.366,
+      "label": "And the Sisters have been searching for it ever since.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1440.366,
+      "end": 1444.016,
+      "label": "Did you get close once, Sister Helena? Maybe fifty years ago?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.016,
+      "end": 1445.806,
+      "label": "When the second Gorgon died?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1445.806,
+      "end": 1449.976,
+      "label": "Professor Nelson-Stanley and his meddlesome wife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1449.976,
+      "end": 1453.626,
+      "label": "But you have the key now, Miss Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1453.626,
+      "end": 1456.396,
+      "label": "I'm sure you will be more reasonable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1456.396,
+      "end": 1460.236,
+      "label": "I wouldn't bet on it. Kidnapping, turning people to stone,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1460.236,
+      "end": 1463.426,
+      "label": "not the kind of things that make me feel reasonable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1463.426,
+      "end": 1467.366,
+      "label": "Sarah Jane, 3,000 years is a long time, even for a being",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1467.366,
+      "end": 1469.146,
+      "label": "with a Gorgon's lifespan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1469.146,
+      "end": 1474.166,
+      "label": "She is old. The talisman opens a portal to the Gorgon's world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1474.166,
+      "end": 1477.306,
+      "label": "She only wants to go home to die.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1477.306,
+      "end": 1479.456,
+      "label": "You can understand that, can't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1479.456,
+      "end": 1481.246,
+      "label": "Why should I believe you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1481.246,
+      "end": 1483.396,
+      "label": "Miss Smith,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1483.396,
+      "end": 1484.896,
+      "label": "you have no choice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1488.036,
+      "end": 1489.536,
+      "label": "All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1489.536,
+      "end": 1491.506,
+      "label": "We'll get it. The boys stay here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1491.506,
+      "end": 1495.446,
+      "label": "No! They'll be perfectly safe...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1495.446,
+      "end": 1498.776,
+      "label": "as long as you don't try to deceive us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1502.286,
+      "end": 1504.116,
+      "label": "We can't give them the talisman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1504.116,
+      "end": 1506.836,
+      "label": "At least we're on my territory now, not theirs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1506.836,
+      "end": 1509.366,
+      "label": "We are. But they've still got the boys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1509.936,
+      "end": 1511.576,
+      "label": "The girl stays with me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.746,
+      "end": 1518.606,
+      "label": "I'm sorry, analysis incomplete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1518.606,
+      "end": 1520.296,
+      "label": "Keep your voice down! Is this",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1520.296,
+      "end": 1523.476,
+      "label": "because I'm picking up a hostile alien intelligence?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1523.476,
+      "end": 1526.436,
+      "label": "Yes, and it's about to meet another one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.216,
+      "end": 1532.766,
+      "label": "Doesn't she speak English? The Gorgon doesn't need to speak.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1532.766,
+      "end": 1534.776,
+      "label": "You mean she's, like, telepathic?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1534.776,
+      "end": 1537.076,
+      "label": "Is that how she controls you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1537.076,
+      "end": 1541.196,
+      "label": "Looking after a Gorgon isn't exactly normal for a bunch of nuns, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1541.196,
+      "end": 1542.836,
+      "label": "I'd shut up if I were you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1542.836,
+      "end": 1546.546,
+      "label": "or the Abbess might show you her idea of solving a problem like Maria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1546.546,
+      "end": 1550.106,
+      "label": "Is this what you've spent 3,000 years looking for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1550.106,
+      "end": 1551.936,
+      "label": "The key to the portal!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1551.936,
+      "end": 1554.606,
+      "label": "BUZZING What do you think you're doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1554.606,
+      "end": 1557.416,
+      "label": "Either you let my son and his friend go, or I will destroy the talisman",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1557.416,
+      "end": 1559.526,
+      "label": "with sonic disruption.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1559.526,
+      "end": 1561.266,
+      "label": "I warned you, Miss Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1562.856,
+      "end": 1564.736,
+      "label": "Now look on the face of the Gorgon...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1564.736,
+      "end": 1568.296,
+      "label": "and feel your flesh turn to stone!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1572.186,
+      "end": 1574.246,
+      "label": "Don't look, Maria...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1574.246,
+      "end": 1576.686,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1576.686,
+      "end": 1578.276,
+      "label": "The door was open... Dad!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.746,
+      "end": 1588.406,
+      "label": "Dad!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.846,
+      "end": 1601.766,
+      "label": "We have the key! Rejoice, sisters, the Gorgon shall be free!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1601.766,
+      "end": 1603.266,
+      "label": "Ooh, mother Abbess.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1603.266,
+      "end": 1606.316,
+      "label": "She is weakening. We must open the portal as soon as possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1609.826,
+      "end": 1612.316,
+      "label": "They've killed all these people and put them on show.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.016,
+      "end": 1616.296,
+      "label": "The Gorgon turned my father into stone. Is there a way to save him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.296,
+      "end": 1618.366,
+      "label": "The Talisman. It is the key to the door",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1618.366,
+      "end": 1622.866,
+      "label": "between this world and theirs. It returned me to flesh and blood.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1624.366,
+      "end": 1627.686,
+      "label": "Have you got it? There's loads of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1627.686,
+      "end": 1629.286,
+      "label": "They're everywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1631.914,
+      "end": 1635.574,
+      "label": "And the Gorgons have chosen a new host to lead its domination of earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1635.574,
+      "end": 1637.114,
+      "label": "You, Miss Smith!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1642.184,
+      "end": 1645.274,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.274,
+      "end": 1647.524,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5493372264059476923"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5493372264059476923.vtt",
+    "converted_at": "2026-01-28T11:15:32.089253+00:00Z"
+  }
+}

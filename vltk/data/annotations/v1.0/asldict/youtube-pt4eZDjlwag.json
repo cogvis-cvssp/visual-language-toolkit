@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pt4eZDjlwag",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pt4eZDjlwag.mp4",
+  "glosses": [
+    "degrees"
+  ],
+  "metadata": {
+    "word": "degrees",
+    "entry_word": "degrees",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pt4eZDjlwag.mp4",
+    "word_page_link": "https://www.signasl.org/sign/degrees"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.103799+00:00Z"
+  }
+}

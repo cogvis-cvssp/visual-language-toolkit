@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391193210.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391193210.sd.mp4?s=3cd45d5735011b58c8db1b9fc10cef5f6e4ef93a&profile_id=164",
+  "glosses": [
+    "scarcely"
+  ],
+  "metadata": {
+    "word": "scarcely",
+    "entry_word": "barely",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391193210.sd.mp4?s=3cd45d5735011b58c8db1b9fc10cef5f6e4ef93a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/scarcely"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.330940+00:00Z"
+  }
+}

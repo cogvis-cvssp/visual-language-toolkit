@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3oSvyY2f4ZQ_28",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3oSvyY2f4ZQ-5-rgb_front.mp4",
+  "duration_sec": 211.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 196.32,
+      "end": 211.24,
+      "label": "Where they're going to use their telescope, will they travel with it, and whether or not you want to find objects on your own or if you'd like to have a computer hand controller to assist you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Where they're going to use their telescope, will they travel with it, and whether or not you want to find objects on your own or if you'd like to have a computer hand controller to assist you.",
+  "metadata": {
+    "video_id": "3oSvyY2f4ZQ",
+    "sentence_id": "3oSvyY2f4ZQ_28",
+    "video_name": "3oSvyY2f4ZQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.771857+00:00Z"
+  }
+}

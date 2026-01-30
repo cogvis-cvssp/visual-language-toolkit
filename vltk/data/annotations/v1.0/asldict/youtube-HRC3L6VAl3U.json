@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-HRC3L6VAl3U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/HRC3L6VAl3U.mp4",
+  "glosses": [
+    "skin"
+  ],
+  "metadata": {
+    "word": "skin",
+    "entry_word": "skin",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/HRC3L6VAl3U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/skin"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.940166+00:00Z"
+  }
+}

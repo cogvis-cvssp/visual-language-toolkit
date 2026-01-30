@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_EWaSDEvpAY_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_EWaSDEvpAY-5-rgb_front.mp4",
+  "duration_sec": 88.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.31,
+      "end": 88.09,
+      "label": "Keep your arms up.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Keep your arms up.",
+  "metadata": {
+    "video_id": "_EWaSDEvpAY",
+    "sentence_id": "_EWaSDEvpAY_18",
+    "video_name": "_EWaSDEvpAY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.359751+00:00Z"
+  }
+}

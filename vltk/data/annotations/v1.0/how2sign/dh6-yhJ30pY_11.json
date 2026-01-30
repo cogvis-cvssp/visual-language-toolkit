@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dh6-yhJ30pY_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dh6-yhJ30pY-8-rgb_front.mp4",
+  "duration_sec": 93.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 87.56,
+      "end": 93.85,
+      "label": "You're going to do that for a little bit longer than you would if you are using normal milk.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You're going to do that for a little bit longer than you would if you are using normal milk.",
+  "metadata": {
+    "video_id": "dh6-yhJ30pY",
+    "sentence_id": "dh6-yhJ30pY_11",
+    "video_name": "dh6-yhJ30pY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.269635+00:00Z"
+  }
+}

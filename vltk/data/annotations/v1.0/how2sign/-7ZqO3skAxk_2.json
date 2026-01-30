@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-7ZqO3skAxk_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-7ZqO3skAxk-8-rgb_front.mp4",
+  "duration_sec": 26.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.43,
+      "end": 26.86,
+      "label": "There's an old saying that I think is real important to remember when we're talking about criticism, whether it?s written or whether it?s spoken.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's an old saying that I think is real important to remember when we're talking about criticism, whether it?s written or whether it?s spoken.",
+  "metadata": {
+    "video_id": "-7ZqO3skAxk",
+    "sentence_id": "-7ZqO3skAxk_2",
+    "video_name": "-7ZqO3skAxk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.114433+00:00Z"
+  }
+}

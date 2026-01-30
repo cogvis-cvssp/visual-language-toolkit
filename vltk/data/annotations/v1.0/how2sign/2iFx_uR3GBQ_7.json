@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2iFx_uR3GBQ_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2iFx_uR3GBQ-1-rgb_front.mp4",
+  "duration_sec": 35.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.25,
+      "end": 35.07,
+      "label": "You normally want to get comfortable with the ball so what you can do is just take a few bounces on the ball with your hands, so bounce the ball down about two or three times, o.k.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You normally want to get comfortable with the ball so what you can do is just take a few bounces on the ball with your hands, so bounce the ball down about two or three times, o.k.",
+  "metadata": {
+    "video_id": "2iFx_uR3GBQ",
+    "sentence_id": "2iFx_uR3GBQ_7",
+    "video_name": "2iFx_uR3GBQ-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.449512+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392538822.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392538822.sd.mp4?s=f366cb87dabf3339a83aadaa7170fd2e1eea0a14&profile_id=164",
+  "glosses": [
+    "winkle"
+  ],
+  "metadata": {
+    "word": "winkle",
+    "entry_word": "Twinkle",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392538822.sd.mp4?s=f366cb87dabf3339a83aadaa7170fd2e1eea0a14&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/winkle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.188954+00:00Z"
+  }
+}

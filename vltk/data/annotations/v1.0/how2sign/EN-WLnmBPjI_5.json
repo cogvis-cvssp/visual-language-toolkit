@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EN-WLnmBPjI_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EN-WLnmBPjI-3-rgb_front.mp4",
+  "duration_sec": 34.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.64,
+      "end": 34.63,
+      "label": "Now as you continue with any business, you are going to learn a lot more about that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now as you continue with any business, you are going to learn a lot more about that.",
+  "metadata": {
+    "video_id": "EN-WLnmBPjI",
+    "sentence_id": "EN-WLnmBPjI_5",
+    "video_name": "EN-WLnmBPjI-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.011270+00:00Z"
+  }
+}

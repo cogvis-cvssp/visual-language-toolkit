@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "exoR8fu9q4M_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/exoR8fu9q4M-8-rgb_front.mp4",
+  "duration_sec": 60.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 49.25,
+      "end": 60.65,
+      "label": "So, in my hurdle, my right leg, which is my take off leg, is pushing in to the board getting ready to jump.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, in my hurdle, my right leg, which is my take off leg, is pushing in to the board getting ready to jump.",
+  "metadata": {
+    "video_id": "exoR8fu9q4M",
+    "sentence_id": "exoR8fu9q4M_11",
+    "video_name": "exoR8fu9q4M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.512849+00:00Z"
+  }
+}

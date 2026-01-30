@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-chQdo1i_rQQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/chQdo1i_rQQ.mp4",
+  "glosses": [
+    "thesis"
+  ],
+  "metadata": {
+    "word": "thesis",
+    "entry_word": "dissertation",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/chQdo1i_rQQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thesis"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.451641+00:00Z"
+  }
+}

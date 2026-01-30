@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JJzrbPsloOw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JJzrbPsloOw.mp4",
+  "glosses": [
+    "spicy"
+  ],
+  "metadata": {
+    "word": "spicy",
+    "entry_word": "risque",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JJzrbPsloOw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spicy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.342758+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "08UdcMPnTyU_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/08UdcMPnTyU-5-rgb_front.mp4",
+  "duration_sec": 73.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 66.53,
+      "end": 73.38,
+      "label": "Make sure that your hand is above the knee joint on the supporting leg.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make sure that your hand is above the knee joint on the supporting leg.",
+  "metadata": {
+    "video_id": "08UdcMPnTyU",
+    "sentence_id": "08UdcMPnTyU_5",
+    "video_name": "08UdcMPnTyU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.734164+00:00Z"
+  }
+}

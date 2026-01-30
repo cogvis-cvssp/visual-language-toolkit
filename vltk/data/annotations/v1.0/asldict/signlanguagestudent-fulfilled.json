@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-fulfilled",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fulfilled.mp4",
+  "glosses": [
+    "fulfilled"
+  ],
+  "metadata": {
+    "word": "fulfilled",
+    "entry_word": "fulfilled",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/fulfilled.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fulfilled"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.646211+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2zPzFyZkZF0_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2zPzFyZkZF0-5-rgb_front.mp4",
+  "duration_sec": 55.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.9,
+      "end": 55.64,
+      "label": "If you happen to see any fuzz left over, just pull it off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you happen to see any fuzz left over, just pull it off.",
+  "metadata": {
+    "video_id": "2zPzFyZkZF0",
+    "sentence_id": "2zPzFyZkZF0_8",
+    "video_name": "2zPzFyZkZF0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.523542+00:00Z"
+  }
+}

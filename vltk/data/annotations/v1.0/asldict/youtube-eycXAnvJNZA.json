@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-eycXAnvJNZA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eycXAnvJNZA.mp4",
+  "glosses": [
+    "spit up"
+  ],
+  "metadata": {
+    "word": "spit up",
+    "entry_word": "cough up,spill",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/eycXAnvJNZA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spit-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.372181+00:00Z"
+  }
+}

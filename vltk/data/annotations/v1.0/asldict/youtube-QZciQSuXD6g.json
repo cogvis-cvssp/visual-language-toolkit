@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QZciQSuXD6g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QZciQSuXD6g.mp4",
+  "glosses": [
+    "lineation"
+  ],
+  "metadata": {
+    "word": "lineation",
+    "entry_word": "lineation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QZciQSuXD6g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lineation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.755303+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392438540.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392438540.sd.mp4?s=d1f7e93470a5ab4610c6827862a74bd0ea5f67ee&profile_id=164",
+  "glosses": [
+    "respond"
+  ],
+  "metadata": {
+    "word": "respond",
+    "entry_word": "Reply",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392438540.sd.mp4?s=d1f7e93470a5ab4610c6827862a74bd0ea5f67ee&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/respond"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.886811+00:00Z"
+  }
+}

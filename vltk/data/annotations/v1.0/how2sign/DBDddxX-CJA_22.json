@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DBDddxX-CJA_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DBDddxX-CJA-8-rgb_front.mp4",
+  "duration_sec": 205.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 200.89,
+      "end": 205.25,
+      "label": "Again, conservative but not too conservative.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Again, conservative but not too conservative.",
+  "metadata": {
+    "video_id": "DBDddxX-CJA",
+    "sentence_id": "DBDddxX-CJA_22",
+    "video_name": "DBDddxX-CJA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.671952+00:00Z"
+  }
+}

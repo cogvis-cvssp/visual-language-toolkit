@@ -4,20 +4,19 @@ Segment visualization utilities.
 
 from __future__ import annotations
 
-from typing import Optional, List, Dict, Union
 import numpy as np
 
-from vltk.data.core import SegmentList, Segment
+from vltk.data.core import SegmentList
 
 
 def plot_segments(
     segments: SegmentList,
     ax=None,
     figsize=(14, 4),
-    colors: Optional[Dict[str, str]] = None,
+    colors: dict[str, str] | None = None,
     show_labels: bool = True,
     label_rotation: int = 45,
-    title: Optional[str] = None,
+    title: str | None = None,
     tier_height: float = 0.8,
 ):
     """
@@ -37,8 +36,8 @@ def plot_segments(
         Matplotlib axes
     """
     try:
-        import matplotlib.pyplot as plt
         import matplotlib.patches as patches
+        import matplotlib.pyplot as plt
     except ImportError:
         raise ImportError("matplotlib required: pip install vltk[vis]")
 
@@ -57,14 +56,14 @@ def plot_segments(
     # Plot each segment
     for seg in segments:
         y = tier_y[seg.tier]
-        color = colors.get(seg.tier, colors.get(seg.label, 'steelblue'))
+        color = colors.get(seg.tier, colors.get(seg.label, "steelblue"))
 
         rect = patches.Rectangle(
-            (seg.start, y - tier_height/2),
+            (seg.start, y - tier_height / 2),
             seg.duration,
             tier_height,
             linewidth=1,
-            edgecolor='black',
+            edgecolor="black",
             facecolor=color,
             alpha=0.7,
         )
@@ -73,9 +72,11 @@ def plot_segments(
         # Add label
         if show_labels and seg.label:
             ax.text(
-                seg.midpoint, y,
+                seg.midpoint,
+                y,
                 seg.label,
-                ha='center', va='center',
+                ha="center",
+                va="center",
                 fontsize=8,
                 rotation=label_rotation,
             )
@@ -98,7 +99,7 @@ def plot_segment_comparison(
     prediction: SegmentList,
     ax=None,
     figsize=(14, 6),
-    title: Optional[str] = None,
+    title: str | None = None,
 ):
     """
     Compare reference and predicted segments.
@@ -114,8 +115,8 @@ def plot_segment_comparison(
         Matplotlib axes
     """
     try:
-        import matplotlib.pyplot as plt
         import matplotlib.patches as patches
+        import matplotlib.pyplot as plt
     except ImportError:
         raise ImportError("matplotlib required: pip install vltk[vis]")
 
@@ -125,26 +126,34 @@ def plot_segment_comparison(
     # Plot reference (top row)
     for seg in reference:
         rect = patches.Rectangle(
-            (seg.start, 1.5), seg.duration, 0.8,
-            linewidth=1, edgecolor='black',
-            facecolor='green', alpha=0.6,
-            label='Reference' if seg == reference[0] else None
+            (seg.start, 1.5),
+            seg.duration,
+            0.8,
+            linewidth=1,
+            edgecolor="black",
+            facecolor="green",
+            alpha=0.6,
+            label="Reference" if seg == reference[0] else None,
         )
         ax.add_patch(rect)
         if seg.label:
-            ax.text(seg.midpoint, 1.9, seg.label, ha='center', fontsize=7, rotation=45)
+            ax.text(seg.midpoint, 1.9, seg.label, ha="center", fontsize=7, rotation=45)
 
     # Plot prediction (bottom row)
     for seg in prediction:
         rect = patches.Rectangle(
-            (seg.start, 0.5), seg.duration, 0.8,
-            linewidth=1, edgecolor='black',
-            facecolor='blue', alpha=0.6,
-            label='Prediction' if seg == prediction[0] else None
+            (seg.start, 0.5),
+            seg.duration,
+            0.8,
+            linewidth=1,
+            edgecolor="black",
+            facecolor="blue",
+            alpha=0.6,
+            label="Prediction" if seg == prediction[0] else None,
         )
         ax.add_patch(rect)
         if seg.label:
-            ax.text(seg.midpoint, 0.9, seg.label, ha='center', fontsize=7, rotation=45)
+            ax.text(seg.midpoint, 0.9, seg.label, ha="center", fontsize=7, rotation=45)
 
     # Mark overlaps
     for ref in reference:
@@ -153,8 +162,12 @@ def plot_segment_comparison(
                 inter = ref.intersection(pred)
                 if inter:
                     rect = patches.Rectangle(
-                        (inter.start, 1.0), inter.duration, 0.3,
-                        linewidth=0, facecolor='yellow', alpha=0.8
+                        (inter.start, 1.0),
+                        inter.duration,
+                        0.3,
+                        linewidth=0,
+                        facecolor="yellow",
+                        alpha=0.8,
                     )
                     ax.add_patch(rect)
 
@@ -167,10 +180,10 @@ def plot_segment_comparison(
 
     ax.set_ylim(0, 2.5)
     ax.set_yticks([0.9, 1.9])
-    ax.set_yticklabels(['Prediction', 'Reference'])
+    ax.set_yticklabels(["Prediction", "Reference"])
     ax.set_xlabel("Time (seconds)")
 
-    ax.legend(loc='upper right')
+    ax.legend(loc="upper right")
 
     if title:
         ax.set_title(title)
@@ -179,10 +192,10 @@ def plot_segment_comparison(
 
 
 def plot_segment_timeline(
-    segments_dict: Dict[str, SegmentList],
+    segments_dict: dict[str, SegmentList],
     ax=None,
     figsize=(14, 6),
-    title: Optional[str] = None,
+    title: str | None = None,
 ):
     """
     Plot multiple segment lists as a stacked timeline.
@@ -197,8 +210,8 @@ def plot_segment_timeline(
         Matplotlib axes
     """
     try:
-        import matplotlib.pyplot as plt
         import matplotlib.patches as patches
+        import matplotlib.pyplot as plt
     except ImportError:
         raise ImportError("matplotlib required: pip install vltk[vis]")
 
@@ -211,9 +224,13 @@ def plot_segment_timeline(
     for i, (name, segments) in enumerate(segments_dict.items()):
         for seg in segments:
             rect = patches.Rectangle(
-                (seg.start, i + 0.1), seg.duration, 0.8,
-                linewidth=1, edgecolor='black',
-                facecolor=colors[i], alpha=0.7,
+                (seg.start, i + 0.1),
+                seg.duration,
+                0.8,
+                linewidth=1,
+                edgecolor="black",
+                facecolor=colors[i],
+                alpha=0.7,
             )
             ax.add_patch(rect)
 
@@ -242,7 +259,7 @@ def plot_segment_timeline(
 plot_timeline = plot_segments
 
 
-def get_tier_colors(tiers: List[str], colormap: str = "Set3") -> List[str]:
+def get_tier_colors(tiers: list[str], colormap: str = "Set3") -> list[str]:
     """
     Get distinct colors for a list of tiers.
 
@@ -258,8 +275,18 @@ def get_tier_colors(tiers: List[str], colormap: str = "Set3") -> List[str]:
         import matplotlib.colors as mcolors
     except ImportError:
         # Return basic colors without matplotlib
-        basic_colors = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
-                       "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf"]
+        basic_colors = [
+            "#1f77b4",
+            "#ff7f0e",
+            "#2ca02c",
+            "#d62728",
+            "#9467bd",
+            "#8c564b",
+            "#e377c2",
+            "#7f7f7f",
+            "#bcbd22",
+            "#17becf",
+        ]
         return [basic_colors[i % len(basic_colors)] for i in range(len(tiers))]
 
     cmap = colormaps[colormap]

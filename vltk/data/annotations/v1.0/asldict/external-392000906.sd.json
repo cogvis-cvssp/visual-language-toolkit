@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392000906.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392000906.sd.mp4?s=892d307078e3519874cedc26c88f7551ae148f60&profile_id=164",
+  "glosses": [
+    "try"
+  ],
+  "metadata": {
+    "word": "try",
+    "entry_word": "Effort",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392000906.sd.mp4?s=892d307078e3519874cedc26c88f7551ae148f60&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/try"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.016875+00:00Z"
+  }
+}

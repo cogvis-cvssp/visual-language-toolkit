@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0KSak51yxUA_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0KSak51yxUA-5-rgb_front.mp4",
+  "duration_sec": 49.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.35,
+      "end": 49.61,
+      "label": "So this way, when you have film developer like I showed you on the last episode it says \"film\"\".\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "So this way, when you have film developer like I showed you on the last episode it says \"film\"\".\"",
+  "metadata": {
+    "video_id": "0KSak51yxUA",
+    "sentence_id": "0KSak51yxUA_6",
+    "video_name": "0KSak51yxUA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.983965+00:00Z"
+  }
+}

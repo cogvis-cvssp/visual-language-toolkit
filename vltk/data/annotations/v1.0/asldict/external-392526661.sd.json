@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392526661.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392526661.sd.mp4?s=7de5edc24b796e3a7301445f89e035f74da2612b&profile_id=164",
+  "glosses": [
+    "tough"
+  ],
+  "metadata": {
+    "word": "tough",
+    "entry_word": "tough",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392526661.sd.mp4?s=7de5edc24b796e3a7301445f89e035f74da2612b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tough"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.791693+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5nk3hS9UHl0_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5nk3hS9UHl0-8-rgb_front.mp4",
+  "duration_sec": 19.77,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.86,
+      "end": 19.77,
+      "label": "Use a heating pad, a brooder, anything that you can to get warmth to that bird.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Use a heating pad, a brooder, anything that you can to get warmth to that bird.",
+  "metadata": {
+    "video_id": "5nk3hS9UHl0",
+    "sentence_id": "5nk3hS9UHl0_3",
+    "video_name": "5nk3hS9UHl0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.164511+00:00Z"
+  }
+}

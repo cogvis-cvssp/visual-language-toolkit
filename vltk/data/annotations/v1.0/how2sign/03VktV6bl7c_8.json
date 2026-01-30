@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "03VktV6bl7c_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/03VktV6bl7c-8-rgb_front.mp4",
+  "duration_sec": 51.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.01,
+      "end": 51.28,
+      "label": "Because your audience might not be able to concentrate because they're so hungry that they want to go get some delicious food.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Because your audience might not be able to concentrate because they're so hungry that they want to go get some delicious food.",
+  "metadata": {
+    "video_id": "03VktV6bl7c",
+    "sentence_id": "03VktV6bl7c_8",
+    "video_name": "03VktV6bl7c-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.606503+00:00Z"
+  }
+}

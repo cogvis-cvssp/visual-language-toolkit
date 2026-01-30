@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1bA7XtuyoYY_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1bA7XtuyoYY-8-rgb_front.mp4",
+  "duration_sec": 13.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.77,
+      "end": 13.12,
+      "label": "And what we're going to do is utilize a bath towel, or a hand towel, so that you can keep your posture nice and upright.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And what we're going to do is utilize a bath towel, or a hand towel, so that you can keep your posture nice and upright.",
+  "metadata": {
+    "video_id": "1bA7XtuyoYY",
+    "sentence_id": "1bA7XtuyoYY_1",
+    "video_name": "1bA7XtuyoYY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.446390+00:00Z"
+  }
+}

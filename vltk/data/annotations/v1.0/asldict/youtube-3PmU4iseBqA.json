@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3PmU4iseBqA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3PmU4iseBqA.mp4",
+  "glosses": [
+    "nondramatic"
+  ],
+  "metadata": {
+    "word": "nondramatic",
+    "entry_word": "nondramatic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3PmU4iseBqA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nondramatic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.364379+00:00Z"
+  }
+}

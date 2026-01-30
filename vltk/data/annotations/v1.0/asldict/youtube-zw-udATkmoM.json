@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zw-udATkmoM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zw-udATkmoM.mp4",
+  "glosses": [
+    "archeologist"
+  ],
+  "metadata": {
+    "word": "archeologist",
+    "entry_word": "archaeologist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zw-udATkmoM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/archeologist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.014326+00:00Z"
+  }
+}

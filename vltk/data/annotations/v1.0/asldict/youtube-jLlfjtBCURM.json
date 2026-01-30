@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jLlfjtBCURM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jLlfjtBCURM.mp4",
+  "glosses": [
+    "cerebellum"
+  ],
+  "metadata": {
+    "word": "cerebellum",
+    "entry_word": "cerebellum",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jLlfjtBCURM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cerebellum"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.278673+00:00Z"
+  }
+}

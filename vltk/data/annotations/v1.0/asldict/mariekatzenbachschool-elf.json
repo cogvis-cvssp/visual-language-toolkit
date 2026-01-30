@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-elf",
+  "dataset": "asldict",
+  "video_relative_path": "videos/elf.mp4",
+  "glosses": [
+    "pixy"
+  ],
+  "metadata": {
+    "word": "pixy",
+    "entry_word": "elf",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/elf.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pixy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.457077+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392144234.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392144234.sd.mp4?s=8be048d0b3d4de9265c05ea0cdf2701ce78fce2a&profile_id=164",
+  "glosses": [
+    "glory"
+  ],
+  "metadata": {
+    "word": "glory",
+    "entry_word": "Glory",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392144234.sd.mp4?s=8be048d0b3d4de9265c05ea0cdf2701ce78fce2a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/glory"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.112170+00:00Z"
+  }
+}

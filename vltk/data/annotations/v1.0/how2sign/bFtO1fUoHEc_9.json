@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bFtO1fUoHEc_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bFtO1fUoHEc-5-rgb_front.mp4",
+  "duration_sec": 76.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.91,
+      "end": 76.23,
+      "label": "Which is very important in such a competitive job market that we live with today.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Which is very important in such a competitive job market that we live with today.",
+  "metadata": {
+    "video_id": "bFtO1fUoHEc",
+    "sentence_id": "bFtO1fUoHEc_9",
+    "video_name": "bFtO1fUoHEc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.690291+00:00Z"
+  }
+}

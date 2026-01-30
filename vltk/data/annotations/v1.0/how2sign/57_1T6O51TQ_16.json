@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "57_1T6O51TQ_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/57_1T6O51TQ-8-rgb_front.mp4",
+  "duration_sec": 93.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.8,
+      "end": 93.31,
+      "label": "And, the reason is because when the blood sugar is high in the bloodstream it effects the nervous system and makes you feel kind of like you've taken a tranquilizer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, the reason is because when the blood sugar is high in the bloodstream it effects the nervous system and makes you feel kind of like you've taken a tranquilizer.",
+  "metadata": {
+    "video_id": "57_1T6O51TQ",
+    "sentence_id": "57_1T6O51TQ_16",
+    "video_name": "57_1T6O51TQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.028112+00:00Z"
+  }
+}

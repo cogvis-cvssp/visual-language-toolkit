@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1PwvyT44-uE_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1PwvyT44-uE-8-rgb_front.mp4",
+  "duration_sec": 55.77,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.72,
+      "end": 55.77,
+      "label": "This is a sound absorbing panel, 2 inches is the minimum thickness that we use in our company.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is a sound absorbing panel, 2 inches is the minimum thickness that we use in our company.",
+  "metadata": {
+    "video_id": "1PwvyT44-uE",
+    "sentence_id": "1PwvyT44-uE_6",
+    "video_name": "1PwvyT44-uE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.024062+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mN7gG892WI_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mN7gG892WI-8-rgb_front.mp4",
+  "duration_sec": 2.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.22,
+      "end": 2.76,
+      "label": "Hi, I'm Jennifer Cail.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, I'm Jennifer Cail.",
+  "metadata": {
+    "video_id": "1mN7gG892WI",
+    "sentence_id": "1mN7gG892WI_0",
+    "video_name": "1mN7gG892WI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.814440+00:00Z"
+  }
+}

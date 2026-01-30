@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-sister-in-law",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sister-in-law.mp4",
+  "glosses": [
+    "sister in law"
+  ],
+  "metadata": {
+    "word": "sister in law",
+    "entry_word": "sister-in-law",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/sister-in-law.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sister-in-law"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.903724+00:00Z"
+  }
+}

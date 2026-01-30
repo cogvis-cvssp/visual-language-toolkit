@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-h0a2jRrUh4Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/h0a2jRrUh4Q.mp4",
+  "glosses": [
+    "communicative"
+  ],
+  "metadata": {
+    "word": "communicative",
+    "entry_word": "communicative",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/h0a2jRrUh4Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/communicative"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.961202+00:00Z"
+  }
+}

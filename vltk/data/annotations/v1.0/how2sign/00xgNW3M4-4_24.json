@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "00xgNW3M4-4_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/00xgNW3M4-4-3-rgb_front.mp4",
+  "duration_sec": 142.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 136.23,
+      "end": 142.47,
+      "label": "Don't just pour water on it, the key is to mist the starter, mist the seeds and they'll start growing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Don't just pour water on it, the key is to mist the starter, mist the seeds and they'll start growing.",
+  "metadata": {
+    "video_id": "00xgNW3M4-4",
+    "sentence_id": "00xgNW3M4-4_24",
+    "video_name": "00xgNW3M4-4-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.532087+00:00Z"
+  }
+}

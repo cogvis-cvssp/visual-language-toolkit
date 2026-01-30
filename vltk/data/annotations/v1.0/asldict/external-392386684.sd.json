@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392386684.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392386684.sd.mp4?s=58452d81b625c805d38be5e9e144804e8f2e56be&profile_id=164",
+  "glosses": [
+    "pattern"
+  ],
+  "metadata": {
+    "word": "pattern",
+    "entry_word": "Pattern",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392386684.sd.mp4?s=58452d81b625c805d38be5e9e144804e8f2e56be&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pattern"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.107051+00:00Z"
+  }
+}

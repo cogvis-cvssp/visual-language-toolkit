@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uObHr9REhMg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uObHr9REhMg.mp4",
+  "glosses": [
+    "every four weeks"
+  ],
+  "metadata": {
+    "word": "every four weeks",
+    "entry_word": "every four weeks",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uObHr9REhMg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/every-four-weeks"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.547564+00:00Z"
+  }
+}

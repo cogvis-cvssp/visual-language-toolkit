@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3LhPYQ2oVrc_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3LhPYQ2oVrc-3-rgb_front.mp4",
+  "duration_sec": 48.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.2,
+      "end": 48.25,
+      "label": "Start at your midpoint, there is no bridge here because they're one piece of material, plastic.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Start at your midpoint, there is no bridge here because they're one piece of material, plastic.",
+  "metadata": {
+    "video_id": "3LhPYQ2oVrc",
+    "sentence_id": "3LhPYQ2oVrc_4",
+    "video_name": "3LhPYQ2oVrc-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.630155+00:00Z"
+  }
+}

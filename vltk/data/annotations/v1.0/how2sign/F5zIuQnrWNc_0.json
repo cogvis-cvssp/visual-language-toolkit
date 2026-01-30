@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F5zIuQnrWNc_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F5zIuQnrWNc-5-rgb_front.mp4",
+  "duration_sec": 2.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.52,
+      "end": 2.82,
+      "label": "DIXON GILLETTE: In three, two, one.",
+      "tier": "translation"
+    }
+  ],
+  "text": "DIXON GILLETTE: In three, two, one.",
+  "metadata": {
+    "video_id": "F5zIuQnrWNc",
+    "sentence_id": "F5zIuQnrWNc_0",
+    "video_name": "F5zIuQnrWNc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.199753+00:00Z"
+  }
+}

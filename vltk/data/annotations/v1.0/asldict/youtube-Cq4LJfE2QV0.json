@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Cq4LJfE2QV0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Cq4LJfE2QV0.mp4",
+  "glosses": [
+    "card list of sport events to happen at an arena"
+  ],
+  "metadata": {
+    "word": "card list of sport events to happen at an arena",
+    "entry_word": "card-list of sport events to happen at an arena",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Cq4LJfE2QV0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/card-list-of-sport-events-to-happen-at-an-arena"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.072311+00:00Z"
+  }
+}

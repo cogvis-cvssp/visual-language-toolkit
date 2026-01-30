@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-90rXXmmWA2w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/90rXXmmWA2w.mp4",
+  "glosses": [
+    "burr"
+  ],
+  "metadata": {
+    "word": "burr",
+    "entry_word": "bur",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/90rXXmmWA2w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/burr"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.775453+00:00Z"
+  }
+}

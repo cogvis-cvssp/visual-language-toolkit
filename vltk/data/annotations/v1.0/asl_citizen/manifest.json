@@ -1,0 +1,23 @@
+{
+  "dataset": "asl_citizen",
+  "version": "1.0.0",
+  "created_at": "2026-01-28T12:01:09.537257+00:00Z",
+  "samples": [
+    {
+      "sample_id": "_",
+      "split": "val"
+    }
+  ],
+  "source_format": "asl_citizen_csv",
+  "statistics": {
+    "total_samples": 1,
+    "total_segments": 0,
+    "unique_glosses": 0,
+    "unique_signers": 0,
+    "total_duration_sec": 0.0,
+    "tiers": [],
+    "samples_by_split": {
+      "val": 1
+    }
+  }
+}

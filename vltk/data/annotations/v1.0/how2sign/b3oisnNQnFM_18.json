@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "b3oisnNQnFM_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/b3oisnNQnFM-8-rgb_front.mp4",
+  "duration_sec": 129.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 118.96,
+      "end": 129.51,
+      "label": "This is a really quick easy way for a thief to get in and actually a thief loves to see these because he walks up, throws a rock through this window and reaches in and unlocks the door and away you go.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is a really quick easy way for a thief to get in and actually a thief loves to see these because he walks up, throws a rock through this window and reaches in and unlocks the door and away you go.",
+  "metadata": {
+    "video_id": "b3oisnNQnFM",
+    "sentence_id": "b3oisnNQnFM_18",
+    "video_name": "b3oisnNQnFM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.647608+00:00Z"
+  }
+}

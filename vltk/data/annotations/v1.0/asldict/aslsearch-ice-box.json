@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-ice-box",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ice-box.mp4",
+  "glosses": [
+    "refrigerator"
+  ],
+  "metadata": {
+    "word": "refrigerator",
+    "entry_word": "ice box",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/ice-box.mp4",
+    "word_page_link": "https://www.signasl.org/sign/refrigerator"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.625191+00:00Z"
+  }
+}

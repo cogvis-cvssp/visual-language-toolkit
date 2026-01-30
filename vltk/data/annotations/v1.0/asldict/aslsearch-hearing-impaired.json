@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-hearing-impaired",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hearing-impaired.mp4",
+  "glosses": [
+    "hearing impaired"
+  ],
+  "metadata": {
+    "word": "hearing impaired",
+    "entry_word": "hearing impaired",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/hearing-impaired.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hearing-impaired"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.849909+00:00Z"
+  }
+}

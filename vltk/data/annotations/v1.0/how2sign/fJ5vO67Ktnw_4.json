@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fJ5vO67Ktnw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fJ5vO67Ktnw-3-rgb_front.mp4",
+  "duration_sec": 42.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.19,
+      "end": 42.25,
+      "label": "The secret to a good putt; at least getting the right speed and the right line is to keep your club head from moving all over the place.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The secret to a good putt; at least getting the right speed and the right line is to keep your club head from moving all over the place.",
+  "metadata": {
+    "video_id": "fJ5vO67Ktnw",
+    "sentence_id": "fJ5vO67Ktnw_4",
+    "video_name": "fJ5vO67Ktnw-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.618094+00:00Z"
+  }
+}

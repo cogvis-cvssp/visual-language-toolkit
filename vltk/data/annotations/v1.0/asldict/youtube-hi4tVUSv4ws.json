@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hi4tVUSv4ws",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hi4tVUSv4ws.mp4",
+  "glosses": [
+    "surpass"
+  ],
+  "metadata": {
+    "word": "surpass",
+    "entry_word": "excel",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hi4tVUSv4ws.mp4",
+    "word_page_link": "https://www.signasl.org/sign/surpass"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.044418+00:00Z"
+  }
+}

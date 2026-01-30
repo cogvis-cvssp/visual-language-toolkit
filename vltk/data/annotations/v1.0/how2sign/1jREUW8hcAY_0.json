@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1jREUW8hcAY_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1jREUW8hcAY-8-rgb_front.mp4",
+  "duration_sec": 6.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.49,
+      "end": 6.53,
+      "label": "Hi I'm Kelli and I am an Aesthetician and makeup artist At Ulta Salon and Cosmetics and I'm going to give you some tips to clear skin.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi I'm Kelli and I am an Aesthetician and makeup artist At Ulta Salon and Cosmetics and I'm going to give you some tips to clear skin.",
+  "metadata": {
+    "video_id": "1jREUW8hcAY",
+    "sentence_id": "1jREUW8hcAY_0",
+    "video_name": "1jREUW8hcAY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.728040+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-donate2",
+  "dataset": "asldict",
+  "video_relative_path": "videos/donate2.mp4",
+  "glosses": [
+    "donate"
+  ],
+  "metadata": {
+    "word": "donate",
+    "entry_word": "donate",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/donate2.mp4",
+    "word_page_link": "https://www.signasl.org/sign/donate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.709198+00:00Z"
+  }
+}

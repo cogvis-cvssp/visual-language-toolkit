@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392376076.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392376076.sd.mp4?s=52e5d62f47f49c10a8c17b9f614ddf9c44c1b75a&profile_id=164",
+  "glosses": [
+    "wind"
+  ],
+  "metadata": {
+    "word": "wind",
+    "entry_word": "meander",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392376076.sd.mp4?s=52e5d62f47f49c10a8c17b9f614ddf9c44c1b75a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wind"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.171708+00:00Z"
+  }
+}

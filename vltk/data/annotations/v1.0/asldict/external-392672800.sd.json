@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392672800.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392672800.sd.mp4?s=c1d83eaeb01aeb6ee799918493a8c386b7bcd1aa&profile_id=164",
+  "glosses": [
+    "engine trouble"
+  ],
+  "metadata": {
+    "word": "engine trouble",
+    "entry_word": "Engine Trouble",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392672800.sd.mp4?s=c1d83eaeb01aeb6ee799918493a8c386b7bcd1aa&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/engine-trouble"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.352268+00:00Z"
+  }
+}

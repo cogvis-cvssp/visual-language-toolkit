@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3yjFlBByBX4_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3yjFlBByBX4-1-rgb_front.mp4",
+  "duration_sec": 114.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 104.09,
+      "end": 114.94,
+      "label": "And so what you'll do then is pull the diffuser out of your tea and discard the water, or the tea that's steeping in your cup.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And so what you'll do then is pull the diffuser out of your tea and discard the water, or the tea that's steeping in your cup.",
+  "metadata": {
+    "video_id": "3yjFlBByBX4",
+    "sentence_id": "3yjFlBByBX4_12",
+    "video_name": "3yjFlBByBX4-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.817068+00:00Z"
+  }
+}

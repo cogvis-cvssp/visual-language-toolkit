@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391151220.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391151220.sd.mp4?s=0edda4cdbb48cf9407731d38512fd8eede20424c&profile_id=164",
+  "glosses": [
+    "adore"
+  ],
+  "metadata": {
+    "word": "adore",
+    "entry_word": "Adore",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391151220.sd.mp4?s=0edda4cdbb48cf9407731d38512fd8eede20424c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/adore"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.342685+00:00Z"
+  }
+}

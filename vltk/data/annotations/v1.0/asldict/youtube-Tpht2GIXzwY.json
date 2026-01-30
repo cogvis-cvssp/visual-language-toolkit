@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Tpht2GIXzwY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Tpht2GIXzwY.mp4",
+  "glosses": [
+    "clustering"
+  ],
+  "metadata": {
+    "word": "clustering",
+    "entry_word": "bunch",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Tpht2GIXzwY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/clustering"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.755278+00:00Z"
+  }
+}

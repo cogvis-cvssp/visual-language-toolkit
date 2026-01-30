@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-cv1gZaGtNk_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-cv1gZaGtNk-5-rgb_front.mp4",
+  "duration_sec": 66.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.19,
+      "end": 66.52,
+      "label": "And these guys simply, you just drop them in to whatever liquid you're trying to get the temperature of.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And these guys simply, you just drop them in to whatever liquid you're trying to get the temperature of.",
+  "metadata": {
+    "video_id": "-cv1gZaGtNk",
+    "sentence_id": "-cv1gZaGtNk_9",
+    "video_name": "-cv1gZaGtNk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.365211+00:00Z"
+  }
+}

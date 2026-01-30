@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-18PQ2iE8_N8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/18PQ2iE8_N8.mp4",
+  "glosses": [
+    "uncollectible"
+  ],
+  "metadata": {
+    "word": "uncollectible",
+    "entry_word": "uncollectible",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/18PQ2iE8_N8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/uncollectible"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.246318+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BM_Z20gA5Ko_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BM_Z20gA5Ko-8-rgb_front.mp4",
+  "duration_sec": 111.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 107.84,
+      "end": 111.45,
+      "label": "That in turn begins the beginning of your opponent's upkeep phase.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That in turn begins the beginning of your opponent's upkeep phase.",
+  "metadata": {
+    "video_id": "BM_Z20gA5Ko",
+    "sentence_id": "BM_Z20gA5Ko_16",
+    "video_name": "BM_Z20gA5Ko-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.254247+00:00Z"
+  }
+}

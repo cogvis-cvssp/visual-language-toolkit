@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mQoLJmXtoVE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mQoLJmXtoVE.mp4",
+  "glosses": [
+    "natural scientist"
+  ],
+  "metadata": {
+    "word": "natural scientist",
+    "entry_word": "naturalist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mQoLJmXtoVE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/natural-scientist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.116622+00:00Z"
+  }
+}

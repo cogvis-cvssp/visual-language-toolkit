@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bPC1As0rH1I_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bPC1As0rH1I-8-rgb_front.mp4",
+  "duration_sec": 55.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.56,
+      "end": 55.9,
+      "label": "Take your old brake pad either way it doesn't matter that way or that way.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Take your old brake pad either way it doesn't matter that way or that way.",
+  "metadata": {
+    "video_id": "bPC1As0rH1I",
+    "sentence_id": "bPC1As0rH1I_10",
+    "video_name": "bPC1As0rH1I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.727668+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-BABPsEWA54_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-BABPsEWA54-3-rgb_front.mp4",
+  "duration_sec": 60.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.63,
+      "end": 60.49,
+      "label": "So, now I'm looking at the back of the shirt, making it smooth.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, now I'm looking at the back of the shirt, making it smooth.",
+  "metadata": {
+    "video_id": "-BABPsEWA54",
+    "sentence_id": "-BABPsEWA54_11",
+    "video_name": "-BABPsEWA54-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.207050+00:00Z"
+  }
+}

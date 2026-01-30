@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-7ZqO3skAxk_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-7ZqO3skAxk-8-rgb_front.mp4",
+  "duration_sec": 59.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.62,
+      "end": 59.94,
+      "label": "But try to stop, think about it so that the words that you say are not hurtful and more critical and negative and don't exacerbate the whole situation.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But try to stop, think about it so that the words that you say are not hurtful and more critical and negative and don't exacerbate the whole situation.",
+  "metadata": {
+    "video_id": "-7ZqO3skAxk",
+    "sentence_id": "-7ZqO3skAxk_7",
+    "video_name": "-7ZqO3skAxk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.115514+00:00Z"
+  }
+}

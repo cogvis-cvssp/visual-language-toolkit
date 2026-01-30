@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391211386.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391211386.sd.mp4?s=ede24b529c034aec6726a9beab01408aba698290&profile_id=164",
+  "glosses": [
+    "pair"
+  ],
+  "metadata": {
+    "word": "pair",
+    "entry_word": "Brace",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391211386.sd.mp4?s=ede24b529c034aec6726a9beab01408aba698290&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pair"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.942766+00:00Z"
+  }
+}

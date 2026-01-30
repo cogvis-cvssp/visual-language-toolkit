@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0DU7wWLK-QU_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0DU7wWLK-QU-8-rgb_front.mp4",
+  "duration_sec": 17.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.93,
+      "end": 17.61,
+      "label": "You place it on the injured area.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You place it on the injured area.",
+  "metadata": {
+    "video_id": "0DU7wWLK-QU",
+    "sentence_id": "0DU7wWLK-QU_6",
+    "video_name": "0DU7wWLK-QU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.828977+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wmhouHfTLzY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wmhouHfTLzY.mp4",
+  "glosses": [
+    "rout out"
+  ],
+  "metadata": {
+    "word": "rout out",
+    "entry_word": "rout",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wmhouHfTLzY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rout-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.115556+00:00Z"
+  }
+}

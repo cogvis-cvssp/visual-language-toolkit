@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391200962.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391200962.sd.mp4?s=ee1e64956fbbe2befa18bb7a9311292e0f593ba9&profile_id=164",
+  "glosses": [
+    "berthier ferdinand"
+  ],
+  "metadata": {
+    "word": "berthier ferdinand",
+    "entry_word": "Berthier Ferdinand",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391200962.sd.mp4?s=ee1e64956fbbe2befa18bb7a9311292e0f593ba9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/berthier-ferdinand"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.882486+00:00Z"
+  }
+}

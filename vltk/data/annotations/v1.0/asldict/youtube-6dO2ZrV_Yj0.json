@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6dO2ZrV_Yj0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6dO2ZrV_Yj0.mp4",
+  "glosses": [
+    "slip by"
+  ],
+  "metadata": {
+    "word": "slip by",
+    "entry_word": "elapse",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6dO2ZrV_Yj0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/slip-by"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.000473+00:00Z"
+  }
+}

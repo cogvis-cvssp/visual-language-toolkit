@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392760397.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392760397.sd.mp4?s=2e4a66570c8c4506a9fcb9272d2ebbb55a6fbf81&profile_id=164",
+  "glosses": [
+    "worry"
+  ],
+  "metadata": {
+    "word": "worry",
+    "entry_word": "Worry",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392760397.sd.mp4?s=2e4a66570c8c4506a9fcb9272d2ebbb55a6fbf81&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/worry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.297138+00:00Z"
+  }
+}

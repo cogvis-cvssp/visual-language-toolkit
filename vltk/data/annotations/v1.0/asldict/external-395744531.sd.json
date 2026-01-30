@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395744531.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395744531.sd.mp4?s=0abbbddcae238f8b3f6446405284eac3c556452e&profile_id=164",
+  "glosses": [
+    "Cherokee"
+  ],
+  "metadata": {
+    "word": "Cherokee",
+    "entry_word": "Cherokee",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395744531.sd.mp4?s=0abbbddcae238f8b3f6446405284eac3c556452e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cherokee"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.435683+00:00Z"
+  }
+}

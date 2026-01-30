@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-cmG4MzqyjE_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-cmG4MzqyjE-5-rgb_front.mp4",
+  "duration_sec": 47.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.07,
+      "end": 47.65,
+      "label": "There's spot treatments.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's spot treatments.",
+  "metadata": {
+    "video_id": "-cmG4MzqyjE",
+    "sentence_id": "-cmG4MzqyjE_6",
+    "video_name": "-cmG4MzqyjE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.359152+00:00Z"
+  }
+}

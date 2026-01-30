@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-what-did-youthey-say",
+  "dataset": "asldict",
+  "video_relative_path": "videos/what-did-youthey-say.mp4",
+  "glosses": [
+    "what did youthey say"
+  ],
+  "metadata": {
+    "word": "what did youthey say",
+    "entry_word": "what did youthey say",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/what-did-youthey-say.mp4",
+    "word_page_link": "https://www.signasl.org/sign/what-did-youthey-say"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.060727+00:00Z"
+  }
+}

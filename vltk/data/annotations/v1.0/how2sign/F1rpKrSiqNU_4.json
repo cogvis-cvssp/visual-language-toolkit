@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F1rpKrSiqNU_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F1rpKrSiqNU-5-rgb_front.mp4",
+  "duration_sec": 36.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.8,
+      "end": 36.94,
+      "label": "Black henna usually has hair dye added to it that is very dangerous to the skin.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Black henna usually has hair dye added to it that is very dangerous to the skin.",
+  "metadata": {
+    "video_id": "F1rpKrSiqNU",
+    "sentence_id": "F1rpKrSiqNU_4",
+    "video_name": "F1rpKrSiqNU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.179729+00:00Z"
+  }
+}

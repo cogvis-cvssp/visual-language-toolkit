@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e6kaamScxwY_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e6kaamScxwY-8-rgb_front.mp4",
+  "duration_sec": 138.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 133.27,
+      "end": 138.23,
+      "label": "So we now completed the first image that's going to be part of our reversible picture.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So we now completed the first image that's going to be part of our reversible picture.",
+  "metadata": {
+    "video_id": "e6kaamScxwY",
+    "sentence_id": "e6kaamScxwY_15",
+    "video_name": "e6kaamScxwY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.340729+00:00Z"
+  }
+}

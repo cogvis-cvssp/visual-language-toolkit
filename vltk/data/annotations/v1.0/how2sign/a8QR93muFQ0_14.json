@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a8QR93muFQ0_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a8QR93muFQ0-8-rgb_front.mp4",
+  "duration_sec": 89.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.81,
+      "end": 89.53,
+      "label": "The only problem with flat irons is a lot of times they are overused so when using a flat iron always make sure that you use some sort of heat protection.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The only problem with flat irons is a lot of times they are overused so when using a flat iron always make sure that you use some sort of heat protection.",
+  "metadata": {
+    "video_id": "a8QR93muFQ0",
+    "sentence_id": "a8QR93muFQ0_14",
+    "video_name": "a8QR93muFQ0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.402491+00:00Z"
+  }
+}

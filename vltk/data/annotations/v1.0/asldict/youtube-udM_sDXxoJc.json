@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-udM_sDXxoJc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/udM_sDXxoJc.mp4",
+  "glosses": [
+    "upset stomach"
+  ],
+  "metadata": {
+    "word": "upset stomach",
+    "entry_word": "indigestion",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/udM_sDXxoJc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/upset-stomach"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.591856+00:00Z"
+  }
+}

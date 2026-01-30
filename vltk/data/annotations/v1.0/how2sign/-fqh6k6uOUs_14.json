@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fqh6k6uOUs_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fqh6k6uOUs-5-rgb_front.mp4",
+  "duration_sec": 79.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.87,
+      "end": 79.01,
+      "label": "You could do it off of a roll set.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You could do it off of a roll set.",
+  "metadata": {
+    "video_id": "-fqh6k6uOUs",
+    "sentence_id": "-fqh6k6uOUs_14",
+    "video_name": "-fqh6k6uOUs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.459278+00:00Z"
+  }
+}

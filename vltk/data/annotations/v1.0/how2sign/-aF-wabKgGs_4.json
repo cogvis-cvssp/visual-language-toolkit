@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-aF-wabKgGs_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-aF-wabKgGs-8-rgb_front.mp4",
+  "duration_sec": 33.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.79,
+      "end": 33.49,
+      "label": "You want a place cut out for your nose so you basically make a long oval and then we're going to cut out for the nose.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want a place cut out for your nose so you basically make a long oval and then we're going to cut out for the nose.",
+  "metadata": {
+    "video_id": "-aF-wabKgGs",
+    "sentence_id": "-aF-wabKgGs_4",
+    "video_name": "-aF-wabKgGs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.313871+00:00Z"
+  }
+}

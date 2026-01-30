@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-mad",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mad.mp4",
+  "glosses": [
+    "sore"
+  ],
+  "metadata": {
+    "word": "sore",
+    "entry_word": "mad",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/mad.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sore"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.230631+00:00Z"
+  }
+}

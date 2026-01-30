@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0tbwqARWKw8_25",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0tbwqARWKw8-4-rgb_front.mp4",
+  "duration_sec": 192.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 186.99,
+      "end": 192.42,
+      "label": "And we want to continue to raise the vehicle with this jack just about as high as the jack will get it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And we want to continue to raise the vehicle with this jack just about as high as the jack will get it.",
+  "metadata": {
+    "video_id": "0tbwqARWKw8",
+    "sentence_id": "0tbwqARWKw8_25",
+    "video_name": "0tbwqARWKw8-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.119870+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2_kMUAuFTXU_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2_kMUAuFTXU-3-rgb_front.mp4",
+  "duration_sec": 6.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 3.7,
+      "end": 6.92,
+      "label": "Which, I guess technically may not be an actual sleeve.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Which, I guess technically may not be an actual sleeve.",
+  "metadata": {
+    "video_id": "2_kMUAuFTXU",
+    "sentence_id": "2_kMUAuFTXU_1",
+    "video_name": "2_kMUAuFTXU-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.401995+00:00Z"
+  }
+}

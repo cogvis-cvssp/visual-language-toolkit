@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392178322.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392178322.sd.mp4?s=78c0d352ab3646942a62ef0f972f6e44014f0e9a&profile_id=164",
+  "glosses": [
+    "hey"
+  ],
+  "metadata": {
+    "word": "hey",
+    "entry_word": "Hey",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392178322.sd.mp4?s=78c0d352ab3646942a62ef0f972f6e44014f0e9a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hey"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.995553+00:00Z"
+  }
+}

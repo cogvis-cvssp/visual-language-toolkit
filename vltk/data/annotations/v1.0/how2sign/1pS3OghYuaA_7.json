@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1pS3OghYuaA_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1pS3OghYuaA-8-rgb_front.mp4",
+  "duration_sec": 64.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.2,
+      "end": 64.91,
+      "label": "So if it soaks overnight it's going to be very moist you want it to be saturated fully.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So if it soaks overnight it's going to be very moist you want it to be saturated fully.",
+  "metadata": {
+    "video_id": "1pS3OghYuaA",
+    "sentence_id": "1pS3OghYuaA_7",
+    "video_name": "1pS3OghYuaA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.928285+00:00Z"
+  }
+}

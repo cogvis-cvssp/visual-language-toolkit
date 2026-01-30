@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-R3K4XDz3oHw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/R3K4XDz3oHw.mp4",
+  "glosses": [
+    "unsupportable"
+  ],
+  "metadata": {
+    "word": "unsupportable",
+    "entry_word": "unsupportable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/R3K4XDz3oHw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unsupportable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.533601+00:00Z"
+  }
+}

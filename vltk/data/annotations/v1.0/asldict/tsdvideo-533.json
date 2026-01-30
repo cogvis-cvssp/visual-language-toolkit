@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-533",
+  "dataset": "asldict",
+  "video_relative_path": "videos/533.mp4",
+  "glosses": [
+    "vector product"
+  ],
+  "metadata": {
+    "word": "vector product",
+    "entry_word": "cross product",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/533.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vector-product"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.688094+00:00Z"
+  }
+}

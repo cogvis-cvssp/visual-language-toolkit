@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-21a4TH_CttA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/21a4TH_CttA.mp4",
+  "glosses": [
+    "lapdog"
+  ],
+  "metadata": {
+    "word": "lapdog",
+    "entry_word": "lapdog",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/21a4TH_CttA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lapdog"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.466771+00:00Z"
+  }
+}

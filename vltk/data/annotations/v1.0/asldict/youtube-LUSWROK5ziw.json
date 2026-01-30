@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LUSWROK5ziw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LUSWROK5ziw.mp4",
+  "glosses": [
+    "indenture"
+  ],
+  "metadata": {
+    "word": "indenture",
+    "entry_word": "indent",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LUSWROK5ziw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/indenture"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.675112+00:00Z"
+  }
+}

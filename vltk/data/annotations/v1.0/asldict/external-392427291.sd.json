@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392427291.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392427291.sd.mp4?s=75c95152240972f1fda127fad11392a390060a44&profile_id=164",
+  "glosses": [
+    "proof"
+  ],
+  "metadata": {
+    "word": "proof",
+    "entry_word": "proof",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392427291.sd.mp4?s=75c95152240972f1fda127fad11392a390060a44&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/proof"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.048651+00:00Z"
+  }
+}

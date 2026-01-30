@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1nAiestkr0Q_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1nAiestkr0Q-11-rgb_front.mp4",
+  "duration_sec": 45.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.42,
+      "end": 45.43,
+      "label": "Something to have a little room, just as if you're running, and when you're working on the cardio machine, your feet can swell slightly, so it's best to have very comfortable fitting shoes, is a very important thing, because the grips on the shoes, would be on the pedals and you want to feel safe, and be able to really feel free to move on the machine, so if you have very good, comfortable shoes, it's really important.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Something to have a little room, just as if you're running, and when you're working on the cardio machine, your feet can swell slightly, so it's best to have very comfortable fitting shoes, is a very important thing, because the grips on the shoes, would be on the pedals and you want to feel safe, and be able to really feel free to move on the machine, so if you have very good, comfortable shoes, it's really important.",
+  "metadata": {
+    "video_id": "1nAiestkr0Q",
+    "sentence_id": "1nAiestkr0Q_8",
+    "video_name": "1nAiestkr0Q-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.869424+00:00Z"
+  }
+}

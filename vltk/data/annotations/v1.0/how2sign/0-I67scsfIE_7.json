@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0-I67scsfIE_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0-I67scsfIE-5-rgb_front.mp4",
+  "duration_sec": 58.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 55.65,
+      "end": 58.22,
+      "label": "I like to hand-paint my mine in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I like to hand-paint my mine in.",
+  "metadata": {
+    "video_id": "0-I67scsfIE",
+    "sentence_id": "0-I67scsfIE_7",
+    "video_name": "0-I67scsfIE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.471031+00:00Z"
+  }
+}

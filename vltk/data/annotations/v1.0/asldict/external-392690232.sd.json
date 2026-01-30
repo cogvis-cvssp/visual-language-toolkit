@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392690232.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392690232.sd.mp4?s=5635b7bbeff7fd082d0c8f71869b28bff8a8027a&profile_id=164",
+  "glosses": [
+    "menorah"
+  ],
+  "metadata": {
+    "word": "menorah",
+    "entry_word": "Menorah",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392690232.sd.mp4?s=5635b7bbeff7fd082d0c8f71869b28bff8a8027a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/menorah"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.394636+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1D4N5VhBMmg_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1D4N5VhBMmg-5-rgb_front.mp4",
+  "duration_sec": 95.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 90.72,
+      "end": 95.95,
+      "label": "And, process it as the directions explain for you to do.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, process it as the directions explain for you to do.",
+  "metadata": {
+    "video_id": "1D4N5VhBMmg",
+    "sentence_id": "1D4N5VhBMmg_16",
+    "video_name": "1D4N5VhBMmg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.710730+00:00Z"
+  }
+}

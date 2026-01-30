@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2l9_6UKlhmM_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2l9_6UKlhmM-8-rgb_front.mp4",
+  "duration_sec": 16.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.71,
+      "end": 16.99,
+      "label": "I find that I've worked at, many lines in this industry.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I find that I've worked at, many lines in this industry.",
+  "metadata": {
+    "video_id": "2l9_6UKlhmM",
+    "sentence_id": "2l9_6UKlhmM_2",
+    "video_name": "2l9_6UKlhmM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.458292+00:00Z"
+  }
+}

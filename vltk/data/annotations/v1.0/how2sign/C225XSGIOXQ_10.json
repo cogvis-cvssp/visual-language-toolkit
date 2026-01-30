@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "C225XSGIOXQ_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/C225XSGIOXQ-2-rgb_front.mp4",
+  "duration_sec": 77.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.61,
+      "end": 77.9,
+      "label": "Okay, one more time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Okay, one more time.",
+  "metadata": {
+    "video_id": "C225XSGIOXQ",
+    "sentence_id": "C225XSGIOXQ_10",
+    "video_name": "C225XSGIOXQ-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.402681+00:00Z"
+  }
+}

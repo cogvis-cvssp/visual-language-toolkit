@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3TKkSL9OYAg_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3TKkSL9OYAg-5-rgb_front.mp4",
+  "duration_sec": 104.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 91.05,
+      "end": 104.58,
+      "label": "If you have a pink gloss you love, but you just want to add some oomph to it, you don't have to use a clear.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you have a pink gloss you love, but you just want to add some oomph to it, you don't have to use a clear.",
+  "metadata": {
+    "video_id": "3TKkSL9OYAg",
+    "sentence_id": "3TKkSL9OYAg_16",
+    "video_name": "3TKkSL9OYAg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.680700+00:00Z"
+  }
+}

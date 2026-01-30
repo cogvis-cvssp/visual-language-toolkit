@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-e8b4FF9PYjw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/e8b4FF9PYjw.mp4",
+  "glosses": [
+    "fifty three"
+  ],
+  "metadata": {
+    "word": "fifty three",
+    "entry_word": "53",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/e8b4FF9PYjw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fifty-three"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.048852+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zH-qzKU0e8s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zH-qzKU0e8s.mp4",
+  "glosses": [
+    "settlement"
+  ],
+  "metadata": {
+    "word": "settlement",
+    "entry_word": "colonisation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zH-qzKU0e8s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/settlement"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.620590+00:00Z"
+  }
+}

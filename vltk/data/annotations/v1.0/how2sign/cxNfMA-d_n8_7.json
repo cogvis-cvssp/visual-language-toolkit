@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cxNfMA-d_n8_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cxNfMA-d_n8-1-rgb_front.mp4",
+  "duration_sec": 48.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.48,
+      "end": 48.54,
+      "label": "It is a good idea for the head end of the tent, where that is where you are going to be laying your head when you are sleeping to be on the higher ground.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It is a good idea for the head end of the tent, where that is where you are going to be laying your head when you are sleeping to be on the higher ground.",
+  "metadata": {
+    "video_id": "cxNfMA-d_n8",
+    "sentence_id": "cxNfMA-d_n8_7",
+    "video_name": "cxNfMA-d_n8-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.149366+00:00Z"
+  }
+}

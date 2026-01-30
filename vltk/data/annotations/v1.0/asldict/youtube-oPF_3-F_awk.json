@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oPF_3-F_awk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oPF_3-F_awk.mp4",
+  "glosses": [
+    "squeeze in"
+  ],
+  "metadata": {
+    "word": "squeeze in",
+    "entry_word": "squeeze in",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oPF_3-F_awk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/squeeze-in"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.474978+00:00Z"
+  }
+}

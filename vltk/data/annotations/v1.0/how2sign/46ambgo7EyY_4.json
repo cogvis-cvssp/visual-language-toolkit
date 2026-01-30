@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "46ambgo7EyY_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/46ambgo7EyY-3-rgb_front.mp4",
+  "duration_sec": 48.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.8,
+      "end": 48.93,
+      "label": "Also, that helps the muscles that surround the spine and the other bones to begin warming up, and as I said, it lets you know where your edge is.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Also, that helps the muscles that surround the spine and the other bones to begin warming up, and as I said, it lets you know where your edge is.",
+  "metadata": {
+    "video_id": "46ambgo7EyY",
+    "sentence_id": "46ambgo7EyY_4",
+    "video_name": "46ambgo7EyY-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.857314+00:00Z"
+  }
+}

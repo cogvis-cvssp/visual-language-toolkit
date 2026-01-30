@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1f-Aw3Mq894_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1f-Aw3Mq894-8-rgb_front.mp4",
+  "duration_sec": 75.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.37,
+      "end": 75.46,
+      "label": "I'm going to add my cream cherry, we are going to cook that off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm going to add my cream cherry, we are going to cook that off.",
+  "metadata": {
+    "video_id": "1f-Aw3Mq894",
+    "sentence_id": "1f-Aw3Mq894_6",
+    "video_name": "1f-Aw3Mq894-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.575794+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CiSoUHVR7UM_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CiSoUHVR7UM-8-rgb_front.mp4",
+  "duration_sec": 44.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.7,
+      "end": 44.9,
+      "label": "So this is a really nice fun effect to your nurse costume to where you can kind of bring in more of the trapping of a nurse into your party.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So this is a really nice fun effect to your nurse costume to where you can kind of bring in more of the trapping of a nurse into your party.",
+  "metadata": {
+    "video_id": "CiSoUHVR7UM",
+    "sentence_id": "CiSoUHVR7UM_11",
+    "video_name": "CiSoUHVR7UM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.572022+00:00Z"
+  }
+}

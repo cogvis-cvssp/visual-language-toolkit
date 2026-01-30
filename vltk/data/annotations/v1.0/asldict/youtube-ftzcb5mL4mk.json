@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ftzcb5mL4mk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ftzcb5mL4mk.mp4",
+  "glosses": [
+    "thwarted"
+  ],
+  "metadata": {
+    "word": "thwarted",
+    "entry_word": "frustrated",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ftzcb5mL4mk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thwarted"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.571111+00:00Z"
+  }
+}

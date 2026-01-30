@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "01KR04fE7Fw_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/01KR04fE7Fw-3-rgb_front.mp4",
+  "duration_sec": 36.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.25,
+      "end": 36.3,
+      "label": "You could also purchase basin that plug into the wall that have a warmer in them and vibrate and tingle your feet which also feels really really good to your feet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You could also purchase basin that plug into the wall that have a warmer in them and vibrate and tingle your feet which also feels really really good to your feet.",
+  "metadata": {
+    "video_id": "01KR04fE7Fw",
+    "sentence_id": "01KR04fE7Fw_3",
+    "video_name": "01KR04fE7Fw-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.539983+00:00Z"
+  }
+}

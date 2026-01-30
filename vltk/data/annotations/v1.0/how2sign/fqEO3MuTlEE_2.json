@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fqEO3MuTlEE_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fqEO3MuTlEE-5-rgb_front.mp4",
+  "duration_sec": 20.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.47,
+      "end": 20.84,
+      "label": "Find that real quick, here we go.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Find that real quick, here we go.",
+  "metadata": {
+    "video_id": "fqEO3MuTlEE",
+    "sentence_id": "fqEO3MuTlEE_2",
+    "video_name": "fqEO3MuTlEE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.622857+00:00Z"
+  }
+}

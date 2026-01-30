@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "20qFsdFD3io_30",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/20qFsdFD3io-8-rgb_front.mp4",
+  "duration_sec": 131.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 128.39,
+      "end": 131.54,
+      "label": "They're delivered for fast strikes very quickly, okay.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They're delivered for fast strikes very quickly, okay.",
+  "metadata": {
+    "video_id": "20qFsdFD3io",
+    "sentence_id": "20qFsdFD3io_30",
+    "video_name": "20qFsdFD3io-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.157513+00:00Z"
+  }
+}

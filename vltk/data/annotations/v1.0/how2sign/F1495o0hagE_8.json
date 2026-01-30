@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F1495o0hagE_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F1495o0hagE-8-rgb_front.mp4",
+  "duration_sec": 51.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.79,
+      "end": 51.56,
+      "label": "Again, starting at the hip, turn in the direction you hoop as, bring the hand in towards the heart center over the head.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Again, starting at the hip, turn in the direction you hoop as, bring the hand in towards the heart center over the head.",
+  "metadata": {
+    "video_id": "F1495o0hagE",
+    "sentence_id": "F1495o0hagE_8",
+    "video_name": "F1495o0hagE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.178585+00:00Z"
+  }
+}

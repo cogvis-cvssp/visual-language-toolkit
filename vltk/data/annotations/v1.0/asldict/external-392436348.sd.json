@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392436348.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392436348.sd.mp4?s=36a28ec524408632326c5de0ddbf850feb495d7b&profile_id=164",
+  "glosses": [
+    "relative comparative"
+  ],
+  "metadata": {
+    "word": "relative comparative",
+    "entry_word": "Relative (Comparative)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392436348.sd.mp4?s=36a28ec524408632326c5de0ddbf850feb495d7b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/relative-comparative"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.685389+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WQmCq5K9gd8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WQmCq5K9gd8.mp4",
+  "glosses": [
+    "fifty one"
+  ],
+  "metadata": {
+    "word": "fifty one",
+    "entry_word": "51",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WQmCq5K9gd8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fifty-one"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.048094+00:00Z"
+  }
+}

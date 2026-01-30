@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e9KEGfUEhMk_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e9KEGfUEhMk-5-rgb_front.mp4",
+  "duration_sec": 135.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 121.73,
+      "end": 135.48,
+      "label": "Okay now you can see I'm pretty much moving around without leaving a gap in my circle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Okay now you can see I'm pretty much moving around without leaving a gap in my circle.",
+  "metadata": {
+    "video_id": "e9KEGfUEhMk",
+    "sentence_id": "e9KEGfUEhMk_12",
+    "video_name": "e9KEGfUEhMk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.343204+00:00Z"
+  }
+}

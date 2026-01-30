@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392527047.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392527047.sd.mp4?s=b97726089ee0af748c4528ba6ab0d0aacc5b6de6&profile_id=164",
+  "glosses": [
+    "towel"
+  ],
+  "metadata": {
+    "word": "towel",
+    "entry_word": "Towel",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392527047.sd.mp4?s=b97726089ee0af748c4528ba6ab0d0aacc5b6de6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/towel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.801210+00:00Z"
+  }
+}

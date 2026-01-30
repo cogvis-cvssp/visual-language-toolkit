@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0z-gCDC8oOw_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0z-gCDC8oOw-8-rgb_front.mp4",
+  "duration_sec": 60.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 58.22,
+      "end": 60.3,
+      "label": "I'm going to slip on the handle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm going to slip on the handle.",
+  "metadata": {
+    "video_id": "0z-gCDC8oOw",
+    "sentence_id": "0z-gCDC8oOw_11",
+    "video_name": "0z-gCDC8oOw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.246858+00:00Z"
+  }
+}

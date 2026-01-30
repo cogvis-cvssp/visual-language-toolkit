@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1FStJdud1lQ_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1FStJdud1lQ-5-rgb_front.mp4",
+  "duration_sec": 131.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 115.99,
+      "end": 131.81,
+      "label": "And since I want to put four rows of stitching on it, I'm going to go ahead and look at it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And since I want to put four rows of stitching on it, I'm going to go ahead and look at it.",
+  "metadata": {
+    "video_id": "1FStJdud1lQ",
+    "sentence_id": "1FStJdud1lQ_17",
+    "video_name": "1FStJdud1lQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.831205+00:00Z"
+  }
+}

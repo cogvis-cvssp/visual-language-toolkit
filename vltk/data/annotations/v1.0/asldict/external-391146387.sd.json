@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391146387.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391146387.sd.mp4?s=8fc4154d54be2896e412f799c3e8d7afc374d01e&profile_id=164",
+  "glosses": [
+    "adapt"
+  ],
+  "metadata": {
+    "word": "adapt",
+    "entry_word": "Adapt",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391146387.sd.mp4?s=8fc4154d54be2896e412f799c3e8d7afc374d01e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/adapt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.283405+00:00Z"
+  }
+}

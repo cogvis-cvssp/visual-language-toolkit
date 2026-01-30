@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bwvtAII4pG0_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bwvtAII4pG0-5-rgb_front.mp4",
+  "duration_sec": 102.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 100.2,
+      "end": 102.83,
+      "label": "Cross on five, cross on six, cross on seven.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Cross on five, cross on six, cross on seven.",
+  "metadata": {
+    "video_id": "bwvtAII4pG0",
+    "sentence_id": "bwvtAII4pG0_24",
+    "video_name": "bwvtAII4pG0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.901552+00:00Z"
+  }
+}

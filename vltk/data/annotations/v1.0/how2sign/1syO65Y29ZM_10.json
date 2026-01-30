@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1syO65Y29ZM_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1syO65Y29ZM-8-rgb_front.mp4",
+  "duration_sec": 85.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.16,
+      "end": 85.97,
+      "label": "I also have another pot with a lid and this is to braise our sweet and sour cabbage.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I also have another pot with a lid and this is to braise our sweet and sour cabbage.",
+  "metadata": {
+    "video_id": "1syO65Y29ZM",
+    "sentence_id": "1syO65Y29ZM_10",
+    "video_name": "1syO65Y29ZM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.035762+00:00Z"
+  }
+}

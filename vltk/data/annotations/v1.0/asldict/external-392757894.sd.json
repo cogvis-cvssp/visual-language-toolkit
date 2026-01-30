@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392757894.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392757894.sd.mp4?s=403edf707de2df7cbce43eb38e5372971dba7c56&profile_id=164",
+  "glosses": [
+    "waitress"
+  ],
+  "metadata": {
+    "word": "waitress",
+    "entry_word": "Waitress",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392757894.sd.mp4?s=403edf707de2df7cbce43eb38e5372971dba7c56&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/waitress"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.872690+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eJ_G_kOahj0_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eJ_G_kOahj0-3-rgb_front.mp4",
+  "duration_sec": 110.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.03,
+      "end": 110.75,
+      "label": "This is a typical type of rope that you would find with most kayaker's groups pretty standard and pretty normal this type of rope also incorporates a rescue belt it has a pocket here goes around the waist, clips on where the clip release strap so that if you happen to have a boat next to you can pull out the carol beaner, clip it onto the boat and once it's on the boat a length of rope comes out so that you can pull a boat to shore or help the person to shore then you can release it if it's pulling you to to hard.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is a typical type of rope that you would find with most kayaker's groups pretty standard and pretty normal this type of rope also incorporates a rescue belt it has a pocket here goes around the waist, clips on where the clip release strap so that if you happen to have a boat next to you can pull out the carol beaner, clip it onto the boat and once it's on the boat a length of rope comes out so that you can pull a boat to shore or help the person to shore then you can release it if it's pulling you to to hard.",
+  "metadata": {
+    "video_id": "eJ_G_kOahj0",
+    "sentence_id": "eJ_G_kOahj0_6",
+    "video_name": "eJ_G_kOahj0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.411222+00:00Z"
+  }
+}

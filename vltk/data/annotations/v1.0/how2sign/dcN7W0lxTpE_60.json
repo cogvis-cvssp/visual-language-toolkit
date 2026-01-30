@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dcN7W0lxTpE_60",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dcN7W0lxTpE-8-rgb_front.mp4",
+  "duration_sec": 289.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 282.86,
+      "end": 289.7,
+      "label": "So these type of gourmet raw foods you would have to look around.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So these type of gourmet raw foods you would have to look around.",
+  "metadata": {
+    "video_id": "dcN7W0lxTpE",
+    "sentence_id": "dcN7W0lxTpE_60",
+    "video_name": "dcN7W0lxTpE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.261486+00:00Z"
+  }
+}

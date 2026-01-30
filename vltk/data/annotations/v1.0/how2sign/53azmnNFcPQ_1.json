@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "53azmnNFcPQ_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/53azmnNFcPQ-5-rgb_front.mp4",
+  "duration_sec": 17.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.95,
+      "end": 17.91,
+      "label": "We're going to tell you how to make biodiesel from all the different types of oils that are out there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to tell you how to make biodiesel from all the different types of oils that are out there.",
+  "metadata": {
+    "video_id": "53azmnNFcPQ",
+    "sentence_id": "53azmnNFcPQ_1",
+    "video_name": "53azmnNFcPQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.013580+00:00Z"
+  }
+}

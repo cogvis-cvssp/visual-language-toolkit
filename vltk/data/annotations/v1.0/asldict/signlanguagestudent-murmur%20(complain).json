@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-murmur%20(complain)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/murmur%20(complain).mp4",
+  "glosses": [
+    "murmur"
+  ],
+  "metadata": {
+    "word": "murmur",
+    "entry_word": "murmur",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/murmur%20(complain).mp4",
+    "word_page_link": "https://www.signasl.org/sign/murmur"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.913415+00:00Z"
+  }
+}

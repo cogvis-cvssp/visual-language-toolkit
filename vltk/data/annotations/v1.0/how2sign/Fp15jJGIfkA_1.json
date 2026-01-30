@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fp15jJGIfkA_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fp15jJGIfkA-5-rgb_front.mp4",
+  "duration_sec": 21.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.76,
+      "end": 21.38,
+      "label": "The first thing to rule out if you want to do any extensive beat matching is to pick records that stay the same speed throughout the entire record.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The first thing to rule out if you want to do any extensive beat matching is to pick records that stay the same speed throughout the entire record.",
+  "metadata": {
+    "video_id": "Fp15jJGIfkA",
+    "sentence_id": "Fp15jJGIfkA_1",
+    "video_name": "Fp15jJGIfkA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.307949+00:00Z"
+  }
+}

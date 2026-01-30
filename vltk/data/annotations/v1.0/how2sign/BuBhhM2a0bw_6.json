@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BuBhhM2a0bw_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BuBhhM2a0bw-8-rgb_front.mp4",
+  "duration_sec": 40.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.23,
+      "end": 40.75,
+      "label": "Honey can be moisturizing, soothing, and softening, and the sugar in honey also helps to gently ex-foliate to remove some of the dead skin.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Honey can be moisturizing, soothing, and softening, and the sugar in honey also helps to gently ex-foliate to remove some of the dead skin.",
+  "metadata": {
+    "video_id": "BuBhhM2a0bw",
+    "sentence_id": "BuBhhM2a0bw_6",
+    "video_name": "BuBhhM2a0bw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.393686+00:00Z"
+  }
+}

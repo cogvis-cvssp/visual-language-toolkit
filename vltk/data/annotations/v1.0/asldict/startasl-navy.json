@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-navy",
+  "dataset": "asldict",
+  "video_relative_path": "videos/navy.mp4",
+  "glosses": [
+    "navy"
+  ],
+  "metadata": {
+    "word": "navy",
+    "entry_word": "navy",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/navy.mp4",
+    "word_page_link": "https://www.signasl.org/sign/navy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.125889+00:00Z"
+  }
+}

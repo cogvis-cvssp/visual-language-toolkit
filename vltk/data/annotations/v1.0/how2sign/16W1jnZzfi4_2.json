@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "16W1jnZzfi4_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/16W1jnZzfi4-8-rgb_front.mp4",
+  "duration_sec": 14.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.59,
+      "end": 14.28,
+      "label": "Ok, we're going to talk a little about a bit about preparing our car for paint and actually painting the car.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Ok, we're going to talk a little about a bit about preparing our car for paint and actually painting the car.",
+  "metadata": {
+    "video_id": "16W1jnZzfi4",
+    "sentence_id": "16W1jnZzfi4_2",
+    "video_name": "16W1jnZzfi4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.533637+00:00Z"
+  }
+}

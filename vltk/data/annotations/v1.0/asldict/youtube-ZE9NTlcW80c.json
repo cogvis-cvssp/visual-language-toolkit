@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZE9NTlcW80c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZE9NTlcW80c.mp4",
+  "glosses": [
+    "cartonful"
+  ],
+  "metadata": {
+    "word": "cartonful",
+    "entry_word": "carton",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZE9NTlcW80c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cartonful"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.131240+00:00Z"
+  }
+}

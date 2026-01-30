@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391910821.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391910821.sd.mp4?s=d7ece049093fab7ce86001536e93da697ac058cb&profile_id=164",
+  "glosses": [
+    "wooing"
+  ],
+  "metadata": {
+    "word": "wooing",
+    "entry_word": "Courtship",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391910821.sd.mp4?s=d7ece049093fab7ce86001536e93da697ac058cb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wooing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.250210+00:00Z"
+  }
+}

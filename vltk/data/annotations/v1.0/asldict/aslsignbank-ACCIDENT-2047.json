@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-ACCIDENT-2047",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ACCIDENT-2047.mp4",
+  "glosses": [
+    "accident"
+  ],
+  "metadata": {
+    "word": "accident",
+    "entry_word": "accident",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/ACCIDENT-2047.mp4",
+    "word_page_link": "https://www.signasl.org/sign/accident"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.193479+00:00Z"
+  }
+}

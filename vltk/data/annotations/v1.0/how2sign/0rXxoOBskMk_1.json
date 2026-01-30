@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0rXxoOBskMk_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0rXxoOBskMk-5-rgb_front.mp4",
+  "duration_sec": 20.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.66,
+      "end": 20.37,
+      "label": "And this is a great shot if you arrive late to the bar and you're trying to catch up with everyone else, so do it as a beer chaser, do your shot first, then chase it with a beer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And this is a great shot if you arrive late to the bar and you're trying to catch up with everyone else, so do it as a beer chaser, do your shot first, then chase it with a beer.",
+  "metadata": {
+    "video_id": "0rXxoOBskMk",
+    "sentence_id": "0rXxoOBskMk_1",
+    "video_name": "0rXxoOBskMk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.049140+00:00Z"
+  }
+}

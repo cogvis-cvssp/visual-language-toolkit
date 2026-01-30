@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-question",
+  "dataset": "asldict",
+  "video_relative_path": "videos/question.mp4",
+  "glosses": [
+    "questions"
+  ],
+  "metadata": {
+    "word": "questions",
+    "entry_word": "question",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/question.mp4",
+    "word_page_link": "https://www.signasl.org/sign/questions"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.290812+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391967571.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391967571.sd.mp4?s=a228f2ff0fabc1b60413f73ae553247b3fec0916&profile_id=164",
+  "glosses": [
+    "dial"
+  ],
+  "metadata": {
+    "word": "dial",
+    "entry_word": "Dial",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391967571.sd.mp4?s=a228f2ff0fabc1b60413f73ae553247b3fec0916&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/dial"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.332611+00:00Z"
+  }
+}

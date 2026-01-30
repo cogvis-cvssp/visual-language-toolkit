@@ -2,33 +2,33 @@
 Tests for annotation format converters.
 """
 
-import json
 import csv
-import pytest
-from pathlib import Path
-import tempfile
+import json
 import shutil
+import tempfile
+from pathlib import Path
 
+import pytest
+
+from vltk.io.annotations import SCHEMA_VERSION, read_unified_annotation
 from vltk.io.converters import (
-    convert_elan,
-    convert_wlasl_json,
-    convert_msasl_json,
-    convert_asldict_json,
-    convert_how2sign_csv,
+    _parse_timecode,
+    _parse_vtt,
+    _sanitize_filename,
     convert_asl_citizen_csv,
+    convert_asldict_json,
+    convert_csl_daily_json,
+    convert_dataset,
+    convert_how2sign_csv,
+    convert_msasl_json,
+    convert_phoenix_csv,
     convert_vtt,
     convert_vtt_directory,
-    convert_csl_daily_json,
-    convert_phoenix_csv,
+    convert_wlasl_json,
     convert_ytsl_tsv,
-    convert_dataset,
     get_converter,
     list_converters,
-    _sanitize_filename,
-    _parse_vtt,
-    _parse_timecode,
 )
-from vltk.io.annotations import read_unified_annotation, SCHEMA_VERSION
 
 
 @pytest.fixture
@@ -226,7 +226,7 @@ class TestWLASLConverter:
                     {
                         "video_id": "vid001",
                         "frame_start": 25,  # 1 second at 25fps
-                        "frame_end": 75,    # 3 seconds at 25fps
+                        "frame_end": 75,  # 3 seconds at 25fps
                         "fps": 25,
                     }
                 ],
@@ -316,10 +316,28 @@ class TestHow2SignConverter:
         csv_file = temp_dir / "how2sign.csv"
         with open(csv_file, "w", newline="") as f:
             writer = csv.writer(f, delimiter="\t")
-            writer.writerow(["VIDEO_ID", "VIDEO_NAME", "SENTENCE_ID", "SENTENCE_NAME",
-                           "START_REALIGNED", "END_REALIGNED", "SENTENCE"])
-            writer.writerow(["vid001", "vid001-rgb_front", "vid001_0", "vid001_0-rgb_front",
-                           "1.0", "5.0", "Hello world"])
+            writer.writerow(
+                [
+                    "VIDEO_ID",
+                    "VIDEO_NAME",
+                    "SENTENCE_ID",
+                    "SENTENCE_NAME",
+                    "START_REALIGNED",
+                    "END_REALIGNED",
+                    "SENTENCE",
+                ]
+            )
+            writer.writerow(
+                [
+                    "vid001",
+                    "vid001-rgb_front",
+                    "vid001_0",
+                    "vid001_0-rgb_front",
+                    "1.0",
+                    "5.0",
+                    "Hello world",
+                ]
+            )
 
         output_dir = temp_dir / "output"
         output_files = convert_how2sign_csv(csv_file, output_dir, split="train")
@@ -385,11 +403,13 @@ This is a test
 
         for i in range(3):
             with open(vtt_dir / f"video_{i}.vtt", "w") as f:
-                f.write(f"""WEBVTT
+                f.write(
+                    f"""WEBVTT
 
 00:00:01.000 --> 00:00:04.000
 Subtitle {i}
-""")
+"""
+                )
 
         output_dir = temp_dir / "output"
         output_files = convert_vtt_directory(vtt_dir, output_dir, dataset="test")
@@ -451,8 +471,9 @@ class TestYTSLConverter:
         """Test basic YTSL conversion."""
         tsv_file = temp_dir / "ytsl.tsv"
         with open(tsv_file, "w", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=["video_id", "caption", "language"],
-                                   delimiter="\t")
+            writer = csv.DictWriter(
+                f, fieldnames=["video_id", "caption", "language"], delimiter="\t"
+            )
             writer.writeheader()
             writer.writerow({"video_id": "vid001", "caption": "Hello", "language": "asl"})
 

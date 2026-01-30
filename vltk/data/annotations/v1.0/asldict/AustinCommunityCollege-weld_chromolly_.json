@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_chromolly_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_chromolly_.mp4",
+  "glosses": [
+    "chromolly"
+  ],
+  "metadata": {
+    "word": "chromolly",
+    "entry_word": "Chromolly",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_chromolly_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/chromolly"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.549351+00:00Z"
+  }
+}

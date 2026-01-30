@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392759896.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392759896.sd.mp4?s=192354226c31df1b40a955aa9a249b665e31bde5&profile_id=164",
+  "glosses": [
+    "wooden cutting board"
+  ],
+  "metadata": {
+    "word": "wooden cutting board",
+    "entry_word": "Wooden Cutting Board",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392759896.sd.mp4?s=192354226c31df1b40a955aa9a249b665e31bde5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wooden-cutting-board"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.246336+00:00Z"
+  }
+}

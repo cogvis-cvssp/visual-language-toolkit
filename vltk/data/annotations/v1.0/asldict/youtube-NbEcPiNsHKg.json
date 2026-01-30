@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NbEcPiNsHKg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NbEcPiNsHKg.mp4",
+  "glosses": [
+    "grease"
+  ],
+  "metadata": {
+    "word": "grease",
+    "entry_word": "grease",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NbEcPiNsHKg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/grease"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.417567+00:00Z"
+  }
+}

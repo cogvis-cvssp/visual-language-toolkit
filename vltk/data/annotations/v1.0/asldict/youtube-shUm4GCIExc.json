@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-shUm4GCIExc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/shUm4GCIExc.mp4",
+  "glosses": [
+    "inferior"
+  ],
+  "metadata": {
+    "word": "inferior",
+    "entry_word": "inferior",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/shUm4GCIExc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/inferior"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.760336+00:00Z"
+  }
+}

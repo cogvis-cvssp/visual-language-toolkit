@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "d7AGobq8bmw_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/d7AGobq8bmw-8-rgb_front.mp4",
+  "duration_sec": 41.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.44,
+      "end": 41.27,
+      "label": "Any busy person knows that you can't always get as many hours of sleep as you want, but one thing that you can do is try to put yourself on a set sleep schedule.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Any busy person knows that you can't always get as many hours of sleep as you want, but one thing that you can do is try to put yourself on a set sleep schedule.",
+  "metadata": {
+    "video_id": "d7AGobq8bmw",
+    "sentence_id": "d7AGobq8bmw_7",
+    "video_name": "d7AGobq8bmw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.173938+00:00Z"
+  }
+}

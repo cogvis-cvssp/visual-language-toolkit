@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391178527.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391178527.sd.mp4?s=ee28e6153db711184b8a525eb7d87aca0c3147ab&profile_id=164",
+  "glosses": [
+    "wonky"
+  ],
+  "metadata": {
+    "word": "wonky",
+    "entry_word": "Awry",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391178527.sd.mp4?s=ee28e6153db711184b8a525eb7d87aca0c3147ab&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wonky"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.242509+00:00Z"
+  }
+}

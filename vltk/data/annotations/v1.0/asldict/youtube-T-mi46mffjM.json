@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-T-mi46mffjM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/T-mi46mffjM.mp4",
+  "glosses": [
+    "debater"
+  ],
+  "metadata": {
+    "word": "debater",
+    "entry_word": "debater",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/T-mi46mffjM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/debater"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.992744+00:00Z"
+  }
+}

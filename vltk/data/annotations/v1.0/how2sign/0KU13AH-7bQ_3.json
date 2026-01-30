@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0KU13AH-7bQ_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0KU13AH-7bQ-5-rgb_front.mp4",
+  "duration_sec": 28.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.49,
+      "end": 28.53,
+      "label": "It's oil free, it will give you some oil absorption throughout the day.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's oil free, it will give you some oil absorption throughout the day.",
+  "metadata": {
+    "video_id": "0KU13AH-7bQ",
+    "sentence_id": "0KU13AH-7bQ_3",
+    "video_name": "0KU13AH-7bQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.985637+00:00Z"
+  }
+}

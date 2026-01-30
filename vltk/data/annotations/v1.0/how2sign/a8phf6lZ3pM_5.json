@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a8phf6lZ3pM_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a8phf6lZ3pM-5-rgb_front.mp4",
+  "duration_sec": 77.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.59,
+      "end": 77.24,
+      "label": "So today we are going to start talking about composition, which is basic and is used for every medium, in both painting and drawing and every type of medium used, water color, gash, acrylic, etc.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So today we are going to start talking about composition, which is basic and is used for every medium, in both painting and drawing and every type of medium used, water color, gash, acrylic, etc.",
+  "metadata": {
+    "video_id": "a8phf6lZ3pM",
+    "sentence_id": "a8phf6lZ3pM_5",
+    "video_name": "a8phf6lZ3pM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.405087+00:00Z"
+  }
+}

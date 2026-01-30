@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gXwB-pg4Zes",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gXwB-pg4Zes.mp4",
+  "glosses": [
+    "watch like a hawk"
+  ],
+  "metadata": {
+    "word": "watch like a hawk",
+    "entry_word": "watch like a hawk",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gXwB-pg4Zes.mp4",
+    "word_page_link": "https://www.signasl.org/sign/watch-like-a-hawk"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.945348+00:00Z"
+  }
+}

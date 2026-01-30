@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ckcIj13POaE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ckcIj13POaE.mp4",
+  "glosses": [
+    "light blue"
+  ],
+  "metadata": {
+    "word": "light blue",
+    "entry_word": "blue",
+    "entry_source": "Scott Spethman",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ckcIj13POaE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/light-blue"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.712772+00:00Z"
+  }
+}

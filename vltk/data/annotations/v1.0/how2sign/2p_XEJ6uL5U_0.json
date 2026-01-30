@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2p_XEJ6uL5U_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2p_XEJ6uL5U-5-rgb_front.mp4",
+  "duration_sec": 4.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.96,
+      "end": 4.73,
+      "label": "Are you trekking around Eastern Europe?",
+      "tier": "translation"
+    }
+  ],
+  "text": "Are you trekking around Eastern Europe?",
+  "metadata": {
+    "video_id": "2p_XEJ6uL5U",
+    "sentence_id": "2p_XEJ6uL5U_0",
+    "video_name": "2p_XEJ6uL5U-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.479536+00:00Z"
+  }
+}

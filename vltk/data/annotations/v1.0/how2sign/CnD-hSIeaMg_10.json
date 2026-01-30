@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CnD-hSIeaMg_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CnD-hSIeaMg-8-rgb_front.mp4",
+  "duration_sec": 61.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.51,
+      "end": 61.3,
+      "label": "Now, the way I throw it, there are multiple techniques for throwing back crosses.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, the way I throw it, there are multiple techniques for throwing back crosses.",
+  "metadata": {
+    "video_id": "CnD-hSIeaMg",
+    "sentence_id": "CnD-hSIeaMg_10",
+    "video_name": "CnD-hSIeaMg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.587039+00:00Z"
+  }
+}

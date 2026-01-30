@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aG2-aeelqto_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aG2-aeelqto-5-rgb_front.mp4",
+  "duration_sec": 77.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.72,
+      "end": 77.31,
+      "label": "That brightness is a little bit less, and I'm using a key combination on the laptop of the function key and on mine it's the f seven and f eight buttons that will increase and then decrease the brightness on that screen.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That brightness is a little bit less, and I'm using a key combination on the laptop of the function key and on mine it's the f seven and f eight buttons that will increase and then decrease the brightness on that screen.",
+  "metadata": {
+    "video_id": "aG2-aeelqto",
+    "sentence_id": "aG2-aeelqto_6",
+    "video_name": "aG2-aeelqto-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.447920+00:00Z"
+  }
+}

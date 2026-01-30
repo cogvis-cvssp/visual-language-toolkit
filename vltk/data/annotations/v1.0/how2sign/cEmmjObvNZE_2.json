@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cEmmjObvNZE_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cEmmjObvNZE-5-rgb_front.mp4",
+  "duration_sec": 14.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.47,
+      "end": 14.27,
+      "label": "But what we're looking at is what needs to be in this one or two minutes with regards to material.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But what we're looking at is what needs to be in this one or two minutes with regards to material.",
+  "metadata": {
+    "video_id": "cEmmjObvNZE",
+    "sentence_id": "cEmmjObvNZE_2",
+    "video_name": "cEmmjObvNZE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.975005+00:00Z"
+  }
+}

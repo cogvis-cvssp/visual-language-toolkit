@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392430022.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392430022.sd.mp4?s=77141366c7feeece4068d4b70ce992f3292c2c1a&profile_id=164",
+  "glosses": [
+    "repayment"
+  ],
+  "metadata": {
+    "word": "repayment",
+    "entry_word": "Refund",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392430022.sd.mp4?s=77141366c7feeece4068d4b70ce992f3292c2c1a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/repayment"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.767698+00:00Z"
+  }
+}

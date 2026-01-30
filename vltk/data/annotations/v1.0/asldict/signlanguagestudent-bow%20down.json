@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-bow%20down",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bow%20down.mp4",
+  "glosses": [
+    "bow down"
+  ],
+  "metadata": {
+    "word": "bow down",
+    "entry_word": "bow down",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/bow%20down.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bow-down"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.419643+00:00Z"
+  }
+}

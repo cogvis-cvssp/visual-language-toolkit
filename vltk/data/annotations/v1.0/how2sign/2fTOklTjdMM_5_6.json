@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2fTOklTjdMM_5_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2fTOklTjdMM-1-rgb_front.mp4",
+  "duration_sec": 33.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.01,
+      "end": 33.14,
+      "label": "Most cars now have them under the hood easiest to service, out of the passenger compartment. We're going to check for dirty terminals, rust, and maybe loose connections.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Most cars now have them under the hood easiest to service, out of the passenger compartment. We're going to check for dirty terminals, rust, and maybe loose connections.",
+  "metadata": {
+    "video_id": "2fTOklTjdMM",
+    "sentence_id": "2fTOklTjdMM_5_6",
+    "video_name": "2fTOklTjdMM-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.436119+00:00Z"
+  }
+}

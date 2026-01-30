@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "45XYg7z7CdQ_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/45XYg7z7CdQ-5-rgb_front.mp4",
+  "duration_sec": 47.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.28,
+      "end": 47.13,
+      "label": "So you want to take this in to consideration when purchasing a winter horse blanket is how easy is it to clean and care for.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you want to take this in to consideration when purchasing a winter horse blanket is how easy is it to clean and care for.",
+  "metadata": {
+    "video_id": "45XYg7z7CdQ",
+    "sentence_id": "45XYg7z7CdQ_7",
+    "video_name": "45XYg7z7CdQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.849074+00:00Z"
+  }
+}

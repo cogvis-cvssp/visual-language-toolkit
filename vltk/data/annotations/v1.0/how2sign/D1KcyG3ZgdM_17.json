@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D1KcyG3ZgdM_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D1KcyG3ZgdM-8-rgb_front.mp4",
+  "duration_sec": 84.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.95,
+      "end": 84.35,
+      "label": "So when covering gray, make sure you're looking for something that has 100% gray coverage on the box and in the instructions.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So when covering gray, make sure you're looking for something that has 100% gray coverage on the box and in the instructions.",
+  "metadata": {
+    "video_id": "D1KcyG3ZgdM",
+    "sentence_id": "D1KcyG3ZgdM_17",
+    "video_name": "D1KcyG3ZgdM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.640424+00:00Z"
+  }
+}

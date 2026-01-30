@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cTsJTnEs_hs_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cTsJTnEs_hs-1-rgb_front.mp4",
+  "duration_sec": 72.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 58.61,
+      "end": 72.15,
+      "label": "You see he has his body straight up and when he kicks through watch how high his leg extension is when he kicks through (video demo).",
+      "tier": "translation"
+    }
+  ],
+  "text": "You see he has his body straight up and when he kicks through watch how high his leg extension is when he kicks through (video demo).",
+  "metadata": {
+    "video_id": "cTsJTnEs_hs",
+    "sentence_id": "cTsJTnEs_hs_10",
+    "video_name": "cTsJTnEs_hs-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.033346+00:00Z"
+  }
+}

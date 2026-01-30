@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XbnlAIu95Uw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XbnlAIu95Uw.mp4",
+  "glosses": [
+    "mister alderman ptolemy tortoise"
+  ],
+  "metadata": {
+    "word": "mister alderman ptolemy tortoise",
+    "entry_word": "mister alderman ptolemy tortoise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XbnlAIu95Uw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mister-alderman-ptolemy-tortoise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.613210+00:00Z"
+  }
+}

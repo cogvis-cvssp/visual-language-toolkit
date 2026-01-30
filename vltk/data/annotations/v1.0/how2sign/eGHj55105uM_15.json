@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eGHj55105uM_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eGHj55105uM-5-rgb_front.mp4",
+  "duration_sec": 100.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 94.67,
+      "end": 100.3,
+      "label": "This particular one is a key chain style or I have used them as zipper pulls.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This particular one is a key chain style or I have used them as zipper pulls.",
+  "metadata": {
+    "video_id": "eGHj55105uM",
+    "sentence_id": "eGHj55105uM_15",
+    "video_name": "eGHj55105uM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.387302+00:00Z"
+  }
+}

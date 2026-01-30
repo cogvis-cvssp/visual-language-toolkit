@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1GOCWKAvuH8_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1GOCWKAvuH8-5-rgb_front.mp4",
+  "duration_sec": 112.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 106.85,
+      "end": 112.59,
+      "label": "So what you're going to do is turn to a finer grind.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what you're going to do is turn to a finer grind.",
+  "metadata": {
+    "video_id": "1GOCWKAvuH8",
+    "sentence_id": "1GOCWKAvuH8_13",
+    "video_name": "1GOCWKAvuH8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.834228+00:00Z"
+  }
+}

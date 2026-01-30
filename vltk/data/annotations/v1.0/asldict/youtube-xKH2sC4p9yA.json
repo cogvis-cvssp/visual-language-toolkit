@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xKH2sC4p9yA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xKH2sC4p9yA.mp4",
+  "glosses": [
+    "gougehighway robberysoak"
+  ],
+  "metadata": {
+    "word": "gougehighway robberysoak",
+    "entry_word": "gouge,highway robbery,soak",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xKH2sC4p9yA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gougehighway-robberysoak"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.292402+00:00Z"
+  }
+}

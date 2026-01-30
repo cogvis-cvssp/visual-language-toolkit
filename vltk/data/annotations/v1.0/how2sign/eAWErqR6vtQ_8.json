@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eAWErqR6vtQ_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eAWErqR6vtQ-8-rgb_front.mp4",
+  "duration_sec": 40.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.36,
+      "end": 40.9,
+      "label": "That person's going to look at somebody else and say zop.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That person's going to look at somebody else and say zop.",
+  "metadata": {
+    "video_id": "eAWErqR6vtQ",
+    "sentence_id": "eAWErqR6vtQ_8",
+    "video_name": "eAWErqR6vtQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.355597+00:00Z"
+  }
+}

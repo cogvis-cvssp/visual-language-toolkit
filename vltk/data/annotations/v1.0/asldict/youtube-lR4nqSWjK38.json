@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lR4nqSWjK38",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lR4nqSWjK38.mp4",
+  "glosses": [
+    "punnett"
+  ],
+  "metadata": {
+    "word": "punnett",
+    "entry_word": "punnett",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lR4nqSWjK38.mp4",
+    "word_page_link": "https://www.signasl.org/sign/punnett"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.178860+00:00Z"
+  }
+}

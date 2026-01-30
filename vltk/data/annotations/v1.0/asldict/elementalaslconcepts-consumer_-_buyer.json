@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-consumer_-_buyer",
+  "dataset": "asldict",
+  "video_relative_path": "videos/consumer_-_buyer.mp4",
+  "glosses": [
+    "consumer buyer"
+  ],
+  "metadata": {
+    "word": "consumer buyer",
+    "entry_word": "consumer (buyer)",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/consumer_-_buyer.mp4",
+    "word_page_link": "https://www.signasl.org/sign/consumer-buyer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.187594+00:00Z"
+  }
+}

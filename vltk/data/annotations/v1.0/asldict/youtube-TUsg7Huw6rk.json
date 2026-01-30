@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TUsg7Huw6rk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TUsg7Huw6rk.mp4",
+  "glosses": [
+    "workhouse"
+  ],
+  "metadata": {
+    "word": "workhouse",
+    "entry_word": "workhouse",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TUsg7Huw6rk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/workhouse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.271191+00:00Z"
+  }
+}

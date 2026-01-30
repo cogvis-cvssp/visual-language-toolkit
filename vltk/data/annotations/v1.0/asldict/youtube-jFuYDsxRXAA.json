@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jFuYDsxRXAA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jFuYDsxRXAA.mp4",
+  "glosses": [
+    "weve"
+  ],
+  "metadata": {
+    "word": "weve",
+    "entry_word": "we've",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jFuYDsxRXAA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/weve"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.053406+00:00Z"
+  }
+}

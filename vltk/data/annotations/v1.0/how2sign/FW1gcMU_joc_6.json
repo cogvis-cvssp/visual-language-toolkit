@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FW1gcMU_joc_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FW1gcMU_joc-5-rgb_front.mp4",
+  "duration_sec": 84.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 69.32,
+      "end": 84.31,
+      "label": "The other main thing to know is that anti bacterial hand jells will actually make the henna fad faster as I've learned from experience.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The other main thing to know is that anti bacterial hand jells will actually make the henna fad faster as I've learned from experience.",
+  "metadata": {
+    "video_id": "FW1gcMU_joc",
+    "sentence_id": "FW1gcMU_joc_6",
+    "video_name": "FW1gcMU_joc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.252770+00:00Z"
+  }
+}

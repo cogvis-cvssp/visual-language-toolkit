@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-SANTA-CLAUS-2013",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SANTA-CLAUS-2013.mp4",
+  "glosses": [
+    "Xmas"
+  ],
+  "metadata": {
+    "word": "Xmas",
+    "entry_word": "Christmas",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/SANTA-CLAUS-2013.mp4",
+    "word_page_link": "https://www.signasl.org/sign/xmas"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.346879+00:00Z"
+  }
+}

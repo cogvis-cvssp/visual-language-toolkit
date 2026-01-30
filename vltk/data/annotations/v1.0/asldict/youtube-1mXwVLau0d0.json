@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1mXwVLau0d0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1mXwVLau0d0.mp4",
+  "glosses": [
+    "contacts"
+  ],
+  "metadata": {
+    "word": "contacts",
+    "entry_word": "contact",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1mXwVLau0d0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/contacts"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.190832+00:00Z"
+  }
+}

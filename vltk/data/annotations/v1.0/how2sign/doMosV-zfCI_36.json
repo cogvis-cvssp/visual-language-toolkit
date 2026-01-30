@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "doMosV-zfCI_36",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/doMosV-zfCI-2-rgb_front.mp4",
+  "duration_sec": 163.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 154.04,
+      "end": 163.21,
+      "label": "Pull the breath up to the highest part that you can get it and then relax it down as if a balloon is deflating.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Pull the breath up to the highest part that you can get it and then relax it down as if a balloon is deflating.",
+  "metadata": {
+    "video_id": "doMosV-zfCI",
+    "sentence_id": "doMosV-zfCI_36",
+    "video_name": "doMosV-zfCI-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.296392+00:00Z"
+  }
+}

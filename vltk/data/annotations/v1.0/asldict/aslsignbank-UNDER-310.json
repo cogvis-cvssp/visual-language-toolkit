@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-UNDER-310",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UNDER-310.mp4",
+  "glosses": [
+    "on a lower floor"
+  ],
+  "metadata": {
+    "word": "on a lower floor",
+    "entry_word": "below",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/UNDER-310.mp4",
+    "word_page_link": "https://www.signasl.org/sign/on-a-lower-floor"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.647596+00:00Z"
+  }
+}

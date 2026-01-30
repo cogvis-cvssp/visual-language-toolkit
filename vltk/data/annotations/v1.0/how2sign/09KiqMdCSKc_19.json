@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "09KiqMdCSKc_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/09KiqMdCSKc-8-rgb_front.mp4",
+  "duration_sec": 81.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.02,
+      "end": 81.24,
+      "label": "Whatever I do on top, I normally do a little bit on the bottom just so that it's all blended and smooth looking.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Whatever I do on top, I normally do a little bit on the bottom just so that it's all blended and smooth looking.",
+  "metadata": {
+    "video_id": "09KiqMdCSKc",
+    "sentence_id": "09KiqMdCSKc_19",
+    "video_name": "09KiqMdCSKc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.754643+00:00Z"
+  }
+}

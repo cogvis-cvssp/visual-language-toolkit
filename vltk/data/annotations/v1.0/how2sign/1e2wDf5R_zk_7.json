@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1e2wDf5R_zk_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1e2wDf5R_zk-8-rgb_front.mp4",
+  "duration_sec": 77.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.34,
+      "end": 77.01,
+      "label": "The materials that we are going to use, they are water-based clay, and I'm going to use the gray one.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The materials that we are going to use, they are water-based clay, and I'm going to use the gray one.",
+  "metadata": {
+    "video_id": "1e2wDf5R_zk",
+    "sentence_id": "1e2wDf5R_zk_7",
+    "video_name": "1e2wDf5R_zk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.547834+00:00Z"
+  }
+}

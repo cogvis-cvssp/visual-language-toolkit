@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1eulcDdoVQ_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1eulcDdoVQ-5-rgb_front.mp4",
+  "duration_sec": 160.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 145.86,
+      "end": 160.26,
+      "label": "If it is in place of a meal, however, you want to have--bank on five to seven different appetizers, and again, two to three per person.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If it is in place of a meal, however, you want to have--bank on five to seven different appetizers, and again, two to three per person.",
+  "metadata": {
+    "video_id": "-1eulcDdoVQ",
+    "sentence_id": "-1eulcDdoVQ_10",
+    "video_name": "-1eulcDdoVQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.066334+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391909281.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391909281.sd.mp4?s=144c8d799489579ab359ee9e82edb99d773d5fa7&profile_id=164",
+  "glosses": [
+    "sum"
+  ],
+  "metadata": {
+    "word": "sum",
+    "entry_word": "core",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391909281.sd.mp4?s=144c8d799489579ab359ee9e82edb99d773d5fa7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sum"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.960242+00:00Z"
+  }
+}

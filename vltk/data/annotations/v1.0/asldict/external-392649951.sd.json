@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392649951.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392649951.sd.mp4?s=87f997ba47f91da28488fa056cd3b2d0f858f4fd&profile_id=164",
+  "glosses": [
+    "competition"
+  ],
+  "metadata": {
+    "word": "competition",
+    "entry_word": "Competition",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392649951.sd.mp4?s=87f997ba47f91da28488fa056cd3b2d0f858f4fd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/competition"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.990138+00:00Z"
+  }
+}

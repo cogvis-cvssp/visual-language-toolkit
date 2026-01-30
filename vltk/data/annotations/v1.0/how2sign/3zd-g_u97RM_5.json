@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3zd-g_u97RM_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3zd-g_u97RM-8-rgb_front.mp4",
+  "duration_sec": 97.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.0,
+      "end": 97.47,
+      "label": "You would keep pulling it out until you finally got through all the fruit, and eventually you would pour all the juice in here filtering it out, all the fruit debris so all you would end up with is the juice of the fruit.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You would keep pulling it out until you finally got through all the fruit, and eventually you would pour all the juice in here filtering it out, all the fruit debris so all you would end up with is the juice of the fruit.",
+  "metadata": {
+    "video_id": "3zd-g_u97RM",
+    "sentence_id": "3zd-g_u97RM_5",
+    "video_name": "3zd-g_u97RM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.820295+00:00Z"
+  }
+}

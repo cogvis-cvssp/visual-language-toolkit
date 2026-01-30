@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-bless%20(alternate%20a)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bless%20(alternate%20a).mp4",
+  "glosses": [
+    "bless alternate a"
+  ],
+  "metadata": {
+    "word": "bless alternate a",
+    "entry_word": "bless (alternate a)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/bless%20(alternate%20a).mp4",
+    "word_page_link": "https://www.signasl.org/sign/bless-alternate-a"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.085294+00:00Z"
+  }
+}

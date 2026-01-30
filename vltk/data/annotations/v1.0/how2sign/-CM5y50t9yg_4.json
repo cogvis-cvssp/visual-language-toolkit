@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-CM5y50t9yg_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-CM5y50t9yg-8-rgb_front.mp4",
+  "duration_sec": 15.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.22,
+      "end": 15.08,
+      "label": "The first thing you need to think about before you go into any race is your nutrition.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The first thing you need to think about before you go into any race is your nutrition.",
+  "metadata": {
+    "video_id": "-CM5y50t9yg",
+    "sentence_id": "-CM5y50t9yg_4",
+    "video_name": "-CM5y50t9yg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.243307+00:00Z"
+  }
+}

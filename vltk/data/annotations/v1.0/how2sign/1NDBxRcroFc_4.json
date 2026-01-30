@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1NDBxRcroFc_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1NDBxRcroFc-5-rgb_front.mp4",
+  "duration_sec": 106.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.39,
+      "end": 106.37,
+      "label": "And then just lastly, a double-pole-double-throw switch; again, it has two different positions, which is why it's double throw, it's kind of an either/or switch, you can see this one here, right?",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then just lastly, a double-pole-double-throw switch; again, it has two different positions, which is why it's double throw, it's kind of an either/or switch, you can see this one here, right?",
+  "metadata": {
+    "video_id": "1NDBxRcroFc",
+    "sentence_id": "1NDBxRcroFc_4",
+    "video_name": "1NDBxRcroFc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.955266+00:00Z"
+  }
+}

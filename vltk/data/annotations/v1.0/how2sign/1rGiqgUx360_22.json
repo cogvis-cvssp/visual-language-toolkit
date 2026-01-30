@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1rGiqgUx360_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1rGiqgUx360-8-rgb_front.mp4",
+  "duration_sec": 156.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 149.33,
+      "end": 156.6,
+      "label": "The male, with eggs, will have his mouth slightly open and one will be able to see the eggs, which start out clear and then darken as the fry develop in them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The male, with eggs, will have his mouth slightly open and one will be able to see the eggs, which start out clear and then darken as the fry develop in them.",
+  "metadata": {
+    "video_id": "1rGiqgUx360",
+    "sentence_id": "1rGiqgUx360_22",
+    "video_name": "1rGiqgUx360-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.972562+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-variable2",
+  "dataset": "asldict",
+  "video_relative_path": "videos/variable2.mp4",
+  "glosses": [
+    "variable"
+  ],
+  "metadata": {
+    "word": "variable",
+    "entry_word": "variable",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/variable2.mp4",
+    "word_page_link": "https://www.signasl.org/sign/variable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.673283+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cJ8HOKaGrlA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cJ8HOKaGrlA.mp4",
+  "glosses": [
+    "work"
+  ],
+  "metadata": {
+    "word": "work",
+    "entry_word": "work",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cJ8HOKaGrlA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/work"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.260947+00:00Z"
+  }
+}

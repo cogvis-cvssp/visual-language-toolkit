@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-itzbdTBbHZY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/itzbdTBbHZY.mp4",
+  "glosses": [
+    "abandon"
+  ],
+  "metadata": {
+    "word": "abandon",
+    "entry_word": "abandon",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/itzbdTBbHZY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/abandon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.016582+00:00Z"
+  }
+}

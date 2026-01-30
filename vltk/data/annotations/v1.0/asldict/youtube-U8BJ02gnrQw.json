@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-U8BJ02gnrQw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/U8BJ02gnrQw.mp4",
+  "glosses": [
+    "in bed"
+  ],
+  "metadata": {
+    "word": "in bed",
+    "entry_word": "in bed",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/U8BJ02gnrQw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/in-bed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.621072+00:00Z"
+  }
+}

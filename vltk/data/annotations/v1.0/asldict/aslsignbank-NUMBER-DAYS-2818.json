@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-NUMBER-DAYS-2818",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NUMBER-DAYS-2818.mp4",
+  "glosses": [
+    "twenty four hours"
+  ],
+  "metadata": {
+    "word": "twenty four hours",
+    "entry_word": "nine days",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/NUMBER-DAYS-2818.mp4",
+    "word_page_link": "https://www.signasl.org/sign/twenty-four-hours"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.113798+00:00Z"
+  }
+}

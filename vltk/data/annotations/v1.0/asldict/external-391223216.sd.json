@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391223216.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391223216.sd.mp4?s=f8932af4865ba93df404db1f53056a150d393c98&profile_id=164",
+  "glosses": [
+    "burnaby bc"
+  ],
+  "metadata": {
+    "word": "burnaby bc",
+    "entry_word": "Burnaby, B.C.",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391223216.sd.mp4?s=f8932af4865ba93df404db1f53056a150d393c98&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/burnaby-bc"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.766107+00:00Z"
+  }
+}

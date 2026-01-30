@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5sFOPW5LyA4_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5sFOPW5LyA4-8-rgb_front.mp4",
+  "duration_sec": 44.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.87,
+      "end": 44.7,
+      "label": "In the Major League level and in the Minor League level, when you get into the professional baseball, they do use wooden bats.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In the Major League level and in the Minor League level, when you get into the professional baseball, they do use wooden bats.",
+  "metadata": {
+    "video_id": "5sFOPW5LyA4",
+    "sentence_id": "5sFOPW5LyA4_13",
+    "video_name": "5sFOPW5LyA4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.185366+00:00Z"
+  }
+}

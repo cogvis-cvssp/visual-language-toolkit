@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-fog",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fog.mp4",
+  "glosses": [
+    "fog"
+  ],
+  "metadata": {
+    "word": "fog",
+    "entry_word": "fog",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/fog.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fog"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.326167+00:00Z"
+  }
+}

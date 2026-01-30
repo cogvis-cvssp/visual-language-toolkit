@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392382174.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392382174.sd.mp4?s=f1610e8ed487895d62233adaee3f36e2c5373ae6&profile_id=164",
+  "glosses": [
+    "Niagara Falls"
+  ],
+  "metadata": {
+    "word": "Niagara Falls",
+    "entry_word": "Niagara Falls",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392382174.sd.mp4?s=f1610e8ed487895d62233adaee3f36e2c5373ae6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/niagara-falls"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.252307+00:00Z"
+  }
+}

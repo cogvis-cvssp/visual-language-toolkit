@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "57bbRJn0xec_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/57bbRJn0xec-1-rgb_front.mp4",
+  "duration_sec": 89.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.24,
+      "end": 89.08,
+      "label": "As you progress, you can actually, from the gym start at like the 25s and work your way all the way down to the 5 lb.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you progress, you can actually, from the gym start at like the 25s and work your way all the way down to the 5 lb.",
+  "metadata": {
+    "video_id": "57bbRJn0xec",
+    "sentence_id": "57bbRJn0xec_19",
+    "video_name": "57bbRJn0xec-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.031815+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0yIzZP0UGdw_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0yIzZP0UGdw-8-rgb_front.mp4",
+  "duration_sec": 10.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.53,
+      "end": 10.23,
+      "label": "It has a back direction and a forward direction.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It has a back direction and a forward direction.",
+  "metadata": {
+    "video_id": "0yIzZP0UGdw",
+    "sentence_id": "0yIzZP0UGdw_2",
+    "video_name": "0yIzZP0UGdw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.231292+00:00Z"
+  }
+}

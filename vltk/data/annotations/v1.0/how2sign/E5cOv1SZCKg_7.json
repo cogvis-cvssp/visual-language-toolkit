@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E5cOv1SZCKg_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E5cOv1SZCKg-3-rgb_front.mp4",
+  "duration_sec": 70.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.56,
+      "end": 70.56,
+      "label": "Now weâre going to do the same thing on the other side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now weâre going to do the same thing on the other side.",
+  "metadata": {
+    "video_id": "E5cOv1SZCKg",
+    "sentence_id": "E5cOv1SZCKg_7",
+    "video_name": "E5cOv1SZCKg-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.948756+00:00Z"
+  }
+}

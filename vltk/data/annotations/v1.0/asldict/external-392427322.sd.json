@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392427322.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392427322.sd.mp4?s=b11cdb8319bd466f352ce5f4be2bb27c33d3c305&profile_id=164",
+  "glosses": [
+    "propaganda"
+  ],
+  "metadata": {
+    "word": "propaganda",
+    "entry_word": "Propaganda",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392427322.sd.mp4?s=b11cdb8319bd466f352ce5f4be2bb27c33d3c305&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/propaganda"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.050710+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "09cQe0gC2-0_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/09cQe0gC2-0-8-rgb_front.mp4",
+  "duration_sec": 3.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.62,
+      "end": 3.83,
+      "label": "Hi, my name's Chance Platt from Humphries Archery here in American Fork, Utah.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, my name's Chance Platt from Humphries Archery here in American Fork, Utah.",
+  "metadata": {
+    "video_id": "09cQe0gC2-0",
+    "sentence_id": "09cQe0gC2-0_0",
+    "video_name": "09cQe0gC2-0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.758996+00:00Z"
+  }
+}

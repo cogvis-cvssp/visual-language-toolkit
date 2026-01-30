@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1cbTN8a73zo_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1cbTN8a73zo-5-rgb_front.mp4",
+  "duration_sec": 135.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 112.48,
+      "end": 135.57,
+      "label": "If you need to figure out what that is, you come down to the bottom of the Ephemeris on the second part of the page and you'll see that it gives the exact moment in time the moon changes from one sign of the Zodiac to the other.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you need to figure out what that is, you come down to the bottom of the Ephemeris on the second part of the page and you'll see that it gives the exact moment in time the moon changes from one sign of the Zodiac to the other.",
+  "metadata": {
+    "video_id": "1cbTN8a73zo",
+    "sentence_id": "1cbTN8a73zo_12",
+    "video_name": "1cbTN8a73zo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.502799+00:00Z"
+  }
+}

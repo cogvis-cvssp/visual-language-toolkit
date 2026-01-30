@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1qBxhsvMUps_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1qBxhsvMUps-8-rgb_front.mp4",
+  "duration_sec": 94.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.6,
+      "end": 94.57,
+      "label": "If you have got a goal and you want to get up to a higher walking pace push yourself, come back and recover a little bit, try to get up to that mark, the closer you work towards it the more you will be able to get there but overall if you don't know how fast to walk and you feel like you are walking too fast or you are a little cautious there is probably good reason.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you have got a goal and you want to get up to a higher walking pace push yourself, come back and recover a little bit, try to get up to that mark, the closer you work towards it the more you will be able to get there but overall if you don't know how fast to walk and you feel like you are walking too fast or you are a little cautious there is probably good reason.",
+  "metadata": {
+    "video_id": "1qBxhsvMUps",
+    "sentence_id": "1qBxhsvMUps_11",
+    "video_name": "1qBxhsvMUps-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.945416+00:00Z"
+  }
+}

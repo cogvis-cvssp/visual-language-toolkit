@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EsYrlSOF6DQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EsYrlSOF6DQ.mp4",
+  "glosses": [
+    "better watch out"
+  ],
+  "metadata": {
+    "word": "better watch out",
+    "entry_word": "better watch out",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EsYrlSOF6DQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/better-watch-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.919072+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bSr7V1-5eUI_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bSr7V1-5eUI-8-rgb_front.mp4",
+  "duration_sec": 53.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.72,
+      "end": 53.8,
+      "label": "You want to know their water requirements, be it PH and temperatures and things like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to know their water requirements, be it PH and temperatures and things like that.",
+  "metadata": {
+    "video_id": "bSr7V1-5eUI",
+    "sentence_id": "bSr7V1-5eUI_11",
+    "video_name": "bSr7V1-5eUI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.735478+00:00Z"
+  }
+}

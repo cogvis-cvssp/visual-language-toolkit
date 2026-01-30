@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-00cp1iGiDw_10_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-00cp1iGiDw-5-rgb_front.mp4",
+  "duration_sec": 146.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 129.95,
+      "end": 146.78,
+      "label": "So that is one option. Another option is if you know your dog has fleas there is something called cap star and this is a product that is oral product.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that is one option. Another option is if you know your dog has fleas there is something called cap star and this is a product that is oral product.",
+  "metadata": {
+    "video_id": "-00cp1iGiDw",
+    "sentence_id": "-00cp1iGiDw_10_11",
+    "video_name": "-00cp1iGiDw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.019335+00:00Z"
+  }
+}

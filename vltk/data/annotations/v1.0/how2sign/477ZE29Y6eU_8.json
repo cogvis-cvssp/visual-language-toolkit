@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "477ZE29Y6eU_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/477ZE29Y6eU-8-rgb_front.mp4",
+  "duration_sec": 78.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.85,
+      "end": 78.62,
+      "label": "It doesn't do much good if you're showing a horse to have him smooth and shiny up to right here and then his chest and head is hairy cause then you're going to need to body clip that and once you body clip it he's going to be cold there and then you're going to need to apply a hood.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It doesn't do much good if you're showing a horse to have him smooth and shiny up to right here and then his chest and head is hairy cause then you're going to need to body clip that and once you body clip it he's going to be cold there and then you're going to need to apply a hood.",
+  "metadata": {
+    "video_id": "477ZE29Y6eU",
+    "sentence_id": "477ZE29Y6eU_8",
+    "video_name": "477ZE29Y6eU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.874865+00:00Z"
+  }
+}

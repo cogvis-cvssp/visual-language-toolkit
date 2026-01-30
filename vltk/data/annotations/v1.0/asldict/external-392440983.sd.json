@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392440983.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392440983.sd.mp4?s=e3d22d37ef76d08ba1afbe37728f9b98887c0f32&profile_id=164",
+  "glosses": [
+    "Resurrection"
+  ],
+  "metadata": {
+    "word": "Resurrection",
+    "entry_word": "Resurrection",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392440983.sd.mp4?s=e3d22d37ef76d08ba1afbe37728f9b98887c0f32&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/resurrection"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.911833+00:00Z"
+  }
+}

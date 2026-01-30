@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fyFTnt9w9Q_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fyFTnt9w9Q-5-rgb_front.mp4",
+  "duration_sec": 57.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.21,
+      "end": 57.85,
+      "label": "So, you just hold this pose; ideally hold it for a minute or longer and that means you're going to be pretty strong in the mid section and in the upper legs and you'll have good endurance and then just go to other side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, you just hold this pose; ideally hold it for a minute or longer and that means you're going to be pretty strong in the mid section and in the upper legs and you'll have good endurance and then just go to other side.",
+  "metadata": {
+    "video_id": "-fyFTnt9w9Q",
+    "sentence_id": "-fyFTnt9w9Q_3",
+    "video_name": "-fyFTnt9w9Q-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.462213+00:00Z"
+  }
+}

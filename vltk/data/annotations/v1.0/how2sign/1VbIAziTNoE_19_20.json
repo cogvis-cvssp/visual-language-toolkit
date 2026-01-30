@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1VbIAziTNoE_19_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1VbIAziTNoE-5-rgb_front.mp4",
+  "duration_sec": 120.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.64,
+      "end": 120.42,
+      "label": "So, you go, \"Five, four, three,\"\" but you don't say, \"\"Two\"\" or \"\"One.\"\" And then, of course, you always give your cue at the end, that way they know, ok, they're coming on, they're going to be there, they're going to be talking.\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, you go, \"Five, four, three,\"\" but you don't say, \"\"Two\"\" or \"\"One.\"\" And then, of course, you always give your cue at the end, that way they know, ok, they're coming on, they're going to be there, they're going to be talking.\"",
+  "metadata": {
+    "video_id": "1VbIAziTNoE",
+    "sentence_id": "1VbIAziTNoE_19_20",
+    "video_name": "1VbIAziTNoE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.241003+00:00Z"
+  }
+}

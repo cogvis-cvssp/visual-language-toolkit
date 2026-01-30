@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E9l9MijxduM_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E9l9MijxduM-5-rgb_front.mp4",
+  "duration_sec": 89.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.95,
+      "end": 89.11,
+      "label": "It has to be an even jump ball situation where I go up for it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It has to be an even jump ball situation where I go up for it.",
+  "metadata": {
+    "video_id": "E9l9MijxduM",
+    "sentence_id": "E9l9MijxduM_16",
+    "video_name": "E9l9MijxduM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.958614+00:00Z"
+  }
+}

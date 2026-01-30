@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2qYc4PAW72o_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2qYc4PAW72o-8-rgb_front.mp4",
+  "duration_sec": 51.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.71,
+      "end": 51.45,
+      "label": "So what we're going to have Ben show and demonstrate right now is how it looks first of all when you flash to the high post, then when you get the ball in the high post, you want to catch and immediately turn and face the basket to see if you're either going to dump down off a pass or if you're going to shoot the ball.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what we're going to have Ben show and demonstrate right now is how it looks first of all when you flash to the high post, then when you get the ball in the high post, you want to catch and immediately turn and face the basket to see if you're either going to dump down off a pass or if you're going to shoot the ball.",
+  "metadata": {
+    "video_id": "2qYc4PAW72o",
+    "sentence_id": "2qYc4PAW72o_5",
+    "video_name": "2qYc4PAW72o-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.491491+00:00Z"
+  }
+}

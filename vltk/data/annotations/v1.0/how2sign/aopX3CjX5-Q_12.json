@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aopX3CjX5-Q_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aopX3CjX5-Q-1-rgb_front.mp4",
+  "duration_sec": 128.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 124.85,
+      "end": 128.02,
+      "label": "You could drop it on the floor and it won't break.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You could drop it on the floor and it won't break.",
+  "metadata": {
+    "video_id": "aopX3CjX5-Q",
+    "sentence_id": "aopX3CjX5-Q_12",
+    "video_name": "aopX3CjX5-Q-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.571775+00:00Z"
+  }
+}

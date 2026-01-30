@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UC2EHp4WdnM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UC2EHp4WdnM.mp4",
+  "glosses": [
+    "propensity"
+  ],
+  "metadata": {
+    "word": "propensity",
+    "entry_word": "propensities",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UC2EHp4WdnM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/propensity"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.056063+00:00Z"
+  }
+}

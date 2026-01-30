@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391200834.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391200834.sd.mp4?s=cb47ce49d7d63b757e3782e15f119cff3fe56d91&profile_id=164",
+  "glosses": [
+    "welfare"
+  ],
+  "metadata": {
+    "word": "welfare",
+    "entry_word": "Benefit",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391200834.sd.mp4?s=cb47ce49d7d63b757e3782e15f119cff3fe56d91&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/welfare"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.021260+00:00Z"
+  }
+}

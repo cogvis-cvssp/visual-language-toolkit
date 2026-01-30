@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--NMf6N5ax3c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-NMf6N5ax3c.mp4",
+  "glosses": [
+    "porousness"
+  ],
+  "metadata": {
+    "word": "porousness",
+    "entry_word": "porosity",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-NMf6N5ax3c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/porousness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.691375+00:00Z"
+  }
+}

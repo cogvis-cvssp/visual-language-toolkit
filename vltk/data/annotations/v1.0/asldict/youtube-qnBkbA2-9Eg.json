@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qnBkbA2-9Eg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qnBkbA2-9Eg.mp4",
+  "glosses": [
+    "themselves"
+  ],
+  "metadata": {
+    "word": "themselves",
+    "entry_word": "themselves",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qnBkbA2-9Eg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/themselves"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.429519+00:00Z"
+  }
+}

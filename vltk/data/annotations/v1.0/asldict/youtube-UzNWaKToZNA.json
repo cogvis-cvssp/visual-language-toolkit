@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UzNWaKToZNA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UzNWaKToZNA.mp4",
+  "glosses": [
+    "stature"
+  ],
+  "metadata": {
+    "word": "stature",
+    "entry_word": "stature",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UzNWaKToZNA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stature"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.576421+00:00Z"
+  }
+}

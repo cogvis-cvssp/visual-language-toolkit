@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fECrn3CsoYc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fECrn3CsoYc.mp4",
+  "glosses": [
+    "circle the wagons"
+  ],
+  "metadata": {
+    "word": "circle the wagons",
+    "entry_word": "circle the wagons",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fECrn3CsoYc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/circle-the-wagons"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.584699+00:00Z"
+  }
+}

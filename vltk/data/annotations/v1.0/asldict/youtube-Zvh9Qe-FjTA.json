@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Zvh9Qe-FjTA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Zvh9Qe-FjTA.mp4",
+  "glosses": [
+    "cauliflower"
+  ],
+  "metadata": {
+    "word": "cauliflower",
+    "entry_word": "cauliflower",
+    "entry_source": "Obscure ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Zvh9Qe-FjTA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cauliflower"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.207132+00:00Z"
+  }
+}

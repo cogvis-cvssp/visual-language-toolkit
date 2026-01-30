@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CITqUVKneOc_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CITqUVKneOc-8-rgb_front.mp4",
+  "duration_sec": 71.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.11,
+      "end": 71.31,
+      "label": "A good way to avoid causing sparks at the battery with your wrench is to begin by disconnecting the negative terminal first.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A good way to avoid causing sparks at the battery with your wrench is to begin by disconnecting the negative terminal first.",
+  "metadata": {
+    "video_id": "CITqUVKneOc",
+    "sentence_id": "CITqUVKneOc_11",
+    "video_name": "CITqUVKneOc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.458204+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-classification",
+  "dataset": "asldict",
+  "video_relative_path": "videos/classification.mp4",
+  "glosses": [
+    "compartmentalization"
+  ],
+  "metadata": {
+    "word": "compartmentalization",
+    "entry_word": "classification",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/classification.mp4",
+    "word_page_link": "https://www.signasl.org/sign/compartmentalization"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.979635+00:00Z"
+  }
+}

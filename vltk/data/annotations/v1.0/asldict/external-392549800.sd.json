@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392549800.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392549800.sd.mp4?s=3c3061f582fc276698ddf216dc715fc33130d9a5&profile_id=164",
+  "glosses": [
+    "uniformity"
+  ],
+  "metadata": {
+    "word": "uniformity",
+    "entry_word": "Uniformity",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392549800.sd.mp4?s=3c3061f582fc276698ddf216dc715fc33130d9a5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/uniformity"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.390866+00:00Z"
+  }
+}

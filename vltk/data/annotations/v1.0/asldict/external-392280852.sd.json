@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392280852.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392280852.sd.mp4?s=0e1aa0ed80b99a0f5fcea90b9a63c51402cf69eb&profile_id=164",
+  "glosses": [
+    "Makedonija"
+  ],
+  "metadata": {
+    "word": "Makedonija",
+    "entry_word": "Macedonia",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392280852.sd.mp4?s=0e1aa0ed80b99a0f5fcea90b9a63c51402cf69eb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/makedonija"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.115632+00:00Z"
+  }
+}

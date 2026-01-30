@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-951",
+  "dataset": "asldict",
+  "video_relative_path": "videos/951.mp4",
+  "glosses": [
+    "combination"
+  ],
+  "metadata": {
+    "word": "combination",
+    "entry_word": "combination",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/951.mp4",
+    "word_page_link": "https://www.signasl.org/sign/combination"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.876837+00:00Z"
+  }
+}

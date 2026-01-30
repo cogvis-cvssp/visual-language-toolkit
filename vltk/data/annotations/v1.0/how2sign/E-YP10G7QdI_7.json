@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E-YP10G7QdI_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E-YP10G7QdI-3-rgb_front.mp4",
+  "duration_sec": 50.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.26,
+      "end": 50.11,
+      "label": "We're going to start right in the center smear it around like this, if you get to much on there as you tip it, which we don't want to do, as we tip it wax rolls off runs down the side glaze won't stick to there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to start right in the center smear it around like this, if you get to much on there as you tip it, which we don't want to do, as we tip it wax rolls off runs down the side glaze won't stick to there.",
+  "metadata": {
+    "video_id": "E-YP10G7QdI",
+    "sentence_id": "E-YP10G7QdI_7",
+    "video_name": "E-YP10G7QdI-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.927161+00:00Z"
+  }
+}

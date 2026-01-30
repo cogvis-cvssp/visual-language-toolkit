@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391166281.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391166281.sd.mp4?s=466e7df2acd1f20aa1ebcab8087363494a716c77&profile_id=164",
+  "glosses": [
+    "counterpoison"
+  ],
+  "metadata": {
+    "word": "counterpoison",
+    "entry_word": "Antidote",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391166281.sd.mp4?s=466e7df2acd1f20aa1ebcab8087363494a716c77&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/counterpoison"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.390617+00:00Z"
+  }
+}

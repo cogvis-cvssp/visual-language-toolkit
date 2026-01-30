@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dR5U_NeNx18_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dR5U_NeNx18-5-rgb_front.mp4",
+  "duration_sec": 125.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 118.92,
+      "end": 125.85,
+      "label": "I'm Sundae with Natural Sundae, take care.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm Sundae with Natural Sundae, take care.",
+  "metadata": {
+    "video_id": "dR5U_NeNx18",
+    "sentence_id": "dR5U_NeNx18_8",
+    "video_name": "dR5U_NeNx18-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.211239+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aPlDljTG2Bo_17_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aPlDljTG2Bo-1-rgb_front.mp4",
+  "duration_sec": 83.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.02,
+      "end": 83.82,
+      "label": "One of these things can be foraging, you can do... So the bird is hungry, suddenly when you leave the room, either to go to work or if you need to get a task done, you hide some treats in their cage and then you leave the room.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One of these things can be foraging, you can do... So the bird is hungry, suddenly when you leave the room, either to go to work or if you need to get a task done, you hide some treats in their cage and then you leave the room.",
+  "metadata": {
+    "video_id": "aPlDljTG2Bo",
+    "sentence_id": "aPlDljTG2Bo_17_18",
+    "video_name": "aPlDljTG2Bo-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.491291+00:00Z"
+  }
+}

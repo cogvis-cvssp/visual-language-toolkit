@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-C2bKOQDCk_Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/C2bKOQDCk_Q.mp4",
+  "glosses": [
+    "juicier"
+  ],
+  "metadata": {
+    "word": "juicier",
+    "entry_word": "juicier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/C2bKOQDCk_Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/juicier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.242247+00:00Z"
+  }
+}

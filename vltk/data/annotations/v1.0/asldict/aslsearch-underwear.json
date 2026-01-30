@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-underwear",
+  "dataset": "asldict",
+  "video_relative_path": "videos/underwear.mp4",
+  "glosses": [
+    "underwear"
+  ],
+  "metadata": {
+    "word": "underwear",
+    "entry_word": "underwear",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/underwear.mp4",
+    "word_page_link": "https://www.signasl.org/sign/underwear"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.316431+00:00Z"
+  }
+}

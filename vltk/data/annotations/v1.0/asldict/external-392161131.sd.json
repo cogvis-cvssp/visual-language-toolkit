@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392161131.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392161131.sd.mp4?s=980e06c3a13f9dd7dc84ee7fae1dcf0203007354&profile_id=164",
+  "glosses": [
+    "throttle"
+  ],
+  "metadata": {
+    "word": "throttle",
+    "entry_word": "Gun",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392161131.sd.mp4?s=980e06c3a13f9dd7dc84ee7fae1dcf0203007354&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/throttle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.538153+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392517091.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392517091.sd.mp4?s=bcd11b74081bb46f24bd5eba826eeae8c05c3afc&profile_id=164",
+  "glosses": [
+    "thump"
+  ],
+  "metadata": {
+    "word": "thump",
+    "entry_word": "Thump",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392517091.sd.mp4?s=bcd11b74081bb46f24bd5eba826eeae8c05c3afc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thump"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.559669+00:00Z"
+  }
+}

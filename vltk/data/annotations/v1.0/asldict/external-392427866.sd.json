@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392427866.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392427866.sd.mp4?s=16d242d9ee196554685919a1b10790da0b14fccb&profile_id=164",
+  "glosses": [
+    "Protestant"
+  ],
+  "metadata": {
+    "word": "Protestant",
+    "entry_word": "Protestant",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392427866.sd.mp4?s=16d242d9ee196554685919a1b10790da0b14fccb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/protestant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.085199+00:00Z"
+  }
+}

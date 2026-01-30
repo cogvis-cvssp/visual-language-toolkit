@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a5BJCnXAxWU_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a5BJCnXAxWU-8-rgb_front.mp4",
+  "duration_sec": 90.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.97,
+      "end": 90.43,
+      "label": "Now I'm going to take my plant pot and turn it upside down like this, and then take it down on to the bat and line it up with one of those circles.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now I'm going to take my plant pot and turn it upside down like this, and then take it down on to the bat and line it up with one of those circles.",
+  "metadata": {
+    "video_id": "a5BJCnXAxWU",
+    "sentence_id": "a5BJCnXAxWU_14",
+    "video_name": "a5BJCnXAxWU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.387746+00:00Z"
+  }
+}

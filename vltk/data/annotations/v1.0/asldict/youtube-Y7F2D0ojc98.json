@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Y7F2D0ojc98",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Y7F2D0ojc98.mp4",
+  "glosses": [
+    "courtyard"
+  ],
+  "metadata": {
+    "word": "courtyard",
+    "entry_word": "courtyard",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Y7F2D0ojc98.mp4",
+    "word_page_link": "https://www.signasl.org/sign/courtyard"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.426037+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Bt24OQG3gHA_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Bt24OQG3gHA-3-rgb_front.mp4",
+  "duration_sec": 11.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.59,
+      "end": 11.54,
+      "label": "The preparation of the backstroke begins once you see the backstroke flags hanging approximately five yards from the wall.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The preparation of the backstroke begins once you see the backstroke flags hanging approximately five yards from the wall.",
+  "metadata": {
+    "video_id": "Bt24OQG3gHA",
+    "sentence_id": "Bt24OQG3gHA_1",
+    "video_name": "Bt24OQG3gHA-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.387759+00:00Z"
+  }
+}

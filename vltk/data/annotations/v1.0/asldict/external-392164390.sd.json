@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392164390.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392164390.sd.mp4?s=0735f58688f5b7cfe0f7e5d739dcef29fdf7e807&profile_id=164",
+  "glosses": [
+    "holdover"
+  ],
+  "metadata": {
+    "word": "holdover",
+    "entry_word": "Hangover",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392164390.sd.mp4?s=0735f58688f5b7cfe0f7e5d739dcef29fdf7e807&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/holdover"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.114915+00:00Z"
+  }
+}

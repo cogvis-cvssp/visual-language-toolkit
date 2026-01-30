@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392153388.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392153388.sd.mp4?s=062f360bc7ace18be2ba2296db4211d9a7c8bd4e&profile_id=164",
+  "glosses": [
+    "Hellenic"
+  ],
+  "metadata": {
+    "word": "Hellenic",
+    "entry_word": "Greek",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392153388.sd.mp4?s=062f360bc7ace18be2ba2296db4211d9a7c8bd4e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hellenic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.935919+00:00Z"
+  }
+}

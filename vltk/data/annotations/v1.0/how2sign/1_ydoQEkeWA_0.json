@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1_ydoQEkeWA_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1_ydoQEkeWA-8-rgb_front.mp4",
+  "duration_sec": 8.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.02,
+      "end": 8.81,
+      "label": "Part of choosing what drug test is going to be right for you and your use in the home is of course the reason for which you are going to be using it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Part of choosing what drug test is going to be right for you and your use in the home is of course the reason for which you are going to be using it.",
+  "metadata": {
+    "video_id": "1_ydoQEkeWA",
+    "sentence_id": "1_ydoQEkeWA_0",
+    "video_name": "1_ydoQEkeWA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.409422+00:00Z"
+  }
+}

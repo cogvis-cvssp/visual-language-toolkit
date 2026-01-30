@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-946",
+  "dataset": "asldict",
+  "video_relative_path": "videos/946.mp4",
+  "glosses": [
+    "client"
+  ],
+  "metadata": {
+    "word": "client",
+    "entry_word": "Client",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/946.mp4",
+    "word_page_link": "https://www.signasl.org/sign/client"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.689226+00:00Z"
+  }
+}

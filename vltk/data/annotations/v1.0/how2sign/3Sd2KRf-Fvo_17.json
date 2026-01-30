@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Sd2KRf-Fvo_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Sd2KRf-Fvo-5-rgb_front.mp4",
+  "duration_sec": 167.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 160.78,
+      "end": 167.11,
+      "label": "So, for an A, the root's here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, for an A, the root's here.",
+  "metadata": {
+    "video_id": "3Sd2KRf-Fvo",
+    "sentence_id": "3Sd2KRf-Fvo_17",
+    "video_name": "3Sd2KRf-Fvo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.677090+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3PNHgu8nVWA_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3PNHgu8nVWA-5-rgb_front.mp4",
+  "duration_sec": 35.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.35,
+      "end": 35.56,
+      "label": "I went to Englewood School of Massage in Newark, New Jersey, and now, I practice at Paypony Nail and Day Spa.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I went to Englewood School of Massage in Newark, New Jersey, and now, I practice at Paypony Nail and Day Spa.",
+  "metadata": {
+    "video_id": "3PNHgu8nVWA",
+    "sentence_id": "3PNHgu8nVWA_6",
+    "video_name": "3PNHgu8nVWA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.656813+00:00Z"
+  }
+}

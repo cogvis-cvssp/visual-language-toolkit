@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-T1sEvhLMDHs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/T1sEvhLMDHs.mp4",
+  "glosses": [
+    "birthright"
+  ],
+  "metadata": {
+    "word": "birthright",
+    "entry_word": "birthright",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/T1sEvhLMDHs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/birthright"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.011634+00:00Z"
+  }
+}

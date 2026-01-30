@@ -3,24 +3,26 @@ Tests for unified annotation I/O.
 """
 
 import json
-import pytest
-from pathlib import Path
-import tempfile
 import shutil
+import tempfile
+from pathlib import Path
+
+import pytest
 
 from vltk.data.core import Sample, Segment, SegmentList
+from vltk.exceptions import FileNotFoundError as VLTKFileNotFoundError
 from vltk.io.annotations import (
     SCHEMA_VERSION,
     TIER_GLOSS,
     TIER_GLOSS_RH,
     TIER_TRANSLATION,
-    read_unified_annotation,
-    write_unified_annotation,
-    validate_annotation,
-    read_manifest,
-    write_manifest,
     generate_manifest,
     list_samples,
+    read_manifest,
+    read_unified_annotation,
+    validate_annotation,
+    write_manifest,
+    write_unified_annotation,
 )
 
 
@@ -72,10 +74,12 @@ def sample_annotation():
 @pytest.fixture
 def sample_object():
     """Create a Sample object for testing."""
-    segments = SegmentList([
-        Segment(start=0.5, end=1.5, label="HELLO", tier=TIER_GLOSS),
-        Segment(start=1.5, end=2.5, label="WORLD", tier=TIER_GLOSS),
-    ])
+    segments = SegmentList(
+        [
+            Segment(start=0.5, end=1.5, label="HELLO", tier=TIER_GLOSS),
+            Segment(start=1.5, end=2.5, label="WORLD", tier=TIER_GLOSS),
+        ]
+    )
     return Sample(
         id="test_sample_001",
         segments=segments,
@@ -197,7 +201,7 @@ class TestReadUnifiedAnnotation:
 
     def test_read_file_not_found(self, temp_dir):
         """Test error handling for missing file."""
-        with pytest.raises(FileNotFoundError):
+        with pytest.raises(VLTKFileNotFoundError):
             read_unified_annotation(temp_dir / "nonexistent.json")
 
 
@@ -373,11 +377,13 @@ class TestTierNames:
         sample = Sample(
             id="test",
             dataset="test",
-            segments=SegmentList([
-                Segment(0, 1, "A", tier=TIER_GLOSS),
-                Segment(1, 2, "B", tier=TIER_GLOSS_RH),
-                Segment(2, 3, "translation", tier=TIER_TRANSLATION),
-            ]),
+            segments=SegmentList(
+                [
+                    Segment(0, 1, "A", tier=TIER_GLOSS),
+                    Segment(1, 2, "B", tier=TIER_GLOSS_RH),
+                    Segment(2, 3, "translation", tier=TIER_TRANSLATION),
+                ]
+            ),
         )
 
         file_path = temp_dir / "test.json"
@@ -426,11 +432,13 @@ class TestEdgeCases:
         sample = Sample(
             id="special",
             dataset="test",
-            segments=SegmentList([
-                Segment(0, 1, "G:WELL", tier=TIER_GLOSS),
-                Segment(1, 2, "PT:PRO1SG", tier=TIER_GLOSS),
-                Segment(2, 3, "GROW-UP(FALSE-START)", tier=TIER_GLOSS),
-            ]),
+            segments=SegmentList(
+                [
+                    Segment(0, 1, "G:WELL", tier=TIER_GLOSS),
+                    Segment(1, 2, "PT:PRO1SG", tier=TIER_GLOSS),
+                    Segment(2, 3, "GROW-UP(FALSE-START)", tier=TIER_GLOSS),
+                ]
+            ),
         )
         file_path = temp_dir / "special.json"
 
@@ -445,8 +453,7 @@ class TestEdgeCases:
     def test_large_segment_count(self, temp_dir):
         """Test handling of many segments."""
         segments = [
-            Segment(i * 0.1, (i + 1) * 0.1, f"SEG{i}", tier=TIER_GLOSS)
-            for i in range(1000)
+            Segment(i * 0.1, (i + 1) * 0.1, f"SEG{i}", tier=TIER_GLOSS) for i in range(1000)
         ]
         sample = Sample(
             id="large",

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "477ZE29Y6eU_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/477ZE29Y6eU-8-rgb_front.mp4",
+  "duration_sec": 155.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 147.03,
+      "end": 155.68,
+      "label": "So this net cover is going to keep him pretty much covered from the elements from his neck and it won't allow any of the moisture to get down inside his blanket and run down into or on his chest or inside the blanket.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So this net cover is going to keep him pretty much covered from the elements from his neck and it won't allow any of the moisture to get down inside his blanket and run down into or on his chest or inside the blanket.",
+  "metadata": {
+    "video_id": "477ZE29Y6eU",
+    "sentence_id": "477ZE29Y6eU_18",
+    "video_name": "477ZE29Y6eU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.873367+00:00Z"
+  }
+}

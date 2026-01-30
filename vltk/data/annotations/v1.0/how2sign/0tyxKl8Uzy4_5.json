@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0tyxKl8Uzy4_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0tyxKl8Uzy4-8-rgb_front.mp4",
+  "duration_sec": 57.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.67,
+      "end": 57.83,
+      "label": "So you need to know specifically which one you have so I would mark as 2003 Caucasian blonde cause some of them might be brunette, as well as red heads.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you need to know specifically which one you have so I would mark as 2003 Caucasian blonde cause some of them might be brunette, as well as red heads.",
+  "metadata": {
+    "video_id": "0tyxKl8Uzy4",
+    "sentence_id": "0tyxKl8Uzy4_5",
+    "video_name": "0tyxKl8Uzy4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.128891+00:00Z"
+  }
+}

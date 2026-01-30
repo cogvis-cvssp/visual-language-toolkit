@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5Lh23UUvx2M_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5Lh23UUvx2M-8-rgb_front.mp4",
+  "duration_sec": 14.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.0,
+      "end": 14.37,
+      "label": "The cards are dealt out in the same fashion as a normal spades game would be; thirteen cards for each player.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The cards are dealt out in the same fashion as a normal spades game would be; thirteen cards for each player.",
+  "metadata": {
+    "video_id": "5Lh23UUvx2M",
+    "sentence_id": "5Lh23UUvx2M_3",
+    "video_name": "5Lh23UUvx2M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.062271+00:00Z"
+  }
+}

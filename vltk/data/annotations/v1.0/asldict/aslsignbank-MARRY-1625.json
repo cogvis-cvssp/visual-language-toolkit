@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-MARRY-1625",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MARRY-1625.mp4",
+  "glosses": [
+    "married couple"
+  ],
+  "metadata": {
+    "word": "married couple",
+    "entry_word": "marriage",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/MARRY-1625.mp4",
+    "word_page_link": "https://www.signasl.org/sign/married-couple"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.240144+00:00Z"
+  }
+}

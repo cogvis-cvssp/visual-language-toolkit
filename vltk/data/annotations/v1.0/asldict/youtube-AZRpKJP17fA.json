@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-AZRpKJP17fA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/AZRpKJP17fA.mp4",
+  "glosses": [
+    "pismire"
+  ],
+  "metadata": {
+    "word": "pismire",
+    "entry_word": "Ant",
+    "entry_source": "ASL Kids",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/AZRpKJP17fA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pismire"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.433495+00:00Z"
+  }
+}

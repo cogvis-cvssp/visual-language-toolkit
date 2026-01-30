@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5vl23AL3mpY_13_14_15_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5vl23AL3mpY-8-rgb_front.mp4",
+  "duration_sec": 39.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.25,
+      "end": 39.82,
+      "label": "Step. Lift. Now feet should be together when you're doing this movement. You don't want to be stepping outside here to do the movement.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Step. Lift. Now feet should be together when you're doing this movement. You don't want to be stepping outside here to do the movement.",
+  "metadata": {
+    "video_id": "5vl23AL3mpY",
+    "sentence_id": "5vl23AL3mpY_13_14_15_16",
+    "video_name": "5vl23AL3mpY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.201416+00:00Z"
+  }
+}

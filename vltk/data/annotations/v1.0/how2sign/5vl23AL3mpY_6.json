@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5vl23AL3mpY_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5vl23AL3mpY-8-rgb_front.mp4",
+  "duration_sec": 22.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.18,
+      "end": 22.76,
+      "label": "The hand stays stationary.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The hand stays stationary.",
+  "metadata": {
+    "video_id": "5vl23AL3mpY",
+    "sentence_id": "5vl23AL3mpY_6",
+    "video_name": "5vl23AL3mpY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.204222+00:00Z"
+  }
+}

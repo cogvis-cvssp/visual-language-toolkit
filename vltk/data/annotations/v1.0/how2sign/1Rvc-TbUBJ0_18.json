@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Rvc-TbUBJ0_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Rvc-TbUBJ0-5-rgb_front.mp4",
+  "duration_sec": 150.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 137.71,
+      "end": 150.64,
+      "label": "Now, we can install the pads into the caliper mounting bracket.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, we can install the pads into the caliper mounting bracket.",
+  "metadata": {
+    "video_id": "1Rvc-TbUBJ0",
+    "sentence_id": "1Rvc-TbUBJ0_18",
+    "video_name": "1Rvc-TbUBJ0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.098896+00:00Z"
+  }
+}

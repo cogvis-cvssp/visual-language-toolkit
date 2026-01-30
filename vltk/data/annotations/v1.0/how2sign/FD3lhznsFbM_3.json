@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FD3lhznsFbM_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FD3lhznsFbM-3-rgb_front.mp4",
+  "duration_sec": 29.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.82,
+      "end": 29.83,
+      "label": "What I'm going to do is go to the front of the vehicle and place my floor jack in the same location.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What I'm going to do is go to the front of the vehicle and place my floor jack in the same location.",
+  "metadata": {
+    "video_id": "FD3lhznsFbM",
+    "sentence_id": "FD3lhznsFbM_3",
+    "video_name": "FD3lhznsFbM-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.210903+00:00Z"
+  }
+}

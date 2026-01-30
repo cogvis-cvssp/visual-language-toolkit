@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hqf70HNR-Js",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hqf70HNR-Js.mp4",
+  "glosses": [
+    "skepticism"
+  ],
+  "metadata": {
+    "word": "skepticism",
+    "entry_word": "disbelief",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hqf70HNR-Js.mp4",
+    "word_page_link": "https://www.signasl.org/sign/skepticism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.928124+00:00Z"
+  }
+}

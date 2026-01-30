@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392403422.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392403422.sd.mp4?s=3924c540727fa6b70a9c18cf1bdb266f710f8c91&profile_id=164",
+  "glosses": [
+    "thrift"
+  ],
+  "metadata": {
+    "word": "thrift",
+    "entry_word": "Penny Pinching",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392403422.sd.mp4?s=3924c540727fa6b70a9c18cf1bdb266f710f8c91&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thrift"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.532986+00:00Z"
+  }
+}

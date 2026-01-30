@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392541552.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392541552.sd.mp4?s=744c5aaf2bca980ab0563af417256b04d4adea7d&profile_id=164",
+  "glosses": [
+    "typewrite"
+  ],
+  "metadata": {
+    "word": "typewrite",
+    "entry_word": "Type (Write)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392541552.sd.mp4?s=744c5aaf2bca980ab0563af417256b04d4adea7d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/typewrite"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.158258+00:00Z"
+  }
+}

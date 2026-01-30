@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0H60j0VxTaE_27",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0H60j0VxTaE-5-rgb_front.mp4",
+  "duration_sec": 169.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 165.24,
+      "end": 169.68,
+      "label": "You want them to be good and comfortable and to assist you in your athletic endeavors.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want them to be good and comfortable and to assist you in your athletic endeavors.",
+  "metadata": {
+    "video_id": "0H60j0VxTaE",
+    "sentence_id": "0H60j0VxTaE_27",
+    "video_name": "0H60j0VxTaE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.921532+00:00Z"
+  }
+}

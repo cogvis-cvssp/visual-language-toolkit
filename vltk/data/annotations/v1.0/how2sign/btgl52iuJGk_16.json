@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "btgl52iuJGk_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/btgl52iuJGk-8-rgb_front.mp4",
+  "duration_sec": 75.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.01,
+      "end": 75.39,
+      "label": "Remember, to get rid of pimples properly, steam your pores, keep your face clean, avoid touching your face too much and don't pop pimples.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Remember, to get rid of pimples properly, steam your pores, keep your face clean, avoid touching your face too much and don't pop pimples.",
+  "metadata": {
+    "video_id": "btgl52iuJGk",
+    "sentence_id": "btgl52iuJGk_16",
+    "video_name": "btgl52iuJGk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.869623+00:00Z"
+  }
+}

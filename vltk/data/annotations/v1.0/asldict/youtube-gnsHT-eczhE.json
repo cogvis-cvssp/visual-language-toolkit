@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gnsHT-eczhE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gnsHT-eczhE.mp4",
+  "glosses": [
+    "on a whim"
+  ],
+  "metadata": {
+    "word": "on a whim",
+    "entry_word": "on a whim",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gnsHT-eczhE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/on-a-whim"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.649447+00:00Z"
+  }
+}

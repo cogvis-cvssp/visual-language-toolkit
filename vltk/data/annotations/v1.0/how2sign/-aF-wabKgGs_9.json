@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-aF-wabKgGs_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-aF-wabKgGs-8-rgb_front.mp4",
+  "duration_sec": 86.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 69.06,
+      "end": 86.67,
+      "label": "What you do when you are actually free handing something is you go ahead and just fold it in half and then we'll cut it out so the other side is the exact same shape.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What you do when you are actually free handing something is you go ahead and just fold it in half and then we'll cut it out so the other side is the exact same shape.",
+  "metadata": {
+    "video_id": "-aF-wabKgGs",
+    "sentence_id": "-aF-wabKgGs_9",
+    "video_name": "-aF-wabKgGs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.314797+00:00Z"
+  }
+}

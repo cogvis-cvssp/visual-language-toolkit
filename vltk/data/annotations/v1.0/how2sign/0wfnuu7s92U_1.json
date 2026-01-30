@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0wfnuu7s92U_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0wfnuu7s92U-5-rgb_front.mp4",
+  "duration_sec": 12.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.75,
+      "end": 12.69,
+      "label": "In this clip we're talking about how to eliminate the junk foods.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this clip we're talking about how to eliminate the junk foods.",
+  "metadata": {
+    "video_id": "0wfnuu7s92U",
+    "sentence_id": "0wfnuu7s92U_1",
+    "video_name": "0wfnuu7s92U-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.188548+00:00Z"
+  }
+}

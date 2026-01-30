@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bcGTWy6jndk_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bcGTWy6jndk-8-rgb_front.mp4",
+  "duration_sec": 37.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.15,
+      "end": 37.64,
+      "label": "You don't want to leave any paper inside for it to be baked in the cookies.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You don't want to leave any paper inside for it to be baked in the cookies.",
+  "metadata": {
+    "video_id": "bcGTWy6jndk",
+    "sentence_id": "bcGTWy6jndk_7",
+    "video_name": "bcGTWy6jndk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.782945+00:00Z"
+  }
+}

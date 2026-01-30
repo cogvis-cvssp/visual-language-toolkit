@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bogUNcjjm8Q_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bogUNcjjm8Q-8-rgb_front.mp4",
+  "duration_sec": 72.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.57,
+      "end": 72.27,
+      "label": "It's also great for to use if you want to go with your kids.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's also great for to use if you want to go with your kids.",
+  "metadata": {
+    "video_id": "bogUNcjjm8Q",
+    "sentence_id": "bogUNcjjm8Q_9",
+    "video_name": "bogUNcjjm8Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.848806+00:00Z"
+  }
+}

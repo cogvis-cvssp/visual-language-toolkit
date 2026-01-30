@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c_M23pD7JHc_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c_M23pD7JHc-5-rgb_front.mp4",
+  "duration_sec": 62.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.19,
+      "end": 62.3,
+      "label": "Several of these are the same way they are very much cowboy looking.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Several of these are the same way they are very much cowboy looking.",
+  "metadata": {
+    "video_id": "c_M23pD7JHc",
+    "sentence_id": "c_M23pD7JHc_6",
+    "video_name": "c_M23pD7JHc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.059001+00:00Z"
+  }
+}

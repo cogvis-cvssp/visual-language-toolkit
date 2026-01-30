@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zyA4b81yWaU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zyA4b81yWaU.mp4",
+  "glosses": [
+    "adjudicator"
+  ],
+  "metadata": {
+    "word": "adjudicator",
+    "entry_word": "adjudicator",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zyA4b81yWaU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/adjudicator"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.321981+00:00Z"
+  }
+}

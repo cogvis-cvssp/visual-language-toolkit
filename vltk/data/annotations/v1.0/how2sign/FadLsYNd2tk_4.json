@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FadLsYNd2tk_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FadLsYNd2tk-5-rgb_front.mp4",
+  "duration_sec": 42.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.4,
+      "end": 42.99,
+      "label": "It's going to take a lot more, he's got to use his ears, he's got to hear how solidly it's hitting the wall and he's also got to determine if it's going to come off the back wall, cause if it's not going to come off the back wall you got to get it while it's in the air so let's see how he does.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's going to take a lot more, he's got to use his ears, he's got to hear how solidly it's hitting the wall and he's also got to determine if it's going to come off the back wall, cause if it's not going to come off the back wall you got to get it while it's in the air so let's see how he does.",
+  "metadata": {
+    "video_id": "FadLsYNd2tk",
+    "sentence_id": "FadLsYNd2tk_4",
+    "video_name": "FadLsYNd2tk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.268893+00:00Z"
+  }
+}

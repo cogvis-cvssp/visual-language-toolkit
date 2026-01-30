@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-clothes",
+  "dataset": "asldict",
+  "video_relative_path": "videos/clothes.mp4",
+  "glosses": [
+    "wearing apparel"
+  ],
+  "metadata": {
+    "word": "wearing apparel",
+    "entry_word": "clothes",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/clothes.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wearing-apparel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.983373+00:00Z"
+  }
+}

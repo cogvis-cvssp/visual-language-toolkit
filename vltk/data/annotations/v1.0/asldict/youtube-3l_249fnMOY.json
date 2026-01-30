@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3l_249fnMOY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3l_249fnMOY.mp4",
+  "glosses": [
+    "volcano"
+  ],
+  "metadata": {
+    "word": "volcano",
+    "entry_word": "vent",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3l_249fnMOY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/volcano"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.828435+00:00Z"
+  }
+}

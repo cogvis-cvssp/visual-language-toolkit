@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2sJ9mg1QsBs_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2sJ9mg1QsBs-5-rgb_front.mp4",
+  "duration_sec": 101.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 96.69,
+      "end": 101.68,
+      "label": "This is Liz Muller, and this is how you select hair care products.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is Liz Muller, and this is how you select hair care products.",
+  "metadata": {
+    "video_id": "2sJ9mg1QsBs",
+    "sentence_id": "2sJ9mg1QsBs_13",
+    "video_name": "2sJ9mg1QsBs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.495241+00:00Z"
+  }
+}

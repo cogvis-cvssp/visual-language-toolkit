@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "15bYoBr7BWs_52",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/15bYoBr7BWs-8-rgb_front.mp4",
+  "duration_sec": 186.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 181.65,
+      "end": 186.42,
+      "label": "Now once I'm up here, I can shoot down on it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now once I'm up here, I can shoot down on it.",
+  "metadata": {
+    "video_id": "15bYoBr7BWs",
+    "sentence_id": "15bYoBr7BWs_52",
+    "video_name": "15bYoBr7BWs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.517564+00:00Z"
+  }
+}

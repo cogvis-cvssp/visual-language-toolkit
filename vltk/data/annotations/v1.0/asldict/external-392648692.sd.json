@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392648692.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392648692.sd.mp4?s=a6d7cfa4bcd388e9cec68ff3cc48e9ee521e8dd9&profile_id=164",
+  "glosses": [
+    "windy"
+  ],
+  "metadata": {
+    "word": "windy",
+    "entry_word": "Breezy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392648692.sd.mp4?s=a6d7cfa4bcd388e9cec68ff3cc48e9ee521e8dd9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/windy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.183756+00:00Z"
+  }
+}

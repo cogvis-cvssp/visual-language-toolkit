@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cQwxm1k62WY_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cQwxm1k62WY-5-rgb_front.mp4",
+  "duration_sec": 104.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 94.53,
+      "end": 104.81,
+      "label": "If you put a plant underneath that light when the light's on at night it might be just enough for that plant to do really well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you put a plant underneath that light when the light's on at night it might be just enough for that plant to do really well.",
+  "metadata": {
+    "video_id": "cQwxm1k62WY",
+    "sentence_id": "cQwxm1k62WY_13",
+    "video_name": "cQwxm1k62WY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.019535+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23YW07EXh34_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23YW07EXh34-5-rgb_front.mp4",
+  "duration_sec": 12.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.85,
+      "end": 12.0,
+      "label": "And false casting is basically any time you don't put the line down on the water.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And false casting is basically any time you don't put the line down on the water.",
+  "metadata": {
+    "video_id": "23YW07EXh34",
+    "sentence_id": "23YW07EXh34_1",
+    "video_name": "23YW07EXh34-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.235110+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392525442.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392525442.sd.mp4?s=b90f5696e7682ff05f90781aef04b7a2890840d3&profile_id=164",
+  "glosses": [
+    "torture"
+  ],
+  "metadata": {
+    "word": "torture",
+    "entry_word": "Torture",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392525442.sd.mp4?s=b90f5696e7682ff05f90781aef04b7a2890840d3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/torture"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.765094+00:00Z"
+  }
+}

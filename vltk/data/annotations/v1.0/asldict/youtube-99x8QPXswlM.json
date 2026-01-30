@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-99x8QPXswlM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/99x8QPXswlM.mp4",
+  "glosses": [
+    "crate"
+  ],
+  "metadata": {
+    "word": "crate",
+    "entry_word": "crate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/99x8QPXswlM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/crate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.493003+00:00Z"
+  }
+}

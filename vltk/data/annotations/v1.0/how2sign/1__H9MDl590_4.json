@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1__H9MDl590_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1__H9MDl590-8-rgb_front.mp4",
+  "duration_sec": 52.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.47,
+      "end": 52.76,
+      "label": "So you need to again, you need to experiment with your equipment, find out, okay, can I use a pencil on this, or do I just need a really, really fine brush?",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you need to again, you need to experiment with your equipment, find out, okay, can I use a pencil on this, or do I just need a really, really fine brush?",
+  "metadata": {
+    "video_id": "1__H9MDl590",
+    "sentence_id": "1__H9MDl590_4",
+    "video_name": "1__H9MDl590-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.390530+00:00Z"
+  }
+}

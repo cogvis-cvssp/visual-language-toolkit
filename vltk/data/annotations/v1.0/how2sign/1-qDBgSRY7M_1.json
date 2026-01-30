@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1-qDBgSRY7M_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1-qDBgSRY7M-5-rgb_front.mp4",
+  "duration_sec": 23.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.19,
+      "end": 23.24,
+      "label": "There's certain times of the year when there won't be bugs and there's certain times of the year when there will be but it's really important to always pack it, just in case.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's certain times of the year when there won't be bugs and there's certain times of the year when there will be but it's really important to always pack it, just in case.",
+  "metadata": {
+    "video_id": "1-qDBgSRY7M",
+    "sentence_id": "1-qDBgSRY7M_1",
+    "video_name": "1-qDBgSRY7M-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.297376+00:00Z"
+  }
+}

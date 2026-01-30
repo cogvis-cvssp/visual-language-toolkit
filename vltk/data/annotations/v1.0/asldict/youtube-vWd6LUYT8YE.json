@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-vWd6LUYT8YE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vWd6LUYT8YE.mp4",
+  "glosses": [
+    "transmittable"
+  ],
+  "metadata": {
+    "word": "transmittable",
+    "entry_word": "transmittable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/vWd6LUYT8YE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/transmittable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.884322+00:00Z"
+  }
+}

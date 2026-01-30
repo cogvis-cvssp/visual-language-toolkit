@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0ymOkVCAqT4_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0ymOkVCAqT4-5-rgb_front.mp4",
+  "duration_sec": 7.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.54,
+      "end": 7.43,
+      "label": "Here is another couple of examples of what the Holga does, and does fairly well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Here is another couple of examples of what the Holga does, and does fairly well.",
+  "metadata": {
+    "video_id": "0ymOkVCAqT4",
+    "sentence_id": "0ymOkVCAqT4_0",
+    "video_name": "0ymOkVCAqT4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.242225+00:00Z"
+  }
+}

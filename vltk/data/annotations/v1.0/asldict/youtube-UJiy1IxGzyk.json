@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UJiy1IxGzyk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UJiy1IxGzyk.mp4",
+  "glosses": [
+    "unadulterated"
+  ],
+  "metadata": {
+    "word": "unadulterated",
+    "entry_word": "unadulterated",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UJiy1IxGzyk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unadulterated"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.192008+00:00Z"
+  }
+}

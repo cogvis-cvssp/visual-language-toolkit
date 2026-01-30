@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D9kXrUDRKu8_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D9kXrUDRKu8-5-rgb_front.mp4",
+  "duration_sec": 147.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 135.59,
+      "end": 147.87,
+      "label": "Now, we learned all the basic principles and biomechanics and your basic stance and balance, now let's put it to use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, we learned all the basic principles and biomechanics and your basic stance and balance, now let's put it to use.",
+  "metadata": {
+    "video_id": "D9kXrUDRKu8",
+    "sentence_id": "D9kXrUDRKu8_14",
+    "video_name": "D9kXrUDRKu8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.666556+00:00Z"
+  }
+}

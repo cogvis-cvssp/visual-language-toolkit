@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-disciple",
+  "dataset": "asldict",
+  "video_relative_path": "videos/disciple.mp4",
+  "glosses": [
+    "disciple"
+  ],
+  "metadata": {
+    "word": "disciple",
+    "entry_word": "disciple",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/disciple.mp4",
+    "word_page_link": "https://www.signasl.org/sign/disciple"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.475520+00:00Z"
+  }
+}

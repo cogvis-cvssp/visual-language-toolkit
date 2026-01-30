@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-h7W6g13gNVo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/h7W6g13gNVo.mp4",
+  "glosses": [
+    "shogun"
+  ],
+  "metadata": {
+    "word": "shogun",
+    "entry_word": "shogun",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/h7W6g13gNVo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shogun"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.741224+00:00Z"
+  }
+}

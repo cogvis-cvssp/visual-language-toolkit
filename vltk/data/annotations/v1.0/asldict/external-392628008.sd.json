@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392628008.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392628008.sd.mp4?s=da7379714d49eab899085518d84d7b3731cc6121&profile_id=164",
+  "glosses": [
+    "wobbling walk"
+  ],
+  "metadata": {
+    "word": "wobbling walk",
+    "entry_word": "wobbling walk",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392628008.sd.mp4?s=da7379714d49eab899085518d84d7b3731cc6121&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wobbling-walk"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.229231+00:00Z"
+  }
+}

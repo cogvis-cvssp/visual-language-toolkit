@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-31wusZ6qEd4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/31wusZ6qEd4.mp4",
+  "glosses": [
+    "water pump automotive"
+  ],
+  "metadata": {
+    "word": "water pump automotive",
+    "entry_word": "water pump (automotive)",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/31wusZ6qEd4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/water-pump-automotive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.958303+00:00Z"
+  }
+}

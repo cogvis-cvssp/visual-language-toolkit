@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-SIUU04ZCKcg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SIUU04ZCKcg.mp4",
+  "glosses": [
+    "hatchling"
+  ],
+  "metadata": {
+    "word": "hatchling",
+    "entry_word": "hatchling",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/SIUU04ZCKcg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hatchling"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.761310+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-y1TUF09lTTk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/y1TUF09lTTk.mp4",
+  "glosses": [
+    "infernal"
+  ],
+  "metadata": {
+    "word": "infernal",
+    "entry_word": "darn/damn/DAMN",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/y1TUF09lTTk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/infernal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.761243+00:00Z"
+  }
+}

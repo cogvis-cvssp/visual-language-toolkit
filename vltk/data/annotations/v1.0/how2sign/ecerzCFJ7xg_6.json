@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ecerzCFJ7xg_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ecerzCFJ7xg-8-rgb_front.mp4",
+  "duration_sec": 31.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.98,
+      "end": 31.4,
+      "label": "So, the last clip, two, three, one, two, three.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, the last clip, two, three, one, two, three.",
+  "metadata": {
+    "video_id": "ecerzCFJ7xg",
+    "sentence_id": "ecerzCFJ7xg_6",
+    "video_name": "ecerzCFJ7xg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.489332+00:00Z"
+  }
+}

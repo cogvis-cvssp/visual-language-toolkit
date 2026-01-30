@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391152802.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391152802.sd.mp4?s=e21a2eb0d6fc8ccb7ae743b5d4faeb8862ce5921&profile_id=164",
+  "glosses": [
+    "afraid"
+  ],
+  "metadata": {
+    "word": "afraid",
+    "entry_word": "Afraid",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391152802.sd.mp4?s=e21a2eb0d6fc8ccb7ae743b5d4faeb8862ce5921&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/afraid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.419176+00:00Z"
+  }
+}

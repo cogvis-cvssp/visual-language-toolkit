@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391152500.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391152500.sd.mp4?s=ba692937a93c5cfcf0b6479879f6ae770ef4ebf0&profile_id=164",
+  "glosses": [
+    "affiliate"
+  ],
+  "metadata": {
+    "word": "affiliate",
+    "entry_word": "Affiliate",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391152500.sd.mp4?s=ba692937a93c5cfcf0b6479879f6ae770ef4ebf0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/affiliate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.404048+00:00Z"
+  }
+}

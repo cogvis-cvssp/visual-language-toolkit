@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1E8zMwT9nuc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1E8zMwT9nuc.mp4",
+  "glosses": [
+    "Mongolia"
+  ],
+  "metadata": {
+    "word": "Mongolia",
+    "entry_word": "mongolia",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1E8zMwT9nuc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mongolia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.693529+00:00Z"
+  }
+}

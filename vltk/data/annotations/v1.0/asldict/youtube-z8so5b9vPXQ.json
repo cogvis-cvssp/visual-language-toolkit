@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-z8so5b9vPXQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/z8so5b9vPXQ.mp4",
+  "glosses": [
+    "praise"
+  ],
+  "metadata": {
+    "word": "praise",
+    "entry_word": "congratulations",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/z8so5b9vPXQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/praise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.786217+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1--HXyOH4kg_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1--HXyOH4kg-5-rgb_front.mp4",
+  "duration_sec": 116.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 100.81,
+      "end": 116.35,
+      "label": "The way this works is like this: you consume an Access Bar 15 minutes before activity, on an empty stomach, and your body will immediately start burning fat.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The way this works is like this: you consume an Access Bar 15 minutes before activity, on an empty stomach, and your body will immediately start burning fat.",
+  "metadata": {
+    "video_id": "1--HXyOH4kg",
+    "sentence_id": "1--HXyOH4kg_11",
+    "video_name": "1--HXyOH4kg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.269932+00:00Z"
+  }
+}

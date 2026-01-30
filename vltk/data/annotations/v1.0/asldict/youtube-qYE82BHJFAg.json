@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qYE82BHJFAg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qYE82BHJFAg.mp4",
+  "glosses": [
+    "open figure"
+  ],
+  "metadata": {
+    "word": "open figure",
+    "entry_word": "open figure",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qYE82BHJFAg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/open-figure"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.702130+00:00Z"
+  }
+}

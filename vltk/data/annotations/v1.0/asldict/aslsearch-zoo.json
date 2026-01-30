@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-zoo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zoo.mp4",
+  "glosses": [
+    "zoological garden"
+  ],
+  "metadata": {
+    "word": "zoological garden",
+    "entry_word": "zoo",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/zoo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/zoological-garden"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.455554+00:00Z"
+  }
+}

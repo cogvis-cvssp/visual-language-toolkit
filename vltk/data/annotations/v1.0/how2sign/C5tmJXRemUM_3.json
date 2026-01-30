@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "C5tmJXRemUM_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/C5tmJXRemUM-8-rgb_front.mp4",
+  "duration_sec": 19.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.3,
+      "end": 19.05,
+      "label": "Curling iron is usually a good option to give your hair some texture, but it can also be very dangerous.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Curling iron is usually a good option to give your hair some texture, but it can also be very dangerous.",
+  "metadata": {
+    "video_id": "C5tmJXRemUM",
+    "sentence_id": "C5tmJXRemUM_3",
+    "video_name": "C5tmJXRemUM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.409298+00:00Z"
+  }
+}

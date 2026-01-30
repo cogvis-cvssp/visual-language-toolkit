@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D-2jxcZeURM_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D-2jxcZeURM-4-rgb_front.mp4",
+  "duration_sec": 181.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 172.57,
+      "end": 181.4,
+      "label": "And it doesn't take very much of a flat spot on a skateboard wheel to make it a load ride and roll down the street, and go da, da, da, da, because of the flat spot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And it doesn't take very much of a flat spot on a skateboard wheel to make it a load ride and roll down the street, and go da, da, da, da, because of the flat spot.",
+  "metadata": {
+    "video_id": "D-2jxcZeURM",
+    "sentence_id": "D-2jxcZeURM_21",
+    "video_name": "D-2jxcZeURM-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.629426+00:00Z"
+  }
+}

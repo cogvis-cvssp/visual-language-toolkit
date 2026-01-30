@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392759396.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392759396.sd.mp4?s=e9575e823cb0e238f72abcefb72d42275016cd0a&profile_id=164",
+  "glosses": [
+    "wedding ring"
+  ],
+  "metadata": {
+    "word": "wedding ring",
+    "entry_word": "Wedding Ring",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392759396.sd.mp4?s=e9575e823cb0e238f72abcefb72d42275016cd0a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wedding-ring"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.000461+00:00Z"
+  }
+}

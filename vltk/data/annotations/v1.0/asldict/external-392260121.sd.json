@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392260121.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392260121.sd.mp4?s=26211ab1d1392d207c8c0af2483ec57af02c384e&profile_id=164",
+  "glosses": [
+    "inspect"
+  ],
+  "metadata": {
+    "word": "inspect",
+    "entry_word": "Inspect",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392260121.sd.mp4?s=26211ab1d1392d207c8c0af2483ec57af02c384e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/inspect"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.863513+00:00Z"
+  }
+}

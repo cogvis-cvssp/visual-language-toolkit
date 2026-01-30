@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "b4WYMWXVP5A_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/b4WYMWXVP5A-5-rgb_front.mp4",
+  "duration_sec": 12.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 2.29,
+      "end": 12.17,
+      "label": "Now I want to talk a little bit more about eye contact and I'm going to give you a tip for making eye contact with the entire audience.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now I want to talk a little bit more about eye contact and I'm going to give you a tip for making eye contact with the entire audience.",
+  "metadata": {
+    "video_id": "b4WYMWXVP5A",
+    "sentence_id": "b4WYMWXVP5A_0",
+    "video_name": "b4WYMWXVP5A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.649559+00:00Z"
+  }
+}

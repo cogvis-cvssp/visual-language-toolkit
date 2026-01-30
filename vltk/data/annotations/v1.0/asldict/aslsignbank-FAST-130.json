@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-FAST-130",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FAST-130.mp4",
+  "glosses": [
+    "fast"
+  ],
+  "metadata": {
+    "word": "fast",
+    "entry_word": "fast",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/FAST-130.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fast"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.881537+00:00Z"
+  }
+}

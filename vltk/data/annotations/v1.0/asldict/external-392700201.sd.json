@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392700201.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392700201.sd.mp4?s=d23e9896c07ae4fddcebe9a328c9ddb270d7be7f&profile_id=164",
+  "glosses": [
+    "plaid cloths"
+  ],
+  "metadata": {
+    "word": "plaid cloths",
+    "entry_word": "Plaid Cloths",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392700201.sd.mp4?s=d23e9896c07ae4fddcebe9a328c9ddb270d7be7f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/plaid-cloths"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.482176+00:00Z"
+  }
+}

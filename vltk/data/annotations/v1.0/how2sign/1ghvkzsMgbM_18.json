@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ghvkzsMgbM_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ghvkzsMgbM-8-rgb_front.mp4",
+  "duration_sec": 82.15,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.73,
+      "end": 82.15,
+      "label": "And then I'll show you how to slice the root vegetables for the flower petals.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then I'll show you how to slice the root vegetables for the flower petals.",
+  "metadata": {
+    "video_id": "1ghvkzsMgbM",
+    "sentence_id": "1ghvkzsMgbM_18",
+    "video_name": "1ghvkzsMgbM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.642052+00:00Z"
+  }
+}

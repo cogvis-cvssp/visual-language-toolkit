@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391201764.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391201764.sd.mp4?s=1e7c712e2824c337cfeba0beb3a6835d66ca2b90&profile_id=164",
+  "glosses": [
+    "billiards"
+  ],
+  "metadata": {
+    "word": "billiards",
+    "entry_word": "Billiards",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391201764.sd.mp4?s=1e7c712e2824c337cfeba0beb3a6835d66ca2b90&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/billiards"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.973542+00:00Z"
+  }
+}

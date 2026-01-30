@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3MXwlCKtSPU_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3MXwlCKtSPU-5-rgb_front.mp4",
+  "duration_sec": 39.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.75,
+      "end": 39.65,
+      "label": "I'm not big on mugs but this is a newer made in Japan Avon mug.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm not big on mugs but this is a newer made in Japan Avon mug.",
+  "metadata": {
+    "video_id": "3MXwlCKtSPU",
+    "sentence_id": "3MXwlCKtSPU_8",
+    "video_name": "3MXwlCKtSPU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.645016+00:00Z"
+  }
+}

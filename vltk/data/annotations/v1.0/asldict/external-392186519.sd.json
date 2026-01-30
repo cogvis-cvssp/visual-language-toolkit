@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392186519.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392186519.sd.mp4?s=abb9f71de3be24900c808a8ddbfccd0f2c25ab68&profile_id=164",
+  "glosses": [
+    "hula hoop"
+  ],
+  "metadata": {
+    "word": "hula hoop",
+    "entry_word": "Hula Hoop",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392186519.sd.mp4?s=abb9f71de3be24900c808a8ddbfccd0f2c25ab68&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hula-hoop"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.316721+00:00Z"
+  }
+}

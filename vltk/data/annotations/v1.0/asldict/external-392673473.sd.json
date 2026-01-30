@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392673473.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392673473.sd.mp4?s=7c702e0cc175dde06e1a3927c4b4a3c7c3c8eabc&profile_id=164",
+  "glosses": [
+    "extremely tall"
+  ],
+  "metadata": {
+    "word": "extremely tall",
+    "entry_word": "Extremely Tall",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392673473.sd.mp4?s=7c702e0cc175dde06e1a3927c4b4a3c7c3c8eabc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/extremely-tall"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.738536+00:00Z"
+  }
+}

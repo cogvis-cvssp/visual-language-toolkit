@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a6xKFGeHX4A_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a6xKFGeHX4A-5-rgb_front.mp4",
+  "duration_sec": 202.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 186.03,
+      "end": 202.05,
+      "label": "This one is a little fancier, and it is not as secure as the other carriers are, since the rat can get out of this one, but it is awfully pretty.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This one is a little fancier, and it is not as secure as the other carriers are, since the rat can get out of this one, but it is awfully pretty.",
+  "metadata": {
+    "video_id": "a6xKFGeHX4A",
+    "sentence_id": "a6xKFGeHX4A_20",
+    "video_name": "a6xKFGeHX4A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.396114+00:00Z"
+  }
+}

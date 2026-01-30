@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fBVbr5ci0EQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fBVbr5ci0EQ.mp4",
+  "glosses": [
+    "wants"
+  ],
+  "metadata": {
+    "word": "wants",
+    "entry_word": "want",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fBVbr5ci0EQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wants"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.902487+00:00Z"
+  }
+}

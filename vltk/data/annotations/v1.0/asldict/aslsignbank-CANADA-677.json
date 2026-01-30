@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-CANADA-677",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CANADA-677.mp4",
+  "glosses": [
+    "Canada"
+  ],
+  "metadata": {
+    "word": "Canada",
+    "entry_word": "Canada",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/CANADA-677.mp4",
+    "word_page_link": "https://www.signasl.org/sign/canada"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.968164+00:00Z"
+  }
+}

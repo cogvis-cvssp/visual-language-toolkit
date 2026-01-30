@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-bizarre",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bizarre.mp4",
+  "glosses": [
+    "outre"
+  ],
+  "metadata": {
+    "word": "outre",
+    "entry_word": "bizarre",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/bizarre.mp4",
+    "word_page_link": "https://www.signasl.org/sign/outre"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.832363+00:00Z"
+  }
+}

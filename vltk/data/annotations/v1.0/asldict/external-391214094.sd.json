@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391214094.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391214094.sd.mp4?s=88b06697a68fbf0e5aeb9c29f2c2ce1477b7d6a5&profile_id=164",
+  "glosses": [
+    "wet nurse"
+  ],
+  "metadata": {
+    "word": "wet nurse",
+    "entry_word": "breastfeed",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391214094.sd.mp4?s=88b06697a68fbf0e5aeb9c29f2c2ce1477b7d6a5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wet-nurse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.052951+00:00Z"
+  }
+}

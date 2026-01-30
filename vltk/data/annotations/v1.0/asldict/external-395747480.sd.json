@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395747480.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395747480.sd.mp4?s=bb3010f9039c425ad06c2aed93213e16b2284446&profile_id=164",
+  "glosses": [
+    "chopsticks"
+  ],
+  "metadata": {
+    "word": "chopsticks",
+    "entry_word": "Chopsticks",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395747480.sd.mp4?s=bb3010f9039c425ad06c2aed93213e16b2284446&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/chopsticks"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.530752+00:00Z"
+  }
+}

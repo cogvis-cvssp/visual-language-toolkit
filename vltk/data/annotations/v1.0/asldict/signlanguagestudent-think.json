@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-think",
+  "dataset": "asldict",
+  "video_relative_path": "videos/think.mp4",
+  "glosses": [
+    "think"
+  ],
+  "metadata": {
+    "word": "think",
+    "entry_word": "think",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/think.mp4",
+    "word_page_link": "https://www.signasl.org/sign/think"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.471043+00:00Z"
+  }
+}

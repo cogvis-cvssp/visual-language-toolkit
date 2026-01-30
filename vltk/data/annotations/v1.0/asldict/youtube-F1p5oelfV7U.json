@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-F1p5oelfV7U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/F1p5oelfV7U.mp4",
+  "glosses": [
+    "hat"
+  ],
+  "metadata": {
+    "word": "hat",
+    "entry_word": "hat",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/F1p5oelfV7U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hat"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.756901+00:00Z"
+  }
+}

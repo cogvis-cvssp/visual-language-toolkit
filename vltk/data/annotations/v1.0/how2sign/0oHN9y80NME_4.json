@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0oHN9y80NME_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0oHN9y80NME-5-rgb_front.mp4",
+  "duration_sec": 54.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.25,
+      "end": 54.97,
+      "label": "Some have a little gold accent with them, some of them you have to go back to the fillet thought and put it in as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some have a little gold accent with them, some of them you have to go back to the fillet thought and put it in as well.",
+  "metadata": {
+    "video_id": "0oHN9y80NME",
+    "sentence_id": "0oHN9y80NME_4",
+    "video_name": "0oHN9y80NME-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.997610+00:00Z"
+  }
+}

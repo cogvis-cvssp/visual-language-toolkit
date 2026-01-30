@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eyRb0KhjU3I_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eyRb0KhjU3I-5-rgb_front.mp4",
+  "duration_sec": 8.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.52,
+      "end": 8.1,
+      "label": "I would like to show you a couple of examples real quick of a good corner and a bad corner.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I would like to show you a couple of examples real quick of a good corner and a bad corner.",
+  "metadata": {
+    "video_id": "eyRb0KhjU3I",
+    "sentence_id": "eyRb0KhjU3I_0",
+    "video_name": "eyRb0KhjU3I-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.520940+00:00Z"
+  }
+}

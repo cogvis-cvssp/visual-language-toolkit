@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-0BO-PV3yLsU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/0BO-PV3yLsU.mp4",
+  "glosses": [
+    "enactment"
+  ],
+  "metadata": {
+    "word": "enactment",
+    "entry_word": "act",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/0BO-PV3yLsU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/enactment"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.289721+00:00Z"
+  }
+}

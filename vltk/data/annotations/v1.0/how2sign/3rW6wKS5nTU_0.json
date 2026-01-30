@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3rW6wKS5nTU_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3rW6wKS5nTU-5-rgb_front.mp4",
+  "duration_sec": 10.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.27,
+      "end": 10.48,
+      "label": "My name is Jared Todd and I'm going to talk to you a little bit about the selection of the steel and why it's important in the style of knife that you choose.",
+      "tier": "translation"
+    }
+  ],
+  "text": "My name is Jared Todd and I'm going to talk to you a little bit about the selection of the steel and why it's important in the style of knife that you choose.",
+  "metadata": {
+    "video_id": "3rW6wKS5nTU",
+    "sentence_id": "3rW6wKS5nTU_0",
+    "video_name": "3rW6wKS5nTU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.778586+00:00Z"
+  }
+}

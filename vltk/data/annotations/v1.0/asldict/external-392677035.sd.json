@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392677035.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392677035.sd.mp4?s=1d477c4d9ab9925d48ca0f4dd8b2b97200bc8bfd&profile_id=164",
+  "glosses": [
+    "rattled"
+  ],
+  "metadata": {
+    "word": "rattled",
+    "entry_word": "Flustered",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392677035.sd.mp4?s=1d477c4d9ab9925d48ca0f4dd8b2b97200bc8bfd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/rattled"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.425414+00:00Z"
+  }
+}

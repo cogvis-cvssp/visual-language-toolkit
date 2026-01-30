@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-BACKGROUND-2299",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BACKGROUND-2299.mp4",
+  "glosses": [
+    "background"
+  ],
+  "metadata": {
+    "word": "background",
+    "entry_word": "background",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/BACKGROUND-2299.mp4",
+    "word_page_link": "https://www.signasl.org/sign/background"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.456677+00:00Z"
+  }
+}

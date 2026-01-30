@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-IXlMGlV85-E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IXlMGlV85-E.mp4",
+  "glosses": [
+    "putting iron"
+  ],
+  "metadata": {
+    "word": "putting iron",
+    "entry_word": "putter",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/IXlMGlV85-E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/putting-iron"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.238772+00:00Z"
+  }
+}

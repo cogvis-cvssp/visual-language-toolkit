@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-u7XrB6j-o3E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/u7XrB6j-o3E.mp4",
+  "glosses": [
+    "toilet"
+  ],
+  "metadata": {
+    "word": "toilet",
+    "entry_word": "bathroom",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/u7XrB6j-o3E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/toilet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.698066+00:00Z"
+  }
+}

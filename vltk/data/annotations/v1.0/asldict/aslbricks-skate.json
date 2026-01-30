@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslbricks-skate",
+  "dataset": "asldict",
+  "video_relative_path": "videos/skate.mp4",
+  "glosses": [
+    "skate"
+  ],
+  "metadata": {
+    "word": "skate",
+    "entry_word": "skate",
+    "entry_source": "ASL Bricks",
+    "video_link": "https://media.signbsl.com/videos/asl/aslbricks/mp4/skate.mp4",
+    "word_page_link": "https://www.signasl.org/sign/skate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.923764+00:00Z"
+  }
+}

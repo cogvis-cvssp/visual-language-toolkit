@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-spider",
+  "dataset": "asldict",
+  "video_relative_path": "videos/spider.mp4",
+  "glosses": [
+    "spider"
+  ],
+  "metadata": {
+    "word": "spider",
+    "entry_word": "spider",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/spider.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spider"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.343490+00:00Z"
+  }
+}

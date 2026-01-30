@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-eaisNdrTS4_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-eaisNdrTS4-5-rgb_front.mp4",
+  "duration_sec": 16.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.32,
+      "end": 16.06,
+      "label": "Make sure you're putting pressure on that ball of that foot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make sure you're putting pressure on that ball of that foot.",
+  "metadata": {
+    "video_id": "-eaisNdrTS4",
+    "sentence_id": "-eaisNdrTS4_4",
+    "video_name": "-eaisNdrTS4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.420620+00:00Z"
+  }
+}

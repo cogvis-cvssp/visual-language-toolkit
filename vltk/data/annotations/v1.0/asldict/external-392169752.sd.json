@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392169752.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392169752.sd.mp4?s=0399c9bec5210ee48d97afd7e44f3c6a09c6e430&profile_id=164",
+  "glosses": [
+    "heart surgery"
+  ],
+  "metadata": {
+    "word": "heart surgery",
+    "entry_word": "Heart Surgery",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392169752.sd.mp4?s=0399c9bec5210ee48d97afd7e44f3c6a09c6e430&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/heart-surgery"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.871318+00:00Z"
+  }
+}

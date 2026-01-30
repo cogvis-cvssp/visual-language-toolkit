@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kZ9JYFXRzEc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kZ9JYFXRzEc.mp4",
+  "glosses": [
+    "behaviourist"
+  ],
+  "metadata": {
+    "word": "behaviourist",
+    "entry_word": "behaviorist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kZ9JYFXRzEc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/behaviourist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.819984+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-53x1PAxoCWM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/53x1PAxoCWM.mp4",
+  "glosses": [
+    "Federal Islamic Republic of the Comoros"
+  ],
+  "metadata": {
+    "word": "Federal Islamic Republic of the Comoros",
+    "entry_word": "Comoros",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/53x1PAxoCWM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/federal-islamic-republic-of-the-comoros"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.952987+00:00Z"
+  }
+}

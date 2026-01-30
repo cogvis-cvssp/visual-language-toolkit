@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Xuf_VyrFYos",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Xuf_VyrFYos.mp4",
+  "glosses": [
+    "sports"
+  ],
+  "metadata": {
+    "word": "sports",
+    "entry_word": "run around",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Xuf_VyrFYos.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sports"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.403570+00:00Z"
+  }
+}

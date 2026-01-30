@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_ci1ieBsGVw_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_ci1ieBsGVw-8-rgb_front.mp4",
+  "duration_sec": 44.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.58,
+      "end": 44.63,
+      "label": "Also, throughout the day, especially living in a city, you have an accumulation of dead skin cells and dirt on your skin so we want to make sure that you remove that in the evening before you go to bed and scrubbing is really a great way to do so as opposed to just using a cleanser.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Also, throughout the day, especially living in a city, you have an accumulation of dead skin cells and dirt on your skin so we want to make sure that you remove that in the evening before you go to bed and scrubbing is really a great way to do so as opposed to just using a cleanser.",
+  "metadata": {
+    "video_id": "_ci1ieBsGVw",
+    "sentence_id": "_ci1ieBsGVw_8",
+    "video_name": "_ci1ieBsGVw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.370600+00:00Z"
+  }
+}

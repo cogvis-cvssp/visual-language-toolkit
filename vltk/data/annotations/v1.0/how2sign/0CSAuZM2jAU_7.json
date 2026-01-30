@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0CSAuZM2jAU_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0CSAuZM2jAU-5-rgb_front.mp4",
+  "duration_sec": 97.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.55,
+      "end": 97.26,
+      "label": "If not you can give your dog a little bit more freedom by using a flexier retractable leash.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If not you can give your dog a little bit more freedom by using a flexier retractable leash.",
+  "metadata": {
+    "video_id": "0CSAuZM2jAU",
+    "sentence_id": "0CSAuZM2jAU_7",
+    "video_name": "0CSAuZM2jAU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.797922+00:00Z"
+  }
+}

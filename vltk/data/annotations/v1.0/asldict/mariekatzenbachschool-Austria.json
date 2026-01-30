@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-Austria",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Austria.mp4",
+  "glosses": [
+    "Republic of Austria"
+  ],
+  "metadata": {
+    "word": "Republic of Austria",
+    "entry_word": "Austria",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/Austria.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-austria"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.801941+00:00Z"
+  }
+}

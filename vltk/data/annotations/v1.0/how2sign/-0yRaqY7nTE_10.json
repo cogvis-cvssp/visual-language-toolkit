@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0yRaqY7nTE_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0yRaqY7nTE-5-rgb_front.mp4",
+  "duration_sec": 112.79,
+  "split": "train",
+  "segments": [
+    {
+      "start": 95.95,
+      "end": 112.79,
+      "label": "We also tow them, so if it's very inoperable and, or you just don't want to drive it in, you can have us come in and we'll tow the vehicle, then you can bring later in that title and we pay at that time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We also tow them, so if it's very inoperable and, or you just don't want to drive it in, you can have us come in and we'll tow the vehicle, then you can bring later in that title and we pay at that time.",
+  "metadata": {
+    "video_id": "-0yRaqY7nTE",
+    "sentence_id": "-0yRaqY7nTE_10",
+    "video_name": "-0yRaqY7nTE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.049159+00:00Z"
+  }
+}

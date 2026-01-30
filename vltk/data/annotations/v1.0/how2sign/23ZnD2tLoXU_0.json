@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23ZnD2tLoXU_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23ZnD2tLoXU-5-rgb_front.mp4",
+  "duration_sec": 10.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.58,
+      "end": 10.28,
+      "label": "Bring your chair to your left side and open up into the pose, Extending in all directions.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Bring your chair to your left side and open up into the pose, Extending in all directions.",
+  "metadata": {
+    "video_id": "23ZnD2tLoXU",
+    "sentence_id": "23ZnD2tLoXU_0",
+    "video_name": "23ZnD2tLoXU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.242640+00:00Z"
+  }
+}

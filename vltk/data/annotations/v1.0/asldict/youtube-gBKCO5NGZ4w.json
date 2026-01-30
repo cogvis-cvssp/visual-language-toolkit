@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gBKCO5NGZ4w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gBKCO5NGZ4w.mp4",
+  "glosses": [
+    "triathlete"
+  ],
+  "metadata": {
+    "word": "triathlete",
+    "entry_word": "triathlete",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gBKCO5NGZ4w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/triathlete"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.941818+00:00Z"
+  }
+}

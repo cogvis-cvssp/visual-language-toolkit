@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-yell",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yell.mp4",
+  "glosses": [
+    "shout"
+  ],
+  "metadata": {
+    "word": "shout",
+    "entry_word": "yell",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/yell.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shout"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.777105+00:00Z"
+  }
+}

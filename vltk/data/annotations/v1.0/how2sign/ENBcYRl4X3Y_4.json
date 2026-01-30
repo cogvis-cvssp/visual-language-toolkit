@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ENBcYRl4X3Y_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ENBcYRl4X3Y-8-rgb_front.mp4",
+  "duration_sec": 52.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.3,
+      "end": 52.55,
+      "label": "Mix it as well as you can and then add just a little bit of juice.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Mix it as well as you can and then add just a little bit of juice.",
+  "metadata": {
+    "video_id": "ENBcYRl4X3Y",
+    "sentence_id": "ENBcYRl4X3Y_4",
+    "video_name": "ENBcYRl4X3Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.013008+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392649310.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392649310.sd.mp4?s=801a921b48efd05e1f6ed00ba26ea8debbbca4a7&profile_id=164",
+  "glosses": [
+    "waiters assistant"
+  ],
+  "metadata": {
+    "word": "waiters assistant",
+    "entry_word": "Bus Boy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392649310.sd.mp4?s=801a921b48efd05e1f6ed00ba26ea8debbbca4a7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/waiters-assistant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.871183+00:00Z"
+  }
+}

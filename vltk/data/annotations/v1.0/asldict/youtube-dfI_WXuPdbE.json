@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-dfI_WXuPdbE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dfI_WXuPdbE.mp4",
+  "glosses": [
+    "human face"
+  ],
+  "metadata": {
+    "word": "human face",
+    "entry_word": "face",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/dfI_WXuPdbE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/human-face"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.325741+00:00Z"
+  }
+}

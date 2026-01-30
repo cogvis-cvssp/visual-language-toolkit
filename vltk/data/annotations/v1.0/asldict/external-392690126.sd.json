@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392690126.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392690126.sd.mp4?s=95e2f4211837bf9051a01c3370fd5074768966ad&profile_id=164",
+  "glosses": [
+    "Martin Luther King Jrs Birthday"
+  ],
+  "metadata": {
+    "word": "Martin Luther King Jrs Birthday",
+    "entry_word": "Martin Luther King Day",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392690126.sd.mp4?s=95e2f4211837bf9051a01c3370fd5074768966ad&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/martin-luther-king-jrs-birthday"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.251837+00:00Z"
+  }
+}

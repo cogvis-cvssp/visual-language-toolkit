@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xGriSP4QvcQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xGriSP4QvcQ.mp4",
+  "glosses": [
+    "incubus"
+  ],
+  "metadata": {
+    "word": "incubus",
+    "entry_word": "incubus",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xGriSP4QvcQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/incubus"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.664800+00:00Z"
+  }
+}

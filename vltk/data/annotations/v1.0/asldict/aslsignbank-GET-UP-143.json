@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-GET-UP-143",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GET-UP-143.mp4",
+  "glosses": [
+    "uprise"
+  ],
+  "metadata": {
+    "word": "uprise",
+    "entry_word": "get up",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/GET-UP-143.mp4",
+    "word_page_link": "https://www.signasl.org/sign/uprise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.586231+00:00Z"
+  }
+}

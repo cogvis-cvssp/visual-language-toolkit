@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DrZTDpIH7bk_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DrZTDpIH7bk-5-rgb_front.mp4",
+  "duration_sec": 106.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 69.42,
+      "end": 106.49,
+      "label": "So mainly the first steps or stages of a facial of any facial really, you want to prepare the skin and cleansing and exfoliating helps to open the skin's pores so that the skin can receive the other products or ingredients of the rest of the treatment so when the skin's pores are wide open you're going to benefit the most from the treatment.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So mainly the first steps or stages of a facial of any facial really, you want to prepare the skin and cleansing and exfoliating helps to open the skin's pores so that the skin can receive the other products or ingredients of the rest of the treatment so when the skin's pores are wide open you're going to benefit the most from the treatment.",
+  "metadata": {
+    "video_id": "DrZTDpIH7bk",
+    "sentence_id": "DrZTDpIH7bk_2",
+    "video_name": "DrZTDpIH7bk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.878003+00:00Z"
+  }
+}

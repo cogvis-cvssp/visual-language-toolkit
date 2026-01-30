@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-album",
+  "dataset": "asldict",
+  "video_relative_path": "videos/album.mp4",
+  "glosses": [
+    "record album"
+  ],
+  "metadata": {
+    "word": "record album",
+    "entry_word": "album",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/album.mp4",
+    "word_page_link": "https://www.signasl.org/sign/record-album"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.544525+00:00Z"
+  }
+}

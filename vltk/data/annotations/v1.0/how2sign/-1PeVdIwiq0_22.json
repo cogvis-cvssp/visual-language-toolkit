@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1PeVdIwiq0_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1PeVdIwiq0-8-rgb_front.mp4",
+  "duration_sec": 175.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 167.1,
+      "end": 175.81,
+      "label": "So don't be afraid to ask if you can purchase the car that is many days in stock so that they'll be willing to give you a better car deal.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So don't be afraid to ask if you can purchase the car that is many days in stock so that they'll be willing to give you a better car deal.",
+  "metadata": {
+    "video_id": "-1PeVdIwiq0",
+    "sentence_id": "-1PeVdIwiq0_22",
+    "video_name": "-1PeVdIwiq0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.055968+00:00Z"
+  }
+}

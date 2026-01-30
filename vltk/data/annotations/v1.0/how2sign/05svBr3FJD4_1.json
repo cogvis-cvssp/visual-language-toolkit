@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "05svBr3FJD4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/05svBr3FJD4-5-rgb_front.mp4",
+  "duration_sec": 124.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.75,
+      "end": 124.3,
+      "label": "This one is called X marks the spot and it's a little routine you do to try to give your child a chill with goose bumps all over, Ruckel is going to help us turn around so that I can see your back (hand motion) X marks the spot with a circle and a dot shrivel up shrivel down shrivel all around with a pinch and a squeeze and a nice cool breeze (blow) these are the chills (laughing) did you get goose bumps (ya) This one is called crack an egg on your head (hand motions) Crack an egg on your head let the yolk drip down let the yolk drip down let the yolk drip down, crack an egg on your head let the yolk drip down squeeze an orange on your shoulders let the juice drip down let the juice drip down squeeze an orange on your shoulders let the juice drip down let the juice drip down, spiders crawling up your back spiders crawling down spiders crawling up your back spiders crawling down with a pinch and a squeeze and a cool ocean breeze (blow) did you feel the chills (ya)",
+      "tier": "translation"
+    }
+  ],
+  "text": "This one is called X marks the spot and it's a little routine you do to try to give your child a chill with goose bumps all over, Ruckel is going to help us turn around so that I can see your back (hand motion) X marks the spot with a circle and a dot shrivel up shrivel down shrivel all around with a pinch and a squeeze and a nice cool breeze (blow) these are the chills (laughing) did you get goose bumps (ya) This one is called crack an egg on your head (hand motions) Crack an egg on your head let the yolk drip down let the yolk drip down let the yolk drip down, crack an egg on your head let the yolk drip down squeeze an orange on your shoulders let the juice drip down let the juice drip down squeeze an orange on your shoulders let the juice drip down let the juice drip down, spiders crawling up your back spiders crawling down spiders crawling up your back spiders crawling down with a pinch and a squeeze and a cool ocean breeze (blow) did you feel the chills (ya)",
+  "metadata": {
+    "video_id": "05svBr3FJD4",
+    "sentence_id": "05svBr3FJD4_1",
+    "video_name": "05svBr3FJD4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.657647+00:00Z"
+  }
+}

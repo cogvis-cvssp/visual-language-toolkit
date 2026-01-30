@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1DmLfk0JE84",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1DmLfk0JE84.mp4",
+  "glosses": [
+    "police force"
+  ],
+  "metadata": {
+    "word": "police force",
+    "entry_word": "police",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1DmLfk0JE84.mp4",
+    "word_page_link": "https://www.signasl.org/sign/police-force"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.636030+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aygp09D7Z_w_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aygp09D7Z_w-5-rgb_front.mp4",
+  "duration_sec": 23.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.57,
+      "end": 23.53,
+      "label": "If up is from the waist to your chest, then down is from the waist to your knees.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If up is from the waist to your chest, then down is from the waist to your knees.",
+  "metadata": {
+    "video_id": "aygp09D7Z_w",
+    "sentence_id": "aygp09D7Z_w_3",
+    "video_name": "aygp09D7Z_w-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.600550+00:00Z"
+  }
+}

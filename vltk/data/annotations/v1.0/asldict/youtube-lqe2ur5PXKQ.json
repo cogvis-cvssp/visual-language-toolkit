@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lqe2ur5PXKQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lqe2ur5PXKQ.mp4",
+  "glosses": [
+    "my"
+  ],
+  "metadata": {
+    "word": "my",
+    "entry_word": "mine",
+    "entry_source": "Linguistics Girl",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lqe2ur5PXKQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/my"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.034312+00:00Z"
+  }
+}

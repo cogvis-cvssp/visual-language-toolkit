@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EkYs3FFUaZM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EkYs3FFUaZM.mp4",
+  "glosses": [
+    "weekender someone who is staying at a place for a weekend"
+  ],
+  "metadata": {
+    "word": "weekender someone who is staying at a place for a weekend",
+    "entry_word": "weekender-someone who is staying at a place for a weekend",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EkYs3FFUaZM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/weekender-someone-who-is-staying-at-a-place-for-a-weekend"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.008291+00:00Z"
+  }
+}

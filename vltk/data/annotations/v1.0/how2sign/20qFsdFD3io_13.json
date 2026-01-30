@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "20qFsdFD3io_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/20qFsdFD3io-8-rgb_front.mp4",
+  "duration_sec": 104.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.99,
+      "end": 104.59,
+      "label": "So, when you're first starting out, you want to go ahead and use some soft, full nunchucks like these ones, okay.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, when you're first starting out, you want to go ahead and use some soft, full nunchucks like these ones, okay.",
+  "metadata": {
+    "video_id": "20qFsdFD3io",
+    "sentence_id": "20qFsdFD3io_13",
+    "video_name": "20qFsdFD3io-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.155646+00:00Z"
+  }
+}

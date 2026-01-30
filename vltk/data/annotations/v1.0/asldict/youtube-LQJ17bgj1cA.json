@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LQJ17bgj1cA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LQJ17bgj1cA.mp4",
+  "glosses": [
+    "contortionist"
+  ],
+  "metadata": {
+    "word": "contortionist",
+    "entry_word": "contortionist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LQJ17bgj1cA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/contortionist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.214006+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1I6c2InPr0A_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1I6c2InPr0A-5-rgb_front.mp4",
+  "duration_sec": 36.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.65,
+      "end": 36.73,
+      "label": "Basically, you're going to take the fabric and keep rolling around basically up your ankle, your calf and your leg.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Basically, you're going to take the fabric and keep rolling around basically up your ankle, your calf and your leg.",
+  "metadata": {
+    "video_id": "1I6c2InPr0A",
+    "sentence_id": "1I6c2InPr0A_3",
+    "video_name": "1I6c2InPr0A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.860678+00:00Z"
+  }
+}

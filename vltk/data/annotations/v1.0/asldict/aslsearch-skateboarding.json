@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-skateboarding",
+  "dataset": "asldict",
+  "video_relative_path": "videos/skateboarding.mp4",
+  "glosses": [
+    "skateboarding"
+  ],
+  "metadata": {
+    "word": "skateboarding",
+    "entry_word": "skateboarding",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/skateboarding.mp4",
+    "word_page_link": "https://www.signasl.org/sign/skateboarding"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.924974+00:00Z"
+  }
+}

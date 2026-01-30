@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "19loES0r7_4_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/19loES0r7_4-8-rgb_front.mp4",
+  "duration_sec": 65.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 55.66,
+      "end": 65.86,
+      "label": "You have others that actually are upgraded and can have respirators in them, or vent valves so that are used for more such things as paint, or fine particle sanding, such as in drywall.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You have others that actually are upgraded and can have respirators in them, or vent valves so that are used for more such things as paint, or fine particle sanding, such as in drywall.",
+  "metadata": {
+    "video_id": "19loES0r7_4",
+    "sentence_id": "19loES0r7_4_7",
+    "video_name": "19loES0r7_4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.645971+00:00Z"
+  }
+}

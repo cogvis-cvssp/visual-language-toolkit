@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fucF9PMuJZs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fucF9PMuJZs.mp4",
+  "glosses": [
+    "force out"
+  ],
+  "metadata": {
+    "word": "force out",
+    "entry_word": "displace",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fucF9PMuJZs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/force-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.385487+00:00Z"
+  }
+}

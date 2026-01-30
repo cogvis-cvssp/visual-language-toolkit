@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2QNCJvq5wI4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2QNCJvq5wI4.mp4",
+  "glosses": [
+    "clanswoman"
+  ],
+  "metadata": {
+    "word": "clanswoman",
+    "entry_word": "clanswoman",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2QNCJvq5wI4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/clanswoman"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.635287+00:00Z"
+  }
+}

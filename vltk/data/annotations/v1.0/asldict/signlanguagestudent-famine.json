@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-famine",
+  "dataset": "asldict",
+  "video_relative_path": "videos/famine.mp4",
+  "glosses": [
+    "famine"
+  ],
+  "metadata": {
+    "word": "famine",
+    "entry_word": "famine",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/famine.mp4",
+    "word_page_link": "https://www.signasl.org/sign/famine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.855027+00:00Z"
+  }
+}

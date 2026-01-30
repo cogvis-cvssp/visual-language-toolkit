@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "16_CbprlCb0_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/16_CbprlCb0-8-rgb_front.mp4",
+  "duration_sec": 40.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.34,
+      "end": 40.18,
+      "label": "You also too, it's pretty easy on on how to use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You also too, it's pretty easy on on how to use.",
+  "metadata": {
+    "video_id": "16_CbprlCb0",
+    "sentence_id": "16_CbprlCb0_3",
+    "video_name": "16_CbprlCb0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.538175+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-L8X7VWkzYE8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/L8X7VWkzYE8.mp4",
+  "glosses": [
+    "surmount"
+  ],
+  "metadata": {
+    "word": "surmount",
+    "entry_word": "surmount",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/L8X7VWkzYE8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/surmount"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.043170+00:00Z"
+  }
+}

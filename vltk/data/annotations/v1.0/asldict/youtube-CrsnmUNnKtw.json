@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CrsnmUNnKtw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CrsnmUNnKtw.mp4",
+  "glosses": [
+    "claus"
+  ],
+  "metadata": {
+    "word": "claus",
+    "entry_word": "claus",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CrsnmUNnKtw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/claus"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.656324+00:00Z"
+  }
+}

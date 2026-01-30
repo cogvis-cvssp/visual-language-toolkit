@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslbricks-ice%20skate",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ice%20skate.mp4",
+  "glosses": [
+    "ice skates"
+  ],
+  "metadata": {
+    "word": "ice skates",
+    "entry_word": "ice skate",
+    "entry_source": "ASL Bricks",
+    "video_link": "https://media.signbsl.com/videos/asl/aslbricks/mp4/ice%20skate.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ice-skates"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.429495+00:00Z"
+  }
+}

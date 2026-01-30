@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "10i-zHo6pdw_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/10i-zHo6pdw-8-rgb_front.mp4",
+  "duration_sec": 59.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.66,
+      "end": 59.85,
+      "label": "So we're going to go to our second part of how we would clean it which would be bringing in our back up, the oven cleaner.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So we're going to go to our second part of how we would clean it which would be bringing in our back up, the oven cleaner.",
+  "metadata": {
+    "video_id": "10i-zHo6pdw",
+    "sentence_id": "10i-zHo6pdw_6",
+    "video_name": "10i-zHo6pdw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.322085+00:00Z"
+  }
+}

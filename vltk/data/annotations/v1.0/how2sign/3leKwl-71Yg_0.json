@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3leKwl-71Yg_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3leKwl-71Yg-5-rgb_front.mp4",
+  "duration_sec": 32.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.18,
+      "end": 32.95,
+      "label": "This is just an extra tip, this happens to me a lot when I 'm hand sewing, when I'm using regular thread if there's any moisture in the air or, if there's any moisture on your hands, what' going to happen is the thread is going to start to act up and, it's going to tangle itself while you're trying to stitch and, there's nothing more annoying than tangled up thread and trying to un-knot and having to start over because it knotted in the middle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is just an extra tip, this happens to me a lot when I 'm hand sewing, when I'm using regular thread if there's any moisture in the air or, if there's any moisture on your hands, what' going to happen is the thread is going to start to act up and, it's going to tangle itself while you're trying to stitch and, there's nothing more annoying than tangled up thread and trying to un-knot and having to start over because it knotted in the middle.",
+  "metadata": {
+    "video_id": "3leKwl-71Yg",
+    "sentence_id": "3leKwl-71Yg_0",
+    "video_name": "3leKwl-71Yg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.748089+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--ySMuQyhORI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-ySMuQyhORI.mp4",
+  "glosses": [
+    "defeatism"
+  ],
+  "metadata": {
+    "word": "defeatism",
+    "entry_word": "defeatism",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-ySMuQyhORI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/defeatism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.070409+00:00Z"
+  }
+}

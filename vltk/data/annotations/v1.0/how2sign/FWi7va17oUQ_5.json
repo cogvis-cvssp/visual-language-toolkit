@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FWi7va17oUQ_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FWi7va17oUQ-9-rgb_front.mp4",
+  "duration_sec": 41.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.97,
+      "end": 41.71,
+      "label": "If you need to replace your thermostat, it's usually in the thermostat...right behind the thermostat housing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you need to replace your thermostat, it's usually in the thermostat...right behind the thermostat housing.",
+  "metadata": {
+    "video_id": "FWi7va17oUQ",
+    "sentence_id": "FWi7va17oUQ_5",
+    "video_name": "FWi7va17oUQ-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.256401+00:00Z"
+  }
+}

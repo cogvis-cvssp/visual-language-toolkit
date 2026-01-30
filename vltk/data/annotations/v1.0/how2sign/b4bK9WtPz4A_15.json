@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "b4bK9WtPz4A_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/b4bK9WtPz4A-5-rgb_front.mp4",
+  "duration_sec": 114.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 105.5,
+      "end": 114.64,
+      "label": "They're are different ways that these birds want to show that they want some attention.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They're are different ways that these birds want to show that they want some attention.",
+  "metadata": {
+    "video_id": "b4bK9WtPz4A",
+    "sentence_id": "b4bK9WtPz4A_15",
+    "video_name": "b4bK9WtPz4A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.653272+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1roNMBxogDE_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1roNMBxogDE-8-rgb_front.mp4",
+  "duration_sec": 136.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 130.14,
+      "end": 136.2,
+      "label": "Those are the major, major parts in these types of basic merengue steps.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Those are the major, major parts in these types of basic merengue steps.",
+  "metadata": {
+    "video_id": "1roNMBxogDE",
+    "sentence_id": "1roNMBxogDE_17",
+    "video_name": "1roNMBxogDE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.987912+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D1KcyG3ZgdM_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D1KcyG3ZgdM-8-rgb_front.mp4",
+  "duration_sec": 55.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.45,
+      "end": 55.76,
+      "label": "It says 100% long-lasting gray coverage, protects even fragile hair.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It says 100% long-lasting gray coverage, protects even fragile hair.",
+  "metadata": {
+    "video_id": "D1KcyG3ZgdM",
+    "sentence_id": "D1KcyG3ZgdM_13",
+    "video_name": "D1KcyG3ZgdM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.639666+00:00Z"
+  }
+}

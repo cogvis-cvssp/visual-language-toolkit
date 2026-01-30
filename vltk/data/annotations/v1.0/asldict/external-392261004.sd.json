@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392261004.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392261004.sd.mp4?s=28bb5c3777eca254c1902f0dd9c2db099d2ee5d8&profile_id=164",
+  "glosses": [
+    "or else"
+  ],
+  "metadata": {
+    "word": "or else",
+    "entry_word": "Instead",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392261004.sd.mp4?s=28bb5c3777eca254c1902f0dd9c2db099d2ee5d8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/or-else"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.763130+00:00Z"
+  }
+}

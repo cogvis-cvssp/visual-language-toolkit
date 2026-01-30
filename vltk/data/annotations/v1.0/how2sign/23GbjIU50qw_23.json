@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23GbjIU50qw_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23GbjIU50qw-8-rgb_front.mp4",
+  "duration_sec": 102.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.62,
+      "end": 102.42,
+      "label": "Let's see that's about right and that's it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Let's see that's about right and that's it.",
+  "metadata": {
+    "video_id": "23GbjIU50qw",
+    "sentence_id": "23GbjIU50qw_23",
+    "video_name": "23GbjIU50qw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.219725+00:00Z"
+  }
+}

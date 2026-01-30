@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392669708.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392669708.sd.mp4?s=d8eca41c85d5186c92da0f4ba2737ddfeaaf76cd&profile_id=164",
+  "glosses": [
+    "structure"
+  ],
+  "metadata": {
+    "word": "structure",
+    "entry_word": "Construction",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392669708.sd.mp4?s=d8eca41c85d5186c92da0f4ba2737ddfeaaf76cd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/structure"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.841644+00:00Z"
+  }
+}

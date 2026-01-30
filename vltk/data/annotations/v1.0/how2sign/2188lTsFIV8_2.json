@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2188lTsFIV8_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2188lTsFIV8-8-rgb_front.mp4",
+  "duration_sec": 18.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.71,
+      "end": 18.92,
+      "label": "I've got a plate of boneless, skinless chicken breast here, the frozen kind so I let them defrost.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I've got a plate of boneless, skinless chicken breast here, the frozen kind so I let them defrost.",
+  "metadata": {
+    "video_id": "2188lTsFIV8",
+    "sentence_id": "2188lTsFIV8_2",
+    "video_name": "2188lTsFIV8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.164226+00:00Z"
+  }
+}

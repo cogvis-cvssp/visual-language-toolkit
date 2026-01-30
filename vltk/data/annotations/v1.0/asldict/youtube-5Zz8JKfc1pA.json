@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5Zz8JKfc1pA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5Zz8JKfc1pA.mp4",
+  "glosses": [
+    "spell fast"
+  ],
+  "metadata": {
+    "word": "spell fast",
+    "entry_word": "spell fast",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5Zz8JKfc1pA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spell-fast"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.332209+00:00Z"
+  }
+}

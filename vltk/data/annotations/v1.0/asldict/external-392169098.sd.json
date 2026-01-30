@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392169098.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392169098.sd.mp4?s=f735a9395866add1e64485f8fd89e4af201410c3&profile_id=164",
+  "glosses": [
+    "headache"
+  ],
+  "metadata": {
+    "word": "headache",
+    "entry_word": "Headache",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392169098.sd.mp4?s=f735a9395866add1e64485f8fd89e4af201410c3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/headache"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.810951+00:00Z"
+  }
+}

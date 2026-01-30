@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BoBx1pDyFog_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BoBx1pDyFog-8-rgb_front.mp4",
+  "duration_sec": 83.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.41,
+      "end": 83.13,
+      "label": "And, what it amounts to, is every cast starts out with a tempo or a speed.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, what it amounts to, is every cast starts out with a tempo or a speed.",
+  "metadata": {
+    "video_id": "BoBx1pDyFog",
+    "sentence_id": "BoBx1pDyFog_11",
+    "video_name": "BoBx1pDyFog-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.361512+00:00Z"
+  }
+}

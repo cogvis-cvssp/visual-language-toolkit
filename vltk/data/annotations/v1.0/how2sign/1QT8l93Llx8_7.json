@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1QT8l93Llx8_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1QT8l93Llx8-5-rgb_front.mp4",
+  "duration_sec": 69.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 60.15,
+      "end": 69.58,
+      "label": "We start with our programs in early youth and we continue those throughout, outreach throughout the community throughout the entire year.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We start with our programs in early youth and we continue those throughout, outreach throughout the community throughout the entire year.",
+  "metadata": {
+    "video_id": "1QT8l93Llx8",
+    "sentence_id": "1QT8l93Llx8_7",
+    "video_name": "1QT8l93Llx8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.057640+00:00Z"
+  }
+}

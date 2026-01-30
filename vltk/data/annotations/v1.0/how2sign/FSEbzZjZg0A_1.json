@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FSEbzZjZg0A_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FSEbzZjZg0A-5-rgb_front.mp4",
+  "duration_sec": 7.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.87,
+      "end": 7.82,
+      "label": "This is Kung Fu for health.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is Kung Fu for health.",
+  "metadata": {
+    "video_id": "FSEbzZjZg0A",
+    "sentence_id": "FSEbzZjZg0A_1",
+    "video_name": "FSEbzZjZg0A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.237961+00:00Z"
+  }
+}

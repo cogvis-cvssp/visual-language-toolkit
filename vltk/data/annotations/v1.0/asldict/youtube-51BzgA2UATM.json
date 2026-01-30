@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-51BzgA2UATM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/51BzgA2UATM.mp4",
+  "glosses": [
+    "jubilant"
+  ],
+  "metadata": {
+    "word": "jubilant",
+    "entry_word": "elated",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/51BzgA2UATM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/jubilant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.225534+00:00Z"
+  }
+}

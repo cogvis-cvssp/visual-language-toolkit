@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391915558.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391915558.sd.mp4?s=59c67a75542d3462e924c55f65acd4f9c6a2140e&profile_id=164",
+  "glosses": [
+    "cycling"
+  ],
+  "metadata": {
+    "word": "cycling",
+    "entry_word": "Cycling",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391915558.sd.mp4?s=59c67a75542d3462e924c55f65acd4f9c6a2140e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cycling"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.826329+00:00Z"
+  }
+}

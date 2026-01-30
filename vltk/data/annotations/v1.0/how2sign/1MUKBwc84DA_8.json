@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1MUKBwc84DA_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1MUKBwc84DA-8-rgb_front.mp4",
+  "duration_sec": 45.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.44,
+      "end": 45.52,
+      "label": "One way to establish a relationship and it's a very simple low cost very quick method is just to repeat the customer's name.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One way to establish a relationship and it's a very simple low cost very quick method is just to repeat the customer's name.",
+  "metadata": {
+    "video_id": "1MUKBwc84DA",
+    "sentence_id": "1MUKBwc84DA_8",
+    "video_name": "1MUKBwc84DA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.940652+00:00Z"
+  }
+}

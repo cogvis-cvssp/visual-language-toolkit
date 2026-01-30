@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bFAM7_C-VLM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bFAM7_C-VLM.mp4",
+  "glosses": [
+    "varlet"
+  ],
+  "metadata": {
+    "word": "varlet",
+    "entry_word": "knave",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bFAM7_C-VLM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/varlet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.677999+00:00Z"
+  }
+}

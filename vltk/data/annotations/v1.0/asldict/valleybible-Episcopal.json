@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-Episcopal",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Episcopal.mp4",
+  "glosses": [
+    "pontifical"
+  ],
+  "metadata": {
+    "word": "pontifical",
+    "entry_word": "Episcopal",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/Episcopal.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pontifical"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.663895+00:00Z"
+  }
+}

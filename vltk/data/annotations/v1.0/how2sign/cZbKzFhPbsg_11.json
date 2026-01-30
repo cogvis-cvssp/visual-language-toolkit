@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cZbKzFhPbsg_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cZbKzFhPbsg-8-rgb_front.mp4",
+  "duration_sec": 101.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 95.88,
+      "end": 101.46,
+      "label": "It's obviously dictated by how big their personnel is and the size of the practice that they have.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's obviously dictated by how big their personnel is and the size of the practice that they have.",
+  "metadata": {
+    "video_id": "cZbKzFhPbsg",
+    "sentence_id": "cZbKzFhPbsg_11",
+    "video_name": "cZbKzFhPbsg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.052536+00:00Z"
+  }
+}

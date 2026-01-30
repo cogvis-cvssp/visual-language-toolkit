@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392680911.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392680911.sd.mp4?s=37560f4e7ddf559083913aad39e40fb301184599&profile_id=164",
+  "glosses": [
+    "heavy snow"
+  ],
+  "metadata": {
+    "word": "heavy snow",
+    "entry_word": "Heavy Snow",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392680911.sd.mp4?s=37560f4e7ddf559083913aad39e40fb301184599&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/heavy-snow"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.896605+00:00Z"
+  }
+}

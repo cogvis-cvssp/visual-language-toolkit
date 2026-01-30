@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-THIRTY-THREE-2655",
+  "dataset": "asldict",
+  "video_relative_path": "videos/THIRTY-THREE-2655.mp4",
+  "glosses": [
+    "thirty three"
+  ],
+  "metadata": {
+    "word": "thirty three",
+    "entry_word": "33",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/THIRTY-THREE-2655.mp4",
+    "word_page_link": "https://www.signasl.org/sign/thirty-three"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.492808+00:00Z"
+  }
+}

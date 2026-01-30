@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Zk7y3MjuU4_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Zk7y3MjuU4-8-rgb_front.mp4",
+  "duration_sec": 124.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 111.73,
+      "end": 124.94,
+      "label": "Now you want to undercut this, poke a hole for that air that builds up to escape and the water that is in there and we are ready to cut the holes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now you want to undercut this, poke a hole for that air that builds up to escape and the water that is in there and we are ready to cut the holes.",
+  "metadata": {
+    "video_id": "1Zk7y3MjuU4",
+    "sentence_id": "1Zk7y3MjuU4_10",
+    "video_name": "1Zk7y3MjuU4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.369909+00:00Z"
+  }
+}

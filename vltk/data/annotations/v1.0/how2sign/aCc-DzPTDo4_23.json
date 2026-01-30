@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aCc-DzPTDo4_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aCc-DzPTDo4-5-rgb_front.mp4",
+  "duration_sec": 190.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 180.36,
+      "end": 190.33,
+      "label": "These are Scilla peruvianas or Cuban Lilies they call them sometimes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are Scilla peruvianas or Cuban Lilies they call them sometimes.",
+  "metadata": {
+    "video_id": "aCc-DzPTDo4",
+    "sentence_id": "aCc-DzPTDo4_23",
+    "video_name": "aCc-DzPTDo4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.423732+00:00Z"
+  }
+}

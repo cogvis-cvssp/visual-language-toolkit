@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-nosignforthatmustfingerspell",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nosignforthatmustfingerspell.mp4",
+  "glosses": [
+    "no sign for that must fingerspell"
+  ],
+  "metadata": {
+    "word": "no sign for that must fingerspell",
+    "entry_word": "no sign for that must fingerspell",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/nosignforthatmustfingerspell.mp4",
+    "word_page_link": "https://www.signasl.org/sign/no-sign-for-that-must-fingerspell"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.435523+00:00Z"
+  }
+}

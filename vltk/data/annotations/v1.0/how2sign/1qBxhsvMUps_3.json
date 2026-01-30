@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1qBxhsvMUps_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1qBxhsvMUps-8-rgb_front.mp4",
+  "duration_sec": 35.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.21,
+      "end": 35.05,
+      "label": "We remind a lot of people here, even in our gym, don't over push yourself, you are going to end up over training, at the very worst you will create an injury so if you are on a treadmill and you kind of feel like you are pushing the limits a little too much, most likely you are.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We remind a lot of people here, even in our gym, don't over push yourself, you are going to end up over training, at the very worst you will create an injury so if you are on a treadmill and you kind of feel like you are pushing the limits a little too much, most likely you are.",
+  "metadata": {
+    "video_id": "1qBxhsvMUps",
+    "sentence_id": "1qBxhsvMUps_3",
+    "video_name": "1qBxhsvMUps-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.946035+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BrinTPjveZY_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BrinTPjveZY-3-rgb_front.mp4",
+  "duration_sec": 67.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.61,
+      "end": 67.33,
+      "label": "Some people think that they can just keep a fire going with just paper.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some people think that they can just keep a fire going with just paper.",
+  "metadata": {
+    "video_id": "BrinTPjveZY",
+    "sentence_id": "BrinTPjveZY_8",
+    "video_name": "BrinTPjveZY-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.379665+00:00Z"
+  }
+}

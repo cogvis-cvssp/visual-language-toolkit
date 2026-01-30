@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dm6VDCPd6J4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dm6VDCPd6J4-5-rgb_front.mp4",
+  "duration_sec": 29.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 2.35,
+      "end": 29.29,
+      "label": "Before starting to mud I went ahead and laid down a painter tarp and some spared towels just in case I spill some of the mud or falls off the wall it's not going to get in the carpet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Before starting to mud I went ahead and laid down a painter tarp and some spared towels just in case I spill some of the mud or falls off the wall it's not going to get in the carpet.",
+  "metadata": {
+    "video_id": "dm6VDCPd6J4",
+    "sentence_id": "dm6VDCPd6J4_1",
+    "video_name": "dm6VDCPd6J4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.278181+00:00Z"
+  }
+}

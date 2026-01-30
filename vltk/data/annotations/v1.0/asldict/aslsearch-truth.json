@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-truth",
+  "dataset": "asldict",
+  "video_relative_path": "videos/truth.mp4",
+  "glosses": [
+    "Truths"
+  ],
+  "metadata": {
+    "word": "Truths",
+    "entry_word": "truth",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/truth.mp4",
+    "word_page_link": "https://www.signasl.org/sign/truths"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.013931+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5jizvB3a8f8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5jizvB3a8f8.mp4",
+  "glosses": [
+    "impend"
+  ],
+  "metadata": {
+    "word": "impend",
+    "entry_word": "impend",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5jizvB3a8f8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/impend"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.555277+00:00Z"
+  }
+}

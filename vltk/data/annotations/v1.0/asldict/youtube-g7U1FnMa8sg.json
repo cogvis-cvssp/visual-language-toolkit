@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-g7U1FnMa8sg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/g7U1FnMa8sg.mp4",
+  "glosses": [
+    "conceivable"
+  ],
+  "metadata": {
+    "word": "conceivable",
+    "entry_word": "conceivable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/g7U1FnMa8sg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/conceivable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.047609+00:00Z"
+  }
+}

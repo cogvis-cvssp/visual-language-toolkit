@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FOou3NACBG8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FOou3NACBG8.mp4",
+  "glosses": [
+    "cowgirl"
+  ],
+  "metadata": {
+    "word": "cowgirl",
+    "entry_word": "cowgirl",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FOou3NACBG8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cowgirl"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.444983+00:00Z"
+  }
+}

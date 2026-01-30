@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Ibh1eWsoug_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Ibh1eWsoug-5-rgb_front.mp4",
+  "duration_sec": 42.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.92,
+      "end": 42.11,
+      "label": "As you come up, your sweeping inner thigh, and then you're dropping right back down that same spot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you come up, your sweeping inner thigh, and then you're dropping right back down that same spot.",
+  "metadata": {
+    "video_id": "1Ibh1eWsoug",
+    "sentence_id": "1Ibh1eWsoug_7",
+    "video_name": "1Ibh1eWsoug-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.890850+00:00Z"
+  }
+}

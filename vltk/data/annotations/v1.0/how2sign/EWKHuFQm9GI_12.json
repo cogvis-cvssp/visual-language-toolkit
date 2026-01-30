@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EWKHuFQm9GI_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EWKHuFQm9GI-5-rgb_front.mp4",
+  "duration_sec": 101.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 90.64,
+      "end": 101.94,
+      "label": "You have to be able to go--move to the board and you have to be able to strike in a smooth movement.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You have to be able to go--move to the board and you have to be able to strike in a smooth movement.",
+  "metadata": {
+    "video_id": "EWKHuFQm9GI",
+    "sentence_id": "EWKHuFQm9GI_12",
+    "video_name": "EWKHuFQm9GI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.061289+00:00Z"
+  }
+}

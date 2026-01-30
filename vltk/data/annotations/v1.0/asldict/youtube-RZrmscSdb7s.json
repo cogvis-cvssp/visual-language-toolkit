@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-RZrmscSdb7s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/RZrmscSdb7s.mp4",
+  "glosses": [
+    "undrunk"
+  ],
+  "metadata": {
+    "word": "undrunk",
+    "entry_word": "unconsumed",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/RZrmscSdb7s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/undrunk"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.334231+00:00Z"
+  }
+}

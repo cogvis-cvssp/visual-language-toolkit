@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NmgDW_dWMZQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NmgDW_dWMZQ.mp4",
+  "glosses": [
+    "waterbed"
+  ],
+  "metadata": {
+    "word": "waterbed",
+    "entry_word": "water bed",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NmgDW_dWMZQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/waterbed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.950114+00:00Z"
+  }
+}

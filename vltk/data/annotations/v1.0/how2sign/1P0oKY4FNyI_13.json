@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1P0oKY4FNyI_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1P0oKY4FNyI-8-rgb_front.mp4",
+  "duration_sec": 68.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 63.33,
+      "end": 68.6,
+      "label": "We know that 6+9=15, but 15 is a little too big to go in the middle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We know that 6+9=15, but 15 is a little too big to go in the middle.",
+  "metadata": {
+    "video_id": "1P0oKY4FNyI",
+    "sentence_id": "1P0oKY4FNyI_13",
+    "video_name": "1P0oKY4FNyI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.989047+00:00Z"
+  }
+}

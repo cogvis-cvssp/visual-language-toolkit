@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bZsU79BbI0g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bZsU79BbI0g.mp4",
+  "glosses": [
+    "camels hair"
+  ],
+  "metadata": {
+    "word": "camels hair",
+    "entry_word": "camelhair",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bZsU79BbI0g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/camels-hair"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.950983+00:00Z"
+  }
+}

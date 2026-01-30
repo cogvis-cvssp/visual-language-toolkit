@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uHzs0FS-uUs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uHzs0FS-uUs.mp4",
+  "glosses": [
+    "rotary"
+  ],
+  "metadata": {
+    "word": "rotary",
+    "entry_word": "rotaries",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uHzs0FS-uUs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rotary"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.095325+00:00Z"
+  }
+}

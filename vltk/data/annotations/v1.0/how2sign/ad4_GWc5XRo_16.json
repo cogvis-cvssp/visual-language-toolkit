@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ad4_GWc5XRo_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ad4_GWc5XRo-8-rgb_front.mp4",
+  "duration_sec": 27.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.07,
+      "end": 27.65,
+      "label": "And one, two, three, four.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And one, two, three, four.",
+  "metadata": {
+    "video_id": "ad4_GWc5XRo",
+    "sentence_id": "ad4_GWc5XRo_16",
+    "video_name": "ad4_GWc5XRo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.528309+00:00Z"
+  }
+}

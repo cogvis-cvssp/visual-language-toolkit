@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E4dMO7t5pBI_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E4dMO7t5pBI-8-rgb_front.mp4",
+  "duration_sec": 182.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 178.24,
+      "end": 182.46,
+      "label": "Simply said you avoid a tooth abscess by treating it in a timely fashion.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Simply said you avoid a tooth abscess by treating it in a timely fashion.",
+  "metadata": {
+    "video_id": "E4dMO7t5pBI",
+    "sentence_id": "E4dMO7t5pBI_16",
+    "video_name": "E4dMO7t5pBI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.944114+00:00Z"
+  }
+}

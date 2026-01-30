@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-mm",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mm.mp4",
+  "glosses": [
+    "mm"
+  ],
+  "metadata": {
+    "word": "mm",
+    "entry_word": "mm",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/mm.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mm"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.629903+00:00Z"
+  }
+}

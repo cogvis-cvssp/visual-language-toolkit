@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bxzjO0cMUyc_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bxzjO0cMUyc-8-rgb_front.mp4",
+  "duration_sec": 63.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 52.41,
+      "end": 63.51,
+      "label": "I am going to be installing mine on my center panel and I am going to install it a little under 5 feet up on the door.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I am going to be installing mine on my center panel and I am going to install it a little under 5 feet up on the door.",
+  "metadata": {
+    "video_id": "bxzjO0cMUyc",
+    "sentence_id": "bxzjO0cMUyc_10",
+    "video_name": "bxzjO0cMUyc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.908983+00:00Z"
+  }
+}

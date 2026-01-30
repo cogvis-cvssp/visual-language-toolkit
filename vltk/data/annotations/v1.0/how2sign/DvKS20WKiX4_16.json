@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DvKS20WKiX4_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DvKS20WKiX4-8-rgb_front.mp4",
+  "duration_sec": 62.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.08,
+      "end": 62.59,
+      "label": "Go from the bottom up and you're just going to do a running stitch which basically means you go up and down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Go from the bottom up and you're just going to do a running stitch which basically means you go up and down.",
+  "metadata": {
+    "video_id": "DvKS20WKiX4",
+    "sentence_id": "DvKS20WKiX4_16",
+    "video_name": "DvKS20WKiX4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.888398+00:00Z"
+  }
+}

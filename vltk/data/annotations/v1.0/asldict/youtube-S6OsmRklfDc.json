@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-S6OsmRklfDc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/S6OsmRklfDc.mp4",
+  "glosses": [
+    "ear piercing"
+  ],
+  "metadata": {
+    "word": "ear piercing",
+    "entry_word": "ear piercing",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/S6OsmRklfDc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ear-piercing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.056562+00:00Z"
+  }
+}

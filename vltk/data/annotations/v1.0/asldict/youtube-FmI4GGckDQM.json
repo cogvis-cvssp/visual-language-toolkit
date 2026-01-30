@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FmI4GGckDQM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FmI4GGckDQM.mp4",
+  "glosses": [
+    "burning"
+  ],
+  "metadata": {
+    "word": "burning",
+    "entry_word": "burn",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FmI4GGckDQM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/burning"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.767344+00:00Z"
+  }
+}

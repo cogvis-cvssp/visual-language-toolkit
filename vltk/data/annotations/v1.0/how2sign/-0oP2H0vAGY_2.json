@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0oP2H0vAGY_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0oP2H0vAGY-5-rgb_front.mp4",
+  "duration_sec": 20.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.96,
+      "end": 20.75,
+      "label": "The more the merrier.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The more the merrier.",
+  "metadata": {
+    "video_id": "-0oP2H0vAGY",
+    "sentence_id": "-0oP2H0vAGY_2",
+    "video_name": "-0oP2H0vAGY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.045098+00:00Z"
+  }
+}

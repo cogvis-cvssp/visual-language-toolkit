@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wtqnvYbdLI4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wtqnvYbdLI4.mp4",
+  "glosses": [
+    "developer"
+  ],
+  "metadata": {
+    "word": "developer",
+    "entry_word": "developer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wtqnvYbdLI4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/developer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.307648+00:00Z"
+  }
+}

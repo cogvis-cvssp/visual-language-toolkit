@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-noon",
+  "dataset": "asldict",
+  "video_relative_path": "videos/noon.mp4",
+  "glosses": [
+    "twelve noon"
+  ],
+  "metadata": {
+    "word": "twelve noon",
+    "entry_word": "noon",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/noon.mp4",
+    "word_page_link": "https://www.signasl.org/sign/twelve-noon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.104646+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fi7eWZ_NcJw_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fi7eWZ_NcJw-5-rgb_front.mp4",
+  "duration_sec": 9.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.88,
+      "end": 9.95,
+      "label": "Hopefully you've been following my first series of videos on \"How To Get Started To Airbrush.\"\"\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hopefully you've been following my first series of videos on \"How To Get Started To Airbrush.\"\"\"",
+  "metadata": {
+    "video_id": "Fi7eWZ_NcJw",
+    "sentence_id": "Fi7eWZ_NcJw_1",
+    "video_name": "Fi7eWZ_NcJw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.283502+00:00Z"
+  }
+}

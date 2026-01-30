@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7i6upia5pKE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7i6upia5pKE.mp4",
+  "glosses": [
+    "awkwarder"
+  ],
+  "metadata": {
+    "word": "awkwarder",
+    "entry_word": "awkwarder",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7i6upia5pKE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/awkwarder"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.399642+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dtFZRmK3tro_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dtFZRmK3tro-8-rgb_front.mp4",
+  "duration_sec": 68.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 58.16,
+      "end": 68.38,
+      "label": "The skipped tooth chains were heavier, and they're hard to find today, but if you find a bike that has a skipped tooth chain, you've got a good old bike.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The skipped tooth chains were heavier, and they're hard to find today, but if you find a bike that has a skipped tooth chain, you've got a good old bike.",
+  "metadata": {
+    "video_id": "dtFZRmK3tro",
+    "sentence_id": "dtFZRmK3tro_10",
+    "video_name": "dtFZRmK3tro-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.310301+00:00Z"
+  }
+}

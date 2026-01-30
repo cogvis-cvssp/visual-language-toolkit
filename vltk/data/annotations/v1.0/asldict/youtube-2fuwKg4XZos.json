@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2fuwKg4XZos",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2fuwKg4XZos.mp4",
+  "glosses": [
+    "a group going to somewhere"
+  ],
+  "metadata": {
+    "word": "a group going to somewhere",
+    "entry_word": "a group going to somewhere",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2fuwKg4XZos.mp4",
+    "word_page_link": "https://www.signasl.org/sign/a-group-going-to-somewhere"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.473541+00:00Z"
+  }
+}

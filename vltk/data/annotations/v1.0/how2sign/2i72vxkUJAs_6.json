@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2i72vxkUJAs_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2i72vxkUJAs-5-rgb_front.mp4",
+  "duration_sec": 34.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.35,
+      "end": 34.03,
+      "label": "This is a great brush to take into the ring with you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is a great brush to take into the ring with you.",
+  "metadata": {
+    "video_id": "2i72vxkUJAs",
+    "sentence_id": "2i72vxkUJAs_6",
+    "video_name": "2i72vxkUJAs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.444731+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1XOuWR5CP6o_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1XOuWR5CP6o-5-rgb_front.mp4",
+  "duration_sec": 30.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.39,
+      "end": 30.31,
+      "label": "It's important for you to have, if it?s a fan, for the air to be moving constantly and not just blowing directly on the book.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's important for you to have, if it?s a fan, for the air to be moving constantly and not just blowing directly on the book.",
+  "metadata": {
+    "video_id": "1XOuWR5CP6o",
+    "sentence_id": "1XOuWR5CP6o_3",
+    "video_name": "1XOuWR5CP6o-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.296924+00:00Z"
+  }
+}

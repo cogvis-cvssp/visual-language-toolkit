@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BoBx1pDyFog_42",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BoBx1pDyFog-8-rgb_front.mp4",
+  "duration_sec": 272.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 260.57,
+      "end": 272.66,
+      "label": "Lift, back, the rod comes up to the 45 degree position, the upper arms is level, now we will do the cast.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Lift, back, the rod comes up to the 45 degree position, the upper arms is level, now we will do the cast.",
+  "metadata": {
+    "video_id": "BoBx1pDyFog",
+    "sentence_id": "BoBx1pDyFog_42",
+    "video_name": "BoBx1pDyFog-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.368159+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FlXsdKWNhlM_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FlXsdKWNhlM-8-rgb_front.mp4",
+  "duration_sec": 86.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.22,
+      "end": 86.53,
+      "label": "It's going to help your liner to stay on longer and when you apply your lipstick, it's going to also help your lipstick to stay on as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's going to help your liner to stay on longer and when you apply your lipstick, it's going to also help your lipstick to stay on as well.",
+  "metadata": {
+    "video_id": "FlXsdKWNhlM",
+    "sentence_id": "FlXsdKWNhlM_12",
+    "video_name": "FlXsdKWNhlM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.293745+00:00Z"
+  }
+}

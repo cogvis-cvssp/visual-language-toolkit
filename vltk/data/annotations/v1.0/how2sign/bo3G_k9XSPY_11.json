@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bo3G_k9XSPY_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bo3G_k9XSPY-8-rgb_front.mp4",
+  "duration_sec": 59.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.08,
+      "end": 59.05,
+      "label": "Now when you get that fish up towards the hole, what I like to do is just kneel down a little bit so I can help to guide it up if I need to.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now when you get that fish up towards the hole, what I like to do is just kneel down a little bit so I can help to guide it up if I need to.",
+  "metadata": {
+    "video_id": "bo3G_k9XSPY",
+    "sentence_id": "bo3G_k9XSPY_11",
+    "video_name": "bo3G_k9XSPY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.842760+00:00Z"
+  }
+}

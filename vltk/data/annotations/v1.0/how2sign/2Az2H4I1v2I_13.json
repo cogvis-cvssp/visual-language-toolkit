@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Az2H4I1v2I_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Az2H4I1v2I-1-rgb_front.mp4",
+  "duration_sec": 99.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.11,
+      "end": 99.91,
+      "label": "All right, here we go.",
+      "tier": "translation"
+    }
+  ],
+  "text": "All right, here we go.",
+  "metadata": {
+    "video_id": "2Az2H4I1v2I",
+    "sentence_id": "2Az2H4I1v2I_13",
+    "video_name": "2Az2H4I1v2I-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.289801+00:00Z"
+  }
+}

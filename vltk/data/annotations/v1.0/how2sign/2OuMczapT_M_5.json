@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2OuMczapT_M_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2OuMczapT_M-8-rgb_front.mp4",
+  "duration_sec": 50.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.18,
+      "end": 50.39,
+      "label": "A minus eleven bat for instance would be if it were a thirty inch bat, would be a nineteen ounce bat.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A minus eleven bat for instance would be if it were a thirty inch bat, would be a nineteen ounce bat.",
+  "metadata": {
+    "video_id": "2OuMczapT_M",
+    "sentence_id": "2OuMczapT_M_5",
+    "video_name": "2OuMczapT_M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.341854+00:00Z"
+  }
+}

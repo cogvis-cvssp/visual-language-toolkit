@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DXZnIJIa918_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DXZnIJIa918-8-rgb_front.mp4",
+  "duration_sec": 89.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.05,
+      "end": 89.42,
+      "label": "Once you have applied to medical school and are accepted, you'll begin your formal medical training, which is an additional four year course of study beyond your undergraduate education.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once you have applied to medical school and are accepted, you'll begin your formal medical training, which is an additional four year course of study beyond your undergraduate education.",
+  "metadata": {
+    "video_id": "DXZnIJIa918",
+    "sentence_id": "DXZnIJIa918_9",
+    "video_name": "DXZnIJIa918-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.809558+00:00Z"
+  }
+}

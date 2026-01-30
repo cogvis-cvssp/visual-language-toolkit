@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392129350.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392129350.sd.mp4?s=bf0d75a5cde2d57b34211fea1fe0df223be05576&profile_id=164",
+  "glosses": [
+    "opposition"
+  ],
+  "metadata": {
+    "word": "opposition",
+    "entry_word": "Foe",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392129350.sd.mp4?s=bf0d75a5cde2d57b34211fea1fe0df223be05576&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/opposition"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.729341+00:00Z"
+  }
+}

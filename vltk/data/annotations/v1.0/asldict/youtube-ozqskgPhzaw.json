@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ozqskgPhzaw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ozqskgPhzaw.mp4",
+  "glosses": [
+    "blowtube"
+  ],
+  "metadata": {
+    "word": "blowtube",
+    "entry_word": "blowpipe",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ozqskgPhzaw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/blowtube"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.161852+00:00Z"
+  }
+}

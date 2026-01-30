@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E9l9MijxduM_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E9l9MijxduM-5-rgb_front.mp4",
+  "duration_sec": 115.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 102.05,
+      "end": 115.52,
+      "label": "In that jump ball situation both of them had just as much right to go up and get the ball as the other one.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In that jump ball situation both of them had just as much right to go up and get the ball as the other one.",
+  "metadata": {
+    "video_id": "E9l9MijxduM",
+    "sentence_id": "E9l9MijxduM_18",
+    "video_name": "E9l9MijxduM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.959071+00:00Z"
+  }
+}

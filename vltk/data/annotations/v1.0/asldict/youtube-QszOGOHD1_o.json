@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QszOGOHD1_o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QszOGOHD1_o.mp4",
+  "glosses": [
+    "decimalization"
+  ],
+  "metadata": {
+    "word": "decimalization",
+    "entry_word": "decimalisation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QszOGOHD1_o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/decimalization"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.016337+00:00Z"
+  }
+}

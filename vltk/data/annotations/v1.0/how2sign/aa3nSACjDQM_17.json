@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aa3nSACjDQM_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aa3nSACjDQM-5-rgb_front.mp4",
+  "duration_sec": 147.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 133.49,
+      "end": 147.57,
+      "label": "One unique characteristic of the nurse shark, that further sets it apart from most other sharks, is that it doesn't need to be constantly swimming to get enough water over its gills to breathe effectively.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One unique characteristic of the nurse shark, that further sets it apart from most other sharks, is that it doesn't need to be constantly swimming to get enough water over its gills to breathe effectively.",
+  "metadata": {
+    "video_id": "aa3nSACjDQM",
+    "sentence_id": "aa3nSACjDQM_17",
+    "video_name": "aa3nSACjDQM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.521296+00:00Z"
+  }
+}

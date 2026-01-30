@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392129881.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392129881.sd.mp4?s=c432d46f1a9ee2a5da8804f026f86f9bcd3faac4&profile_id=164",
+  "glosses": [
+    "unfailing"
+  ],
+  "metadata": {
+    "word": "unfailing",
+    "entry_word": "Foolproof",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392129881.sd.mp4?s=c432d46f1a9ee2a5da8804f026f86f9bcd3faac4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/unfailing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.354440+00:00Z"
+  }
+}

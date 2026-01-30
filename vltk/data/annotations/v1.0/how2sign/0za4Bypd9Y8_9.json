@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0za4Bypd9Y8_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0za4Bypd9Y8-5-rgb_front.mp4",
+  "duration_sec": 99.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.82,
+      "end": 99.37,
+      "label": "That's not effective because you'll be- if you do that, you can easily use up eight hours in a day responding to e-mails and voice-mails, and you're not going to get anything done.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That's not effective because you'll be- if you do that, you can easily use up eight hours in a day responding to e-mails and voice-mails, and you're not going to get anything done.",
+  "metadata": {
+    "video_id": "0za4Bypd9Y8",
+    "sentence_id": "0za4Bypd9Y8_9",
+    "video_name": "0za4Bypd9Y8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.261994+00:00Z"
+  }
+}

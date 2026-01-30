@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-Xoc2jeVRa3w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Xoc2jeVRa3w.mp4",
+  "glosses": [
+    "living together"
+  ],
+  "metadata": {
+    "word": "living together",
+    "entry_word": "Cohabitation",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/Xoc2jeVRa3w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/living-together"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.833711+00:00Z"
+  }
+}

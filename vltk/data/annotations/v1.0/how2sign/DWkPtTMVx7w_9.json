@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DWkPtTMVx7w_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DWkPtTMVx7w-8-rgb_front.mp4",
+  "duration_sec": 53.63,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.43,
+      "end": 53.63,
+      "label": "Now, this is something that you may not be able to do with a box of color from the grocery store, but, in your local beauty supply store, you maybe able to pick up a color ring yourself.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, this is something that you may not be able to do with a box of color from the grocery store, but, in your local beauty supply store, you maybe able to pick up a color ring yourself.",
+  "metadata": {
+    "video_id": "DWkPtTMVx7w",
+    "sentence_id": "DWkPtTMVx7w_9",
+    "video_name": "DWkPtTMVx7w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.777457+00:00Z"
+  }
+}

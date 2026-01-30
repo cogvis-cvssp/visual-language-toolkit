@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1I7YRWosiJ8_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1I7YRWosiJ8-5-rgb_front.mp4",
+  "duration_sec": 152.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 148.1,
+      "end": 152.06,
+      "label": "I'm going to keep doing this until I get all the way down to the end of the braid.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm going to keep doing this until I get all the way down to the end of the braid.",
+  "metadata": {
+    "video_id": "1I7YRWosiJ8",
+    "sentence_id": "1I7YRWosiJ8_11",
+    "video_name": "1I7YRWosiJ8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.864351+00:00Z"
+  }
+}

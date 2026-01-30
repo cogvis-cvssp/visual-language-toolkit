@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391391864.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391391864.sd.mp4?s=24217bf8db0b11426b4155e8667e67a8d089a3f4&profile_id=164",
+  "glosses": [
+    "Koln"
+  ],
+  "metadata": {
+    "word": "Koln",
+    "entry_word": "Cologne",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391391864.sd.mp4?s=24217bf8db0b11426b4155e8667e67a8d089a3f4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/koln"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.393523+00:00Z"
+  }
+}

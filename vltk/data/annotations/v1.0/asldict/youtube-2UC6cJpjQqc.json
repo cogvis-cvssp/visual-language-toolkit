@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2UC6cJpjQqc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2UC6cJpjQqc.mp4",
+  "glosses": [
+    "didnt want"
+  ],
+  "metadata": {
+    "word": "didnt want",
+    "entry_word": "didn't want",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2UC6cJpjQqc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/didnt-want"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.355763+00:00Z"
+  }
+}

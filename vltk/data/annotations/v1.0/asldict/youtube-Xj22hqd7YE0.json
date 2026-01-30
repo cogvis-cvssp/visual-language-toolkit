@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Xj22hqd7YE0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Xj22hqd7YE0.mp4",
+  "glosses": [
+    "sister"
+  ],
+  "metadata": {
+    "word": "sister",
+    "entry_word": "sis",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Xj22hqd7YE0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sister"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.902937+00:00Z"
+  }
+}

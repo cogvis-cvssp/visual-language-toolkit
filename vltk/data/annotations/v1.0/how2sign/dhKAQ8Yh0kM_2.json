@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dhKAQ8Yh0kM_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dhKAQ8Yh0kM-5-rgb_front.mp4",
+  "duration_sec": 42.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.51,
+      "end": 42.25,
+      "label": "But, it's not the most exciting letter, so I'll show you a different A.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But, it's not the most exciting letter, so I'll show you a different A.",
+  "metadata": {
+    "video_id": "dhKAQ8Yh0kM",
+    "sentence_id": "dhKAQ8Yh0kM_2",
+    "video_name": "dhKAQ8Yh0kM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.272246+00:00Z"
+  }
+}

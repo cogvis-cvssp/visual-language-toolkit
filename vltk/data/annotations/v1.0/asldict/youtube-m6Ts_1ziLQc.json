@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-m6Ts_1ziLQc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/m6Ts_1ziLQc.mp4",
+  "glosses": [
+    "preserve"
+  ],
+  "metadata": {
+    "word": "preserve",
+    "entry_word": "preserve",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/m6Ts_1ziLQc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/preserve"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.869276+00:00Z"
+  }
+}

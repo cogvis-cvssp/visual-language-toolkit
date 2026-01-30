@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1AaO0RFu9j8_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1AaO0RFu9j8-8-rgb_front.mp4",
+  "duration_sec": 39.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.67,
+      "end": 39.3,
+      "label": "So guys, how is everything going here?",
+      "tier": "translation"
+    }
+  ],
+  "text": "So guys, how is everything going here?",
+  "metadata": {
+    "video_id": "1AaO0RFu9j8",
+    "sentence_id": "1AaO0RFu9j8_9",
+    "video_name": "1AaO0RFu9j8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.665386+00:00Z"
+  }
+}

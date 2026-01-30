@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4K6kvm-NRYQ_3_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4K6kvm-NRYQ-8-rgb_front.mp4",
+  "duration_sec": 43.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.55,
+      "end": 43.04,
+      "label": "Now the next thing that you can do is to look in your local phonebook. Now what you want to do is after you look up several car mechanics in your area, you want to give them a call and if you know what service you need with your vehicle, you can ask for a price quote or an approximate quote and compare several prices and you should be able to tell what the average price should be for a certain job.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now the next thing that you can do is to look in your local phonebook. Now what you want to do is after you look up several car mechanics in your area, you want to give them a call and if you know what service you need with your vehicle, you can ask for a price quote or an approximate quote and compare several prices and you should be able to tell what the average price should be for a certain job.",
+  "metadata": {
+    "video_id": "4K6kvm-NRYQ",
+    "sentence_id": "4K6kvm-NRYQ_3_4",
+    "video_name": "4K6kvm-NRYQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.955578+00:00Z"
+  }
+}

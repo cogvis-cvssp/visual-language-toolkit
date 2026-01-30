@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391224110.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391224110.sd.mp4?s=f72581dbf5ab6019ab0a54c69886ff5c1da2ea9c&profile_id=164",
+  "glosses": [
+    "butter"
+  ],
+  "metadata": {
+    "word": "butter",
+    "entry_word": "Butter",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391224110.sd.mp4?s=f72581dbf5ab6019ab0a54c69886ff5c1da2ea9c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/butter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.818649+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LadHR8-Nrfg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LadHR8-Nrfg.mp4",
+  "glosses": [
+    "reverse"
+  ],
+  "metadata": {
+    "word": "reverse",
+    "entry_word": "overrule",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LadHR8-Nrfg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reverse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.951884+00:00Z"
+  }
+}

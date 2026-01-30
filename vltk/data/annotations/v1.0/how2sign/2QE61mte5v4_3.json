@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2QE61mte5v4_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2QE61mte5v4-8-rgb_front.mp4",
+  "duration_sec": 29.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.9,
+      "end": 29.27,
+      "label": "Now, a parting should never begin higher that where the hairline begins on the hair piece.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, a parting should never begin higher that where the hairline begins on the hair piece.",
+  "metadata": {
+    "video_id": "2QE61mte5v4",
+    "sentence_id": "2QE61mte5v4_3",
+    "video_name": "2QE61mte5v4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.347458+00:00Z"
+  }
+}

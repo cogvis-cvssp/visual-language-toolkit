@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6LLnQuoXeIU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6LLnQuoXeIU.mp4",
+  "glosses": [
+    "came through"
+  ],
+  "metadata": {
+    "word": "came through",
+    "entry_word": "came through",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6LLnQuoXeIU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/came-through"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.954599+00:00Z"
+  }
+}

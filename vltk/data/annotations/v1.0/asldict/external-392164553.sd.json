@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392164553.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392164553.sd.mp4?s=4839a2a01dc0f62d0be1604f50d10929900c61f8&profile_id=164",
+  "glosses": [
+    "take place"
+  ],
+  "metadata": {
+    "word": "take place",
+    "entry_word": "happen",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392164553.sd.mp4?s=4839a2a01dc0f62d0be1604f50d10929900c61f8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/take-place"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.223198+00:00Z"
+  }
+}

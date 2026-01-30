@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392011583.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392011583.sd.mp4?s=617f89a66a198f9d9790715feef8d4114e5c0111&profile_id=164",
+  "glosses": [
+    "raise"
+  ],
+  "metadata": {
+    "word": "raise",
+    "entry_word": "Enhance",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392011583.sd.mp4?s=617f89a66a198f9d9790715feef8d4114e5c0111&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/raise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.378199+00:00Z"
+  }
+}

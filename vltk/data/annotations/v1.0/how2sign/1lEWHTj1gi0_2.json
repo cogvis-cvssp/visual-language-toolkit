@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1lEWHTj1gi0_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1lEWHTj1gi0-8-rgb_front.mp4",
+  "duration_sec": 20.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.61,
+      "end": 20.62,
+      "label": "Let's put one foot in front, the other one slightly in back and we're going to pull the hip up into our rib cage, really crunching your side muscles and pushing with this leg here using the ball of your foot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Let's put one foot in front, the other one slightly in back and we're going to pull the hip up into our rib cage, really crunching your side muscles and pushing with this leg here using the ball of your foot.",
+  "metadata": {
+    "video_id": "1lEWHTj1gi0",
+    "sentence_id": "1lEWHTj1gi0_2",
+    "video_name": "1lEWHTj1gi0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.783357+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "311BWiTLG-I_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/311BWiTLG-I-8-rgb_front.mp4",
+  "duration_sec": 3.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.74,
+      "end": 3.72,
+      "label": "Today we're going to learn how to make coiling.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Today we're going to learn how to make coiling.",
+  "metadata": {
+    "video_id": "311BWiTLG-I",
+    "sentence_id": "311BWiTLG-I_0",
+    "video_name": "311BWiTLG-I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.537684+00:00Z"
+  }
+}

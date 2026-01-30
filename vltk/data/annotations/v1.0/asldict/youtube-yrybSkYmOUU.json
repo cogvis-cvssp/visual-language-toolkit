@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yrybSkYmOUU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yrybSkYmOUU.mp4",
+  "glosses": [
+    "unhinged"
+  ],
+  "metadata": {
+    "word": "unhinged",
+    "entry_word": "demented",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yrybSkYmOUU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unhinged"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.385172+00:00Z"
+  }
+}

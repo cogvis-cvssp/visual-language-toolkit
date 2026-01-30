@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392185269.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392185269.sd.mp4?s=64cc19c50d13adbe9c28a0e0246757b5b1961cca&profile_id=164",
+  "glosses": [
+    "horns"
+  ],
+  "metadata": {
+    "word": "horns",
+    "entry_word": "Horns",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392185269.sd.mp4?s=64cc19c50d13adbe9c28a0e0246757b5b1961cca&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/horns"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.218518+00:00Z"
+  }
+}

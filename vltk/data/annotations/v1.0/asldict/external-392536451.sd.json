@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392536451.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392536451.sd.mp4?s=f74e8841764e2f1d06a4d314d0c6708fc090f519&profile_id=164",
+  "glosses": [
+    "turquoise"
+  ],
+  "metadata": {
+    "word": "turquoise",
+    "entry_word": "Turquoise",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392536451.sd.mp4?s=f74e8841764e2f1d06a4d314d0c6708fc090f519&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/turquoise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.086357+00:00Z"
+  }
+}

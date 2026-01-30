@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VWecuiEca1U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VWecuiEca1U.mp4",
+  "glosses": [
+    "furtive"
+  ],
+  "metadata": {
+    "word": "furtive",
+    "entry_word": "backstair",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VWecuiEca1U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/furtive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.684093+00:00Z"
+  }
+}

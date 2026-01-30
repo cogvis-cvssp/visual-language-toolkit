@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-V7-GxOFHuxo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/V7-GxOFHuxo.mp4",
+  "glosses": [
+    "washroom"
+  ],
+  "metadata": {
+    "word": "washroom",
+    "entry_word": "washroom",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/V7-GxOFHuxo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/washroom"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.931095+00:00Z"
+  }
+}

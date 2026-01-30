@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-D6ZNiAdS5Ts",
+  "dataset": "asldict",
+  "video_relative_path": "videos/D6ZNiAdS5Ts.mp4",
+  "glosses": [
+    "boomer"
+  ],
+  "metadata": {
+    "word": "boomer",
+    "entry_word": "baby boomer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/D6ZNiAdS5Ts.mp4",
+    "word_page_link": "https://www.signasl.org/sign/boomer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.343898+00:00Z"
+  }
+}

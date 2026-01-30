@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VFTdqH7kr8Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VFTdqH7kr8Y.mp4",
+  "glosses": [
+    "sick"
+  ],
+  "metadata": {
+    "word": "sick",
+    "entry_word": "i'll",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VFTdqH7kr8Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sick"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.819550+00:00Z"
+  }
+}

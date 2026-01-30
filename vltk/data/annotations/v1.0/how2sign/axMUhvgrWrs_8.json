@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "axMUhvgrWrs_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/axMUhvgrWrs-8-rgb_front.mp4",
+  "duration_sec": 52.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.44,
+      "end": 52.89,
+      "label": "This is very important because if it's improperly fitted and you're running, jumping, and diving to the ground; the mask could slip off of your head.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is very important because if it's improperly fitted and you're running, jumping, and diving to the ground; the mask could slip off of your head.",
+  "metadata": {
+    "video_id": "axMUhvgrWrs",
+    "sentence_id": "axMUhvgrWrs_8",
+    "video_name": "axMUhvgrWrs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.596606+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391910466.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391910466.sd.mp4?s=67788692675e6d7c81a41b79bb257c5b1944328d&profile_id=164",
+  "glosses": [
+    "cottage"
+  ],
+  "metadata": {
+    "word": "cottage",
+    "entry_word": "Cottage",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391910466.sd.mp4?s=67788692675e6d7c81a41b79bb257c5b1944328d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cottage"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.358386+00:00Z"
+  }
+}

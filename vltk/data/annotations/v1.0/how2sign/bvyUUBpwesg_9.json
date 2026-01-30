@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bvyUUBpwesg_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bvyUUBpwesg-3-rgb_front.mp4",
+  "duration_sec": 56.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 49.58,
+      "end": 56.92,
+      "label": "This is a couple of organic peanut butter and I'm using the cream make because this is a dip and I want it smooth.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is a couple of organic peanut butter and I'm using the cream make because this is a dip and I want it smooth.",
+  "metadata": {
+    "video_id": "bvyUUBpwesg",
+    "sentence_id": "bvyUUBpwesg_9",
+    "video_name": "bvyUUBpwesg-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.884674+00:00Z"
+  }
+}

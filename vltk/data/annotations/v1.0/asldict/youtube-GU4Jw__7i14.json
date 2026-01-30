@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GU4Jw__7i14",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GU4Jw__7i14.mp4",
+  "glosses": [
+    "bailswoman"
+  ],
+  "metadata": {
+    "word": "bailswoman",
+    "entry_word": "bailswoman",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GU4Jw__7i14.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bailswoman"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.517989+00:00Z"
+  }
+}

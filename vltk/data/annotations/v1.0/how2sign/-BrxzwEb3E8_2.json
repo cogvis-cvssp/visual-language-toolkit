@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-BrxzwEb3E8_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-BrxzwEb3E8-8-rgb_front.mp4",
+  "duration_sec": 41.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.24,
+      "end": 41.91,
+      "label": "So, spreading the fingers wide, root down with the first knuckle of the first finger, and she's already doing that, as opposed to; can you show them the opposite of that, yeah, a lifted knuckle and closed fingers even.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, spreading the fingers wide, root down with the first knuckle of the first finger, and she's already doing that, as opposed to; can you show them the opposite of that, yeah, a lifted knuckle and closed fingers even.",
+  "metadata": {
+    "video_id": "-BrxzwEb3E8",
+    "sentence_id": "-BrxzwEb3E8_2",
+    "video_name": "-BrxzwEb3E8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.231733+00:00Z"
+  }
+}

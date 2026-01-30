@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xX7s8n1xrok",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xX7s8n1xrok.mp4",
+  "glosses": [
+    "globalist"
+  ],
+  "metadata": {
+    "word": "globalist",
+    "entry_word": "globalist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xX7s8n1xrok.mp4",
+    "word_page_link": "https://www.signasl.org/sign/globalist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.100780+00:00Z"
+  }
+}

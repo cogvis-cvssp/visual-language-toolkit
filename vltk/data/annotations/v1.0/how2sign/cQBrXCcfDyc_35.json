@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cQBrXCcfDyc_35",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cQBrXCcfDyc-5-rgb_front.mp4",
+  "duration_sec": 162.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 156.08,
+      "end": 162.5,
+      "label": "First you get an orange, and you cut the end off the orange.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First you get an orange, and you cut the end off the orange.",
+  "metadata": {
+    "video_id": "cQBrXCcfDyc",
+    "sentence_id": "cQBrXCcfDyc_35",
+    "video_name": "cQBrXCcfDyc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.015197+00:00Z"
+  }
+}

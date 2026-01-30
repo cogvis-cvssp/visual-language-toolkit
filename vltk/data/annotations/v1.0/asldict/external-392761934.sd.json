@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392761934.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392761934.sd.mp4?s=ef5804f4399a051bec3c993a2875c61cff44c24e&profile_id=164",
+  "glosses": [
+    "afford"
+  ],
+  "metadata": {
+    "word": "afford",
+    "entry_word": "afford",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392761934.sd.mp4?s=ef5804f4399a051bec3c993a2875c61cff44c24e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/afford"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.410836+00:00Z"
+  }
+}

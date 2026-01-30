@@ -1,0 +1,4631 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5586711781793132344",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5586711781793132344.mp4",
+  "duration_sec": 3551.484,
+  "segments": [
+    {
+      "start": 2.987,
+      "end": 6.687,
+      "label": "Half your age? I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 6.687,
+      "end": 10.247,
+      "label": "It won't end well. He's got form, Niamh. Trust me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 10.247,
+      "end": 11.707,
+      "label": "Billy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 11.707,
+      "end": 16.067,
+      "label": "We're not sure how he fits in. What did you say, Miss?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 16.067,
+      "end": 19.207,
+      "label": "You want him out, Kate, it's a bit bigger than a clerking issue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 19.207,
+      "end": 22.576999999999998,
+      "label": "Never underestimate what I know, John. I want you to have a future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 22.576999999999998,
+      "end": 25.907,
+      "label": "I can't go back inside. I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.927,
+      "end": 31.957,
+      "label": "This programme contains some strong language.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 79.447,
+      "end": 83.097,
+      "label": "Did you win? What did you get?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 83.097,
+      "end": 85.487,
+      "label": "Do you want a lift or not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.497,
+      "end": 97.497,
+      "label": "The rest of your aged debt. All of it? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 99.887,
+      "end": 100.957,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 103.397,
+      "end": 104.897,
+      "label": "Pleasure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 122.807,
+      "end": 125.807,
+      "label": "Can I just drop off a brief and pick up some papers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 125.807,
+      "end": 127.217,
+      "label": "No. Ten minutes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.217,
+      "end": 130.497,
+      "label": "No. Five?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 130.497,
+      "end": 132.087,
+      "label": "Ah, all right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 135.977,
+      "end": 137.997,
+      "label": "What was that? What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 137.997,
+      "end": 140.007,
+      "label": "With the porter?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 140.007,
+      "end": 143.947,
+      "label": "It's just charm. Is that what it's called?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 143.947,
+      "end": 146.007,
+      "label": "The thing is with charm is that it works.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 146.007,
+      "end": 149.107,
+      "label": "But then there's the big question - what's underneath it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.717,
+      "end": 154.217,
+      "label": "Are you all right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 157.967,
+      "end": 159.937,
+      "label": "Noah. Kate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 159.937,
+      "end": 161.477,
+      "label": "What's this? Return.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 161.477,
+      "end": 163.587,
+      "label": "From? Me. Oh, it's Old Bailey. That all right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 163.587,
+      "end": 166.727,
+      "label": "I've got a robbery trial starting at Southwark on the same day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.727,
+      "end": 170.247,
+      "label": "Have you checked with Billy about this yet? Billy was born in Southend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.247,
+      "end": 172.587,
+      "label": "You can think of it as quite near Norfolk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.587,
+      "end": 175.217,
+      "label": "I don't understand. Not many black people in East Anglia...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 175.217,
+      "end": 179.107,
+      "label": "and almost no Jews at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 179.107,
+      "end": 180.697,
+      "label": "No. Billy? No way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 180.697,
+      "end": 183.887,
+      "label": "So ask yourself why else don't you get the work?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 183.887,
+      "end": 186.187,
+      "label": "You're 17 years call, Noah...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 186.187,
+      "end": 189.987,
+      "label": "I've checked with John, he's fine about the Bailey return.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 189.987,
+      "end": 193.637,
+      "label": "Old Street on Monday? I can offer you Noah Zeigler. What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 193.637,
+      "end": 196.127,
+      "label": "He's doing Miss Brockman's return. Can I call you back?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.127,
+      "end": 198.147,
+      "label": "Suddenly you don't go through me any more?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 198.147,
+      "end": 201.007,
+      "label": "That was some crappy solicitor offering some crappy work,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 201.007,
+      "end": 205.507,
+      "label": "but it could have been anyone on the phone. Do I want to look like an idiot?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 205.507,
+      "end": 207.947,
+      "label": "I know everything or we die in here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 207.947,
+      "end": 210.147,
+      "label": "Sometimes you're not around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 210.847,
+      "end": 213.287,
+      "label": "Boys. Hello, sir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.287,
+      "end": 218.397,
+      "label": "What? You never call me \"sir\". What is this, some kind of victim thing? Why would you say that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.397,
+      "end": 220.317,
+      "label": "You're sounding a little bit paranoid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.317,
+      "end": 224.117,
+      "label": "You mean, I'm sounding a little bit Jewish. You are Jewish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 225.757,
+      "end": 229.927,
+      "label": "I'm just going to ask you this, OK? What do you think of the Jews?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 229.927,
+      "end": 233.117,
+      "label": "Second favourite race of all time. PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 233.117,
+      "end": 236.917,
+      "label": "Excuse me. Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.917,
+      "end": 239.357,
+      "label": "Have you got any more details of the victim?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.357,
+      "end": 241.787,
+      "label": "Bloody hell. OK, thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.367,
+      "end": 246.717,
+      "label": "Billy? Mark Draper. What about him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.717,
+      "end": 248.967,
+      "label": "He's just been arrested.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 248.967,
+      "end": 252.897,
+      "label": "It's not for cottaging this time, Miss. It's for murder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.897,
+      "end": 254.867,
+      "label": "What do we know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.867,
+      "end": 258.297,
+      "label": "Not much yet. Why not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.297,
+      "end": 260.077,
+      "label": "Just arrested, Miss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 260.077,
+      "end": 263.217,
+      "label": "Ok, well, I'll do the first appearance in the morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.217,
+      "end": 267.477,
+      "label": "It doesn't look good, you knocking about a magistrates' court when you're applying for silk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.477,
+      "end": 270.297,
+      "label": "Yeah, well, looking good really doesn't matter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.297,
+      "end": 273.617,
+      "label": "Your con's here, Miss. What con?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.617,
+      "end": 277.747,
+      "label": "Have I got a con? Misconduct hearing, listed 2pm tomorrow, Urquhart House.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 277.747,
+      "end": 280.047,
+      "label": "A police officer?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.047,
+      "end": 283.657,
+      "label": "I spend my life cross-examining lying police officers -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.657,
+      "end": 286.797,
+      "label": "how is this a good idea? Asked for you, apparently.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 286.797,
+      "end": 289.747,
+      "label": "What sort of misconduct? It's a race thing, Miss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.747,
+      "end": 293.217,
+      "label": "A racist police officer? Is that what you're giving me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 293.217,
+      "end": 294.997,
+      "label": "Great(!) Just grea...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 297.017,
+      "end": 299.877,
+      "label": "Would you like to come through to my room?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 299.877,
+      "end": 302.167,
+      "label": "Send somebody proper for Mark Draper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 302.167,
+      "end": 303.767,
+      "label": "Scalextric.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.767,
+      "end": 305.737,
+      "label": "Best game we had when we was kids.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 305.737,
+      "end": 308.457,
+      "label": "But what always happened was when you accelerated,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 308.457,
+      "end": 311.267,
+      "label": "one of the cars went berserk and flew off the first corner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 311.267,
+      "end": 315.717,
+      "label": "That is Martha right now, she is that car.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 315.717,
+      "end": 318.247,
+      "label": "Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 318.247,
+      "end": 320.737,
+      "label": "What do you think, Jake?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.737,
+      "end": 324.767,
+      "label": "What do you think can happen to make a Doris fly off the corners?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.137,
+      "end": 329.637,
+      "label": "She's pregnant?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 331.937,
+      "end": 336.247,
+      "label": "You do not know this, all right? It is more than your life is worth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.247,
+      "end": 342.537,
+      "label": "So she does the racist copper cos there's no chance of winning, so she can sit down for four days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 342.537,
+      "end": 345.537,
+      "label": "We've got to look after her, Jake, these next few months,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.537,
+      "end": 349.937,
+      "label": "we've got to keep her quiet, but she cannot know that we're doing that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.937,
+      "end": 352.937,
+      "label": "Did you say it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 352.937,
+      "end": 355.657,
+      "label": "Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 355.657,
+      "end": 358.007,
+      "label": "Directed at a colleague? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 360.157,
+      "end": 364.757,
+      "label": "It was in the middle of a public order situation on a Saturday afternoon?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 366.297,
+      "end": 369.767,
+      "label": "I was in a van with other officers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 369.767,
+      "end": 372.587,
+      "label": "And PC Johnson.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 372.587,
+      "end": 375.117,
+      "label": "And you called PC Johnson...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 375.117,
+      "end": 377.037,
+      "label": "\"a lazy nigger\"?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.877,
+      "end": 383.087,
+      "label": "Why would you say a thing like that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 386.227,
+      "end": 388.757,
+      "label": "He was slow getting out of the van.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.567,
+      "end": 393.627,
+      "label": "So we're pleading guilty?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 393.627,
+      "end": 396.157,
+      "label": "I don't want to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.157,
+      "end": 399.727,
+      "label": "I don't feel guilty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 399.727,
+      "end": 402.767,
+      "label": "So what's the defence?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.767,
+      "end": 406.197,
+      "label": "I've worked very, very hard to get where I've got,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.197,
+      "end": 409.377,
+      "label": "and I don't want to lose it all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 409.377,
+      "end": 414.347,
+      "label": "A racist who works hard is still a racist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 414.347,
+      "end": 416.087,
+      "label": "What's the defence?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 418.197,
+      "end": 420.257,
+      "label": "Ready?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 420.257,
+      "end": 422.367,
+      "label": "Yeah. Let me call you back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 422.367,
+      "end": 424.947,
+      "label": "I promised her half an hour. Half an hour of what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 424.947,
+      "end": 428.557,
+      "label": "I think the junior end could do with some TLC. Do you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.557,
+      "end": 432.117,
+      "label": "Is that your idea, John? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 432.117,
+      "end": 433.427,
+      "label": "Since when do you have ideas?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 441.067,
+      "end": 444.307,
+      "label": "All right, get on with your work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 446.607,
+      "end": 451.287,
+      "label": "He got all my aged debt in, he's here all day every day and he doesn't lie to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 451.287,
+      "end": 453.217,
+      "label": "What Billy does is invisible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 453.217,
+      "end": 455.747,
+      "label": "He works solicitors,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 455.747,
+      "end": 459.307,
+      "label": "he does things we don't see, probably don't want to see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 459.307,
+      "end": 460.897,
+      "label": "He drinks and spends money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 460.897,
+      "end": 464.277,
+      "label": "And we all think because he's out there drinking and spending",
+      "tier": "subtitle"
+    },
+    {
+      "start": 464.277,
+      "end": 467.797,
+      "label": "money it must mean that he's working on our behalf. He's not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 467.797,
+      "end": 470.887,
+      "label": "He's drinking and spending money. I don't know, Kate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.887,
+      "end": 475.437,
+      "label": "We're the grown ups - we employ him, not the other way round.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 475.437,
+      "end": 479.797,
+      "label": "Come for a drink. You know where we are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.107,
+      "end": 486.267,
+      "label": "It was a joke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 486.267,
+      "end": 489.357,
+      "label": "What kind of a joke? Police canteen in the 1970s kind of joke?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 489.357,
+      "end": 491.417,
+      "label": "It wasn't intended to be abusive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.227,
+      "end": 502.627,
+      "label": "First trial I ever did - Marylebone Magistrates' Court, 2pm, Friday 15th May, 1995.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 502.627,
+      "end": 507.077,
+      "label": "Dangerous driving - smacked into a lamp-post, just missing a pram with a baby in it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.077,
+      "end": 511.057,
+      "label": "The defence was, \"I wasn't driving, it was my wife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 511.057,
+      "end": 517.997,
+      "label": "\"And then she walked away, leaving the scene and me in the car in the front seat, with my seat belt on.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 517.997,
+      "end": 521.887,
+      "label": "It was my first day in court and I got six months. Why are you telling me this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 521.887,
+      "end": 526.107,
+      "label": "Because it's the worst defence I've ever run in my life. Until now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 526.107,
+      "end": 528.547,
+      "label": "Can you give me a moment?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.457,
+      "end": 537.927,
+      "label": "Where's Billy? I don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 540.687,
+      "end": 543.357,
+      "label": "You're asking me to do a remand in the youth court?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 543.357,
+      "end": 548.427,
+      "label": "It's Miss Costello's rent boy. Yeah, but silk interviews are just around the corner,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 548.427,
+      "end": 549.827,
+      "label": "what if someone sees me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 549.827,
+      "end": 551.327,
+      "label": "Exactly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.927,
+      "end": 557.937,
+      "label": "Quite nice for the client to meet you now in case Miss Costello isn't available to do the trial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 557.937,
+      "end": 561.967,
+      "label": "High profile murder, at the Old Bailey, around the time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 561.967,
+      "end": 564.647,
+      "label": "decisions about silk are being made.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 564.647,
+      "end": 567.647,
+      "label": "Why wouldn't she be available?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 567.647,
+      "end": 571.017,
+      "label": "Well, you know, things happen, don't they, sir?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 571.017,
+      "end": 572.567,
+      "label": "You know how it goes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 574.117,
+      "end": 575.937,
+      "label": "What kind of high profile?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 585.837,
+      "end": 590.337,
+      "label": "Sorry. Left these in here. You don't smoke, do you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.297,
+      "end": 596.337,
+      "label": "Um, Mark Draper? You're doing Mark tomorrow? What are they saying?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 596.337,
+      "end": 598.867,
+      "label": "Not clear. I haven't got much. He's vulnerable, Clive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 598.867,
+      "end": 600.227,
+      "label": "He's had a wretched life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 600.227,
+      "end": 603.877,
+      "label": "This is a two-minute remand - the social work can wait till it gets back to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.877,
+      "end": 605.987,
+      "label": "Mark Draper is the reason I do this job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 605.987,
+      "end": 610.257,
+      "label": "He's had a terrible life and it keeps getting worse and now it's blown up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.257,
+      "end": 613.677,
+      "label": "and it's him on trial when it should be all the people who've abused him",
+      "tier": "subtitle"
+    },
+    {
+      "start": 613.677,
+      "end": 616.727,
+      "label": "and let him down and made his life so hopeless. He's a child,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 616.727,
+      "end": 619.917,
+      "label": "and children need looking after, and I will not apologise for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.917,
+      "end": 623.987,
+      "label": "So you're not going to thank me for covering for you... in the youth court for �2.50?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.427,
+      "end": 629.337,
+      "label": "I'm getting out of this police thing. He needs me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 629.337,
+      "end": 631.777,
+      "label": "OK, some advice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 631.777,
+      "end": 635.947,
+      "label": "Having a barrister at these tribunals basically works against you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 635.947,
+      "end": 638.527,
+      "label": "Senior police officers acting as judge and jury -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 638.527,
+      "end": 641.527,
+      "label": "they're brought up to distrust defence counsel,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 641.527,
+      "end": 645.367,
+      "label": "so anything I do, they'll hate me for, and that rubs off on you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 645.367,
+      "end": 647.757,
+      "label": "What are you saying?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.757,
+      "end": 650.897,
+      "label": "Represent yourself. Plead guilty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.897,
+      "end": 654.927,
+      "label": "tell them how sorry you are - throw yourself on their mercy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.927,
+      "end": 656.567,
+      "label": "It's your best chance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 656.567,
+      "end": 660.787,
+      "label": "The Met needs women. The police station where I work needs women.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.787,
+      "end": 664.497,
+      "label": "You know what it's like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 664.497,
+      "end": 668.147,
+      "label": "I want you to fight for me. Please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 668.147,
+      "end": 672.137,
+      "label": "You know the score with this kind of thing - racism on this level and you're out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 672.137,
+      "end": 673.777,
+      "label": "No questions, end of career.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.777,
+      "end": 675.787,
+      "label": "I saw you in court two years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 675.787,
+      "end": 679.217,
+      "label": "Did you? And I thought, if I was ever in trouble, that's who I'd want.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 679.217,
+      "end": 683.297,
+      "label": "You haven't given me a defence to run, so there's no point me being there. Is there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.977,
+      "end": 690.887,
+      "label": "It was my way of sending racism up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.437,
+      "end": 694.587,
+      "label": "What do you mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 694.587,
+      "end": 700.357,
+      "label": "To sound racist and... mean the opposite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.357,
+      "end": 706.027,
+      "label": "What I said... It's saying, \"This is so racist, it isn't\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.027,
+      "end": 708.697,
+      "label": "It's undermining racism.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 714.747,
+      "end": 716.297,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.297,
+      "end": 718.777,
+      "label": "We could try running that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 718.777,
+      "end": 720.887,
+      "label": "I have to be honest with you...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 720.887,
+      "end": 723.277,
+      "label": "you've only the smallest hope of winning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 724.777,
+      "end": 727.497,
+      "label": "Can we get PC Johnson to corroborate what you're saying?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 729.747,
+      "end": 731.717,
+      "label": "I don't know what he'd say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.857,
+      "end": 739.217,
+      "label": "Her police station. Find out about its background, history, and anything ugly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 739.217,
+      "end": 741.747,
+      "label": "And anything there is on the complainant officer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 741.747,
+      "end": 743.997,
+      "label": "Shouldn't the solicitors do that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 743.997,
+      "end": 749.247,
+      "label": "They get too much police work, and rocking the boat isn't in their interests. What's the matter, Nick?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 749.247,
+      "end": 751.827,
+      "label": "Don't like police stations?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 784.507,
+      "end": 787.737,
+      "label": "Great, what will you have? Um, red wine, please. Hello, a glass of red.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.737,
+      "end": 789.567,
+      "label": "RINGING TONE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.567,
+      "end": 791.677,
+      "label": "'Hello?' Billy?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 791.677,
+      "end": 794.257,
+      "label": "'What's going on, Jake?' He's with them. 'OK.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 817.604,
+      "end": 818.964,
+      "label": "PS Sorbie?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.964,
+      "end": 821.864,
+      "label": "He doesn't work at this police station. Are you sure?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.864,
+      "end": 824.164,
+      "label": "Who are you? Martha Costello's pupil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.164,
+      "end": 828.014,
+      "label": "She's doing the Rachna Ali hearing. Well, you go and tell Miss Costello",
+      "tier": "subtitle"
+    },
+    {
+      "start": 828.014,
+      "end": 832.084,
+      "label": "that sending her boy to speak to witnesses for the other side is not on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 832.084,
+      "end": 835.654,
+      "label": "There's no property in a witness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 835.654,
+      "end": 837.244,
+      "label": "Don't get all law school with me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 838.654,
+      "end": 841.884,
+      "label": "Or? Or I'll have you nicked for wasting police time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 845.124,
+      "end": 846.294,
+      "label": "Hey!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 849.014,
+      "end": 850.934,
+      "label": "Sorbie. What about him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.934,
+      "end": 853.844,
+      "label": "He's the only one in that van who would have done that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 853.844,
+      "end": 856.704,
+      "label": "You wouldn't get anyone here grassing her up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 857.824,
+      "end": 860.074,
+      "label": "You mean you'd protect a racist?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.074,
+      "end": 861.954,
+      "label": "It's not as simple as that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.094,
+      "end": 865.744,
+      "label": "Why's Clive Reader doing the Mark Draper murder case",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.744,
+      "end": 869.124,
+      "label": "if he's Martha Costello's client? Well, officially,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 869.124,
+      "end": 871.184,
+      "label": "Miss Costello's not free.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.184,
+      "end": 873.384,
+      "label": "Unofficially, Billy said that...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.454,
+      "end": 877.374,
+      "label": "What did Billy say?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 878.594,
+      "end": 882.434,
+      "label": "Jake? What did Billy say? Jake?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 885.994,
+      "end": 887.314,
+      "label": "Er, nothing, Miss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.314,
+      "end": 889.744,
+      "label": "What did he say?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 889.744,
+      "end": 891.344,
+      "label": "He said that...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 893.034,
+      "end": 896.214,
+      "label": "..you, er, needed a rest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 902.874,
+      "end": 905.964,
+      "label": "Don't you ever, ever say that again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 921.534,
+      "end": 923.834,
+      "label": "Hello, pupil mistress.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 923.834,
+      "end": 927.154,
+      "label": "The complainant officer doesn't work at that station. Where are you off to?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.154,
+      "end": 928.894,
+      "label": "I'm going to Newham Youth Court.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 928.894,
+      "end": 932.694,
+      "label": "I thought you were doing the policewoman. Two o'clock. I'm doing them both.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 932.694,
+      "end": 935.314,
+      "label": "Are you angry about something? I'm pregnant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 945.014,
+      "end": 946.374,
+      "label": "Where's Martha?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 946.374,
+      "end": 949.284,
+      "label": "Doing another case for more money. I brought you these.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.284,
+      "end": 953.224,
+      "label": "I don't smoke. Then they're currency inside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 955.334,
+      "end": 957.064,
+      "label": "But what about bail?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 958.054,
+      "end": 961.664,
+      "label": "The thing about me, Mark, is that I'm always straight with people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 961.664,
+      "end": 965.274,
+      "label": "I'm afraid there's no point in applying. You won't get it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.274,
+      "end": 966.954,
+      "label": "She got me bail. That was cottaging.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 966.954,
+      "end": 971.134,
+      "label": "This is an extremely high profile murder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 971.134,
+      "end": 972.444,
+      "label": "You a batty boy?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.444,
+      "end": 975.024,
+      "label": "What's your name? What's it to you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 975.024,
+      "end": 978.724,
+      "label": "I'm much, much too good to be anywhere near a court like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 978.724,
+      "end": 981.914,
+      "label": "So it's your lucky day because I'm going to give you some advice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 981.914,
+      "end": 986.224,
+      "label": "Charge sheet. If I hear, Benjamin Samways, that my client",
+      "tier": "subtitle"
+    },
+    {
+      "start": 986.224,
+      "end": 989.604,
+      "label": "is having a bad time inside because of his sexual orientation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 989.604,
+      "end": 993.114,
+      "label": "I shall personally make sure the whole world knows you're a nonce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 993.114,
+      "end": 994.664,
+      "label": "What? I'm not a nonce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.664,
+      "end": 997.384,
+      "label": "Oh. I thought you were. Let's just check, shall we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.384,
+      "end": 999.024,
+      "label": "HE KNOCKS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 999.024,
+      "end": 1003.804,
+      "label": "What are you doing? One question, this one here... No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.804,
+      "end": 1008.354,
+      "label": "No? Please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1010.274,
+      "end": 1013.184,
+      "label": "Sorry. We're all sorted in here now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1013.184,
+      "end": 1015.144,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1021.434,
+      "end": 1024.004,
+      "label": "I'm here now. Hello, Martha. For Mark Draper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1024.004,
+      "end": 1027.244,
+      "label": "Well? Well, what? He's my client, I know his history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1027.244,
+      "end": 1029.304,
+      "label": "Mr Reader?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1029.304,
+      "end": 1031.084,
+      "label": "I know Mark.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.244,
+      "end": 1036.194,
+      "label": "Bit embarrassing, scrapping over a remand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.404,
+      "end": 1040.554,
+      "label": "Are you going to make a bail application?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.554,
+      "end": 1042.904,
+      "label": "Yes. You know the victim's a judge?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.904,
+      "end": 1045.574,
+      "label": "We believe that Mark Draper should not be granted bail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.574,
+      "end": 1051.244,
+      "label": "This is a vicious murder, his honour Judge Guthrie was an enormously well respected member of the judiciary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.244,
+      "end": 1053.544,
+      "label": "The Crown object to bail on every ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1053.544,
+      "end": 1056.874,
+      "label": "The strongest objection is that the seriousness of the offence",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.874,
+      "end": 1059.544,
+      "label": "means there's a real likelihood he'll abscond.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1059.544,
+      "end": 1062.594,
+      "label": "The \"seriousness of the offence\" argument is basically lazy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.594,
+      "end": 1064.744,
+      "label": "It's a catch all-fall back objection to bail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.744,
+      "end": 1070.884,
+      "label": "\"It's serious, he'll run away\", and it relies on the bench being too timid to look beyond it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1070.884,
+      "end": 1073.704,
+      "label": "The defendant was on bail for his trial,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1073.704,
+      "end": 1077.164,
+      "label": "all the way through, and I know this because I was representing him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1077.164,
+      "end": 1079.604,
+      "label": "He came to court every day, always on time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1079.604,
+      "end": 1082.234,
+      "label": "And really quite soon afterwards he was arrested again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1082.234,
+      "end": 1085.134,
+      "label": "At his trial he was found not guilty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1085.134,
+      "end": 1088.794,
+      "label": "So, I think what my friend is actually saying,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.794,
+      "end": 1092.354,
+      "label": "is that he was arrested quite soon after something that he didn't do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1094.934,
+      "end": 1097.184,
+      "label": "Were there conditions attached?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1097.184,
+      "end": 1099.714,
+      "label": "Yes. What were they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1099.714,
+      "end": 1101.454,
+      "label": "Residence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1101.454,
+      "end": 1104.544,
+      "label": "And a curfew. Did he keep to the curfew?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.284,
+      "end": 1107.354,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.014,
+      "end": 1117.114,
+      "label": "Um... the dog case. Yes, Sir?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1119.404,
+      "end": 1120.534,
+      "label": "How much will I get?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.534,
+      "end": 1122.924,
+      "label": "Half day summary trial?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1124.094,
+      "end": 1126.154,
+      "label": "�60?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1126.154,
+      "end": 1130.374,
+      "label": "Involving cross examination of expert witnesses?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1130.374,
+      "end": 1134.504,
+      "label": "One very expert witness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.504,
+      "end": 1136.044,
+      "label": "65.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.794,
+      "end": 1143.264,
+      "label": "Can I borrow some money?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1143.264,
+      "end": 1144.904,
+      "label": "Sure. How much?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.904,
+      "end": 1146.694,
+      "label": "Fourteen...grand?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1146.694,
+      "end": 1148.374,
+      "label": "That bad, huh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1148.374,
+      "end": 1150.814,
+      "label": "Do you want to go and get a coffee? I'll pay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.814,
+      "end": 1154.234,
+      "label": "I've got stuff to do for Martha. So I'll help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.234,
+      "end": 1156.484,
+      "label": "Rachna Ali.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.484,
+      "end": 1160.234,
+      "label": "Look into the police station she works out of. The history of it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1160.234,
+      "end": 1161.974,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1165.444,
+      "end": 1168.254,
+      "label": "Bad luck. Colin Guthrie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1168.254,
+      "end": 1170.314,
+      "label": "I mean, can you believe it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1170.314,
+      "end": 1173.364,
+      "label": "This is...a very big deal. Did you appear in front of him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1173.364,
+      "end": 1175.524,
+      "label": "Once or twice. Total bastard of course.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1175.524,
+      "end": 1178.704,
+      "label": "He was always quite nice to me. Old Harrovian. I've got to go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1178.704,
+      "end": 1181.704,
+      "label": "Oh, don't worry, I'll pop downstairs and do the aftercare.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1181.704,
+      "end": 1184.054,
+      "label": "You were right about bail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1184.054,
+      "end": 1189.304,
+      "label": "Sometimes it's premature to make a bail app at a first appearance when you don't know enough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1189.304,
+      "end": 1192.304,
+      "label": "And there's a risk of disclosing what you're thinking to the other side.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1192.304,
+      "end": 1193.804,
+      "label": "Did she do that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1197.084,
+      "end": 1199.144,
+      "label": "I think you got away with it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1201.164,
+      "end": 1202.754,
+      "label": "Oh, um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1202.754,
+      "end": 1205.754,
+      "label": "it's up to you who represents you at trial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1205.754,
+      "end": 1209.504,
+      "label": "Don't be pushed around by the solicitor or anyone else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1209.504,
+      "end": 1213.254,
+      "label": "It's crucial that you get the barrister that you want.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1214.754,
+      "end": 1216.394,
+      "label": "HE KNOCKS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1216.394,
+      "end": 1221.644,
+      "label": "The surprising thing about murder trials is that they're over very quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1221.644,
+      "end": 1223.754,
+      "label": "If it goes against you, your life is over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1236.464,
+      "end": 1238.664,
+      "label": "There you go, Keith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1240.774,
+      "end": 1243.774,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1243.774,
+      "end": 1245.514,
+      "label": "So go on then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1249.214,
+      "end": 1253.574,
+      "label": "Well, delivery of three nothing returns, you don't send your baby clerk to do it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1253.574,
+      "end": 1258.634,
+      "label": "you ask for me personally. Senior clerk to senior clerk, and cutting out the bullshit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1258.634,
+      "end": 1260.234,
+      "label": "What's going on?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.194,
+      "end": 1264.964,
+      "label": "One of my boys has gone restless on me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.514,
+      "end": 1267.964,
+      "label": "Why you telling me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1270.594,
+      "end": 1271.714,
+      "label": "What are you doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.714,
+      "end": 1273.964,
+      "label": "Something for Martha. Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.964,
+      "end": 1275.554,
+      "label": "What does that mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1275.554,
+      "end": 1277.994,
+      "label": "Martha will support Nick at the tenancy meeting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.994,
+      "end": 1280.524,
+      "label": "So? So it's a waste of time doing any work for her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1280.524,
+      "end": 1283.664,
+      "label": "If you want to impress anyone, you're better off impressing Kate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1283.664,
+      "end": 1286.994,
+      "label": "It's not about impressing anyone, it's about interesting work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1296.702,
+      "end": 1299.422,
+      "label": "You're right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1299.422,
+      "end": 1302.382,
+      "label": "You can afford to relax anyway with your pedigree.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.052,
+      "end": 1323.802,
+      "label": "So you're for the accused officer, Miss...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1323.802,
+      "end": 1328.912,
+      "label": "Costello, and you're for us, Mr Antwi.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.912,
+      "end": 1331.912,
+      "label": "I'm sorry. Can I just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1331.912,
+      "end": 1334.022,
+      "label": "is that the right term?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.022,
+      "end": 1336.502,
+      "label": "\"For us\"?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1336.502,
+      "end": 1338.382,
+      "label": "How does that sound?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1338.382,
+      "end": 1341.332,
+      "label": "This is a closed hearing, there's no-one else here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1341.332,
+      "end": 1344.002,
+      "label": "so we allow ourselves a degree of informality.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1344.002,
+      "end": 1345.742,
+      "label": "You can sit down to address us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1345.742,
+      "end": 1352.862,
+      "label": "I'm just a bit concerned how my client might feel when you call prosecuting counsel \"one of us\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1352.862,
+      "end": 1355.252,
+      "label": "That's not exactly what I said.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1355.252,
+      "end": 1359.242,
+      "label": "And it's presenting counsel, not prosecuting counsel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1359.242,
+      "end": 1363.552,
+      "label": "Justice has to be seen to be done, as well as done, doesn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1363.552,
+      "end": 1365.432,
+      "label": "I think you can assume we know that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1365.432,
+      "end": 1370.772,
+      "label": "Why don't you sit down? We find that sitting down lowers the temperature.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.772,
+      "end": 1374.992,
+      "label": "Fine. Good. I'm sorry, could you excuse me for a moment?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.802,
+      "end": 1388.122,
+      "label": "SHE COUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1396.462,
+      "end": 1398.202,
+      "label": "She's pregnant...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1400.072,
+      "end": 1403.402,
+      "label": "That's why she's...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.402,
+      "end": 1404.662,
+      "label": "Over excited?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.212,
+      "end": 1407.712,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1424.352,
+      "end": 1427.172,
+      "label": "Miss Costello, would you like a glass of water?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1427.172,
+      "end": 1429.602,
+      "label": "Why would I want a glass of water?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1432.842,
+      "end": 1435.092,
+      "label": "I'd just got out of the van when she said it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1435.092,
+      "end": 1436.922,
+      "label": "And how did it make you feel?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.922,
+      "end": 1439.542,
+      "label": "I can't tell you how shocked I was to hear it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1439.542,
+      "end": 1445.352,
+      "label": "I mean, that word, of all words, and from a police officer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1445.352,
+      "end": 1447.142,
+      "label": "You don't know the defendant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1447.142,
+      "end": 1449.112,
+      "label": "No, not really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1449.112,
+      "end": 1451.542,
+      "label": "You'd never met before the day of this incident?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1451.542,
+      "end": 1457.362,
+      "label": "No. And you don't know the police officer who the words were directed at, PC Johnson?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1457.362,
+      "end": 1461.482,
+      "label": "No. That's because you don't work at the same police station.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.482,
+      "end": 1466.312,
+      "label": "I was on a secondment. So when you made the complaint you had no idea about their relationship?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.312,
+      "end": 1470.812,
+      "label": "You were judging her solely on what you heard her say?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1470.812,
+      "end": 1473.202,
+      "label": "I think the words speak for themselves, don't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1478.732,
+      "end": 1480.802,
+      "label": "Why did you say that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1480.802,
+      "end": 1483.052,
+      "label": "Why not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1483.052,
+      "end": 1486.842,
+      "label": "Because I will not be defined by the fact that I'm pregnant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1486.842,
+      "end": 1490.452,
+      "label": "It's the way you're behaving. What do you mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1492.612,
+      "end": 1496.032,
+      "label": "It's not in the best interests of our client for you to fall out with",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1496.032,
+      "end": 1499.122,
+      "label": "the people trying her in the first five minutes of the hearing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.122,
+      "end": 1501.282,
+      "label": "Which is exactly what you were doing in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1501.282,
+      "end": 1506.202,
+      "label": "There's fearlessness and standing up to people, and then there's pigheadedness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1506.202,
+      "end": 1507.702,
+      "label": "Sorry, but...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.812,
+      "end": 1517.362,
+      "label": "What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1518.632,
+      "end": 1523.172,
+      "label": "Not many pupils would have the balls to say something like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1523.172,
+      "end": 1526.642,
+      "label": "Martha. Hi.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1526.642,
+      "end": 1528.052,
+      "label": "The police station.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.052,
+      "end": 1530.532,
+      "label": "I found something.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1530.532,
+      "end": 1535.642,
+      "label": "You've worked with the accused officer for a long time? Since she started.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1535.642,
+      "end": 1538.972,
+      "label": "And how long have you been at the police station she worked at?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1538.972,
+      "end": 1545.862,
+      "label": "20 years. So you were there in 2001 when John Magoga died in police custody in one of your cells?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1545.862,
+      "end": 1548.302,
+      "label": "There was an inquiry and no prosecutions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1548.302,
+      "end": 1553.412,
+      "label": "Relevance, Miss Costello? John Magoga was black. Yes. I can't see how that helps your case.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.412,
+      "end": 1555.752,
+      "label": "We've got nothing to hide, sir. See, that's my point.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.752,
+      "end": 1561.472,
+      "label": "What do you mean? Since John Magoga, race became the biggest single issue at your police station?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1561.472,
+      "end": 1563.072,
+      "label": "Fair enough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.072,
+      "end": 1567.242,
+      "label": "Anything that could be considered racist was clamped down on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1567.242,
+      "end": 1569.772,
+      "label": "Yes. However trifling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1569.772,
+      "end": 1573.752,
+      "label": "There's nothing remotely trifling about what Rachna Ali said. Exactly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.752,
+      "end": 1578.022,
+      "label": "And yet none of the other officers from her own station reported it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1578.022,
+      "end": 1585.432,
+      "label": "So what you're saying is that what PS Ali said could not therefore be racist?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1585.432,
+      "end": 1588.712,
+      "label": "What I'm saying is, it's complicated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1591.012,
+      "end": 1596.262,
+      "label": "Very well, point taken, Miss Costello. Can we move on?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1599.962,
+      "end": 1605.492,
+      "label": "PC Johnson, the victim of the racial abuse, is not present and his statement can be read.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1605.492,
+      "end": 1607.372,
+      "label": "Sorry, sorry,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.372,
+      "end": 1608.912,
+      "label": "I haven't agreed to this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1608.912,
+      "end": 1612.522,
+      "label": "You don't dispute that your client said what she is alleged to have said?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1612.522,
+      "end": 1617.962,
+      "label": "No. Then what possible difference does it make whether the victim is here in person or is read?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1617.962,
+      "end": 1623.352,
+      "label": "My memory from the last hearing is that your client didn't want PC Johnson to attend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1623.352,
+      "end": 1627.342,
+      "label": "Can I have a moment, please?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1627.342,
+      "end": 1630.152,
+      "label": "You didn't tell me you weren't planning to have him called.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1630.152,
+      "end": 1632.492,
+      "label": "As a lawyer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1632.492,
+      "end": 1636.102,
+      "label": "I have to be allowed to look and see that justice is being done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1636.102,
+      "end": 1639.852,
+      "label": "You have to let me do this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1644.822,
+      "end": 1647.922,
+      "label": "I've been instructed to get PC Johnson to attend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1647.922,
+      "end": 1651.062,
+      "label": "You want us to adjourn overnight to get him here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1651.062,
+      "end": 1654.342,
+      "label": "In the interests of justice, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1654.342,
+      "end": 1657.622,
+      "label": "So long as it's not in the interests of a defence fishing expedition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1657.622,
+      "end": 1660.952,
+      "label": "Is that a question? Because it's really not what I do -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1660.952,
+      "end": 1664.422,
+      "label": "talk about justice and mean something else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1669.572,
+      "end": 1672.432,
+      "label": "Very well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1672.432,
+      "end": 1674.782,
+      "label": "You want me to go easy on him...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1674.782,
+      "end": 1676.892,
+      "label": "because he's a black police officer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1678.432,
+      "end": 1681.012,
+      "label": "About a year ago there was a big fight on one of the estates.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1681.012,
+      "end": 1687.622,
+      "label": "He was beaten up badly and it might have been worse if another unit hadn't arrived so quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1687.622,
+      "end": 1689.542,
+      "label": "It was a white/black gang fight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1689.542,
+      "end": 1693.582,
+      "label": "The black gang members couldn't believe that a black officer",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1693.582,
+      "end": 1696.622,
+      "label": "was arresting them and not the white gang.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1698.172,
+      "end": 1702.342,
+      "label": "He took it very hard. I can see that he would. It's difficult enough",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1702.342,
+      "end": 1705.622,
+      "label": "as it is on the streets being a non-white police officer..",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1705.622,
+      "end": 1710.732,
+      "label": "What? Without having the pressure of giving evidence at your misconduct hearing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1710.732,
+      "end": 1714.112,
+      "label": "Sorry, is that what you're saying?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1720.862,
+      "end": 1722.692,
+      "label": "You were in the youth court today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1722.692,
+      "end": 1725.832,
+      "label": "How do you know that? We've been watching you. Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1725.832,
+      "end": 1732.062,
+      "label": "We can offer you heavier, classier work all round, Mr Reader, in a heavier, classier set.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1732.062,
+      "end": 1735.912,
+      "label": "You're headhunting me? I'd want to block out your year in advance...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1735.912,
+      "end": 1741.112,
+      "label": "three months fraud, a murder, a five-week summer holiday, some sex, more fraud...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1741.112,
+      "end": 1744.112,
+      "label": "That sounds like a silk's practice. Six of the last 12 judges you've",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1744.112,
+      "end": 1746.692,
+      "label": "appeared in front of are former members of chambers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1746.692,
+      "end": 1751.892,
+      "label": "We got three out of three last time round. Your silk application is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1751.892,
+      "end": 1753.582,
+      "label": "unlikely to fail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.132,
+      "end": 1758.032,
+      "label": "This is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1758.032,
+      "end": 1760.142,
+      "label": "out of the blue. Has to be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1760.142,
+      "end": 1763.002,
+      "label": "When we find somebody we want, we move very quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1763.002,
+      "end": 1765.682,
+      "label": "I need to know. I've done this before and, in this situation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1765.682,
+      "end": 1770.272,
+      "label": "a barrister's whole career is on the line during the time it takes to make his choice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1770.272,
+      "end": 1773.502,
+      "label": "If the set he's thinking of leaving find out, he's out the door,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1773.502,
+      "end": 1778.142,
+      "label": "and if that happens, the new set don't want him either because of the bad smell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1778.142,
+      "end": 1782.362,
+      "label": "Three words above all others at the criminal bar -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1782.362,
+      "end": 1786.252,
+      "label": "loyalty, loyalty, loyalty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1786.252,
+      "end": 1789.962,
+      "label": "When you go into loyalty limbo, you're risking everything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1789.962,
+      "end": 1793.192,
+      "label": "So decide quick. I've got a pupil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1793.192,
+      "end": 1796.432,
+      "label": "She'd be compromised if she doesn't move with you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1796.432,
+      "end": 1800.932,
+      "label": "which wouldn't be fair on someone so important to your happiness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1800.932,
+      "end": 1803.222,
+      "label": "You can bring Miss Cranitch with you...we like her too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1803.222,
+      "end": 1807.122,
+      "label": "How do you know about Niamh? Just doing my job properly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1811.292,
+      "end": 1815.092,
+      "label": "How long have I got? You probably need a pee, don't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1815.092,
+      "end": 1819.642,
+      "label": "What? Go for a pee, wash your hands, take a look in the mirror,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1819.642,
+      "end": 1822.082,
+      "label": "come back, give me your answer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1823.672,
+      "end": 1827.192,
+      "label": "One of the things we like so much about you, Mr Reader,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1827.192,
+      "end": 1829.812,
+      "label": "is your ability to think on your feet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1837.922,
+      "end": 1839.752,
+      "label": "Niamh? Clive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1839.752,
+      "end": 1844.862,
+      "label": "Listen very carefully. I've got you a tenancy. Yeah, yeah. 'No, no. Listen.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1844.862,
+      "end": 1849.832,
+      "label": "With me, another set. Oh, God. 'I need an answer now.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1849.832,
+      "end": 1854.282,
+      "label": "I can't now, I'll have to think about it. I mean, for God's sake.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1854.282,
+      "end": 1857.662,
+      "label": "No, no, it has to be now, or the whole thing could just collapse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1857.662,
+      "end": 1859.862,
+      "label": "Er, meet me in five minutes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1859.862,
+      "end": 1863.422,
+      "label": "Where? 'Er, Fountain Court.' OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1866.852,
+      "end": 1868.302,
+      "label": "I need a bit longer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1870.462,
+      "end": 1872.242,
+      "label": "One hour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1872.242,
+      "end": 1874.822,
+      "label": "I'm not moving.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1878.712,
+      "end": 1881.432,
+      "label": "Clive's just offered me a tenancy somewhere else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1882.972,
+      "end": 1885.032,
+      "label": "What do you mean? He's leaving.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1885.032,
+      "end": 1887.712,
+      "label": "What do you mean, \"he's leaving\"? He's jumping ship.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1887.712,
+      "end": 1889.862,
+      "label": "And he wants you to go with him? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1893.572,
+      "end": 1895.962,
+      "label": "God.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1895.962,
+      "end": 1899.942,
+      "label": "What are you going to do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1899.942,
+      "end": 1902.522,
+      "label": "It would leave it wide open for you here, wouldn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1905.472,
+      "end": 1907.962,
+      "label": "Yeah, yeah, I guess so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1907.962,
+      "end": 1910.682,
+      "label": "In a way, you don't' have a choice. Why not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1910.682,
+      "end": 1912.792,
+      "label": "You'd be tainted if you stayed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1914.382,
+      "end": 1915.832,
+      "label": "It's awful, but...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1917.522,
+      "end": 1921.412,
+      "label": "..when somebody jumps ship, chambers never forgets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1923.052,
+      "end": 1924.652,
+      "label": "You'd be like a memory of me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1936.652,
+      "end": 1938.852,
+      "label": "I love Shoe Lane, and believe me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1938.852,
+      "end": 1945.882,
+      "label": "I wouldn't even be thinking about doing this to go anywhere else but this set.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1947.852,
+      "end": 1949.542,
+      "label": "You father would be very happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1951.092,
+      "end": 1956.622,
+      "label": "This is the oldest, best, criminal set in London, no argument.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1977.852,
+      "end": 1979.402,
+      "label": "Billy?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1986.952,
+      "end": 1989.532,
+      "label": "My dad was a clerk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1989.532,
+      "end": 1992.342,
+      "label": "Lovely old chancery set in Lincoln's Inn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1993.892,
+      "end": 1997.402,
+      "label": "He got me into clerking when I left school.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1997.402,
+      "end": 1998.902,
+      "label": "Friend of a friend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2002.652,
+      "end": 2007.622,
+      "label": "Right. I didn't know it at the time, but my old man was ill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2007.622,
+      "end": 2008.792,
+      "label": "Bowel cancer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2011.422,
+      "end": 2015.402,
+      "label": "I came into chambers the afternoon he died and just got on with it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2017.612,
+      "end": 2019.482,
+      "label": "It's what he would have wanted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2023.422,
+      "end": 2028.342,
+      "label": "And for an hour, I felt more alone than I've ever felt,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2028.342,
+      "end": 2031.622,
+      "label": "and then it was five o'clock and you lot all came in from court...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2033.172,
+      "end": 2038.232,
+      "label": "..and I watched you come in and I knew...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2038.232,
+      "end": 2042.312,
+      "label": "that this is my family.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2052.442,
+      "end": 2054.502,
+      "label": "Is there something you want to tell me, Sir?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2059.752,
+      "end": 2061.582,
+      "label": "You broke my heart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2070.442,
+      "end": 2073.492,
+      "label": "It was... You were going to say yes to him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2080.052,
+      "end": 2082.812,
+      "label": "Am I finished? In chambers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2092.572,
+      "end": 2094.122,
+      "label": "Tomorrow night. We'll talk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2095.672,
+      "end": 2098.012,
+      "label": "I'll come and find you and we'll talk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2136.122,
+      "end": 2138.042,
+      "label": "Did you tell anyone?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2141.612,
+      "end": 2144.472,
+      "label": "Jesus Christ, Niamh, who?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2144.472,
+      "end": 2146.482,
+      "label": "Nick?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2152.762,
+      "end": 2154.262,
+      "label": "Drink, Clive?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2154.262,
+      "end": 2157.832,
+      "label": "Uh, this isn't a good moment. I...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2157.832,
+      "end": 2159.472,
+      "label": "I've already been for a drink.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2161.012,
+      "end": 2162.982,
+      "label": "I think you should come for another.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2168.802,
+      "end": 2171.232,
+      "label": "So, how long have you known?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2171.232,
+      "end": 2175.412,
+      "label": "Couple of weeks. Fuck me, Martha. I did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2181.312,
+      "end": 2182.532,
+      "label": "Oh, God...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2185.812,
+      "end": 2187.272,
+      "label": "Oh, God, no...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2187.272,
+      "end": 2189.522,
+      "label": "I mean, that's...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2195.942,
+      "end": 2198.192,
+      "label": "When are you, when are you going to...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2198.192,
+      "end": 2199.832,
+      "label": "What? You know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2199.832,
+      "end": 2202.552,
+      "label": "What? What do they call it now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2204.282,
+      "end": 2205.972,
+      "label": "Termination.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2207.472,
+      "end": 2210.052,
+      "label": "Is money... Do you want me to...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2210.052,
+      "end": 2213.472,
+      "label": "The private hospital that did my knee was excellent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2213.472,
+      "end": 2217.222,
+      "label": "I'm keeping the baby. I just thought you should know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2217.222,
+      "end": 2219.612,
+      "label": "It's your right as the father.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2219.612,
+      "end": 2222.142,
+      "label": "I don't want anything from you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2222.142,
+      "end": 2223.602,
+      "label": "You're keeping it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2225.662,
+      "end": 2233.492,
+      "label": "I mean, I just... I just assumed with work and how much it means...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2236.912,
+      "end": 2242.442,
+      "label": "Well, your work is your life, so I just, I just presumed...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2242.442,
+      "end": 2245.442,
+      "label": "It's gone. Sorry?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2245.442,
+      "end": 2247.602,
+      "label": "Your charm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2303.062,
+      "end": 2305.212,
+      "label": "HE DIALS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2307.842,
+      "end": 2309.292,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2310.092,
+      "end": 2311.172,
+      "label": "Hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2311.172,
+      "end": 2312.952,
+      "label": "Marth?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2316.002,
+      "end": 2317.782,
+      "label": "So...Nottingham?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2317.782,
+      "end": 2321.062,
+      "label": "Well, it only happened the once, Clive, so it would have to be, wouldn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2321.062,
+      "end": 2324.292,
+      "label": "We were brilliant, weren't we? The sex or the trial?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2324.292,
+      "end": 2330.572,
+      "label": "Well, as far as one night stands go, it feels like a good start for him...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2330.572,
+      "end": 2331.892,
+      "label": "or her...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2331.892,
+      "end": 2335.032,
+      "label": "in coming off the back of that kind of, triumph, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2335.032,
+      "end": 2339.062,
+      "label": "Sorry, that was really rambling and stupid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2341.402,
+      "end": 2346.892,
+      "label": "What I'm trying to say is you can count on me, Martha.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2346.892,
+      "end": 2353.402,
+      "label": "Whatever you want by way of support for this baby, you'll get from me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2356.542,
+      "end": 2359.362,
+      "label": "Does Billy know? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2359.362,
+      "end": 2361.002,
+      "label": "Not who the father is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2364.052,
+      "end": 2367.802,
+      "label": "I'm sure Billy thinks you're better than me. In court.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2369.482,
+      "end": 2370.982,
+      "label": "Maybe he's right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2372.672,
+      "end": 2375.582,
+      "label": "I'm good at this job, Martha, I haven't come across anyone in",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2375.582,
+      "end": 2378.442,
+      "label": "court who's better, but you've got that extra thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2378.442,
+      "end": 2383.972,
+      "label": "I can act it, I can get a jury to believe it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2383.972,
+      "end": 2385.522,
+      "label": "but the real thing...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2387.062,
+      "end": 2389.592,
+      "label": "you can't match Martha Costello for passion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2392.412,
+      "end": 2395.272,
+      "label": "Does he take sugar? What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2395.272,
+      "end": 2398.642,
+      "label": "The real Clive Reader.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2398.642,
+      "end": 2400.142,
+      "label": "Ah, yes, one, please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2402.532,
+      "end": 2404.922,
+      "label": "What's your police misconduct about?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2404.922,
+      "end": 2409.282,
+      "label": "I'm a fast track woman who says something unspeakable to a colleague in public.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2409.282,
+      "end": 2414.672,
+      "label": "On the balance of probabilities, post McPherson, I'd say you might be in trouble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2414.672,
+      "end": 2417.162,
+      "label": "Who's the panel?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2420.442,
+      "end": 2424.422,
+      "label": "Oh, it's a Superintendent Haig and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2425.972,
+      "end": 2429.302,
+      "label": "somebody Carruthers. Alan Carruthers? Do you know him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2429.302,
+      "end": 2433.002,
+      "label": "For about three months he read me by bedtime story. What do you mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2433.002,
+      "end": 2435.252,
+      "label": "A tape, I'll get it for you, you'll love it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2435.252,
+      "end": 2439.612,
+      "label": "I never got to use it because they offered no evidence against my client, this Nigerian guy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2439.612,
+      "end": 2442.102,
+      "label": "It was the most frustrating not guilty I've ever had.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2442.102,
+      "end": 2443.692,
+      "label": "When can you get it for me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2443.692,
+      "end": 2447.492,
+      "label": "I'll have to chase up the solicitor. Tomorrow night?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2451.382,
+      "end": 2455.042,
+      "label": "The thing about misconduct hearings is, they make it all informal",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2455.042,
+      "end": 2459.442,
+      "label": "so they can control everything and get the result they want. Fewer rules, more discretion,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2459.442,
+      "end": 2461.932,
+      "label": "nobody gets off... I noticed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2468.632,
+      "end": 2470.182,
+      "label": "Do I have to say it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2472.382,
+      "end": 2473.832,
+      "label": "I'm afraid so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2476.552,
+      "end": 2479.372,
+      "label": "She called me \"a lazy nigger\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2483.402,
+      "end": 2487.762,
+      "label": "Did she do, or say anything else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2493.522,
+      "end": 2495.162,
+      "label": "She laughed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2497.652,
+      "end": 2499.202,
+      "label": "She laughed?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2499.202,
+      "end": 2500.702,
+      "label": "Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2510.45,
+      "end": 2512.0,
+      "label": "Do you want to be here today?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2514.63,
+      "end": 2517.34,
+      "label": "No. Why not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2519.31,
+      "end": 2523.02,
+      "label": "I don't like seeing a fellow officer in the dock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2523.02,
+      "end": 2525.41,
+      "label": "Even one that called you what she called you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2525.41,
+      "end": 2528.74,
+      "label": "Have you known the accused a long time?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2528.74,
+      "end": 2530.38,
+      "label": "Five years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2530.38,
+      "end": 2533.61,
+      "label": "Is it right that the accused was incredibly supportive",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2533.61,
+      "end": 2537.17,
+      "label": "when you were beaten up last year by a gang of youths?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2541.96,
+      "end": 2544.25,
+      "label": "Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2544.25,
+      "end": 2547.11,
+      "label": "Beyond what you'd expect from a colleague?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2549.55,
+      "end": 2550.68,
+      "label": "Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2550.68,
+      "end": 2553.49,
+      "label": "And the laughter, that's not in your statement.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2553.49,
+      "end": 2556.63,
+      "label": "Maybe he didn't want to make things worse for the accused.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2556.63,
+      "end": 2558.97,
+      "label": "What kind of laugh was it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2558.97,
+      "end": 2561.46,
+      "label": "Was it callous? Mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2565.86,
+      "end": 2567.08,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2567.08,
+      "end": 2571.35,
+      "label": "Did you report what she said? No. Why not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2571.35,
+      "end": 2574.68,
+      "label": "Is it because you weren't offended by it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.68,
+      "end": 2578.05,
+      "label": "How could he fail to be offended? Who reported it? Someone else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2578.05,
+      "end": 2581.24,
+      "label": "So not any of the others from your police station? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2581.24,
+      "end": 2584.1,
+      "label": "So are they all tolerant of racism?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2584.1,
+      "end": 2588.41,
+      "label": "Would they let that kind of remark go? No, no, of course not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2588.41,
+      "end": 2593.33,
+      "label": "Of course not. Because this police station is anti-racist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2593.33,
+      "end": 2596.94,
+      "label": "This police station wants to stamp out racism.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2596.94,
+      "end": 2600.93,
+      "label": "But this police station didn't report this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2603.23,
+      "end": 2604.3,
+      "label": "Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2612.88,
+      "end": 2619.07,
+      "label": "I want you to give evidence, because you're going to lose the job you love if you don't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2619.07,
+      "end": 2622.45,
+      "label": "There's something you're not saying, isn't there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2622.45,
+      "end": 2624.65,
+      "label": "I don't want to take him down with me. Who?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2626.38,
+      "end": 2627.84,
+      "label": "Johnson?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2630.74,
+      "end": 2634.49,
+      "label": "If you do it, I can save you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2636.18,
+      "end": 2637.63,
+      "label": "Trust me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2640.31,
+      "end": 2644.71,
+      "label": "Why did you say what you said on that day in the police van?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2644.71,
+      "end": 2647.06,
+      "label": "It was the same estate. As when?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2647.06,
+      "end": 2650.95,
+      "label": "He was beaten up, a year ago, by a gang of youths. Badly?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2650.95,
+      "end": 2653.1,
+      "label": "Three weeks in hospital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2653.1,
+      "end": 2658.87,
+      "label": "So when he found himself back there - same estate, same sort of situation...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2658.87,
+      "end": 2661.31,
+      "label": "he didn't look happy about getting out of the van.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2661.31,
+      "end": 2663.46,
+      "label": "So what did you do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2663.46,
+      "end": 2666.09,
+      "label": "I made the biggest mistake of my life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2666.09,
+      "end": 2669.89,
+      "label": "I tried to help him by saying what I said...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2669.89,
+      "end": 2672.0,
+      "label": "to make a joke, to give him confidence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2672.0,
+      "end": 2676.08,
+      "label": "Why didn't you say anything of this when the complaint was first made against you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2676.08,
+      "end": 2679.08,
+      "label": "You're never going to get these people to understand it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2683.58,
+      "end": 2686.29,
+      "label": "I've said enough. Have you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2686.29,
+      "end": 2688.59,
+      "label": "I think there's something you haven't said.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2694.08,
+      "end": 2696.56,
+      "label": "It was reciprocated. Go on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2696.56,
+      "end": 2698.67,
+      "label": "PC Johnson used to call me a name.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2698.67,
+      "end": 2701.16,
+      "label": "What name? I'm not going to say. Why not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2701.16,
+      "end": 2705.94,
+      "label": "It was in the same spirit - no offence meant, or taken.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2705.94,
+      "end": 2708.89,
+      "label": "But they're not going to see that, are they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2708.89,
+      "end": 2708.94,
+      "label": "What would be the point in him losing his job too? You're protecting him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2708.94,
+      "end": 2714.19,
+      "label": "If the accused won't say what was said, it's unlikely we'll believe it's true.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2727.17,
+      "end": 2729.0,
+      "label": "I want you to do this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2730.55,
+      "end": 2735.19,
+      "label": "I think you care very deeply about the police force and what it could become.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2736.78,
+      "end": 2738.47,
+      "label": "It's now or never, Rachna.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2745.03,
+      "end": 2746.53,
+      "label": "Prince Harry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2748.13,
+      "end": 2751.17,
+      "label": "He called somebody \"my little Paki friend\"...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2751.17,
+      "end": 2755.82,
+      "label": "PC Johnson picked it up and he used to say it to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2755.82,
+      "end": 2757.74,
+      "label": "A two-way joke between us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2759.28,
+      "end": 2762.1,
+      "label": "I'm sorry. Why are you sorry?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2763.64,
+      "end": 2767.07,
+      "label": "Because I don't want him to lose his career. Why not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2767.07,
+      "end": 2768.94,
+      "label": "Because he's not a racist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2768.94,
+      "end": 2773.07,
+      "label": "Are you? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2776.68,
+      "end": 2780.66,
+      "label": "Incriminating another officer won't help your client, Miss Costello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2788.16,
+      "end": 2791.49,
+      "label": "Here you are, Miss. You are at the Crown. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2791.49,
+      "end": 2794.26,
+      "label": "Sir, you are at Hammersmith Mags.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2800.3,
+      "end": 2804.24,
+      "label": "Tape? Yeah. Sir?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2804.24,
+      "end": 2806.35,
+      "label": "Billy will be with you in a sec.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2808.88,
+      "end": 2809.96,
+      "label": "What's all that about?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2809.96,
+      "end": 2812.21,
+      "label": "It's just Billy stuff, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2831.57,
+      "end": 2833.87,
+      "label": "Two things. First, the medal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2833.87,
+      "end": 2836.12,
+      "label": "How do you know about that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2836.12,
+      "end": 2839.07,
+      "label": "You won't get this, Billy, being a clerk and not a lawyer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2839.07,
+      "end": 2842.26,
+      "label": "but it seems to me you're conspiring to pervert the course of justice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2842.26,
+      "end": 2847.18,
+      "label": "You wouldn't go with that. Empty threat? And what's the second thing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2848.73,
+      "end": 2850.51,
+      "label": "New life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2850.51,
+      "end": 2852.43,
+      "label": "You what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2852.43,
+      "end": 2853.93,
+      "label": "I'm going to be a father.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2855.67,
+      "end": 2857.35,
+      "label": "Who's the...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2868.56,
+      "end": 2869.82,
+      "label": "It's...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2871.42,
+      "end": 2873.43,
+      "label": "..changed me, to be honest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2875.68,
+      "end": 2878.03,
+      "label": "I want to give Martha",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2878.03,
+      "end": 2879.72,
+      "label": "stability,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2879.72,
+      "end": 2882.11,
+      "label": "money, shared responsibility...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2884.97,
+      "end": 2887.45,
+      "label": "I respect that woman...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2887.45,
+      "end": 2889.98,
+      "label": "so much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2889.98,
+      "end": 2893.22,
+      "label": "And the last thing she needs at this pivotal moment in her life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2893.22,
+      "end": 2896.17,
+      "label": "is the father of her child being kicked out of chambers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2901.47,
+      "end": 2902.97,
+      "label": "So what do you want?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2906.48,
+      "end": 2909.06,
+      "label": "I want to stay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2909.06,
+      "end": 2911.78,
+      "label": "And I don't want anyone to know I tried to leave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2911.78,
+      "end": 2914.97,
+      "label": "And what are you going to give me? I'll drop the move against you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2914.97,
+      "end": 2918.62,
+      "label": "And Martha's baby will have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2918.62,
+      "end": 2920.59,
+      "label": "a caring, responsible father.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2927.02,
+      "end": 2928.7,
+      "label": "I need more from you, sir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2930.67,
+      "end": 2933.44,
+      "label": "Well, I can't give you any more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2935.55,
+      "end": 2937.05,
+      "label": "I think you can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2939.81,
+      "end": 2944.59,
+      "label": "I want you on the inside of this coup working for me, feeding me everything I need to know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2948.44,
+      "end": 2950.5,
+      "label": "I want you to be my mole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2959.74,
+      "end": 2963.06,
+      "label": "How's the knee sir? Er, it's fine... Does this hurt?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2966.82,
+      "end": 2970.33,
+      "label": "If you ever try this again, I will finish you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2970.33,
+      "end": 2972.3,
+      "label": "I will not let chambers break up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2972.3,
+      "end": 2973.99,
+      "label": "Do you understand me, sir?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2976.28,
+      "end": 2979.66,
+      "label": "Good boy...\"sir\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3016.37,
+      "end": 3018.474,
+      "label": "HE SOBS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3025.974,
+      "end": 3028.274,
+      "label": "What's the matter?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3029.864,
+      "end": 3032.354,
+      "label": "Oh, stupid, sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3034.184,
+      "end": 3035.404,
+      "label": "What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3039.294,
+      "end": 3040.794,
+      "label": "This baby, it's...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3044.964,
+      "end": 3047.444,
+      "label": "..a huge thing, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3055.224,
+      "end": 3057.994,
+      "label": "If you're not in court tomorrow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3057.994,
+      "end": 3059.824,
+      "label": "will you do something for me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3059.824,
+      "end": 3062.024,
+      "label": "Absolutely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3078.994,
+      "end": 3080.824,
+      "label": "Bright and early, Miss Costello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3080.824,
+      "end": 3082.324,
+      "label": "I need to talk to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3082.324,
+      "end": 3086.454,
+      "label": "Is that appropriate? Appropriate? Now there's a word.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3095.314,
+      "end": 3097.044,
+      "label": "Excuse me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3097.044,
+      "end": 3098.964,
+      "label": "MUFFLED CHATTER ON TAPE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3109.794,
+      "end": 3110.874,
+      "label": "What is this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3110.874,
+      "end": 3113.124,
+      "label": "RAUCOUS LAUGHTER ON TAPE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3115.374,
+      "end": 3119.594,
+      "label": "VOICE ON TAPE: 'If they're Nigerian, nick 'em.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3119.594,
+      "end": 3125.454,
+      "label": "'Steady. Just nick the bastards and 99 times out of 100 something will stick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3125.454,
+      "end": 3128.964,
+      "label": "'The most dishonest people on earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3128.964,
+      "end": 3132.394,
+      "label": "'Germany win at football, Italians run away",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3132.394,
+      "end": 3136.184,
+      "label": "'and every last black in Lagos is a scam merchant.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3136.184,
+      "end": 3137.824,
+      "label": "Remember?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3139.564,
+      "end": 3141.724,
+      "label": "This is no good to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3141.724,
+      "end": 3143.314,
+      "label": "This isn't evidence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3143.314,
+      "end": 3145.184,
+      "label": "You can't even tell who it is on the tape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3145.184,
+      "end": 3147.584,
+      "label": "Which is why I'm not going to try.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.584,
+      "end": 3150.484,
+      "label": "So what are you going to do? Rules of natural justice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3150.484,
+      "end": 3154.894,
+      "label": "I wanted you to hear first what the Daily Mirror is about to receive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3154.894,
+      "end": 3159.864,
+      "label": "You wouldn't dare. Why don't you ask him how far I'm prepared to go to get a just result?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3169.614,
+      "end": 3171.394,
+      "label": "Sex?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3172.474,
+      "end": 3174.914,
+      "label": "I've got a speech to make.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3174.914,
+      "end": 3176.454,
+      "label": "Not a complete \"no\", then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3179.554,
+      "end": 3183.674,
+      "label": "It's 17 years since Stephen Lawrence was murdered,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3183.674,
+      "end": 3191.784,
+      "label": "and 12 since the MacPherson report labelled this organisation institutionally racist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3191.784,
+      "end": 3197.174,
+      "label": "I think we've reached a critical point in the history of the Met.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3197.174,
+      "end": 3199.614,
+      "label": "Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3199.614,
+      "end": 3206.174,
+      "label": "Because Rachna Ali and PC Johnson were trying to laugh at racism.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3206.174,
+      "end": 3208.944,
+      "label": "Lampooning racism isn't racism,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3208.944,
+      "end": 3213.114,
+      "label": "it's the strongest possible weapon against it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3213.114,
+      "end": 3217.284,
+      "label": "And their colleagues at the police station understood that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3217.284,
+      "end": 3221.884,
+      "label": "But when an outside officer heard what he heard and complained about it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3221.884,
+      "end": 3225.964,
+      "label": "they got frightened - I mean, of course they did, and they reverted",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3225.964,
+      "end": 3232.194,
+      "label": "to knee jerk correctness, regardless of meaning, regardless of motive,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3232.194,
+      "end": 3237.964,
+      "label": "in line with policy, in line with what people at the top are saying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3237.964,
+      "end": 3243.354,
+      "label": "People like you. Nobody will criticise you if you keep using",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3243.354,
+      "end": 3250.574,
+      "label": "a big sledgehammer to crack down on racism and, in fact, you'll probably get applauded for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3250.574,
+      "end": 3253.664,
+      "label": "But it won't be fair on this woman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3253.664,
+      "end": 3256.904,
+      "label": "It won't be just or morally right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3256.904,
+      "end": 3265.804,
+      "label": "If you're brave enough to find Rachna Ali not guilty, you will be doing a huge service",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3265.804,
+      "end": 3271.574,
+      "label": "to the police force she has been so proud to represent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3271.574,
+      "end": 3273.874,
+      "label": "You will be saying",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3273.874,
+      "end": 3277.764,
+      "label": "we are no longer defined by our racist history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3277.764,
+      "end": 3282.264,
+      "label": "You will be saying, we are no longer afraid of our past.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3293.794,
+      "end": 3297.214,
+      "label": "Verdict in the morning. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3302.564,
+      "end": 3306.074,
+      "label": "Please don't tell Noah I said this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3306.074,
+      "end": 3310.064,
+      "label": "He's under huge pressure at home because four out of the five kids are ill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3310.064,
+      "end": 3314.704,
+      "label": "He wants to return the case at the Bailey but doesn't feel he can without letting chambers down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3316.244,
+      "end": 3319.484,
+      "label": "He really should though. I mean, for the sake of his marriage, actually.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3319.484,
+      "end": 3320.984,
+      "label": "I'll deal with it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3324.544,
+      "end": 3326.044,
+      "label": "Mr Zeigler, sir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3328.954,
+      "end": 3331.954,
+      "label": "Have you given any thought to what we were talking about?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3331.954,
+      "end": 3334.574,
+      "label": "I believe in tipping points.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3334.574,
+      "end": 3338.514,
+      "label": "I think if Martha came over to us and people saw that she was moving",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3338.514,
+      "end": 3341.184,
+      "label": "against Billy, she's got so much integrity...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3344.324,
+      "end": 3345.924,
+      "label": "Billy, I need to talk to you now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3345.924,
+      "end": 3349.344,
+      "label": "it would say everything we need to say. The rest of chambers would follow...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3349.344,
+      "end": 3351.974,
+      "label": "You've taken me off the Bailey case, this is unforgivable!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3353.324,
+      "end": 3354.504,
+      "label": "Back to being opponents.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3355.574,
+      "end": 3357.544,
+      "label": "Don't take this the wrong way...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3358.904,
+      "end": 3361.434,
+      "label": "..but if I was Chambers, I'd take you ahead of me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3361.434,
+      "end": 3364.444,
+      "label": "What would be the wrong way to take a comment like that, Nick?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3364.444,
+      "end": 3370.254,
+      "label": "You fit in. Which you might not think is completely a compliment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3370.254,
+      "end": 3373.394,
+      "label": "I mean, the Bar is made for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3373.394,
+      "end": 3375.974,
+      "label": "Daddy the judge and all that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3375.974,
+      "end": 3378.974,
+      "label": "You've got a... What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3378.974,
+      "end": 3380.144,
+      "label": "Oh, just a chip.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3385.724,
+      "end": 3387.364,
+      "label": "What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3389.564,
+      "end": 3392.334,
+      "label": "You know, because of my father, because of my background,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3392.334,
+      "end": 3395.754,
+      "label": "everybody thinks I'm going to make it. Which is bloody hard, actually.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3397.914,
+      "end": 3400.114,
+      "label": "If you were chambers, who would you take?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3401.194,
+      "end": 3402.834,
+      "label": "Me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3427.494,
+      "end": 3430.814,
+      "label": "We find the accused officer guilty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3439.444,
+      "end": 3445.824,
+      "label": "But we have decided not to dismiss the accused or to ask her to resign.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3445.824,
+      "end": 3447.974,
+      "label": "She will be cautioned.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3449.334,
+      "end": 3455.474,
+      "label": "We are confident she can look forward to a long and successful career. Good morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3470.334,
+      "end": 3473.804,
+      "label": "So you wouldn't have any objection if I started talking to Martha?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3481.214,
+      "end": 3484.774,
+      "label": "OK. She's going after Martha.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3484.774,
+      "end": 3486.514,
+      "label": "I want to know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3486.514,
+      "end": 3488.434,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3490.444,
+      "end": 3491.484,
+      "label": "Martha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3491.484,
+      "end": 3494.104,
+      "label": "We won. Yeah. We won it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3494.104,
+      "end": 3496.074,
+      "label": "Fantastic. That's great news.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3496.074,
+      "end": 3499.024,
+      "label": "Oh, by the way, Kate's looking for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3502.684,
+      "end": 3506.154,
+      "label": "You need a good prosecution under your belt before this interview.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3506.154,
+      "end": 3508.544,
+      "label": "It's been a long time since we were against each other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3508.544,
+      "end": 3510.984,
+      "label": "Big kudos for us acting for both sides.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3510.984,
+      "end": 3515.484,
+      "label": "His face was just a mass of blood. Did you intend to kill him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3515.484,
+      "end": 3517.874,
+      "label": "It's just not me, prosecution.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3517.874,
+      "end": 3521.244,
+      "label": "You actually hacked into his computer? Thousands unaccounted for.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3521.244,
+      "end": 3524.064,
+      "label": "You want me in your gang when you kick Billy out the door.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3524.064,
+      "end": 3527.574,
+      "label": "If I was prosecuting this case, I'd cut a deal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3527.574,
+      "end": 3530.484,
+      "label": "And if I were defending, Tony Paddick would walk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3545.344,
+      "end": 3548.394,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3548.394,
+      "end": 3551.484,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5586711781793132344"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5586711781793132344.vtt",
+    "converted_at": "2026-01-28T11:30:09.014525+00:00Z"
+  }
+}

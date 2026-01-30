@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Xq71t6cHifA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Xq71t6cHifA.mp4",
+  "glosses": [
+    "marshland"
+  ],
+  "metadata": {
+    "word": "marshland",
+    "entry_word": "marsh",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Xq71t6cHifA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/marshland"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.248223+00:00Z"
+  }
+}

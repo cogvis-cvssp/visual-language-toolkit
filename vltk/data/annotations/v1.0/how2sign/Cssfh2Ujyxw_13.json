@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Cssfh2Ujyxw_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Cssfh2Ujyxw-5-rgb_front.mp4",
+  "duration_sec": 110.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 101.64,
+      "end": 110.43,
+      "label": "Don't hit into the group in front of you, and don't hold up the group behind you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Don't hit into the group in front of you, and don't hold up the group behind you.",
+  "metadata": {
+    "video_id": "Cssfh2Ujyxw",
+    "sentence_id": "Cssfh2Ujyxw_13",
+    "video_name": "Cssfh2Ujyxw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.601582+00:00Z"
+  }
+}

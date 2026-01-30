@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392439286.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392439286.sd.mp4?s=11a6380897691faa60c65bfd390041621af8cf3d&profile_id=164",
+  "glosses": [
+    "repudiate"
+  ],
+  "metadata": {
+    "word": "repudiate",
+    "entry_word": "Repudiate",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392439286.sd.mp4?s=11a6380897691faa60c65bfd390041621af8cf3d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/repudiate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.832678+00:00Z"
+  }
+}

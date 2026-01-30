@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DhN9zRgCbBU_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DhN9zRgCbBU-5-rgb_front.mp4",
+  "duration_sec": 42.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.1,
+      "end": 42.07,
+      "label": "We're not going to take her that high.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're not going to take her that high.",
+  "metadata": {
+    "video_id": "DhN9zRgCbBU",
+    "sentence_id": "DhN9zRgCbBU_9",
+    "video_name": "DhN9zRgCbBU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.852329+00:00Z"
+  }
+}

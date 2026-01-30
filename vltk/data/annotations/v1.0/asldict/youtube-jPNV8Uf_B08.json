@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jPNV8Uf_B08",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jPNV8Uf_B08.mp4",
+  "glosses": [
+    "reforest"
+  ],
+  "metadata": {
+    "word": "reforest",
+    "entry_word": "reforest",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jPNV8Uf_B08.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reforest"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.618127+00:00Z"
+  }
+}

@@ -1,0 +1,5645 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5662030475779411623",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5662030475779411623.mp4",
+  "duration_sec": 3513.259,
+  "segments": [
+    {
+      "start": 12.066,
+      "end": 17.176,
+      "label": "THIS PROGRAMME CONTAINS SOME SCENES WHICH SOME VIEWERS MAY FIND DISTURBING.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 29.226,
+      "end": 31.706,
+      "label": "'We read stories in flesh and blood and bone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 35.266,
+      "end": 37.376,
+      "label": "'We piece together lives from residue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 40.616,
+      "end": 42.776,
+      "label": "'And every one of those lives is unique,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.776,
+      "end": 44.276,
+      "label": "'except in one respect...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 46.286,
+      "end": 49.196,
+      "label": "'...that each of us wants to love and be loved.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 50.596,
+      "end": 53.036,
+      "label": "'Because if we don't connect,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 53.036,
+      "end": 56.836,
+      "label": "'then we just move through the world like breath in the air",
+      "tier": "subtitle"
+    },
+    {
+      "start": 56.836,
+      "end": 58.706,
+      "label": "'and we're nothing.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 86.886,
+      "end": 89.136,
+      "label": "'Reports are coming in of violent outbreaks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 89.136,
+      "end": 90.586,
+      "label": "'And at least one known death",
+      "tier": "subtitle"
+    },
+    {
+      "start": 90.586,
+      "end": 92.556,
+      "label": "'at Langdon Vale Prison.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.556,
+      "end": 94.806,
+      "label": "'No details have been released as yet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.806,
+      "end": 99.076,
+      "label": "'and the prison authorities insist they are regaining control after several hours of rioting.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 103.146,
+      "end": 104.976,
+      "label": "'Langdon Vale was first established as an open prison",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.976,
+      "end": 106.996,
+      "label": "'exclusively for women offenders",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.996,
+      "end": 109.856,
+      "label": "'and has, until now, enjoyed a trouble-free reputation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.856,
+      "end": 113.836,
+      "label": "'which makes this sudden outbreak of violence all the more surprising.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 117.916,
+      "end": 119.516,
+      "label": "Her name's Beth Fox.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 119.516,
+      "end": 121.996,
+      "label": "Somebody got into her cell last night, slit her throat, et cetera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 121.996,
+      "end": 123.966,
+      "label": "No witnesses. Et cetera?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.966,
+      "end": 125.746,
+      "label": "Yeah, body's a mess. It's not pretty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 125.746,
+      "end": 127.906,
+      "label": "INDISTINCT SHOUTING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 131.796,
+      "end": 133.576,
+      "label": "Hi. Jim Ryan. Governor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.576,
+      "end": 136.996,
+      "label": "Dr Eve Lockhart. How come somebody could just get into her cell?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 136.996,
+      "end": 139.766,
+      "label": "Well, it's an open prison, they have their own keys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 139.766,
+      "end": 141.166,
+      "label": "We've got a suspect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 141.166,
+      "end": 143.516,
+      "label": "There was a spat last night between the victim and another prisoner -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 143.516,
+      "end": 145.996,
+      "label": "Nicole... Henderson.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 145.996,
+      "end": 148.436,
+      "label": "She's like top hen in the coop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.436,
+      "end": 149.886,
+      "label": "I've seen the CCTV footage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 149.886,
+      "end": 149.936,
+      "label": "She batters the victim over the head",
+      "tier": "subtitle"
+    },
+    {
+      "start": 149.936,
+      "end": 152.326,
+      "label": "She batters the victim over the head",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.326,
+      "end": 154.576,
+      "label": "but that doesn't account for the state of the body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.546,
+      "end": 159.126,
+      "label": "WOMEN SHOUT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.216,
+      "end": 167.706,
+      "label": "This door was locked, yeah, when you found the body?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 167.706,
+      "end": 169.016,
+      "label": "Yeah, yeah, yeah, from the outside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 169.016,
+      "end": 172.386,
+      "label": "We searched the place. There was no key in the cell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.796,
+      "end": 178.106,
+      "label": "My God.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 190.296,
+      "end": 192.926,
+      "label": "Look, I'm gonna have to get you out of here. I thought we'd secured the floor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 192.926,
+      "end": 194.986,
+      "label": "No, no, no, we need to get the body back to the Farm",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.986,
+      "end": 196.906,
+      "label": "as quick as we can for autopsy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.906,
+      "end": 200.846,
+      "label": "No-one's gonna stick around here longer than it's safe to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 224.476,
+      "end": 227.046,
+      "label": "Have you ever seen bruising like this before?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 227.046,
+      "end": 228.686,
+      "label": "No. Swelling, I have.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 228.686,
+      "end": 230.756,
+      "label": "A body'd been left in front of a gas fire for a week",
+      "tier": "subtitle"
+    },
+    {
+      "start": 230.756,
+      "end": 233.286,
+      "label": "and blew up like a beach ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 233.286,
+      "end": 235.626,
+      "label": "Right...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.296,
+      "end": 241.346,
+      "label": "We've got no outward signs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 241.346,
+      "end": 241.396,
+      "label": "of sexual assault.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 241.396,
+      "end": 243.266,
+      "label": "of sexual assault.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.266,
+      "end": 245.096,
+      "label": "We've got rice-water diarrhoea staining.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 245.096,
+      "end": 247.956,
+      "label": "Eve? Oggy, do you want to...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 247.956,
+      "end": 250.586,
+      "label": "Yep, hello? Is everything all right there? Under control?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 250.586,
+      "end": 253.626,
+      "label": "I think so. They seem contained, at least. Listen...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 253.626,
+      "end": 257.056,
+      "label": "The blood on the floor here. Are you getting this, Eve?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 257.056,
+      "end": 261.786,
+      "label": "There's no spray pattern whatsoever, which suggests to me...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.786,
+      "end": 263.706,
+      "label": "The heart had already stopped pumping when the artery was cut.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.706,
+      "end": 266.196,
+      "label": "Why cut someone's carotid when they're already dead?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.196,
+      "end": 268.116,
+      "label": "There's no obvious signs of a struggle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 268.116,
+      "end": 269.426,
+      "label": "Well, there was massive bruising.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 269.426,
+      "end": 271.956,
+      "label": "Yeah, evenly distributed over...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 271.956,
+      "end": 274.346,
+      "label": "80% of her body with no clear trauma sites.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.346,
+      "end": 275.666,
+      "label": "Yeah, except for this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 281.246,
+      "end": 284.946,
+      "label": "Well, Hale said she was hit over the head with a pool cue,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 284.946,
+      "end": 287.426,
+      "label": "so that makes sense.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 287.426,
+      "end": 294.366,
+      "label": "One identifiable injury.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.726,
+      "end": 298.116,
+      "label": "This way, girls.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 298.116,
+      "end": 300.506,
+      "label": "And you're sure it's safe?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.506,
+      "end": 303.926,
+      "label": "Everyone's banged up in their cells apart frae half a dozen up on the roof.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.926,
+      "end": 306.326,
+      "label": "Eh, and before you ask, I'm no' risking going up there to get them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.326,
+      "end": 309.506,
+      "label": "no' with news cameras watching. Tell me about Nicole Henderson.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 309.506,
+      "end": 311.616,
+      "label": "She's coming to the end of an eight for trafficking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 311.616,
+      "end": 314.996,
+      "label": "You said she's top dog here, yeah? She's a bloody nightmare.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 314.996,
+      "end": 317.756,
+      "label": "Always feels the need to, you know, challenge authority.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 317.756,
+      "end": 320.856,
+      "label": "Sees herself as the union rep, as it were.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.856,
+      "end": 322.256,
+      "label": "So on paper, you run the place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 322.256,
+      "end": 324.746,
+      "label": "but actually, she's the one wears the trousers, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.746,
+      "end": 327.086,
+      "label": "What was her relationship with Beth Fox like?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 327.086,
+      "end": 329.196,
+      "label": "Nicole had a girlfriend in here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 329.196,
+      "end": 331.496,
+      "label": "until Beth came and broke it up. PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 331.496,
+      "end": 332.806,
+      "label": "What was her name?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.806,
+      "end": 332.856,
+      "label": "Tess Williams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.856,
+      "end": 334.496,
+      "label": "Tess Williams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 334.496,
+      "end": 336.936,
+      "label": "I'll have to take this. My line boss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.936,
+      "end": 336.976,
+      "label": "Ryan?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.976,
+      "end": 338.016,
+      "label": "Ryan?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.556,
+      "end": 347.946,
+      "label": "No, no. No. no. No, it's under control. Everything's under control.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 375.796,
+      "end": 378.186,
+      "label": "What happened?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 378.186,
+      "end": 382.216,
+      "label": "Er, screws took her to the infirmary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.216,
+      "end": 385.166,
+      "label": "No, I meant what happened to cause the fight?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 387.566,
+      "end": 389.156,
+      "label": "Look, I've spoken to Jim Ryan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 389.156,
+      "end": 391.266,
+      "label": "He reckons you're the cock of the prison.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.266,
+      "end": 394.126,
+      "label": "You don't want to believe everything Jim Ryan tells you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 394.126,
+      "end": 396.656,
+      "label": "Because? Because he's a knob-head.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.656,
+      "end": 399.706,
+      "label": "He wants me transferred out and he'll do anything to make that happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 399.706,
+      "end": 403.176,
+      "label": "Did she say something to you? Beth? Did she scare you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 403.176,
+      "end": 404.436,
+      "label": "Oh, yeah(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 404.436,
+      "end": 406.786,
+      "label": "Yeah, I was shitting myself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.786,
+      "end": 414.146,
+      "label": "That's why I smacked her over the head with a pool cue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 414.146,
+      "end": 417.566,
+      "label": "I'm not a dyke. Oh, no(!) Just all these years in prison - needs must, I understand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 417.566,
+      "end": 419.856,
+      "label": "So, you and Tess, you're all sweet,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.856,
+      "end": 422.116,
+      "label": "Beth comes along, takes her off your hands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 422.116,
+      "end": 426.236,
+      "label": "Ooh. You have to go after her with a big stick, don't you? We went our separate ways ages ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.316,
+      "end": 428.956,
+      "label": "Again...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.956,
+      "end": 431.576,
+      "label": "what was the problem last night, Nicole?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 431.576,
+      "end": 434.906,
+      "label": "Beth. Beth's the problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 434.906,
+      "end": 438.376,
+      "label": "She's insecure, takes it out on people she's close to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 438.376,
+      "end": 441.656,
+      "label": "Eh, I bet you know all about that one, don't you, eh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 441.656,
+      "end": 445.926,
+      "label": "Mm? You don't like yourself very much, do you, eh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.926,
+      "end": 448.596,
+      "label": "Why you ended up stuck here, doing this shitty job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 448.596,
+      "end": 453.006,
+      "label": "Yeah, thank you. So, what you're telling me is, Beth and your ex, Tess, they had an argument",
+      "tier": "subtitle"
+    },
+    {
+      "start": 453.006,
+      "end": 456.566,
+      "label": "and you decided to step in and play the Good Samaritan? Yep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 456.566,
+      "end": 460.556,
+      "label": "Oh, come along! You're gonna have to give me something a bit better than that, my love! Hm?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 460.556,
+      "end": 463.596,
+      "label": "What do you think I am? Some kind of bloody monkey?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 467.256,
+      "end": 470.586,
+      "label": "Tell me about Tess. What do you want to know? She's up on the roof.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.586,
+      "end": 474.756,
+      "label": "You can nip up there and ask her yourself. Is she violent? No. Never?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.616,
+      "end": 481.226,
+      "label": "She does what she wants, she goes her own way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 482.726,
+      "end": 484.926,
+      "label": "She's not frightened of anything...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.926,
+      "end": 486.236,
+      "label": "or anybody.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 488.396,
+      "end": 491.025,
+      "label": "Everybody works for everybody else in here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 491.025,
+      "end": 493.135,
+      "label": "So, if you've got a deal happening, you've gotta share.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 493.135,
+      "end": 496.185,
+      "label": "There is no deal. Nothing that concerns you, anyway.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.185,
+      "end": 500.825,
+      "label": "It's all right, I'm fine. What we had is history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 500.825,
+      "end": 504.065,
+      "label": "And if you've got a problem with that, take it out on me, not Beth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 504.065,
+      "end": 505.985,
+      "label": "Come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 517.185,
+      "end": 521.355,
+      "label": "Look, I know what you're thinking, but I never killed anybody.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.535,
+      "end": 523.985,
+      "label": "I don't have that kind of form",
+      "tier": "subtitle"
+    },
+    {
+      "start": 524.025,
+      "end": 528.395,
+      "label": "that kind of grudge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 541.465,
+      "end": 543.435,
+      "label": "Also, there were two different hair samples on her pillow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 543.435,
+      "end": 545.035,
+      "label": "We're gonna need to take DNA profiles,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 545.035,
+      "end": 549.395,
+      "label": "staff included, to see who that hair belongs to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 549.395,
+      "end": 553.325,
+      "label": "Be just as quick to make your own. I have to go to a judge to access the records.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.325,
+      "end": 555.905,
+      "label": "OK, let's do bloods and screen for toxins while we're there. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 558.435,
+      "end": 561.255,
+      "label": "And anything you may have on Beth, Tess, Nicole,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 561.255,
+      "end": 563.035,
+      "label": "can you send to me and to the Farm? Sure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.035,
+      "end": 565.475,
+      "label": "Now, Tess is still on the roof, right? There's eight of them up there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.475,
+      "end": 567.255,
+      "label": "Yeah, I need her down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 567.255,
+      "end": 568.655,
+      "label": "I told you...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.655,
+      "end": 570.625,
+      "label": "She's a suspect. I don't care",
+      "tier": "subtitle"
+    },
+    {
+      "start": 570.625,
+      "end": 573.065,
+      "label": "what it looks like on television. I can't make that decision.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.065,
+      "end": 576.625,
+      "label": "Dragging women off the roof, all that bollocks. I need her down here, I need to talk to her now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 576.625,
+      "end": 578.315,
+      "label": "My boss is on the way. Speak to him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.315,
+      "end": 580.375,
+      "label": "Mike, if you're gonna do a sweep of the cells,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 580.375,
+      "end": 583.335,
+      "label": "can you prioritise Nicole Henderson and Tess Williams, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 598.335,
+      "end": 601.195,
+      "label": "Mike, whoever cut Beth's carotid, there may be blood traces on clothes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 601.195,
+      "end": 603.395,
+      "label": "Yeah, yeah, we're on to it. Also her throat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.395,
+      "end": 606.915,
+      "label": "It wasn't stabbed as such,it was more like...a careful incision",
+      "tier": "subtitle"
+    },
+    {
+      "start": 606.915,
+      "end": 609.535,
+      "label": "with something small, like a modelling knife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 609.535,
+      "end": 612.255,
+      "label": "Well, there's no sign of a knife here. I mean, not yet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 612.255,
+      "end": 615.725,
+      "label": "It looked like she'd been severely beaten, but there are no impact sites.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 615.725,
+      "end": 617.275,
+      "label": "Really? You sure about that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.275,
+      "end": 619.855,
+      "label": "Yeah, of course I am. I wouldn't say it otherwise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.855,
+      "end": 622.105,
+      "label": "Oggy...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.105,
+      "end": 624.165,
+      "label": "The tox screen on Beth's blood?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.165,
+      "end": 627.065,
+      "label": "I'm in the middle of it right now. What, there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 627.065,
+      "end": 629.555,
+      "label": "I'm sorry you've had to come looking for me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 629.555,
+      "end": 632.035,
+      "label": "No, no, I didn't mean that. But I like it here, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.035,
+      "end": 633.395,
+      "label": "I mean, why not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 633.395,
+      "end": 636.075,
+      "label": "I'm usually on my own in there, I might as well be on my own out here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 636.075,
+      "end": 638.695,
+      "label": "Do you want me to stay and do it with you? It's fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 638.695,
+      "end": 640.615,
+      "label": "SHE SIGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 640.615,
+      "end": 645.395,
+      "label": "OK. Well, er, let me know as soon as you have anything, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 649.195,
+      "end": 652.055,
+      "label": "'Good night.' 'Good night.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 668.365,
+      "end": 669.725,
+      "label": "Am I a suspect?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 669.725,
+      "end": 671.465,
+      "label": "You'll have to ask the police.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 671.465,
+      "end": 672.685,
+      "label": "I'm asking you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 672.685,
+      "end": 674.325,
+      "label": "I just do the science.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 675.915,
+      "end": 678.025,
+      "label": "What are you so frightened of, hmm?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.025,
+      "end": 679.195,
+      "label": "Me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 682.435,
+      "end": 684.265,
+      "label": "CHUCKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 684.265,
+      "end": 687.585,
+      "label": "Would you be frightened if you saw me on the street, or is it just this place?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.585,
+      "end": 694.625,
+      "label": "I wouldn't see you on the street, would I?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 694.625,
+      "end": 697.345,
+      "label": "I might call on you one day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 698.985,
+      "end": 702.405,
+      "label": "So, what is it that you do... for work?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 702.405,
+      "end": 705.595,
+      "label": "Oh! Heh! Like you give a shit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 710.605,
+      "end": 712.665,
+      "label": "All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 712.665,
+      "end": 714.875,
+      "label": "I work for a chippy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 714.875,
+      "end": 717.075,
+      "label": "Beth was in a caff on the river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 717.075,
+      "end": 719.845,
+      "label": "Tess works for a cleaning company.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 719.845,
+      "end": 722.135,
+      "label": "There's no such thing as a free lunch here, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 722.135,
+      "end": 724.105,
+      "label": "We all stand by one another.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.885,
+      "end": 730.765,
+      "label": "It's OK, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 732.785,
+      "end": 734.375,
+      "label": "You can talk to me. I'm not the police.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.375,
+      "end": 736.245,
+      "label": "I do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 736.245,
+      "end": 737.655,
+      "label": "I stand by people, me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 743.425,
+      "end": 745.485,
+      "label": "Tess...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 745.485,
+      "end": 746.985,
+      "label": "What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 749.095,
+      "end": 752.845,
+      "label": "Well, she can be so focused, like, so...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 754.905,
+      "end": 756.315,
+      "label": "..single-minded.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.815,
+      "end": 760.395,
+      "label": "She'd have to be, to do what she did to...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.615,
+      "end": 764.095,
+      "label": "..get put away in the first place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 768.785,
+      "end": 770.985,
+      "label": "I can forgive her owt, me. Hmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 770.985,
+      "end": 772.815,
+      "label": "Mm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 772.815,
+      "end": 775.155,
+      "label": "She taught me things about myself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 778.155,
+      "end": 781.255,
+      "label": "She reminded me of who I was,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 781.255,
+      "end": 783.735,
+      "label": "that it's OK to care about people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 786.735,
+      "end": 788.615,
+      "label": "Hmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 788.615,
+      "end": 789.975,
+      "label": "Hm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 792.835,
+      "end": 794.805,
+      "label": "INDISTINCT SPEECH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.675,
+      "end": 797.945,
+      "label": "Hurry up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 817.591,
+      "end": 818.941,
+      "label": "Why'd you do that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.941,
+      "end": 820.771,
+      "label": "Huh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 820.771,
+      "end": 822.741,
+      "label": "To see what you'd do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 822.741,
+      "end": 824.241,
+      "label": "Oggy, are you there? Whoa!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.241,
+      "end": 828.181,
+      "label": "Oggy? Oggy, I just e-mailed you over some CCTV footage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 828.181,
+      "end": 831.981,
+      "label": "Can you research the attached medical files?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 842.341,
+      "end": 845.381,
+      "label": "Counselling tape of Tess Williams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 845.381,
+      "end": 848.571,
+      "label": "I'm trying to find out what your primary state of mind is here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 848.571,
+      "end": 851.291,
+      "label": "Well, we need sustenance, don't we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 851.291,
+      "end": 854.341,
+      "label": "We need to be inspired to see beyond these four walls.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 854.341,
+      "end": 856.401,
+      "label": "And, at the risk of sounding ungrateful,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.401,
+      "end": 860.391,
+      "label": "there are very few people I can connect with in here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.391,
+      "end": 862.071,
+      "label": "I feel alone most of the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.071,
+      "end": 863.531,
+      "label": "I suppose my studies are a way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 863.531,
+      "end": 867.091,
+      "label": "of smuggling something real and good inside me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 867.091,
+      "end": 868.821,
+      "label": "It's like medicine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 874.171,
+      "end": 877.921,
+      "label": "'Time isn't measurable in terms of experience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 877.921,
+      "end": 880.501,
+      "label": "'I mean, sometimes an hour can seem interminable,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 880.501,
+      "end": 883.681,
+      "label": "'but if, say, you're with somebody that you love, then...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 883.681,
+      "end": 885.281,
+      "label": "'it's elastic.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 885.281,
+      "end": 888.751,
+      "label": "'Sure, but maths deals in measurable absolutes.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.751,
+      "end": 891.371,
+      "label": "'No, no. Not always.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 891.371,
+      "end": 893.011,
+      "label": "'It's not that easy to explain.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 893.011,
+      "end": 894.701,
+      "label": "'OK.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 897.181,
+      "end": 900.561,
+      "label": "'What I'm trying to find out is, what exactly does this do for you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 900.561,
+      "end": 904.171,
+      "label": "'besides it being an intellectual challenge?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.171,
+      "end": 905.291,
+      "label": "'Oh, right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.361,
+      "end": 908.721,
+      "label": "'Well, that's simple.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.721,
+      "end": 911.861,
+      "label": "'Maths is the window into other worlds...' Mike, whose cell are you in?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 911.861,
+      "end": 913.221,
+      "label": "Tess Williams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 913.221,
+      "end": 915.371,
+      "label": "TESS CONTINUES SPEAKING ON RECORDING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 915.371,
+      "end": 917.301,
+      "label": "What is she, some kind of mathematician?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 917.301,
+      "end": 919.831,
+      "label": "'..in quite the way that we experience them.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 919.831,
+      "end": 922.831,
+      "label": "'And that mirrors what goes on in your head, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 922.831,
+      "end": 925.831,
+      "label": "'Other dimensions that don't obey normal rules?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.941,
+      "end": 931.781,
+      "label": "'That dimension where you take your sister's pain away?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 931.781,
+      "end": 936.471,
+      "label": "Oggy? You must have the results of the tox screen by now, surely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 936.471,
+      "end": 938.911,
+      "label": "Oggy? Oh, yeah. Nothing's come up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 941.581,
+      "end": 944.301,
+      "label": "Do you want me to invent something? No, I just want you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 944.301,
+      "end": 948.331,
+      "label": "to focus on what's important, rather than watching prison TV.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.941,
+      "end": 953.581,
+      "label": "Oh, strewth!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 953.581,
+      "end": 954.941,
+      "label": "Mike?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 954.941,
+      "end": 956.111,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 956.111,
+      "end": 959.061,
+      "label": "I need your help here. I'm looking at sections of Beth's skin",
+      "tier": "subtitle"
+    },
+    {
+      "start": 959.061,
+      "end": 961.921,
+      "label": "and some of the arterials have burst close to the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 961.921,
+      "end": 963.281,
+      "label": "Well, that would explain the bruising.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.281,
+      "end": 965.251,
+      "label": "So, what caused the damage, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.251,
+      "end": 967.411,
+      "label": "I don't know. Nothing chemical.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 967.411,
+      "end": 969.281,
+      "label": "Not what we've tested for anyway.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 969.281,
+      "end": 970.691,
+      "label": "Bacteria maybe? Maybe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 970.691,
+      "end": 972.381,
+      "label": "Tests are still ongoing. Well,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.381,
+      "end": 974.581,
+      "label": "it could be a natural toxin. There were some native things here -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.581,
+      "end": 976.551,
+      "label": "moonseed, monkshood,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.551,
+      "end": 977.671,
+      "label": "wolfsbane.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 977.671,
+      "end": 981.891,
+      "label": "Just focusing on what's important here, but has anyone looked on Tess's bookshelves?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.931,
+      "end": 987.941,
+      "label": "Eve, have a look at this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 991.501,
+      "end": 993.141,
+      "label": "She's a very clever girl.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 993.141,
+      "end": 994.971,
+      "label": "Aye, got a PhD. Where'd she do that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.971,
+      "end": 997.221,
+      "label": "Here? Within the prison system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.221,
+      "end": 999.381,
+      "label": "Did a BSc and then a Masters. What in?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 999.381,
+      "end": 1003.271,
+      "label": "Eh, maths. Where was she before? She started off at, er,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.271,
+      "end": 1006.931,
+      "label": "Cookham Wood Young Offenders. How old was she? 16.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.931,
+      "end": 1010.581,
+      "label": "Then onto Rampton, treated for psychosis with delusional something or other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1010.581,
+      "end": 1013.491,
+      "label": "Then back into the general prison population. What did she do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1013.491,
+      "end": 1016.491,
+      "label": "Her younger sister had a disease, cystic fibrosis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1016.531,
+      "end": 1020.011,
+      "label": "that she wisnae gonna survive",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1020.011,
+      "end": 1023.431,
+      "label": "if she wisnae with her 24 hours a day, so... They say she nursed her with total dedication",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.431,
+      "end": 1025.821,
+      "label": "then one day just snapped.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1025.821,
+      "end": 1028.581,
+      "label": "Tried to suffocate her. Put her out her misery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1028.581,
+      "end": 1031.021,
+      "label": "She still dangerous? Unpredictable, maybe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.021,
+      "end": 1032.291,
+      "label": "OK, violent?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1032.291,
+      "end": 1033.741,
+      "label": "Mike? Yeah, go ahead, Eve.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.741,
+      "end": 1036.551,
+      "label": "Rice-water diarrhoea and poor skin turgor - ring any bells?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1036.551,
+      "end": 1038.711,
+      "label": "Who exactly do I have to talk to in order to get her off the roof?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.711,
+      "end": 1040.591,
+      "label": "Sorry, excuse me, gents.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.591,
+      "end": 1042.551,
+      "label": "Well, that could be a variety of things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.551,
+      "end": 1045.551,
+      "label": "OK, you wouldn't normally get bruising and swelling like this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.551,
+      "end": 1045.601,
+      "label": "so God knows, but the bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.601,
+      "end": 1048.601,
+      "label": "so God knows, but the bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1048.601,
+      "end": 1050.101,
+      "label": "What for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1050.101,
+      "end": 1051.511,
+      "label": "Vibrio cholerae.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.511,
+      "end": 1053.101,
+      "label": "Cholera?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.621,
+      "end": 1064.681,
+      "label": "'Sooner or later, you're gonna come back late",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.681,
+      "end": 1068.201,
+      "label": "'from whatever it is that you're doing and Ryan over there",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.201,
+      "end": 1071.291,
+      "label": "'is gonna use you to pretend that he's got a big dick.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.291,
+      "end": 1072.841,
+      "label": "'So, what are you saying?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.431,
+      "end": 1076.261,
+      "label": "You need more time out there, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1076.261,
+      "end": 1077.951,
+      "label": "I can fix it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1077.951,
+      "end": 1080.711,
+      "label": "We go to work, we clock in, we clock out - there's no leeway on time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1080.711,
+      "end": 1084.041,
+      "label": "There is if you go to college evening classes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.041,
+      "end": 1085.871,
+      "label": "I know people who'll sign you up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1085.871,
+      "end": 1088.031,
+      "label": "You don't have to actually go,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.031,
+      "end": 1092.151,
+      "label": "but if anyone asks, they'll say that's where you are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1092.151,
+      "end": 1093.931,
+      "label": "Buys you time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1093.931,
+      "end": 1096.841,
+      "label": "What, and you'd do that just to be nice? Don't think so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1096.841,
+      "end": 1098.481,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.501,
+      "end": 1103.261,
+      "label": "Making money, aren't you, hm?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.261,
+      "end": 1106.121,
+      "label": "Little nest egg for when you get out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1109.031,
+      "end": 1110.571,
+      "label": "Tell me about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1110.571,
+      "end": 1112.361,
+      "label": "Cut me in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1124.031,
+      "end": 1125.531,
+      "label": "Just how infectious is this exactly?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1125.531,
+      "end": 1127.121,
+      "label": "OK, listen to me, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1127.121,
+      "end": 1129.281,
+      "label": "You cannot get this from person to person.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.281,
+      "end": 1131.151,
+      "label": "You get it from food and water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.151,
+      "end": 1134.621,
+      "label": "So, kitchens are closed, right? Nothing whatsoever in or out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.621,
+      "end": 1136.221,
+      "label": "Bottled water only.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1136.221,
+      "end": 1139.451,
+      "label": "And we're gonna need blood samples from all the inmates and the staff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.451,
+      "end": 1141.511,
+      "label": "OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.471,
+      "end": 1147.191,
+      "label": "One more time, loud and clear. I need Tess Williams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.191,
+      "end": 1151.171,
+      "label": "How many times do I have to tell ye?! Shh! So what's it gonna take, hm?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.171,
+      "end": 1154.171,
+      "label": "People dying of cholera before you get off your arse?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.171,
+      "end": 1156.051,
+      "label": "Not with news cameras, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.051,
+      "end": 1158.911,
+      "label": "Oh, so you're gonna wait until we bus them out in ambulances?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.911,
+      "end": 1160.361,
+      "label": "Really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1160.361,
+      "end": 1162.841,
+      "label": "And how d'you think that's gonna make your public image look? Hm?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1162.841,
+      "end": 1166.781,
+      "label": "DI Hale? I'm from the Home Office. Parvez Khan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1166.781,
+      "end": 1169.881,
+      "label": "At last! Somebody who might be able to make a decision!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1177.751,
+      "end": 1179.861,
+      "label": "INDISTINCT SHOUTING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1182.581,
+      "end": 1185.491,
+      "label": "SCREAMING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1194.111,
+      "end": 1196.081,
+      "label": "Tess Williams? Tess?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1196.081,
+      "end": 1197.771,
+      "label": "Tess Williams?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1197.771,
+      "end": 1200.491,
+      "label": "Tess Williams? Tess! Get off!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.491,
+      "end": 1202.501,
+      "label": "Tess Williams...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1202.501,
+      "end": 1204.191,
+      "label": "Get off me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1206.111,
+      "end": 1209.391,
+      "label": "There's no-one else up there. Where is she?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1209.391,
+      "end": 1211.221,
+      "label": "Huh? Where is Tess Williams?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1223.791,
+      "end": 1229.651,
+      "label": "So, what do you want to do? Issue a public health warning?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1229.651,
+      "end": 1232.411,
+      "label": "Country's safe in their hands and all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.411,
+      "end": 1235.041,
+      "label": "Since when did we get cholera in the UK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1235.041,
+      "end": 1239.121,
+      "label": "So, how the hell did she pick it up, then? A day trip to West Bengal?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1247.461,
+      "end": 1250.271,
+      "label": "Guys, the hairs Rosa found on Beth's pillow...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1250.271,
+      "end": 1252.381,
+      "label": "They match with Tess Williams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1252.381,
+      "end": 1254.021,
+      "label": "OK, I'm on my way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1254.021,
+      "end": 1256.371,
+      "label": "We can place Tess in Beth's cell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1256.371,
+      "end": 1259.091,
+      "label": "Fantastic(!) And can you place where Tess is now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1259.091,
+      "end": 1262.271,
+      "label": "She's up on the... On the roof? No. Wrong. She's not there, she never has been.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.271,
+      "end": 1265.511,
+      "label": "So who told you she was? Nicole!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1268.651,
+      "end": 1270.991,
+      "label": "So she's not on the roof and she didn't go to work. Vanished!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1270.991,
+      "end": 1273.571,
+      "label": "You'd better come up with something quick, man! Think!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.571,
+      "end": 1275.821,
+      "label": "She could have just walked out of here really, couldn't she?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1275.821,
+      "end": 1277.461,
+      "label": "This is an open prison, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.461,
+      "end": 1279.851,
+      "label": "The doors are open at 6am for people in work placements.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1279.851,
+      "end": 1281.451,
+      "label": "Next of kin, have you contacted them?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1281.451,
+      "end": 1282.951,
+      "label": "Her parents are dead.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1282.951,
+      "end": 1285.201,
+      "label": "The sister - still alive?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1285.201,
+      "end": 1286.881,
+      "label": "I don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1286.881,
+      "end": 1288.201,
+      "label": "What's her name?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1288.201,
+      "end": 1289.511,
+      "label": "Eh, Caitlin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1289.511,
+      "end": 1291.101,
+      "label": "Do you have an address for Caitlin?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1291.101,
+      "end": 1293.171,
+      "label": "There'll be nothing in the system. It was years ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1293.171,
+      "end": 1295.371,
+      "label": "and as far as I know, there's been no contact since she was sentenced.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1295.371,
+      "end": 1297.711,
+      "label": "All right, listen - my concern is we've got somebody out there",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1297.711,
+      "end": 1299.591,
+      "label": "running around with cholera. No, we don't know that for certain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1299.591,
+      "end": 1300.901,
+      "label": "OK. Maybe cholera, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1300.901,
+      "end": 1303.011,
+      "label": "Transmission person to person is extremely rare,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1303.011,
+      "end": 1305.211,
+      "label": "so she's not gonna give it to anyone else outside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1305.211,
+      "end": 1308.121,
+      "label": "Fine. But if it was cholera that killed Beth Fox,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1308.121,
+      "end": 1310.421,
+      "label": "we're not looking at murder any more, am I right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1310.421,
+      "end": 1312.811,
+      "label": "Look, she was dead before she was cut and yes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.811,
+      "end": 1318.061,
+      "label": "she had cholera in her system, but this is extremely important, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.061,
+      "end": 1321.811,
+      "label": "He asked a simple question. Yeah, and I'm trying to explain. Look, we don't want an essay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1321.811,
+      "end": 1326.121,
+      "label": "All we want is a very simple answer, because to be quite honest with you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1326.121,
+      "end": 1330.251,
+      "label": "I'm fed up with running about looking like a bloody idiot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.251,
+      "end": 1332.641,
+      "label": "We make an observation suggesting one thing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.641,
+      "end": 1334.651,
+      "label": "and then it's immediately contradicted by something else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.651,
+      "end": 1337.001,
+      "label": "It takes time to come up with scientific proof.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1337.001,
+      "end": 1341.541,
+      "label": "You can't just throw a paddy and expect results, Hale - you have to learn some patience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1341.541,
+      "end": 1346.751,
+      "label": "All right, let's just assume for one moment it was cholera that killed her and Tess has it too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1346.751,
+      "end": 1349.471,
+      "label": "Now, worst-case scenario - say the police can't find her quickly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1349.471,
+      "end": 1351.721,
+      "label": "and it remains untreated. How long will she have?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1351.721,
+      "end": 1355.091,
+      "label": "The closest strain to what we found in Beth is El Tor 01,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1355.091,
+      "end": 1358.751,
+      "label": "a Haitian strain which can kill within anything from 2 to 48 hours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1358.751,
+      "end": 1363.951,
+      "label": "Hello? Hello, it's Hale. I need an address. Caitlin Williams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1365.411,
+      "end": 1366.811,
+      "label": "As quick as you can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.771,
+      "end": 1371.731,
+      "label": "We test everyone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1371.731,
+      "end": 1374.411,
+      "label": "If anyone else is carrying it, they go straight onto antibiotics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1374.411,
+      "end": 1377.46,
+      "label": "Except Tess Williams. How are you gonna test her?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1377.46,
+      "end": 1379.29,
+      "label": "She's not here, is she? So, find her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1379.29,
+      "end": 1382.62,
+      "label": "All right, whatever. For now, we keep this under wraps, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1382.62,
+      "end": 1385.9,
+      "label": "Nobody here needs to know about this. We can't afford a panic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1388.99,
+      "end": 1392.09,
+      "label": "You knew she wasn't up on the roof. You were stalling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.09,
+      "end": 1395.84,
+      "label": "Is that what this riot is about, to cover her getting out the front door?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1395.84,
+      "end": 1397.95,
+      "label": "She didn't tell me anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1397.95,
+      "end": 1401.18,
+      "label": "Now, you said that Beth was really hard work, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1401.18,
+      "end": 1404.46,
+      "label": "That she was really insecure? She gave Tess a hard time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1404.46,
+      "end": 1406.67,
+      "label": "I never said that. So, Tess comes to you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.67,
+      "end": 1408.49,
+      "label": "she says, yeah, we've had a fight,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.49,
+      "end": 1411.54,
+      "label": "she lost control, but she didn't mean to actually kill her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1411.54,
+      "end": 1414.92,
+      "label": "She's in pieces and she needs time to get away",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1414.92,
+      "end": 1418.53,
+      "label": "before they discover the body, will you help? Nicole, will you help?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.53,
+      "end": 1421.67,
+      "label": "So, you stir things up. You put a couple of people up on the roof",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.67,
+      "end": 1425.42,
+      "label": "because you know that Ryan over there is too soft to go up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1425.42,
+      "end": 1428.18,
+      "label": "and by the time that we do, she's had, what, a three-hour head start?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.18,
+      "end": 1432.78,
+      "label": "I need to know where Tess is, Nicole. Where is she?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1435.92,
+      "end": 1437.84,
+      "label": "BUZZ OF CONVERSATION",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.68,
+      "end": 1445.81,
+      "label": "'Well, we all need sustenance, don't we? Whoever we are.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1445.81,
+      "end": 1447.97,
+      "label": "She's fascinating. That's one way of describing her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1447.97,
+      "end": 1451.01,
+      "label": "Takes something special, I suppose, to cut somebody's throat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1451.01,
+      "end": 1453.83,
+      "label": "She was already dead. Well, that's all right, then(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1453.83,
+      "end": 1456.31,
+      "label": "'There are few people I can connect with in here.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1456.31,
+      "end": 1458.23,
+      "label": "Would you do that to somebody you say you love?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1458.23,
+      "end": 1460.06,
+      "label": "'I feel alone most of the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1460.06,
+      "end": 1461.84,
+      "label": "'I suppose my studies are a way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.84,
+      "end": 1464.75,
+      "label": "'of smuggling something real and good inside me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1464.75,
+      "end": 1466.62,
+      "label": "'It's like medicine.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.62,
+      "end": 1467.8,
+      "label": "RECORDING REWINDS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1467.8,
+      "end": 1469.06,
+      "label": "'It's like medicine.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1478.67,
+      "end": 1482.52,
+      "label": "Rosa, can you check if Tess gave blood in the last few days?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1482.52,
+      "end": 1485.75,
+      "label": "I don't know, routine drug screening, whatever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.75,
+      "end": 1487.67,
+      "label": "I've got to test her somehow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.67,
+      "end": 1491.84,
+      "label": "I've gotta find out what we've got walking around out there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1491.84,
+      "end": 1494.98,
+      "label": "Mike, I'm couriering a faeces sample from Tess's cell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1494.98,
+      "end": 1497.8,
+      "label": "If she has cholera, she'd have D and V, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1497.8,
+      "end": 1499.34,
+      "label": "It'd show up in her faeces.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.34,
+      "end": 1501.27,
+      "label": "Can you scan it? Yeah, will do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1501.27,
+      "end": 1505.11,
+      "label": "Also, I'm thinking we might need some expert help here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.11,
+      "end": 1507.55,
+      "label": "A specialist in tropical diseases.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1507.55,
+      "end": 1509.47,
+      "label": "Well, I know someone at university might be able to help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1509.47,
+      "end": 1511.81,
+      "label": "His name's, um, Neil Olsen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1511.81,
+      "end": 1513.78,
+      "label": "Do you want me to get in touch? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1513.78,
+      "end": 1515.75,
+      "label": "No... No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.75,
+      "end": 1519.13,
+      "label": "Actually, let's just hang fire, see how widespread this is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1523.35,
+      "end": 1526.58,
+      "label": "These are from her cell, right? Her sister, Caitlin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1526.58,
+      "end": 1530.24,
+      "label": "Caitlin, Caitlin, Caitlin... Completely obsessed with her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1530.24,
+      "end": 1532.67,
+      "label": "So obsessed she tried to kill her? Yeah. But there was a kind of noble logic to that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1532.67,
+      "end": 1534.22,
+      "label": "Did she survive, the sister?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1538.91,
+      "end": 1540.13,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.12,
+      "end": 1573.13,
+      "label": "'I suppose my studies are a way",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.13,
+      "end": 1576.55,
+      "label": "'of smuggling something real and good inside me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1576.55,
+      "end": 1578.1,
+      "label": "'It's like medicine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.12,
+      "end": 1582.79,
+      "label": "'I get the faintest glimpse of other dimensions",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1582.79,
+      "end": 1585.23,
+      "label": "'where things don't obey the rules of the universe",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1585.23,
+      "end": 1586.91,
+      "label": "'in quite the way that we experience them.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1586.91,
+      "end": 1589.21,
+      "label": "'And that mirrors what goes on in your head, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.21,
+      "end": 1592.54,
+      "label": "'Other dimensions that don't obey normal rules?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1592.54,
+      "end": 1595.82,
+      "label": "That dimension where you take your sister's pain away?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1595.82,
+      "end": 1599.15,
+      "label": "'Tell me about Caitlin.' 'Like I said,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1599.15,
+      "end": 1601.3,
+      "label": "'every breath she took gave her pain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1601.3,
+      "end": 1603.74,
+      "label": "'I used to hear her screaming for someone to take it away.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1603.74,
+      "end": 1608.15,
+      "label": "'Where were your parents?' 'My dad was next to useless.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1608.15,
+      "end": 1609.84,
+      "label": "'My mum was...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1609.84,
+      "end": 1611.99,
+      "label": "'impotent, like me.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1611.99,
+      "end": 1613.96,
+      "label": "'Except you weren't, though, were you?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.96,
+      "end": 1616.49,
+      "label": "'She wanted to be free of it.' 'Would you do it again?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.49,
+      "end": 1620.01,
+      "label": "'I thought she was better off dead.' 'Yes, I realise that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1620.01,
+      "end": 1622.68,
+      "label": "'What I'm asking is, would you do it again?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1622.68,
+      "end": 1624.65,
+      "label": "'Yeah, I'd do it again. Course I would.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1624.65,
+      "end": 1626.71,
+      "label": "'Both our parents are dead now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1626.71,
+      "end": 1629.29,
+      "label": "'Without question, she's solely my responsibility.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1629.29,
+      "end": 1632.1,
+      "label": "'So, if she was hurting that badly, then yeah, whatever it takes.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.75,
+      "end": 1650.11,
+      "label": "DIALLING TONE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1652.36,
+      "end": 1655.68,
+      "label": "'Hi. Ben and Cat aren't here right now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1655.68,
+      "end": 1658.36,
+      "label": "'so leave us a message.' BEEP",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1658.36,
+      "end": 1659.43,
+      "label": "Sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1659.43,
+      "end": 1661.12,
+      "label": "I am here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1661.12,
+      "end": 1663.09,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1663.09,
+      "end": 1664.83,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1674.76,
+      "end": 1677.58,
+      "label": "'Time isn't measurable in terms of experience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1677.58,
+      "end": 1680.25,
+      "label": "'I mean, sometimes an hour can seem interminable,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1680.25,
+      "end": 1684.23,
+      "label": "'but if, say, you're with somebody that you love, then it's elastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1684.23,
+      "end": 1686.76,
+      "label": "'It's not that easy to explain.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1686.76,
+      "end": 1688.22,
+      "label": "'OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1690.05,
+      "end": 1694.92,
+      "label": "'What I'm trying to find out is, what exactly does this do for you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1694.92,
+      "end": 1696.89,
+      "label": "'Besides being an intellectual challenge.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1721.55,
+      "end": 1723.56,
+      "label": "Hi, sorry, you're needed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1723.56,
+      "end": 1727.74,
+      "label": "Khan needs to make a public statement and he needs information.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1727.74,
+      "end": 1732.28,
+      "label": "'Attempts are being here to move press and public away from the area,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1732.28,
+      "end": 1734.63,
+      "label": "'but so far, no explanation has been forthcoming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1734.63,
+      "end": 1738.14,
+      "label": "'We are experiencing a really distressing scene. You can feel the tension here.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1738.14,
+      "end": 1742.22,
+      "label": "Turn that shit off. 'I will, of course, keep you updated.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1742.22,
+      "end": 1744.8,
+      "label": "Right, once again, simple question.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1744.8,
+      "end": 1746.25,
+      "label": "Is this murder?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1746.25,
+      "end": 1754.5,
+      "label": "And likewise, once again, for everyone's benefit,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.53,
+      "end": 1758.68,
+      "label": "Why is this so difficult to answer? Because...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1758.68,
+      "end": 1761.58,
+      "label": "I can't give you an absolute yes or no yet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1761.58,
+      "end": 1767.07,
+      "label": "Right now, we don't even understand how the cholera got into the building,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1767.07,
+      "end": 1770.49,
+      "label": "All right, you just listen to me, yeah? Just so you understand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1770.49,
+      "end": 1773.49,
+      "label": "I have the Home Secretary on my back about this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1773.49,
+      "end": 1776.26,
+      "label": "See, this is not some little incident",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1776.26,
+      "end": 1778.36,
+      "label": "that you can handle in your own sweet way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1778.36,
+      "end": 1780.1,
+      "label": "Now, I have to hand them a bone,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1780.1,
+      "end": 1783.8,
+      "label": "but I can't until I get something more than supposition from you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1783.8,
+      "end": 1786.29,
+      "label": "and you are being paid handsomely... Do you want me to make something up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1786.29,
+      "end": 1790.46,
+      "label": "to get the press off your back? Is that what you want me to do? Do you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1790.46,
+      "end": 1793.69,
+      "label": "I'm as frustrated as you are, but I...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1793.69,
+      "end": 1793.74,
+      "label": "I can only deal with",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1793.74,
+      "end": 1796.88,
+      "label": "I can only deal with",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1796.88,
+      "end": 1798.85,
+      "label": "and if that's not good enough for you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1798.85,
+      "end": 1802.88,
+      "label": "then I suggest you pick up the phone and get someone else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1802.88,
+      "end": 1804.76,
+      "label": "No, no, no. No-one's asking to do that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1804.76,
+      "end": 1807.48,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1807.48,
+      "end": 1809.59,
+      "label": "Hale.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1811.79,
+      "end": 1814.32,
+      "label": "Do we know yet if any of the other inmates have been infected?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1814.32,
+      "end": 1816.01,
+      "label": "No, we don't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1816.01,
+      "end": 1819.9,
+      "label": "As soon as we do, you'll be the first to know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1819.9,
+      "end": 1822.76,
+      "label": "Good. Good, fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1822.76,
+      "end": 1825.2,
+      "label": "Found Tess's sister's address.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1825.2,
+      "end": 1826.6,
+      "label": "Yeah, go on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1827.96,
+      "end": 1829.42,
+      "label": "Eve? Yeah, go ahead, Mike.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1829.42,
+      "end": 1831.9,
+      "label": "I got some results on the blood and faeces tests.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1831.9,
+      "end": 1833.63,
+      "label": "Yep? I'm still working my way through them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1833.63,
+      "end": 1835.13,
+      "label": "so my results are inconclusive... OK, I'll be right there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1835.13,
+      "end": 1836.82,
+      "label": "..but I thought you might want to know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1836.82,
+      "end": 1840.57,
+      "label": "So far, only one more prisoner has tested positive for V cholerae. It's Tess Williams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1840.57,
+      "end": 1843.53,
+      "label": "How long has she got? I don't know. Depends when she was infected.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1843.53,
+      "end": 1848.03,
+      "label": "Hours at most. That's if antibiotics will even work against this thing. That's if we can even find her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1848.03,
+      "end": 1851.26,
+      "label": "So, you're just gonna give her a death sentence?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1851.26,
+      "end": 1853.84,
+      "label": "I've also finished tests on the food and water - they're both clear",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1853.84,
+      "end": 1856.04,
+      "label": "so the infection couldn't have come in that way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1856.04,
+      "end": 1858.43,
+      "label": "Then it has to have been brought in by Tess and Beth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1858.43,
+      "end": 1860.45,
+      "label": "picked up somewhere outside the prison.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1863.03,
+      "end": 1864.67,
+      "label": "See you in a bit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1883.89,
+      "end": 1887.59,
+      "label": "Move over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1887.59,
+      "end": 1889.09,
+      "label": "ENGINE STARTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1889.09,
+      "end": 1897.01,
+      "label": "Look, she's a good person, OK? She's decent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1897.01,
+      "end": 1900.81,
+      "label": "She is way ahead of him. She's cleverer than him, she's much more capable than him... Please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1900.81,
+      "end": 1902.26,
+      "label": "Calm down. Are you still there, Mike?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1902.26,
+      "end": 1905.69,
+      "label": "Yeah, I'm listening. Please... She just wants to make things right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1905.69,
+      "end": 1907.37,
+      "label": "I'm guessing Beth and Tess both had jobs outside the prison.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1907.37,
+      "end": 1909.48,
+      "label": "She wants to make things right! Shut up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1909.48,
+      "end": 1913.09,
+      "label": "Will you please shut up, please?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1916.7,
+      "end": 1919.19,
+      "label": "That's it. That's it, that's it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1919.19,
+      "end": 1920.686,
+      "label": "'We all need sustenance, don't we?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1920.686,
+      "end": 1923.086,
+      "label": "Did, um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1923.086,
+      "end": 1924.956,
+      "label": "Beth and Tess, did they work together?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1924.956,
+      "end": 1926.036,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1926.036,
+      "end": 1928.336,
+      "label": "Well, they must have got it from the same source, surely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1928.336,
+      "end": 1929.596,
+      "label": "Mike, is this a new strain?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1929.596,
+      "end": 1931.096,
+      "label": "Well, I dunno.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1931.096,
+      "end": 1933.956,
+      "label": "We need to break it down, we have to identify it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1933.956,
+      "end": 1937.566,
+      "label": "so that we know how to treat it. If it's not El Tor 01 Haitian strain, then what is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1937.566,
+      "end": 1940.846,
+      "label": "'I get the faintest glimpse of other dimensions where things don't obey",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1940.846,
+      "end": 1943.616,
+      "label": "'the rules of the universe in quite the way that we experience them.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1943.616,
+      "end": 1948.206,
+      "label": "'And that mirrors what goes on in your head, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1948.206,
+      "end": 1952.236,
+      "label": "'Other dimensions that don't obey normal rules?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1952.236,
+      "end": 1955.236,
+      "label": "'That dimension where you take your sister's pain away?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1955.236,
+      "end": 1958.426,
+      "label": "You're not getting out of here, so just stop it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1958.426,
+      "end": 1960.166,
+      "label": "SIGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1963.816,
+      "end": 1968.276,
+      "label": "PHONE RINGS Oh, yeah, hang on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1968.276,
+      "end": 1969.536,
+      "label": "Yep, hi.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.536,
+      "end": 1970.946,
+      "label": "Her boyfriend says she should've been back ages ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1970.946,
+      "end": 1972.866,
+      "label": "Well, did she tell him where she was going?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1972.866,
+      "end": 1976.146,
+      "label": "Yeah, just to the local shops.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1976.146,
+      "end": 1979.526,
+      "label": "My guess is she came back to see Caitlin to...do whatever it was that she failed to do years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1979.526,
+      "end": 1982.386,
+      "label": "She knows she's got 48 hours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1982.386,
+      "end": 1984.026,
+      "label": "Less than 48 hours. What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1984.026,
+      "end": 1985.896,
+      "label": "Well, we don't know precisely when she was infected.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1985.896,
+      "end": 1989.276,
+      "label": "What precisely do you know, then, Eve? Cos the clock is ticking here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1989.276,
+      "end": 1992.886,
+      "label": "Hey! It's your job to find her, not mine. I'm just doing the science.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1992.886,
+      "end": 1996.776,
+      "label": "Is that right? Well, not that I'd have noticed. Excuse me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1996.776,
+      "end": 1999.676,
+      "label": "PHONE BEEPS THERAPIST: 'Tell me about Caitlin.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1999.676,
+      "end": 2002.916,
+      "label": "'You mentioned what things were like when you were at home.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2002.916,
+      "end": 2005.306,
+      "label": "'Like I said, every breath she took gave her pain.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2005.306,
+      "end": 2007.506,
+      "label": "Oggy. 'I used to hear her screaming...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2007.506,
+      "end": 2010.366,
+      "label": "You need to put your head somewhere else, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2010.366,
+      "end": 2012.146,
+      "label": "'My dad was next to useless.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2014.256,
+      "end": 2016.326,
+      "label": "'My mum was...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2016.326,
+      "end": 2017.586,
+      "label": "'impotent, like me.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2017.586,
+      "end": 2020.916,
+      "label": "'Except you weren't, though, were you, ultimately?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2020.916,
+      "end": 2024.196,
+      "label": "'She wanted to be free of it...' Jeez!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2037.976,
+      "end": 2039.196,
+      "label": "So, how are you feeling?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2041.636,
+      "end": 2042.806,
+      "label": "Fantastic(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2049.226,
+      "end": 2051.626,
+      "label": "What else do you want me to say? The truth?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2054.386,
+      "end": 2057.246,
+      "label": "D'you know, the last time I saw you, years ago... I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2057.246,
+      "end": 2058.466,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2060.016,
+      "end": 2062.446,
+      "label": "..I woke up and you asked me the same question.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2062.446,
+      "end": 2064.936,
+      "label": "And you want me to be honest with you now?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2064.936,
+      "end": 2067.236,
+      "label": "And what are you gonna do with that information, Tess?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2067.236,
+      "end": 2069.386,
+      "label": "Are you gonna go away and write me a letter",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2069.386,
+      "end": 2071.686,
+      "label": "saying you hope I feel better soon, is that what you're gonna do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2071.686,
+      "end": 2074.496,
+      "label": "Or are you gonna try and make things better right here and now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2074.496,
+      "end": 2076.986,
+      "label": "like you did last time? So, when you wake up at night,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2076.986,
+      "end": 2079.326,
+      "label": "who's taking care of you? Me. I am.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2079.326,
+      "end": 2080.736,
+      "label": "No-one else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2080.736,
+      "end": 2083.636,
+      "label": "Why is that so important now, all of a sudden?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2085.516,
+      "end": 2088.236,
+      "label": "Cos you know, I haven't spoken to you since I was a child.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2092.686,
+      "end": 2096.956,
+      "label": "What happened, happened, and we both had to deal with the consequences.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2100.606,
+      "end": 2102.246,
+      "label": "So, what are you gonna do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2102.246,
+      "end": 2105.676,
+      "label": "Cos after years and years of prison and psychiatrists",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2105.676,
+      "end": 2107.356,
+      "label": "and God knows what else...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2108.816,
+      "end": 2111.346,
+      "label": "..it's still in you, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2114.396,
+      "end": 2118.236,
+      "label": "Well, d'you know something? Whatever warped shit is driving you on,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2118.236,
+      "end": 2119.876,
+      "label": "I've survived you before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2121.326,
+      "end": 2122.736,
+      "label": "I beat you and I'm still here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2124.376,
+      "end": 2126.486,
+      "label": "And I am actually a grown-up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2126.486,
+      "end": 2127.896,
+      "label": "No, you're still my... No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2127.896,
+      "end": 2129.766,
+      "label": "I'm an adult.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2129.766,
+      "end": 2131.876,
+      "label": "No, you're still my responsibility.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2131.876,
+      "end": 2133.236,
+      "label": "I'm all you've got.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2134.506,
+      "end": 2135.676,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2135.676,
+      "end": 2136.936,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2136.936,
+      "end": 2140.366,
+      "label": "And even when Mum and Dad was around, it was all down to me, and you know it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2143.876,
+      "end": 2147.866,
+      "label": "I found some plant debris in Tess's cell, dandelion seeds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2147.866,
+      "end": 2149.316,
+      "label": "and there's something else I need to ID.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2149.316,
+      "end": 2151.516,
+      "label": "Mike, have you had a look at Beth's clothes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2151.516,
+      "end": 2154.516,
+      "label": "I haven't had time yet, Rosa. Oh, come on, Mike!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2158.316,
+      "end": 2159.306,
+      "label": "Eve?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2161.226,
+      "end": 2165.396,
+      "label": "OK, look, I'm sorry. It's just that we are running out of time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2165.396,
+      "end": 2168.016,
+      "label": "What, and you think I don't know that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2168.016,
+      "end": 2170.456,
+      "label": "Look, the balance of probability",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2170.456,
+      "end": 2172.756,
+      "label": "is that something to do with cholera killed her, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2172.756,
+      "end": 2174.306,
+      "label": "Yeah, agreed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2174.306,
+      "end": 2175.896,
+      "label": "So, why stab her after she's dead?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2177.256,
+      "end": 2178.666,
+      "label": "Most likely because Tess",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2178.666,
+      "end": 2182.226,
+      "label": "had to convince Nicole to help her get away, and the easiest way to do that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2182.226,
+      "end": 2185.456,
+      "label": "was to claim that she had actually killed Beth. Now, listen - what I'm thinking is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2185.456,
+      "end": 2186.726,
+      "label": "It's a donkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2188.836,
+      "end": 2191.316,
+      "label": "So, you're saying she stabbed her because she was a donkey, is that right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2191.316,
+      "end": 2194.316,
+      "label": "No, this is. It's what geneticists call a donkey. The cholera's man-made,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2194.316,
+      "end": 2197.176,
+      "label": "It's a manufactured genetic mutation. I don't understand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2197.176,
+      "end": 2200.746,
+      "label": "It's not a natural strain of the disease, it's been made in a lab for medical purposes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2200.746,
+      "end": 2203.416,
+      "label": "Here. The bacteria's been deactivated to make it safe",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2203.416,
+      "end": 2206.316,
+      "label": "then modified to carry medication directly to a target.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2206.316,
+      "end": 2208.526,
+      "label": "Look, if you had a tumour, this would deliver the chemo straight to it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2208.526,
+      "end": 2211.286,
+      "label": "Tess kind of triggered the thought for me, listen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2211.286,
+      "end": 2217.146,
+      "label": "'I suppose my studies are a way of smuggling something real and good inside me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2217.146,
+      "end": 2218.646,
+      "label": "'It's like medicine.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2218.646,
+      "end": 2223.056,
+      "label": "\"Like medicine.\" That's literally what this was designed to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2223.056,
+      "end": 2225.026,
+      "label": "OK, slow down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2225.026,
+      "end": 2229.006,
+      "label": "What you're saying is that this donkey, or whatever, is the real cholera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2229.006,
+      "end": 2232.196,
+      "label": "Yes, it's just been redesigned, which is why it didn't behave",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2232.196,
+      "end": 2235.616,
+      "label": "like regular cholera would. Just think of it like a donkey carrying",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2235.616,
+      "end": 2236.886,
+      "label": "Yeah, but there is no load here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2236.886,
+      "end": 2239.466,
+      "label": "No, because I think this was just an experiment to see how",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2239.466,
+      "end": 2242.606,
+      "label": "the modified bacteria would react to being injected into the host.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2244.056,
+      "end": 2247.526,
+      "label": "So, the cholera was somehow reactivated when it was introduced to Tess and Beth?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2247.526,
+      "end": 2249.686,
+      "label": "- Yes. - How?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2249.686,
+      "end": 2252.446,
+      "label": "I have no idea. So, this isn't about cholera at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2252.446,
+      "end": 2253.906,
+      "label": "It's about something else entirely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2253.906,
+      "end": 2255.636,
+      "label": "I mean, cholera's just the agent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2255.636,
+      "end": 2261.546,
+      "label": "No, look... So...so, why cholera? Why use that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2261.546,
+      "end": 2264.406,
+      "label": "That's my limit. We wanna know more, we have to get a geneticist on board.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2264.406,
+      "end": 2267.826,
+      "label": "Not on this budget, we won't. Can't afford expertise, can we, Inspector?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2267.826,
+      "end": 2270.306,
+      "label": "What are you trying to do, Mike? Hm? Bleed me dry?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2270.306,
+      "end": 2274.196,
+      "label": "I don't believe I'm hearing this. Are we actually trying to save this woman's life here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2274.196,
+      "end": 2276.076,
+      "label": "or is it all about costs and profit?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2301.066,
+      "end": 2303.546,
+      "label": "Hey. You're overreacting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2303.546,
+      "end": 2306.496,
+      "label": "That was for Hale's benefit, to get more money out of him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2306.496,
+      "end": 2308.046,
+      "label": "It's just a game they play. Funny kind of game.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2308.046,
+      "end": 2310.386,
+      "label": "He wouldn't deny us expert help, not at this stage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2314.376,
+      "end": 2317.19,
+      "label": "I don't want to have to examine Tess's dead body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2318.69,
+      "end": 2319.72,
+      "label": "Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2322.39,
+      "end": 2324.83,
+      "label": "I don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2324.83,
+      "end": 2326.52,
+      "label": "Maybe because...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2326.52,
+      "end": 2329.28,
+      "label": "we're so similar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2329.28,
+      "end": 2332.99,
+      "label": "Her mind takes her to places she doesn't wanna to go, so does mine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2332.99,
+      "end": 2335.28,
+      "label": "She's locked up, so am I. We're both...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2338.47,
+      "end": 2340.44,
+      "label": "..we're both on our own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2340.44,
+      "end": 2343.77,
+      "label": "You can't know someone from looking at images of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2343.77,
+      "end": 2347.47,
+      "label": "Evidence and observation - it's what we do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2347.47,
+      "end": 2349.21,
+      "label": "I've watched her in therapy, Eve.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2349.21,
+      "end": 2351.22,
+      "label": "Hey, listen to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2351.22,
+      "end": 2353.71,
+      "label": "If this gets personal, it'll only confuse things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2353.71,
+      "end": 2357.69,
+      "label": "Anyway, the truth is, you're not connecting with who she actually is,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2357.69,
+      "end": 2361.39,
+      "label": "just who you think she is. No. Yes, you are. Which is kind of typical bloke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2361.39,
+      "end": 2362.75,
+      "label": "Really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2362.75,
+      "end": 2369.69,
+      "label": "Look, I think she is passionate and selfless and that there is a goodness in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2369.69,
+      "end": 2373.77,
+      "label": "She said she'd harm her sister again if she got the chance. No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2373.77,
+      "end": 2377.52,
+      "label": "She did, in therapy. I've just watched it. You are wrong. She's dangerous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2377.52,
+      "end": 2378.93,
+      "label": "No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2378.93,
+      "end": 2381.08,
+      "label": "Oggy... No, you can't see her because...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2381.08,
+      "end": 2383.01,
+      "label": "Because what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2385.49,
+      "end": 2386.71,
+      "label": "OK, look.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2387.98,
+      "end": 2391.16,
+      "label": "I have got a skin that's paper thin and you, you're the opposite,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2391.16,
+      "end": 2392.52,
+      "label": "you know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2393.88,
+      "end": 2396.13,
+      "label": "She's not like either of us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2396.13,
+      "end": 2398.66,
+      "label": "Whatever bad stuff has happened to her,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2398.66,
+      "end": 2401.8,
+      "label": "she's not frightened to say when she's wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2401.8,
+      "end": 2405.32,
+      "label": "She's not afraid of getting close to people like you are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2414.04,
+      "end": 2415.45,
+      "label": "Um, he...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2415.45,
+      "end": 2418.87,
+      "label": "Do you want me to go and see him or do you want to do it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2418.87,
+      "end": 2420.18,
+      "label": "Thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2432.13,
+      "end": 2433.31,
+      "label": "Tess...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2434.67,
+      "end": 2438.51,
+      "label": "I'm gonna be all right. I'm on the list for a transplant...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2438.51,
+      "end": 2440.24,
+      "label": "Oh, and what if you don't get it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2440.24,
+      "end": 2442.78,
+      "label": "What then? More infections, more pain?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2442.78,
+      "end": 2446.48,
+      "label": "Yeah, but that, that is my decision, isn't it? That's my life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2450.09,
+      "end": 2452.2,
+      "label": "Tess, I don't need you or anybody.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2452.2,
+      "end": 2455.25,
+      "label": "You see, that's where you're wrong and that is what worries me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2455.25,
+      "end": 2457.17,
+      "label": "Because it's all right being independent,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2457.17,
+      "end": 2459.61,
+      "label": "but what are you gonna do when you really, really need help?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2459.61,
+      "end": 2461.43,
+      "label": "Ben.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2461.43,
+      "end": 2465.23,
+      "label": "He'll tire of it, Caitlin. He will. No, he won't. He will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2465.23,
+      "end": 2467.86,
+      "label": "Everyone does. And did you? No. No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2467.86,
+      "end": 2471.56,
+      "label": "But you did what you thought was for the best for me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2471.56,
+      "end": 2473.48,
+      "label": "But you were wrong, Tess, weren't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2482.86,
+      "end": 2484.17,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2485.48,
+      "end": 2486.84,
+      "label": "Just listen to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2491.48,
+      "end": 2493.78,
+      "label": "The truth is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2493.78,
+      "end": 2496.5,
+      "label": "I need to be able to just go, but I can't unless...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2496.5,
+      "end": 2498.65,
+      "label": "Unless!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2498.65,
+      "end": 2501.98,
+      "label": "Unless you know that I've got someone to look after me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2501.98,
+      "end": 2503.72,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2507.98,
+      "end": 2509.72,
+      "label": "Is that what all this is all about?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2516.52,
+      "end": 2518.02,
+      "label": "For God's sake.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2519.23,
+      "end": 2522.47,
+      "label": "Yes, I'm with someone that I love",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2522.47,
+      "end": 2523.97,
+      "label": "and who loves me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2526.31,
+      "end": 2529.69,
+      "label": "You probably won't understand this, but this is what normal people do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2530.95,
+      "end": 2532.64,
+      "label": "They take care of each other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2534.56,
+      "end": 2536.67,
+      "label": "I don't need you, so you can go...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2536.67,
+      "end": 2539.63,
+      "label": "go and do whatever it is that you need to do,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2539.63,
+      "end": 2542.3,
+      "label": "but just leave us to get on with our lives, please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2543.75,
+      "end": 2545.3,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2551.63,
+      "end": 2553.6,
+      "label": "If we're testing some sort of hypothesis,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2553.6,
+      "end": 2555.52,
+      "label": "don't you think I should know? Sure, just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2555.52,
+      "end": 2557.67,
+      "label": "Eve questions everything I say, so I want to be certain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2557.67,
+      "end": 2561.1,
+      "label": "before I start making any announcements, so...please?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2561.1,
+      "end": 2563.3,
+      "label": "Just the lungs?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2563.3,
+      "end": 2564.57,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2565.64,
+      "end": 2569.3,
+      "label": "Um, first I wanna know what's going on with you and Eve.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2569.3,
+      "end": 2572.35,
+      "label": "Nothing. We just had a difference of opinion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2572.35,
+      "end": 2575.63,
+      "label": "Eve is very...anal-ytical.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2575.63,
+      "end": 2577.41,
+      "label": "CHUCKLES And you're not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2577.41,
+      "end": 2579.52,
+      "label": "No, I... Well, maybe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2579.52,
+      "end": 2586.08,
+      "label": "But not exclusively, you know. I...I'm open to other aspects of us that make us who we are. Such as?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2586.08,
+      "end": 2589.51,
+      "label": "Eve sees things very simply, you know. For her, it's just cause and effect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2589.51,
+      "end": 2592.04,
+      "label": "This happens here and that happens there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2592.04,
+      "end": 2594.1,
+      "label": "and somehow it all leaves an evidence trail",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2594.1,
+      "end": 2597.47,
+      "label": "and all we have to do, Oggy, is be clever enough to find it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2597.47,
+      "end": 2600.85,
+      "label": "Get to the point. This difference of opinion, that's about this girl, Tess, innit?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2603.76,
+      "end": 2604.98,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2607.18,
+      "end": 2608.96,
+      "label": "Look...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2608.96,
+      "end": 2611.07,
+      "label": "I believe people can recover",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2611.07,
+      "end": 2614.49,
+      "label": "and people can be motivated to do right by others",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2614.49,
+      "end": 2616.6,
+      "label": "and the particular thing you did at a particular time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2616.6,
+      "end": 2618.43,
+      "label": "shouldn't damn you for the rest of your life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2618.43,
+      "end": 2621.1,
+      "label": "Look, I'm sorry to bring you both back to basics,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2621.1,
+      "end": 2624.01,
+      "label": "but, um...I've finished testing Beth's clothes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2624.01,
+      "end": 2626.68,
+      "label": "and there is plant material on it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2626.68,
+      "end": 2629.02,
+      "label": "maybe the same as you found in Tess's cell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2629.02,
+      "end": 2630.43,
+      "label": "Er, would you mind, Rosa?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2630.43,
+      "end": 2632.59,
+      "label": "Yeah, yeah, I'll be right there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2634.32,
+      "end": 2635.63,
+      "label": "(Sorry. )",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2635.63,
+      "end": 2637.93,
+      "label": "All right, go. It's fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2644.96,
+      "end": 2646.84,
+      "label": "In my head these last few years...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2648.71,
+      "end": 2650.17,
+      "label": "..I've always been here with you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2651.43,
+      "end": 2652.56,
+      "label": "I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2655.18,
+      "end": 2657.48,
+      "label": "But we have to move on. Both of us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2665.92,
+      "end": 2668.92,
+      "label": "And this responsibility thing that I keep talking about...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2671.07,
+      "end": 2673.09,
+      "label": "Well, it makes you do strange things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2675.25,
+      "end": 2677.64,
+      "label": "It becomes like an obsession.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2684.72,
+      "end": 2686.73,
+      "label": "I only ever wanted to help you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2689.03,
+      "end": 2690.72,
+      "label": "I hope you know that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2704.64,
+      "end": 2706.28,
+      "label": "And it's not just for me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2711.15,
+      "end": 2712.98,
+      "label": "So, like you say...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2715.84,
+      "end": 2717.58,
+      "label": "Enough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2721.14,
+      "end": 2722.26,
+      "label": "Enough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2724.47,
+      "end": 2726.2,
+      "label": "It's time it all stopped.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2736.94,
+      "end": 2738.34,
+      "label": "LOCK CLUNKS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2773.64,
+      "end": 2776.6,
+      "label": "BUZZ OF CHATTER",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2776.6,
+      "end": 2780.25,
+      "label": "Er, Professor Olsen? Excuse me, I'm so sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2780.25,
+      "end": 2782.18,
+      "label": "I'm Dr Eve Lockhart. Oh, hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2782.18,
+      "end": 2785.64,
+      "label": "This DI Hale. We need to talk to you somewhere private.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2785.64,
+      "end": 2787.33,
+      "label": "Is there somewhere suitable we could go?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2787.33,
+      "end": 2790.19,
+      "label": "Excuse me. Um, come this way, please, it's more private.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2790.19,
+      "end": 2792.54,
+      "label": "Dr Fields, could you join us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2795.63,
+      "end": 2798.86,
+      "label": "Yeah, I work in genetics. It's part of what I do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2798.86,
+      "end": 2803.36,
+      "label": "We think it's genetically modified V cholerae.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2806.6,
+      "end": 2810.4,
+      "label": "Modified for what purpose? That's what we're hoping you can tell us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2810.4,
+      "end": 2814.71,
+      "label": "We found it postmortem in a local patient. Contracted in this country? It appears so, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2814.71,
+      "end": 2817.33,
+      "label": "This woman, have you seen ever her before?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2818.6,
+      "end": 2821.46,
+      "label": "Was she the person infected? Yeah, it was. No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2821.46,
+      "end": 2823.52,
+      "label": "What about that one?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2823.52,
+      "end": 2825.4,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2827.51,
+      "end": 2831.4,
+      "label": "Thank you. Look, does anyone else do this kind of work here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2831.4,
+      "end": 2834.35,
+      "label": "There's a whole department. There's people all over the country. No, I said here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2834.35,
+      "end": 2835.8,
+      "label": "These women, they can't travel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2835.8,
+      "end": 2838.1,
+      "label": "Well, if the question is am I responsible for this work,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2838.1,
+      "end": 2841.01,
+      "label": "then the answer's no - I'm not doing any research right now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2841.01,
+      "end": 2844.01,
+      "label": "If you want confirmation of that, check with the IREC.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2844.01,
+      "end": 2845.6,
+      "label": "The ethics committee. PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2845.6,
+      "end": 2849.26,
+      "label": "Research has to be approved and registered. I'm sorry, but we're needed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2849.26,
+      "end": 2850.99,
+      "label": "You're needed here. We need help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2850.99,
+      "end": 2853.34,
+      "label": "I'm making a speech. Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2853.34,
+      "end": 2855.07,
+      "label": "We're running out of time. Please. Where?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2856.2,
+      "end": 2857.7,
+      "label": "My details.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2857.7,
+      "end": 2861.35,
+      "label": "Send me what else you've got, I'll look at it tonight. Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2861.35,
+      "end": 2863.42,
+      "label": "Jim Ryan, they've got another suspected case of cholera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2863.42,
+      "end": 2865.53,
+      "label": "OK, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2868.85,
+      "end": 2871.2,
+      "label": "She's positive - same strain as Tess and Beth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2871.2,
+      "end": 2874.57,
+      "label": "But she's not to be told, OK? We don't want a panic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2874.57,
+      "end": 2877.489,
+      "label": "What, you don't think she's got a right to know what's going on with her own body?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2877.489,
+      "end": 2882.499,
+      "label": "No, no, she forfeited that right when she was sent down. Big hairy bollocks. Tell you what.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2882.499,
+      "end": 2885.639,
+      "label": "This is now a police investigation and members of the public...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2885.639,
+      "end": 2888.829,
+      "label": "are not invited. Thank you very much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2899.049,
+      "end": 2901.249,
+      "label": "OK, this is what happened.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2901.249,
+      "end": 2903.689,
+      "label": "Tess killed Beth, showed you the body,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2903.689,
+      "end": 2905.749,
+      "label": "you stuck a couple of women on the roof to buy her time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2905.749,
+      "end": 2908.139,
+      "label": "Tactical genius, me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2908.139,
+      "end": 2910.859,
+      "label": "Tess told you that they'd had a fight and she'd stabbed her, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2910.859,
+      "end": 2912.599,
+      "label": "Wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2912.599,
+      "end": 2917.289,
+      "label": "She was stringing you along. Beth was already dead by the time she knifed her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2922.069,
+      "end": 2923.939,
+      "label": "Why would she do that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2923.939,
+      "end": 2926.849,
+      "label": "Why would she lie to me? Like I said, to get you to help her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2930.409,
+      "end": 2933.319,
+      "label": "Beth died of cholera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2933.319,
+      "end": 2934.869,
+      "label": "And you've got it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2936.039,
+      "end": 2939.689,
+      "label": "Tess has got it too, and she knows it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2941.429,
+      "end": 2945.229,
+      "label": "If she knew she's got cholera, then why would she just leave?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2945.229,
+      "end": 2947.379,
+      "label": "She would get help. Why would she leave?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2947.379,
+      "end": 2950.049,
+      "label": "Because she can't live without her girlfriend?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2950.049,
+      "end": 2953.149,
+      "label": "Because she wants to go and see her sister before she dies?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2953.149,
+      "end": 2955.349,
+      "label": "You tell me. Whatever, the clock is ticking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2955.349,
+      "end": 2955.399,
+      "label": "and the longer you hold out on me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2955.399,
+      "end": 2957.179,
+      "label": "and the longer you hold out on me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2957.179,
+      "end": 2960.129,
+      "label": "the less chance she has of surviving, and it's also true for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2963.459,
+      "end": 2965.239,
+      "label": "Tell me about the cholera, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2965.239,
+      "end": 2968.099,
+      "label": "You must've all got it from the same source.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2971.759,
+      "end": 2975.229,
+      "label": "Why should I help her? She lied to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2975.229,
+      "end": 2977.949,
+      "label": "Because you told me she's a good person",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2977.949,
+      "end": 2979.919,
+      "label": "and she taught you how to care about people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2981.319,
+      "end": 2982.679,
+      "label": "You owe her this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2984.039,
+      "end": 2986.759,
+      "label": "I don't know where she's gone, I swear. I swear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2986.759,
+      "end": 2988.259,
+      "label": "Look...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2989.949,
+      "end": 2993.789,
+      "label": "This is, um... This is an engineered version of the disease.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2993.789,
+      "end": 2997.489,
+      "label": "It's not responding to treatment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2997.489,
+      "end": 3001.389,
+      "label": "You and Tess will both need help. And that's why we need to find whoever planted it in you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3003.679,
+      "end": 3005.929,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3005.929,
+      "end": 3008.889,
+      "label": "Tess got me and Beth involved in drug trials.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3008.889,
+      "end": 3010.429,
+      "label": "What were they for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3010.429,
+      "end": 3011.889,
+      "label": "I don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3011.889,
+      "end": 3014.699,
+      "label": "Who conducted the trials? Was it Professor Olsen?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3014.699,
+      "end": 3020.319,
+      "label": "Some woman in his department. But I don't remember her name.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3022.199,
+      "end": 3023.419,
+      "label": "I'll be fine, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3025.009,
+      "end": 3026.469,
+      "label": "Please find her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3026.469,
+      "end": 3028.529,
+      "label": "We will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3031.059,
+      "end": 3032.929,
+      "label": "I'm gonna go and get you some help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3032.929,
+      "end": 3034.579,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3034.579,
+      "end": 3036.869,
+      "label": "Look, if this gets out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3036.869,
+      "end": 3039.689,
+      "label": "they're gonna transfer you back to maximum security.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3039.689,
+      "end": 3042.399,
+      "label": "We won't see each other again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3042.399,
+      "end": 3044.189,
+      "label": "Look...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3044.189,
+      "end": 3047.889,
+      "label": "we'll just... we'll get out in the morning and we'll sort it then, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3050.419,
+      "end": 3052.109,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3052.109,
+      "end": 3053.749,
+      "label": "Try and get some rest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3055.949,
+      "end": 3058.949,
+      "label": "PHONE RINGS Yep, go ahead, Oggy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3058.949,
+      "end": 3061.579,
+      "label": "What part of the body does cholera target?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3061.579,
+      "end": 3063.269,
+      "label": "Primarily the small intestine. Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3063.269,
+      "end": 3065.889,
+      "label": "Definitely not the lungs, because we've just examined Beth's lungs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3065.889,
+      "end": 3067.859,
+      "label": "and there's a massive concentration of V cholerae there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3067.859,
+      "end": 3069.029,
+      "label": "I don't understand that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3069.029,
+      "end": 3073.389,
+      "label": "Because the lungs are the target. The donkey was programmed to carry the medication there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3073.389,
+      "end": 3074.799,
+      "label": "Why the lungs?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3074.799,
+      "end": 3077.749,
+      "label": "Because Tess's sister has... Has cystic fibrosis. Of course.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3077.749,
+      "end": 3079.629,
+      "label": "They were treating cystic fibrosis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3079.629,
+      "end": 3082.019,
+      "label": "Yeah, but I still don't understand it. I mean,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3082.019,
+      "end": 3084.029,
+      "label": "why cholera specifically? OK, two reasons.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3084.029,
+      "end": 3086.089,
+      "label": "Firstly, it's very fast-acting, and secondly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3086.089,
+      "end": 3088.669,
+      "label": "because they have a natural resistance to it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3088.669,
+      "end": 3089.989,
+      "label": "It's a safe option.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3089.989,
+      "end": 3093.829,
+      "label": "Cystic fibrosis sufferers can carry the cholera in the blood",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3093.829,
+      "end": 3095.239,
+      "label": "and not actually suffer from the disease.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3095.239,
+      "end": 3097.299,
+      "label": "Look, Eve, I am sorry, but I was right and you were wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3097.299,
+      "end": 3101.329,
+      "label": "Tess is not a threat to anybody. She only got involved to help her sister.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3101.329,
+      "end": 3102.779,
+      "label": "Yeah, well done, Oggy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3102.779,
+      "end": 3104.889,
+      "label": "Have you checked, is anyone up at the university",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3104.889,
+      "end": 3106.999,
+      "label": "researching cystic fibrosis?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3117.689,
+      "end": 3120.029,
+      "label": "Right now, no-one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3120.029,
+      "end": 3122.329,
+      "label": "But a Dr Fields ran out of money last year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3122.329,
+      "end": 3123.969,
+      "label": "Same department as Olsen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3129.549,
+      "end": 3132.409,
+      "label": "Right, we know the bacteria's been engineered.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3132.409,
+      "end": 3133.959,
+      "label": "One woman has already died.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3133.959,
+      "end": 3136.069,
+      "label": "Over here. Look, please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3145.399,
+      "end": 3147.969,
+      "label": "Two more are infected. We're into damage limitation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.969,
+      "end": 3150.969,
+      "label": "I don't know anything about this, I swear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3150.969,
+      "end": 3153.269,
+      "label": "Oh, come on. Look, it's very simple.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3153.269,
+      "end": 3156.879,
+      "label": "I have witness statements implicating you. Either they're lying or you are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3156.879,
+      "end": 3160.679,
+      "label": "We need your help to resolve this before anyone else is affected.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3165.089,
+      "end": 3166.299,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3168.599,
+      "end": 3173.849,
+      "label": "I met Tess when I tutored her on her first degree at Holloway.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3173.849,
+      "end": 3176.049,
+      "label": "I bumped into her a few months back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3176.049,
+      "end": 3179.619,
+      "label": "The cleaning company she works for have a contract here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3179.619,
+      "end": 3182.809,
+      "label": "And you thought because you knew Tess and Caitlin's history,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3182.809,
+      "end": 3184.399,
+      "label": "you'd get them to take part in an unregistered trial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3184.399,
+      "end": 3186.319,
+      "label": "SCOFFS Neil knows",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3186.319,
+      "end": 3189.979,
+      "label": "I was perfecting a system for delivering medication.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3189.979,
+      "end": 3192.039,
+      "label": "I didn't know about these trials. No, but I'm sure you'll agree,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3192.039,
+      "end": 3195.599,
+      "label": "this is massively beneficial. Did you tell Tess it was unregistered?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3195.599,
+      "end": 3199.259,
+      "label": "Absolutely, yes, and she was all for it, for Caitlin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3199.259,
+      "end": 3202.309,
+      "label": "I mean, do you realise how difficult it is to get funding right now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3202.309,
+      "end": 3204.699,
+      "label": "Strangely enough, I do, yeah. Look,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3204.699,
+      "end": 3207.979,
+      "label": "I deactivated the modified cholera bacteria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3207.979,
+      "end": 3210.179,
+      "label": "before injecting it into the test subjects.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3210.179,
+      "end": 3212.429,
+      "label": "I mean, obviously they have no natural immunity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3212.429,
+      "end": 3215.429,
+      "label": "I had no idea that the bacteria would reactivate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3215.429,
+      "end": 3217.779,
+      "label": "If I did, I would've called a halt to the trial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3217.779,
+      "end": 3219.889,
+      "label": "And the subjects would've been in touch, surely, if there was a problem?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3219.889,
+      "end": 3222.319,
+      "label": "They were in prison. It's not that easy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3222.319,
+      "end": 3224.429,
+      "label": "I'm sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3224.429,
+      "end": 3226.679,
+      "label": "So, why has it reactivated?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3226.679,
+      "end": 3231.039,
+      "label": "Possible contact with protein cell receptors, I don't know. I'll have to look into it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3231.039,
+      "end": 3233.809,
+      "label": "Your cholera is not responding to tetracycline or doxycycline.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3233.809,
+      "end": 3237.699,
+      "label": "We could try a combination high dose of tetramethoprim",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3237.699,
+      "end": 3240.369,
+      "label": "and sulphamethoxazole - we should start there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3240.369,
+      "end": 3242.719,
+      "label": "OK. I'm gonna call the prison.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3242.719,
+      "end": 3246.609,
+      "label": "Um... if I could come with you, I could maybe help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3246.609,
+      "end": 3248.619,
+      "label": "The women are presumably in the hospital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3248.619,
+      "end": 3249.839,
+      "label": "Nicole is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3251.339,
+      "end": 3253.169,
+      "label": "Did you pay any of them?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3253.169,
+      "end": 3255.979,
+      "label": "Nicole I did, not the other two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3255.979,
+      "end": 3258.039,
+      "label": "They weren't in it for the money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3258.039,
+      "end": 3262.219,
+      "label": "We were all trying to do something decent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3263.339,
+      "end": 3264.939,
+      "label": "Yep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3272.249,
+      "end": 3275.999,
+      "label": "Beth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3275.999,
+      "end": 3277.219,
+      "label": "Beth?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3280.079,
+      "end": 3281.159,
+      "label": "(Beth?)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3307.829,
+      "end": 3310.309,
+      "label": "We found Tess's sister.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3310.309,
+      "end": 3312.419,
+      "label": "She's OK. And Tess?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3318.989,
+      "end": 3322.599,
+      "label": "We've looked everywhere that she's got a connection with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3332.169,
+      "end": 3335.209,
+      "label": "I've made an analysis from the plant debris on Beth's clothes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3335.209,
+      "end": 3338.119,
+      "label": "and we've got a match with one of the samples from Tess's cell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3338.119,
+      "end": 3339.569,
+      "label": "I've just got to ID it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3344.209,
+      "end": 3346.279,
+      "label": "Taraxacum. Dandelion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3346.279,
+      "end": 3348.009,
+      "label": "And this one? Could be anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3348.009,
+      "end": 3351.479,
+      "label": "Well, guess. We haven't got time to be 100% certain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3351.479,
+      "end": 3353.639,
+      "label": "Typha angustifolia? In English!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3353.639,
+      "end": 3355.139,
+      "label": "Bulrushes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3355.139,
+      "end": 3358.469,
+      "label": "Well, Nicole did say that Beth had a job in a cafe on the river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3366.009,
+      "end": 3367.559,
+      "label": "HEART THUMPS SLOWLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3397.609,
+      "end": 3401.449,
+      "label": "INDISTINCT CHATTER ON POLICE RADIO",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3401.449,
+      "end": 3403.229,
+      "label": "SIREN WAILS IN DISTANCE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3411.479,
+      "end": 3415.519,
+      "label": "'The paths we take sometimes lead us away from people we know and love.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3419.919,
+      "end": 3424.279,
+      "label": "'But in the end, what matters is that we affect the lives of others for the better somehow -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3424.279,
+      "end": 3428.879,
+      "label": "'whoever we are, whatever our story.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3444.999,
+      "end": 3449.779,
+      "label": "'Obsession always destroys what it intended to nurture.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3449.779,
+      "end": 3454.469,
+      "label": "'But if you're able to let yourself love honestly and without fear,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3454.469,
+      "end": 3459.249,
+      "label": "'then maybe that huge heart you have will somehow set you free.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3466.429,
+      "end": 3469.239,
+      "label": "'We pretty much know who this is. Or rather was.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3469.239,
+      "end": 3471.019,
+      "label": "Richard Warner. The barrister?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3471.019,
+      "end": 3472.239,
+      "label": "He was a human rights lawyer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3472.239,
+      "end": 3474.019,
+      "label": "I'm not going to invest another penny. Thanks, Dad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3474.019,
+      "end": 3476.039,
+      "label": "Thanks for believing in me(!) Anything else you're not telling me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3476.039,
+      "end": 3477.679,
+      "label": "Anything else I don't need to know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3477.679,
+      "end": 3478.939,
+      "label": "You need to catch this guy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3478.939,
+      "end": 3481.009,
+      "label": "I know you, Mr Warner. Police! Don't move!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3481.009,
+      "end": 3484.939,
+      "label": "You do not know the meaning of pain...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3506.789,
+      "end": 3509.699,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3509.699,
+      "end": 3513.259,
+      "label": "E-mail - subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5662030475779411623"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5662030475779411623.vtt",
+    "converted_at": "2026-01-28T11:32:02.408332+00:00Z"
+  }
+}

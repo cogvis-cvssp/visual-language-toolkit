@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-9__F8XKDuE_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-9__F8XKDuE-8-rgb_front.mp4",
+  "duration_sec": 63.79,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.02,
+      "end": 63.79,
+      "label": "These type of stoves give you a little more latitude of what kind of fuel you can get for them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These type of stoves give you a little more latitude of what kind of fuel you can get for them.",
+  "metadata": {
+    "video_id": "-9__F8XKDuE",
+    "sentence_id": "-9__F8XKDuE_6",
+    "video_name": "-9__F8XKDuE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.162598+00:00Z"
+  }
+}

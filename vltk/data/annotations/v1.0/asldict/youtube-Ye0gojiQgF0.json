@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ye0gojiQgF0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ye0gojiQgF0.mp4",
+  "glosses": [
+    "nonstick"
+  ],
+  "metadata": {
+    "word": "nonstick",
+    "entry_word": "nonstick",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ye0gojiQgF0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonstick"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.401351+00:00Z"
+  }
+}

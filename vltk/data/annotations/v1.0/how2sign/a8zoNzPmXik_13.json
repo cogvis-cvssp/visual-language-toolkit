@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a8zoNzPmXik_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a8zoNzPmXik-8-rgb_front.mp4",
+  "duration_sec": 94.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 90.45,
+      "end": 94.94,
+      "label": "This is what's going to be on your vehicle and it's very simple to use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is what's going to be on your vehicle and it's very simple to use.",
+  "metadata": {
+    "video_id": "a8zoNzPmXik",
+    "sentence_id": "a8zoNzPmXik_13",
+    "video_name": "a8zoNzPmXik-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.406362+00:00Z"
+  }
+}

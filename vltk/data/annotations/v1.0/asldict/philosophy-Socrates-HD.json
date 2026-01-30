@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "philosophy-Socrates-HD",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Socrates-HD.mp4",
+  "glosses": [
+    "Socrates"
+  ],
+  "metadata": {
+    "word": "Socrates",
+    "entry_word": "Socrates",
+    "entry_source": "ASL Philosophy Resource",
+    "video_link": "https://media.signbsl.com/videos/asl/philosophy/mp4/Socrates-HD.mp4",
+    "word_page_link": "https://www.signasl.org/sign/socrates"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.158420+00:00Z"
+  }
+}

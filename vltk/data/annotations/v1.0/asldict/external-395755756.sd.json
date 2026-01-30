@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395755756.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395755756.sd.mp4?s=80582e1677da0f8f2bb87c43d35e4bc769e9f356&profile_id=164",
+  "glosses": [
+    "underground"
+  ],
+  "metadata": {
+    "word": "underground",
+    "entry_word": "Clandestine",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395755756.sd.mp4?s=80582e1677da0f8f2bb87c43d35e4bc769e9f356&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/underground"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.293346+00:00Z"
+  }
+}

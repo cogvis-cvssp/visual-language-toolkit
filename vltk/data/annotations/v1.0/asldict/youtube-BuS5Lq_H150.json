@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BuS5Lq_H150",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BuS5Lq_H150.mp4",
+  "glosses": [
+    "wetting agent"
+  ],
+  "metadata": {
+    "word": "wetting agent",
+    "entry_word": "surfactant",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BuS5Lq_H150.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wetting-agent"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.053257+00:00Z"
+  }
+}

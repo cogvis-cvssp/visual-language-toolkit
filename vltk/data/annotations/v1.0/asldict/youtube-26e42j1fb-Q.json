@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-26e42j1fb-Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/26e42j1fb-Q.mp4",
+  "glosses": [
+    "victorian"
+  ],
+  "metadata": {
+    "word": "victorian",
+    "entry_word": "prudish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/26e42j1fb-Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/victorian"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.758867+00:00Z"
+  }
+}

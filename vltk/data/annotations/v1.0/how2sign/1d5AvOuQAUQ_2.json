@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1d5AvOuQAUQ_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1d5AvOuQAUQ-8-rgb_front.mp4",
+  "duration_sec": 29.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.58,
+      "end": 29.64,
+      "label": "And sometimes people with type one get confused because they see a lot of messages in the media about cutting carbohydrates and actually that would cause them to lose too much weight.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And sometimes people with type one get confused because they see a lot of messages in the media about cutting carbohydrates and actually that would cause them to lose too much weight.",
+  "metadata": {
+    "video_id": "1d5AvOuQAUQ",
+    "sentence_id": "1d5AvOuQAUQ_2",
+    "video_name": "1d5AvOuQAUQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.522679+00:00Z"
+  }
+}

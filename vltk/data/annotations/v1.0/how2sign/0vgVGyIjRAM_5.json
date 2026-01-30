@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0vgVGyIjRAM_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0vgVGyIjRAM-8-rgb_front.mp4",
+  "duration_sec": 30.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.24,
+      "end": 30.4,
+      "label": "There are several parries depending on where opponent's attacking and what we're trying to do.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There are several parries depending on where opponent's attacking and what we're trying to do.",
+  "metadata": {
+    "video_id": "0vgVGyIjRAM",
+    "sentence_id": "0vgVGyIjRAM_5",
+    "video_name": "0vgVGyIjRAM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.164001+00:00Z"
+  }
+}

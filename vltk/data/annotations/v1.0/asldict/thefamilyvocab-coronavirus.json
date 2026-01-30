@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "thefamilyvocab-coronavirus",
+  "dataset": "asldict",
+  "video_relative_path": "videos/coronavirus.mp4",
+  "glosses": [
+    "covid 19"
+  ],
+  "metadata": {
+    "word": "covid 19",
+    "entry_word": "coronavirus",
+    "entry_source": "thefamilyvocab",
+    "video_link": "https://media.signbsl.com/videos/asl/thefamilyvocab/mp4/coronavirus.mp4",
+    "word_page_link": "https://www.signasl.org/sign/covid-19"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.441884+00:00Z"
+  }
+}

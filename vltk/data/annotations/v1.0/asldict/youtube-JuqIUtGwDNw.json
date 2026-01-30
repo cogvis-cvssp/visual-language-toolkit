@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JuqIUtGwDNw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JuqIUtGwDNw.mp4",
+  "glosses": [
+    "open book"
+  ],
+  "metadata": {
+    "word": "open book",
+    "entry_word": "open book",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JuqIUtGwDNw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/open-book"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.700396+00:00Z"
+  }
+}

@@ -1,0 +1,1572 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "G13n",
+  "dataset": "bslcp",
+  "duration_sec": 40.314,
+  "segments": [
+    {
+      "start": 0.009,
+      "end": 0.548,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a1"
+      }
+    },
+    {
+      "start": 0.557,
+      "end": 0.999,
+      "label": "RELAX",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a2"
+      }
+    },
+    {
+      "start": 1.009,
+      "end": 1.197,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a3"
+      }
+    },
+    {
+      "start": 1.205,
+      "end": 1.346,
+      "label": "PAST",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a4"
+      }
+    },
+    {
+      "start": 1.355,
+      "end": 1.49,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a5"
+      }
+    },
+    {
+      "start": 1.499,
+      "end": 1.795,
+      "label": "LOOK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a6"
+      }
+    },
+    {
+      "start": 1.805,
+      "end": 2.091,
+      "label": "MEET",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a7"
+      }
+    },
+    {
+      "start": 2.1,
+      "end": 2.634,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a8"
+      }
+    },
+    {
+      "start": 2.644,
+      "end": 2.855,
+      "label": "DEAF",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a9"
+      }
+    },
+    {
+      "start": 2.863,
+      "end": 2.925,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a10"
+      }
+    },
+    {
+      "start": 2.935,
+      "end": 3.254,
+      "label": "UNIT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a11"
+      }
+    },
+    {
+      "start": 3.264,
+      "end": 3.317,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a12"
+      }
+    },
+    {
+      "start": 3.325,
+      "end": 4.246,
+      "label": "OVER-TIME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a13"
+      }
+    },
+    {
+      "start": 4.255,
+      "end": 4.644,
+      "label": "HAPPEN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a14"
+      }
+    },
+    {
+      "start": 4.653,
+      "end": 4.86,
+      "label": "PT:POSS1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a15"
+      }
+    },
+    {
+      "start": 4.87,
+      "end": 5.113,
+      "label": "TWO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a16"
+      }
+    },
+    {
+      "start": 5.123,
+      "end": 5.889,
+      "label": "DAUGHTER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a17"
+      }
+    },
+    {
+      "start": 5.899,
+      "end": 6.043,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a18"
+      }
+    },
+    {
+      "start": 6.057,
+      "end": 6.765,
+      "label": "DSEW(1-VERT)-MOVE:HUMAN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a19"
+      }
+    },
+    {
+      "start": 6.775,
+      "end": 7.413,
+      "label": "OVER-TIME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a20"
+      }
+    },
+    {
+      "start": 7.423,
+      "end": 7.64,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a21"
+      }
+    },
+    {
+      "start": 7.65,
+      "end": 7.993,
+      "label": "GO-TO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a22"
+      }
+    },
+    {
+      "start": 8.003,
+      "end": 8.445,
+      "label": "SWIM",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a23"
+      }
+    },
+    {
+      "start": 8.455,
+      "end": 9.096,
+      "label": "FS:AQ",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a24"
+      }
+    },
+    {
+      "start": 9.105,
+      "end": 9.85,
+      "label": "SN:MOTHERWELL(FS:M^HEALTHY)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a25"
+      }
+    },
+    {
+      "start": 9.86,
+      "end": 10.331,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a26"
+      }
+    },
+    {
+      "start": 10.341,
+      "end": 11.129,
+      "label": "ADD-TO-SIGNBANK(ICE-SKATING2)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a27"
+      }
+    },
+    {
+      "start": 11.139,
+      "end": 11.211,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a28"
+      }
+    },
+    {
+      "start": 11.22,
+      "end": 11.333,
+      "label": "LOOK02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a29"
+      }
+    },
+    {
+      "start": 11.343,
+      "end": 11.793,
+      "label": "?DROP",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a30"
+      }
+    },
+    {
+      "start": 11.802,
+      "end": 11.99,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a31"
+      }
+    },
+    {
+      "start": 12.004,
+      "end": 12.37,
+      "label": "GET-OFF",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a32"
+      }
+    },
+    {
+      "start": 12.378,
+      "end": 12.625,
+      "label": "DSEW(BENT2-HORI)-MOVE/G:CA:WATCHING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a33"
+      }
+    },
+    {
+      "start": 12.635,
+      "end": 13.168,
+      "label": "DSH(FIST)-MOVE/G:CA:WATCHING",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a34"
+      }
+    },
+    {
+      "start": 13.178,
+      "end": 13.396,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a35"
+      }
+    },
+    {
+      "start": 13.406,
+      "end": 13.75,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a36"
+      }
+    },
+    {
+      "start": 13.76,
+      "end": 14.165,
+      "label": "WAVE-HAND",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a37"
+      }
+    },
+    {
+      "start": 14.175,
+      "end": 14.35,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a38"
+      }
+    },
+    {
+      "start": 14.36,
+      "end": 14.691,
+      "label": "DSEW(BENT2-HORI)-MOVE/G:CA:WALK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a39"
+      }
+    },
+    {
+      "start": 14.701,
+      "end": 15.038,
+      "label": "INVOLVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a40"
+      }
+    },
+    {
+      "start": 15.048,
+      "end": 15.416,
+      "label": "VEHICLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a41"
+      }
+    },
+    {
+      "start": 15.426,
+      "end": 15.613,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a42"
+      }
+    },
+    {
+      "start": 15.621,
+      "end": 16.34,
+      "label": "LOOK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a43"
+      }
+    },
+    {
+      "start": 16.35,
+      "end": 16.961,
+      "label": "BASE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a44"
+      }
+    },
+    {
+      "start": 16.971,
+      "end": 17.442,
+      "label": "COMMUNITY(FALSE-START)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a45"
+      }
+    },
+    {
+      "start": 17.451,
+      "end": 18.056,
+      "label": "COMMUNITY",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a46"
+      }
+    },
+    {
+      "start": 18.066,
+      "end": 18.326,
+      "label": "SERVICE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a47"
+      }
+    },
+    {
+      "start": 18.336,
+      "end": 18.665,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a48"
+      }
+    },
+    {
+      "start": 18.675,
+      "end": 19.07,
+      "label": "WHAT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a49"
+      }
+    },
+    {
+      "start": 19.08,
+      "end": 19.32,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a50"
+      }
+    },
+    {
+      "start": 19.33,
+      "end": 19.759,
+      "label": "HAVE-A-LOOK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a51"
+      }
+    },
+    {
+      "start": 19.769,
+      "end": 20.052,
+      "label": "WALK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a52"
+      }
+    },
+    {
+      "start": 20.062,
+      "end": 20.841,
+      "label": "GO-TO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a53"
+      }
+    },
+    {
+      "start": 20.851,
+      "end": 21.351,
+      "label": "GO-IN",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a54"
+      }
+    },
+    {
+      "start": 21.361,
+      "end": 21.817,
+      "label": "DISCUSS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a55"
+      }
+    },
+    {
+      "start": 21.826,
+      "end": 22.038,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a56"
+      }
+    },
+    {
+      "start": 22.048,
+      "end": 22.361,
+      "label": "MEET",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a57"
+      }
+    },
+    {
+      "start": 22.371,
+      "end": 22.753,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a58"
+      }
+    },
+    {
+      "start": 22.763,
+      "end": 23.038,
+      "label": "HEARING02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a59"
+      }
+    },
+    {
+      "start": 23.048,
+      "end": 23.438,
+      "label": "LOOK",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a60"
+      }
+    },
+    {
+      "start": 23.456,
+      "end": 23.686,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a61"
+      }
+    },
+    {
+      "start": 23.696,
+      "end": 24.293,
+      "label": "WRITE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a62"
+      }
+    },
+    {
+      "start": 24.303,
+      "end": 24.552,
+      "label": "DISCUSS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a63"
+      }
+    },
+    {
+      "start": 24.562,
+      "end": 24.753,
+      "label": "WRITE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a64"
+      }
+    },
+    {
+      "start": 24.763,
+      "end": 25.634,
+      "label": "DISCUSS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a65"
+      }
+    },
+    {
+      "start": 25.644,
+      "end": 25.868,
+      "label": "WRITE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a66"
+      }
+    },
+    {
+      "start": 25.878,
+      "end": 26.365,
+      "label": "DISCUSS",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a67"
+      }
+    },
+    {
+      "start": 26.375,
+      "end": 26.793,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a68"
+      }
+    },
+    {
+      "start": 26.803,
+      "end": 26.954,
+      "label": "DEAF",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a69"
+      }
+    },
+    {
+      "start": 26.975,
+      "end": 27.356,
+      "label": "CLUB",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a70"
+      }
+    },
+    {
+      "start": 27.413,
+      "end": 27.706,
+      "label": "PT:LOC",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a71"
+      }
+    },
+    {
+      "start": 29.582,
+      "end": 29.822,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a72"
+      }
+    },
+    {
+      "start": 29.831,
+      "end": 29.926,
+      "label": "WHAT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a73"
+      }
+    },
+    {
+      "start": 29.936,
+      "end": 30.703,
+      "label": "WRITE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a74"
+      }
+    },
+    {
+      "start": 30.713,
+      "end": 30.999,
+      "label": "ADD-TO-SIGNBANK(MONDAY2)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a75"
+      }
+    },
+    {
+      "start": 31.009,
+      "end": 31.205,
+      "label": "FROM-TO",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a76"
+      }
+    },
+    {
+      "start": 31.215,
+      "end": 31.475,
+      "label": "ADD-TO-SIGNBANK(FRIDAY2b)",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a77"
+      }
+    },
+    {
+      "start": 31.485,
+      "end": 32.115,
+      "label": "G:THAT-IS-ALL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a78"
+      }
+    },
+    {
+      "start": 32.124,
+      "end": 32.525,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a79"
+      }
+    },
+    {
+      "start": 32.535,
+      "end": 33.066,
+      "label": "THANK^GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a80"
+      }
+    },
+    {
+      "start": 33.083,
+      "end": 33.155,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a81"
+      }
+    },
+    {
+      "start": 33.177,
+      "end": 33.596,
+      "label": "EXTRACT",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a82"
+      }
+    },
+    {
+      "start": 33.605,
+      "end": 34.07,
+      "label": "INFORMATION",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a83"
+      }
+    },
+    {
+      "start": 34.08,
+      "end": 34.836,
+      "label": "GOOD",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a84"
+      }
+    },
+    {
+      "start": 34.846,
+      "end": 34.993,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a85"
+      }
+    },
+    {
+      "start": 35.001,
+      "end": 35.156,
+      "label": "G:WELL",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a86"
+      }
+    },
+    {
+      "start": 35.162,
+      "end": 35.257,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a221"
+      }
+    },
+    {
+      "start": 35.258,
+      "end": 35.838,
+      "label": "INVOLVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a87"
+      }
+    },
+    {
+      "start": 35.848,
+      "end": 36.016,
+      "label": "VEHICLE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a88"
+      }
+    },
+    {
+      "start": 36.026,
+      "end": 36.42,
+      "label": "GO02",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a89"
+      }
+    },
+    {
+      "start": 36.43,
+      "end": 36.879,
+      "label": "HOME/ARRIVE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a90"
+      }
+    },
+    {
+      "start": 36.889,
+      "end": 37.035,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a91"
+      }
+    },
+    {
+      "start": 37.045,
+      "end": 37.435,
+      "label": "WRITE",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a92"
+      }
+    },
+    {
+      "start": 37.445,
+      "end": 37.759,
+      "label": "COMPUTER",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a93"
+      }
+    },
+    {
+      "start": 37.769,
+      "end": 38.19,
+      "label": "OVER-TIME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a94"
+      }
+    },
+    {
+      "start": 38.2,
+      "end": 38.538,
+      "label": "PT:PRO3SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a95"
+      }
+    },
+    {
+      "start": 38.551,
+      "end": 38.676,
+      "label": "PT:PRO1SG",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a96"
+      }
+    },
+    {
+      "start": 38.687,
+      "end": 39.395,
+      "label": "FAX",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a97"
+      }
+    },
+    {
+      "start": 39.405,
+      "end": 40.063,
+      "label": "OVER-TIME",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a98"
+      }
+    },
+    {
+      "start": 40.073,
+      "end": 40.313,
+      "label": "FAX",
+      "tier": "gloss-rh",
+      "metadata": {
+        "annotation_id": "a99"
+      }
+    },
+    {
+      "start": 0.557,
+      "end": 0.999,
+      "label": "RELAX",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a100"
+      }
+    },
+    {
+      "start": 1.009,
+      "end": 1.197,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a101"
+      }
+    },
+    {
+      "start": 1.805,
+      "end": 2.091,
+      "label": "MEET",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a102"
+      }
+    },
+    {
+      "start": 2.935,
+      "end": 3.254,
+      "label": "UNIT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a103"
+      }
+    },
+    {
+      "start": 3.264,
+      "end": 3.317,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a104"
+      }
+    },
+    {
+      "start": 3.325,
+      "end": 4.246,
+      "label": "OVER-TIME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a105"
+      }
+    },
+    {
+      "start": 4.255,
+      "end": 4.644,
+      "label": "HAPPEN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a106"
+      }
+    },
+    {
+      "start": 5.123,
+      "end": 5.889,
+      "label": "DAUGHTER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a107"
+      }
+    },
+    {
+      "start": 6.057,
+      "end": 6.765,
+      "label": "DSEW(1-VERT)-MOVE:HUMAN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a108"
+      }
+    },
+    {
+      "start": 6.775,
+      "end": 7.413,
+      "label": "OVER-TIME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a109"
+      }
+    },
+    {
+      "start": 8.003,
+      "end": 8.445,
+      "label": "SWIM",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a110"
+      }
+    },
+    {
+      "start": 8.456,
+      "end": 9.097,
+      "label": "FS:AQ",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a111"
+      }
+    },
+    {
+      "start": 9.105,
+      "end": 9.85,
+      "label": "SN:MOTHERWELL(FS:M^HEALTHY)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a112"
+      }
+    },
+    {
+      "start": 10.341,
+      "end": 11.129,
+      "label": "ADD-TO-SIGNBANK(ICE-SKATING2)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a113"
+      }
+    },
+    {
+      "start": 11.22,
+      "end": 11.333,
+      "label": "ADD-TO- SIGNBANK(ICE-SKATING2)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a114"
+      }
+    },
+    {
+      "start": 11.344,
+      "end": 11.794,
+      "label": "?DROP",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a115"
+      }
+    },
+    {
+      "start": 12.004,
+      "end": 12.37,
+      "label": "GET-OFF",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a116"
+      }
+    },
+    {
+      "start": 12.379,
+      "end": 12.626,
+      "label": "DSEW(BENT2-HORI)-MOVE/G:CA:WATCHING",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a117"
+      }
+    },
+    {
+      "start": 12.635,
+      "end": 13.168,
+      "label": "DSH(FIST)-MOVE/G:CA:WATCHING",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a118"
+      }
+    },
+    {
+      "start": 13.406,
+      "end": 13.75,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a119"
+      }
+    },
+    {
+      "start": 14.702,
+      "end": 15.039,
+      "label": "INVOLVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a120"
+      }
+    },
+    {
+      "start": 15.048,
+      "end": 15.416,
+      "label": "VEHICLE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a121"
+      }
+    },
+    {
+      "start": 16.35,
+      "end": 16.961,
+      "label": "BASE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a122"
+      }
+    },
+    {
+      "start": 16.971,
+      "end": 17.442,
+      "label": "COMMUNITY(FALSE-START)",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a123"
+      }
+    },
+    {
+      "start": 17.451,
+      "end": 18.056,
+      "label": "COMMUNITY",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a124"
+      }
+    },
+    {
+      "start": 19.768,
+      "end": 20.051,
+      "label": "WALK",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a125"
+      }
+    },
+    {
+      "start": 20.851,
+      "end": 21.351,
+      "label": "GO-IN",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a126"
+      }
+    },
+    {
+      "start": 21.361,
+      "end": 21.817,
+      "label": "DISCUSS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a127"
+      }
+    },
+    {
+      "start": 22.048,
+      "end": 22.361,
+      "label": "MEET",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a128"
+      }
+    },
+    {
+      "start": 23.696,
+      "end": 24.293,
+      "label": "WRITE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a129"
+      }
+    },
+    {
+      "start": 24.303,
+      "end": 24.552,
+      "label": "DISCUSS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a130"
+      }
+    },
+    {
+      "start": 24.562,
+      "end": 24.753,
+      "label": "WRITE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a131"
+      }
+    },
+    {
+      "start": 24.763,
+      "end": 25.634,
+      "label": "DISCUSS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a132"
+      }
+    },
+    {
+      "start": 25.644,
+      "end": 25.868,
+      "label": "WRITE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a133"
+      }
+    },
+    {
+      "start": 25.878,
+      "end": 26.365,
+      "label": "DISCUSS",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a134"
+      }
+    },
+    {
+      "start": 26.975,
+      "end": 27.356,
+      "label": "CLUB",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a135"
+      }
+    },
+    {
+      "start": 27.716,
+      "end": 28.285,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a136"
+      }
+    },
+    {
+      "start": 29.935,
+      "end": 30.702,
+      "label": "WRITE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a137"
+      }
+    },
+    {
+      "start": 31.485,
+      "end": 32.115,
+      "label": "G:THAT-IS-ALL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a138"
+      }
+    },
+    {
+      "start": 32.534,
+      "end": 33.065,
+      "label": "THANK^GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a139"
+      }
+    },
+    {
+      "start": 33.177,
+      "end": 33.596,
+      "label": "EXTRACT",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a140"
+      }
+    },
+    {
+      "start": 33.605,
+      "end": 34.07,
+      "label": "INFORMATION",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a141"
+      }
+    },
+    {
+      "start": 34.08,
+      "end": 34.836,
+      "label": "GOOD",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a142"
+      }
+    },
+    {
+      "start": 35.0,
+      "end": 35.159,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a143"
+      }
+    },
+    {
+      "start": 35.162,
+      "end": 35.255,
+      "label": "G:WELL",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a222"
+      }
+    },
+    {
+      "start": 35.255,
+      "end": 35.835,
+      "label": "INVOLVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a144"
+      }
+    },
+    {
+      "start": 35.844,
+      "end": 36.012,
+      "label": "VEHICLE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a145"
+      }
+    },
+    {
+      "start": 36.025,
+      "end": 36.419,
+      "label": "GO02",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a146"
+      }
+    },
+    {
+      "start": 36.43,
+      "end": 36.879,
+      "label": "HOME/ARRIVE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a147"
+      }
+    },
+    {
+      "start": 37.045,
+      "end": 37.435,
+      "label": "WRITE",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a148"
+      }
+    },
+    {
+      "start": 37.445,
+      "end": 37.759,
+      "label": "COMPUTER",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a149"
+      }
+    },
+    {
+      "start": 37.767,
+      "end": 38.188,
+      "label": "OVER-TIME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a150"
+      }
+    },
+    {
+      "start": 38.687,
+      "end": 39.395,
+      "label": "FAX",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a151"
+      }
+    },
+    {
+      "start": 39.403,
+      "end": 40.061,
+      "label": "OVER-TIME",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a152"
+      }
+    },
+    {
+      "start": 40.074,
+      "end": 40.314,
+      "label": "FAX",
+      "tier": "gloss-lh",
+      "metadata": {
+        "annotation_id": "a153"
+      }
+    }
+  ],
+  "glosses": [
+    "PT:PRO1SG",
+    "RELAX",
+    "RELAX",
+    "G:WELL",
+    "G:WELL",
+    "PAST",
+    "PT:PRO1SG",
+    "LOOK",
+    "MEET",
+    "MEET",
+    "PT:PRO3SG",
+    "DEAF",
+    "G:WELL",
+    "UNIT",
+    "UNIT",
+    "GOOD",
+    "GOOD",
+    "OVER-TIME",
+    "OVER-TIME",
+    "HAPPEN",
+    "HAPPEN",
+    "PT:POSS1SG",
+    "TWO",
+    "DAUGHTER",
+    "DAUGHTER",
+    "PT:PRO1SG",
+    "DSEW(1-VERT)-MOVE:HUMAN",
+    "DSEW(1-VERT)-MOVE:HUMAN",
+    "OVER-TIME",
+    "OVER-TIME",
+    "PT:LOC",
+    "GO-TO",
+    "SWIM",
+    "SWIM",
+    "FS:AQ",
+    "FS:AQ",
+    "SN:MOTHERWELL(FS:M^HEALTHY)",
+    "SN:MOTHERWELL(FS:M^HEALTHY)",
+    "PT:LOC",
+    "ADD-TO-SIGNBANK(ICE-SKATING2)",
+    "ADD-TO-SIGNBANK(ICE-SKATING2)",
+    "PT:PRO1SG",
+    "LOOK02",
+    "ADD-TO- SIGNBANK(ICE-SKATING2)",
+    "?DROP",
+    "?DROP",
+    "PT:PRO3SG",
+    "GET-OFF",
+    "GET-OFF",
+    "DSEW(BENT2-HORI)-MOVE/G:CA:WATCHING",
+    "DSEW(BENT2-HORI)-MOVE/G:CA:WATCHING",
+    "DSH(FIST)-MOVE/G:CA:WATCHING",
+    "DSH(FIST)-MOVE/G:CA:WATCHING",
+    "PT:PRO1SG",
+    "GOOD",
+    "GOOD",
+    "WAVE-HAND",
+    "PT:PRO1SG",
+    "DSEW(BENT2-HORI)-MOVE/G:CA:WALK",
+    "INVOLVE",
+    "INVOLVE",
+    "VEHICLE",
+    "VEHICLE",
+    "PT:PRO1SG",
+    "LOOK",
+    "BASE",
+    "BASE",
+    "COMMUNITY(FALSE-START)",
+    "COMMUNITY(FALSE-START)",
+    "COMMUNITY",
+    "COMMUNITY",
+    "SERVICE",
+    "PT:LOC",
+    "WHAT",
+    "PT:PRO1SG",
+    "HAVE-A-LOOK",
+    "WALK",
+    "WALK",
+    "GO-TO",
+    "GO-IN",
+    "GO-IN",
+    "DISCUSS",
+    "DISCUSS",
+    "GOOD",
+    "MEET",
+    "MEET",
+    "PT:PRO3SG",
+    "HEARING02",
+    "LOOK",
+    "PT:PRO1SG",
+    "WRITE",
+    "WRITE",
+    "DISCUSS",
+    "DISCUSS",
+    "WRITE",
+    "WRITE",
+    "DISCUSS",
+    "DISCUSS",
+    "WRITE",
+    "WRITE",
+    "DISCUSS",
+    "DISCUSS",
+    "PT:LOC",
+    "DEAF",
+    "CLUB",
+    "CLUB",
+    "PT:LOC",
+    "G:WELL",
+    "G:WELL",
+    "WHAT",
+    "WRITE",
+    "WRITE",
+    "ADD-TO-SIGNBANK(MONDAY2)",
+    "FROM-TO",
+    "ADD-TO-SIGNBANK(FRIDAY2b)",
+    "G:THAT-IS-ALL",
+    "G:THAT-IS-ALL",
+    "GOOD",
+    "THANK^GOOD",
+    "THANK^GOOD",
+    "PT:PRO1SG",
+    "EXTRACT",
+    "EXTRACT",
+    "INFORMATION",
+    "INFORMATION",
+    "GOOD",
+    "GOOD",
+    "PT:PRO1SG",
+    "G:WELL",
+    "G:WELL",
+    "PT:PRO1SG",
+    "G:WELL",
+    "INVOLVE",
+    "INVOLVE",
+    "VEHICLE",
+    "VEHICLE",
+    "GO02",
+    "GO02",
+    "HOME/ARRIVE",
+    "HOME/ARRIVE",
+    "PT:PRO1SG",
+    "WRITE",
+    "WRITE",
+    "COMPUTER",
+    "COMPUTER",
+    "OVER-TIME",
+    "OVER-TIME",
+    "PT:PRO3SG",
+    "PT:PRO1SG",
+    "FAX",
+    "FAX",
+    "OVER-TIME",
+    "OVER-TIME",
+    "FAX",
+    "FAX"
+  ],
+  "metadata": {
+    "elan_tiers": [
+      "RH-IDgloss",
+      "LH-IDgloss"
+    ],
+    "elan_author": ""
+  },
+  "source": {
+    "format": "elan",
+    "path": "/vol/research/datasets/multiview/BSLCP/original_annotations/G13n.eaf",
+    "converted_at": "2026-01-28T11:07:19.400380+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CwEf0QYMAXk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CwEf0QYMAXk.mp4",
+  "glosses": [
+    "ambulance chaser"
+  ],
+  "metadata": {
+    "word": "ambulance chaser",
+    "entry_word": "ambulance chaser",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CwEf0QYMAXk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ambulance-chaser"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.672643+00:00Z"
+  }
+}

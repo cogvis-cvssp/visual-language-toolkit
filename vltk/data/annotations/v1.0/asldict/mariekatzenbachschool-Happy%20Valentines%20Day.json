@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-Happy%20Valentines%20Day",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Happy%20Valentines%20Day.mp4",
+  "glosses": [
+    "happy valentines day"
+  ],
+  "metadata": {
+    "word": "happy valentines day",
+    "entry_word": "Happy Valentines Day",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/Happy%20Valentines%20Day.mp4",
+    "word_page_link": "https://www.signasl.org/sign/happy-valentines-day"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.709636+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-I61XrO2_rPk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/I61XrO2_rPk.mp4",
+  "glosses": [
+    "statute"
+  ],
+  "metadata": {
+    "word": "statute",
+    "entry_word": "codified",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/I61XrO2_rPk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/statute"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.576996+00:00Z"
+  }
+}

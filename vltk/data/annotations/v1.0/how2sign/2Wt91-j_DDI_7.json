@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Wt91-j_DDI_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Wt91-j_DDI-5-rgb_front.mp4",
+  "duration_sec": 117.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 100.96,
+      "end": 117.41,
+      "label": "The prevision on this belt is that you pull the belt slowly all the way out the belt then switches and if you can hear that it is ranching back in it remains lock until it retracts fully.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The prevision on this belt is that you pull the belt slowly all the way out the belt then switches and if you can hear that it is ranching back in it remains lock until it retracts fully.",
+  "metadata": {
+    "video_id": "2Wt91-j_DDI",
+    "sentence_id": "2Wt91-j_DDI_7",
+    "video_name": "2Wt91-j_DDI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.368066+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-np13c2BYFCM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/np13c2BYFCM.mp4",
+  "glosses": [
+    "migration"
+  ],
+  "metadata": {
+    "word": "migration",
+    "entry_word": "migration",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/np13c2BYFCM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/migration"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.493296+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392518359.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392518359.sd.mp4?s=4ce8db23eb1a6647574e4cafd150e0e5a8b04c4e&profile_id=164",
+  "glosses": [
+    "tilak"
+  ],
+  "metadata": {
+    "word": "tilak",
+    "entry_word": "Tilak",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392518359.sd.mp4?s=4ce8db23eb1a6647574e4cafd150e0e5a8b04c4e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tilak"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.614701+00:00Z"
+  }
+}

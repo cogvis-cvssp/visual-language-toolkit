@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JrqZhHv66Uk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JrqZhHv66Uk.mp4",
+  "glosses": [
+    "motorcade"
+  ],
+  "metadata": {
+    "word": "motorcade",
+    "entry_word": "motorcade",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JrqZhHv66Uk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/motorcade"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.795783+00:00Z"
+  }
+}

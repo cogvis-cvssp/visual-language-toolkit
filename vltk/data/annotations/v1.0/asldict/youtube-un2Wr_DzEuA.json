@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-un2Wr_DzEuA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/un2Wr_DzEuA.mp4",
+  "glosses": [
+    "broadsword"
+  ],
+  "metadata": {
+    "word": "broadsword",
+    "entry_word": "broadsword",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/un2Wr_DzEuA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/broadsword"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.611116+00:00Z"
+  }
+}

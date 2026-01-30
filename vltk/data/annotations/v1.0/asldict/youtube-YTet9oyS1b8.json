@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YTet9oyS1b8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YTet9oyS1b8.mp4",
+  "glosses": [
+    "withdraw"
+  ],
+  "metadata": {
+    "word": "withdraw",
+    "entry_word": "quit",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YTet9oyS1b8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/withdraw"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.213730+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-DT_8HHOJiAw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DT_8HHOJiAw.mp4",
+  "glosses": [
+    "lo and behold"
+  ],
+  "metadata": {
+    "word": "lo and behold",
+    "entry_word": "lo and behold",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/DT_8HHOJiAw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lo-and-behold"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.847542+00:00Z"
+  }
+}

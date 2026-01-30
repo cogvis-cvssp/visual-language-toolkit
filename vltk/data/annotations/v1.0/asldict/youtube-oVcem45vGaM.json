@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oVcem45vGaM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oVcem45vGaM.mp4",
+  "glosses": [
+    "unapt"
+  ],
+  "metadata": {
+    "word": "unapt",
+    "entry_word": "unapt",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oVcem45vGaM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unapt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.201681+00:00Z"
+  }
+}

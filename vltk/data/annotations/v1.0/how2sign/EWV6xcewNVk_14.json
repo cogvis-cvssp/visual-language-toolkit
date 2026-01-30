@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EWV6xcewNVk_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EWV6xcewNVk-8-rgb_front.mp4",
+  "duration_sec": 86.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.28,
+      "end": 86.44,
+      "label": "And remember, this is something that may be time consuming, so you'll want to make sure that you have plenty of time to finish.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And remember, this is something that may be time consuming, so you'll want to make sure that you have plenty of time to finish.",
+  "metadata": {
+    "video_id": "EWV6xcewNVk",
+    "sentence_id": "EWV6xcewNVk_14",
+    "video_name": "EWV6xcewNVk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.064513+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "00xgNW3M4-4_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/00xgNW3M4-4-3-rgb_front.mp4",
+  "duration_sec": 34.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.79,
+      "end": 34.13,
+      "label": "Sunflowers will not do well in the shade.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Sunflowers will not do well in the shade.",
+  "metadata": {
+    "video_id": "00xgNW3M4-4",
+    "sentence_id": "00xgNW3M4-4_6",
+    "video_name": "00xgNW3M4-4-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.534160+00:00Z"
+  }
+}

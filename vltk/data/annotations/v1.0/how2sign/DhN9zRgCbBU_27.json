@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DhN9zRgCbBU_27",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DhN9zRgCbBU-5-rgb_front.mp4",
+  "duration_sec": 94.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.85,
+      "end": 94.34,
+      "label": "So that they are coming to you and they're not relying you being with them all the time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that they are coming to you and they're not relying you being with them all the time.",
+  "metadata": {
+    "video_id": "DhN9zRgCbBU",
+    "sentence_id": "DhN9zRgCbBU_27",
+    "video_name": "DhN9zRgCbBU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.850887+00:00Z"
+  }
+}

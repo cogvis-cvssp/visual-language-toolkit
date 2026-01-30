@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-math-48D-1",
+  "dataset": "asldict",
+  "video_relative_path": "videos/48D-1.mp4",
+  "glosses": [
+    "numerator"
+  ],
+  "metadata": {
+    "word": "numerator",
+    "entry_word": "Numerator",
+    "entry_source": "DeafTec Math",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec-math/mp4/48D-1.mp4",
+    "word_page_link": "https://www.signasl.org/sign/numerator"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.496246+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392127224.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392127224.sd.mp4?s=e2134db3ee47a6f33694bb2713d931d0e58e7818&profile_id=164",
+  "glosses": [
+    "lightning bug"
+  ],
+  "metadata": {
+    "word": "lightning bug",
+    "entry_word": "Firefly",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392127224.sd.mp4?s=e2134db3ee47a6f33694bb2713d931d0e58e7818&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/lightning-bug"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.724451+00:00Z"
+  }
+}

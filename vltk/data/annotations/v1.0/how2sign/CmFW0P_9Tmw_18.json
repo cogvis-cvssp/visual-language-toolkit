@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CmFW0P_9Tmw_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CmFW0P_9Tmw-8-rgb_front.mp4",
+  "duration_sec": 119.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 109.82,
+      "end": 119.21,
+      "label": "The reason for that is, you're partner has put up a big old five if you had all those spades; he's bidding five on side suits.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The reason for that is, you're partner has put up a big old five if you had all those spades; he's bidding five on side suits.",
+  "metadata": {
+    "video_id": "CmFW0P_9Tmw",
+    "sentence_id": "CmFW0P_9Tmw_18",
+    "video_name": "CmFW0P_9Tmw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.584284+00:00Z"
+  }
+}

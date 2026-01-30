@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FwzMVoMhM8Q_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FwzMVoMhM8Q-8-rgb_front.mp4",
+  "duration_sec": 8.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.25,
+      "end": 8.97,
+      "label": "The next step is the hair analysis to decide which technique for dreadlocks we're going to use on Ashley.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The next step is the hair analysis to decide which technique for dreadlocks we're going to use on Ashley.",
+  "metadata": {
+    "video_id": "FwzMVoMhM8Q",
+    "sentence_id": "FwzMVoMhM8Q_0",
+    "video_name": "FwzMVoMhM8Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.326004+00:00Z"
+  }
+}

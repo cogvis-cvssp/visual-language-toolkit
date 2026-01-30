@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-8IIyLmGQNMQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/8IIyLmGQNMQ.mp4",
+  "glosses": [
+    "doing the same thing over and over again"
+  ],
+  "metadata": {
+    "word": "doing the same thing over and over again",
+    "entry_word": "doing the same thing over and over again",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/8IIyLmGQNMQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/doing-the-same-thing-over-and-over-again"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.685300+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bbIbBpRt8IM_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bbIbBpRt8IM-5-rgb_front.mp4",
+  "duration_sec": 26.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.82,
+      "end": 26.89,
+      "label": "The Base Grind uses a very fine, gritted paper, because what it's supposed to do, is take away any scratches or anything, and it will reveal any deep gouges in there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The Base Grind uses a very fine, gritted paper, because what it's supposed to do, is take away any scratches or anything, and it will reveal any deep gouges in there.",
+  "metadata": {
+    "video_id": "bbIbBpRt8IM",
+    "sentence_id": "bbIbBpRt8IM_1",
+    "video_name": "bbIbBpRt8IM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.773852+00:00Z"
+  }
+}

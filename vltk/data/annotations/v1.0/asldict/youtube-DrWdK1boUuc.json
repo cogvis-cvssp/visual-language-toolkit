@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-DrWdK1boUuc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DrWdK1boUuc.mp4",
+  "glosses": [
+    "Republic of Iraq"
+  ],
+  "metadata": {
+    "word": "Republic of Iraq",
+    "entry_word": "Iraq",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/DrWdK1boUuc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-iraq"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.817499+00:00Z"
+  }
+}

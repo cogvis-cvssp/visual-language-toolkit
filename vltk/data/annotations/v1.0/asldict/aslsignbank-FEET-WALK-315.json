@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-FEET-WALK-315",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FEET-WALK-315.mp4",
+  "glosses": [
+    "walk classifier"
+  ],
+  "metadata": {
+    "word": "walk classifier",
+    "entry_word": "walk (classifier)",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/FEET-WALK-315.mp4",
+    "word_page_link": "https://www.signasl.org/sign/walk-classifier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.884053+00:00Z"
+  }
+}

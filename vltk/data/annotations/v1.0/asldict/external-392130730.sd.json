@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392130730.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392130730.sd.mp4?s=2d76ab3c2a54710fb423924f3c0db14cf9bde2f8&profile_id=164",
+  "glosses": [
+    "forget it"
+  ],
+  "metadata": {
+    "word": "forget it",
+    "entry_word": "Forget It",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392130730.sd.mp4?s=2d76ab3c2a54710fb423924f3c0db14cf9bde2f8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/forget-it"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.417525+00:00Z"
+  }
+}

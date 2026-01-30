@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-j0hCv6I1JgI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/j0hCv6I1JgI.mp4",
+  "glosses": [
+    "best"
+  ],
+  "metadata": {
+    "word": "best",
+    "entry_word": "best",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/j0hCv6I1JgI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/best"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.896779+00:00Z"
+  }
+}

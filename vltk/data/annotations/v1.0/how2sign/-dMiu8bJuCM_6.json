@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-dMiu8bJuCM_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-dMiu8bJuCM-5-rgb_front.mp4",
+  "duration_sec": 52.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.78,
+      "end": 52.57,
+      "label": "Watch your horse is doing, how, what their reaction is to it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Watch your horse is doing, how, what their reaction is to it.",
+  "metadata": {
+    "video_id": "-dMiu8bJuCM",
+    "sentence_id": "-dMiu8bJuCM_6",
+    "video_name": "-dMiu8bJuCM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.371993+00:00Z"
+  }
+}

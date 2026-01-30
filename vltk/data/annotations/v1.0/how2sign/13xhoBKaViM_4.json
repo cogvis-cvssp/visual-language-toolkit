@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "13xhoBKaViM_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/13xhoBKaViM-8-rgb_front.mp4",
+  "duration_sec": 30.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.63,
+      "end": 30.06,
+      "label": "So by renting it, you get a chance to see if you even like this equipment.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So by renting it, you get a chance to see if you even like this equipment.",
+  "metadata": {
+    "video_id": "13xhoBKaViM",
+    "sentence_id": "13xhoBKaViM_4",
+    "video_name": "13xhoBKaViM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.419405+00:00Z"
+  }
+}

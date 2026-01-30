@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2_2WH7cFJLM_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2_2WH7cFJLM-5-rgb_front.mp4",
+  "duration_sec": 17.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.94,
+      "end": 17.32,
+      "label": "Quakers are not native to the United States and import of wild life birds to the United States has been banned.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Quakers are not native to the United States and import of wild life birds to the United States has been banned.",
+  "metadata": {
+    "video_id": "2_2WH7cFJLM",
+    "sentence_id": "2_2WH7cFJLM_1",
+    "video_name": "2_2WH7cFJLM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.400013+00:00Z"
+  }
+}

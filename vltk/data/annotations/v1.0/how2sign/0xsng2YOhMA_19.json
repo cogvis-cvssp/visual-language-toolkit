@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0xsng2YOhMA_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0xsng2YOhMA-5-rgb_front.mp4",
+  "duration_sec": 149.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 137.12,
+      "end": 149.66,
+      "label": "So dress is a non-verbal and it's just something to consider again based on whatever situations you might be going into.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So dress is a non-verbal and it's just something to consider again based on whatever situations you might be going into.",
+  "metadata": {
+    "video_id": "0xsng2YOhMA",
+    "sentence_id": "0xsng2YOhMA_19",
+    "video_name": "0xsng2YOhMA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.218552+00:00Z"
+  }
+}

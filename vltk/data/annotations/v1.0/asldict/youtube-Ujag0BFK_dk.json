@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ujag0BFK_dk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ujag0BFK_dk.mp4",
+  "glosses": [
+    "dowry"
+  ],
+  "metadata": {
+    "word": "dowry",
+    "entry_word": "dowries",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ujag0BFK_dk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dowry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.797459+00:00Z"
+  }
+}

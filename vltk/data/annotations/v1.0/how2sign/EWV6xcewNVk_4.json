@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EWV6xcewNVk_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EWV6xcewNVk-8-rgb_front.mp4",
+  "duration_sec": 17.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.06,
+      "end": 17.04,
+      "label": "So I have my hair, I've picked it curly and dark so that you can see the contrast between the light and the dark.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So I have my hair, I've picked it curly and dark so that you can see the contrast between the light and the dark.",
+  "metadata": {
+    "video_id": "EWV6xcewNVk",
+    "sentence_id": "EWV6xcewNVk_4",
+    "video_name": "EWV6xcewNVk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.065523+00:00Z"
+  }
+}

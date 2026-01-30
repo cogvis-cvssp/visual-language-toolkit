@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1gjp23WV368_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1gjp23WV368-8-rgb_front.mp4",
+  "duration_sec": 12.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.67,
+      "end": 12.01,
+      "label": "Now this is a pretty cool visual effect, but it will take a lot of time and a lot of practice.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now this is a pretty cool visual effect, but it will take a lot of time and a lot of practice.",
+  "metadata": {
+    "video_id": "1gjp23WV368",
+    "sentence_id": "1gjp23WV368_1",
+    "video_name": "1gjp23WV368-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.644889+00:00Z"
+  }
+}

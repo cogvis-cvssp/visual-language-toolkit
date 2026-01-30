@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1_qrlhG3yPM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1_qrlhG3yPM.mp4",
+  "glosses": [
+    "bad stomachache"
+  ],
+  "metadata": {
+    "word": "bad stomachache",
+    "entry_word": "bad stomachache",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1_qrlhG3yPM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bad-stomachache"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.505051+00:00Z"
+  }
+}

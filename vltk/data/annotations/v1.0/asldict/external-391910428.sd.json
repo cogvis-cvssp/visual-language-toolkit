@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391910428.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391910428.sd.mp4?s=4be95c7afaf84b2311e30e9ecc7add93cefcd1e6&profile_id=164",
+  "glosses": [
+    "pricy"
+  ],
+  "metadata": {
+    "word": "pricy",
+    "entry_word": "Costly",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391910428.sd.mp4?s=4be95c7afaf84b2311e30e9ecc7add93cefcd1e6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pricy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.911659+00:00Z"
+  }
+}

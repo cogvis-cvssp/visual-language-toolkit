@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1AfxWf9PyQI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1AfxWf9PyQI.mp4",
+  "glosses": [
+    "gynaecologic"
+  ],
+  "metadata": {
+    "word": "gynaecologic",
+    "entry_word": "gynaecologic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1AfxWf9PyQI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gynaecologic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.590182+00:00Z"
+  }
+}

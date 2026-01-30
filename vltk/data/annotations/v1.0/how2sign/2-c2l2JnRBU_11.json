@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2-c2l2JnRBU_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2-c2l2JnRBU-8-rgb_front.mp4",
+  "duration_sec": 99.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.21,
+      "end": 99.62,
+      "label": "These are all kind of specific to the size of your reflector, they just snap in on the Speedtron, on the Photogenics, they actually have a little clip, a little spring loaded clip that holds them in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These are all kind of specific to the size of your reflector, they just snap in on the Speedtron, on the Photogenics, they actually have a little clip, a little spring loaded clip that holds them in.",
+  "metadata": {
+    "video_id": "2-c2l2JnRBU",
+    "sentence_id": "2-c2l2JnRBU_11",
+    "video_name": "2-c2l2JnRBU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.123362+00:00Z"
+  }
+}

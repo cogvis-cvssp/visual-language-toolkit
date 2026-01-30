@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1VQZlvupNgo_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1VQZlvupNgo-5-rgb_front.mp4",
+  "duration_sec": 31.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.77,
+      "end": 31.89,
+      "label": "I'm a organic gardener so compost in my garden is probably the most important key for behaving good soil structure, humus in the soil that is later going to turn in to the food to my plants.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm a organic gardener so compost in my garden is probably the most important key for behaving good soil structure, humus in the soil that is later going to turn in to the food to my plants.",
+  "metadata": {
+    "video_id": "1VQZlvupNgo",
+    "sentence_id": "1VQZlvupNgo_4",
+    "video_name": "1VQZlvupNgo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.237450+00:00Z"
+  }
+}

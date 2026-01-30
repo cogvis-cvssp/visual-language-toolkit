@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-dlNhJmPXHEE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dlNhJmPXHEE.mp4",
+  "glosses": [
+    "cornbread"
+  ],
+  "metadata": {
+    "word": "cornbread",
+    "entry_word": "cornbread",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/dlNhJmPXHEE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cornbread"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.305576+00:00Z"
+  }
+}

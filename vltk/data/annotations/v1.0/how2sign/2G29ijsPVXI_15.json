@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2G29ijsPVXI_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2G29ijsPVXI-5-rgb_front.mp4",
+  "duration_sec": 145.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 139.98,
+      "end": 145.09,
+      "label": "You've got your gastrock right here, and your soleus.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You've got your gastrock right here, and your soleus.",
+  "metadata": {
+    "video_id": "2G29ijsPVXI",
+    "sentence_id": "2G29ijsPVXI_15",
+    "video_name": "2G29ijsPVXI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.309384+00:00Z"
+  }
+}

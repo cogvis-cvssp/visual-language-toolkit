@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-dime",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dime.mp4",
+  "glosses": [
+    "dime"
+  ],
+  "metadata": {
+    "word": "dime",
+    "entry_word": "dime",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/dime.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dime"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.398694+00:00Z"
+  }
+}

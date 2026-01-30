@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-t16zJHrrWeA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/t16zJHrrWeA.mp4",
+  "glosses": [
+    "cover up truth"
+  ],
+  "metadata": {
+    "word": "cover up truth",
+    "entry_word": "cover up truth",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/t16zJHrrWeA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cover-up-truth"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.438512+00:00Z"
+  }
+}

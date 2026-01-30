@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-FmyGR0GA_E_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-FmyGR0GA_E-8-rgb_front.mp4",
+  "duration_sec": 93.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.63,
+      "end": 93.84,
+      "label": "There's a technique called bump boxes where you, if you know what?s in that box and you don't need it, you can actually bump it to the next trail town, and then you don't have to pay extra postage as long as you don't open the box, you just say I want to bump this to the next place and give them the address.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's a technique called bump boxes where you, if you know what?s in that box and you don't need it, you can actually bump it to the next trail town, and then you don't have to pay extra postage as long as you don't open the box, you just say I want to bump this to the next place and give them the address.",
+  "metadata": {
+    "video_id": "-FmyGR0GA_E",
+    "sentence_id": "-FmyGR0GA_E_8",
+    "video_name": "-FmyGR0GA_E-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.293705+00:00Z"
+  }
+}

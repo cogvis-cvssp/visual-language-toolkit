@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0GwSyviALiU_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0GwSyviALiU-11-rgb_front.mp4",
+  "duration_sec": 75.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 63.7,
+      "end": 75.36,
+      "label": "We see ahead of time, \"Hey, I can see how this can be misconstrued,\"\" or, \"\"Oh, I think people will reject that.\"\"\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "We see ahead of time, \"Hey, I can see how this can be misconstrued,\"\" or, \"\"Oh, I think people will reject that.\"\"\"",
+  "metadata": {
+    "video_id": "0GwSyviALiU",
+    "sentence_id": "0GwSyviALiU_5",
+    "video_name": "0GwSyviALiU-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.911173+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-aTpqRpi2TpI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aTpqRpi2TpI.mp4",
+  "glosses": [
+    "integrate"
+  ],
+  "metadata": {
+    "word": "integrate",
+    "entry_word": "incorporate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/aTpqRpi2TpI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/integrate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.903331+00:00Z"
+  }
+}

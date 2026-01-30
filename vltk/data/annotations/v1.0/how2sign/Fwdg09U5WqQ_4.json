@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fwdg09U5WqQ_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fwdg09U5WqQ-1-rgb_front.mp4",
+  "duration_sec": 28.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.74,
+      "end": 28.43,
+      "label": "You shouldn't be afraid that it is just going to be breaking all the time but you do have to be careful with it, okay.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You shouldn't be afraid that it is just going to be breaking all the time but you do have to be careful with it, okay.",
+  "metadata": {
+    "video_id": "Fwdg09U5WqQ",
+    "sentence_id": "Fwdg09U5WqQ_4",
+    "video_name": "Fwdg09U5WqQ-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.324811+00:00Z"
+  }
+}

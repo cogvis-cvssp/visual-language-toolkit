@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "395INfhRQB8_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/395INfhRQB8-8-rgb_front.mp4",
+  "duration_sec": 16.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.65,
+      "end": 16.39,
+      "label": "It's important because of a number of things.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's important because of a number of things.",
+  "metadata": {
+    "video_id": "395INfhRQB8",
+    "sentence_id": "395INfhRQB8_1",
+    "video_name": "395INfhRQB8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.554491+00:00Z"
+  }
+}

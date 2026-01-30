@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-A-dRiZEd7qA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/A-dRiZEd7qA.mp4",
+  "glosses": [
+    "set off"
+  ],
+  "metadata": {
+    "word": "set off",
+    "entry_word": "detonate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/A-dRiZEd7qA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/set-off"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.604368+00:00Z"
+  }
+}

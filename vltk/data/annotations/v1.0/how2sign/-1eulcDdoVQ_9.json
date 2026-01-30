@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1eulcDdoVQ_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1eulcDdoVQ-5-rgb_front.mp4",
+  "duration_sec": 145.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 135.89,
+      "end": 145.83,
+      "label": "But at least two to three kinds, and bank on two minimum per person for your party.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But at least two to three kinds, and bank on two minimum per person for your party.",
+  "metadata": {
+    "video_id": "-1eulcDdoVQ",
+    "sentence_id": "-1eulcDdoVQ_9",
+    "video_name": "-1eulcDdoVQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.068040+00:00Z"
+  }
+}

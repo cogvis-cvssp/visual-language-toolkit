@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "157GUBMm-Yc_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/157GUBMm-Yc-8-rgb_front.mp4",
+  "duration_sec": 32.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.37,
+      "end": 32.31,
+      "label": "A lot of Technicians in the industry, I've been in the industry for ten years, we all believe, never met one that would disagree with me, that oil additives are not necessary, especially for air cooled V Twin motorcycles.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A lot of Technicians in the industry, I've been in the industry for ten years, we all believe, never met one that would disagree with me, that oil additives are not necessary, especially for air cooled V Twin motorcycles.",
+  "metadata": {
+    "video_id": "157GUBMm-Yc",
+    "sentence_id": "157GUBMm-Yc_2",
+    "video_name": "157GUBMm-Yc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.497979+00:00Z"
+  }
+}

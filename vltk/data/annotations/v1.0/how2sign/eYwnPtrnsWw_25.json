@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eYwnPtrnsWw_25",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eYwnPtrnsWw-8-rgb_front.mp4",
+  "duration_sec": 240.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 238.03,
+      "end": 240.85,
+      "label": "So that's what I have to tell you about drawing hair.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that's what I have to tell you about drawing hair.",
+  "metadata": {
+    "video_id": "eYwnPtrnsWw",
+    "sentence_id": "eYwnPtrnsWw_25",
+    "video_name": "eYwnPtrnsWw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.476876+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5Oq-F-EC_pU_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5Oq-F-EC_pU-8-rgb_front.mp4",
+  "duration_sec": 97.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.51,
+      "end": 97.37,
+      "label": "I keep them in my studio, I try not to forget them when I go on location and that is how I use an umbrella.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I keep them in my studio, I try not to forget them when I go on location and that is how I use an umbrella.",
+  "metadata": {
+    "video_id": "5Oq-F-EC_pU",
+    "sentence_id": "5Oq-F-EC_pU_11",
+    "video_name": "5Oq-F-EC_pU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.068210+00:00Z"
+  }
+}

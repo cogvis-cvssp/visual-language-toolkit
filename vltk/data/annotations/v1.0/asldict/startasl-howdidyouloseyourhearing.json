@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-howdidyouloseyourhearing",
+  "dataset": "asldict",
+  "video_relative_path": "videos/howdidyouloseyourhearing.mp4",
+  "glosses": [
+    "how did you lose your hearing"
+  ],
+  "metadata": {
+    "word": "how did you lose your hearing",
+    "entry_word": "how did you lose your hearing",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/howdidyouloseyourhearing.mp4",
+    "word_page_link": "https://www.signasl.org/sign/how-did-you-lose-your-hearing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.284697+00:00Z"
+  }
+}

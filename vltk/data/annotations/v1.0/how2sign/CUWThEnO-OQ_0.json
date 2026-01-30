@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CUWThEnO-OQ_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CUWThEnO-OQ-5-rgb_front.mp4",
+  "duration_sec": 22.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.8,
+      "end": 22.73,
+      "label": "And with this variation we have a girly version of a sports bra, which is not technically, I wouldn't call this a sports bra, because I don't think that you would really want to go running with lace and it's more of a for looks camisole type thing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And with this variation we have a girly version of a sports bra, which is not technically, I wouldn't call this a sports bra, because I don't think that you would really want to go running with lace and it's more of a for looks camisole type thing.",
+  "metadata": {
+    "video_id": "CUWThEnO-OQ",
+    "sentence_id": "CUWThEnO-OQ_0",
+    "video_name": "CUWThEnO-OQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.510696+00:00Z"
+  }
+}

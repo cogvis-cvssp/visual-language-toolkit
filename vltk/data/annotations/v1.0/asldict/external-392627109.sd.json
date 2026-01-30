@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392627109.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392627109.sd.mp4?s=8c86521e16ad6280cd58eb3e8dbabaf3bb7e080e&profile_id=164",
+  "glosses": [
+    "wig"
+  ],
+  "metadata": {
+    "word": "wig",
+    "entry_word": "Wig",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392627109.sd.mp4?s=8c86521e16ad6280cd58eb3e8dbabaf3bb7e080e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wig"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.156118+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "58xX_6AShZQ_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/58xX_6AShZQ-5-rgb_front.mp4",
+  "duration_sec": 151.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 141.93,
+      "end": 151.07,
+      "label": "You could have her say four, and an easy way is have her count the pips on the dice and that could be a fun way to do some learning at home.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You could have her say four, and an easy way is have her count the pips on the dice and that could be a fun way to do some learning at home.",
+  "metadata": {
+    "video_id": "58xX_6AShZQ",
+    "sentence_id": "58xX_6AShZQ_17",
+    "video_name": "58xX_6AShZQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.035639+00:00Z"
+  }
+}

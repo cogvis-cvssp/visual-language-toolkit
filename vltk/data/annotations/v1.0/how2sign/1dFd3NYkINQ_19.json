@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1dFd3NYkINQ_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1dFd3NYkINQ-8-rgb_front.mp4",
+  "duration_sec": 145.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 134.33,
+      "end": 145.78,
+      "label": "The shoulder plate I have the prop pet stuffed inside because if I just had it in the kiln like this when it gets hot it would tend to want to close down and break at the shoulders.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The shoulder plate I have the prop pet stuffed inside because if I just had it in the kiln like this when it gets hot it would tend to want to close down and break at the shoulders.",
+  "metadata": {
+    "video_id": "1dFd3NYkINQ",
+    "sentence_id": "1dFd3NYkINQ_19",
+    "video_name": "1dFd3NYkINQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.530325+00:00Z"
+  }
+}

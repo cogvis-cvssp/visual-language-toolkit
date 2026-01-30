@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-cold-front",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cold-front.mp4",
+  "glosses": [
+    "polar front"
+  ],
+  "metadata": {
+    "word": "polar front",
+    "entry_word": "cold front",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/cold-front.mp4",
+    "word_page_link": "https://www.signasl.org/sign/polar-front"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.627239+00:00Z"
+  }
+}

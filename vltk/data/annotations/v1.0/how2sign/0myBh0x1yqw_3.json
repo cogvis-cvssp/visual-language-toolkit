@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0myBh0x1yqw_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0myBh0x1yqw-5-rgb_front.mp4",
+  "duration_sec": 62.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 49.24,
+      "end": 62.3,
+      "label": "The colors were so expensive that they quit making colored paint the victorians loved greens, dark reds, mustard yellow, grays, anything that had a nature color to it they loved.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The colors were so expensive that they quit making colored paint the victorians loved greens, dark reds, mustard yellow, grays, anything that had a nature color to it they loved.",
+  "metadata": {
+    "video_id": "0myBh0x1yqw",
+    "sentence_id": "0myBh0x1yqw_3",
+    "video_name": "0myBh0x1yqw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.996406+00:00Z"
+  }
+}

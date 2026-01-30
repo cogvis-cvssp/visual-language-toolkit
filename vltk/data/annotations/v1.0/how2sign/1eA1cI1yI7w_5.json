@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1eA1cI1yI7w_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1eA1cI1yI7w-8-rgb_front.mp4",
+  "duration_sec": 36.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.4,
+      "end": 36.45,
+      "label": "DOT-3 is the most common and it is recommended by Ford for the ninety-one Explorer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "DOT-3 is the most common and it is recommended by Ford for the ninety-one Explorer.",
+  "metadata": {
+    "video_id": "1eA1cI1yI7w",
+    "sentence_id": "1eA1cI1yI7w_5",
+    "video_name": "1eA1cI1yI7w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.552183+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "17wK8JXEJvo_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/17wK8JXEJvo-8-rgb_front.mp4",
+  "duration_sec": 86.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.1,
+      "end": 86.22,
+      "label": "Then you're going to put a pin on each side again just put your two fingers, then you can trim some of the excess.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then you're going to put a pin on each side again just put your two fingers, then you can trim some of the excess.",
+  "metadata": {
+    "video_id": "17wK8JXEJvo",
+    "sentence_id": "17wK8JXEJvo_8",
+    "video_name": "17wK8JXEJvo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.590329+00:00Z"
+  }
+}

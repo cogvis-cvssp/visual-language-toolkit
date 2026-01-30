@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BQoH1leUUlk_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BQoH1leUUlk-5-rgb_front.mp4",
+  "duration_sec": 84.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.94,
+      "end": 84.21,
+      "label": "This will give us an accurate measurement of the top lip of the mug so that we can make our second mug.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This will give us an accurate measurement of the top lip of the mug so that we can make our second mug.",
+  "metadata": {
+    "video_id": "BQoH1leUUlk",
+    "sentence_id": "BQoH1leUUlk_19",
+    "video_name": "BQoH1leUUlk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.275263+00:00Z"
+  }
+}

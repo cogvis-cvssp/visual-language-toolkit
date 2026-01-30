@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0pMxYTo5cKU_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0pMxYTo5cKU-5-rgb_front.mp4",
+  "duration_sec": 72.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 63.38,
+      "end": 72.5,
+      "label": "I'm just putting some chicken on top of chicken just to make it a little easier cutting three pieces at a time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm just putting some chicken on top of chicken just to make it a little easier cutting three pieces at a time.",
+  "metadata": {
+    "video_id": "0pMxYTo5cKU",
+    "sentence_id": "0pMxYTo5cKU_7",
+    "video_name": "0pMxYTo5cKU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.013784+00:00Z"
+  }
+}

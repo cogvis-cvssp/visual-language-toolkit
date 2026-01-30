@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1PwvyT44-uE_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1PwvyT44-uE-8-rgb_front.mp4",
+  "duration_sec": 145.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 137.41,
+      "end": 145.75,
+      "label": "When you're using a product like this, you have bass isolation, because of the weight, and you have treble isolation, because of the glass.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When you're using a product like this, you have bass isolation, because of the weight, and you have treble isolation, because of the glass.",
+  "metadata": {
+    "video_id": "1PwvyT44-uE",
+    "sentence_id": "1PwvyT44-uE_17",
+    "video_name": "1PwvyT44-uE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.021669+00:00Z"
+  }
+}

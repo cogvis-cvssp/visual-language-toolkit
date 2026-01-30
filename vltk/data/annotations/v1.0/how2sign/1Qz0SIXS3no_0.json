@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1Qz0SIXS3no_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1Qz0SIXS3no-5-rgb_front.mp4",
+  "duration_sec": 11.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.69,
+      "end": 11.22,
+      "label": "HI, I am Lisa Goldsworthy with ACE Carpet and Upholstery Care in Denver, Colorado.",
+      "tier": "translation"
+    }
+  ],
+  "text": "HI, I am Lisa Goldsworthy with ACE Carpet and Upholstery Care in Denver, Colorado.",
+  "metadata": {
+    "video_id": "1Qz0SIXS3no",
+    "sentence_id": "1Qz0SIXS3no_0",
+    "video_name": "1Qz0SIXS3no-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.065467+00:00Z"
+  }
+}

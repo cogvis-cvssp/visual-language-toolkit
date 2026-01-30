@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ecerzCFJ7xg_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ecerzCFJ7xg-8-rgb_front.mp4",
+  "duration_sec": 25.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.79,
+      "end": 25.56,
+      "label": "It takes a lot of practice and years of instruction abd just sticking with it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It takes a lot of practice and years of instruction abd just sticking with it.",
+  "metadata": {
+    "video_id": "ecerzCFJ7xg",
+    "sentence_id": "ecerzCFJ7xg_5",
+    "video_name": "ecerzCFJ7xg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.489151+00:00Z"
+  }
+}

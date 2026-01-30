@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391193663.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391193663.sd.mp4?s=de675c96b5f7d21cb318d64a9bc2b9b56188bcc0&profile_id=164",
+  "glosses": [
+    "mitt"
+  ],
+  "metadata": {
+    "word": "mitt",
+    "entry_word": "Baseball Mitt",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391193663.sd.mp4?s=de675c96b5f7d21cb318d64a9bc2b9b56188bcc0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/mitt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.618110+00:00Z"
+  }
+}

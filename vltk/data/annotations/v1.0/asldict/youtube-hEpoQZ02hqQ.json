@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hEpoQZ02hqQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hEpoQZ02hqQ.mp4",
+  "glosses": [
+    "ground"
+  ],
+  "metadata": {
+    "word": "ground",
+    "entry_word": "base",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hEpoQZ02hqQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ground"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.499449+00:00Z"
+  }
+}

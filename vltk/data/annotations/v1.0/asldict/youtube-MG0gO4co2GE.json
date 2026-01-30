@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MG0gO4co2GE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MG0gO4co2GE.mp4",
+  "glosses": [
+    "man eater"
+  ],
+  "metadata": {
+    "word": "man eater",
+    "entry_word": "cannibal",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MG0gO4co2GE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/man-eater"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.171248+00:00Z"
+  }
+}

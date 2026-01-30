@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dR5U_NeNx18_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dR5U_NeNx18-5-rgb_front.mp4",
+  "duration_sec": 67.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.72,
+      "end": 67.33,
+      "label": "And mainly besides just the warming and the holding of the joints, it can help make them feel loved and wanted.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And mainly besides just the warming and the holding of the joints, it can help make them feel loved and wanted.",
+  "metadata": {
+    "video_id": "dR5U_NeNx18",
+    "sentence_id": "dR5U_NeNx18_4",
+    "video_name": "dR5U_NeNx18-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.210476+00:00Z"
+  }
+}

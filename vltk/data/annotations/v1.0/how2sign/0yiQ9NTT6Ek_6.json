@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0yiQ9NTT6Ek_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0yiQ9NTT6Ek-5-rgb_front.mp4",
+  "duration_sec": 60.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.73,
+      "end": 60.31,
+      "label": "So, with the refractometer what you would do; you would take the refractometer and you would take the pipette that is also part of the refractometer kit and let's say you're out in a vineyard and you want to test the sugar content of a grape.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, with the refractometer what you would do; you would take the refractometer and you would take the pipette that is also part of the refractometer kit and let's say you're out in a vineyard and you want to test the sugar content of a grape.",
+  "metadata": {
+    "video_id": "0yiQ9NTT6Ek",
+    "sentence_id": "0yiQ9NTT6Ek_6",
+    "video_name": "0yiQ9NTT6Ek-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.241447+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391205197.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391205197.sd.mp4?s=897a73c9561c6c1c9b42f455077667f6e77513a3&profile_id=164",
+  "glosses": [
+    "wink"
+  ],
+  "metadata": {
+    "word": "wink",
+    "entry_word": "Blink",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391205197.sd.mp4?s=897a73c9561c6c1c9b42f455077667f6e77513a3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wink"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.187986+00:00Z"
+  }
+}

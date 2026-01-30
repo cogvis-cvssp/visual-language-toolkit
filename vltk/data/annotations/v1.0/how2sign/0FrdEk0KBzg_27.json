@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0FrdEk0KBzg_27",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0FrdEk0KBzg-1-rgb_front.mp4",
+  "duration_sec": 190.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 176.57,
+      "end": 190.67,
+      "label": "Once the offer is agreed upon, people agree on the price and the various terms and contingencies, then we go through the due diligence process, and if that goes well, you can close the deal.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once the offer is agreed upon, people agree on the price and the various terms and contingencies, then we go through the due diligence process, and if that goes well, you can close the deal.",
+  "metadata": {
+    "video_id": "0FrdEk0KBzg",
+    "sentence_id": "0FrdEk0KBzg_27",
+    "video_name": "0FrdEk0KBzg-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.887890+00:00Z"
+  }
+}

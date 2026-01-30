@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-m_nEgm4uX6U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/m_nEgm4uX6U.mp4",
+  "glosses": [
+    "time"
+  ],
+  "metadata": {
+    "word": "time",
+    "entry_word": "time",
+    "entry_source": "Valencia ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/m_nEgm4uX6U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/time"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.620336+00:00Z"
+  }
+}

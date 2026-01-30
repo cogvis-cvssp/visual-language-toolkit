@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f8ShD9YwEfo_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f8ShD9YwEfo-2-rgb_front.mp4",
+  "duration_sec": 135.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 130.54,
+      "end": 135.03,
+      "label": "And then just to make sure every thing's o.k., and then shut it down the way it's supposed to be shut down from there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then just to make sure every thing's o.k., and then shut it down the way it's supposed to be shut down from there.",
+  "metadata": {
+    "video_id": "f8ShD9YwEfo",
+    "sentence_id": "f8ShD9YwEfo_23",
+    "video_name": "f8ShD9YwEfo-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.561884+00:00Z"
+  }
+}

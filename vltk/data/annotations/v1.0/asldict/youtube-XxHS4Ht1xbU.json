@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XxHS4Ht1xbU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XxHS4Ht1xbU.mp4",
+  "glosses": [
+    "modular"
+  ],
+  "metadata": {
+    "word": "modular",
+    "entry_word": "modular",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XxHS4Ht1xbU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/modular"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.655344+00:00Z"
+  }
+}

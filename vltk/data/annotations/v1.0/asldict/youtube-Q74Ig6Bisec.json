@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Q74Ig6Bisec",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Q74Ig6Bisec.mp4",
+  "glosses": [
+    "scriptwriter"
+  ],
+  "metadata": {
+    "word": "scriptwriter",
+    "entry_word": "scriptwriter",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Q74Ig6Bisec.mp4",
+    "word_page_link": "https://www.signasl.org/sign/scriptwriter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.413766+00:00Z"
+  }
+}

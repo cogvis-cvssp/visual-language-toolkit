@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-AVtT8Kl-fs_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-AVtT8Kl-fs-8-rgb_front.mp4",
+  "duration_sec": 38.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.14,
+      "end": 38.23,
+      "label": "For the sake of what we're doing today I'm going to go ahead and say that's about as much as I want riding on the edges there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For the sake of what we're doing today I'm going to go ahead and say that's about as much as I want riding on the edges there.",
+  "metadata": {
+    "video_id": "-AVtT8Kl-fs",
+    "sentence_id": "-AVtT8Kl-fs_9",
+    "video_name": "-AVtT8Kl-fs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.186697+00:00Z"
+  }
+}

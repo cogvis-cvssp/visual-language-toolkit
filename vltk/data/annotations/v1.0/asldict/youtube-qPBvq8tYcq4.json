@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qPBvq8tYcq4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qPBvq8tYcq4.mp4",
+  "glosses": [
+    "tatterdemalion"
+  ],
+  "metadata": {
+    "word": "tatterdemalion",
+    "entry_word": "ragamuffin",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qPBvq8tYcq4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tatterdemalion"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.277812+00:00Z"
+  }
+}

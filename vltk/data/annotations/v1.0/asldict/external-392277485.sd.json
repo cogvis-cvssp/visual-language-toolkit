@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392277485.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392277485.sd.mp4?s=06de7949366834deef4d7a69c5c8f68b3ddc54b6&profile_id=164",
+  "glosses": [
+    "Pelican State"
+  ],
+  "metadata": {
+    "word": "Pelican State",
+    "entry_word": "Louisiana",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392277485.sd.mp4?s=06de7949366834deef4d7a69c5c8f68b3ddc54b6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pelican-state"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.171975+00:00Z"
+  }
+}

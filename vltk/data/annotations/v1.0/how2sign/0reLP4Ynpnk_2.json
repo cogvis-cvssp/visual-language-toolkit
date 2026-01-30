@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0reLP4Ynpnk_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0reLP4Ynpnk-5-rgb_front.mp4",
+  "duration_sec": 13.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.19,
+      "end": 13.52,
+      "label": "And it's one that you might wish to consider using in your yard or garden.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And it's one that you might wish to consider using in your yard or garden.",
+  "metadata": {
+    "video_id": "0reLP4Ynpnk",
+    "sentence_id": "0reLP4Ynpnk_2",
+    "video_name": "0reLP4Ynpnk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.053806+00:00Z"
+  }
+}

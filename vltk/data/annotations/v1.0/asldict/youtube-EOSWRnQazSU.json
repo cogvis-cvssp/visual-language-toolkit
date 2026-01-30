@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EOSWRnQazSU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EOSWRnQazSU.mp4",
+  "glosses": [
+    "wifely"
+  ],
+  "metadata": {
+    "word": "wifely",
+    "entry_word": "wifelike",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EOSWRnQazSU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wifely"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.153277+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392638101.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392638101.sd.mp4?s=3f23932d611de7d05509cf071034103b4ff443ef&profile_id=164",
+  "glosses": [
+    "zap"
+  ],
+  "metadata": {
+    "word": "zap",
+    "entry_word": "Zap",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392638101.sd.mp4?s=3f23932d611de7d05509cf071034103b4ff443ef&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/zap"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.430256+00:00Z"
+  }
+}

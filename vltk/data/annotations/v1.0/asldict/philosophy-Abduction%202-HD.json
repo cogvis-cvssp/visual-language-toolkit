@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "philosophy-Abduction%202-HD",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Abduction%202-HD.mp4",
+  "glosses": [
+    "abduction"
+  ],
+  "metadata": {
+    "word": "abduction",
+    "entry_word": "Abduction",
+    "entry_source": "ASL Philosophy Resource",
+    "video_link": "https://media.signbsl.com/videos/asl/philosophy/mp4/Abduction%202-HD.mp4",
+    "word_page_link": "https://www.signasl.org/sign/abduction"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.029205+00:00Z"
+  }
+}

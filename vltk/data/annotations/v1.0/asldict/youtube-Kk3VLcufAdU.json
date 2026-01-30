@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Kk3VLcufAdU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Kk3VLcufAdU.mp4",
+  "glosses": [
+    "slow up"
+  ],
+  "metadata": {
+    "word": "slow up",
+    "entry_word": "slacken",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Kk3VLcufAdU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/slow-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.022271+00:00Z"
+  }
+}

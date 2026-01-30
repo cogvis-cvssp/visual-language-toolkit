@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-conceive",
+  "dataset": "asldict",
+  "video_relative_path": "videos/conceive.mp4",
+  "glosses": [
+    "conceive virgin mary only"
+  ],
+  "metadata": {
+    "word": "conceive virgin mary only",
+    "entry_word": "conceive (Virgin Mary only)",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/conceive.mp4",
+    "word_page_link": "https://www.signasl.org/sign/conceive-virgin-mary-only"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.049031+00:00Z"
+  }
+}

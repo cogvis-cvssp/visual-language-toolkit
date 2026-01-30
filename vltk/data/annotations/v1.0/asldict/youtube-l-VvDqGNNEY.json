@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-l-VvDqGNNEY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/l-VvDqGNNEY.mp4",
+  "glosses": [
+    "violative"
+  ],
+  "metadata": {
+    "word": "violative",
+    "entry_word": "offensive",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/l-VvDqGNNEY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/violative"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.782897+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--a0z3cRJA4M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-a0z3cRJA4M.mp4",
+  "glosses": [
+    "ingratiate"
+  ],
+  "metadata": {
+    "word": "ingratiate",
+    "entry_word": "ingratiate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-a0z3cRJA4M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ingratiate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.798870+00:00Z"
+  }
+}

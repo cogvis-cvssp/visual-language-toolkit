@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-Z6PGLeVYp8w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Z6PGLeVYp8w.mp4",
+  "glosses": [
+    "retroactive"
+  ],
+  "metadata": {
+    "word": "retroactive",
+    "entry_word": "Retroactive",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/Z6PGLeVYp8w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/retroactive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.930249+00:00Z"
+  }
+}

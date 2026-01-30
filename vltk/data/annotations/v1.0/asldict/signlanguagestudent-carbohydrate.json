@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-carbohydrate",
+  "dataset": "asldict",
+  "video_relative_path": "videos/carbohydrate.mp4",
+  "glosses": [
+    "sugar"
+  ],
+  "metadata": {
+    "word": "sugar",
+    "entry_word": "carbohydrate",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/carbohydrate.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sugar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.949655+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ck8Pd1xb2hM_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ck8Pd1xb2hM-5-rgb_front.mp4",
+  "duration_sec": 77.19,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.39,
+      "end": 77.19,
+      "label": "It should take it off in a wipe or 2.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It should take it off in a wipe or 2.",
+  "metadata": {
+    "video_id": "ck8Pd1xb2hM",
+    "sentence_id": "ck8Pd1xb2hM_9",
+    "video_name": "ck8Pd1xb2hM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.103068+00:00Z"
+  }
+}

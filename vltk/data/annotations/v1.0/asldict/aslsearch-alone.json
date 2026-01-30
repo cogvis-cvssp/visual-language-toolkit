@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-alone",
+  "dataset": "asldict",
+  "video_relative_path": "videos/alone.mp4",
+  "glosses": [
+    "solely"
+  ],
+  "metadata": {
+    "word": "solely",
+    "entry_word": "alone",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/alone.mp4",
+    "word_page_link": "https://www.signasl.org/sign/solely"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.183768+00:00Z"
+  }
+}

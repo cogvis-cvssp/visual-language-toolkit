@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZE_FkU5xgb4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZE_FkU5xgb4.mp4",
+  "glosses": [
+    "exaltation"
+  ],
+  "metadata": {
+    "word": "exaltation",
+    "entry_word": "deification",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZE_FkU5xgb4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/exaltation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.577476+00:00Z"
+  }
+}

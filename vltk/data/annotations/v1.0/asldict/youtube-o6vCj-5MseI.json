@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-o6vCj-5MseI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/o6vCj-5MseI.mp4",
+  "glosses": [
+    "how are you"
+  ],
+  "metadata": {
+    "word": "how are you",
+    "entry_word": "how are you",
+    "entry_source": "Linguistics Girl",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/o6vCj-5MseI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/how-are-you"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.281778+00:00Z"
+  }
+}

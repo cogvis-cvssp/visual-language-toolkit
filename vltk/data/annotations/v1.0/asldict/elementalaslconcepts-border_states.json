@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-border_states",
+  "dataset": "asldict",
+  "video_relative_path": "videos/border_states.mp4",
+  "glosses": [
+    "border states"
+  ],
+  "metadata": {
+    "word": "border states",
+    "entry_word": "border states",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/border_states.mp4",
+    "word_page_link": "https://www.signasl.org/sign/border-states"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.364286+00:00Z"
+  }
+}

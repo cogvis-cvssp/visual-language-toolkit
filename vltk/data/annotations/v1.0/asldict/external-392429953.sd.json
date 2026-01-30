@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392429953.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392429953.sd.mp4?s=946d0a78301a541e6ef489dbe338dcfa03ac40a9&profile_id=164",
+  "glosses": [
+    "refrain"
+  ],
+  "metadata": {
+    "word": "refrain",
+    "entry_word": "Refrain",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392429953.sd.mp4?s=946d0a78301a541e6ef489dbe338dcfa03ac40a9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/refrain"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.620469+00:00Z"
+  }
+}

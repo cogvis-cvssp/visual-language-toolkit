@@ -2,7 +2,7 @@
 NLF (Neural Lifting Field) SMPLX pose extraction wrapper.
 
 NLF provides full-body SMPLX parameters including body, hands, and face.
-This wrapper integrates with the signmunculusisambard pipeline.
+The NLF processor is bundled with VLTK in the nlf_deps subpackage.
 
 Usage:
     from vltk.extraction.nlf import NLFExtractor, NLFConfig
@@ -28,6 +28,7 @@ if TYPE_CHECKING:
 import numpy as np
 
 from vltk.data.core import PoseSequence
+from vltk.exceptions import ConfigurationError
 from vltk.extraction.base import (
     ExtractionConfig,
     ExtractionResult,
@@ -62,6 +63,19 @@ class NLFConfig(ExtractionConfig):
         """Resolve bundled weights for any unset paths."""
         from vltk.extraction.weights import get_weight_path
 
+        # Resolve model path
+        if self.model_path is None:
+            bundled = get_weight_path("nlf_model")
+            if bundled:
+                self.model_path = str(bundled)
+
+        # Resolve SMPLX path
+        if self.smplx_path is None:
+            bundled = get_weight_path("nlf_smplx")
+            if bundled:
+                self.smplx_path = str(bundled)
+
+        # Resolve detector path
         if self.detector_path is None:
             bundled = get_weight_path("nlf_detector")
             if bundled:
@@ -100,47 +114,33 @@ class NLFExtractor(PoseExtractor):
         detector_path = kwargs.get("detector_path", self.config.detector_path)
 
         if model_path is None:
-            raise ValueError(
-                "NLF model_path required. " "Set via NLFConfig or load_model(model_path=...)"
+            raise ConfigurationError(
+                "NLF model_path required. Set via NLFConfig or load_model(model_path=...)"
             )
 
-        # Try to import from signmunculusisambard
+        # Import from bundled nlf_deps (no external dependencies)
         try:
-            import sys
-
-            from vltk.config import get_nlf_root
-
-            # Check environment variable first, then fallback to common locations
-            nlf_root = get_nlf_root()
-            nlf_paths = []
-            if nlf_root:
-                nlf_paths.append(nlf_root / "NLF_SIF")
-                nlf_paths.append(nlf_root)
-            # Fallback to common locations
-            nlf_paths.extend([
-                Path.home() / "Projects" / "signmunculusisambard" / "NLF_SIF",
-                Path.home() / "Projects" / "NLF_SIF",
-            ])
-
-            for nlf_path in nlf_paths:
-                if nlf_path.exists():
-                    sys.path.insert(0, str(nlf_path))
-                    break
-
-            from nlf_processor import NLFConfig as NLFProcessorConfig
-            from nlf_processor import NLFProcessorOptimized
-        except ImportError:
+            from vltk.extraction.nlf_deps import (
+                NLFProcessorConfig,
+                NLFProcessorOptimized,
+            )
+        except ImportError as e:
             raise ImportError(
-                "NLF processor not found. Set VLTK_NLF_ROOT environment variable "
-                "to the signmunculusisambard installation directory, or install "
-                "NLF to ~/Projects/signmunculusisambard"
+                f"NLF processor not found. This is an internal error. "
+                f"Please reinstall VLTK: pip install -e '.[all]'. Error: {e}"
             )
 
-        # Create processor config
+        # Create processor config (use bundled field names)
         nlf_config = NLFProcessorConfig(
-            model_path=model_path,
-            smplx_path=smplx_path,
-            detector_path=detector_path,
+            nlf_model_path=model_path,
+            smplx_model_path=smplx_path if smplx_path else "models/SMPLX_NEUTRAL.npz",
+            yolo_model_path=detector_path if detector_path else "pretrained_models/yolov8x.pt",
+            detection_confidence=self.config.detection_confidence,
+            img_batch_size=self.config.img_batch_size,
+            det_batch_size=self.config.det_batch_size,
+            use_amp=self.config.use_amp,
+            fov=self.config.fov,
+            num_betas=self.config.num_betas,
         )
 
         # Initialize processor
@@ -210,16 +210,29 @@ class NLFExtractor(PoseExtractor):
 
             decord.bridge.set_bridge("torch")
 
+            device_id = 0
+            if ":" in self.config.device:
+                try:
+                    device_id = int(self.config.device.split(":")[-1])
+                except ValueError:
+                    device_id = 0
+
             vr = decord.VideoReader(
                 str(video_path),
-                ctx=decord.gpu(int(self.config.device.split(":")[-1])),
+                ctx=decord.gpu(device_id),
             )
             frames = vr.get_batch(range(len(vr)))
             return frames
 
-        except Exception:
+        except Exception as e:
             # Fallback to CPU decoding
+            # Note: decord raises DECORDError which isn't a standard exception type
+            import logging
+
             import torch
+
+            logger = logging.getLogger(__name__)
+            logger.warning(f"GPU video decode failed, using CPU fallback: {e}")
 
             from vltk.extraction.base import read_video_frames
 
@@ -384,17 +397,35 @@ class NLFExtractor(PoseExtractor):
     def close(self) -> None:
         """Release resources and GPU memory."""
         if hasattr(self, "_processor") and self._processor is not None:
-            del self._processor
-            self._processor = None
-        self._initialized = False
-        # Clear CUDA cache if torch is available
-        try:
-            import torch
+            # Move model to CPU before deletion to free GPU memory
+            try:
+                import gc
 
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-        except ImportError:
-            pass
+                import torch
+
+                # Try to move model components to CPU first
+                if hasattr(self._processor, "model") and self._processor.model is not None:
+                    self._processor.model.cpu()
+                if hasattr(self._processor, "detector") and self._processor.detector is not None:
+                    self._processor.detector.cpu()
+
+                del self._processor
+                self._processor = None
+
+                # Force garbage collection
+                gc.collect()
+
+                # Synchronize and clear CUDA cache
+                if torch.cuda.is_available():
+                    torch.cuda.synchronize()
+                    torch.cuda.empty_cache()
+            except ImportError:
+                del self._processor
+                self._processor = None
+            except Exception:
+                # If cleanup fails, still try to delete processor
+                self._processor = None
+        self._initialized = False
 
     def __enter__(self):
         """Context manager entry."""

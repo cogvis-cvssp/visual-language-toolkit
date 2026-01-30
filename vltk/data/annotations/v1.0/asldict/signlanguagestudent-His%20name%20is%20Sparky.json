@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-His%20name%20is%20Sparky",
+  "dataset": "asldict",
+  "video_relative_path": "videos/His%20name%20is%20Sparky.mp4",
+  "glosses": [
+    "his name is sparky"
+  ],
+  "metadata": {
+    "word": "his name is sparky",
+    "entry_word": "His name is Sparky",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/His%20name%20is%20Sparky.mp4",
+    "word_page_link": "https://www.signasl.org/sign/his-name-is-sparky"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.051961+00:00Z"
+  }
+}

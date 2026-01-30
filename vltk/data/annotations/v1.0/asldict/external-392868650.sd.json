@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392868650.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392868650.sd.mp4?s=8b7377a3f36d18a46aa0171171c6c79b7fee6629&profile_id=164",
+  "glosses": [
+    "progress"
+  ],
+  "metadata": {
+    "word": "progress",
+    "entry_word": "progress",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392868650.sd.mp4?s=8b7377a3f36d18a46aa0171171c6c79b7fee6629&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/progress"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.019818+00:00Z"
+  }
+}

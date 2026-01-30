@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392123420.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392123420.sd.mp4?s=42ca7cc410cd4948031091e68a28acb7cd13a17c&profile_id=164",
+  "glosses": [
+    "mill"
+  ],
+  "metadata": {
+    "word": "mill",
+    "entry_word": "Factory",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392123420.sd.mp4?s=42ca7cc410cd4948031091e68a28acb7cd13a17c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/mill"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.513161+00:00Z"
+  }
+}

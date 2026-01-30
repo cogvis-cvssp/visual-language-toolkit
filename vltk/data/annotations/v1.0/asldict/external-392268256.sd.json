@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392268256.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392268256.sd.mp4?s=441ed286a2a7c1cc843a600cf95826c55b561da9&profile_id=164",
+  "glosses": [
+    "long distance"
+  ],
+  "metadata": {
+    "word": "long distance",
+    "entry_word": "Long Distance",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392268256.sd.mp4?s=441ed286a2a7c1cc843a600cf95826c55b561da9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/long-distance"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.895574+00:00Z"
+  }
+}

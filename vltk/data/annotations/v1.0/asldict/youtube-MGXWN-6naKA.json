@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MGXWN-6naKA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MGXWN-6naKA.mp4",
+  "glosses": [
+    "take heart"
+  ],
+  "metadata": {
+    "word": "take heart",
+    "entry_word": "buck up",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MGXWN-6naKA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/take-heart"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.203605+00:00Z"
+  }
+}

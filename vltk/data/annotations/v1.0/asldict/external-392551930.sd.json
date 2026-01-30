@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392551930.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392551930.sd.mp4?s=29e0b6a202b1cc7de8c5aa8a286fb671e85c3a5d&profile_id=164",
+  "glosses": [
+    "trip drug"
+  ],
+  "metadata": {
+    "word": "trip drug",
+    "entry_word": "Trip (Drug)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392551930.sd.mp4?s=29e0b6a202b1cc7de8c5aa8a286fb671e85c3a5d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/trip-drug"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.972550+00:00Z"
+  }
+}

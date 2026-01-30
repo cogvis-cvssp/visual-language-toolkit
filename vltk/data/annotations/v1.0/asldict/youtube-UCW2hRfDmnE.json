@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-UCW2hRfDmnE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/UCW2hRfDmnE.mp4",
+  "glosses": [
+    "unscheduled"
+  ],
+  "metadata": {
+    "word": "unscheduled",
+    "entry_word": "unscheduled",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/UCW2hRfDmnE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unscheduled"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.503857+00:00Z"
+  }
+}

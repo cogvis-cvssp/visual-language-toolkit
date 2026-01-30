@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3zd-g_u97RM_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3zd-g_u97RM-8-rgb_front.mp4",
+  "duration_sec": 72.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 52.53,
+      "end": 72.94,
+      "label": "Once you got the fruit in there you would gather this up like this, with the fruit in it, and you would start twisting this, and the fruit would start juicing out juicing out all the great juices through the colander and into the pot down here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once you got the fruit in there you would gather this up like this, with the fruit in it, and you would start twisting this, and the fruit would start juicing out juicing out all the great juices through the colander and into the pot down here.",
+  "metadata": {
+    "video_id": "3zd-g_u97RM",
+    "sentence_id": "3zd-g_u97RM_3",
+    "video_name": "3zd-g_u97RM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.819917+00:00Z"
+  }
+}

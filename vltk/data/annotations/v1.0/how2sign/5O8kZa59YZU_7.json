@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5O8kZa59YZU_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5O8kZa59YZU-8-rgb_front.mp4",
+  "duration_sec": 44.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.69,
+      "end": 44.83,
+      "label": "Good habits must start young, and they also start with you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Good habits must start young, and they also start with you.",
+  "metadata": {
+    "video_id": "5O8kZa59YZU",
+    "sentence_id": "5O8kZa59YZU_7",
+    "video_name": "5O8kZa59YZU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.065400+00:00Z"
+  }
+}

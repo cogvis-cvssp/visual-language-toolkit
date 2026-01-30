@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_neutral_flame_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_neutral_flame_.mp4",
+  "glosses": [
+    "neutral flame"
+  ],
+  "metadata": {
+    "word": "neutral flame",
+    "entry_word": "Neutral Flame",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_neutral_flame_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/neutral-flame"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.211982+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1oASaT1qCwc_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1oASaT1qCwc-3-rgb_front.mp4",
+  "duration_sec": 58.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.15,
+      "end": 58.0,
+      "label": "As you cans see the dish right now is almost down it is about time to add the sauce to thicken the dish.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you cans see the dish right now is almost down it is about time to add the sauce to thicken the dish.",
+  "metadata": {
+    "video_id": "1oASaT1qCwc",
+    "sentence_id": "1oASaT1qCwc_4",
+    "video_name": "1oASaT1qCwc-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.884589+00:00Z"
+  }
+}

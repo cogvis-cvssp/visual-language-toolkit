@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-CM5y50t9yg_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-CM5y50t9yg-8-rgb_front.mp4",
+  "duration_sec": 29.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.66,
+      "end": 29.06,
+      "label": "Not 15 minutes before your race but typically 2 to 3 hours before your race, you want to have something that has some substance, some complex carbs.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Not 15 minutes before your race but typically 2 to 3 hours before your race, you want to have something that has some substance, some complex carbs.",
+  "metadata": {
+    "video_id": "-CM5y50t9yg",
+    "sentence_id": "-CM5y50t9yg_6",
+    "video_name": "-CM5y50t9yg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.243692+00:00Z"
+  }
+}

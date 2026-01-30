@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GoLt4D-6l4c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GoLt4D-6l4c.mp4",
+  "glosses": [
+    "unremitting"
+  ],
+  "metadata": {
+    "word": "unremitting",
+    "entry_word": "ceaseless",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GoLt4D-6l4c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unremitting"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.492633+00:00Z"
+  }
+}

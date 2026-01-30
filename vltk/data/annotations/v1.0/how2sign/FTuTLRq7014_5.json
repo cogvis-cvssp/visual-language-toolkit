@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FTuTLRq7014_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FTuTLRq7014-8-rgb_front.mp4",
+  "duration_sec": 36.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.81,
+      "end": 36.76,
+      "label": "If you're doing low impact, walking, golfing, there's a great Donna Karan bra, it's called the \"Golf Bra\"\".\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're doing low impact, walking, golfing, there's a great Donna Karan bra, it's called the \"Golf Bra\"\".\"",
+  "metadata": {
+    "video_id": "FTuTLRq7014",
+    "sentence_id": "FTuTLRq7014_5",
+    "video_name": "FTuTLRq7014-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.248248+00:00Z"
+  }
+}

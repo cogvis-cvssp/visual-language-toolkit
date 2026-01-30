@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BM_Z20gA5Ko_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BM_Z20gA5Ko-8-rgb_front.mp4",
+  "duration_sec": 58.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.8,
+      "end": 58.25,
+      "label": "Now, this says on the card, destroy target non-elf creature.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, this says on the card, destroy target non-elf creature.",
+  "metadata": {
+    "video_id": "BM_Z20gA5Ko",
+    "sentence_id": "BM_Z20gA5Ko_7",
+    "video_name": "BM_Z20gA5Ko-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.255740+00:00Z"
+  }
+}

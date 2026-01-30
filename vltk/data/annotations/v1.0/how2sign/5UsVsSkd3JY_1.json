@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5UsVsSkd3JY_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5UsVsSkd3JY-3-rgb_front.mp4",
+  "duration_sec": 22.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.54,
+      "end": 22.48,
+      "label": "If it is particularly buggy out for instance, there are lots of flies around your horse is not going to tolerate real well having you pick up a leg, hold it stretch forward like that for any length of time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If it is particularly buggy out for instance, there are lots of flies around your horse is not going to tolerate real well having you pick up a leg, hold it stretch forward like that for any length of time.",
+  "metadata": {
+    "video_id": "5UsVsSkd3JY",
+    "sentence_id": "5UsVsSkd3JY_1",
+    "video_name": "5UsVsSkd3JY-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.093084+00:00Z"
+  }
+}

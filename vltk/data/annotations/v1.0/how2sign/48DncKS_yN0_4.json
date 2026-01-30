@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "48DncKS_yN0_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/48DncKS_yN0-8-rgb_front.mp4",
+  "duration_sec": 28.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.25,
+      "end": 28.99,
+      "label": "First drill we're going to is a simple chest pass.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First drill we're going to is a simple chest pass.",
+  "metadata": {
+    "video_id": "48DncKS_yN0",
+    "sentence_id": "48DncKS_yN0_4",
+    "video_name": "48DncKS_yN0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.897863+00:00Z"
+  }
+}

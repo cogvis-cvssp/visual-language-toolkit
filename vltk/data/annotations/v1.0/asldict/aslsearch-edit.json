@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-edit",
+  "dataset": "asldict",
+  "video_relative_path": "videos/edit.mp4",
+  "glosses": [
+    "redact"
+  ],
+  "metadata": {
+    "word": "redact",
+    "entry_word": "edit",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/edit.mp4",
+    "word_page_link": "https://www.signasl.org/sign/redact"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.566618+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391200518.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391200518.sd.mp4?s=d58a2929fae2d22c18eee9d6f629841718fc2ee1&profile_id=164",
+  "glosses": [
+    "minimize"
+  ],
+  "metadata": {
+    "word": "minimize",
+    "entry_word": "Belittle",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391200518.sd.mp4?s=d58a2929fae2d22c18eee9d6f629841718fc2ee1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/minimize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.538723+00:00Z"
+  }
+}

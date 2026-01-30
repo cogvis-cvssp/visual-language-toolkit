@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-0MP-7gD2W6s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/0MP-7gD2W6s.mp4",
+  "glosses": [
+    "passee"
+  ],
+  "metadata": {
+    "word": "passee",
+    "entry_word": "ex",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/0MP-7gD2W6s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/passee"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.064815+00:00Z"
+  }
+}

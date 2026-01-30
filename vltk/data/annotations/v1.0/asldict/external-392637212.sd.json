@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392637212.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392637212.sd.mp4?s=9c14c0509d614eef62a6b9168aefdb78adc2c088&profile_id=164",
+  "glosses": [
+    "yogurt"
+  ],
+  "metadata": {
+    "word": "yogurt",
+    "entry_word": "Yogurt",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392637212.sd.mp4?s=9c14c0509d614eef62a6b9168aefdb78adc2c088&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/yogurt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.392055+00:00Z"
+  }
+}

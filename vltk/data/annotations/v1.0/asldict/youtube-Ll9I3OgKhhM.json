@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ll9I3OgKhhM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ll9I3OgKhhM.mp4",
+  "glosses": [
+    "all in your head"
+  ],
+  "metadata": {
+    "word": "all in your head",
+    "entry_word": "all in your head",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ll9I3OgKhhM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/all-in-your-head"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.582268+00:00Z"
+  }
+}

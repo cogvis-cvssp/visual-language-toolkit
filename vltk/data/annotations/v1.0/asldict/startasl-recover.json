@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-recover",
+  "dataset": "asldict",
+  "video_relative_path": "videos/recover.mp4",
+  "glosses": [
+    "recuperate"
+  ],
+  "metadata": {
+    "word": "recuperate",
+    "entry_word": "recover",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/recover.mp4",
+    "word_page_link": "https://www.signasl.org/sign/recuperate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.561641+00:00Z"
+  }
+}

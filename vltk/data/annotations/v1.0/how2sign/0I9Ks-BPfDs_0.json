@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0I9Ks-BPfDs_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0I9Ks-BPfDs-5-rgb_front.mp4",
+  "duration_sec": 15.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.11,
+      "end": 15.11,
+      "label": "We're in the process of hooking up the p trap for under the sink and I just want to remind you that the p trap acts as a gas break.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're in the process of hooking up the p trap for under the sink and I just want to remind you that the p trap acts as a gas break.",
+  "metadata": {
+    "video_id": "0I9Ks-BPfDs",
+    "sentence_id": "0I9Ks-BPfDs_0",
+    "video_name": "0I9Ks-BPfDs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.951378+00:00Z"
+  }
+}

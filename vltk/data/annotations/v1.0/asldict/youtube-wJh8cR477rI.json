@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wJh8cR477rI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wJh8cR477rI.mp4",
+  "glosses": [
+    "hug me"
+  ],
+  "metadata": {
+    "word": "hug me",
+    "entry_word": "hug me",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wJh8cR477rI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hug-me"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.312493+00:00Z"
+  }
+}

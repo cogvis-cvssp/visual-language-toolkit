@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pWE9RXiS0Lw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pWE9RXiS0Lw.mp4",
+  "glosses": [
+    "Spanish"
+  ],
+  "metadata": {
+    "word": "Spanish",
+    "entry_word": "Spanish",
+    "entry_source": "Valencia ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pWE9RXiS0Lw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spanish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.280622+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CRY7RCMlqTM_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CRY7RCMlqTM-5-rgb_front.mp4",
+  "duration_sec": 40.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.31,
+      "end": 40.52,
+      "label": "A Nurse Practitioner with a higher degree of specialty, on either the East or West Coast, would probably make more, than one in the South or the Midwest.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A Nurse Practitioner with a higher degree of specialty, on either the East or West Coast, would probably make more, than one in the South or the Midwest.",
+  "metadata": {
+    "video_id": "CRY7RCMlqTM",
+    "sentence_id": "CRY7RCMlqTM_3",
+    "video_name": "CRY7RCMlqTM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.505652+00:00Z"
+  }
+}

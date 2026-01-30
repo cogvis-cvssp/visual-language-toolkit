@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-li_uedMKG-A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/li_uedMKG-A.mp4",
+  "glosses": [
+    "souse"
+  ],
+  "metadata": {
+    "word": "souse",
+    "entry_word": "drench",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/li_uedMKG-A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/souse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.261352+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-mousse",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mousse.mp4",
+  "glosses": [
+    "mousse"
+  ],
+  "metadata": {
+    "word": "mousse",
+    "entry_word": "mousse",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/mousse.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mousse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.827133+00:00Z"
+  }
+}

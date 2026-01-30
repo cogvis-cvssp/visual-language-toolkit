@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "00YBzfWomz8_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/00YBzfWomz8-5-rgb_front.mp4",
+  "duration_sec": 40.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.17,
+      "end": 40.02,
+      "label": "With one ounce of light rum, two ounces of pineapple juice and one shot of lemon juice, one ounce and follow that up with a half a shot of grenadine which I have right here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "With one ounce of light rum, two ounces of pineapple juice and one shot of lemon juice, one ounce and follow that up with a half a shot of grenadine which I have right here.",
+  "metadata": {
+    "video_id": "00YBzfWomz8",
+    "sentence_id": "00YBzfWomz8_2",
+    "video_name": "00YBzfWomz8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.521678+00:00Z"
+  }
+}

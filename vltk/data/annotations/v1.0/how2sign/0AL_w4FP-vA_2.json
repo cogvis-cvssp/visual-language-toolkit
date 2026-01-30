@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0AL_w4FP-vA_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0AL_w4FP-vA-8-rgb_front.mp4",
+  "duration_sec": 11.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.11,
+      "end": 11.64,
+      "label": "Jonsey is going to demonstrate what we mean by single leg lateral hop, which is going to work stability for you and also power.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Jonsey is going to demonstrate what we mean by single leg lateral hop, which is going to work stability for you and also power.",
+  "metadata": {
+    "video_id": "0AL_w4FP-vA",
+    "sentence_id": "0AL_w4FP-vA_2",
+    "video_name": "0AL_w4FP-vA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.771305+00:00Z"
+  }
+}

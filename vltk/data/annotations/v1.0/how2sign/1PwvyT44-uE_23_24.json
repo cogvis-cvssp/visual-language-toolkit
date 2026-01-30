@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1PwvyT44-uE_23_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1PwvyT44-uE-8-rgb_front.mp4",
+  "duration_sec": 236.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 202.61,
+      "end": 236.78,
+      "label": "So that is the typical gobo assembly. And in our case, we take a piece of 2 by 4, we make a little notch here, and a little notch here, take a piece of medite, or we can take a piece of hardy board, or backer board, glue it into the notch, and you have a frame with a bass barrier in the middle that's holding it all together, and then you have absorption on either side of it, and then cover it with fabric, staple the fabric on, and you're done.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that is the typical gobo assembly. And in our case, we take a piece of 2 by 4, we make a little notch here, and a little notch here, take a piece of medite, or we can take a piece of hardy board, or backer board, glue it into the notch, and you have a frame with a bass barrier in the middle that's holding it all together, and then you have absorption on either side of it, and then cover it with fabric, staple the fabric on, and you're done.",
+  "metadata": {
+    "video_id": "1PwvyT44-uE",
+    "sentence_id": "1PwvyT44-uE_23_24",
+    "video_name": "1PwvyT44-uE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.023267+00:00Z"
+  }
+}

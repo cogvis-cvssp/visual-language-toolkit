@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2-c2l2JnRBU_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2-c2l2JnRBU-8-rgb_front.mp4",
+  "duration_sec": 78.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.13,
+      "end": 78.76,
+      "label": "You can make some of these out of cardboard, by cutting cardboard sidewards and then like putting a rubber band or something around them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can make some of these out of cardboard, by cutting cardboard sidewards and then like putting a rubber band or something around them.",
+  "metadata": {
+    "video_id": "2-c2l2JnRBU",
+    "sentence_id": "2-c2l2JnRBU_9",
+    "video_name": "2-c2l2JnRBU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.125176+00:00Z"
+  }
+}

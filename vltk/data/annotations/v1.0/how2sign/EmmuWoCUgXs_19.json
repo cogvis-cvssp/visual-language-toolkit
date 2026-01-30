@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EmmuWoCUgXs_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EmmuWoCUgXs-8-rgb_front.mp4",
+  "duration_sec": 175.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 171.62,
+      "end": 175.86,
+      "label": "I don't know, I'm just thinking off the top of my head, let's say it's kids dancing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I don't know, I'm just thinking off the top of my head, let's say it's kids dancing.",
+  "metadata": {
+    "video_id": "EmmuWoCUgXs",
+    "sentence_id": "EmmuWoCUgXs_19",
+    "video_name": "EmmuWoCUgXs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.128494+00:00Z"
+  }
+}

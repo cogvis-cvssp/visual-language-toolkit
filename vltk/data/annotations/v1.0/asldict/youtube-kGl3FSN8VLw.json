@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kGl3FSN8VLw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kGl3FSN8VLw.mp4",
+  "glosses": [
+    "unfavorable judgment"
+  ],
+  "metadata": {
+    "word": "unfavorable judgment",
+    "entry_word": "criticism",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kGl3FSN8VLw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unfavorable-judgment"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.358268+00:00Z"
+  }
+}

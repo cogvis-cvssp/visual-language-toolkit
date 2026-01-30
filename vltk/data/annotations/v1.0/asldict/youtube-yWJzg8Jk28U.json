@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yWJzg8Jk28U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yWJzg8Jk28U.mp4",
+  "glosses": [
+    "scale"
+  ],
+  "metadata": {
+    "word": "scale",
+    "entry_word": "descale",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yWJzg8Jk28U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/scale"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.319665+00:00Z"
+  }
+}

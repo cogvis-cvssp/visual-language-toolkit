@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Cm8RAgN4w0A_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Cm8RAgN4w0A-5-rgb_front.mp4",
+  "duration_sec": 34.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.07,
+      "end": 34.01,
+      "label": "This here is the hoop and it is made out of wood, it can also be made out of metal.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This here is the hoop and it is made out of wood, it can also be made out of metal.",
+  "metadata": {
+    "video_id": "Cm8RAgN4w0A",
+    "sentence_id": "Cm8RAgN4w0A_4",
+    "video_name": "Cm8RAgN4w0A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.581264+00:00Z"
+  }
+}

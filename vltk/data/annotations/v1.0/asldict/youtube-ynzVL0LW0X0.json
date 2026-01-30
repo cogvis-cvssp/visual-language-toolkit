@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ynzVL0LW0X0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ynzVL0LW0X0.mp4",
+  "glosses": [
+    "geographical"
+  ],
+  "metadata": {
+    "word": "geographical",
+    "entry_word": "geographic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ynzVL0LW0X0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/geographical"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.828004+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-general%20(military)%20(initialized)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/general%20(military)%20(initialized).mp4",
+  "glosses": [
+    "general military initialized"
+  ],
+  "metadata": {
+    "word": "general military initialized",
+    "entry_word": "general (military) (initialized)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/general%20(military)%20(initialized).mp4",
+    "word_page_link": "https://www.signasl.org/sign/general-military-initialized"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.811482+00:00Z"
+  }
+}

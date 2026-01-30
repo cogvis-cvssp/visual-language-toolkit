@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-1019",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1019.mp4",
+  "glosses": [
+    "network attached storage nas"
+  ],
+  "metadata": {
+    "word": "network attached storage nas",
+    "entry_word": "Network Attached Storage (NAS)",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/1019.mp4",
+    "word_page_link": "https://www.signasl.org/sign/network-attached-storage-nas"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.207931+00:00Z"
+  }
+}

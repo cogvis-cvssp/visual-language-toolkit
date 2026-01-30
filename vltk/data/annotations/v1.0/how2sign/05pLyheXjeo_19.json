@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "05pLyheXjeo_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/05pLyheXjeo-5-rgb_front.mp4",
+  "duration_sec": 87.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 87.1,
+      "end": 87.91,
+      "label": "Or maybe they're stretchy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Or maybe they're stretchy.",
+  "metadata": {
+    "video_id": "05pLyheXjeo",
+    "sentence_id": "05pLyheXjeo_19",
+    "video_name": "05pLyheXjeo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.647548+00:00Z"
+  }
+}

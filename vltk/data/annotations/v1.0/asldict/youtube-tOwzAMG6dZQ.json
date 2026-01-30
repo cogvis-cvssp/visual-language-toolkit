@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tOwzAMG6dZQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tOwzAMG6dZQ.mp4",
+  "glosses": [
+    "realistic"
+  ],
+  "metadata": {
+    "word": "realistic",
+    "entry_word": "realistic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tOwzAMG6dZQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/realistic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.460446+00:00Z"
+  }
+}

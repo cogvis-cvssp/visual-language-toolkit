@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "biBBePKaQMY_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/biBBePKaQMY-4-rgb_front.mp4",
+  "duration_sec": 44.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.14,
+      "end": 44.26,
+      "label": "So try and find a rock bet a little rock waterfall.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So try and find a rock bet a little rock waterfall.",
+  "metadata": {
+    "video_id": "biBBePKaQMY",
+    "sentence_id": "biBBePKaQMY_8",
+    "video_name": "biBBePKaQMY-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.826375+00:00Z"
+  }
+}

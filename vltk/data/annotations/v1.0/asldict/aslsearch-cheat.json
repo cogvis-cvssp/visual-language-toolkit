@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-cheat",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cheat.mp4",
+  "glosses": [
+    "cheating"
+  ],
+  "metadata": {
+    "word": "cheating",
+    "entry_word": "cheat",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/cheat.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cheating"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.401504+00:00Z"
+  }
+}

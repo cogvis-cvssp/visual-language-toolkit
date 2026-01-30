@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-PLAYER-907",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PLAYER-907.mp4",
+  "glosses": [
+    "agent"
+  ],
+  "metadata": {
+    "word": "agent",
+    "entry_word": "agent",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/PLAYER-907.mp4",
+    "word_page_link": "https://www.signasl.org/sign/agent"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.448419+00:00Z"
+  }
+}

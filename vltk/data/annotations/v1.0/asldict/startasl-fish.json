@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-fish",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fish.mp4",
+  "glosses": [
+    "fish"
+  ],
+  "metadata": {
+    "word": "fish",
+    "entry_word": "fish",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/fish.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.164090+00:00Z"
+  }
+}

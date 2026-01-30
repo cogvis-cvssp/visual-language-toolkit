@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392383732.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392383732.sd.mp4?s=dc61cf1d837dc7eb95cbcca055d621ed09045741&profile_id=164",
+  "glosses": [
+    "nosebleed"
+  ],
+  "metadata": {
+    "word": "nosebleed",
+    "entry_word": "Nosebleed",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392383732.sd.mp4?s=dc61cf1d837dc7eb95cbcca055d621ed09045741&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/nosebleed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.431373+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "btwQXw3e8G8_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/btwQXw3e8G8-8-rgb_front.mp4",
+  "duration_sec": 83.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.99,
+      "end": 83.09,
+      "label": "Usually a photo copy that you think is going to be too extreme and too glaring, will be really perfect for our photo copy transfer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Usually a photo copy that you think is going to be too extreme and too glaring, will be really perfect for our photo copy transfer.",
+  "metadata": {
+    "video_id": "btwQXw3e8G8",
+    "sentence_id": "btwQXw3e8G8_18",
+    "video_name": "btwQXw3e8G8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.874443+00:00Z"
+  }
+}

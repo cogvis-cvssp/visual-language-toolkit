@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CzXICdEaWaY_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CzXICdEaWaY-8-rgb_front.mp4",
+  "duration_sec": 35.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.42,
+      "end": 35.88,
+      "label": "So, I am going to mix that, just equal portions, half whole milk and half heavy whipping cream, which is going to make half and half or breve.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, I am going to mix that, just equal portions, half whole milk and half heavy whipping cream, which is going to make half and half or breve.",
+  "metadata": {
+    "video_id": "CzXICdEaWaY",
+    "sentence_id": "CzXICdEaWaY_2",
+    "video_name": "CzXICdEaWaY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.625116+00:00Z"
+  }
+}

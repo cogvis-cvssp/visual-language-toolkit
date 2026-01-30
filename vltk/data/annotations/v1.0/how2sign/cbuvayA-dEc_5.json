@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cbuvayA-dEc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cbuvayA-dEc-8-rgb_front.mp4",
+  "duration_sec": 71.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 63.33,
+      "end": 71.52,
+      "label": "Like I said you want to schedule it in your calendar to make sure that you can work in at least 8 hours of sleep especially while youâre on set.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Like I said you want to schedule it in your calendar to make sure that you can work in at least 8 hours of sleep especially while youâre on set.",
+  "metadata": {
+    "video_id": "cbuvayA-dEc",
+    "sentence_id": "cbuvayA-dEc_5",
+    "video_name": "cbuvayA-dEc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.076361+00:00Z"
+  }
+}

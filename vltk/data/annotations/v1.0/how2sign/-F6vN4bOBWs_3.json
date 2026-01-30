@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-F6vN4bOBWs_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-F6vN4bOBWs-8-rgb_front.mp4",
+  "duration_sec": 17.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.28,
+      "end": 17.71,
+      "label": "For one thing you want to indulge yourself in things that you like and surround yourself by supportive family and friends who understand the situation.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For one thing you want to indulge yourself in things that you like and surround yourself by supportive family and friends who understand the situation.",
+  "metadata": {
+    "video_id": "-F6vN4bOBWs",
+    "sentence_id": "-F6vN4bOBWs_3",
+    "video_name": "-F6vN4bOBWs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.283465+00:00Z"
+  }
+}

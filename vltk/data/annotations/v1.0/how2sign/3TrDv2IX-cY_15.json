@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3TrDv2IX-cY_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3TrDv2IX-cY-5-rgb_front.mp4",
+  "duration_sec": 156.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 148.97,
+      "end": 156.1,
+      "label": "Another thing that you can consider doing is not so much lightening so close to the scalp.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Another thing that you can consider doing is not so much lightening so close to the scalp.",
+  "metadata": {
+    "video_id": "3TrDv2IX-cY",
+    "sentence_id": "3TrDv2IX-cY_15",
+    "video_name": "3TrDv2IX-cY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.687728+00:00Z"
+  }
+}

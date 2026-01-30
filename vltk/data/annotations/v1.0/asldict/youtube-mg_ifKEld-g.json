@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mg_ifKEld-g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mg_ifKEld-g.mp4",
+  "glosses": [
+    "tauten"
+  ],
+  "metadata": {
+    "word": "tauten",
+    "entry_word": "firm",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mg_ifKEld-g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tauten"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.281957+00:00Z"
+  }
+}

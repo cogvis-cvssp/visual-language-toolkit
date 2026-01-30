@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392153347.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392153347.sd.mp4?s=53b5e958ec596c01e1361fd1a65d680d99dd1bbc&profile_id=164",
+  "glosses": [
+    "prehensile"
+  ],
+  "metadata": {
+    "word": "prehensile",
+    "entry_word": "Greedy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392153347.sd.mp4?s=53b5e958ec596c01e1361fd1a65d680d99dd1bbc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/prehensile"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.830617+00:00Z"
+  }
+}

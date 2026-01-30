@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bYiJSQI2Wzs_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bYiJSQI2Wzs-8-rgb_front.mp4",
+  "duration_sec": 91.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.28,
+      "end": 91.42,
+      "label": "The gold standard is what we call underwater hydrostatic weighing and basically you have a big tank of water and you have an individual sit on a scale and then totally submerge themselves under the water.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The gold standard is what we call underwater hydrostatic weighing and basically you have a big tank of water and you have an individual sit on a scale and then totally submerge themselves under the water.",
+  "metadata": {
+    "video_id": "bYiJSQI2Wzs",
+    "sentence_id": "bYiJSQI2Wzs_9",
+    "video_name": "bYiJSQI2Wzs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.760747+00:00Z"
+  }
+}

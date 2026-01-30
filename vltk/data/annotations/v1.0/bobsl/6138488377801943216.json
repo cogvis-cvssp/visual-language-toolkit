@@ -1,0 +1,5939 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "6138488377801943216",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/6138488377801943216.mp4",
+  "duration_sec": 3578.421,
+  "segments": [
+    {
+      "start": 17.686,
+      "end": 23.586,
+      "label": "This programme contains some strong language and scenes which some viewers may find upsetting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 23.586,
+      "end": 28.046,
+      "label": "For the first time in 60 years, Ohio State psychiatric hospitals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 28.046,
+      "end": 30.906,
+      "label": "had allowed cameras in to film with patients.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 34.836,
+      "end": 36.856,
+      "label": "Most of the men and women I'd be meeting",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.856,
+      "end": 36.896,
+      "label": "have committed serious crimes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.896,
+      "end": 41.356,
+      "label": "but been found NGRI -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 41.356,
+      "end": 43.836,
+      "label": "Not Guilty by Reason of Insanity",
+      "tier": "subtitle"
+    },
+    {
+      "start": 43.836,
+      "end": 47.076,
+      "label": "and detained - not for punishment but for treatment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 47.076,
+      "end": 49.276,
+      "label": "Hey, how are you? Regards, dude.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 49.276,
+      "end": 52.656,
+      "label": "Can we come in? Sure, why not. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 54.106,
+      "end": 57.246,
+      "label": "This week I'd be going deeper inside the forensic world,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.246,
+      "end": 60.296,
+      "label": "getting to know patients whose personalities are so intertwined",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.296,
+      "end": 64.186,
+      "label": "with their illness - it makes them more difficult to treat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 64.186,
+      "end": 68.306,
+      "label": "I have narcissistic, attention-seeking and a little bit antisocial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 69.346,
+      "end": 72.436,
+      "label": "I'd be meeting clinicians grappling with the grey area",
+      "tier": "subtitle"
+    },
+    {
+      "start": 72.436,
+      "end": 75.386,
+      "label": "between criminal actions and medical symptoms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.656,
+      "end": 78.806,
+      "label": "What did the voices say, do you remember?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 78.806,
+      "end": 82.846,
+      "label": "They told me to kill, kill - kill everybody cos they out to get you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 82.846,
+      "end": 85.986,
+      "label": "And I'd be exploring the blurred line that defines",
+      "tier": "subtitle"
+    },
+    {
+      "start": 85.986,
+      "end": 88.986,
+      "label": "what we consider insanity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.986,
+      "end": 92.126,
+      "label": "You OK over there, Charles? Yeah, I'm just playing crazy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.126,
+      "end": 94.566,
+      "label": "I'm not really ill - I'm just playing, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.176,
+      "end": 108.206,
+      "label": "Hey, Brian. Hiya, how ya doin'? Good. How are you? All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.426,
+      "end": 112.186,
+      "label": "I was at Summit Behavioural Healthcare,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 112.186,
+      "end": 114.676,
+      "label": "a mental hospital in Cincinnati.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.676,
+      "end": 117.346,
+      "label": "A patient named Brian was having his monthly meeting",
+      "tier": "subtitle"
+    },
+    {
+      "start": 117.346,
+      "end": 119.036,
+      "label": "with his treatment team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 119.036,
+      "end": 123.816,
+      "label": "Next problem is mental health - you know your diagnosis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.816,
+      "end": 127.566,
+      "label": "Yeah, er, schizoaffective. Schizoaffective bipolar type.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.566,
+      "end": 130.236,
+      "label": "Yeah, bipolar type. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 130.236,
+      "end": 133.706,
+      "label": "The objective for this problem",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.706,
+      "end": 138.486,
+      "label": "is to engage in conversations with others...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 140.266,
+      "end": 143.596,
+      "label": "..about subjects other than religion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 143.596,
+      "end": 145.846,
+      "label": "So, occasionally your mental illness",
+      "tier": "subtitle"
+    },
+    {
+      "start": 145.846,
+      "end": 150.586,
+      "label": "has come in the form of religious distortions, would that be right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.586,
+      "end": 156.016,
+      "label": "Yeah. I mean certain things about my spirituality are good,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.016,
+      "end": 160.376,
+      "label": "but my illness is, kind of, coincided with some of the spiritual aspect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 160.376,
+      "end": 166.476,
+      "label": "When Brian is not doing well he... gets preoccupied with religion -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.476,
+      "end": 169.006,
+      "label": "there is nothing else in his life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 169.006,
+      "end": 172.146,
+      "label": "You don't sleep, you are not eating well -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.146,
+      "end": 173.876,
+      "label": "the only thing that you do is pray.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 175.806,
+      "end": 179.036,
+      "label": "Brian had first been admitted to hospital 20 years earlier",
+      "tier": "subtitle"
+    },
+    {
+      "start": 179.036,
+      "end": 180.916,
+      "label": "after killing his mother.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 180.916,
+      "end": 182.736,
+      "label": "Here we go. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 182.736,
+      "end": 184.706,
+      "label": "Like all NGRI patients,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 184.706,
+      "end": 187.006,
+      "label": "he'd been judged incapable of telling right from wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 187.006,
+      "end": 188.976,
+      "label": "How are you doing? Good, how are you doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 188.976,
+      "end": 191.366,
+      "label": "Before the incident he'd had a conversion experience",
+      "tier": "subtitle"
+    },
+    {
+      "start": 191.366,
+      "end": 193.526,
+      "label": "at a Pentecostal church.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 193.526,
+      "end": 196.566,
+      "label": "Can you describe the events leading up to the incident?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.566,
+      "end": 201.026,
+      "label": "Yeah, er...so Sunday before the incident happened, God spoke to me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 201.026,
+      "end": 205.056,
+      "label": "he said, \"Are you willing to give up your worldly music for me?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 205.056,
+      "end": 207.956,
+      "label": "\"Your worldly music\"? Yeah. Which was what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 207.956,
+      "end": 212.556,
+      "label": "Like country, some rock and roll, stuff like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 212.556,
+      "end": 215.886,
+      "label": "I remember I took it all and just threw it in the trash. CDs? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.886,
+      "end": 218.316,
+      "label": "And how old were you at this time, by the way?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.316,
+      "end": 222.256,
+      "label": "Erm, I was going on 21. About 21. So, then what happened?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 222.256,
+      "end": 225.166,
+      "label": "Tuesday night and God told me to go home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 225.166,
+      "end": 229.146,
+      "label": "I had this paper in my hand that said, \"I fear for your souls.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 229.146,
+      "end": 232.476,
+      "label": "And my parents got up out of bed -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 232.476,
+      "end": 235.426,
+      "label": "my mum basically backed me into a corner",
+      "tier": "subtitle"
+    },
+    {
+      "start": 235.426,
+      "end": 240.076,
+      "label": "and the first time in my life I ever heard, like, cuss words come out of her",
+      "tier": "subtitle"
+    },
+    {
+      "start": 240.076,
+      "end": 243.116,
+      "label": "and my dad came to my bedroom and almost attacked me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.116,
+      "end": 246.446,
+      "label": "Do you think maybe you were getting into a manic state",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.446,
+      "end": 250.666,
+      "label": "and perhaps they were trying to control you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 250.666,
+      "end": 252.966,
+      "label": "It's a possible explanation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.966,
+      "end": 256.146,
+      "label": "And my mum commanded my dad to leave with all the car keys",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.146,
+      "end": 258.446,
+      "label": "and the spirit in her said,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.446,
+      "end": 262.946,
+      "label": "IN AIRY VOICE: \"So, tell me about the Bible\" like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 264.496,
+      "end": 268.856,
+      "label": "And then it began a process of me trying to cast Satan out of her",
+      "tier": "subtitle"
+    },
+    {
+      "start": 268.856,
+      "end": 270.686,
+      "label": "in the name of Jesus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.686,
+      "end": 274.056,
+      "label": "Eventually the spirit took her out to the garage",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.056,
+      "end": 279.126,
+      "label": "and her face was all distorted - at least my perception of her face was distorted -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 279.126,
+      "end": 284.556,
+      "label": "I heard a voice say, \"Kill it.\" And what God shared with me...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 284.556,
+      "end": 289.246,
+      "label": "years later was that Satan was still in the garage at this time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.246,
+      "end": 291.446,
+      "label": "and he's the one that said, \"Kill it.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 291.446,
+      "end": 294.446,
+      "label": "and I thought it was God telling me to kill the devil,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 294.446,
+      "end": 297.446,
+      "label": "so I saw it was bad at the time and I just I freaked out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 297.446,
+      "end": 301.576,
+      "label": "You used the bat and you beat your mum to death?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.636,
+      "end": 306.216,
+      "label": "Do you remember doing that? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 308.186,
+      "end": 311.706,
+      "label": "What was that like at the time? I was so scared that, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 313.206,
+      "end": 314.936,
+      "label": "..it was, like...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.526,
+      "end": 320.466,
+      "label": "..I didn't comprehend what I was doing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.466,
+      "end": 323.276,
+      "label": "and I mean it's, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 323.276,
+      "end": 326.606,
+      "label": "it's been 20 years ago, over 20 years and, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.206,
+      "end": 331.066,
+      "label": "..sometimes I relive it in my mind, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 333.406,
+      "end": 337.626,
+      "label": "And, er... How is it when you do that? What does that feel like?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.626,
+      "end": 339.406,
+      "label": "Er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 343.106,
+      "end": 345.266,
+      "label": "..lot of pain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 346.536,
+      "end": 346.576,
+      "label": "What's striking is that you still",
+      "tier": "subtitle"
+    },
+    {
+      "start": 346.576,
+      "end": 349.536,
+      "label": "hold on to the idea that she",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.536,
+      "end": 354.266,
+      "label": "was possessed demonically. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 354.266,
+      "end": 357.506,
+      "label": "I mean, what makes you so sure of that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 359.326,
+      "end": 363.456,
+      "label": "Erm...I think because...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.456,
+      "end": 367.576,
+      "label": "Fact is she went from someone who never cursed, not once -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 367.576,
+      "end": 371.796,
+      "label": "to all of a sudden she was cursing like crazy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 371.796,
+      "end": 376.676,
+      "label": "And the fact that the voice in the garage said, \"Kill it.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 378.076,
+      "end": 382.346,
+      "label": "I know that was, I know it was Satan that said that, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.346,
+      "end": 384.976,
+      "label": "This terrible, terrible thing happened at a time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.976,
+      "end": 388.816,
+      "label": "when you were under the influence of this Church,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.816,
+      "end": 390.696,
+      "label": "that doesn't, erm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 392.146,
+      "end": 397.346,
+      "label": "..make you question that Church and its beliefs?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 397.346,
+      "end": 400.256,
+      "label": "I don't question that at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.256,
+      "end": 401.846,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 412.306,
+      "end": 414.646,
+      "label": "Treatment in the Ohio Forensic System",
+      "tier": "subtitle"
+    },
+    {
+      "start": 414.646,
+      "end": 417.646,
+      "label": "involves a combination of medication and classes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 417.646,
+      "end": 420.176,
+      "label": "So, we want to know - where do you find peace?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 420.176,
+      "end": 422.806,
+      "label": "Er, I find peace meditating in my room.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.006,
+      "end": 427.866,
+      "label": "For those patients with the most serious crimes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.866,
+      "end": 431.666,
+      "label": "the road to recovery begins in the State's maximum security area -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 431.666,
+      "end": 436.166,
+      "label": "the Timothy B Moritz Unit - or Moritz for short.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 436.166,
+      "end": 438.456,
+      "label": "So, we'll go this way and where we're headed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 438.456,
+      "end": 440.996,
+      "label": "is across this central courtyard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 440.996,
+      "end": 444.556,
+      "label": "The Director, Lynn Dickerson, had offered to show me around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 444.556,
+      "end": 448.956,
+      "label": "We have a fitness room here. No free weights, no bulking up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 448.956,
+      "end": 452.246,
+      "label": "This is our art room, another one of the very popular areas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 453.976,
+      "end": 456.466,
+      "label": "This is one of our seclusion and restraint rooms -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 456.466,
+      "end": 459.836,
+      "label": "there's one on each unit. When would you need to use one of these?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 459.836,
+      "end": 463.826,
+      "label": "Last resort. Absolutely last resort.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 463.826,
+      "end": 466.966,
+      "label": "There are around 50 patients at Moritz,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 466.966,
+      "end": 470.756,
+      "label": "many are profoundly mentally ill and heavily medicated,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.756,
+      "end": 472.966,
+      "label": "but there are some who appear well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.966,
+      "end": 474.976,
+      "label": "Louis, this is Thomas. Hi. Hi, Louis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 474.976,
+      "end": 477.746,
+      "label": "A patient named Thomas had agreed to speak with me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.746,
+      "end": 479.946,
+      "label": "I'll just turn on the light. This is where you stay?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.946,
+      "end": 481.966,
+      "label": "Yeah. This is my junk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 481.966,
+      "end": 483.976,
+      "label": "HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 483.976,
+      "end": 487.586,
+      "label": "I'm going to give you, like, a seven out of ten on tidiness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.586,
+      "end": 489.046,
+      "label": "HE CHUCKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 489.046,
+      "end": 492.416,
+      "label": "See, those shoes are together, but those one's aren't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 492.416,
+      "end": 495.746,
+      "label": "Tell me about you, how did you come to be here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 495.746,
+      "end": 499.256,
+      "label": "Well, erm, I was out on the streets,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.256,
+      "end": 502.636,
+      "label": "erm, I stopped taking my medicine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 502.636,
+      "end": 506.156,
+      "label": "and then while off my medicine,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 506.156,
+      "end": 508.586,
+      "label": "I committed a crime and killed a man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 508.586,
+      "end": 512.386,
+      "label": "Did you know that you'd killed someone? No, I didn't know I did it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.386,
+      "end": 514.126,
+      "label": "What did you think you'd done?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 514.126,
+      "end": 516.796,
+      "label": "I didn't know what it...they, er, they kept saying I did -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.796,
+      "end": 520.126,
+      "label": "I didn't believe that I did - I still didn't...don't believe it to this day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 520.126,
+      "end": 522.236,
+      "label": "but I must-I must have.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.236,
+      "end": 525.796,
+      "label": "And what's your diagnosis? Er, paranoid schizophrenic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 525.796,
+      "end": 530.386,
+      "label": "Mm-hm. And you're medicated for it? Yeah. It make me feel n-normal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.386,
+      "end": 532.826,
+      "label": "May I say, you seem very normal. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 532.826,
+      "end": 536.996,
+      "label": "You have very good, erm, good interpersonal communication. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 538.406,
+      "end": 541.406,
+      "label": "Is it nice to hear that? Yeah, it does.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 541.406,
+      "end": 543.326,
+      "label": "So, this is Thomas' chart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.456,
+      "end": 547.826,
+      "label": "This is the page where your various diagnoses are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 547.826,
+      "end": 550.546,
+      "label": "Is it OK with you if I read some of these out? Yeah, go ahead.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 550.546,
+      "end": 554.626,
+      "label": "So, it says antisocial personality disorder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 554.626,
+      "end": 558.236,
+      "label": "Is that is that something that you allegedly have?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 558.236,
+      "end": 560.996,
+      "label": "According to them, I do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.996,
+      "end": 563.716,
+      "label": "Is that right, Lynn? He seems very pro-social!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.716,
+      "end": 566.536,
+      "label": "But, no, I don't think I'm antisocial. I like people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 566.536,
+      "end": 568.686,
+      "label": "I'm outgoing - when I'm on my medicine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.686,
+      "end": 573.046,
+      "label": "But it also means that, erm, that you engage in behaviours",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.046,
+      "end": 573.086,
+      "label": "that society wouldn't like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.086,
+      "end": 575.766,
+      "label": "Well, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 575.766,
+      "end": 578.906,
+      "label": "Might be not...might be criminal behaviours... Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.906,
+      "end": 582.656,
+      "label": "..might be things that would be upsetting to other people. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 582.656,
+      "end": 587.296,
+      "label": "Then it says \"malingering\" which, doesn't that mean faking symptoms?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 589.546,
+      "end": 593.716,
+      "label": "That doesn't sound right either, does it? I never heard of that one. That's a new one on me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 593.716,
+      "end": 596.576,
+      "label": "This is interesting - \"What types of things trigger you to feel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 596.576,
+      "end": 599.866,
+      "label": "\"uncomfortable, anxious, frustrated? Patient states - nothing.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 601.786,
+      "end": 604.646,
+      "label": "Nothing frustrates me. Is that right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 604.646,
+      "end": 608.296,
+      "label": "I was all frustrated when I was in county jail, that frustrated me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 608.296,
+      "end": 611.676,
+      "label": "When I got here, I was relieved from the frustration. Really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 611.676,
+      "end": 614.816,
+      "label": "Yeah, nothing frustrate me. Interesting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 620.396,
+      "end": 624.046,
+      "label": "What's a lesser charge of taking someone's life than murder?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.046,
+      "end": 626.396,
+      "label": "ALL: Manslaughter. Manslaughter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.396,
+      "end": 629.396,
+      "label": "Alongside the hospital's NGRI patients,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 629.396,
+      "end": 633.236,
+      "label": "there is a subgroup of those found incompetent to stand trial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 633.236,
+      "end": 637.836,
+      "label": "They'll face their charges if they become well enough to understand the legal process.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 637.836,
+      "end": 642.286,
+      "label": "Number four - one cannot be tried unless physically present in the court room.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.286,
+      "end": 645.006,
+      "label": "Is that a true statement or a false statement?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.066,
+      "end": 649.036,
+      "label": "Good morning. How ya feeling?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 649.036,
+      "end": 650.956,
+      "label": "'One of these is Charles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.956,
+      "end": 652.696,
+      "label": "'Having made progress at Moritz,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 652.696,
+      "end": 656.166,
+      "label": "'he was graduating to a less restrictive civil hospital.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 656.166,
+      "end": 660.666,
+      "label": "When you make your show, this what we're going to name this segment of the show, right here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.666,
+      "end": 662.346,
+      "label": "\"The big pack up\"!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 662.346,
+      "end": 665.396,
+      "label": "You're going from forensic mental to civil mental? Civil mental, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 665.396,
+      "end": 667.556,
+      "label": "Because you've done so well, here. Is that right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 667.556,
+      "end": 669.666,
+      "label": "Done well. You got to do well, here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 669.666,
+      "end": 672.336,
+      "label": "Would you agree with that, erm, Doctor Soehner?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 672.336,
+      "end": 677.536,
+      "label": "Yes. He has done very well, here. Charles has been a model patient?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 677.536,
+      "end": 681.666,
+      "label": "Well, you know, he is not an angel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 681.666,
+      "end": 686.866,
+      "label": "but he has been making efforts to stay out of trouble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 686.866,
+      "end": 691.316,
+      "label": "What was your original case that brought you to the attention of the courts?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 691.316,
+      "end": 695.448,
+      "label": "I had four counts of aggravated robbery of a Credit Union.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 695.448,
+      "end": 698.588,
+      "label": "Is it that a bank? Yeah, a bank. It's basically a bank.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 698.588,
+      "end": 701.208,
+      "label": "Same thing, yeah. You went in there to rob it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 701.208,
+      "end": 704.448,
+      "label": "Yeah, I did rob it three times. We got caught time the fourth time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.448,
+      "end": 707.588,
+      "label": "It's, er, four days in a row. I was really out there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 707.588,
+      "end": 709.978,
+      "label": "You would think they'd catch you the second time?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.978,
+      "end": 713.168,
+      "label": "Or the first time! Right? You did well to...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 713.168,
+      "end": 715.888,
+      "label": "you did well to do it three times successfully.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 715.888,
+      "end": 719.588,
+      "label": "Oh, no! We wouldn't use them words with crime - \"Did well\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 719.588,
+      "end": 722.918,
+      "label": "So, have you not gone to trial yet, Charles?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 722.918,
+      "end": 726.668,
+      "label": "No trial yet. This happened how long ago?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 726.668,
+      "end": 729.568,
+      "label": "December, 2007.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 729.568,
+      "end": 732.058,
+      "label": "Do you feel you're competent to stand trial?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 732.058,
+      "end": 736.748,
+      "label": "Erm, I got a few personal problems and things that occurred with lawyers -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 736.748,
+      "end": 741.858,
+      "label": "I can't deal with lawyers. You're angry with lawyers as a group? Very angry, yeah. Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 741.858,
+      "end": 744.288,
+      "label": "So, as far as being...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.288,
+      "end": 748.278,
+      "label": "Lawyers got something to do with some baby rape and shout stuff,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.278,
+      "end": 753.288,
+      "label": "which I don't appreciate that they did and I don't trust lawyers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 753.288,
+      "end": 757.798,
+      "label": "It's interesting because, you know, there are good and bad people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.798,
+      "end": 761.398,
+      "label": "in all walks of life. Would you agree? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.398,
+      "end": 764.728,
+      "label": "Even among lawyers - there's good ones and bad ones?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.728,
+      "end": 768.908,
+      "label": "There's probably good ones there, yeah. But I don't know which ones",
+      "tier": "subtitle"
+    },
+    {
+      "start": 768.908,
+      "end": 772.508,
+      "label": "is the good ones, so I'm going to say sorry and I hate 'em all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 776.968,
+      "end": 781.138,
+      "label": "I can see that would be an obstacle to getting a good trial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 781.138,
+      "end": 785.268,
+      "label": "Doctor Soehner, have you talked to Charles about his issues with lawyers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 785.268,
+      "end": 788.168,
+      "label": "Yes, he's had difficulties with lawyers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 788.168,
+      "end": 793.048,
+      "label": "In my opinion, he could work with an attorney if he chose to,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.048,
+      "end": 796.418,
+      "label": "but other evaluators disagree with my opinion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.418,
+      "end": 799.558,
+      "label": "How are you getting on with your packing? I'm done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 799.558,
+      "end": 801.908,
+      "label": "I just got to get my, erm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 801.908,
+      "end": 805.698,
+      "label": "my personal electronics, er, razors... OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.698,
+      "end": 810.298,
+      "label": "..and snacks out of the pantry there. We'll just hang here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 810.298,
+      "end": 814.418,
+      "label": "So, Doctor Soehner, you're feeling really is that Charles, um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.778,
+      "end": 818.918,
+      "label": "..should be declared competent to stand trial? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.918,
+      "end": 821.918,
+      "label": "You think at some level maybe Charles is worried",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.918,
+      "end": 825.858,
+      "label": "that he would be found, um...guilty",
+      "tier": "subtitle"
+    },
+    {
+      "start": 825.858,
+      "end": 828.628,
+      "label": "and sent to a prison? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 829.798,
+      "end": 833.078,
+      "label": "So, maybe he's playing the system a little bit? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.078,
+      "end": 835.188,
+      "label": "You think so? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 838.428,
+      "end": 841.568,
+      "label": "Is Charles definitely mentally ill?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.568,
+      "end": 845.268,
+      "label": "Yes, Charles does have a mental illness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 845.268,
+      "end": 850.568,
+      "label": "But he has enough sense to know how to work the system a little bit?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.568,
+      "end": 853.098,
+      "label": "Absolutely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 853.098,
+      "end": 857.548,
+      "label": "Do you think you are mentally ill? Seriously mentally ill. You are?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 857.548,
+      "end": 860.078,
+      "label": "I don't even let them know how mentally ill I was,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.078,
+      "end": 862.328,
+      "label": "or they probably would never let me out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.328,
+      "end": 864.958,
+      "label": "I'm seriously mentally ill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 864.958,
+      "end": 868.758,
+      "label": "Some things in my mind I don't even bring out - never.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 869.968,
+      "end": 872.078,
+      "label": "Is that everything? That's everything, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 872.078,
+      "end": 874.098,
+      "label": "All right, Charles. Good luck!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.068,
+      "end": 878.788,
+      "label": "Most people, you say, \"Are you mentally ill?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 878.788,
+      "end": 881.508,
+      "label": "and they say, \"No\" or they say, \"Yes, I guess I am.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 881.508,
+      "end": 884.458,
+      "label": "But he said, \"Oh, yes. I'm very, very mentally ill\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 884.458,
+      "end": 886.848,
+      "label": "I'd never heard someone say that before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 886.888,
+      "end": 889.758,
+      "label": "Well, generally those that have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 889.758,
+      "end": 892.938,
+      "label": "incentives to be labelled",
+      "tier": "subtitle"
+    },
+    {
+      "start": 892.938,
+      "end": 898.618,
+      "label": "mentally ill and to remain incompetent and unrestorable,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.618,
+      "end": 903.068,
+      "label": "certainly would want to keep that label.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.068,
+      "end": 904.988,
+      "label": "Later, Miss Angie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.988,
+      "end": 908.408,
+      "label": "It's funny that you can be mentally ill and malingering.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.408,
+      "end": 911.368,
+      "label": "Yes, those are the most difficult types",
+      "tier": "subtitle"
+    },
+    {
+      "start": 911.368,
+      "end": 915.628,
+      "label": "because they know what the symptoms of mental illness truly are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 923.878,
+      "end": 927.208,
+      "label": "Charles was moving to Kosar - a civil mental hospital",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.208,
+      "end": 931.808,
+      "label": "that has a number of forensic units for patients with criminal cases.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 931.808,
+      "end": 933.678,
+      "label": "So, you've been here before, Charles?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 933.678,
+      "end": 936.958,
+      "label": "Er, maybe about 50 or 60 times.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 936.958,
+      "end": 939.068,
+      "label": "What's it like to be back?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 939.068,
+      "end": 941.928,
+      "label": "It's like, erm, coming home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 941.928,
+      "end": 944.418,
+      "label": "Nicky! Hi, Charles. How are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 944.418,
+      "end": 946.618,
+      "label": "Depending on their progress in treatment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 946.618,
+      "end": 949.848,
+      "label": "patients are assigned a movement level. 322.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.848,
+      "end": 952.858,
+      "label": "For Charles, arriving back was a familiar routine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 952.858,
+      "end": 954.778,
+      "label": "Clean, everything's clean.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 954.778,
+      "end": 957.308,
+      "label": "Have you ate? No, I ain't ate?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 957.308,
+      "end": 961.668,
+      "label": "Do you want something to eat? I would love something to eat. I ain't ate in two days, I've been fasting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 961.708,
+      "end": 965.508,
+      "label": "Would you like a cup of coffee? I'd love a drink, I drink tea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.508,
+      "end": 968.648,
+      "label": "OK. Help me out with getting food. I got ya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.648,
+      "end": 971.928,
+      "label": "Help me out deep, man, cos I'm hungry. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 982.758,
+      "end": 987.728,
+      "label": "The idea I have for today's group is a bit of a challenge, but to maybe think -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.728,
+      "end": 991.008,
+      "label": "if you have the opportunity to talk to yourself",
+      "tier": "subtitle"
+    },
+    {
+      "start": 991.008,
+      "end": 995.278,
+      "label": "the day you went to jail, the day you were arrested - what would you say?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 995.278,
+      "end": 998.698,
+      "label": "At Summit, and along with Brian, I was attending a group called",
+      "tier": "subtitle"
+    },
+    {
+      "start": 998.698,
+      "end": 1002.548,
+      "label": "Recovery From Loss for patients who have killed family members.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.548,
+      "end": 1005.548,
+      "label": "I would tell myself...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1005.548,
+      "end": 1007.938,
+      "label": "that I need to seek out help when...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.438,
+      "end": 1012.858,
+      "label": "..when I get too excited about something. Or...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1012.858,
+      "end": 1015.998,
+      "label": "if I start hearing voices - go for help right away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1029.358,
+      "end": 1032.498,
+      "label": "What are you thinking about when you pray?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1032.498,
+      "end": 1036.628,
+      "label": "Erm, I think about drawing close to God, like the Bible says,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1036.628,
+      "end": 1039.528,
+      "label": "\"Draw nigh unto God, or draw nigh unto you.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1039.528,
+      "end": 1042.158,
+      "label": "\"Draw nigh unto you\"? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.158,
+      "end": 1046.328,
+      "label": "You're, like, with your heart, you're drawn close to God",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1046.328,
+      "end": 1048.208,
+      "label": "and he draws close to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1048.208,
+      "end": 1050.078,
+      "label": "Is there a voice?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.298,
+      "end": 1053.638,
+      "label": "Erm, usually, usually not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1053.638,
+      "end": 1057.578,
+      "label": "Erm, the Bible says, \"In the presence of God, there's fullness of joy.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.578,
+      "end": 1061.988,
+      "label": "And sometimes, sometimes God speaks to me but it's not, like,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1061.988,
+      "end": 1065.878,
+      "label": "it's not an audible voice - it's, like, in my spirit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1065.878,
+      "end": 1068.218,
+      "label": "Do you remember what they said at your treatment team?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.218,
+      "end": 1072.018,
+      "label": "One of your things was to have conversations with people. Do you remember?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1072.018,
+      "end": 1074.788,
+      "label": "Yeah. Er, something other than religion, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1076.428,
+      "end": 1079.518,
+      "label": "I just realised we were, kind of, breaking that rule.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1080.878,
+      "end": 1083.178,
+      "label": "Maybe that's OK? What do you think?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1083.178,
+      "end": 1085.848,
+      "label": "Well, I'm-I'm trying to be more well-rounded.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1085.848,
+      "end": 1088.148,
+      "label": "It's-it's hard because, you know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.148,
+      "end": 1091.328,
+      "label": "being locked up so long in these places,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.328,
+      "end": 1096.208,
+      "label": "only thing I really have had to turn to is my faith to get me through.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1096.208,
+      "end": 1098.368,
+      "label": "Would you like to play ping pong? Sure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.328,
+      "end": 1109.478,
+      "label": "Well played - nice shot! Thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.348,
+      "end": 1117.818,
+      "label": "So, right now - are you experiencing any symptoms like hearing voices,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1117.818,
+      "end": 1120.538,
+      "label": "or having any, er, suspicious...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.538,
+      "end": 1123.438,
+      "label": "Charles was meeting his new treatment team to discuss",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1123.438,
+      "end": 1127.798,
+      "label": "his movement level and check in with his psychiatrist, Doctor Singh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1127.798,
+      "end": 1131.698,
+      "label": "Doctor Singh, you know Charles? Have you worked with Charles before? Many years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.698,
+      "end": 1135.728,
+      "label": "Probably forgot about it... 2007 and 2009.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.728,
+      "end": 1140.738,
+      "label": "I came from Moritz and came here in 2009 and you let me go in 2011.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.738,
+      "end": 1144.818,
+      "label": "April, 2011. Oh, OK. Well, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.818,
+      "end": 1148.988,
+      "label": "It's, kind of, faintly remember your face, but I don't really remember.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1148.988,
+      "end": 1151.898,
+      "label": "But tell us about what, er, what's happening",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.898,
+      "end": 1154.568,
+      "label": "and how you're feeling today. What's going on?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.568,
+      "end": 1158.368,
+      "label": "I'm feeling, erm...better than I ever felt in my life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.368,
+      "end": 1162.774,
+      "label": "At the moment Charles' level - as far as where he can go",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1162.774,
+      "end": 1166.014,
+      "label": "in the hospital and outside - is level what? One?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1166.014,
+      "end": 1171.124,
+      "label": "Er, by default anybody that comes here onto the unit is on level one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1171.124,
+      "end": 1174.074,
+      "label": "I don't think that's going to be a long thing, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1174.074,
+      "end": 1176.984,
+      "label": "A week, two weeks? Generally about two weeks, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1176.984,
+      "end": 1180.124,
+      "label": "You have positive memories of Doctor Singh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1180.124,
+      "end": 1183.314,
+      "label": "Erm, all I'll say is, let me answer it this way -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1183.314,
+      "end": 1186.354,
+      "label": "do I have any negative memories of him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1186.354,
+      "end": 1189.024,
+      "label": "No, all positive. All positive of her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1189.024,
+      "end": 1193.714,
+      "label": "She was on the unit. Cos every time I see her, she always had a bright, happy face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1193.714,
+      "end": 1196.294,
+      "label": "So, you know. Everybody's cool, I guess.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1196.294,
+      "end": 1200.184,
+      "label": "Keep thinking about it, you come with some positives, at least on me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.184,
+      "end": 1202.674,
+      "label": "That's it, you don't think they're evaluating you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1202.674,
+      "end": 1206.744,
+      "label": "but you're really evaluating them, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1206.744,
+      "end": 1209.184,
+      "label": "OK, thanks a lot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1216.824,
+      "end": 1220.204,
+      "label": "Elsewhere on Charles' unit, I'd heard about another patient",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1220.204,
+      "end": 1225.174,
+      "label": "whose crime was said to be unusual - even by the standards of the hospital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1225.174,
+      "end": 1228.594,
+      "label": "Hey, Dean. We coming. You ready?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1228.594,
+      "end": 1232.154,
+      "label": "It involved a serious sexual assault on a close family member.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1233.464,
+      "end": 1235.534,
+      "label": "Hi, Dean. How ya doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1235.534,
+      "end": 1239.894,
+      "label": "His name was Dean. I wasn't sure how much he was willing to say about the incident.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1241.294,
+      "end": 1243.784,
+      "label": "Is there any of your stuff here that you'd like to show me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1243.784,
+      "end": 1247.624,
+      "label": "Yeah, the books and then the posters I got.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1247.624,
+      "end": 1251.514,
+      "label": "This is my gratitude list.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.514,
+      "end": 1254.614,
+      "label": "I did it one time when I was really feeling bad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1254.614,
+      "end": 1259.674,
+      "label": "And then this is my family. My dad, my mum and me when I was 16.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1261.694,
+      "end": 1264.834,
+      "label": "That's before you came in here. That's before I came in here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.834,
+      "end": 1269.144,
+      "label": "How often do they come and visit you? My mum's expected to come today, actually - hopefully.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1269.144,
+      "end": 1272.284,
+      "label": "And then my dad - they switch up the visiting days",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1272.284,
+      "end": 1276.264,
+      "label": "because that way I can spend more time with each of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1276.264,
+      "end": 1280.344,
+      "label": "What's your diagnosis? I actually have a little bit of confusion about that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1280.344,
+      "end": 1285.034,
+      "label": "Because I was...when I was first in here, I was bipolar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1285.034,
+      "end": 1288.734,
+      "label": "Now, I have mental disorder NOS on the Axis I.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1288.734,
+      "end": 1293.424,
+      "label": "Not otherwise specified? Right. Which means I have a lot of different things,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1293.424,
+      "end": 1295.774,
+      "label": "but no one diagnosis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1295.774,
+      "end": 1300.694,
+      "label": "I have borderline personality disorder and I don't... Which means?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1300.694,
+      "end": 1305.244,
+      "label": "..I don't actually know a lot about that. But I know, it's basically, it's not a...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1305.244,
+      "end": 1307.954,
+      "label": "People argue that it's not a mental illness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1307.954,
+      "end": 1310.354,
+      "label": "but then other people say it is a mental illness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1310.354,
+      "end": 1313.724,
+      "label": "So, there is some debate about that from what I heard on NPR.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1313.724,
+      "end": 1316.864,
+      "label": "You were found not guilty by reason of insanity, is that right? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1316.864,
+      "end": 1319.254,
+      "label": "What can you tell me about your offence?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.384,
+      "end": 1325.634,
+      "label": "Er, my offence was against a family member.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1325.634,
+      "end": 1330.274,
+      "label": "It hurt them horribly, actually. Erm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1331.494,
+      "end": 1335.384,
+      "label": "..because of me that person has PTSD.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1336.934,
+      "end": 1340.254,
+      "label": "But that person still comes to visit me every week.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1340.254,
+      "end": 1342.554,
+      "label": "That person forgives me for what I did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1346.394,
+      "end": 1348.464,
+      "label": "I don't deserve that forgiveness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1350.754,
+      "end": 1356.104,
+      "label": "How old were you? I was three months after my 18th birthday or four.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1356.104,
+      "end": 1361.214,
+      "label": "I forget which. About one month after I'd celebrated a graduation party from school.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.214,
+      "end": 1365.714,
+      "label": "What was it that made you commit the act that you did?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1366.834,
+      "end": 1369.224,
+      "label": "The delusion I was having...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.634,
+      "end": 1373.774,
+      "label": "..was that the person would enjoy it and respond.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1375.974,
+      "end": 1378.324,
+      "label": "And, I mean, I was told...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.324,
+      "end": 1380.994,
+      "label": "Why are you looking like that? Me? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.994,
+      "end": 1384.084,
+      "label": "I'm just lis... Sorry, I'm just listening. Oh, OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1384.084,
+      "end": 1387.934,
+      "label": "They told me that, er, that was a delusion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1387.934,
+      "end": 1392.904,
+      "label": "I mean, I know where I got that delusion. There was a style of underground comics",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.904,
+      "end": 1396.274,
+      "label": "that I was reading on the internet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1396.274,
+      "end": 1398.904,
+      "label": "and it kinda just warped my mind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1398.904,
+      "end": 1403.214,
+      "label": "Cos I was reading them for years, you know, years and years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.214,
+      "end": 1407.434,
+      "label": "On the day of the incident, was there anything different that happened?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1407.434,
+      "end": 1410.484,
+      "label": "No, and I'll tell you that - this is the mystery in my family.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1410.484,
+      "end": 1413.064,
+      "label": "It was the best day. I mean, it was a happy day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1413.064,
+      "end": 1416.104,
+      "label": "There was nothing that made you snap? No, I just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1417.794,
+      "end": 1419.854,
+      "label": "No. I just remember...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.824,
+      "end": 1427.074,
+      "label": "..I went and got a knife and then I walked in to her room.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1427.074,
+      "end": 1429.044,
+      "label": "I mean, that person's room.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1432.794,
+      "end": 1434.674,
+      "label": "What time of day?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1434.674,
+      "end": 1438.044,
+      "label": "I remember looking at the clock, it was like nine in the morning, 9:13.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1439.494,
+      "end": 1442.034,
+      "label": "How long did it last - the whole interlude?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1442.034,
+      "end": 1444.234,
+      "label": "Oh, God.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.234,
+      "end": 1447.464,
+      "label": "Less-less than 20 minutes. I mean...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1448.684,
+      "end": 1451.174,
+      "label": "HE SIGHS Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1451.174,
+      "end": 1454.874,
+      "label": "But I had a... For her - it was probably for a very long time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1454.874,
+      "end": 1457.174,
+      "label": "How did the police get involved?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1457.174,
+      "end": 1460.314,
+      "label": "I called them. You called them? I called them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1460.314,
+      "end": 1463.364,
+      "label": "I called on the phone to the police and I said,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1463.364,
+      "end": 1466.504,
+      "label": "\"I want to commit suicide.\" You know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.504,
+      "end": 1469.074,
+      "label": "Meanwhile, what was going on with the victim?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1469.074,
+      "end": 1471.654,
+      "label": "Erm, I have no idea. I wasn't there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1471.654,
+      "end": 1475.264,
+      "label": "My dad won't talk about it - what happened.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1475.264,
+      "end": 1478.174,
+      "label": "He tells me occasionally, but he says,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1478.174,
+      "end": 1480.704,
+      "label": "\"Son, it was either forgive you or kill you.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1481.974,
+      "end": 1484.034,
+      "label": "And I understand that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.064,
+      "end": 1487.454,
+      "label": "I understand why he said that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.494,
+      "end": 1488.814,
+      "label": "HE CLEARS HIS THROAT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1490.224,
+      "end": 1493.694,
+      "label": "Do you think? Yeah, I'm just thinking about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1493.734,
+      "end": 1498.474,
+      "label": "It's a... it's an unbelievable story. Yeah. That's the problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.644,
+      "end": 1501.894,
+      "label": "How do you mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1501.894,
+      "end": 1505.834,
+      "label": "Well, I thought you meant \"unbelievable\", like it sounds like farce, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.834,
+      "end": 1510.234,
+      "label": "Not farce but, erm, it's almost like a Greek tragedy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1510.234,
+      "end": 1514.734,
+      "label": "Oedipus? Yeah. Oedipus would be correct, probably.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1516.374,
+      "end": 1518.204,
+      "label": "I'm good to keep talking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1519.894,
+      "end": 1522.334,
+      "label": "Do you feel they've been able to help you here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1522.334,
+      "end": 1525.424,
+      "label": "They help me if I let them and they've helped me a lot lately.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1527.814,
+      "end": 1529.924,
+      "label": "There's very good doctors here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.614,
+      "end": 1535.134,
+      "label": "Thanks, Dean. Yep. OK, see you later. Yep, see ya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1545.914,
+      "end": 1548.964,
+      "label": "If you'd like to sign here. Yes, I would. How are you doing, today?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1548.964,
+      "end": 1551.774,
+      "label": "MUSIC: December, 1963 (Oh, What a Night) by Four Seasons",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.034,
+      "end": 1555.754,
+      "label": "MAN SINGS ALONG: # Oh, what a night",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.754,
+      "end": 1560.724,
+      "label": "# Late December back in '63",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1560.724,
+      "end": 1563.914,
+      "label": "# What a very special time for me. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.914,
+      "end": 1566.584,
+      "label": "I was back at Moritz in a therapy group with Thomas -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1566.584,
+      "end": 1570.754,
+      "label": "the patient whose diagnoses included antisocial personality disorder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.744,
+      "end": 1573.754,
+      "label": "# Oh, what a night",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1574.974,
+      "end": 1579.474,
+      "label": "# Why did it take so... to see the light?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1579.474,
+      "end": 1580.644,
+      "label": "# Seemed so wrong... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.644,
+      "end": 1583.504,
+      "label": "Since our last meeting, I'd read about his case.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1583.504,
+      "end": 1587.684,
+      "label": "Early one morning, he'd stabbed and killed a man at random in the street.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.684,
+      "end": 1590.544,
+      "label": "A 42-year-old dishwasher on his way to work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1591.904,
+      "end": 1597.104,
+      "label": "I was still struggling to connect to the gruesomeness of the crime with the Thomas I'd met.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1597.104,
+      "end": 1601.974,
+      "label": "I'd arranged for another interview - this time with his psychiatrist, Doctor Soehner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1601.974,
+      "end": 1606.434,
+      "label": "We didn't talk a great deal about your offence last time. Not much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1606.434,
+      "end": 1610.184,
+      "label": "Are you comfortable talking about it? Yeah, I'm OK with it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.184,
+      "end": 1611.784,
+      "label": "What can you say about it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1611.784,
+      "end": 1614.974,
+      "label": "That, er, I committed it. Erm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1614.974,
+      "end": 1619.004,
+      "label": "I admit that I was on drugs and I was using a lot of drugs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1619.004,
+      "end": 1623.314,
+      "label": "And I was off my medicine and I'm unpredictable when I'm off my medicine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1623.314,
+      "end": 1627.624,
+      "label": "When you come off of your medications, what kind of symptoms do you experience?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1627.624,
+      "end": 1631.374,
+      "label": "Er, hallucinations and erm... I'm hearing voices.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1631.374,
+      "end": 1633.764,
+      "label": "What did the voices say? Do you remember?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1633.764,
+      "end": 1636.584,
+      "label": "They told me to kill, kill, kill anybody.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1636.584,
+      "end": 1639.064,
+      "label": "I mean, just...it wasn't no particular person,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1639.064,
+      "end": 1642.584,
+      "label": "it just at random and to kill everybody cos they out to get you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1642.584,
+      "end": 1645.624,
+      "label": "Mm-hm. Do you remember when you first saw the victim?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.624,
+      "end": 1648.444,
+      "label": "Er, I think so. I was walking down the street, it was dark -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.444,
+      "end": 1652.334,
+      "label": "it was at night-time - and er... he was walking in front of me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1652.334,
+      "end": 1656.554,
+      "label": "and seemed like he had changed into a skeleton with, erm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1657.854,
+      "end": 1661.244,
+      "label": "..a cloak over his head and the voices told me to kill him now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1661.244,
+      "end": 1665.834,
+      "label": "They'd say, \"Do it now, do it now.\" They kept getting on my nerves, so I just did it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1665.834,
+      "end": 1670.564,
+      "label": "Had you had any other violent incidents before that? Er...no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1673.564,
+      "end": 1675.724,
+      "label": "First time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1675.724,
+      "end": 1679.104,
+      "label": "We talked about your diagnosis, didn't we? Right, paranoid schizophrenia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1679.104,
+      "end": 1684.304,
+      "label": "There's paranoid schizophrenia and then there's also an Axis II disorder, which is, erm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1684.304,
+      "end": 1687.824,
+      "label": "Er, what is that? Bipolar? Antisocial personality disorder. Oh, yeah, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1687.824,
+      "end": 1689.884,
+      "label": "That one, yeah. I remember that one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1691.664,
+      "end": 1693.774,
+      "label": "Can you talk about that a little bit?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1693.774,
+      "end": 1696.634,
+      "label": "Because as I understand it, that's hard to medicate?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1696.634,
+      "end": 1700.754,
+      "label": "Yes. Antisocial personality disorder is,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1700.754,
+      "end": 1705.914,
+      "label": "erm, basically someone who, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1705.914,
+      "end": 1709.244,
+      "label": "from their earlier days -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1709.244,
+      "end": 1713.504,
+      "label": "even before the age of 12 -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1713.504,
+      "end": 1718.294,
+      "label": "begin to, er...behave in a manner",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1718.294,
+      "end": 1723.864,
+      "label": "that is against the usual norms of society.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1723.864,
+      "end": 1727.714,
+      "label": "Running away from home, getting in trouble with the law -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1727.714,
+      "end": 1733.474,
+      "label": "and in very severe cases - it can include abuse of animals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1733.474,
+      "end": 1736.574,
+      "label": "Do you know how Thomas came by that diagnosis?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1739.944,
+      "end": 1743.744,
+      "label": "Well, younger years involved running away from home,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1743.744,
+      "end": 1746.744,
+      "label": "some defiance with authority,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1746.744,
+      "end": 1751.574,
+      "label": "erm... and even cruelty to animals, at one point.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1752.514,
+      "end": 1755.514,
+      "label": "Is that right, Thomas? Yeah, that's right. What was it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.514,
+      "end": 1758.374,
+      "label": "A cat. What did you do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1758.374,
+      "end": 1761.044,
+      "label": "Tied it to the railroad tracks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1761.044,
+      "end": 1764.514,
+      "label": "Why? I don't know. Just something to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1767.414,
+      "end": 1771.914,
+      "label": "And did a long prison sentence",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1771.914,
+      "end": 1775.384,
+      "label": "for 16 years. Yeah. For what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1775.384,
+      "end": 1777.264,
+      "label": "Attempted murder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1781.014,
+      "end": 1783.774,
+      "label": "During a mental illness episode?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1785.274,
+      "end": 1789.074,
+      "label": "Yeah, it was, it was... I think I was on the medicine then,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1789.074,
+      "end": 1791.564,
+      "label": "but it's not what you think.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1791.564,
+      "end": 1795.404,
+      "label": "What it was - my girlfriend said that I hurt...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1795.404,
+      "end": 1798.264,
+      "label": "assaulted her little daughter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1798.264,
+      "end": 1800.704,
+      "label": "Said you had assaulted her physically or sexually?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1800.704,
+      "end": 1803.184,
+      "label": "Physically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1803.184,
+      "end": 1806.514,
+      "label": "That, that wasn't true. She was just getting back at me for, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1806.514,
+      "end": 1808.764,
+      "label": "having an affair with another woman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1808.764,
+      "end": 1812.184,
+      "label": "So, the conviction was for, for what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1812.184,
+      "end": 1815.144,
+      "label": "Assault on a five-year-old, which I really didn't do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1815.144,
+      "end": 1816.964,
+      "label": "So you deny doing that? Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1818.144,
+      "end": 1822.264,
+      "label": "Can someone be not guilty by reason of insanity",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1822.264,
+      "end": 1825.074,
+      "label": "on the basis of a diagnosis",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1825.074,
+      "end": 1827.984,
+      "label": "of antisocial personality disorder?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1827.984,
+      "end": 1829.764,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1829.764,
+      "end": 1835.434,
+      "label": "Why not? It's not considered a legal mental illness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1835.434,
+      "end": 1840.314,
+      "label": "And thankfully the courts do not consider antisocial personality disorder",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1840.314,
+      "end": 1844.584,
+      "label": "to be a mental illness, otherwise everybody would be found",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1844.584,
+      "end": 1847.204,
+      "label": "not guilty by reason of insanity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1847.204,
+      "end": 1849.784,
+      "label": "Thanks, Doctor Soehner. OK. It was good to see you, Thomas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1849.784,
+      "end": 1852.924,
+      "label": "Let me know if you have any questions. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1852.924,
+      "end": 1856.624,
+      "label": "Thanks, brother. Thanks so much, Thomas. All right. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1856.624,
+      "end": 1859.674,
+      "label": "You dropped your keys. Oh, thank you. All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1862.304,
+      "end": 1866.704,
+      "label": "You know, I've got to know Thomas a tiny bit and found him pleasant to be around",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1866.704,
+      "end": 1870.504,
+      "label": "and then when you read out the list of things that had happened in his past,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1870.504,
+      "end": 1873.504,
+      "label": "I was, I was quite shocked.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1873.504,
+      "end": 1877.534,
+      "label": "And, erm...it made me think...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1877.534,
+      "end": 1880.724,
+      "label": "It would be a scary thought to think of him...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1882.834,
+      "end": 1886.024,
+      "label": "..at large in the community. Absolutely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1886.024,
+      "end": 1889.484,
+      "label": "Particularly if he's not taking his medications",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1889.484,
+      "end": 1893.284,
+      "label": "and is using substances - very scary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1919.824,
+      "end": 1923.994,
+      "label": "I was back at Kosar for breakfast with a patient named Christian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1923.994,
+      "end": 1926.474,
+      "label": "He was in for assaulting a police officer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1926.474,
+      "end": 1928.864,
+      "label": "What's your story? How long have you been here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1928.864,
+      "end": 1931.024,
+      "label": "This my second stint here on this charge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1931.024,
+      "end": 1934.824,
+      "label": "I've been here about, er, four months.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1934.824,
+      "end": 1936.604,
+      "label": "What's your diagnosis?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1936.604,
+      "end": 1938.054,
+      "label": "Paranoid Schizophrenia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1938.054,
+      "end": 1941.194,
+      "label": "I've got audio and visual hallucinations,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1941.194,
+      "end": 1943.354,
+      "label": "like, I'll get the sky talking to me, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1943.354,
+      "end": 1948.554,
+      "label": "The sky? The sky, sky, big... The clouds, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1948.554,
+      "end": 1950.384,
+      "label": "Saying?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1950.384,
+      "end": 1953.994,
+      "label": "Well, I remember one time I was trying to go to college",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1953.994,
+      "end": 1958.214,
+      "label": "and, er, I looked up and the sky was like, \"Go away!\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1958.214,
+      "end": 1959.944,
+      "label": "I'm like, \"Huh?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1959.944,
+      "end": 1965.194,
+      "label": "\"You don't belong here.\" I was like, \"Oh, man.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1965.194,
+      "end": 1967.304,
+      "label": "I gave up going to college that day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1967.304,
+      "end": 1970.774,
+      "label": "How are you doing in here? How's it going?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1970.774,
+      "end": 1973.544,
+      "label": "Pretty smooth, erm, I'm recovering.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1974.994,
+      "end": 1979.214,
+      "label": "Yeah, I get a kick out of this place, I enjoy it a lot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1979.214,
+      "end": 1983.944,
+      "label": "Really? Yeah. I didn't think you were going to say that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1983.944,
+      "end": 1986.764,
+      "label": "Sorry about that! Do you know Dean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1986.764,
+      "end": 1989.524,
+      "label": "Dean, yeah, Dean, yeah, I hang out with Dean.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1989.524,
+      "end": 1992.154,
+      "label": "Do you talk about each other's cases?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1992.154,
+      "end": 1994.214,
+      "label": "Not all that often, that doesn't come up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1994.214,
+      "end": 1996.234,
+      "label": "Dean doesn't talk about his case at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1996.234,
+      "end": 1999.654,
+      "label": "Dean will not tell you what he has done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1999.654,
+      "end": 2001.014,
+      "label": "He's really ashamed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2004.344,
+      "end": 2007.344,
+      "label": "What's up? How you doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2007.344,
+      "end": 2011.274,
+      "label": "Man, I woke up five minutes ago, I'm surprised I'm standing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2011.274,
+      "end": 2013.574,
+      "label": "So, what you been up to, Christian?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2013.574,
+      "end": 2015.924,
+      "label": "Oh, nothing, bro, I've just woken up myself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2017.234,
+      "end": 2020.284,
+      "label": "Do you two ever talk about your diagnoses?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2020.284,
+      "end": 2023.324,
+      "label": "I ask him some days how the voices are going",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2023.324,
+      "end": 2026.794,
+      "label": "because I know he has that sometimes, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2026.794,
+      "end": 2028.384,
+      "label": "They're not voices...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2028.384,
+      "end": 2032.704,
+      "label": "In a way, what Christian's dealing with is fairly, erm,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2032.704,
+      "end": 2036.354,
+      "label": "common as far as mental illness goes, which is auditory",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2036.354,
+      "end": 2040.484,
+      "label": "and visual hallucinations related to schizophrenia, is that right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2040.484,
+      "end": 2043.714,
+      "label": "Yeah. But you've got something a little more, erm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2043.714,
+      "end": 2046.154,
+      "label": "Complex.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2046.154,
+      "end": 2048.784,
+      "label": "Yeah, I have narcissistic attention-seeking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2048.784,
+      "end": 2050.514,
+      "label": "and a little bit of antisocial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2052.954,
+      "end": 2055.624,
+      "label": "So, I was speaking with the, er, treatment team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2055.624,
+      "end": 2057.734,
+      "label": "I would like to meet with you tomorrow afternoon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2057.734,
+      "end": 2059.934,
+      "label": "to do your risk assessment and... Oh, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2059.934,
+      "end": 2061.724,
+      "label": "Come by my office at three if you can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2061.724,
+      "end": 2064.344,
+      "label": "Dean is seeing his treatment team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2064.344,
+      "end": 2067.484,
+      "label": "Though patients generally see their teams once a month,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2067.484,
+      "end": 2071.654,
+      "label": "due to his special needs, Dean gets meetings every Wednesday.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2071.654,
+      "end": 2075.174,
+      "label": "Yeah, I have a question. Erm, can I get a CD player",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2075.174,
+      "end": 2079.724,
+      "label": "because I've been wanting to get, you never hear the great choruses...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2079.724,
+      "end": 2079.764,
+      "label": "Are we talking about a personal",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2079.764,
+      "end": 2081.784,
+      "label": "CD player?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2081.784,
+      "end": 2081.824,
+      "label": "Yeah, for me, you know or can you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2081.824,
+      "end": 2086.194,
+      "label": "have them for everybody? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2086.194,
+      "end": 2088.534,
+      "label": "Oh. I just want to make sure we were on the same page.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2088.534,
+      "end": 2092.474,
+      "label": "Yeah, it would cut down on my cost. You can give me one of yours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2092.474,
+      "end": 2094.534,
+      "label": "No. Oh. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2094.534,
+      "end": 2097.064,
+      "label": "I still can't get an MP3 player. No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2097.064,
+      "end": 2099.734,
+      "label": "OK. Or a DVD player? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2099.734,
+      "end": 2102.084,
+      "label": "OK, I didn't think so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2103.584,
+      "end": 2106.627,
+      "label": "I mean I had them both. Never mind forget about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2106.627,
+      "end": 2109.727,
+      "label": "Any more questions? Nope, not really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2109.727,
+      "end": 2113.707,
+      "label": "All right. OK, thanks. Yeah. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2113.707,
+      "end": 2115.397,
+      "label": "See you later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2115.397,
+      "end": 2117.597,
+      "label": "Thank you, Dean. Bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2121.487,
+      "end": 2122.947,
+      "label": "Fucking waste of time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2125.047,
+      "end": 2127.677,
+      "label": "That's something he gets on this unit, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2127.677,
+      "end": 2133.117,
+      "label": "A weekly check in meeting, but that's not typical, is that right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2133.117,
+      "end": 2136.397,
+      "label": "No, it's not typical but if somebody needs that,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2136.397,
+      "end": 2138.037,
+      "label": "that's what we'll give em.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2138.037,
+      "end": 2142.957,
+      "label": "It keeps him... from a patient being able to split staff",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2142.957,
+      "end": 2146.947,
+      "label": "and coming to whoever's door, several times a day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2146.947,
+      "end": 2149.897,
+      "label": "if this person says no, then I'll maybe go ask this person,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2149.897,
+      "end": 2153.037,
+      "label": "where then you just jot it down and come and ask us every week.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2153.037,
+      "end": 2156.927,
+      "label": "Playing mum off against dad? Exactly, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2156.927,
+      "end": 2159.137,
+      "label": "He requires a little more attention, maybe,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2159.137,
+      "end": 2161.097,
+      "label": "than some of the other patients? Yes, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2161.097,
+      "end": 2165.887,
+      "label": "In the past, let's just say his behaviour was very, very",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2165.887,
+      "end": 2168.597,
+      "label": "different, especially if someone said, \"No.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2169.637,
+      "end": 2172.537,
+      "label": "Disruptive? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2174.417,
+      "end": 2175.817,
+      "label": "But not assaultive?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2177.837,
+      "end": 2180.607,
+      "label": "Well, there was assaultive behaviour in the past.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2180.607,
+      "end": 2184.307,
+      "label": "On patients? On patients. And staff?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2184.307,
+      "end": 2186.977,
+      "label": "I don't recall about that, I'd have to look at his old risk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2186.977,
+      "end": 2188.857,
+      "label": "assessment, so I'd prefer not to say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2188.857,
+      "end": 2193.217,
+      "label": "Erm, but, yeah, assaultive behaviour was an issue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2193.217,
+      "end": 2198.607,
+      "label": "It sounds like he is making progress in his recovery, in his treatment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2198.607,
+      "end": 2201.747,
+      "label": "I think so. I've known Dean for several years, you know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2201.747,
+      "end": 2203.897,
+      "label": "nobody's perfect, I get that,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2203.897,
+      "end": 2208.447,
+      "label": "but the difference is, to me, pretty striking, from where he was before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2228.417,
+      "end": 2231.697,
+      "label": "It was lunchtime and a chance to catch up with Charles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2233.857,
+      "end": 2237.837,
+      "label": "What you been up to, man? What's going on over there in England, man?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2237.837,
+      "end": 2241.407,
+      "label": "Well, erm... Fast cars and what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2241.407,
+      "end": 2244.127,
+      "label": "Just the usual.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2245.767,
+      "end": 2247.687,
+      "label": "You seem very well. I'm very well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2247.687,
+      "end": 2251.947,
+      "label": "Like, erm... And mentally - you feel well?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2251.947,
+      "end": 2254.057,
+      "label": "I feel very well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2254.057,
+      "end": 2256.077,
+      "label": "Better than I ever felt in my life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2257.387,
+      "end": 2261.697,
+      "label": "Would you like to stand trial if you're competent to stand trial?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2261.697,
+      "end": 2264.377,
+      "label": "You know, they're kind of like baby rapists in the courtroom",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2264.377,
+      "end": 2269.247,
+      "label": "and the judge, OK, the lawyers lead the baby-raping organisation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2270.377,
+      "end": 2272.527,
+      "label": "But do you really believe that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2272.527,
+      "end": 2274.407,
+      "label": "The lawyers, man, they...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2274.407,
+      "end": 2278.107,
+      "label": "I hate baby-rapers, man, I can't stand 'em.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2278.107,
+      "end": 2280.967,
+      "label": "What makes you think that lawyers are baby-rapers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2280.967,
+      "end": 2283.127,
+      "label": "I'm going to tell you why.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2283.127,
+      "end": 2289.967,
+      "label": "It's the hi... O-B-A, yeah, it's the Ohio Bar Association,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2289.967,
+      "end": 2293.487,
+      "label": "but it's concealed in this secret society.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2293.487,
+      "end": 2297.847,
+      "label": "The OBA really stands for Ohio Baby Abusers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2297.847,
+      "end": 2300.427,
+      "label": "that's their secret society, lawyers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2304.317,
+      "end": 2308.857,
+      "label": "Would you like to be found competent to stand trial?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2308.857,
+      "end": 2314.017,
+      "label": "That it still leads back to baby-rapers, it leads right back to 'em.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2314.017,
+      "end": 2316.547,
+      "label": "You know what? If all of a sudden God would say,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2316.547,
+      "end": 2316.587,
+      "label": "\"Yes, please,\" so I can get in",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2316.587,
+      "end": 2319.177,
+      "label": "that courtroom,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2319.177,
+      "end": 2322.787,
+      "label": "ooh, just, hmm, all I want is one of 'em.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2322.787,
+      "end": 2325.687,
+      "label": "I said if I wasn't serving God, I would think all kind of stupid",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2325.687,
+      "end": 2328.547,
+      "label": "things, I wouldn't want to go back to court and I'd be thinking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2328.547,
+      "end": 2332.017,
+      "label": "stupid things, but I don't think it, because I try to push it out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2332.017,
+      "end": 2333.617,
+      "label": "Charles. What? Stay with me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2333.617,
+      "end": 2337.037,
+      "label": "How long before you get your conditional release, do you think?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2337.037,
+      "end": 2339.287,
+      "label": "Erm, I got to make level four and it shouldn't take me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2339.287,
+      "end": 2341.817,
+      "label": "long to make a level four, cos I ain't going to be clowning -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2341.817,
+      "end": 2344.767,
+      "label": "I go along with the rules always, I don't cause no trouble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2344.767,
+      "end": 2347.117,
+      "label": "But then if you got to court to get your level four,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2347.117,
+      "end": 2350.117,
+      "label": "won't there be lawyers there for that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2350.117,
+      "end": 2353.297,
+      "label": "Erm, I don't have to, erm, work with them, I stay away from them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2353.297,
+      "end": 2355.737,
+      "label": "I get away from them, I tell them to get away from me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2355.737,
+      "end": 2357.377,
+      "label": "and just do what ya'll going to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2357.377,
+      "end": 2360.147,
+      "label": "I ain't got to talk to 'em or I don't have to work with 'em.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2360.147,
+      "end": 2364.317,
+      "label": "I don't have to work with them... I got one way or the other,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2364.317,
+      "end": 2366.097,
+      "label": "I got to do something.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2379.977,
+      "end": 2383.257,
+      "label": "Back at Summit and Brian was in the running for a possible",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2383.257,
+      "end": 2385.457,
+      "label": "change in his movement level.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2385.457,
+      "end": 2389.167,
+      "label": "He'd been scheduled to be evaluated by a forensic review team or",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2389.167,
+      "end": 2393.057,
+      "label": "FRT, but there were still concerns that some of his religious",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2393.057,
+      "end": 2395.257,
+      "label": "beliefs might be a problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2395.257,
+      "end": 2397.977,
+      "label": "I caught up with Doctor Rukseniene.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2397.977,
+      "end": 2400.277,
+      "label": "How is everything going here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2401.677,
+      "end": 2404.257,
+      "label": "Erm, things are stable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2404.257,
+      "end": 2409.417,
+      "label": "Erm, I mean, unfortunately, Brian is not getting FRT this week.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2409.417,
+      "end": 2412.927,
+      "label": "OK, cos he was expecting to. He was expecting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2412.927,
+      "end": 2416.677,
+      "label": "I have the feeling that maybe with Brian, it's more complicated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2418.037,
+      "end": 2420.477,
+      "label": "Well, yes, it is, erm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2420.477,
+      "end": 2424.177,
+      "label": "I mean, his behaviour is perfect,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2424.177,
+      "end": 2429.527,
+      "label": "however, he still has the same beliefs that from clinical",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2429.527,
+      "end": 2432.247,
+      "label": "perspective, would consider to be psychosis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2432.247,
+      "end": 2436.327,
+      "label": "Really. He has psychosis?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2436.327,
+      "end": 2439.467,
+      "label": "That's the main symptom of his illness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2439.467,
+      "end": 2443.587,
+      "label": "He was hearing voices, so he believes that was the enemy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2443.587,
+      "end": 2449.077,
+      "label": "speaking to him, erm, we call that a hallucination.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2449.077,
+      "end": 2451.417,
+      "label": "Are you choosing your words carefully?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2451.417,
+      "end": 2455.967,
+      "label": "Yes, because, erm, there is a large group of people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2455.967,
+      "end": 2457.837,
+      "label": "who have the same beliefs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2457.837,
+      "end": 2460.327,
+      "label": "Who are not considered to be mentally ill?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2460.327,
+      "end": 2461.867,
+      "label": "Absolutely, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2465.767,
+      "end": 2467.217,
+      "label": "Here's a good one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2467.217,
+      "end": 2470.307,
+      "label": "It says, \"When at night you cannot sleep,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2470.307,
+      "end": 2473.267,
+      "label": "\"talk to the shepherd and stop counting sheep.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2475.937,
+      "end": 2480.197,
+      "label": "\"When there is too much bad news, catch up on the good news, don't",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2480.197,
+      "end": 2485.167,
+      "label": "\"tell God how big your storm is, tell the storm how big your God is.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2485.167,
+      "end": 2487.417,
+      "label": "Tell the storm how big God is?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2487.417,
+      "end": 2488.877,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2488.877,
+      "end": 2490.747,
+      "label": "Nice out here, isn't it? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2494.497,
+      "end": 2496.277,
+      "label": "You loved your mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2497.877,
+      "end": 2500.497,
+      "label": "There was no reason for you to be angry with her?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2500.497,
+      "end": 2503.777,
+      "label": "No. She never did anything to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2503.777,
+      "end": 2508.937,
+      "label": "Had you ever fallen out with her in some way? No, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2512.217,
+      "end": 2514.797,
+      "label": "How old was she, when you killed her?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2514.797,
+      "end": 2517.607,
+      "label": "I think she was 48.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2517.607,
+      "end": 2520.137,
+      "label": "I think s-somewhere around 48.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2524.447,
+      "end": 2527.967,
+      "label": "I mean it's just a terrible tragedy that, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2531.157,
+      "end": 2533.547,
+      "label": "..really wrecked the whole family, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2534.717,
+      "end": 2537.247,
+      "label": "When I think about my brother, you know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2537.247,
+      "end": 2543.817,
+      "label": "his loss, you know, cos he was only 17 at the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2545.497,
+      "end": 2547.567,
+      "label": "I wish I could contact my brother,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2547.567,
+      "end": 2550.607,
+      "label": "write him a letter and just tell him how sorry I am.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2551.687,
+      "end": 2553.047,
+      "label": "Why can't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2553.047,
+      "end": 2557.317,
+      "label": "Well, through the courts my dad and brother have a restraining order",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2557.317,
+      "end": 2559.187,
+      "label": "which says I can't contact them ever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2560.737,
+      "end": 2563.597,
+      "label": "Ever? Even after 20 years?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2565.897,
+      "end": 2567.347,
+      "label": "So...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2567.347,
+      "end": 2570.767,
+      "label": "If a condition of you getting back in touch",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2570.767,
+      "end": 2573.767,
+      "label": "with your brother and father again was that you...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2575.597,
+      "end": 2578.977,
+      "label": "..that you accepted that your mother was not possessed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2578.977,
+      "end": 2582.587,
+      "label": "if that was the condition, would you be able to do that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2587.317,
+      "end": 2589.477,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2589.477,
+      "end": 2592.897,
+      "label": "I wish I could turn back the time, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2592.897,
+      "end": 2594.537,
+      "label": "I can't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2613.947,
+      "end": 2616.147,
+      "label": "I was heading out of the hospital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2616.147,
+      "end": 2618.867,
+      "label": "I'd made an arrangement to meet the victim",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2618.867,
+      "end": 2621.207,
+      "label": "of Dean's sexual assault -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2621.207,
+      "end": 2623.457,
+      "label": "his mother, Cathy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2623.457,
+      "end": 2625.097,
+      "label": "Hi, Cathy? Hi!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2625.097,
+      "end": 2627.257,
+      "label": "Hi, Louis. Can we come in? Come on in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2627.257,
+      "end": 2629.977,
+      "label": "How do you do? Nice to meet you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2629.977,
+      "end": 2632.787,
+      "label": "Dean was our Christmas card every year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2632.787,
+      "end": 2635.837,
+      "label": "Just Dean? You wouldn't put yourself or your husband on there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2635.837,
+      "end": 2638.087,
+      "label": "No, just the baby.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2638.087,
+      "end": 2639.347,
+      "label": "Cute kid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2639.347,
+      "end": 2641.177,
+      "label": "Darling little boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2641.177,
+      "end": 2644.607,
+      "label": "And he's quite a ham, I mean he'd let us take picture after picture.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2644.607,
+      "end": 2646.337,
+      "label": "Did he? He enjoyed the attention.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2646.337,
+      "end": 2649.337,
+      "label": "Yes. Was he well behaved as a small boy?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2649.337,
+      "end": 2651.497,
+      "label": "As a small child, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2651.497,
+      "end": 2654.537,
+      "label": "Most of our difficulties started when he went to school.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2654.537,
+      "end": 2655.897,
+      "label": "Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2655.897,
+      "end": 2659.787,
+      "label": "Yeah. His behaviour in school was...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2659.787,
+      "end": 2661.757,
+      "label": "just bad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2661.757,
+      "end": 2663.117,
+      "label": "Attention seeking?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2663.117,
+      "end": 2665.467,
+      "label": "Oh, yeah, very much so,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2665.467,
+      "end": 2667.477,
+      "label": "and very manipulative.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2667.477,
+      "end": 2668.607,
+      "label": "Of who?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2668.607,
+      "end": 2669.827,
+      "label": "Everybody.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2669.827,
+      "end": 2673.897,
+      "label": "Then, when he got, I would say middle school,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2673.897,
+      "end": 2678.967,
+      "label": "he did start becoming more physical,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2678.967,
+      "end": 2682.147,
+      "label": "like he would get angry and throw a desk,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2682.147,
+      "end": 2683.697,
+      "label": "or hit a wall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2683.697,
+      "end": 2684.967,
+      "label": "Um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2684.967,
+      "end": 2689.977,
+      "label": "He sat in the principal's office once with a pencil to his neck,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2689.977,
+      "end": 2696.357,
+      "label": "you know, and was going to threaten to hurt himself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2696.357,
+      "end": 2701.087,
+      "label": "This was, I'm thinking, tenth grade.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2701.127,
+      "end": 2705.547,
+      "label": "Tenth grade is around 15, 16, so that was before the incident.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2705.547,
+      "end": 2709.107,
+      "label": "Something's really changed there, hasn't it? Mm-hm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2709.107,
+      "end": 2712.337,
+      "label": "It's not just that he's become much heavier,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2712.337,
+      "end": 2715.387,
+      "label": "there's a little bit of a darkness around the eyes. I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2715.387,
+      "end": 2718.627,
+      "label": "Had he changed personality-wise there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2718.627,
+      "end": 2721.107,
+      "label": "He started getting more moody, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2721.107,
+      "end": 2724.487,
+      "label": "More...angry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2724.487,
+      "end": 2728.517,
+      "label": "Was Dean picking up new diagnoses as he went along? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2728.517,
+      "end": 2730.107,
+      "label": "Like what? What were they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2730.107,
+      "end": 2734.557,
+      "label": "Well, it all started out with attention deficit disorder,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2734.557,
+      "end": 2739.627,
+      "label": "and then oppositional defiant disorder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2739.627,
+      "end": 2743.047,
+      "label": "He mentioned borderline personality disorder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2743.047,
+      "end": 2746.377,
+      "label": "Well, and that's been since he's been at...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2746.377,
+      "end": 2747.637,
+      "label": "At the hospital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2747.637,
+      "end": 2749.847,
+      "label": "At the hospital. Kosar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2749.847,
+      "end": 2752.607,
+      "label": "Which was kind of a whole new thing for me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2752.607,
+      "end": 2757.487,
+      "label": "I mean, it's like that's who he is, as opposed to having a...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2759.547,
+      "end": 2760.817,
+      "label": "..condition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2760.817,
+      "end": 2763.387,
+      "label": "He was 18 when the incident occurred. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2763.387,
+      "end": 2767.327,
+      "label": "You were at home. Mm. Your husband was somewhere else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2767.327,
+      "end": 2769.157,
+      "label": "My husband was at work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2769.157,
+      "end": 2771.357,
+      "label": "And Dean was at home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2771.357,
+      "end": 2774.267,
+      "label": "I mean, how much are you able to talk about what happened?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2774.267,
+      "end": 2776.047,
+      "label": "Um... We'll give it a go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2776.047,
+      "end": 2778.347,
+      "label": "He came in? I was getting ready.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2778.347,
+      "end": 2781.537,
+      "label": "I was upstairs getting ready to take him for his appointment",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2781.537,
+      "end": 2783.077,
+      "label": "at the social security,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2783.077,
+      "end": 2787.107,
+      "label": "and he come in the room and he had a knife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2788.657,
+      "end": 2790.347,
+      "label": "He threw me down and um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2792.367,
+      "end": 2793.677,
+      "label": "He assaulted me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2794.897,
+      "end": 2796.487,
+      "label": "Was he naked when he came in?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2796.487,
+      "end": 2798.267,
+      "label": "No. He was clothed?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2798.267,
+      "end": 2801.317,
+      "label": "No, he was clothed the whole time. The whole time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2801.317,
+      "end": 2804.267,
+      "label": "So, he didn't actually...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2804.267,
+      "end": 2805.907,
+      "label": "The... It...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2810.927,
+      "end": 2815.377,
+      "label": "It was a sexual assault. There was no penile penetration.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2816.597,
+      "end": 2820.116,
+      "label": "He ripped my top, ripped my bra,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2820.116,
+      "end": 2822.936,
+      "label": "my pants were around my ankles...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2822.936,
+      "end": 2824.526,
+      "label": "Um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2828.086,
+      "end": 2829.026,
+      "label": "So...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2830.296,
+      "end": 2831.936,
+      "label": "Were you fighting him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2831.936,
+      "end": 2833.716,
+      "label": "No, not really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2833.716,
+      "end": 2837.696,
+      "label": "Just saying, \"Dean, don't do this, stop this\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2837.696,
+      "end": 2839.806,
+      "label": "He had that knife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2839.806,
+      "end": 2842.016,
+      "label": "Was he holding the knife?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2842.016,
+      "end": 2843.606,
+      "label": "Uh-huh, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2843.606,
+      "end": 2847.736,
+      "label": "I was so worried that he would realise what he was doing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2847.736,
+      "end": 2849.376,
+      "label": "and hurt himself,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2849.376,
+      "end": 2851.626,
+      "label": "I mean, more than thinking about...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2853.266,
+      "end": 2855.136,
+      "label": "Yeah, I know it's crazy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2855.136,
+      "end": 2857.346,
+      "label": "In a way, it's not a million miles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2857.346,
+      "end": 2861.416,
+      "label": "from holding his pencil at his neck when he's at the principal's office.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2861.416,
+      "end": 2865.126,
+      "label": "I mean, I've been told, you know, I've been in counselling, of course,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2865.126,
+      "end": 2870.326,
+      "label": "that he knows...knew how to do me, how to...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2870.326,
+      "end": 2872.996,
+      "label": "He knew how to manipulate you? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2872.996,
+      "end": 2876.136,
+      "label": "What do you think he was trying to achieve?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2876.136,
+      "end": 2878.156,
+      "label": "I'm not sure. I have...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2880.596,
+      "end": 2885.846,
+      "label": "My latest theory is it was something he wanted to do,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2885.846,
+      "end": 2887.676,
+      "label": "and he did it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2890.486,
+      "end": 2893.816,
+      "label": "He said that he called the police, but you didn't. He did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2893.816,
+      "end": 2896.626,
+      "label": "Do you think in some way he wanted to be hospitalised?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2896.626,
+      "end": 2898.786,
+      "label": "You know, I've thought that,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2898.786,
+      "end": 2901.686,
+      "label": "you know, I've thought that through the years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2901.686,
+      "end": 2904.596,
+      "label": "You know, was he scared of being out of school?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2904.596,
+      "end": 2907.266,
+      "label": "You know, the routine being changed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2907.266,
+      "end": 2911.106,
+      "label": "What's he going to do? Was it, \"Am I going to have to get a job?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2911.106,
+      "end": 2912.936,
+      "label": "He's 25 now, is that right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2912.936,
+      "end": 2916.216,
+      "label": "You still have what you consider to be a good relationship?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2916.216,
+      "end": 2917.536,
+      "label": "Yeah, we do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2917.536,
+      "end": 2919.036,
+      "label": "And his dad does too?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2919.036,
+      "end": 2921.466,
+      "label": "Yes. Yeah, remarkably.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2921.466,
+      "end": 2924.006,
+      "label": "You know, my husband doesn't talk a lot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2924.006,
+      "end": 2930.376,
+      "label": "I do wonder sometimes how he has managed to cope with it all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2931.976,
+      "end": 2935.016,
+      "label": "How has Dean changed since then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2935.016,
+      "end": 2936.796,
+      "label": "Has he changed?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2936.796,
+      "end": 2940.836,
+      "label": "I've seen more change in Dean in the last, just the last year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2940.836,
+      "end": 2946.506,
+      "label": "He does seem to care more about other people, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2946.506,
+      "end": 2951.006,
+      "label": "I mean, he'll send a card home, which doesn't sound like much,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2951.006,
+      "end": 2953.296,
+      "label": "but for him, it kinda is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2953.296,
+      "end": 2956.906,
+      "label": "Do you ever think he could do something like that again to you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2959.866,
+      "end": 2961.736,
+      "label": "I would like to think not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2961.736,
+      "end": 2964.736,
+      "label": "I don't think he'll ever have the opportunity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2964.736,
+      "end": 2967.836,
+      "label": "I don't think we'll ever be alone together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2967.836,
+      "end": 2970.786,
+      "label": "And, I mean, who knows, maybe that'll change some day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2970.786,
+      "end": 2973.556,
+      "label": "but right now I don't think so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2973.556,
+      "end": 2977.816,
+      "label": "I think we should always have somebody with us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2987.426,
+      "end": 2990.986,
+      "label": "I was struck by Dean's mother's courage and her dignity,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2990.986,
+      "end": 2994.976,
+      "label": "and puzzled by the strangeness of Dean's case.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2994.976,
+      "end": 2998.066,
+      "label": "A young man seemingly victimised by his condition,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2998.066,
+      "end": 3003.086,
+      "label": "who, in turn, victimised the person who cared most for him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3021.786,
+      "end": 3025.586,
+      "label": "At Kosar, patients and staff were getting ready for Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3027.226,
+      "end": 3030.276,
+      "label": "For all the flaws in our understanding of mental illness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3030.276,
+      "end": 3033.836,
+      "label": "I'd come to see the hospitals as deeply humane places,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3033.836,
+      "end": 3036.326,
+      "label": "attempting to provide care,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3036.326,
+      "end": 3040.076,
+      "label": "even in the most ambiguous and confusing cases.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3043.256,
+      "end": 3047.296,
+      "label": "On Dean's unit, I had an appointment with another patient called Paul.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3047.296,
+      "end": 3049.216,
+      "label": "Hi, Paul. How are you doing? Louis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3049.216,
+      "end": 3051.746,
+      "label": "Doing good, glad to meet you. Nice to meet you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3051.746,
+      "end": 3053.716,
+      "label": "Have you got a few minutes? Yes, I do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3053.716,
+      "end": 3055.916,
+      "label": "How long have you been at the hospital?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3055.916,
+      "end": 3059.196,
+      "label": "I've been here about two months, since the middle of July, I believe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3059.196,
+      "end": 3060.936,
+      "label": "And you missed a court date?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3060.936,
+      "end": 3063.366,
+      "label": "Yep, February is when they arrested me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3063.366,
+      "end": 3065.716,
+      "label": "and I've been in jail up until two months ago",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3065.716,
+      "end": 3067.076,
+      "label": "for missing that court date,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3067.076,
+      "end": 3069.416,
+      "label": "without actually being convicted of anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3069.416,
+      "end": 3072.466,
+      "label": "So you haven't gone to trial yet? No, I've been waiting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3072.466,
+      "end": 3074.296,
+      "label": "What are they accusing you of?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3074.296,
+      "end": 3079.126,
+      "label": "The court part of it is what they accused...what I was arrested for,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3079.126,
+      "end": 3082.546,
+      "label": "it was er...child pornography on my computer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3082.546,
+      "end": 3085.306,
+      "label": "I was trying for legal X-rated files.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3085.306,
+      "end": 3086.716,
+      "label": "Pornography?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3086.716,
+      "end": 3089.946,
+      "label": "I didn't double check what was coming down over the internet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3089.946,
+      "end": 3092.946,
+      "label": "I was waiting until I would get like 180 gigabytes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3092.946,
+      "end": 3094.826,
+      "label": "that was what I was shooting for,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3094.826,
+      "end": 3098.716,
+      "label": "and I was just short of that when they caught my channel,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3098.716,
+      "end": 3100.356,
+      "label": "what do you call it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3100.356,
+      "end": 3102.886,
+      "label": "Internet connection had some illegal files on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3102.886,
+      "end": 3105.136,
+      "label": "They have an electronic way of doing that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3105.136,
+      "end": 3108.656,
+      "label": "Do you have an interest in child pornography? No, I don't, not a bit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3108.656,
+      "end": 3110.386,
+      "label": "I hate that stuff, I really do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3110.386,
+      "end": 3112.456,
+      "label": "But the child part is what surprised me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3112.456,
+      "end": 3114.886,
+      "label": "when I found out that was going on my computer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3114.886,
+      "end": 3117.796,
+      "label": "They thought I deliberately did it in order to distribute it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3117.796,
+      "end": 3121.406,
+      "label": "Just by sharing files on the internet,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3121.406,
+      "end": 3123.236,
+      "label": "that's considered distribution.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3123.236,
+      "end": 3124.356,
+      "label": "You're kidding!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3124.356,
+      "end": 3128.676,
+      "label": "Well, see, I don't know where anyone that was getting those files,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3128.676,
+      "end": 3131.486,
+      "label": "you mean that's what they were talking about?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3131.486,
+      "end": 3133.636,
+      "label": "Probably. Oh, boy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3133.636,
+      "end": 3135.376,
+      "label": "Are you OK over there, Charles?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3137.246,
+      "end": 3143.246,
+      "label": "Yeah, I'm OK, and, you know, thinking about some things,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3143.246,
+      "end": 3146.716,
+      "label": "and, you've been asking me about some things,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3146.716,
+      "end": 3151.216,
+      "label": "and um...about some malingering stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3151.216,
+      "end": 3154.966,
+      "label": "You know, you've been asking about it and er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3154.966,
+      "end": 3157.926,
+      "label": "I ain't saying I'm malingering, let's put that on record.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3157.926,
+      "end": 3160.926,
+      "label": "I ain't saying I'm not malingering, let's put that on record.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3160.926,
+      "end": 3164.766,
+      "label": "They want to play games and not care about my health...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3164.766,
+      "end": 3168.796,
+      "label": "You know, this right here, they want to take the tea from the unit,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3168.796,
+      "end": 3171.796,
+      "label": "the whole hospital, they didn't do it in the whole hospital,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3171.796,
+      "end": 3173.586,
+      "label": "only this unit took the tea...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3173.586,
+      "end": 3175.506,
+      "label": "You like to drink tea, don't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3175.506,
+      "end": 3177.426,
+      "label": "No, no, I hate tea, it's nasty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3177.426,
+      "end": 3179.956,
+      "label": "I thought you liked tea. No, I hate it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3179.956,
+      "end": 3182.866,
+      "label": "I hate tea until I seen this on the box,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3182.866,
+      "end": 3189.656,
+      "label": "\"Regular tea drinking will help maintain healthy vascular function\",",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3189.656,
+      "end": 3193.456,
+      "label": "which means that it'll help my blood clots and my bad circulation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3193.456,
+      "end": 3196.316,
+      "label": "They say they don't care if I get my legs cut-off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3196.316,
+      "end": 3198.006,
+      "label": "They don't care about my health,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3198.006,
+      "end": 3201.096,
+      "label": "so I don't care nothing about malingering, how about that one?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3201.096,
+      "end": 3203.536,
+      "label": "Why are you bringing malingering into it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3203.536,
+      "end": 3206.956,
+      "label": "You was always talking about me going back to court, getting competent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3206.956,
+      "end": 3209.446,
+      "label": "I'll never be competent to stand trial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3209.446,
+      "end": 3212.536,
+      "label": "If I did, I'd do the rest of my life in a penitentiary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3212.536,
+      "end": 3216.426,
+      "label": "I got murders, kidnappings, everything from 1978.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3216.426,
+      "end": 3216.466,
+      "label": "I got other cases too,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3216.466,
+      "end": 3219.006,
+      "label": "this ain't the first one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3219.006,
+      "end": 3221.956,
+      "label": "I've been doing this all my life, before you was born.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3221.956,
+      "end": 3226.136,
+      "label": "I'm unrestorable incompetent that's never been to trial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3230.446,
+      "end": 3231.951,
+      "label": "How about that one?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3231.951,
+      "end": 3233.401,
+      "label": "I got kidnappings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3233.401,
+      "end": 3235.791,
+      "label": "I got a whole bunch of kidnappings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3235.791,
+      "end": 3237.951,
+      "label": "Do you think you are malingering?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3237.951,
+      "end": 3239.821,
+      "label": "Do I think I'm malingering?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3239.821,
+      "end": 3241.321,
+      "label": "Er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3241.321,
+      "end": 3243.661,
+      "label": "Let me see, I can say this illegally",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3243.661,
+      "end": 3246.381,
+      "label": "where they won't say, \"Ah, you just said malingering...\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3246.381,
+      "end": 3248.731,
+      "label": "Oh, I know a way I can do it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3248.731,
+      "end": 3250.741,
+      "label": "Mental patients...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3250.741,
+      "end": 3253.981,
+      "label": "One way you can know a mental patient,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3253.981,
+      "end": 3257.681,
+      "label": "they'll say they're not crazy, they're just playing crazy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3257.681,
+      "end": 3259.701,
+      "label": "so, yeah, I'm just playing crazy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3259.701,
+      "end": 3261.901,
+      "label": "I'm not really ill, I'm just playing, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3263.121,
+      "end": 3264.381,
+      "label": "How about that one?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3264.381,
+      "end": 3267.481,
+      "label": "That's like a triple bluff, isn't it? Do you know what I mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3267.481,
+      "end": 3269.871,
+      "label": "They want to play and that's not playing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3269.871,
+      "end": 3271.321,
+      "label": "I understand playing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3271.321,
+      "end": 3275.031,
+      "label": "Let me tell you, I don't want to use the word \"work the system\",",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3275.031,
+      "end": 3277.181,
+      "label": "but I just I get what I can get.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3277.181,
+      "end": 3279.711,
+      "label": "I got $1,200 orthopaedic shoes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3279.711,
+      "end": 3281.731,
+      "label": "I just picked them up the other day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3281.731,
+      "end": 3283.751,
+      "label": "I got designer glasses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3283.751,
+      "end": 3287.681,
+      "label": "They're going to give me $3,000 partials, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3287.681,
+      "end": 3288.901,
+      "label": "Your teeth?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3288.901,
+      "end": 3292.181,
+      "label": "Yeah, so they want to play with me, and I care about my health,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3292.181,
+      "end": 3293.781,
+      "label": "I'm going to get what I can get.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3293.781,
+      "end": 3296.401,
+      "label": "Do you don't mind being called a malingerer?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3296.401,
+      "end": 3297.761,
+      "label": "I love it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3297.761,
+      "end": 3300.761,
+      "label": "Charles, I really believe you because I know how the system works",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3300.761,
+      "end": 3302.361,
+      "label": "and you aren't a liar, all right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3302.361,
+      "end": 3304.331,
+      "label": "You know what I'm saying? OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3304.331,
+      "end": 3308.121,
+      "label": "So they want malingering, OK, we'll malinger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3308.121,
+      "end": 3309.951,
+      "label": "Catch you later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3320.591,
+      "end": 3323.031,
+      "label": "With my time at Kosar nearly at a close,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3323.031,
+      "end": 3325.801,
+      "label": "I've arranged for one last chat with Dean",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3325.801,
+      "end": 3328.371,
+      "label": "and his psychiatrist, Doctor Singh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3328.371,
+      "end": 3330.621,
+      "label": "Can I join you? Yeah, sure, come on in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3332.031,
+      "end": 3335.411,
+      "label": "You've been working with Dean, how long, a couple of years now, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3335.411,
+      "end": 3337.941,
+      "label": "Like seven. Seven years. Seven years, really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3337.941,
+      "end": 3339.861,
+      "label": "Since he moved to here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3339.861,
+      "end": 3342.581,
+      "label": "You've seen him make good progress?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3342.581,
+      "end": 3343.701,
+      "label": "Yeah, definitely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3345.061,
+      "end": 3348.061,
+      "label": "You know, I've met your mum, she seemed really nice,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3348.061,
+      "end": 3350.781,
+      "label": "and obviously you're intelligent,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3350.781,
+      "end": 3355.191,
+      "label": "and it would seem, you know, in those two respects,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3355.191,
+      "end": 3357.111,
+      "label": "you have two big advantages in life,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3357.111,
+      "end": 3360.531,
+      "label": "and yet this horrendous crime took place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3360.531,
+      "end": 3362.641,
+      "label": "How do you make sense of that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3362.641,
+      "end": 3366.531,
+      "label": "I think of it privately like this, my soul was sick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3366.531,
+      "end": 3368.411,
+      "label": "Your soul was sick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3368.411,
+      "end": 3371.221,
+      "label": "Yeah. Not in the sense of a delusionary way,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3371.221,
+      "end": 3375.061,
+      "label": "but more what I chose to put into my body",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3375.061,
+      "end": 3378.491,
+      "label": "was pretty much like really underground stuff, you know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3378.491,
+      "end": 3380.881,
+      "label": "You mean in terms of what you were reading?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3380.881,
+      "end": 3383.411,
+      "label": "Internet, what I was reading, what I was watching,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3383.411,
+      "end": 3385.141,
+      "label": "what I was choosing to believe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3385.141,
+      "end": 3387.251,
+      "label": "I mean, I had no friends whatsoever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3387.251,
+      "end": 3390.351,
+      "label": "My parents helped me as much as they could, but...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3394.191,
+      "end": 3395.831,
+      "label": "I just felt helpless.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3395.831,
+      "end": 3398.321,
+      "label": "Would you say you were not in your right mind",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3398.321,
+      "end": 3400.241,
+      "label": "when the offence happened, Dean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3404.181,
+      "end": 3406.241,
+      "label": "I've actually questioned that myself",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3406.241,
+      "end": 3411.391,
+      "label": "because I've had psychologists tell me I didn't have a mental illness",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3411.391,
+      "end": 3413.181,
+      "label": "and I shouldn't be here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3416.501,
+      "end": 3420.071,
+      "label": "I don't want to believe I did what I did on my own,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3420.071,
+      "end": 3422.931,
+      "label": "if I did, because that would make me a monster.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3424.191,
+      "end": 3427.611,
+      "label": "It would make me someone who deserves to be put down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3431.741,
+      "end": 3435.541,
+      "label": "I think you do have a psychiatric illness, Dean,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3435.541,
+      "end": 3437.551,
+      "label": "so you don't have to really think",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3437.551,
+      "end": 3441.261,
+      "label": "what happened was not because of the psychiatric problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3441.261,
+      "end": 3445.051,
+      "label": "I think you have the guilt and the remorse, which is a good thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3445.091,
+      "end": 3448.011,
+      "label": "So it's good that you feel guilty, Dean. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3449.551,
+      "end": 3451.051,
+      "label": "I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3452.321,
+      "end": 3454.661,
+      "label": "It doesn't make it easier some days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3461.321,
+      "end": 3463.201,
+      "label": "See you later, Dean. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3463.201,
+      "end": 3465.071,
+      "label": "See ya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3474.351,
+      "end": 3477.261,
+      "label": "It may be that there are as many kinds of mental illness",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3477.261,
+      "end": 3478.621,
+      "label": "as there are patients.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3478.621,
+      "end": 3482.091,
+      "label": "In my time at the hospital, what had struck me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3482.091,
+      "end": 3485.931,
+      "label": "was the difficulty of dealing with the outer edges of the disease.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3485.931,
+      "end": 3488.931,
+      "label": "The place where a person's symptoms and the self",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3488.931,
+      "end": 3490.901,
+      "label": "are inextricably intertwined.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3490.901,
+      "end": 3494.321,
+      "label": "The distinction was, at times, unclear,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3494.321,
+      "end": 3496.481,
+      "label": "but it could also be very real,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3496.481,
+      "end": 3499.341,
+      "label": "and so too the feelings of remorse",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3499.341,
+      "end": 3502.341,
+      "label": "and the possibility of a new start.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3532.571,
+      "end": 3534.681,
+      "label": "Ever since, I keep hearing these things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3534.681,
+      "end": 3536.231,
+      "label": "Someone's going to kill you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3536.231,
+      "end": 3538.291,
+      "label": "They're going to drown you in that dress.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3538.291,
+      "end": 3540.501,
+      "label": "You're cracking up, mate! Can't you see that?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3540.501,
+      "end": 3543.121,
+      "label": "Just go. Quickly!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3543.121,
+      "end": 3544.341,
+      "label": "Where are you going?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3544.341,
+      "end": 3546.401,
+      "label": "YELLS: There's no-one there!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3546.401,
+      "end": 3547.671,
+      "label": "WHISPERED: Tatau...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3551.701,
+      "end": 3552.361,
+      "label": "Monkey. Yes, very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3552.451,
+      "end": 3553.061,
+      "label": "They're back...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3553.061,
+      "end": 3556.391,
+      "label": "So, what you're looking at here is a brand mashup. Right...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3556.391,
+      "end": 3557.511,
+      "label": "Oh, right, here we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3557.511,
+      "end": 3558.971,
+      "label": "A brand mashup? Sure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3558.971,
+      "end": 3562.251,
+      "label": "I say, um...like, the word \"peanut\", OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3562.251,
+      "end": 3563.371,
+      "label": "What are you thinking?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3571.671,
+      "end": 3573.031,
+      "label": "Monkey. Yes, very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3573.031,
+      "end": 3574.481,
+      "label": "Brilliant. Very strong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3574.481,
+      "end": 3577.161,
+      "label": "W1A. It's not so much a postcode -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3577.161,
+      "end": 3578.421,
+      "label": "more a state of mind.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "6138488377801943216"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/6138488377801943216.vtt",
+    "converted_at": "2026-01-28T11:53:43.206811+00:00Z"
+  }
+}

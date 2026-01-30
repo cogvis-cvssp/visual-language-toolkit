@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "07ViW5BdEsw_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/07ViW5BdEsw-1-rgb_front.mp4",
+  "duration_sec": 126.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 114.69,
+      "end": 126.41,
+      "label": "I can even, you know, wrap a towel in it and go into the crevices, or fold a towel if I've got a bumper line like that I can fold the towel and just press it along the crevice like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I can even, you know, wrap a towel in it and go into the crevices, or fold a towel if I've got a bumper line like that I can fold the towel and just press it along the crevice like that.",
+  "metadata": {
+    "video_id": "07ViW5BdEsw",
+    "sentence_id": "07ViW5BdEsw_15",
+    "video_name": "07ViW5BdEsw-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.714267+00:00Z"
+  }
+}

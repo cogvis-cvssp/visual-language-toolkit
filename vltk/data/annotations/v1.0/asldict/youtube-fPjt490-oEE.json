@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fPjt490-oEE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fPjt490-oEE.mp4",
+  "glosses": [
+    "exclamation"
+  ],
+  "metadata": {
+    "word": "exclamation",
+    "entry_word": "exclamation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fPjt490-oEE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/exclamation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.607025+00:00Z"
+  }
+}

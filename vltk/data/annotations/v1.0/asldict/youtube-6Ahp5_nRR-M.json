@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6Ahp5_nRR-M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6Ahp5_nRR-M.mp4",
+  "glosses": [
+    "Malta"
+  ],
+  "metadata": {
+    "word": "Malta",
+    "entry_word": "Malta",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6Ahp5_nRR-M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/malta"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.153369+00:00Z"
+  }
+}

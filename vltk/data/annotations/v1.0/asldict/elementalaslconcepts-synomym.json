@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-synomym",
+  "dataset": "asldict",
+  "video_relative_path": "videos/synomym.mp4",
+  "glosses": [
+    "synonyms"
+  ],
+  "metadata": {
+    "word": "synonyms",
+    "entry_word": "synonyms",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/synomym.mp4",
+    "word_page_link": "https://www.signasl.org/sign/synonyms"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.148210+00:00Z"
+  }
+}

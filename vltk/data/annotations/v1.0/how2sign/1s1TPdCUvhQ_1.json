@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1s1TPdCUvhQ_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1s1TPdCUvhQ-8-rgb_front.mp4",
+  "duration_sec": 20.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.64,
+      "end": 20.09,
+      "label": "We've already removed some potting plants that were in this area so the water run off does not get to it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We've already removed some potting plants that were in this area so the water run off does not get to it.",
+  "metadata": {
+    "video_id": "1s1TPdCUvhQ",
+    "sentence_id": "1s1TPdCUvhQ_1",
+    "video_name": "1s1TPdCUvhQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.003487+00:00Z"
+  }
+}

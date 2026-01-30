@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1KTyhaoXjBE_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1KTyhaoXjBE-5-rgb_front.mp4",
+  "duration_sec": 106.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 100.78,
+      "end": 106.16,
+      "label": "And that's edible, if you want to pick through the bones or, if not, you've got a boneless filet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And that's edible, if you want to pick through the bones or, if not, you've got a boneless filet.",
+  "metadata": {
+    "video_id": "1KTyhaoXjBE",
+    "sentence_id": "1KTyhaoXjBE_17",
+    "video_name": "1KTyhaoXjBE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.912247+00:00Z"
+  }
+}

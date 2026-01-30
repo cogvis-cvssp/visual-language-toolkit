@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392129775.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392129775.sd.mp4?s=6530a3e04004bfe9c61a2603afed28c14b59e06b&profile_id=164",
+  "glosses": [
+    "typeface"
+  ],
+  "metadata": {
+    "word": "typeface",
+    "entry_word": "font",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392129775.sd.mp4?s=6530a3e04004bfe9c61a2603afed28c14b59e06b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/typeface"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.156641+00:00Z"
+  }
+}

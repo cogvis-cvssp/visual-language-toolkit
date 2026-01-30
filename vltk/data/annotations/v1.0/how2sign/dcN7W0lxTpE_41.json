@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dcN7W0lxTpE_41",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dcN7W0lxTpE-8-rgb_front.mp4",
+  "duration_sec": 222.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 216.59,
+      "end": 222.03,
+      "label": "You can get, assimilate more carotenoids by cooking the vegetables.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can get, assimilate more carotenoids by cooking the vegetables.",
+  "metadata": {
+    "video_id": "dcN7W0lxTpE",
+    "sentence_id": "dcN7W0lxTpE_41",
+    "video_name": "dcN7W0lxTpE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.257313+00:00Z"
+  }
+}

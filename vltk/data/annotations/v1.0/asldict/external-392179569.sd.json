@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392179569.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392179569.sd.mp4?s=e90a2dc7b9f00dc4993ad4c1628fcd6be7f6a2e5&profile_id=164",
+  "glosses": [
+    "himself"
+  ],
+  "metadata": {
+    "word": "himself",
+    "entry_word": "himself",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392179569.sd.mp4?s=e90a2dc7b9f00dc4993ad4c1628fcd6be7f6a2e5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/himself"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.035176+00:00Z"
+  }
+}

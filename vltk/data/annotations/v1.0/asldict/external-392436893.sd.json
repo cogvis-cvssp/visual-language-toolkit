@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392436893.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392436893.sd.mp4?s=6fce8a9178e6325ddf90b1929ee548b33b9922aa&profile_id=164",
+  "glosses": [
+    "Remembrance Sunday"
+  ],
+  "metadata": {
+    "word": "Remembrance Sunday",
+    "entry_word": "Remembrance Day",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392436893.sd.mp4?s=6fce8a9178e6325ddf90b1929ee548b33b9922aa&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/remembrance-sunday"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.729470+00:00Z"
+  }
+}

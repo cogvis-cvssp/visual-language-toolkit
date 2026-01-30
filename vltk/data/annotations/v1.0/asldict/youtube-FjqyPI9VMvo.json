@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FjqyPI9VMvo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FjqyPI9VMvo.mp4",
+  "glosses": [
+    "unalterable"
+  ],
+  "metadata": {
+    "word": "unalterable",
+    "entry_word": "inalterable",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FjqyPI9VMvo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unalterable"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.195467+00:00Z"
+  }
+}

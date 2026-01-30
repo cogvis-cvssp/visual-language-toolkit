@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-father-in-law",
+  "dataset": "asldict",
+  "video_relative_path": "videos/father-in-law.mp4",
+  "glosses": [
+    "father in law"
+  ],
+  "metadata": {
+    "word": "father in law",
+    "entry_word": "father in law",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/father-in-law.mp4",
+    "word_page_link": "https://www.signasl.org/sign/father-in-law"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.898389+00:00Z"
+  }
+}

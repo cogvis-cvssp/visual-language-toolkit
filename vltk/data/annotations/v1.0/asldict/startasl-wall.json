@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-wall",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wall.mp4",
+  "glosses": [
+    "wall"
+  ],
+  "metadata": {
+    "word": "wall",
+    "entry_word": "wall",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/wall.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wall"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.886905+00:00Z"
+  }
+}

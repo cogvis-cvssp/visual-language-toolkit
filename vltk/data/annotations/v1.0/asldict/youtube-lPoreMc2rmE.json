@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lPoreMc2rmE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lPoreMc2rmE.mp4",
+  "glosses": [
+    "written text"
+  ],
+  "metadata": {
+    "word": "written text",
+    "entry_word": "transcription",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lPoreMc2rmE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/written-text"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.336727+00:00Z"
+  }
+}

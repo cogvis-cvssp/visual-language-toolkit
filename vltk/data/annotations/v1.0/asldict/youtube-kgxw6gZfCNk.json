@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kgxw6gZfCNk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kgxw6gZfCNk.mp4",
+  "glosses": [
+    "cutaneous"
+  ],
+  "metadata": {
+    "word": "cutaneous",
+    "entry_word": "cutaneous",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kgxw6gZfCNk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cutaneous"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.785523+00:00Z"
+  }
+}

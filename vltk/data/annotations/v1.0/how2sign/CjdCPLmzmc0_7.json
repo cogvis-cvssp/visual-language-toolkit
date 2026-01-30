@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CjdCPLmzmc0_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CjdCPLmzmc0-3-rgb_front.mp4",
+  "duration_sec": 97.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.64,
+      "end": 97.29,
+      "label": "So you want to definitely have your individual warm up, but you want to have a group get together as well where you do one, two, maybe three ice breaker or improvisational activities.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you want to definitely have your individual warm up, but you want to have a group get together as well where you do one, two, maybe three ice breaker or improvisational activities.",
+  "metadata": {
+    "video_id": "CjdCPLmzmc0",
+    "sentence_id": "CjdCPLmzmc0_7",
+    "video_name": "CjdCPLmzmc0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.575961+00:00Z"
+  }
+}

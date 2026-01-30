@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Lt9xjtLgOa0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Lt9xjtLgOa0.mp4",
+  "glosses": [
+    "rafter"
+  ],
+  "metadata": {
+    "word": "rafter",
+    "entry_word": "balk",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Lt9xjtLgOa0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rafter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.353976+00:00Z"
+  }
+}

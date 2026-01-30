@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YZbC2OUqiMI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YZbC2OUqiMI.mp4",
+  "glosses": [
+    "unrecognized"
+  ],
+  "metadata": {
+    "word": "unrecognized",
+    "entry_word": "unrecognised",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YZbC2OUqiMI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unrecognized"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.486429+00:00Z"
+  }
+}

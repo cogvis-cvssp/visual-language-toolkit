@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ATO2buyGt-g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ATO2buyGt-g.mp4",
+  "glosses": [
+    "mismatch"
+  ],
+  "metadata": {
+    "word": "mismatch",
+    "entry_word": "mismatch",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ATO2buyGt-g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mismatch"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.587259+00:00Z"
+  }
+}

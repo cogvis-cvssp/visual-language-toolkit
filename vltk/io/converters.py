@@ -14,7 +14,6 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -677,13 +676,15 @@ def _load_bobsl_mouthings_json(mouthings_path: Path) -> dict[str, list[dict]]:
                 if video_id not in mouthings_by_video:
                     mouthings_by_video[video_id] = []
 
-                mouthings_by_video[video_id].append({
-                    "label": word,
-                    "start": max(0, center_time - MOUTHING_HALF_DURATION),
-                    "end": center_time + MOUTHING_HALF_DURATION,
-                    "confidence": prob,
-                    "split": split_name,
-                })
+                mouthings_by_video[video_id].append(
+                    {
+                        "label": word,
+                        "start": max(0, center_time - MOUTHING_HALF_DURATION),
+                        "end": center_time + MOUTHING_HALF_DURATION,
+                        "confidence": prob,
+                        "split": split_name,
+                    }
+                )
 
     # Sort each video's mouthings by start time
     for video_id in mouthings_by_video:
@@ -725,13 +726,15 @@ def _load_bobsl_dict_spottings_json(spottings_path: Path) -> dict[str, list[dict
                 if video_id not in spottings_by_video:
                     spottings_by_video[video_id] = []
 
-                spottings_by_video[video_id].append({
-                    "label": gloss.upper(),  # Normalize glosses to uppercase
-                    "start": max(0, center_time - SIGN_HALF_DURATION),
-                    "end": center_time + SIGN_HALF_DURATION,
-                    "confidence": prob,
-                    "split": split_name,
-                })
+                spottings_by_video[video_id].append(
+                    {
+                        "label": gloss.upper(),  # Normalize glosses to uppercase
+                        "start": max(0, center_time - SIGN_HALF_DURATION),
+                        "end": center_time + SIGN_HALF_DURATION,
+                        "confidence": prob,
+                        "split": split_name,
+                    }
+                )
 
     # Sort by start time
     for video_id in spottings_by_video:

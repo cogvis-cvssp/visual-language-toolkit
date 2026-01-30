@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392422608.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392422608.sd.mp4?s=79ee31a42d62cfec0459b7f601ed3320b5fa8b08&profile_id=164",
+  "glosses": [
+    "professional"
+  ],
+  "metadata": {
+    "word": "professional",
+    "entry_word": "Professional",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392422608.sd.mp4?s=79ee31a42d62cfec0459b7f601ed3320b5fa8b08&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/professional"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.990176+00:00Z"
+  }
+}

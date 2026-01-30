@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "13hOu2Rmsf8_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/13hOu2Rmsf8-8-rgb_front.mp4",
+  "duration_sec": 80.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.32,
+      "end": 80.57,
+      "label": "Usually when you get a French pedicure you usually leave the shape rather square if you just want really short toenails and no color or with color you could do them round and even a little bit shorter then you would if you where going to get a French pedicure.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Usually when you get a French pedicure you usually leave the shape rather square if you just want really short toenails and no color or with color you could do them round and even a little bit shorter then you would if you where going to get a French pedicure.",
+  "metadata": {
+    "video_id": "13hOu2Rmsf8",
+    "sentence_id": "13hOu2Rmsf8_6",
+    "video_name": "13hOu2Rmsf8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.416747+00:00Z"
+  }
+}

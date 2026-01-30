@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-385960986.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/385960986.sd.mp4?s=c71848b3500922930879886d6e60996d69c9dacc&profile_id=164&oauth2_token_id=1269733722",
+  "glosses": [
+    "psychologist"
+  ],
+  "metadata": {
+    "word": "psychologist",
+    "entry_word": "Psychologist",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/385960986.sd.mp4?s=c71848b3500922930879886d6e60996d69c9dacc&profile_id=164&oauth2_token_id=1269733722",
+    "word_page_link": "https://www.signasl.org/sign/psychologist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.118904+00:00Z"
+  }
+}

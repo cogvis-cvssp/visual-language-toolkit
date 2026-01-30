@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-look-back",
+  "dataset": "asldict",
+  "video_relative_path": "videos/look-back.mp4",
+  "glosses": [
+    "look backward"
+  ],
+  "metadata": {
+    "word": "look backward",
+    "entry_word": "look back",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/look-back.mp4",
+    "word_page_link": "https://www.signasl.org/sign/look-backward"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.911332+00:00Z"
+  }
+}

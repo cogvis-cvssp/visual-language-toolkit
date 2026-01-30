@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DV0RkzXMDQc_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DV0RkzXMDQc-5-rgb_front.mp4",
+  "duration_sec": 121.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 119.26,
+      "end": 121.26,
+      "label": "So remember, it's your massage, and that's how you want to get a massage.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So remember, it's your massage, and that's how you want to get a massage.",
+  "metadata": {
+    "video_id": "DV0RkzXMDQc",
+    "sentence_id": "DV0RkzXMDQc_7",
+    "video_name": "DV0RkzXMDQc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.769183+00:00Z"
+  }
+}

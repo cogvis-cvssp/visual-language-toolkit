@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392418476.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392418476.sd.mp4?s=c4da8890ba2868cb6df09b08a6bf0e4d87064865&profile_id=164",
+  "glosses": [
+    "present gift"
+  ],
+  "metadata": {
+    "word": "present gift",
+    "entry_word": "Present (Gift)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392418476.sd.mp4?s=c4da8890ba2868cb6df09b08a6bf0e4d87064865&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/present-gift"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.864534+00:00Z"
+  }
+}

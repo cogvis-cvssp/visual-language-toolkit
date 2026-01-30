@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14fTPEpnW6s_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14fTPEpnW6s-8-rgb_front.mp4",
+  "duration_sec": 75.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.69,
+      "end": 75.6,
+      "label": "So in pose fifteen, you can show the sleeves and the pants particularly well with a very broad pose.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So in pose fifteen, you can show the sleeves and the pants particularly well with a very broad pose.",
+  "metadata": {
+    "video_id": "14fTPEpnW6s",
+    "sentence_id": "14fTPEpnW6s_13",
+    "video_name": "14fTPEpnW6s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.456914+00:00Z"
+  }
+}

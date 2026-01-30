@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-9PohIThu2-M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9PohIThu2-M.mp4",
+  "glosses": [
+    "lunar"
+  ],
+  "metadata": {
+    "word": "lunar",
+    "entry_word": "lunar",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/9PohIThu2-M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lunar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.015411+00:00Z"
+  }
+}

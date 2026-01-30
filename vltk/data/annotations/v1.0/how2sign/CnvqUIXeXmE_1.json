@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CnvqUIXeXmE_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CnvqUIXeXmE-8-rgb_front.mp4",
+  "duration_sec": 20.19,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.54,
+      "end": 20.19,
+      "label": "Horses inherently like to go out and do their work in a similar sloppy fashion to many of us in our daily lives.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Horses inherently like to go out and do their work in a similar sloppy fashion to many of us in our daily lives.",
+  "metadata": {
+    "video_id": "CnvqUIXeXmE",
+    "sentence_id": "CnvqUIXeXmE_1",
+    "video_name": "CnvqUIXeXmE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.588352+00:00Z"
+  }
+}

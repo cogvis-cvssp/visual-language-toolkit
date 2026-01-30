@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "06bQ_DxQGJU_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/06bQ_DxQGJU-5-rgb_front.mp4",
+  "duration_sec": 94.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.0,
+      "end": 94.12,
+      "label": "Okay that one is right up the middle, right up the middle, good shot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Okay that one is right up the middle, right up the middle, good shot.",
+  "metadata": {
+    "video_id": "06bQ_DxQGJU",
+    "sentence_id": "06bQ_DxQGJU_7",
+    "video_name": "06bQ_DxQGJU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.670574+00:00Z"
+  }
+}

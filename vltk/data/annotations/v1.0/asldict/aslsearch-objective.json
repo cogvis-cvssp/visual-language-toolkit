@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-objective",
+  "dataset": "asldict",
+  "video_relative_path": "videos/objective.mp4",
+  "glosses": [
+    "target"
+  ],
+  "metadata": {
+    "word": "target",
+    "entry_word": "objective",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/objective.mp4",
+    "word_page_link": "https://www.signasl.org/sign/target"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.267957+00:00Z"
+  }
+}

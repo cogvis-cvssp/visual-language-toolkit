@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-give-blood",
+  "dataset": "asldict",
+  "video_relative_path": "videos/give-blood.mp4",
+  "glosses": [
+    "give blood"
+  ],
+  "metadata": {
+    "word": "give blood",
+    "entry_word": "give blood",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/give-blood.mp4",
+    "word_page_link": "https://www.signasl.org/sign/give-blood"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.047558+00:00Z"
+  }
+}

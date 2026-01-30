@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391222706.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391222706.sd.mp4?s=7aa7d5e08150600bfd04e5022cfc5111545aec25&profile_id=164",
+  "glosses": [
+    "burqa"
+  ],
+  "metadata": {
+    "word": "burqa",
+    "entry_word": "Burka",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391222706.sd.mp4?s=7aa7d5e08150600bfd04e5022cfc5111545aec25&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/burqa"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.775181+00:00Z"
+  }
+}

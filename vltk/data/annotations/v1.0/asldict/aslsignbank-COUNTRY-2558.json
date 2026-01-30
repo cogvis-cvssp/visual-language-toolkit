@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-COUNTRY-2558",
+  "dataset": "asldict",
+  "video_relative_path": "videos/COUNTRY-2558.mp4",
+  "glosses": [
+    "country"
+  ],
+  "metadata": {
+    "word": "country",
+    "entry_word": "country",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/COUNTRY-2558.mp4",
+    "word_page_link": "https://www.signasl.org/sign/country"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.401215+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-IrbGRW8cYs4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IrbGRW8cYs4.mp4",
+  "glosses": [
+    "beetle"
+  ],
+  "metadata": {
+    "word": "beetle",
+    "entry_word": "beetle",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/IrbGRW8cYs4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/beetle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.793731+00:00Z"
+  }
+}

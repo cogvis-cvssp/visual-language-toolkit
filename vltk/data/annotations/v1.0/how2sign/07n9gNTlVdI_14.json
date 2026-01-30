@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "07n9gNTlVdI_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/07n9gNTlVdI-5-rgb_front.mp4",
+  "duration_sec": 138.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 130.66,
+      "end": 138.95,
+      "label": "Once I'm pretty happy with the relatively flat, I got most of the marks out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once I'm pretty happy with the relatively flat, I got most of the marks out.",
+  "metadata": {
+    "video_id": "07n9gNTlVdI",
+    "sentence_id": "07n9gNTlVdI_14",
+    "video_name": "07n9gNTlVdI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.725639+00:00Z"
+  }
+}

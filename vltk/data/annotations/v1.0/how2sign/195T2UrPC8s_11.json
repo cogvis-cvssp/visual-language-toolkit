@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "195T2UrPC8s_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/195T2UrPC8s-8-rgb_front.mp4",
+  "duration_sec": 70.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.59,
+      "end": 70.5,
+      "label": "Lower down for just a moment.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Lower down for just a moment.",
+  "metadata": {
+    "video_id": "195T2UrPC8s",
+    "sentence_id": "195T2UrPC8s_11",
+    "video_name": "195T2UrPC8s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.621083+00:00Z"
+  }
+}

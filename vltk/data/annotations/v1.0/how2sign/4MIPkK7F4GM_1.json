@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4MIPkK7F4GM_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4MIPkK7F4GM-5-rgb_front.mp4",
+  "duration_sec": 15.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.83,
+      "end": 15.93,
+      "label": "Now to do the behind the back brush obviously it has to be somewhere around your waist.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now to do the behind the back brush obviously it has to be somewhere around your waist.",
+  "metadata": {
+    "video_id": "4MIPkK7F4GM",
+    "sentence_id": "4MIPkK7F4GM_1",
+    "video_name": "4MIPkK7F4GM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.964062+00:00Z"
+  }
+}

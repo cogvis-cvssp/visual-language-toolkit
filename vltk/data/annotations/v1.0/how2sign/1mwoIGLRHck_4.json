@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mwoIGLRHck_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mwoIGLRHck-11-rgb_front.mp4",
+  "duration_sec": 43.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.92,
+      "end": 43.13,
+      "label": "So all our little symbols also add to the theater feel of our, our place with butterflies and a cupid for love; and flowers for beauty.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So all our little symbols also add to the theater feel of our, our place with butterflies and a cupid for love; and flowers for beauty.",
+  "metadata": {
+    "video_id": "1mwoIGLRHck",
+    "sentence_id": "1mwoIGLRHck_4",
+    "video_name": "1mwoIGLRHck-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.865703+00:00Z"
+  }
+}

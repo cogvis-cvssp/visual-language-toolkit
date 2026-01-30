@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391208203.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391208203.sd.mp4?s=24ca2b45ee019a91021a6133f4a26c4b2a883286&profile_id=164",
+  "glosses": [
+    "bong pipe"
+  ],
+  "metadata": {
+    "word": "bong pipe",
+    "entry_word": "Bong (Pipe)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391208203.sd.mp4?s=24ca2b45ee019a91021a6133f4a26c4b2a883286&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/bong-pipe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.312789+00:00Z"
+  }
+}

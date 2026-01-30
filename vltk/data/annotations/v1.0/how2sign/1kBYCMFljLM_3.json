@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1kBYCMFljLM_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1kBYCMFljLM-8-rgb_front.mp4",
+  "duration_sec": 26.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.25,
+      "end": 26.54,
+      "label": "But we're going to start here into a lunge position and we're going to do what's called the scissor lunge.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But we're going to start here into a lunge position and we're going to do what's called the scissor lunge.",
+  "metadata": {
+    "video_id": "1kBYCMFljLM",
+    "sentence_id": "1kBYCMFljLM_3",
+    "video_name": "1kBYCMFljLM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.760348+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a8QR93muFQ0_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a8QR93muFQ0-8-rgb_front.mp4",
+  "duration_sec": 105.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.99,
+      "end": 105.82,
+      "label": "Either something you apply wet or dry prior to flat ironing in order to really protect that hair from that heat because that heat just directly on the hair shaft and it is basically like baking the hair so you just want to make sure that whichever one you choose, you always use some sort of protection on your hair.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Either something you apply wet or dry prior to flat ironing in order to really protect that hair from that heat because that heat just directly on the hair shaft and it is basically like baking the hair so you just want to make sure that whichever one you choose, you always use some sort of protection on your hair.",
+  "metadata": {
+    "video_id": "a8QR93muFQ0",
+    "sentence_id": "a8QR93muFQ0_15",
+    "video_name": "a8QR93muFQ0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.402757+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14z8c3QqV0E_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14z8c3QqV0E-8-rgb_front.mp4",
+  "duration_sec": 12.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.57,
+      "end": 12.94,
+      "label": "Next we need to install our battery.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Next we need to install our battery.",
+  "metadata": {
+    "video_id": "14z8c3QqV0E",
+    "sentence_id": "14z8c3QqV0E_3",
+    "video_name": "14z8c3QqV0E-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.491684+00:00Z"
+  }
+}

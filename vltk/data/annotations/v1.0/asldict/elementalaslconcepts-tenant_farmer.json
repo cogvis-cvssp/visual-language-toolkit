@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-tenant_farmer",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tenant_farmer.mp4",
+  "glosses": [
+    "tenant farmer"
+  ],
+  "metadata": {
+    "word": "tenant farmer",
+    "entry_word": "tenant farmer",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/tenant_farmer.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tenant-farmer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.351535+00:00Z"
+  }
+}

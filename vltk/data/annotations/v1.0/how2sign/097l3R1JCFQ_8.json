@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "097l3R1JCFQ_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/097l3R1JCFQ-5-rgb_front.mp4",
+  "duration_sec": 48.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.56,
+      "end": 48.66,
+      "label": "I like to chop it up into thick slices.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I like to chop it up into thick slices.",
+  "metadata": {
+    "video_id": "097l3R1JCFQ",
+    "sentence_id": "097l3R1JCFQ_8",
+    "video_name": "097l3R1JCFQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.747163+00:00Z"
+  }
+}

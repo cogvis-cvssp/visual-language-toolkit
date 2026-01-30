@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "08nsvHZLNfE_35",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/08nsvHZLNfE-5-rgb_front.mp4",
+  "duration_sec": 282.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 279.3,
+      "end": 282.1,
+      "label": "So share the same goals.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So share the same goals.",
+  "metadata": {
+    "video_id": "08nsvHZLNfE",
+    "sentence_id": "08nsvHZLNfE_35",
+    "video_name": "08nsvHZLNfE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.742005+00:00Z"
+  }
+}

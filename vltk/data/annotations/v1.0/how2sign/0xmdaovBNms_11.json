@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0xmdaovBNms_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0xmdaovBNms-5-rgb_front.mp4",
+  "duration_sec": 126.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 113.83,
+      "end": 126.93,
+      "label": "Before long you'll be using this trick to help you learn other tricks and it will help you learn how to keep your body with skateboard moving at all times.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Before long you'll be using this trick to help you learn other tricks and it will help you learn how to keep your body with skateboard moving at all times.",
+  "metadata": {
+    "video_id": "0xmdaovBNms",
+    "sentence_id": "0xmdaovBNms_11",
+    "video_name": "0xmdaovBNms-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.212572+00:00Z"
+  }
+}

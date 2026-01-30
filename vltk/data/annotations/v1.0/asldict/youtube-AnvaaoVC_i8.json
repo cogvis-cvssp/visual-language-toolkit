@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-AnvaaoVC_i8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/AnvaaoVC_i8.mp4",
+  "glosses": [
+    "housemaster"
+  ],
+  "metadata": {
+    "word": "housemaster",
+    "entry_word": "housemaster",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/AnvaaoVC_i8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/housemaster"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.275132+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-radio2",
+  "dataset": "asldict",
+  "video_relative_path": "videos/radio2.mp4",
+  "glosses": [
+    "wireless"
+  ],
+  "metadata": {
+    "word": "wireless",
+    "entry_word": "radio",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/radio2.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wireless"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.200118+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-x_StdgRA5Js",
+  "dataset": "asldict",
+  "video_relative_path": "videos/x_StdgRA5Js.mp4",
+  "glosses": [
+    "dark brown"
+  ],
+  "metadata": {
+    "word": "dark brown",
+    "entry_word": "brownish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/x_StdgRA5Js.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dark-brown"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.898020+00:00Z"
+  }
+}

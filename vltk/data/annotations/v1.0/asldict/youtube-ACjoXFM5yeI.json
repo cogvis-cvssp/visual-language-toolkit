@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ACjoXFM5yeI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ACjoXFM5yeI.mp4",
+  "glosses": [
+    "blunt"
+  ],
+  "metadata": {
+    "word": "blunt",
+    "entry_word": "blunt",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ACjoXFM5yeI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/blunt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.189559+00:00Z"
+  }
+}

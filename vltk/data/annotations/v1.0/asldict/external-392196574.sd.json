@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392196574.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392196574.sd.mp4?s=153254cc4da7249c93e6323bc01ced5734c063f3&profile_id=164",
+  "glosses": [
+    "in"
+  ],
+  "metadata": {
+    "word": "in",
+    "entry_word": "In",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392196574.sd.mp4?s=153254cc4da7249c93e6323bc01ced5734c063f3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/in"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.602033+00:00Z"
+  }
+}

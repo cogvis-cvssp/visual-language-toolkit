@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Ca0Mc1SqpA_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Ca0Mc1SqpA-8-rgb_front.mp4",
+  "duration_sec": 52.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.24,
+      "end": 52.62,
+      "label": "I like the quality of the blacks and I really like some of the texture, of the washes that happened, but the design itself isn't doing a whole lot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I like the quality of the blacks and I really like some of the texture, of the washes that happened, but the design itself isn't doing a whole lot.",
+  "metadata": {
+    "video_id": "0Ca0Mc1SqpA",
+    "sentence_id": "0Ca0Mc1SqpA_7",
+    "video_name": "0Ca0Mc1SqpA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.815831+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-990",
+  "dataset": "asldict",
+  "video_relative_path": "videos/990.mp4",
+  "glosses": [
+    "hypertext transfer protocol"
+  ],
+  "metadata": {
+    "word": "hypertext transfer protocol",
+    "entry_word": "HTTPS",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/990.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hypertext-transfer-protocol"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.399251+00:00Z"
+  }
+}

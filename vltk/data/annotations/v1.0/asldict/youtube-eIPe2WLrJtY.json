@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-eIPe2WLrJtY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eIPe2WLrJtY.mp4",
+  "glosses": [
+    "orange tree"
+  ],
+  "metadata": {
+    "word": "orange tree",
+    "entry_word": "Orange",
+    "entry_source": "Linguistics Girl",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/eIPe2WLrJtY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/orange-tree"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.747054+00:00Z"
+  }
+}

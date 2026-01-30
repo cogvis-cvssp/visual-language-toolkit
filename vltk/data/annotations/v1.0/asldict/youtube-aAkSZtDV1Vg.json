@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-aAkSZtDV1Vg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aAkSZtDV1Vg.mp4",
+  "glosses": [
+    "nonsmoking car"
+  ],
+  "metadata": {
+    "word": "nonsmoking car",
+    "entry_word": "nonsmoker",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/aAkSZtDV1Vg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonsmoking-car"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.399784+00:00Z"
+  }
+}

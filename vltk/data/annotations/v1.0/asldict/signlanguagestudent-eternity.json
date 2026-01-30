@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-eternity",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eternity.mp4",
+  "glosses": [
+    "infinity"
+  ],
+  "metadata": {
+    "word": "infinity",
+    "entry_word": "eternity",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/eternity.mp4",
+    "word_page_link": "https://www.signasl.org/sign/infinity"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.768241+00:00Z"
+  }
+}

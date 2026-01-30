@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xg6IZ1m7YNk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xg6IZ1m7YNk.mp4",
+  "glosses": [
+    "sever"
+  ],
+  "metadata": {
+    "word": "sever",
+    "entry_word": "sever",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xg6IZ1m7YNk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sever"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.643657+00:00Z"
+  }
+}

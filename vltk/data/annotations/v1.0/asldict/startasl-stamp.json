@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-stamp",
+  "dataset": "asldict",
+  "video_relative_path": "videos/stamp.mp4",
+  "glosses": [
+    "stamp"
+  ],
+  "metadata": {
+    "word": "stamp",
+    "entry_word": "stamp",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/stamp.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stamp"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.516549+00:00Z"
+  }
+}

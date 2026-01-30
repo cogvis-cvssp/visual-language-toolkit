@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392169313.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392169313.sd.mp4?s=bba8c7112a7a6361833cfbcba4fc9787a8ae8853&profile_id=164",
+  "glosses": [
+    "heal"
+  ],
+  "metadata": {
+    "word": "heal",
+    "entry_word": "Heal",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392169313.sd.mp4?s=bba8c7112a7a6361833cfbcba4fc9787a8ae8853&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/heal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.832705+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dd6r7jX4VOQ_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dd6r7jX4VOQ-3-rgb_front.mp4",
+  "duration_sec": 104.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.82,
+      "end": 104.3,
+      "label": "Which means the new car that you're purchasing, they're adding the discount that they're taking from that car to the value of the trade that you have to tell you a number that's called a trade allowance.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Which means the new car that you're purchasing, they're adding the discount that they're taking from that car to the value of the trade that you have to tell you a number that's called a trade allowance.",
+  "metadata": {
+    "video_id": "Dd6r7jX4VOQ",
+    "sentence_id": "Dd6r7jX4VOQ_11",
+    "video_name": "Dd6r7jX4VOQ-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.830435+00:00Z"
+  }
+}

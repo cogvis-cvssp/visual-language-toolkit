@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jMw2YiTPzUQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jMw2YiTPzUQ.mp4",
+  "glosses": [
+    "reinstall"
+  ],
+  "metadata": {
+    "word": "reinstall",
+    "entry_word": "reinstall",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jMw2YiTPzUQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reinstall"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.673434+00:00Z"
+  }
+}

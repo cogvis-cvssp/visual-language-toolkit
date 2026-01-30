@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392762845.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392762845.sd.mp4?s=53d2728175c08da73266af65acae460c26397ebf&profile_id=164",
+  "glosses": [
+    "tyro"
+  ],
+  "metadata": {
+    "word": "tyro",
+    "entry_word": "Beginner",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392762845.sd.mp4?s=53d2728175c08da73266af65acae460c26397ebf&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tyro"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.162994+00:00Z"
+  }
+}

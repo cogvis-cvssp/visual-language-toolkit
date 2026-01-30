@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391931122.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391931122.sd.mp4?s=85ec33d6188df379b4314d57e7d2d7aa9f02efa2&profile_id=164",
+  "glosses": [
+    "hold up"
+  ],
+  "metadata": {
+    "word": "hold up",
+    "entry_word": "Delay",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391931122.sd.mp4?s=85ec33d6188df379b4314d57e7d2d7aa9f02efa2&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hold-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.123388+00:00Z"
+  }
+}

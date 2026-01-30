@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EB4kclrDozY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EB4kclrDozY.mp4",
+  "glosses": [
+    "inattention"
+  ],
+  "metadata": {
+    "word": "inattention",
+    "entry_word": "inattention",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EB4kclrDozY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/inattention"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.616967+00:00Z"
+  }
+}

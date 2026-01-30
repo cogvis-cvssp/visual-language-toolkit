@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-c5CKp2JWHE_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-c5CKp2JWHE-5-rgb_front.mp4",
+  "duration_sec": 43.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.01,
+      "end": 43.91,
+      "label": "Here, here's my hip, I'm already in position, and away we go.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Here, here's my hip, I'm already in position, and away we go.",
+  "metadata": {
+    "video_id": "-c5CKp2JWHE",
+    "sentence_id": "-c5CKp2JWHE_6",
+    "video_name": "-c5CKp2JWHE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.347200+00:00Z"
+  }
+}

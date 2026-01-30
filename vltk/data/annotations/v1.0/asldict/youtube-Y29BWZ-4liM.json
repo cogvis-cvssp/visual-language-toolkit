@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Y29BWZ-4liM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Y29BWZ-4liM.mp4",
+  "glosses": [
+    "joe biden"
+  ],
+  "metadata": {
+    "word": "joe biden",
+    "entry_word": "Joe Biden",
+    "entry_source": "Obscure ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Y29BWZ-4liM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/joe-biden"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.199995+00:00Z"
+  }
+}

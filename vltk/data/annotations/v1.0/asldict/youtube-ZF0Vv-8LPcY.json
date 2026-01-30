@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZF0Vv-8LPcY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZF0Vv-8LPcY.mp4",
+  "glosses": [
+    "cruise"
+  ],
+  "metadata": {
+    "word": "cruise",
+    "entry_word": "cruise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZF0Vv-8LPcY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cruise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.608983+00:00Z"
+  }
+}

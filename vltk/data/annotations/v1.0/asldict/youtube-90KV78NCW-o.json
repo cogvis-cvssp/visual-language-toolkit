@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-90KV78NCW-o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/90KV78NCW-o.mp4",
+  "glosses": [
+    "hangup"
+  ],
+  "metadata": {
+    "word": "hangup",
+    "entry_word": "hang",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/90KV78NCW-o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hangup"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.697768+00:00Z"
+  }
+}

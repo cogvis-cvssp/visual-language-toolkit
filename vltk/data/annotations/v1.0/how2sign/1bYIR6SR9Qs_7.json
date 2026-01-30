@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1bYIR6SR9Qs_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1bYIR6SR9Qs-8-rgb_front.mp4",
+  "duration_sec": 50.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.65,
+      "end": 50.01,
+      "label": "He goes over the same shoulder, around, so whatever leg is up, he's going to go over this shoulder.",
+      "tier": "translation"
+    }
+  ],
+  "text": "He goes over the same shoulder, around, so whatever leg is up, he's going to go over this shoulder.",
+  "metadata": {
+    "video_id": "1bYIR6SR9Qs",
+    "sentence_id": "1bYIR6SR9Qs_7",
+    "video_name": "1bYIR6SR9Qs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.459876+00:00Z"
+  }
+}

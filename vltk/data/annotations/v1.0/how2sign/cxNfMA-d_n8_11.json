@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cxNfMA-d_n8_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cxNfMA-d_n8-1-rgb_front.mp4",
+  "duration_sec": 85.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.36,
+      "end": 85.58,
+      "label": "I am using snow stakes which have a little better purchase on the snow and will hold the tent a little more securely than the wire stakes that normally come with your tent.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I am using snow stakes which have a little better purchase on the snow and will hold the tent a little more securely than the wire stakes that normally come with your tent.",
+  "metadata": {
+    "video_id": "cxNfMA-d_n8",
+    "sentence_id": "cxNfMA-d_n8_11",
+    "video_name": "cxNfMA-d_n8-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.147107+00:00Z"
+  }
+}

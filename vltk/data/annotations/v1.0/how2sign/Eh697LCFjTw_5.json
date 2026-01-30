@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Eh697LCFjTw_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Eh697LCFjTw-3-rgb_front.mp4",
+  "duration_sec": 25.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.8,
+      "end": 25.06,
+      "label": "These usually will work well for people who first of all, want a quick application.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These usually will work well for people who first of all, want a quick application.",
+  "metadata": {
+    "video_id": "Eh697LCFjTw",
+    "sentence_id": "Eh697LCFjTw_5",
+    "video_name": "Eh697LCFjTw-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.107819+00:00Z"
+  }
+}

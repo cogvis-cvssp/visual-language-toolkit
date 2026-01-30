@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1jREUW8hcAY_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1jREUW8hcAY-8-rgb_front.mp4",
+  "duration_sec": 92.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.16,
+      "end": 92.87,
+      "label": "Anybody with acneic skin produces up to four times the amount of dead skin cells of the person with average skin so you want to definitely make sure that you use a lot of exfoliating products.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Anybody with acneic skin produces up to four times the amount of dead skin cells of the person with average skin so you want to definitely make sure that you use a lot of exfoliating products.",
+  "metadata": {
+    "video_id": "1jREUW8hcAY",
+    "sentence_id": "1jREUW8hcAY_11",
+    "video_name": "1jREUW8hcAY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.728590+00:00Z"
+  }
+}

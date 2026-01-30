@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392161994.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392161994.sd.mp4?s=d897896442b663f7ad131a324a5bb93aad6bb84f&profile_id=164",
+  "glosses": [
+    "hair"
+  ],
+  "metadata": {
+    "word": "hair",
+    "entry_word": "Hair",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392161994.sd.mp4?s=d897896442b663f7ad131a324a5bb93aad6bb84f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hair"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.614635+00:00Z"
+  }
+}

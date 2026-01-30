@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PfdDtG0TnYw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PfdDtG0TnYw.mp4",
+  "glosses": [
+    "beater"
+  ],
+  "metadata": {
+    "word": "beater",
+    "entry_word": "beater",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PfdDtG0TnYw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/beater"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.749489+00:00Z"
+  }
+}

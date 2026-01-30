@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23ln0Sw_8Qo_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23ln0Sw_8Qo-5-rgb_front.mp4",
+  "duration_sec": 58.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.59,
+      "end": 58.58,
+      "label": "You want to swing both your opposite foot and arm in front of you, and push off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to swing both your opposite foot and arm in front of you, and push off.",
+  "metadata": {
+    "video_id": "23ln0Sw_8Qo",
+    "sentence_id": "23ln0Sw_8Qo_7",
+    "video_name": "23ln0Sw_8Qo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.256082+00:00Z"
+  }
+}

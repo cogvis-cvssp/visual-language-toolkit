@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XILr-gqVPzU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XILr-gqVPzU.mp4",
+  "glosses": [
+    "wet"
+  ],
+  "metadata": {
+    "word": "wet",
+    "entry_word": "wet",
+    "entry_source": "ASLvocabulary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XILr-gqVPzU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.051089+00:00Z"
+  }
+}

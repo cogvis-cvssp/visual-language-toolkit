@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BhWvi5bLX8M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BhWvi5bLX8M.mp4",
+  "glosses": [
+    "expose"
+  ],
+  "metadata": {
+    "word": "expose",
+    "entry_word": "display",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BhWvi5bLX8M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/expose"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.700411+00:00Z"
+  }
+}

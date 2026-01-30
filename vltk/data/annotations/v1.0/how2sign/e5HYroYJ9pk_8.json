@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e5HYroYJ9pk_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e5HYroYJ9pk-8-rgb_front.mp4",
+  "duration_sec": 56.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 52.64,
+      "end": 56.86,
+      "label": "Some people will tell you right away that they have really good perception.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some people will tell you right away that they have really good perception.",
+  "metadata": {
+    "video_id": "e5HYroYJ9pk",
+    "sentence_id": "e5HYroYJ9pk_8",
+    "video_name": "e5HYroYJ9pk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.337359+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QfxkJ9a0hrM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QfxkJ9a0hrM.mp4",
+  "glosses": [
+    "fire pottery"
+  ],
+  "metadata": {
+    "word": "fire pottery",
+    "entry_word": "fire pottery",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QfxkJ9a0hrM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fire-pottery"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.143076+00:00Z"
+  }
+}

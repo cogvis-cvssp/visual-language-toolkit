@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "289aNSTQ4aU_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/289aNSTQ4aU-5-rgb_front.mp4",
+  "duration_sec": 46.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.77,
+      "end": 46.16,
+      "label": "(video demo) He's going to attack his gap, he's going to meet the blocker head on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "(video demo) He's going to attack his gap, he's going to meet the blocker head on.",
+  "metadata": {
+    "video_id": "289aNSTQ4aU",
+    "sentence_id": "289aNSTQ4aU_4",
+    "video_name": "289aNSTQ4aU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.277130+00:00Z"
+  }
+}

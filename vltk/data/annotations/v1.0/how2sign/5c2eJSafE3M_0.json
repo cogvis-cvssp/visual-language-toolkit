@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5c2eJSafE3M_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5c2eJSafE3M-5-rgb_front.mp4",
+  "duration_sec": 9.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.44,
+      "end": 9.41,
+      "label": "In this segment we're going to build the clew patch for this Omega Fourteen Jib sail.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this segment we're going to build the clew patch for this Omega Fourteen Jib sail.",
+  "metadata": {
+    "video_id": "5c2eJSafE3M",
+    "sentence_id": "5c2eJSafE3M_0",
+    "video_name": "5c2eJSafE3M-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.125655+00:00Z"
+  }
+}

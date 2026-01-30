@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-k-8M2_Unzvc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/k-8M2_Unzvc.mp4",
+  "glosses": [
+    "outside"
+  ],
+  "metadata": {
+    "word": "outside",
+    "entry_word": "Outside",
+    "entry_source": "Linguistics Girl",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/k-8M2_Unzvc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/outside"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.834462+00:00Z"
+  }
+}

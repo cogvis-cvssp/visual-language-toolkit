@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-506",
+  "dataset": "asldict",
+  "video_relative_path": "videos/506.mp4",
+  "glosses": [
+    "simplest form"
+  ],
+  "metadata": {
+    "word": "simplest form",
+    "entry_word": "simplest form",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/506.mp4",
+    "word_page_link": "https://www.signasl.org/sign/simplest-form"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.873726+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-MP6m6I9Z8xE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MP6m6I9Z8xE.mp4",
+  "glosses": [
+    "Republic of Guatemala"
+  ],
+  "metadata": {
+    "word": "Republic of Guatemala",
+    "entry_word": "Guatemala",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/MP6m6I9Z8xE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-guatemala"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.813430+00:00Z"
+  }
+}

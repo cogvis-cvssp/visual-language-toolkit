@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-brother-in-law",
+  "dataset": "asldict",
+  "video_relative_path": "videos/brother-in-law.mp4",
+  "glosses": [
+    "brother in law"
+  ],
+  "metadata": {
+    "word": "brother in law",
+    "entry_word": "brother in law",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/brother-in-law.mp4",
+    "word_page_link": "https://www.signasl.org/sign/brother-in-law"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.637128+00:00Z"
+  }
+}

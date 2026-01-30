@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392524730.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392524730.sd.mp4?s=d3fd78495a3cf56f636ad5ffe31ab6f89517702f&profile_id=164",
+  "glosses": [
+    "tonsillectomy"
+  ],
+  "metadata": {
+    "word": "tonsillectomy",
+    "entry_word": "Tonsillectomy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392524730.sd.mp4?s=d3fd78495a3cf56f636ad5ffe31ab6f89517702f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tonsillectomy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.730869+00:00Z"
+  }
+}

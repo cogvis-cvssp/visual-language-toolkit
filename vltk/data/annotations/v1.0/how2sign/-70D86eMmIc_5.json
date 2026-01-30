@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-70D86eMmIc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-70D86eMmIc-5-rgb_front.mp4",
+  "duration_sec": 58.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.73,
+      "end": 58.01,
+      "label": "I'm in Kalama, Washington, just north of Portland, Oregon, and I sell a few native bulbs that are from our area like the Triteleias which are little purple blue flowers and Camassia, also called Camas root.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm in Kalama, Washington, just north of Portland, Oregon, and I sell a few native bulbs that are from our area like the Triteleias which are little purple blue flowers and Camassia, also called Camas root.",
+  "metadata": {
+    "video_id": "-70D86eMmIc",
+    "sentence_id": "-70D86eMmIc_5",
+    "video_name": "-70D86eMmIc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.105761+00:00Z"
+  }
+}

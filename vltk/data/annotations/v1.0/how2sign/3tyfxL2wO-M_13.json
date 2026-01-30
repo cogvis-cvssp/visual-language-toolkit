@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3tyfxL2wO-M_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3tyfxL2wO-M-8-rgb_front.mp4",
+  "duration_sec": 70.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.88,
+      "end": 70.62,
+      "label": "You want your hair to pliable.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want your hair to pliable.",
+  "metadata": {
+    "video_id": "3tyfxL2wO-M",
+    "sentence_id": "3tyfxL2wO-M_13",
+    "video_name": "3tyfxL2wO-M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.792008+00:00Z"
+  }
+}

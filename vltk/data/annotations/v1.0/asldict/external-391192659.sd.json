@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391192659.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391192659.sd.mp4?s=469e915818760119b2dfa31b57cdd3960a359958&profile_id=164",
+  "glosses": [
+    "shun"
+  ],
+  "metadata": {
+    "word": "shun",
+    "entry_word": "banish",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391192659.sd.mp4?s=469e915818760119b2dfa31b57cdd3960a359958&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/shun"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.803034+00:00Z"
+  }
+}

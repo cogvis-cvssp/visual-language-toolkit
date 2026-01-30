@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391390981.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391390981.sd.mp4?s=72785612ca70408cf65acb27e448092746c0ee25&profile_id=164",
+  "glosses": [
+    "squeeze"
+  ],
+  "metadata": {
+    "word": "squeeze",
+    "entry_word": "Coerce",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391390981.sd.mp4?s=72785612ca70408cf65acb27e448092746c0ee25&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/squeeze"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.474107+00:00Z"
+  }
+}

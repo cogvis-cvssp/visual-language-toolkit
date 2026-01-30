@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1oJm9P-j4pc_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1oJm9P-j4pc-11-rgb_front.mp4",
+  "duration_sec": 39.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.55,
+      "end": 39.31,
+      "label": "You put it in the inside of your shoe and your spray it in the inside of your shoe where it is fitting tight.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You put it in the inside of your shoe and your spray it in the inside of your shoe where it is fitting tight.",
+  "metadata": {
+    "video_id": "1oJm9P-j4pc",
+    "sentence_id": "1oJm9P-j4pc_2",
+    "video_name": "1oJm9P-j4pc-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.885055+00:00Z"
+  }
+}

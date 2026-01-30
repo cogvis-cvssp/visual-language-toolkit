@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5VX_yUTOwcU_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5VX_yUTOwcU-3-rgb_front.mp4",
+  "duration_sec": 6.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.65,
+      "end": 6.57,
+      "label": "You could leave the backbone on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You could leave the backbone on.",
+  "metadata": {
+    "video_id": "5VX_yUTOwcU",
+    "sentence_id": "5VX_yUTOwcU_2",
+    "video_name": "5VX_yUTOwcU-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.097145+00:00Z"
+  }
+}

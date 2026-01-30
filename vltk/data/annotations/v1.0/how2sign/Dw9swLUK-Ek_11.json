@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dw9swLUK-Ek_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dw9swLUK-Ek-5-rgb_front.mp4",
+  "duration_sec": 98.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.29,
+      "end": 98.32,
+      "label": "Even though it is a permanent marker, you want to wait just a little bit on the fun foam to let it dry so that because it will smudge if you touch it right away after.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Even though it is a permanent marker, you want to wait just a little bit on the fun foam to let it dry so that because it will smudge if you touch it right away after.",
+  "metadata": {
+    "video_id": "Dw9swLUK-Ek",
+    "sentence_id": "Dw9swLUK-Ek_11",
+    "video_name": "Dw9swLUK-Ek-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.895200+00:00Z"
+  }
+}

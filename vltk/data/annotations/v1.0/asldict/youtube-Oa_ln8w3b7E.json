@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Oa_ln8w3b7E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Oa_ln8w3b7E.mp4",
+  "glosses": [
+    "stiff"
+  ],
+  "metadata": {
+    "word": "stiff",
+    "entry_word": "cadaver",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Oa_ln8w3b7E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stiff"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.714856+00:00Z"
+  }
+}

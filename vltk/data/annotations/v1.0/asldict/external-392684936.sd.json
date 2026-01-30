@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392684936.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392684936.sd.mp4?s=c5d276d5f1e902c18c8f26bf7eca95f69207f564&profile_id=164",
+  "glosses": [
+    "intimidated"
+  ],
+  "metadata": {
+    "word": "intimidated",
+    "entry_word": "Intimidated",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392684936.sd.mp4?s=c5d276d5f1e902c18c8f26bf7eca95f69207f564&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/intimidated"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.978938+00:00Z"
+  }
+}

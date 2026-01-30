@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-VEiE5KPiIfs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VEiE5KPiIfs.mp4",
+  "glosses": [
+    "qualified"
+  ],
+  "metadata": {
+    "word": "qualified",
+    "entry_word": "Dependent",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/VEiE5KPiIfs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/qualified"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.258725+00:00Z"
+  }
+}

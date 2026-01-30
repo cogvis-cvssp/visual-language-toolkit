@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1EYhtLj97b8_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1EYhtLj97b8-5-rgb_front.mp4",
+  "duration_sec": 82.19,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.35,
+      "end": 82.19,
+      "label": "Now remember that these segments are really for informational purposes if you are having any complications with your energy or you feel that your energy metabolism is really low.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now remember that these segments are really for informational purposes if you are having any complications with your energy or you feel that your energy metabolism is really low.",
+  "metadata": {
+    "video_id": "1EYhtLj97b8",
+    "sentence_id": "1EYhtLj97b8_6",
+    "video_name": "1EYhtLj97b8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.788272+00:00Z"
+  }
+}

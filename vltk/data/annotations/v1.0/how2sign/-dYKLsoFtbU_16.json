@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-dYKLsoFtbU_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-dYKLsoFtbU-5-rgb_front.mp4",
+  "duration_sec": 86.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.61,
+      "end": 86.65,
+      "label": "Make sure everything is in its right place.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make sure everything is in its right place.",
+  "metadata": {
+    "video_id": "-dYKLsoFtbU",
+    "sentence_id": "-dYKLsoFtbU_16",
+    "video_name": "-dYKLsoFtbU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.385333+00:00Z"
+  }
+}

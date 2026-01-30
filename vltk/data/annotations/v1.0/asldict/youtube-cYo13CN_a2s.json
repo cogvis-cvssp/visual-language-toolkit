@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cYo13CN_a2s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cYo13CN_a2s.mp4",
+  "glosses": [
+    "intelligentsia"
+  ],
+  "metadata": {
+    "word": "intelligentsia",
+    "entry_word": "intelligentsia",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cYo13CN_a2s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/intelligentsia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.906898+00:00Z"
+  }
+}

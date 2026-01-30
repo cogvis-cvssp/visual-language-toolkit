@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f8ShD9YwEfo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f8ShD9YwEfo-2-rgb_front.mp4",
+  "duration_sec": 15.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.4,
+      "end": 15.01,
+      "label": "Hi, I'm Charles Stewart Jr. and I'm going to tell you what to do if your computer freezes up and you need to shut it off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, I'm Charles Stewart Jr. and I'm going to tell you what to do if your computer freezes up and you need to shut it off.",
+  "metadata": {
+    "video_id": "f8ShD9YwEfo",
+    "sentence_id": "f8ShD9YwEfo_1",
+    "video_name": "f8ShD9YwEfo-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.558984+00:00Z"
+  }
+}

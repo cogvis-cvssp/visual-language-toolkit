@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-every-morning",
+  "dataset": "asldict",
+  "video_relative_path": "videos/every-morning.mp4",
+  "glosses": [
+    "morning"
+  ],
+  "metadata": {
+    "word": "morning",
+    "entry_word": "every morning",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/every-morning.mp4",
+    "word_page_link": "https://www.signasl.org/sign/morning"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.746255+00:00Z"
+  }
+}

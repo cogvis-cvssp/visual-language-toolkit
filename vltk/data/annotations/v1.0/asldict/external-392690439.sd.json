@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392690439.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392690439.sd.mp4?s=47b407456195051ddbccf9fde341c997dc9e54a1&profile_id=164",
+  "glosses": [
+    "modes of transportation"
+  ],
+  "metadata": {
+    "word": "modes of transportation",
+    "entry_word": "Modes Of Transportation",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392690439.sd.mp4?s=47b407456195051ddbccf9fde341c997dc9e54a1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/modes-of-transportation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.647596+00:00Z"
+  }
+}

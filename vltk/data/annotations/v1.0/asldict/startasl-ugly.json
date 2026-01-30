@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-ugly",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ugly.mp4",
+  "glosses": [
+    "ugly"
+  ],
+  "metadata": {
+    "word": "ugly",
+    "entry_word": "ugly",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/ugly.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ugly"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.173527+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1eGSa8J2kko_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1eGSa8J2kko-8-rgb_front.mp4",
+  "duration_sec": 71.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.84,
+      "end": 71.1,
+      "label": "I'm sorry, that's called the turn.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm sorry, that's called the turn.",
+  "metadata": {
+    "video_id": "1eGSa8J2kko",
+    "sentence_id": "1eGSa8J2kko_12",
+    "video_name": "1eGSa8J2kko-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.557792+00:00Z"
+  }
+}

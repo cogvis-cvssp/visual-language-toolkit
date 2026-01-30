@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ezKICyY-HKY_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ezKICyY-HKY-2-rgb_front.mp4",
+  "duration_sec": 40.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.41,
+      "end": 40.51,
+      "label": "That's the only product that will goes essentially, only by the root.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That's the only product that will goes essentially, only by the root.",
+  "metadata": {
+    "video_id": "ezKICyY-HKY",
+    "sentence_id": "ezKICyY-HKY_4",
+    "video_name": "ezKICyY-HKY-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.533599+00:00Z"
+  }
+}

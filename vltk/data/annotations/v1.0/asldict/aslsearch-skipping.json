@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-skipping",
+  "dataset": "asldict",
+  "video_relative_path": "videos/skipping.mp4",
+  "glosses": [
+    "skipping"
+  ],
+  "metadata": {
+    "word": "skipping",
+    "entry_word": "skipping",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/skipping.mp4",
+    "word_page_link": "https://www.signasl.org/sign/skipping"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.946488+00:00Z"
+  }
+}

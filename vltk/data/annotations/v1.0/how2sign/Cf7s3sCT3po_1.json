@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Cf7s3sCT3po_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Cf7s3sCT3po-5-rgb_front.mp4",
+  "duration_sec": 11.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.73,
+      "end": 11.16,
+      "label": "In this clip we're going to show you how to make a hair wrap.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this clip we're going to show you how to make a hair wrap.",
+  "metadata": {
+    "video_id": "Cf7s3sCT3po",
+    "sentence_id": "Cf7s3sCT3po_1",
+    "video_name": "Cf7s3sCT3po-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.546265+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1PeVdIwiq0_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1PeVdIwiq0-8-rgb_front.mp4",
+  "duration_sec": 184.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 177.71,
+      "end": 184.01,
+      "label": "Remember, just because buying a car at invoice is what the dealership does, doesn't mean you have to.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Remember, just because buying a car at invoice is what the dealership does, doesn't mean you have to.",
+  "metadata": {
+    "video_id": "-1PeVdIwiq0",
+    "sentence_id": "-1PeVdIwiq0_23",
+    "video_name": "-1PeVdIwiq0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.056181+00:00Z"
+  }
+}

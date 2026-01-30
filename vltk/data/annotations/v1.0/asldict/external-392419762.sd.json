@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392419762.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392419762.sd.mp4?s=877c31cfc3640beb6fa4e834627675c6d456fd5c&profile_id=164",
+  "glosses": [
+    "princess"
+  ],
+  "metadata": {
+    "word": "princess",
+    "entry_word": "Princess",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392419762.sd.mp4?s=877c31cfc3640beb6fa4e834627675c6d456fd5c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/princess"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.936233+00:00Z"
+  }
+}

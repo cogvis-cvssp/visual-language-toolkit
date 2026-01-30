@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-CAREFUL-2160",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CAREFUL-2160.mp4",
+  "glosses": [
+    "be careful"
+  ],
+  "metadata": {
+    "word": "be careful",
+    "entry_word": "be careful",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/CAREFUL-2160.mp4",
+    "word_page_link": "https://www.signasl.org/sign/be-careful"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.765168+00:00Z"
+  }
+}

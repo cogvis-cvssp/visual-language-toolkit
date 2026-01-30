@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-EXERCISE-2912",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EXERCISE-2912.mp4",
+  "glosses": [
+    "practise"
+  ],
+  "metadata": {
+    "word": "practise",
+    "entry_word": "exercise",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/EXERCISE-2912.mp4",
+    "word_page_link": "https://www.signasl.org/sign/practise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.779518+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "15XTbrrGLDY_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/15XTbrrGLDY-8-rgb_front.mp4",
+  "duration_sec": 75.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.59,
+      "end": 75.76,
+      "label": "Our steam's just about ready and we'll be turning that off.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Our steam's just about ready and we'll be turning that off.",
+  "metadata": {
+    "video_id": "15XTbrrGLDY",
+    "sentence_id": "15XTbrrGLDY_13",
+    "video_name": "15XTbrrGLDY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.505722+00:00Z"
+  }
+}

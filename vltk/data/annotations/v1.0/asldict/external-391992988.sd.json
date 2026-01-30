@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391992988.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391992988.sd.mp4?s=57e6eb6329ee2f90f9fb4d0708a09aabb07c6b5c&profile_id=164",
+  "glosses": [
+    "dull uninteresting"
+  ],
+  "metadata": {
+    "word": "dull uninteresting",
+    "entry_word": "Dull (Uninteresting)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391992988.sd.mp4?s=57e6eb6329ee2f90f9fb4d0708a09aabb07c6b5c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/dull-uninteresting"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.993817+00:00Z"
+  }
+}

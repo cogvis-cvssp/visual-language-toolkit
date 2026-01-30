@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-0mkNOqLBvtQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/0mkNOqLBvtQ.mp4",
+  "glosses": [
+    "count out divvy up portion"
+  ],
+  "metadata": {
+    "word": "count out divvy up portion",
+    "entry_word": "count out, divvy up-portion",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/0mkNOqLBvtQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/count-out-divvy-up-portion"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.395360+00:00Z"
+  }
+}

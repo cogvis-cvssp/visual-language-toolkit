@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_kUFpAJ795M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_kUFpAJ795M.mp4",
+  "glosses": [
+    "revue"
+  ],
+  "metadata": {
+    "word": "revue",
+    "entry_word": "revue",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_kUFpAJ795M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/revue"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.967426+00:00Z"
+  }
+}

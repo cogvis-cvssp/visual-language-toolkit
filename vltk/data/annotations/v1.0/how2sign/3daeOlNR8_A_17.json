@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3daeOlNR8_A_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3daeOlNR8_A-5-rgb_front.mp4",
+  "duration_sec": 167.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 151.0,
+      "end": 167.48,
+      "label": "Lots of scoopable litters will say you don't have to change litter for, except for like, once a month.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Lots of scoopable litters will say you don't have to change litter for, except for like, once a month.",
+  "metadata": {
+    "video_id": "3daeOlNR8_A",
+    "sentence_id": "3daeOlNR8_A_17",
+    "video_name": "3daeOlNR8_A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.725746+00:00Z"
+  }
+}

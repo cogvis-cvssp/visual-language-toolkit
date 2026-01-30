@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2pY7ETy2KZI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2pY7ETy2KZI.mp4",
+  "glosses": [
+    "throughout"
+  ],
+  "metadata": {
+    "word": "throughout",
+    "entry_word": "throughout",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2pY7ETy2KZI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/throughout"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.540511+00:00Z"
+  }
+}

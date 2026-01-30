@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392865626.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392865626.sd.mp4?s=472ac367416f69fb6b69f2a3a9926b0aef8e433b&profile_id=164",
+  "glosses": [
+    "shoot"
+  ],
+  "metadata": {
+    "word": "shoot",
+    "entry_word": "inject",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392865626.sd.mp4?s=472ac367416f69fb6b69f2a3a9926b0aef8e433b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/shoot"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.745472+00:00Z"
+  }
+}

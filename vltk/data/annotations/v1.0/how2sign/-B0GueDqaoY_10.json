@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-B0GueDqaoY_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-B0GueDqaoY-8-rgb_front.mp4",
+  "duration_sec": 62.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.69,
+      "end": 62.91,
+      "label": "Or even pictures in the paper.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Or even pictures in the paper.",
+  "metadata": {
+    "video_id": "-B0GueDqaoY",
+    "sentence_id": "-B0GueDqaoY_10",
+    "video_name": "-B0GueDqaoY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.201115+00:00Z"
+  }
+}

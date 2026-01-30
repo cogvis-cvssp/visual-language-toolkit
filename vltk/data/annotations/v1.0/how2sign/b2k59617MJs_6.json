@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "b2k59617MJs_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/b2k59617MJs-5-rgb_front.mp4",
+  "duration_sec": 145.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 142.43,
+      "end": 145.24,
+      "label": "So that is the passing tree.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that is the passing tree.",
+  "metadata": {
+    "video_id": "b2k59617MJs",
+    "sentence_id": "b2k59617MJs_6",
+    "video_name": "b2k59617MJs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.641403+00:00Z"
+  }
+}

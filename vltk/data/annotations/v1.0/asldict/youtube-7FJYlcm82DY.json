@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7FJYlcm82DY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7FJYlcm82DY.mp4",
+  "glosses": [
+    "five weeks later"
+  ],
+  "metadata": {
+    "word": "five weeks later",
+    "entry_word": "five weeks later",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7FJYlcm82DY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/five-weeks-later"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.182883+00:00Z"
+  }
+}

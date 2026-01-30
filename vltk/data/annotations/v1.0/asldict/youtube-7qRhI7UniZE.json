@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7qRhI7UniZE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7qRhI7UniZE.mp4",
+  "glosses": [
+    "operator"
+  ],
+  "metadata": {
+    "word": "operator",
+    "entry_word": "operator",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7qRhI7UniZE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/operator"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.715999+00:00Z"
+  }
+}

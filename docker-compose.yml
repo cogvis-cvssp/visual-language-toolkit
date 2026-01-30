@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./vltk:/app/vltk:ro
+      # Mount data directories as needed
+      # - /vol/research/SignFeaturePool:/data/features:ro
+      # - /vol/research/datasets:/data/datasets:ro
+    environment:
+      - VLTK_CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+      - VLTK_LOG_LEVEL=INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src:ro
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # Optional: Development mode with hot reload
+  dev:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./vltk:/app/vltk
+    environment:
+      - VLTK_CORS_ORIGINS=*
+      - VLTK_LOG_LEVEL=DEBUG
+    command: ["uvicorn", "vltk.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    profiles:
+      - dev

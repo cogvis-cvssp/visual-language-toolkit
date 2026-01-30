@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "13SBIjnC5qA_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/13SBIjnC5qA-8-rgb_front.mp4",
+  "duration_sec": 29.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.99,
+      "end": 29.27,
+      "label": "And diagrammatic line is line used to create a configuration, it's the kind of line you use to make a blueprint, it's an informative, an informational line.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And diagrammatic line is line used to create a configuration, it's the kind of line you use to make a blueprint, it's an informative, an informational line.",
+  "metadata": {
+    "video_id": "13SBIjnC5qA",
+    "sentence_id": "13SBIjnC5qA_1",
+    "video_name": "13SBIjnC5qA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.407694+00:00Z"
+  }
+}

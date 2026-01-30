@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "04DtdCu2kfg_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/04DtdCu2kfg-5-rgb_front.mp4",
+  "duration_sec": 143.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 136.9,
+      "end": 143.14,
+      "label": "That's very very important to know where the ball and your man is in the man-to-man defense.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That's very very important to know where the ball and your man is in the man-to-man defense.",
+  "metadata": {
+    "video_id": "04DtdCu2kfg",
+    "sentence_id": "04DtdCu2kfg_20",
+    "video_name": "04DtdCu2kfg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.631941+00:00Z"
+  }
+}

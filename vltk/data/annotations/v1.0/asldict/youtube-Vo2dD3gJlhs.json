@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Vo2dD3gJlhs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Vo2dD3gJlhs.mp4",
+  "glosses": [
+    "plebeian"
+  ],
+  "metadata": {
+    "word": "plebeian",
+    "entry_word": "plebeian",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Vo2dD3gJlhs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/plebeian"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.549548+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Yc1fe8AwEpY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Yc1fe8AwEpY.mp4",
+  "glosses": [
+    "trickle"
+  ],
+  "metadata": {
+    "word": "trickle",
+    "entry_word": "trickle",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Yc1fe8AwEpY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/trickle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.951093+00:00Z"
+  }
+}

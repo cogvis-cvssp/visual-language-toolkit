@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5g5x8cLjosU_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5g5x8cLjosU-3-rgb_front.mp4",
+  "duration_sec": 81.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 58.01,
+      "end": 81.8,
+      "label": "But on behalf of the whole accounting department or the whole you know water cooler hang out group or whatever it is you want to mention all of them and then present the gift to the birthday girl or guy and at this point they will come up and accept the gift and usually they'll open it and then you're done.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But on behalf of the whole accounting department or the whole you know water cooler hang out group or whatever it is you want to mention all of them and then present the gift to the birthday girl or guy and at this point they will come up and accept the gift and usually they'll open it and then you're done.",
+  "metadata": {
+    "video_id": "5g5x8cLjosU",
+    "sentence_id": "5g5x8cLjosU_6",
+    "video_name": "5g5x8cLjosU-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.147462+00:00Z"
+  }
+}

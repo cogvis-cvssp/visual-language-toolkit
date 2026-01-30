@@ -1,0 +1,5411 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5553678758822864831",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5553678758822864831.mp4",
+  "duration_sec": 3343.539,
+  "segments": [
+    {
+      "start": 20.729,
+      "end": 25.419,
+      "label": "Today I'm on a journey around the county of East Sussex, but it's going",
+      "tier": "subtitle"
+    },
+    {
+      "start": 25.419,
+      "end": 28.559,
+      "label": "to be a little bit different - I won't be doing it on my own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 28.559,
+      "end": 30.859,
+      "label": "I'll be joining a veterinary practice,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 30.859,
+      "end": 34.049,
+      "label": "both at their surgery and as they make their daily visits.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.159,
+      "end": 37.889,
+      "label": "I'm going to be experiencing life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 37.889,
+      "end": 40.699,
+      "label": "with one of the region's largest vets' practices",
+      "tier": "subtitle"
+    },
+    {
+      "start": 40.699,
+      "end": 42.909,
+      "label": "based in the picturesque town of Lewes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.909,
+      "end": 46.939,
+      "label": "I'll be travelling out with the vets to the villages of Horam and Streat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 46.939,
+      "end": 53.269,
+      "label": "to witness first-hand the tensions and pressures of cattle farming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 53.269,
+      "end": 55.989,
+      "label": "Plus, I'll have special access to the equine centre",
+      "tier": "subtitle"
+    },
+    {
+      "start": 55.989,
+      "end": 57.719,
+      "label": "of the practice out in Laughton,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.719,
+      "end": 60.999,
+      "label": "where I'll follow the emotional pre-purchase check of a horse",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.999,
+      "end": 63.159,
+      "label": "and be there to see if it passes or fails.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 63.159,
+      "end": 64.889,
+      "label": "And back at the main practice,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 64.889,
+      "end": 68.499,
+      "label": "I'll watch an intricate operation on a young Rottweiler's leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 70.139,
+      "end": 73.329,
+      "label": "Along the way, I'll look back at the best of the BBC's rural programmes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 73.329,
+      "end": 75.719,
+      "label": "from this part of the world,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 75.719,
+      "end": 77.879,
+      "label": "discovering the first female racing driver",
+      "tier": "subtitle"
+    },
+    {
+      "start": 77.879,
+      "end": 81.299,
+      "label": "and exploring the best food of East Sussex with the Hairy Bikers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 81.299,
+      "end": 83.879,
+      "label": "Welcome to Country Tracks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 84.909,
+      "end": 86.409,
+      "label": "Cliffe Veterinary Practice",
+      "tier": "subtitle"
+    },
+    {
+      "start": 86.409,
+      "end": 88.989,
+      "label": "has stood on Lewes High Street for over 120 years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.989,
+      "end": 93.299,
+      "label": "looking after a menagerie of animals and their owners.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 93.299,
+      "end": 96.769,
+      "label": "The practice has three sites and a total of 15 vets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.769,
+      "end": 100.429,
+      "label": "They all specialise in different areas within their field.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 100.429,
+      "end": 102.959,
+      "label": "Two sites deal with small animals and farm visits,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 102.959,
+      "end": 107.269,
+      "label": "and the third site is an equine centre for the care of horses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 107.269,
+      "end": 110.599,
+      "label": "'There's no time to waste as practice partner and farm animal specialist",
+      "tier": "subtitle"
+    },
+    {
+      "start": 110.599,
+      "end": 115.799,
+      "label": "'Bill Pepper is heading out on a call and has let me tag along.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 115.799,
+      "end": 121.519,
+      "label": "'We're heading to Horam to see Joe Delves, a farmer who looks after a herd of 200 dairy cows.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 121.519,
+      "end": 125.829,
+      "label": "'Bill makes regular visits to these cows, and today's visit is to check for fertility.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 125.829,
+      "end": 128.599,
+      "label": "'Now, these tests are incredibly important to farmers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 128.599,
+      "end": 132.119,
+      "label": "'If the cows are pregnant, they're valuable and can stay on the farm",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.119,
+      "end": 134.839,
+      "label": "'to produce milk, but if they're not pregnant,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.839,
+      "end": 138.159,
+      "label": "'they have to be sold for meat - at a huge financial loss.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 138.159,
+      "end": 141.119,
+      "label": "What are you actually doing? Checking if they're pregnant?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 141.119,
+      "end": 147.449,
+      "label": "Yeah, doing a rectal examination with an ultrasound probe",
+      "tier": "subtitle"
+    },
+    {
+      "start": 147.449,
+      "end": 149.699,
+      "label": "and checking if they are pregnant,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 149.699,
+      "end": 152.839,
+      "label": "as well as seeing if they are cycling or not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.839,
+      "end": 156.919,
+      "label": "So, you're actually, with your hand, going to do the ultrasound scan from inside, as it were?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.919,
+      "end": 159.539,
+      "label": "Yeah, and feel the ovaries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 159.539,
+      "end": 163.339,
+      "label": "The womb is about 15 cms long,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 163.339,
+      "end": 166.199,
+      "label": "so it's quite a hand-sized structure,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.199,
+      "end": 168.869,
+      "label": "and manually feeling that and moving the probe",
+      "tier": "subtitle"
+    },
+    {
+      "start": 168.869,
+      "end": 172.199,
+      "label": "around the whole of the reproductive tract.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.199,
+      "end": 176.369,
+      "label": "And why is it important to know whether these cows are in calf or not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.369,
+      "end": 180.399,
+      "label": "If a cow isn't in calf, then it's not going to produce milk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 180.399,
+      "end": 183.029,
+      "label": "First contestant is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 183.029,
+      "end": 184.529,
+      "label": "THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 184.529,
+      "end": 187.529,
+      "label": "..ready and waiting. I'm going to get out of the way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 189.075,
+      "end": 192.315,
+      "label": "This keeps them still for you so you can do the examination. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.985,
+      "end": 199.345,
+      "label": "One rectal probe here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 199.345,
+      "end": 201.125,
+      "label": "which is actually...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 201.125,
+      "end": 205.385,
+      "label": "a transmitter and a receiver in the same gadget.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 210.455,
+      "end": 212.845,
+      "label": "Joe, do you have to keep an eye on the cows and check",
+      "tier": "subtitle"
+    },
+    {
+      "start": 212.845,
+      "end": 214.625,
+      "label": "if they've been active with the bull?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 214.625,
+      "end": 218.235,
+      "label": "Yeah, the cows actually wear pedometers round their necks -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.235,
+      "end": 220.345,
+      "label": "that's what these things are under here -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.345,
+      "end": 222.405,
+      "label": "and they monitor their movements daily.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 222.405,
+      "end": 226.625,
+      "label": "Then the computer maps it into like a four-week cycle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 226.625,
+      "end": 228.545,
+      "label": "so it maps the cow's movements.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 228.545,
+      "end": 230.565,
+      "label": "So, if it peaks, movement, at any time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 230.565,
+      "end": 233.465,
+      "label": "it throws it up on the printer and prints out a list of cows.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 233.465,
+      "end": 238.905,
+      "label": "So, she... We haven't seen her being ridden by the bull or anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.905,
+      "end": 239.935,
+      "label": "Right, OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.935,
+      "end": 242.705,
+      "label": "The computer showed that she's peaked a few times, so we're just",
+      "tier": "subtitle"
+    },
+    {
+      "start": 242.705,
+      "end": 244.345,
+      "label": "seeing if she's cycling all right -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.345,
+      "end": 246.365,
+      "label": "whether she can actually get pregnant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.365,
+      "end": 248.655,
+      "label": "She's got no corpus luteum there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 248.655,
+      "end": 251.705,
+      "label": "which means that she hasn't recently cycled.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 251.705,
+      "end": 254.705,
+      "label": "Corpus luteum in layman's terms is...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.705,
+      "end": 258.035,
+      "label": "Sorry, is a structure on the ovary, which produces progesterone,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.035,
+      "end": 259.905,
+      "label": "which is the hormone of pregnancy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 259.905,
+      "end": 263.985,
+      "label": "If they don't get pregnant within 300 days, they have to go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.985,
+      "end": 266.235,
+      "label": "OK, so she's halfway through.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.235,
+      "end": 268.725,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 268.725,
+      "end": 272.005,
+      "label": "That's me being quite generous, 300 days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.005,
+      "end": 274.955,
+      "label": "If my father bred that sort of cow for production,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.955,
+      "end": 276.835,
+      "label": "it's very hard to get it in calf,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 276.835,
+      "end": 278.755,
+      "label": "so you have to be a bit kinder to them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 278.755,
+      "end": 282.925,
+      "label": "'By this time in early summer, Joe isn't expecting all of the cows",
+      "tier": "subtitle"
+    },
+    {
+      "start": 282.925,
+      "end": 287.525,
+      "label": "'to be pregnant, but as they are his major asset, the pressure is on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.115,
+      "end": 293.335,
+      "label": "'Productive milking cows are worth up to �1,500,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 293.335,
+      "end": 295.865,
+      "label": "'but sold for meat, they'll fetch just 500.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.865,
+      "end": 300.415,
+      "label": "I have to say - I hope you don't mind saying so - so young doing it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.415,
+      "end": 303.505,
+      "label": "cos most farmers are in their 50s, 60s,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.505,
+      "end": 305.705,
+      "label": "and it's nice to see a young guy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 305.705,
+      "end": 309.225,
+      "label": "I'm not that young - I'll be 30 this year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 309.225,
+      "end": 313.955,
+      "label": "When I go to farmer meetings and stuff, I'm the youngest one there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 313.955,
+      "end": 318.695,
+      "label": "That doesn't reassure me, do you know what I mean? It makes me think,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 318.695,
+      "end": 321.555,
+      "label": "\"How am I going to staff my business in ten years' time?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 321.555,
+      "end": 324.275,
+      "label": "Do you know what I mean? It's a big problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.275,
+      "end": 326.665,
+      "label": "What's the diagnosis on this one, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 326.665,
+      "end": 328.355,
+      "label": "Yeah, that is the foetus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.355,
+      "end": 331.215,
+      "label": "It's only the size of a...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 331.215,
+      "end": 336.085,
+      "label": "large Smartie at this stage and it's floating around in some fluid there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.725,
+      "end": 342.085,
+      "label": "This one is very successfully pregnant, then? Indeed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 342.085,
+      "end": 345.045,
+      "label": "Basically sure of another lactation in the herd.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.045,
+      "end": 347.805,
+      "label": "So, that's them all done, then? That's all done for today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 347.805,
+      "end": 351.275,
+      "label": "So, you've seen 15 cows today - what was the verdict, how many in calf?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 351.275,
+      "end": 353.525,
+      "label": "Approximately half of those were in calf",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.525,
+      "end": 355.635,
+      "label": "and, of the half that were not in calf,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 355.635,
+      "end": 357.655,
+      "label": "the bull is still running with them,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 357.655,
+      "end": 360.695,
+      "label": "so they could still get in calf and still get a reprieve.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 360.695,
+      "end": 363.885,
+      "label": "OK. Are you happy with that, Joe? Yeah, fairly happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.885,
+      "end": 365.525,
+      "label": "It's what we expect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.525,
+      "end": 368.195,
+      "label": "So, how long until you've got to book this fella to come back?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 368.195,
+      "end": 371.765,
+      "label": "We just stick to once a month at the moment, because it's costly having",
+      "tier": "subtitle"
+    },
+    {
+      "start": 371.765,
+      "end": 376.125,
+      "label": "the vets on the farm, and there's not much else going on, really,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 376.125,
+      "end": 379.495,
+      "label": "so we just try and stick the scanning to once a month,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 379.495,
+      "end": 383.155,
+      "label": "and we go fortnightly once we start getting more to scan,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.155,
+      "end": 385.965,
+      "label": "but that won't be until well into the winter now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 385.965,
+      "end": 388.445,
+      "label": "Bill will be back on the farm before too long",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.445,
+      "end": 393.985,
+      "label": "to check up on those last few cows - fingers crossed it's a success story.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 393.985,
+      "end": 396.655,
+      "label": "East Sussex is a diverse landscape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.655,
+      "end": 399.095,
+      "label": "so there's a variety of produce to be harvested -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 399.095,
+      "end": 402.845,
+      "label": "sometimes straight from the depths of the English Channel,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.845,
+      "end": 406.125,
+      "label": "as Miranda Krestovnikoff found out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.655,
+      "end": 412.545,
+      "label": "MIRANDA: When you don't have a harbour to launch your boats from,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 412.545,
+      "end": 415.265,
+      "label": "there's only one place you can go - the beach.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.715,
+      "end": 425.485,
+      "label": "Hastings is home to Europe's largest beach-launched fishing fleet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.485,
+      "end": 427.545,
+      "label": "They've had to modify their boats,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.545,
+      "end": 431.485,
+      "label": "but for centuries, they've also adapted their fishing techniques",
+      "tier": "subtitle"
+    },
+    {
+      "start": 431.485,
+      "end": 434.675,
+      "label": "to suit the seasons and the different catches they bring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 436.455,
+      "end": 439.455,
+      "label": "'In winter, it's cuttlefish,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.455,
+      "end": 442.925,
+      "label": "'a creature I've had a few encounters with myself, off Selsey Bill.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 442.925,
+      "end": 447.515,
+      "label": "It's very big - a couple of feet long.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 447.515,
+      "end": 452.205,
+      "label": "'They are a popular dish in Italy and Spain and, for Paul Joy, who reckons",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.205,
+      "end": 458.345,
+      "label": "'his family has been in Hastings since William the Conqueror, it's a relatively new catch.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 458.345,
+      "end": 463.225,
+      "label": "These are cuttlefish pots, and we've worked with these generally",
+      "tier": "subtitle"
+    },
+    {
+      "start": 463.225,
+      "end": 465.845,
+      "label": "for the last 15 or 16 years. How does it work, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 465.845,
+      "end": 468.045,
+      "label": "Well, you put a female cuttlefish in,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.045,
+      "end": 472.265,
+      "label": "and then the males and females all go through and they congregate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.265,
+      "end": 475.265,
+      "label": "The next morning you pick it up and pour the cuttlefish out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 475.265,
+      "end": 478.265,
+      "label": "and put a fresh female back in and so on the next day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 478.265,
+      "end": 481.315,
+      "label": "What I find ironic about cuttlefish nets is that the cuttlefish",
+      "tier": "subtitle"
+    },
+    {
+      "start": 481.315,
+      "end": 483.565,
+      "label": "actually really like to lay their eggs here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 483.565,
+      "end": 486.095,
+      "label": "and it seems a shame that then those eggs are wasted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 486.095,
+      "end": 487.315,
+      "label": "No, they're not wasted -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.315,
+      "end": 489.895,
+      "label": "we try to get them back in the sea as soon as possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 489.895,
+      "end": 493.415,
+      "label": "This is for our next generation. Great stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 493.415,
+      "end": 498.565,
+      "label": "'Equal care and stealth is required for the summer catch, Dover sole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 498.565,
+      "end": 503.165,
+      "label": "'These flat fish live on the seabed, burying themselves for protection,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 503.165,
+      "end": 505.975,
+      "label": "'and so require a very specific kind of net.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 505.975,
+      "end": 509.165,
+      "label": "This is one of your trammel nets, then? Yes, this is a trammel net.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 509.165,
+      "end": 512.165,
+      "label": "How exactly does it work? Well, effectively, if you can visualise",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.165,
+      "end": 515.675,
+      "label": "a tennis net sat on the bottom of the sea in the line of the tide...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 515.675,
+      "end": 518.675,
+      "label": "It only stands probably about four foot high at the most",
+      "tier": "subtitle"
+    },
+    {
+      "start": 518.675,
+      "end": 521.775,
+      "label": "at the slack water, and when the tide's running, it's very, very low.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 521.775,
+      "end": 524.775,
+      "label": "The fish come swimming along near the bottom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 524.775,
+      "end": 530.395,
+      "label": "It actually goes through the larger outer mesh, hits the inner mesh,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.395,
+      "end": 532.695,
+      "label": "and then that forms a pocket behind the fish -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 532.695,
+      "end": 534.145,
+      "label": "it's like a system of traps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.145,
+      "end": 537.715,
+      "label": "Where does this net originate from? We believe it came from France,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 537.715,
+      "end": 540.665,
+      "label": "but it could actually have come up from the Mediterranean",
+      "tier": "subtitle"
+    },
+    {
+      "start": 540.665,
+      "end": 543.245,
+      "label": "where they've used this type of net, but much smaller mesh,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 543.245,
+      "end": 546.385,
+      "label": "for many, many generations. So, it's a very ancient tradition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 546.385,
+      "end": 548.355,
+      "label": "Trammel nets are an ancient fishery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 550.085,
+      "end": 552.475,
+      "label": "Flatfish are most active when it's dark,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.475,
+      "end": 556.325,
+      "label": "so the trammel nets have to be left out overnight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 559.135,
+      "end": 562.275,
+      "label": "It's the crack of dawn and it's a real struggle just getting the boats",
+      "tier": "subtitle"
+    },
+    {
+      "start": 562.275,
+      "end": 566.255,
+      "label": "down the beach into the water so they can go and catch the fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 570.195,
+      "end": 572.965,
+      "label": "'We're off to check the nets for Dover sole, and it takes a while.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 572.965,
+      "end": 579.435,
+      "label": "'Each boat is painstakingly launched using ropes, winches and bulldozers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.725,
+      "end": 584.635,
+      "label": "'Most of the craft are less than ten metres long -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 584.635,
+      "end": 587.445,
+      "label": "'any larger, and they couldn't get off the beach.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.935,
+      "end": 595.795,
+      "label": "And we're off! It's an absolutely beautiful morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.795,
+      "end": 599.495,
+      "label": "We've got about two and a half miles to sail out to sea to check the nets",
+      "tier": "subtitle"
+    },
+    {
+      "start": 599.495,
+      "end": 602.355,
+      "label": "and see if all that hard work's really going to pay off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.275,
+      "end": 614.875,
+      "label": "'For Graham and his crew, the first haul is always an anxious moment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.825,
+      "end": 622.095,
+      "label": "'There are no guarantees with this method of fishing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.095,
+      "end": 625.095,
+      "label": "'even with their years of experience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 625.095,
+      "end": 627.715,
+      "label": "'It looks as if they've hardly caught anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 627.715,
+      "end": 629.875,
+      "label": "'In fact, with their trammel nets,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 629.875,
+      "end": 634.135,
+      "label": "'they've managed to target exactly what they were after - flatfish.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 634.135,
+      "end": 636.905,
+      "label": "This is average for this time of the year -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 636.905,
+      "end": 639.065,
+      "label": "not good, not bad, just average.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 639.065,
+      "end": 641.355,
+      "label": "I'm amazed at how selective the nets are -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 641.355,
+      "end": 644.645,
+      "label": "there's very little that's coming up that's not a flatfish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 644.645,
+      "end": 647.735,
+      "label": "No, these are a selective way of fishing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.735,
+      "end": 650.735,
+      "label": "What's the smallest size you're allowed to take?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.735,
+      "end": 653.925,
+      "label": "Nine and a half inches. Just under three-year-old.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 653.925,
+      "end": 658.605,
+      "label": "So, you don't catch fish that are so young that they haven't had chance to breed. That's correct.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.605,
+      "end": 661.615,
+      "label": "What about understanding the behaviour of the fish",
+      "tier": "subtitle"
+    },
+    {
+      "start": 661.615,
+      "end": 664.895,
+      "label": "and their life cycle - how important is that when you're fishing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 664.895,
+      "end": 669.251,
+      "label": "It's very important, and we've had the scientists on board, doing surveys with us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 669.251,
+      "end": 673.991,
+      "label": "They said it is the most eco-friendly way of fishing that can be devised.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.991,
+      "end": 679.331,
+      "label": "'Working with the rhythms of nature in small boats with specialists nets",
+      "tier": "subtitle"
+    },
+    {
+      "start": 679.331,
+      "end": 683.831,
+      "label": "'doesn't bring in a huge catch, but it has brought other benefits.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.961,
+      "end": 693.581,
+      "label": "'Fish stocks here have remained healthy, in some cases increasing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 693.581,
+      "end": 699.961,
+      "label": "'which means the ancient beach fleet of Hastings could be here for the long haul.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 699.961,
+      "end": 701.601,
+      "label": "JOE: 'Well, let's hope so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 701.601,
+      "end": 705.581,
+      "label": "'Now, today I'm following the Cliffe Veterinary Group on call in East Sussex.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 705.581,
+      "end": 708.491,
+      "label": "'I've just got back to their main practice in Lewes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 708.491,
+      "end": 713.321,
+      "label": "'Small animals vet Mark has called about an operation he's about to perform.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 713.321,
+      "end": 719.131,
+      "label": "'Archie is a two-year-old Rottweiler who's here for an operation to remove a metal plate from his leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 719.131,
+      "end": 723.591,
+      "label": "'His owner, Clare, who's a nurse at the practice, adopted him last year.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 723.591,
+      "end": 726.591,
+      "label": "Why did he have a metal plate in his leg? He had his plate put in",
+      "tier": "subtitle"
+    },
+    {
+      "start": 726.591,
+      "end": 728.981,
+      "label": "because he'd injured his leg about four or five months ago",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.981,
+      "end": 732.161,
+      "label": "and he's ruptured his cruciate ligament,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 732.161,
+      "end": 735.401,
+      "label": "which is the ligament inside his knee and it holds his knee together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 735.401,
+      "end": 737.881,
+      "label": "This is a mock-up you've got here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 737.881,
+      "end": 741.351,
+      "label": "This is a mock-up of his knee, and the ligament is inside the joint,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 741.351,
+      "end": 743.651,
+      "label": "just inside here, just about there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 743.651,
+      "end": 748.061,
+      "label": "and what that does is stop the two bones from riding past each other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.061,
+      "end": 750.351,
+      "label": "Is this the plate that's actually in there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 750.351,
+      "end": 754.341,
+      "label": "Yeah, this is the plate that's in there. If we look at this, this is a front to back view,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 754.341,
+      "end": 757.621,
+      "label": "and you can actually see the line here where the bone's been cut.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.621,
+      "end": 761.791,
+      "label": "So, you're happy with his progress, which is why he can have the plate removed now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.791,
+      "end": 764.741,
+      "label": "Yeah, his bone's now taken over, and all that's happening is that,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.741,
+      "end": 768.641,
+      "label": "because there's not a lot of flesh that's covering over this plate,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 768.641,
+      "end": 771.451,
+      "label": "it's actually causing irritation and it keeps opening up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 771.451,
+      "end": 774.921,
+      "label": "So, we just need to remove it, get that clear, then, in a few weeks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 774.921,
+      "end": 777.731,
+      "label": "he's going to go and have the other side repaired,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 777.731,
+      "end": 779.981,
+      "label": "and the prognosis should be very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 779.981,
+      "end": 782.791,
+      "label": "'After giving Archie a general anaesthetic",
+      "tier": "subtitle"
+    },
+    {
+      "start": 782.791,
+      "end": 786.451,
+      "label": "'and monitoring his heart rate, he's ready for the operating table.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 786.451,
+      "end": 789.971,
+      "label": "'The operation takes only about half an hour and is fairly routine for Mark.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.971,
+      "end": 793.291,
+      "label": "'After locating the plate, the trickiest part is to remove all",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.291,
+      "end": 798.641,
+      "label": "'of the screws, as the body's natural reaction is to grow around the metal.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 798.641,
+      "end": 802.251,
+      "label": "Pop it in the hole, and then the theory is it just unscrews.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 802.251,
+      "end": 805.951,
+      "label": "I can see it turning. Just like a bit of Ikea furniture.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.951,
+      "end": 809.141,
+      "label": "Hopefully, that will come out all right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 809.141,
+      "end": 811.721,
+      "label": "And this is the point where I think removing these",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.721,
+      "end": 815.651,
+      "label": "is a little uncomfortable for him, so Christina's going to be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.651,
+      "end": 818.371,
+      "label": "keeping him nice and quiet up that end.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.371,
+      "end": 820.951,
+      "label": "There's our first screw.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 820.951,
+      "end": 824.421,
+      "label": "Very shiny, very pristine - the body doesn't degrade them at all, does it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.421,
+      "end": 826.861,
+      "label": "No, it's very high grade stainless steel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 835.391,
+      "end": 839.091,
+      "label": "There we go, so this is the last screw.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 845.701,
+      "end": 848.751,
+      "label": "Good news. A little kink in it, that screw.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 848.751,
+      "end": 852.451,
+      "label": "Yeah, it was put in at an angle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 852.451,
+      "end": 856.531,
+      "label": "So we've got one, two, three, four, five six...good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.531,
+      "end": 859.301,
+      "label": "Now we've got to try and lift that plate out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.301,
+      "end": 863.191,
+      "label": "And...get a lever under it if we can,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 863.191,
+      "end": 865.771,
+      "label": "give it a little wiggle and out that comes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.771,
+      "end": 871.961,
+      "label": "And you can see all the little screw holes that are in the bone, still.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.961,
+      "end": 875.331,
+      "label": "They'll heal up over the next three or four weeks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.331,
+      "end": 879.551,
+      "label": "'I'm delighted to say that the operation proved a success,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 879.551,
+      "end": 885.081,
+      "label": "'and Archie will be back on his feet soon and reunited with Clare.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 885.081,
+      "end": 888.691,
+      "label": "Here in Lewes, the vets cover a 20-mile radius",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.691,
+      "end": 890.281,
+      "label": "and offer an emergency service.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 890.281,
+      "end": 895.351,
+      "label": "They have to be available around the clock should an emergency call come in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 895.351,
+      "end": 899.661,
+      "label": "This part of Sussex is a serene setting for the practice, but when",
+      "tier": "subtitle"
+    },
+    {
+      "start": 899.661,
+      "end": 902.941,
+      "label": "Neil Oliver went on the trail of a remarkable female racing driver,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 902.941,
+      "end": 905.051,
+      "label": "serenity wasn't an option.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.131,
+      "end": 907.211,
+      "label": "NEIL: Silverstone -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.211,
+      "end": 911.241,
+      "label": "one of the most famous motor racing circuits in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 911.241,
+      "end": 913.351,
+      "label": "It's also one of the fastest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 917.101,
+      "end": 920.571,
+      "label": "This is where the British Grand Prix is held.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 920.571,
+      "end": 923.331,
+      "label": "Damon Hill, Nigel Mansell and this summer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 923.331,
+      "end": 925.871,
+      "label": "for the very first time, Lewis Hamilton",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.871,
+      "end": 930.691,
+      "label": "have all taken on its hairpin bends in the quest for Formula One glory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 930.691,
+      "end": 935.801,
+      "label": "But while Silverstone is the home of British motor racing today,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 935.801,
+      "end": 940.681,
+      "label": "in fact, the sport had its beginnings about 150 miles south of here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 940.681,
+      "end": 941.801,
+      "label": "beside the sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 944.571,
+      "end": 949.771,
+      "label": "It was along this promenade in sleepy Bexhill-on-Sea that in 1902,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.771,
+      "end": 952.451,
+      "label": "Britain's first ever motor race was staged.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 952.451,
+      "end": 954.461,
+      "label": "The air would have been filled",
+      "tier": "subtitle"
+    },
+    {
+      "start": 954.461,
+      "end": 957.461,
+      "label": "with the sound of engines and the reek of petrol.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 957.461,
+      "end": 961.681,
+      "label": "The top speed back then was just 54 mph.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.741,
+      "end": 966.461,
+      "label": "And this is the kind of car they would have driven.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 966.461,
+      "end": 968.711,
+      "label": "They'd start up here at the top of Galley Hill",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.711,
+      "end": 973.491,
+      "label": "and thunder down the slope to pick up speed before they hit the promenade.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 973.491,
+      "end": 977.241,
+      "label": "It all feels a million miles from Silverstone and Formula One,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 977.241,
+      "end": 980.341,
+      "label": "but motor racing back then had one thing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.341,
+      "end": 985.731,
+      "label": "that Formula One doesn't have today, and that's a woman racing driver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.731,
+      "end": 988.311,
+      "label": "Her name was Dorothy Levitt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 988.311,
+      "end": 992.101,
+      "label": "In 1903, Dorothy shocked polite society",
+      "tier": "subtitle"
+    },
+    {
+      "start": 992.101,
+      "end": 996.141,
+      "label": "when she became the very first British woman to take part in a motor race.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 996.141,
+      "end": 1000.361,
+      "label": "The speed limit then was just 20 mph, but three years later,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1000.361,
+      "end": 1006.781,
+      "label": "she set a new ladies' land speed record at an incredible 91 mph.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.781,
+      "end": 1009.821,
+      "label": "'She became known as the fastest girl on earth.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1011.371,
+      "end": 1014.841,
+      "label": "Back then, women didn't even have the vote and very few had",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1014.841,
+      "end": 1019.251,
+      "label": "driven a car - let alone raced one - but none of that stopped Dorothy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.251,
+      "end": 1023.331,
+      "label": "'Author Ann Kramer has recently written about her life.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.331,
+      "end": 1027.401,
+      "label": "She's very aware of the fact that the male motoring world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1027.401,
+      "end": 1030.591,
+      "label": "didn't think women could make good motorists,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1030.591,
+      "end": 1034.671,
+      "label": "nor could they read maps, and she completely dismisses this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1034.671,
+      "end": 1038.701,
+      "label": "She says the women learn to drive better than men more quickly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.701,
+      "end": 1042.221,
+      "label": "and that they also read maps more quickly. Controversial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.221,
+      "end": 1045.451,
+      "label": "Very controversial, very controversial.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.451,
+      "end": 1048.121,
+      "label": "'Dorothy strongly believed in a woman's right to motor",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1048.121,
+      "end": 1052.911,
+      "label": "'and she wrote about her experiences in The Woman And The Car.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1052.911,
+      "end": 1055.531,
+      "label": "Do you think you get any insights into her character",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1055.531,
+      "end": 1057.731,
+      "label": "from what she writes or the way she writes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.731,
+      "end": 1061.111,
+      "label": "Oh, very definitely. She says,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1061.111,
+      "end": 1066.591,
+      "label": "\"First English woman to take part in public motor car competition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1066.591,
+      "end": 1073.721,
+      "label": "\"Did not win - WILL do better next time.\" And later she says,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1073.721,
+      "end": 1078.601,
+      "label": "\"Broke my own record and created new world's record for women at Blackpool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.601,
+      "end": 1083.711,
+      "label": "\"Had near escape as front part of bonnet worked loose,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1083.711,
+      "end": 1088.391,
+      "label": "\"and had I not pulled up in time, might have blown back and beheaded me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.391,
+      "end": 1093.361,
+      "label": "\"Was presented with the cup by the Blackpool Automobile Club,\" and that's all she says.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1093.361,
+      "end": 1094.961,
+      "label": "So, she's short on drama.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1094.961,
+      "end": 1096.641,
+      "label": "Very short on drama.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1097.721,
+      "end": 1101.241,
+      "label": "Dorothy's book is also full of practical advice for the lady motorist",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1101.241,
+      "end": 1106.161,
+      "label": "from what to wear to how to change everything from the oil to the spark plugs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.161,
+      "end": 1111.641,
+      "label": "And she may well have been the first person to come up with the idea of the rear-view mirror.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1111.641,
+      "end": 1115.441,
+      "label": "She carried all sorts of things in her car,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1115.441,
+      "end": 1117.971,
+      "label": "including a compact mirror",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1117.971,
+      "end": 1119.521,
+      "label": "on a long handle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1119.521,
+      "end": 1124.161,
+      "label": "\"You will find it useful to have it handy, not for strictly personal use",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1124.161,
+      "end": 1127.541,
+      "label": "\"but to occasionally hold up to see what is behind you.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1127.541,
+      "end": 1132.041,
+      "label": "How ironic - women are always being accused of using the rear-view mirror to do their make-up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1132.041,
+      "end": 1137.761,
+      "label": "and it was because of a mirror for checking make-up that the rear-view mirror was invented.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1137.761,
+      "end": 1142.401,
+      "label": "100 years later, more than 15 million women in Britain drive,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1142.401,
+      "end": 1147.411,
+      "label": "but despite that, when it comes to motor racing, there's not a single woman competing in Formula One.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.411,
+      "end": 1149.851,
+      "label": "I wonder what Dorothy Levitt would have made of that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1159.461,
+      "end": 1162.091,
+      "label": "A truly inspirational character there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1162.091,
+      "end": 1165.701,
+      "label": "Now, I've been getting to grips with the busy lifestyle of vets here in East Sussex.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1165.701,
+      "end": 1169.401,
+      "label": "I've been racing round farms, been into the small animal clinic,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1169.401,
+      "end": 1171.601,
+      "label": "but next stop, it's the equine centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1174.091,
+      "end": 1175.961,
+      "label": "I've left my base at Lewes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1175.961,
+      "end": 1180.091,
+      "label": "and travelled east to the little village of Laughton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1180.091,
+      "end": 1184.261,
+      "label": "Pets can be very expensive, possibly none more so than horses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1184.261,
+      "end": 1187.731,
+      "label": "With valuable animals like these, it's important to know",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.731,
+      "end": 1191.391,
+      "label": "that they are getting a good quality of care should anything go wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1191.391,
+      "end": 1194.991,
+      "label": "This equine vets' practice is specially equipped with stables,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1194.991,
+      "end": 1198.421,
+      "label": "operating theatres and recovery rooms,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1198.421,
+      "end": 1201.321,
+      "label": "covering every conceivable equine problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1201.321,
+      "end": 1204.511,
+      "label": "Right, I've just seen a horse arrive in the yard,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1204.511,
+      "end": 1208.961,
+      "label": "so I'm going to catch up with vet Imogen to find out why it's come in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1208.961,
+      "end": 1211.681,
+      "label": "'This beautiful horse, Emily, is here with her current owners,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1211.681,
+      "end": 1215.531,
+      "label": "'Julie and Sam, who've made the heartbreaking decision to sell her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1215.531,
+      "end": 1217.267,
+      "label": "'Now, before the sale goes through,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1217.267,
+      "end": 1221.297,
+      "label": "'the buyers want Emily to have a sort of horsey MOT.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1221.297,
+      "end": 1223.077,
+      "label": "How long have you owned her?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1223.077,
+      "end": 1226.037,
+      "label": "Two years - well, just over two years. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1228.747,
+      "end": 1231.427,
+      "label": "Goodness, she's absolutely beautiful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1231.427,
+      "end": 1232.967,
+      "label": "How come she's up for sale?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.967,
+      "end": 1236.857,
+      "label": "Well, it's very sad for us really, but Sam's doing her A-levels",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1236.857,
+      "end": 1238.787,
+      "label": "and lack of money, lack of time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1238.787,
+      "end": 1243.187,
+      "label": "She competes, so it's an expensive business to compete",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1243.187,
+      "end": 1247.787,
+      "label": "and so we've found Pamela, who, hopefully, will have her by Saturday",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1247.787,
+      "end": 1250.407,
+      "label": "and she will take her forward now and compete her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1250.407,
+      "end": 1253.267,
+      "label": "I thought when you sold a horse, you just sell the horse,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1253.267,
+      "end": 1255.007,
+      "label": "and it would be with the new owner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1255.007,
+      "end": 1258.147,
+      "label": "It's such an expensive investment that, you know...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1258.147,
+      "end": 1261.097,
+      "label": "We did the same when we bought her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1261.097,
+      "end": 1265.127,
+      "label": "You have her vetted, just to make sure she's sound in her wind,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1265.127,
+      "end": 1267.847,
+      "label": "her lungs, her legs - everything, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1267.847,
+      "end": 1272.627,
+      "label": "She will be put through her paces today - both ridden and unridden -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1272.627,
+      "end": 1275.627,
+      "label": "and then you're happy to spend that sort of money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1275.627,
+      "end": 1277.547,
+      "label": "You're going to miss her, I guess.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.547,
+      "end": 1280.177,
+      "label": "Yes. Yes, just a bit(!) It's going to be awful,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1280.177,
+      "end": 1283.507,
+      "label": "but hopefully get used to it. I will keep in touch with her, hopefully,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1283.507,
+      "end": 1284.867,
+      "label": "see her now and again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1284.867,
+      "end": 1288.287,
+      "label": "'It's an emotional time for Julie and Sam,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1288.287,
+      "end": 1293.347,
+      "label": "'as they have to wait while their horse is scrutinised for well over an hour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1293.347,
+      "end": 1297.377,
+      "label": "'A pre-purchase check involves five stages of examination and exercise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1297.377,
+      "end": 1302.207,
+      "label": "'If Emily passes, there will be a sad parting of ways this weekend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.207,
+      "end": 1305.677,
+      "label": "'If she fails, the sale cannot go ahead.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1305.677,
+      "end": 1309.007,
+      "label": "What is it you're looking for, Imogen?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1309.007,
+      "end": 1313.037,
+      "label": "What I'm doing at the moment is I'm looking for identification.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1313.037,
+      "end": 1318.567,
+      "label": "We have a picture and we have to compare against the horse as already drawn on its identification here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.567,
+      "end": 1320.637,
+      "label": "and I draw the horse that I see in front of me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.637,
+      "end": 1324.057,
+      "label": "and hopefully the two meet up. She is the horse you think she is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1324.057,
+      "end": 1328.557,
+      "label": "Yes, exactly - I'm not being presented with a different horse with lots of black paint on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.557,
+      "end": 1331.177,
+      "label": "You wouldn't do that Sam, would you? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1331.177,
+      "end": 1334.507,
+      "label": "So, you can actually draw a horse just by its features, its little marks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.507,
+      "end": 1340.417,
+      "label": "Yeah, what we look for, we look for the whirls, features like this where there's a change in hair direction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1340.417,
+      "end": 1344.677,
+      "label": "This one's a very common one, all horses have one here, then it feathers up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1344.677,
+      "end": 1348.617,
+      "label": "where you can see the hair splits to the left and right, and partitions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1348.617,
+      "end": 1351.337,
+      "label": "And also, we look for... this horse is particularly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1351.337,
+      "end": 1356.777,
+      "label": "written down as a colour dark bay - some might say brown, but it says dark bay, that's fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1356.777,
+      "end": 1361.227,
+      "label": "And you can see on her face she's actually just got one area of white here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.227,
+      "end": 1366.717,
+      "label": "and this is her unique white marking, this is called a star. She has got a little whirl here as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1366.717,
+      "end": 1372.197,
+      "label": "If I can just get Hannah to come in and hang onto her for me, that would be great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1372.197,
+      "end": 1375.807,
+      "label": "Very detailed, isn't it? It's a really thorough examination, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1375.807,
+      "end": 1379.887,
+      "label": "I do quite a number of pre-purchase examinations for the clinic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1379.887,
+      "end": 1382.977,
+      "label": "I do really enjoy the work. I think you either love it or loathe it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1382.977,
+      "end": 1387.107,
+      "label": "It can be very stressful, because, obviously, you want to make sure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1387.107,
+      "end": 1389.407,
+      "label": "that you're doing the best job possible",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.407,
+      "end": 1393.807,
+      "label": "but also that the vendors are getting a fair assessment of the horse as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1393.807,
+      "end": 1397.087,
+      "label": "It's the first time you meet the horse, it's the first time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1397.087,
+      "end": 1402.437,
+      "label": "you meet the vendors, and it's often the first time - or don't meet, in this situation - the purchasers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1402.437,
+      "end": 1405.017,
+      "label": "It can be quite difficult, and, you know, you try",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1405.017,
+      "end": 1408.347,
+      "label": "to make everybody feel at ease and still do a thorough examination.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.347,
+      "end": 1412.607,
+      "label": "'Emily is a thoroughbred, so she could cost as much as �8,000.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1412.607,
+      "end": 1417.767,
+      "label": "'It's understandable, therefore, the new owner would want to know that their purchase is sound.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1417.767,
+      "end": 1421.137,
+      "label": "'Stage two of the check is about to commence.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.137,
+      "end": 1422.877,
+      "label": "What are we keeping an eye out for here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1422.877,
+      "end": 1426.627,
+      "label": "What we are looking for is the way the horse moves actually",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1426.627,
+      "end": 1432.717,
+      "label": "and the way the feet land on the ground, making sure the horse is sound, that kind of thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1432.717,
+      "end": 1435.577,
+      "label": "So, if we could just trot away now, Hannah...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1435.577,
+      "end": 1441.347,
+      "label": "We do this at walk and at trot to make sure that she is actually...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.347,
+      "end": 1444.627,
+      "label": "comfortable at all those gaits. ..OK!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.627,
+      "end": 1447.857,
+      "label": "Hannah gets quite a bit of exercise from this up and down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1447.857,
+      "end": 1451.187,
+      "label": "She does, especially if we've got more than one in a day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1451.187,
+      "end": 1453.907,
+      "label": "OK, and if you could just stand there, Hannah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1453.907,
+      "end": 1456.627,
+      "label": "So, what we are going to do is we'll do her flexion tests now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1456.627,
+      "end": 1460.377,
+      "label": "What we do with these, we pick up each leg in turn,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1460.377,
+      "end": 1466.147,
+      "label": "hold it up for a timed minute and then we get her to trot away and trot back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.147,
+      "end": 1468.677,
+      "label": "OK. How long is this going to take?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.677,
+      "end": 1470.177,
+      "label": "Joke! Four legs...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1471.957,
+      "end": 1476.077,
+      "label": "If they've got any subtle problems in their joints anywhere,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1476.077,
+      "end": 1479.127,
+      "label": "anything like that, then that might put stress through that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1479.127,
+      "end": 1481.427,
+      "label": "and actually cause a lameness to come out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1481.427,
+      "end": 1487.047,
+      "label": "Just a far more sensitive test of picking up any subtle problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.047,
+      "end": 1489.537,
+      "label": "If there was pain... Five, four, three,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1489.537,
+      "end": 1491.837,
+      "label": "two, one...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1491.837,
+      "end": 1494.317,
+      "label": "trot away and back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1494.317,
+      "end": 1497.127,
+      "label": "Yeah, if she was painful, then she probably would be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1497.127,
+      "end": 1499.707,
+      "label": "resenting me holding it there and be fighting against me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.707,
+      "end": 1503.927,
+      "label": "Exactly, and you'd learn something else about her. Yeah. ..OK, that's fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1507.117,
+      "end": 1511.007,
+      "label": "Is it a funny, a bit nerve-wracking, watching Emily being put through her paces?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1511.007,
+      "end": 1515.597,
+      "label": "Yes, this is, cos they're testing her hind legs now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.597,
+      "end": 1519.067,
+      "label": "So... It's always nerve-wracking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1519.067,
+      "end": 1523.427,
+      "label": "You don't really want any surprises at this point. No, you don't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1523.427,
+      "end": 1525.867,
+      "label": "No, but you do get them, I'm afraid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1527.417,
+      "end": 1529.947,
+      "label": "How do you think she's doing so far?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1529.947,
+      "end": 1535.097,
+      "label": "She's lame on the back. Is this something you hadn't noticed before? Mmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1535.097,
+      "end": 1539.037,
+      "label": "You can just see she's not looking sound on that right hind leg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1539.037,
+      "end": 1541.427,
+      "label": "So, unfortunately what it means today is, obviously,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1541.427,
+      "end": 1544.287,
+      "label": "we can't recommend her for purchase for any use at the moment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1544.287,
+      "end": 1546.917,
+      "label": "She's a really lovely horse and unfortunate...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1546.917,
+      "end": 1549.357,
+      "label": "That's really unexpected, from my mind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1549.357,
+      "end": 1552.067,
+      "label": "She could have just got out of bed the wrong side",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.067,
+      "end": 1554.697,
+      "label": "and having an off day - we do sometimes do that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1554.697,
+      "end": 1557.837,
+      "label": "You can either progress by giving her a few days off work,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1557.837,
+      "end": 1560.557,
+      "label": "then putting her back into work for a week or so,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1560.557,
+      "end": 1563.607,
+      "label": "having your own vet come and have a look at her and assess her",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.607,
+      "end": 1565.667,
+      "label": "and then re-present her for a vetting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1565.667,
+      "end": 1568.997,
+      "label": "And of course the second option is you then find, hopefully,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1568.997,
+      "end": 1571.057,
+      "label": "it does go away and it's not a problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.057,
+      "end": 1573.257,
+      "label": "If it's still a problem at that stage -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.257,
+      "end": 1576.307,
+      "label": "or you may decide you want it investigated sooner and not wait -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1576.307,
+      "end": 1578.557,
+      "label": "you then go on and present her to your own vets",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1578.557,
+      "end": 1580.997,
+      "label": "for an actual thorough lameness investigation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.997,
+      "end": 1584.557,
+      "label": "Sam, how do you feel about that - bit of a surprise? Yeah. Not so good!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1584.557,
+      "end": 1588.167,
+      "label": "Yes, find out what's wrong with her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1588.167,
+      "end": 1591.357,
+      "label": "Hopefully, it is the hooly round the field yesterday,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1591.357,
+      "end": 1593.227,
+      "label": "but she's never been lame. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1593.227,
+      "end": 1596.137,
+      "label": "Really? Not with us. What bad luck!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.137,
+      "end": 1600.077,
+      "label": "But it sounds, from what's been said, it's quite mild, so fingers crossed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.077,
+      "end": 1603.827,
+      "label": "Yes, but you can see it, we could see it, so...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1603.827,
+      "end": 1607.437,
+      "label": "Get to keep her a bit longer. Yeah. You're happy about that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.437,
+      "end": 1609.447,
+      "label": "There's an up-side.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1618.167,
+      "end": 1621.597,
+      "label": "So, Emily's back off home. Imogen did the examination.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1621.597,
+      "end": 1624.447,
+      "label": "It didn't go completely smoothly - she found a bit of lameness -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1624.447,
+      "end": 1626.557,
+      "label": "but hopefully they can get to the bottom of that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1626.557,
+      "end": 1628.667,
+      "label": "and she'll be up for sale again soon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.667,
+      "end": 1630.597,
+      "label": "'I'm getting an insight into the workings",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1630.597,
+      "end": 1634.717,
+      "label": "'of a Sussex veterinary practice, but when the Hairy Bikers were here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1634.717,
+      "end": 1636.687,
+      "label": "'they came in search of local produce.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1636.687,
+      "end": 1640.907,
+      "label": "SIMON: 'On our way to Lewes, we came across the village of Pett.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1640.907,
+      "end": 1644.937,
+      "label": "'Our luck was in, because locals run their own mini-market every Saturday morning.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1644.937,
+      "end": 1648.407,
+      "label": "Yes! What a find! That's great, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.407,
+      "end": 1650.937,
+      "label": "It's on my doorstep - very lucky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1650.937,
+      "end": 1652.577,
+      "label": "You are - fabulous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1652.577,
+      "end": 1656.287,
+      "label": "What've you got? Rye bread, and this is a proper cheesecake.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1656.287,
+      "end": 1658.997,
+      "label": "Stops people going to the supermarket, doesn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1658.997,
+      "end": 1663.497,
+      "label": "Look at that scented geranium and apple jelly. Ooh, pickled pumpkin!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1663.497,
+      "end": 1665.047,
+      "label": "People don't have to get in cars.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1665.047,
+      "end": 1667.907,
+      "label": "Lovely sunny day, go for a walk and set themselves up for the week.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1667.907,
+      "end": 1670.207,
+      "label": "What do you reckon is the most famous dish,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1670.207,
+      "end": 1673.677,
+      "label": "the signature dish, of East Sussex? Well, there's banoffee pie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1673.677,
+      "end": 1675.647,
+      "label": "Banoffee pie?! Is that Sussex?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1675.647,
+      "end": 1679.207,
+      "label": "That was invented at Angry Monk Restaurant in Jevington.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1679.207,
+      "end": 1682.067,
+      "label": "I wonder where they get their bananas from for that, though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1682.067,
+      "end": 1685.627,
+      "label": "They're not locally grown. You've blown it now, haven't you?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1685.627,
+      "end": 1687.687,
+      "label": "Bye! Brilliant!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1689.377,
+      "end": 1692.427,
+      "label": "On to Lewes, the biggest town in East Sussex.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1692.427,
+      "end": 1695.707,
+      "label": "It's steeped in history. Anne of Cleves used to live here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1695.707,
+      "end": 1701.237,
+      "label": "Ooh, Sussex cheeses. 'Say Cheese is the place to go for all things fromage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1701.237,
+      "end": 1706.347,
+      "label": "'There's so many local varieties, but there's one that's really caught our eye.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1706.347,
+      "end": 1710.947,
+      "label": "This is obviously not from this cheese, but it's a cheese...same age, same batch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1710.947,
+      "end": 1715.627,
+      "label": "You get a distinct fruity aroma... Yes, you do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1715.627,
+      "end": 1718.627,
+      "label": "The European Court of Justice in 2008 said",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1718.627,
+      "end": 1722.427,
+      "label": "I cannot call it Parmesan - I must call it Farmer's Hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1722.427,
+      "end": 1724.397,
+      "label": "Now, say Farmer's Hand three times quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1724.397,
+      "end": 1727.773,
+      "label": "Farmer's Hand, Farmer's Hand, Farmer's Hand. It sounds much like...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1727.773,
+      "end": 1730.443,
+      "label": "What I can't call it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1730.443,
+      "end": 1734.053,
+      "label": "All Parmesan of high quality is an eating cheese. Yes, it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1734.053,
+      "end": 1737.383,
+      "label": "Whereas in Britain, it's always considered as a cooking cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1737.383,
+      "end": 1740.483,
+      "label": "Well, it's a fabulous cheese,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1740.483,
+      "end": 1742.353,
+      "label": "whatever you decide to call it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1742.353,
+      "end": 1744.043,
+      "label": "Hello, Bill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1744.043,
+      "end": 1746.243,
+      "label": "Nice to meet you, Dave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1746.243,
+      "end": 1750.373,
+      "label": "'Bill's run a shop on this site for 20 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1750.373,
+      "end": 1755.203,
+      "label": "'He's passionate about supporting local farms and produce of his county.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.203,
+      "end": 1758.623,
+      "label": "Now, you're the man to talk to about East Sussex food, aren't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1758.623,
+      "end": 1761.763,
+      "label": "Know a bit - lived here all my life. What does East Sussex mean to you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1761.763,
+      "end": 1765.413,
+      "label": "We've got the salt marsh lamb, which is amazing, and obviously the scallops.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1765.413,
+      "end": 1769.173,
+      "label": "They're Rye. Rye, they've got a fleet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1769.173,
+      "end": 1771.373,
+      "label": "We've got the best sweetcorn in the country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1771.373,
+      "end": 1776.203,
+      "label": "We've got great strawberry fields, we've got some lovely apple orchards, some good cherry orchards.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1776.203,
+      "end": 1779.953,
+      "label": "As the seasons go on and we get a bit more sunshine, we get loads of it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1779.953,
+      "end": 1781.783,
+      "label": "What we get is people bringing stuff",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1781.783,
+      "end": 1786.603,
+      "label": "in from their allotments, little farmers, and everyone wants to grow now. Lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1792.983,
+      "end": 1796.593,
+      "label": "Lamb is obviously a firm favourite in East Sussex, and what gives it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1796.593,
+      "end": 1801.793,
+      "label": "such a fantastic flavour are the salt marshes here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1801.793,
+      "end": 1807.753,
+      "label": "We need to get some local lamb to cook with and we think we've found just the man to help us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1810.793,
+      "end": 1813.753,
+      "label": "'Todd Cameron was born and bred in East Sussex",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1813.753,
+      "end": 1819.513,
+      "label": "'and runs Food for Thought, breeding hundreds of ewes on the Romney Marshes.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1819.513,
+      "end": 1822.473,
+      "label": "My word, this is a proper rural idyll, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1822.473,
+      "end": 1826.503,
+      "label": "There is a little soupcon... We have put a little something together for you. God bless you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1826.503,
+      "end": 1829.173,
+      "label": "Salt marsh organic lamb. What cut of the lamb is this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1829.173,
+      "end": 1834.283,
+      "label": "This is rump of lamb, the chump. The actual meat itself you will notice very subtle different flavours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1834.283,
+      "end": 1837.093,
+      "label": "I'll give you a little piece each so you can taste it in its raw form",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1837.093,
+      "end": 1839.583,
+      "label": "before you adulterate it with anything else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1839.583,
+      "end": 1843.283,
+      "label": "Oh, yeah - salt straightaway. Mmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1843.283,
+      "end": 1845.203,
+      "label": "No salt has been added to this at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1845.203,
+      "end": 1848.623,
+      "label": "It's the natural flavour. Texture and grain is soft.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1848.623,
+      "end": 1850.693,
+      "label": "Normally, you find Romney Marsh sheep here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1850.693,
+      "end": 1854.863,
+      "label": "We went for a Flynn, which is a Welsh Mountain and crossed it with the Hampshire Down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1854.863,
+      "end": 1858.233,
+      "label": "You have intravenous fat layers that run through muscle structure,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1858.233,
+      "end": 1861.093,
+      "label": "so it stays nice and moist. So, even if you crucify it cooking it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1861.093,
+      "end": 1863.393,
+      "label": "it still stays moist in the middle. It really is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1863.393,
+      "end": 1865.833,
+      "label": "Quite suberb. One doorstep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1865.833,
+      "end": 1867.753,
+      "label": "Thank you. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1867.753,
+      "end": 1870.243,
+      "label": "Yes! Yes!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1870.243,
+      "end": 1872.813,
+      "label": "LAUGHTER",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1872.813,
+      "end": 1875.113,
+      "label": "There goes my supper, then!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1875.113,
+      "end": 1878.773,
+      "label": "SNIGGERING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1878.773,
+      "end": 1881.863,
+      "label": "The delicacy of a cart horse(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1881.863,
+      "end": 1884.673,
+      "label": "You, however...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1884.673,
+      "end": 1886.363,
+      "label": "That is so tender.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1886.363,
+      "end": 1888.663,
+      "label": "Could you show us where the lamb comes from?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1888.663,
+      "end": 1891.103,
+      "label": "Certainly, no problem at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1891.103,
+      "end": 1894.993,
+      "label": "So, Todd, why is it that that land makes for a better-tasting lamb?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1894.993,
+      "end": 1897.283,
+      "label": "It was originally sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1897.283,
+      "end": 1900.753,
+      "label": "Sea is reclaimed back to marshland over years and years and years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1900.753,
+      "end": 1906.103,
+      "label": "The salt coming over the top of the sea wall almost contaminates the top part of the actual grass.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1906.103,
+      "end": 1909.663,
+      "label": "Winchelsea originally had a couple of monasteries, with their own herb gardens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1909.663,
+      "end": 1913.643,
+      "label": "But Henry VIII destroyed them, and we now have about 400 years' worth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1913.643,
+      "end": 1918.103,
+      "label": "of herb-infested pasture from the original herb gardens. Magic, isn't it? Magic lamb!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1918.103,
+      "end": 1921.993,
+      "label": "JOE: No time for lunch for me at the moment - I'm rushing over to a smallholding",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1921.993,
+      "end": 1927.613,
+      "label": "to catch Sophie, who should be finishing off some TB tests on a small herd of cows.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1927.613,
+      "end": 1934.183,
+      "label": "The smallholding is in the village of Streat, six miles along the country lanes from Lewes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1934.183,
+      "end": 1938.723,
+      "label": "It's here that John White keeps a small hobby farm to provide quality meat and eggs for his family.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1938.723,
+      "end": 1943.323,
+      "label": "Today, he'll find out if his herd of cows can stay on the farm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1943.323,
+      "end": 1946.603,
+      "label": "The results of the TB tests can be shattering for farmers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1946.603,
+      "end": 1949.553,
+      "label": "'If the tests are negative, then normal life can resume,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1949.553,
+      "end": 1954.053,
+      "label": "'but if the tests are positive for TB, then the cows have to be disposed of.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1954.053,
+      "end": 1956.443,
+      "label": "'It's a very tense time.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1956.443,
+      "end": 1958.603,
+      "label": "What I am doing is just measuring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1958.603,
+      "end": 1962.403,
+      "label": "On Monday, I came and I injected them with tuberculin",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1962.403,
+      "end": 1965.023,
+      "label": "to see whether they are TB reactors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1965.023,
+      "end": 1967.413,
+      "label": "So, today, it's the measurement, and if they've got lumps",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1967.413,
+      "end": 1971.683,
+      "label": "and they've reacted, then it's a possible TB reactor, OK? OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1971.683,
+      "end": 1975.343,
+      "label": "There's a small lump at the top here, but that's nothing to worry about,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1975.343,
+      "end": 1978.433,
+      "label": "because that's a reaction to the control injection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1978.433,
+      "end": 1983.173,
+      "label": "So, you're literally measuring for any swelling, basically, any reaction to the injection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1983.173,
+      "end": 1985.183,
+      "label": "Yeah. And what is it you're injecting there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1985.183,
+      "end": 1988.743,
+      "label": "We inject avian tuberculin and bovine tuberculin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1988.743,
+      "end": 1993.993,
+      "label": "Now, the avian is a control, so that means that, if they react to the avian,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1993.993,
+      "end": 1998.873,
+      "label": "they've probably been exposed to birds or avian TB in the past, and that's nothing to worry about.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1998.873,
+      "end": 2003.653,
+      "label": "If they react to the bovine tuberculin, and you get a very big lump, then that means",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2003.653,
+      "end": 2006.143,
+      "label": "that they've probably been exposed to bovine TB",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2006.143,
+      "end": 2009.423,
+      "label": "and have got the infection and that is a possible reactor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2009.423,
+      "end": 2012.793,
+      "label": "and at that point, it's very dangerous, and the animal gets taken from the farm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2012.793,
+      "end": 2014.953,
+      "label": "I see. This calf is fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2014.953,
+      "end": 2017.763,
+      "label": "And how serious is bovine TB?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2017.763,
+      "end": 2021.613,
+      "label": "Very, very serious. I mean, it's got implications for public health.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2021.613,
+      "end": 2028.263,
+      "label": "If people get...because people can get bovine TB from milk or from close contact with infected animals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2028.263,
+      "end": 2031.313,
+      "label": "And it is potentially life-threatening.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2031.313,
+      "end": 2035.673,
+      "label": "It's also a severe impact for wildlife and animals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2035.673,
+      "end": 2041.813,
+      "label": "Cows with bovine TB will eventually die and wildlife also.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2041.813,
+      "end": 2044.813,
+      "label": "He seems very calm. Yeah, this is a really nice, quiet animal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2044.813,
+      "end": 2048.613,
+      "label": "The breed is Dexter, so these are all Dexter cattle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2048.613,
+      "end": 2051.283,
+      "label": "And this is just a smallholding, just a few cattle here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2051.283,
+      "end": 2055.223,
+      "label": "Potentially, TB would be devastating to a small grouping like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2055.223,
+      "end": 2059.483,
+      "label": "A small group like this, it could wipe out the whole group.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2059.483,
+      "end": 2062.583,
+      "label": "Gosh. Is this a big part of your job? Quite a regular test you're doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2062.583,
+      "end": 2065.913,
+      "label": "Yeah, we are in a TB hotspot down here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2065.913,
+      "end": 2069.803,
+      "label": "so we've got a little pocket of TB and we do do a lot of testing here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2069.803,
+      "end": 2071.673,
+      "label": "On a weekly basis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2071.673,
+      "end": 2074.303,
+      "label": "Why would this be a hotspot? Not this actual farm here, but...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2074.303,
+      "end": 2077.533,
+      "label": "No, no, not here, but the area, there's quite a bit of TB.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2077.533,
+      "end": 2080.203,
+      "label": "There's a few theories,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2080.203,
+      "end": 2084.563,
+      "label": "but there's been a situation where we've had TB introduced to the area,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2084.563,
+      "end": 2087.803,
+      "label": "and that may have been from infected wildlife",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2087.803,
+      "end": 2090.943,
+      "label": "or it may have been from infected livestock from another part",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2090.943,
+      "end": 2093.283,
+      "label": "of the country that have been bought in,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2093.283,
+      "end": 2096.853,
+      "label": "and once it's here, it can be... unless you get on top of it very quickly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2096.853,
+      "end": 2101.443,
+      "label": "and eliminate infected animals, it can spread and then be very difficult to get on top of.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2101.443,
+      "end": 2104.813,
+      "label": "'While Sophie heads back to the practice to complete her paperwork,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2104.813,
+      "end": 2108.613,
+      "label": "'I've grabbed a quick chat with John White, the owner of the cattle.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2108.613,
+      "end": 2111.613,
+      "label": "How many animals have you got? It's just a small herd, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2111.613,
+      "end": 2113.723,
+      "label": "Yeah, exactly - we've got a smallholding here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2113.723,
+      "end": 2116.353,
+      "label": "We've got a few sheep - you see, we've got eight Dexters there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2116.353,
+      "end": 2119.253,
+      "label": "You know, we just raise the animals for our own meat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2119.253,
+      "end": 2121.273,
+      "label": "our own consumption, which is good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2121.273,
+      "end": 2124.133,
+      "label": "We bring up these animals, we know how they're reared,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2124.133,
+      "end": 2130.413,
+      "label": "we know what medication they've had, so it's good...it's good meat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2130.413,
+      "end": 2132.713,
+      "label": "How much of a concern is that infection to you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2132.713,
+      "end": 2135.803,
+      "label": "Obviously, it would be devastating if they were to have TB,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2135.803,
+      "end": 2137.913,
+      "label": "cos the whole herd would have to be wiped out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2137.913,
+      "end": 2139.463,
+      "label": "which obviously nobody'd want.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2139.463,
+      "end": 2142.793,
+      "label": "For us, not quite as devastating maybe as for some bigger farmers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2142.793,
+      "end": 2144.383,
+      "label": "where it is their livelihood.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2144.383,
+      "end": 2149.163,
+      "label": "So, again, we'd be really upset, but we've had good news today -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2149.163,
+      "end": 2151.223,
+      "label": "every one has passed, great. Fantastic!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2151.223,
+      "end": 2153.293,
+      "label": "'That's great news for John and his family,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2153.293,
+      "end": 2158.583,
+      "label": "'not to mention their animals, who can continue to graze in this unchanging part of the country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2158.583,
+      "end": 2163.603,
+      "label": "'Just a few miles away, the Downs end abruptly in precipitous chalk cliffs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2163.603,
+      "end": 2166.983,
+      "label": "'and while they may appear permanent, looks can be deceiving.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2166.983,
+      "end": 2171.193,
+      "label": "'Nick Crane set out to Belle Toute Lighthouse to discover why these",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2171.193,
+      "end": 2174.623,
+      "label": "'cliffs are eroding so dramatically.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2174.623,
+      "end": 2177.053,
+      "label": "I only saw it in the distance last time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2177.053,
+      "end": 2180.153,
+      "label": "but the closer you get, the more impressive it looks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2180.153,
+      "end": 2183.523,
+      "label": "It used to be even closer to the edge,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2183.523,
+      "end": 2188.453,
+      "label": "but the whole building was moved 17 metres away from danger in 1999.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2190.233,
+      "end": 2195.243,
+      "label": "But now, the edge is getting closer again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2197.403,
+      "end": 2200.683,
+      "label": "These cliffs are still eroding - and fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2200.683,
+      "end": 2204.153,
+      "label": "Look at them from a distance, and they look permanent symbols",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2204.153,
+      "end": 2209.263,
+      "label": "of the edge of England. Come close, and they're as soft as cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2209.263,
+      "end": 2213.533,
+      "label": "From almost the moment they were formed 100 million years ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2213.533,
+      "end": 2215.403,
+      "label": "the chalk has been eroding,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2215.403,
+      "end": 2220.513,
+      "label": "slowly widening the gap between us here and France.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2220.513,
+      "end": 2223.183,
+      "label": "'Professor Rory Mortimore has been studying",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2223.183,
+      "end": 2225.343,
+      "label": "'the pace of that dramatic erosion.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2225.343,
+      "end": 2228.953,
+      "label": "Generally, I suppose people would think about half a metre a year -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2228.953,
+      "end": 2232.003,
+      "label": "it's the sort of figure that is bandied around",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2232.003,
+      "end": 2236.033,
+      "label": "when people look at the cliff lines from old maps and things like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2236.033,
+      "end": 2240.953,
+      "label": "But actually, the cliffs are failing in various places much more rapidly than that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2240.953,
+      "end": 2244.003,
+      "label": "And you've got really good examples of it here on these cliffs today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2244.003,
+      "end": 2246.859,
+      "label": "You see the white run-out across the beach?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2246.859,
+      "end": 2249.819,
+      "label": "They're the result of failures literally happening overnight",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2249.819,
+      "end": 2254.499,
+      "label": "and during this week, as a result of rain after a long, dry period.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2254.499,
+      "end": 2260.039,
+      "label": "'The only way to really appreciate why this chalk is eroding so fast is to see it in the cliff face,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2260.039,
+      "end": 2265.799,
+      "label": "'up close and untouched, and there's only one way to do that.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2268.799,
+      "end": 2271.989,
+      "label": "Too late to go to the loo now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2274.989,
+      "end": 2276.489,
+      "label": "Don't look down!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2286.799,
+      "end": 2289.329,
+      "label": "What are you looking as we're going down here, Rory?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2289.329,
+      "end": 2297.069,
+      "label": "That very pale brown soily material is wind-blown loess from the end of the last Ice Age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2297.069,
+      "end": 2301.849,
+      "label": "And then we come down into very broken-up chalk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2301.849,
+      "end": 2304.339,
+      "label": "Once you get over the top, Rory, you get a completely",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2304.339,
+      "end": 2307.659,
+      "label": "different idea of what chalk looks like, cos above, all you are doing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2307.659,
+      "end": 2312.539,
+      "label": "is walking on grass, you've got no idea of the complexity and wonder of the soft rock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2312.539,
+      "end": 2315.589,
+      "label": "Beautiful white chalk, absolutely right. It's fantastic!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2315.589,
+      "end": 2318.869,
+      "label": "And... Oh, watch that rock fall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2318.869,
+      "end": 2321.019,
+      "label": "RORY LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2321.019,
+      "end": 2322.479,
+      "label": "OK? Unstable, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2322.479,
+      "end": 2325.949,
+      "label": "It is. Now, we're onto a flat surface coming here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2325.949,
+      "end": 2327.819,
+      "label": "Here's a layer of flint.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2327.819,
+      "end": 2331.759,
+      "label": "That's a magnificent layer of flint, and they form regular bands",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2331.759,
+      "end": 2337.429,
+      "label": "that you can trace over thousands and thousands of kilometres.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2337.429,
+      "end": 2339.349,
+      "label": "So, what type of chalk is this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2339.349,
+      "end": 2344.509,
+      "label": "Round here, we call it Seaford chalk - it's about 70, 75 million years old.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2344.509,
+      "end": 2348.919,
+      "label": "To see the white surf bashing against that sea-worn chalk... Yes, indeed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2348.919,
+      "end": 2351.259,
+      "label": "Very beautiful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2351.259,
+      "end": 2354.209,
+      "label": "'But also very destructive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2354.209,
+      "end": 2360.069,
+      "label": "'From here, it's easy to see how the waves and weather eat away at the soft chalk,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2360.069,
+      "end": 2363.779,
+      "label": "'but these cliffs have another, much more surprising, enemy.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2366.639,
+      "end": 2372.079,
+      "label": "These limpets graze on the algae that's on the rock when the tide is up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2372.079,
+      "end": 2378.029,
+      "label": "but when the tide goes down, they go back to their original resting places and they secrete an acid",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2378.029,
+      "end": 2381.219,
+      "label": "so that they can create a space and attach themselves to the rock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2381.219,
+      "end": 2386.559,
+      "label": "And that is absolutely dissolving away the chalk, so what they are doing is, over time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2386.559,
+      "end": 2390.689,
+      "label": "lowering the whole of this shore platform we've got in front of us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2390.689,
+      "end": 2395.469,
+      "label": "By lowering it, you can imagine you are then going to have deeper water",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2395.469,
+      "end": 2398.939,
+      "label": "for the waves to come across and attack the base of the cliff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2398.939,
+      "end": 2402.919,
+      "label": "These little critters are actually sabotaging the white cliffs of the English Channel?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2402.919,
+      "end": 2405.309,
+      "label": "I'm afraid they are, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2405.309,
+      "end": 2409.479,
+      "label": "'Limpets may be contributing to the destruction of these chalk cliffs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2409.479,
+      "end": 2415.999,
+      "label": "'but if it wasn't for another microscopic sea creature, the cliffs wouldn't be here at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2415.999,
+      "end": 2421.199,
+      "label": "'Marine biologist Dr Mike Allen has promised to show me how chalk is made.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2421.199,
+      "end": 2424.719,
+      "label": "What I've got here is a culture of Emiliania huxleyi.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2424.719,
+      "end": 2428.379,
+      "label": "Now, this is a single-cell algae that's out in the ocean.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2428.379,
+      "end": 2433.059,
+      "label": "Now, this algae creates a calcium carbonate shell around itself -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2433.059,
+      "end": 2434.849,
+      "label": "it looks a lot like a football",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2434.849,
+      "end": 2438.969,
+      "label": "with patches of these plates on the outside forming an armour around it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2438.969,
+      "end": 2442.999,
+      "label": "And when it dies, these go to the bottom of the ocean",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2442.999,
+      "end": 2447.829,
+      "label": "and over millions of years, they form sediments, and that's how we get the cliffs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2447.829,
+      "end": 2450.779,
+      "label": "So, chalk starts forming when the shells of these dead algae",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2450.779,
+      "end": 2453.879,
+      "label": "start sinking down to the bottom of the ocean. That's right, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2453.879,
+      "end": 2456.319,
+      "label": "How big is the algae in here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2456.319,
+      "end": 2458.469,
+      "label": "Well, it's absolutely tiny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2458.469,
+      "end": 2462.039,
+      "label": "If this algae was the size of you, you would be as big as Everest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2462.039,
+      "end": 2465.219,
+      "label": "so it's absolutely tiny. We've got millions and millions of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2465.219,
+      "end": 2467.379,
+      "label": "And can you see that out in the ocean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2467.379,
+      "end": 2471.359,
+      "label": "You actually see blooms from space. The interesting thing about these blooms is you only",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2471.359,
+      "end": 2473.569,
+      "label": "actually see them when the algae are dying,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2473.569,
+      "end": 2476.799,
+      "label": "cos as the algae die, they release this calcium carbonate shell,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2476.799,
+      "end": 2481.439,
+      "label": "and that's what gives the reflection that you can actually pick up in space.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2481.439,
+      "end": 2486.879,
+      "label": "'The transformation of those calcium carbonate shells into chalk takes millions of years,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2486.879,
+      "end": 2492.219,
+      "label": "'but Mike has a simple way of speeding it up -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2492.219,
+      "end": 2494.099,
+      "label": "'a hand-cranked centrifruge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2495.649,
+      "end": 2498.929,
+      "label": "'Just by spinning a sample of the dead algae for long enough,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2498.929,
+      "end": 2503.479,
+      "label": "'you can separate out the calcium carbonate from the water.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2503.479,
+      "end": 2507.689,
+      "label": "And there is your chalk pellet. Amazing!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2507.689,
+      "end": 2514.069,
+      "label": "So, this living algae factory turned into this solution of suspended shells,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2514.069,
+      "end": 2519.879,
+      "label": "which turned into this compressed nugget of chalk, which is just the same as those cliffs over there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2519.879,
+      "end": 2522.229,
+      "label": "Exactly right. Astonishing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2523.959,
+      "end": 2528.319,
+      "label": "JOE: 'Belle Toute Lighthouse is now privately owned and used as a B&B.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2528.319,
+      "end": 2532.729,
+      "label": "'It's predicted it'll have to be moved back once again",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2532.729,
+      "end": 2535.169,
+      "label": "'within the next 20 to 50 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2535.169,
+      "end": 2539.949,
+      "label": "'I'm back at the equine centre in Laughton for my final visit of the day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2539.949,
+      "end": 2542.669,
+      "label": "'This is 12-year-old Polly and her owner, Coral.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2542.669,
+      "end": 2546.739,
+      "label": "'They're heading to the holding stables to wait for their vet, Karl Holliman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2547.959,
+      "end": 2550.779,
+      "label": "'Polly's here for her annual dentistry check-up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2550.779,
+      "end": 2558.599,
+      "label": "'Horses can develop a variety of dental problems, which can sometimes be very serious and require surgery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2558.599,
+      "end": 2561.699,
+      "label": "'Horses' teeth continue to grow throughout their lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2561.699,
+      "end": 2564.229,
+      "label": "'Grazing in the wild, they chew on rough forage like bark",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2564.229,
+      "end": 2567.229,
+      "label": "'and tough grasses, which naturally grind the teeth down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2567.229,
+      "end": 2571.209,
+      "label": "'Domesticated horses graze in grassy fields and eat soft food in the stables,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2571.209,
+      "end": 2574.119,
+      "label": "'so this natural grinding down doesn't occur,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.119,
+      "end": 2579.419,
+      "label": "'and the continued growth can cause problems - for example, ulcers inside the mouth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2579.419,
+      "end": 2585.419,
+      "label": "'So, after a sedative to relax her, it's time for Polly to open wide.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2585.419,
+      "end": 2588.369,
+      "label": "Karl, talk us through what you're going to be looking for today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2588.369,
+      "end": 2590.439,
+      "label": "The horse's teeth run long way back in the head,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2590.439,
+      "end": 2593.439,
+      "label": "run all the way back to the level with the back of the eye,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2593.439,
+      "end": 2597.139,
+      "label": "and it's the molars and the pre-molars where all the grinding",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2597.139,
+      "end": 2598.309,
+      "label": "of the food goes on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2598.309,
+      "end": 2602.529,
+      "label": "So, as well as having incisors at the very front, which we will have a look at here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2602.529,
+      "end": 2605.109,
+      "label": "the bits we want to try and avoid being bitten with,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2605.109,
+      "end": 2609.889,
+      "label": "and then we've got this sort of big space in the horse's mouth running from where these teeth are,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2609.889,
+      "end": 2612.279,
+      "label": "running back to where the bit normally goes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2612.279,
+      "end": 2616.119,
+      "label": "and it's from there backwards where all the grinding of the food goes on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2616.119,
+      "end": 2619.639,
+      "label": "And is that why you sedate her, just so you can get access, so she's a bit calmer?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2619.639,
+      "end": 2623.529,
+      "label": "Yes, it depends on how much work we're doing and the individual animal's temperament.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2623.529,
+      "end": 2628.829,
+      "label": "But a lot of horses will tolerate this kind of examination and dental rasping without sedation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2628.829,
+      "end": 2632.769,
+      "label": "OK. I think I'D resent it. I think you would.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2632.769,
+      "end": 2637.779,
+      "label": "This is a speculum, or a gag,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2637.779,
+      "end": 2640.829,
+      "label": "which we'll use to hold the mouth open, and it allows us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2640.829,
+      "end": 2643.689,
+      "label": "to put our hands to the back of the mouth and examine it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2643.689,
+      "end": 2645.699,
+      "label": "without getting your hands crushed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2648.139,
+      "end": 2650.439,
+      "label": "Those plates just sit on the incisors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2650.439,
+      "end": 2653.299,
+      "label": "So, you are ratcheting it open? Yeah. Ratcheting it open.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2653.299,
+      "end": 2656.719,
+      "label": "Horses have pretty poor exposure - their mouth doesn't open very far.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2656.719,
+      "end": 2659.159,
+      "label": "The teeth running right the way to the back here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2659.159,
+      "end": 2663.099,
+      "label": "The first thing I am going to do is run my hand into the mouth and feel down the teeth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2663.099,
+      "end": 2666.329,
+      "label": "and see what's going on. See if there's anything else,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2666.329,
+      "end": 2669.939,
+      "label": "any nasty surprises, any abnormal teeth, any broken teeth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2671.489,
+      "end": 2674.209,
+      "label": "We have got some sharp edges in here, either side.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2674.209,
+      "end": 2677.819,
+      "label": "The bottom teeth... The inside edges become sharp against the tongue,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2677.819,
+      "end": 2680.679,
+      "label": "and the top teeth - because they are further apart,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2680.679,
+      "end": 2683.819,
+      "label": "it's the outside edges that become sharp. Those cause most problems,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2683.819,
+      "end": 2688.219,
+      "label": "the most ulceration, and affect the riding. And we have a pretty sharp point at the back here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2688.219,
+      "end": 2692.634,
+      "label": "with just a little bit rub on the side of the cheek, the beginning of an ulcer created by that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2692.634,
+      "end": 2695.254,
+      "label": "So, let's give the mouth a rinse out, if we could.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2696.854,
+      "end": 2698.494,
+      "label": "You can have the other bucket.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2700.034,
+      "end": 2704.394,
+      "label": "Everything's done in sort of industrial sizes when it's horses. Yes, it's not quite...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2704.394,
+      "end": 2707.394,
+      "label": "not like going to your human dentist with a little spittoon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2707.394,
+      "end": 2711.244,
+      "label": "And spit. Very good. But we do have nice pink water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2711.244,
+      "end": 2715.224,
+      "label": "This is quite a routine check-up - you haven't noticed any problems. It is. No, not recently.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2715.224,
+      "end": 2718.744,
+      "label": "She has to come quite frequently cos her teeth get sharp quite quickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2718.744,
+      "end": 2720.894,
+      "label": "She normally comes every six to eight months,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2720.894,
+      "end": 2724.044,
+      "label": "which is more frequently than normal most horses, so...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2724.044,
+      "end": 2725.864,
+      "label": "Do you and your sister ride Polly?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2725.864,
+      "end": 2731.164,
+      "label": "We both ride her, yes. She does lots of showing and a bit of jumping. A bit of an all-rounder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2731.164,
+      "end": 2734.074,
+      "label": "Brilliant, and how long as she been a member of the family, as it were?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2734.074,
+      "end": 2738.244,
+      "label": "We've had her since five, so quite a long time. OK, so quite a long time. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2740.864,
+      "end": 2746.634,
+      "label": "So, here we go - a nice bright light. We can then see all the way back into the horse's mouth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2746.634,
+      "end": 2750.574,
+      "label": "and have a look at these large grinding surfaces of his cheek teeth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2750.574,
+      "end": 2753.104,
+      "label": "Wow, there's like three layers of teeth there!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2753.104,
+      "end": 2758.164,
+      "label": "Well, these each tooth has a very complex structure unlike human teeth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2758.164,
+      "end": 2761.914,
+      "label": "These six teeth should pack together as a neat grinding surface",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2761.914,
+      "end": 2765.244,
+      "label": "that acts as a single grinding surface to grind the food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2765.244,
+      "end": 2769.184,
+      "label": "If small gaps occur, food gets pushed down between the teeth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2769.184,
+      "end": 2771.854,
+      "label": "and that causes a very painful gum disease.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2771.854,
+      "end": 2776.214,
+      "label": "A tiny bit of food-packing between those teeth, but no gum disease.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2776.214,
+      "end": 2779.314,
+      "label": "Oh, yeah, I can see exactly what you mean now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2779.314,
+      "end": 2784.934,
+      "label": "OK, we are now going make a start and file some of these edges off. This is just a revolving disc,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2784.934,
+      "end": 2789.524,
+      "label": "and the advantage of that, it's a bit like having a cast remover,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2789.524,
+      "end": 2793.654,
+      "label": "you can touch that on your skin and the tongue or the gum and it's not going to cause any damage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2796.654,
+      "end": 2799.654,
+      "label": "You're visualising what I am grinding off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2799.654,
+      "end": 2801.534,
+      "label": "I can see the dust.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2801.534,
+      "end": 2804.154,
+      "label": "I can see the bits of tooth dust coming up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2804.154,
+      "end": 2808.844,
+      "label": "Yeah, it is tooth dust rather than smoke - just flakes of enamel breaking away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2820.894,
+      "end": 2823.094,
+      "label": "These are hand tools. These are the hand tools that have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2823.094,
+      "end": 2828.574,
+      "label": "a uni-directional cutting and more aggressive or finer blades. And everything down to a...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2828.574,
+      "end": 2832.984,
+      "label": "a fine, diamond-coated polishing kind of instrument here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2832.984,
+      "end": 2835.704,
+      "label": "That would allow you just to make sure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2835.704,
+      "end": 2837.904,
+      "label": "they're nice and smooth and polish them all off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2839.454,
+      "end": 2845.314,
+      "label": "So, what I'm doing now is blending in those slightly roughened edges where I've taken the power tools.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2845.314,
+      "end": 2850.374,
+      "label": "I think it is very hard to completely finish a horse's mouth just using power.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2850.374,
+      "end": 2853.334,
+      "label": "I think you get a much better finish by using hand tools.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2853.334,
+      "end": 2856.044,
+      "label": "Coral, with that noise going on, you're not squeamish, are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2856.044,
+      "end": 2858.904,
+      "label": "No, I'm used to it, actually, but I can see it being a bit weird",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2858.904,
+      "end": 2862.474,
+      "label": "if you weren't quite used to it - it's a funny noise. It is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2862.474,
+      "end": 2864.484,
+      "label": "You wouldn't like it yourself, would you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2864.484,
+      "end": 2867.394,
+      "label": "Exactly. If it was a building site and people were grinding bricks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2867.394,
+      "end": 2869.834,
+      "label": "it's one thing. When you know it's teeth... I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2869.834,
+      "end": 2875.124,
+      "label": "That's us finished. Now we have a good look in to make sure everything's OK in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2875.124,
+      "end": 2877.194,
+      "label": "Hey, Polly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2877.194,
+      "end": 2879.114,
+      "label": "Final examination. Final examination.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2879.114,
+      "end": 2881.784,
+      "label": "So, now we can have a look at the teeth at the top here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2881.784,
+      "end": 2884.414,
+      "label": "and we see those outside edges, how we've made them smooth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2884.414,
+      "end": 2886.524,
+      "label": "We ground this tooth down where the bit sits,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2886.524,
+      "end": 2890.784,
+      "label": "to make sure there's nothing sharp where the bit's going to go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2890.784,
+      "end": 2895.194,
+      "label": "'Well, hopefully, Polly will be happy with her treatment once she comes round from sedation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2895.194,
+      "end": 2897.344,
+      "label": "'It seems a vet's work is never done -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2897.344,
+      "end": 2900.954,
+      "label": "'just when I thought it was time to go home, Mark has called from the Lewes practice",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2900.954,
+      "end": 2907.614,
+      "label": "'with an emergency case that has come in, so I'm heading over there now to see what's happened.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2907.614,
+      "end": 2912.354,
+      "label": "'With all this activity around a veterinary practice, it's easy to forget that, elsewhere in Sussex,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2912.354,
+      "end": 2915.304,
+      "label": "'it's a local delicacy that's all-important.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2916.854,
+      "end": 2920.834,
+      "label": "Now, Rye Bay is renowned for its seafood, and at this time of year,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2920.834,
+      "end": 2923.644,
+      "label": "the scallop season is at its height.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2923.644,
+      "end": 2927.254,
+      "label": "On each high tide, weather permitting, the scallop fishing boats",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2927.254,
+      "end": 2930.354,
+      "label": "set out from Rye Harbour and come back on the next tide.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2930.354,
+      "end": 2934.754,
+      "label": "Well, I'm here to hitch a lift with one of them that's just coming in with today's catch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2934.754,
+      "end": 2939.824,
+      "label": "'The scallop season runs from November through to April, and Paul Richardson's boat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2939.824,
+      "end": 2944.604,
+      "label": "'has been out since midnight making the most of a relatively calm sea.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2944.604,
+      "end": 2947.504,
+      "label": "So, how do you actually catch scallops?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2947.504,
+      "end": 2949.994,
+      "label": "Scallops are caught by the dredgers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2949.994,
+      "end": 2953.184,
+      "label": "which are towed behind the boat, and they're sprung-loaded",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2953.184,
+      "end": 2955.474,
+      "label": "and they flick like that on the seabed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2955.474,
+      "end": 2959.744,
+      "label": "And the faster you tow them, the quicker it all goes back into the bags.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2959.744,
+      "end": 2964.154,
+      "label": "Isn't dredging bad for the seabed, though? We hear all these horror stories",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2964.154,
+      "end": 2966.914,
+      "label": "of everything being caught up on these dredgers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2966.914,
+      "end": 2972.404,
+      "label": "Um...to a degree, maybe, but where we're fishing, it's just very rocky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2972.404,
+      "end": 2976.664,
+      "label": "So, apart from rocks that you can't sell, unless it's a garden centre,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2976.664,
+      "end": 2979.764,
+      "label": "no, I wouldn't say so, not where we're working.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2979.764,
+      "end": 2983.184,
+      "label": "So, what's the minimum size of scallop you're allowed to catch?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2983.184,
+      "end": 2985.804,
+      "label": "It's a 110 mil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2985.804,
+      "end": 2988.624,
+      "label": "Just a little bit smaller than that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2988.624,
+      "end": 2992.134,
+      "label": "We've got measures here that, obviously, we measure scallops with",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2992.134,
+      "end": 2996.774,
+      "label": "as we pick them up, and anything that goes through there, you don't pick up. See, that's...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2996.774,
+      "end": 3000.764,
+      "label": "Oh, I see, yeah. So that tells you what you're allowed, basically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3000.764,
+      "end": 3006.204,
+      "label": "If it doesn't touch, over the side for next year. Do you actually like scallops yourself?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3006.204,
+      "end": 3011.214,
+      "label": "I love them! The best scallops I've had is when me and the crew have them on the boat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3011.214,
+      "end": 3016.374,
+      "label": "Straight out of the sea, wash them in the salt water and cook them - really nice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3016.374,
+      "end": 3020.214,
+      "label": "'Once the scallops have been offloaded back at the harbour, they are delivered",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3020.214,
+      "end": 3025.144,
+      "label": "'to local fish merchant Russell Drew to be cleaned and prepared ready for sale.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3025.144,
+      "end": 3027.624,
+      "label": "So, Russell, where do most of these scallops end up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3027.624,
+      "end": 3031.324,
+      "label": "Unfortunately most of these will end up in France,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3031.324,
+      "end": 3035.174,
+      "label": "abroad, distributed through Europe as far as Italy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3035.174,
+      "end": 3038.074,
+      "label": "So, we don't actually eat many scallops in this country?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3038.074,
+      "end": 3043.004,
+      "label": "Not by volume. The amount we get is just too much for the local market.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3043.004,
+      "end": 3046.094,
+      "label": "Right. So, when you say most of them, what are we talking?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3046.094,
+      "end": 3052.564,
+      "label": "Probably 75%, 80%. Gosh, that much. Yeah. So, why don't they do such good business over here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3052.564,
+      "end": 3055.564,
+      "label": "A lot of trouble is because they come in the shell,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3055.564,
+      "end": 3059.684,
+      "label": "and not many people know how to get them out, basically. How easy is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3059.684,
+      "end": 3063.534,
+      "label": "You may it look terribly easy, but... Just stick your knife in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3063.534,
+      "end": 3064.794,
+      "label": "These are very fresh,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3064.794,
+      "end": 3067.794,
+      "label": "so they're trying to shut on your finger all the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3067.794,
+      "end": 3074.504,
+      "label": "So, just cut down the fat side, lift that bit of skirt off, which they call the skirt or frill,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3074.504,
+      "end": 3077.404,
+      "label": "cut down in there, and there it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3077.404,
+      "end": 3079.614,
+      "label": "I must admit I can see why a lot of people find it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3079.614,
+      "end": 3083.224,
+      "label": "off-putting, because they are very slithery and slimy, aren't they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3083.224,
+      "end": 3086.924,
+      "label": "These have only just come out of the water, so they are still plump and alive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3086.924,
+      "end": 3089.924,
+      "label": "Are you a scallop fan? Oh, yeah. Scallops and bacon are my favourite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3089.924,
+      "end": 3095.924,
+      "label": "To help promote the joys of the Rye Bay scallop, the town's been running its own scallop festival",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3095.924,
+      "end": 3100.004,
+      "label": "for the past four years, and several local restaurants take part.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3100.004,
+      "end": 3104.364,
+      "label": "Paul Webbe, owner of the Fish Cafe, will be creating a number of scallop dishes for the event.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3104.364,
+      "end": 3107.364,
+      "label": "So, Paul, are scallops are easy to cook?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3107.364,
+      "end": 3110.134,
+      "label": "Very easy - most fish is quite simple.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3110.134,
+      "end": 3116.454,
+      "label": "It's just literally in the pan and out again. Sear them - the pinker the meat, the better.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3116.454,
+      "end": 3118.474,
+      "label": "Worst thing you can do is to overcook them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3118.474,
+      "end": 3122.084,
+      "label": "What happens if you overcook a scallop? They will be like rubber.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3122.084,
+      "end": 3127.894,
+      "label": "So, what are you cooking here? Today, we are doing pan-fried scallops and spinach, creamed potatoes, pancetta,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3127.894,
+      "end": 3131.884,
+      "label": "caramelised onion, a little bit of chive...cream sauce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3131.884,
+      "end": 3134.464,
+      "label": "And how long should a recipe like this take?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3134.464,
+      "end": 3137.224,
+      "label": "This is going to take about three minutes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3137.224,
+      "end": 3140.324,
+      "label": "What is it about Rye Bay scallops that make them special, Paul?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3140.324,
+      "end": 3143.694,
+      "label": "They are just so sweet and literally they're on our door.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3143.694,
+      "end": 3147.774,
+      "label": "JOE: 'Juliet Morris and Rye's famous scallops.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.774,
+      "end": 3153.254,
+      "label": "'Back in Lewes, I've discovered that Georgie has been rushed into the vets' after being hit by a car.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3153.254,
+      "end": 3156.724,
+      "label": "'The cat has badly damaged an eye and is about to go into theatre",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3156.724,
+      "end": 3160.524,
+      "label": "'in the very capable hands of vet Mark Allaway.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3160.524,
+      "end": 3163.194,
+      "label": "This chap looks very sorry for himself. What's happened here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3163.194,
+      "end": 3167.694,
+      "label": "He's had a bad night of it. He's been in a road traffic accident",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3167.694,
+      "end": 3171.544,
+      "label": "and he's had a blow to the head and he's actually injured his head.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3171.544,
+      "end": 3173.744,
+      "label": "And unfortunately, he's damaged his eye",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3173.744,
+      "end": 3175.804,
+      "label": "beyond the point where we can repair it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3175.804,
+      "end": 3179.084,
+      "label": "And he can't see out of it and it's causing him some discomfort.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3179.084,
+      "end": 3182.084,
+      "label": "So, unfortunately, we're going to have to remove his eye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3182.084,
+      "end": 3184.194,
+      "label": "But in terms of his long-term function,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3184.194,
+      "end": 3185.834,
+      "label": "he should be absolutely fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3185.834,
+      "end": 3188.464,
+      "label": "He's likely to lead a normal, healthy, happy life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3188.464,
+      "end": 3192.124,
+      "label": "and to function as normal. It's good news for him from that point of view",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3192.124,
+      "end": 3194.844,
+      "label": "He's been luckier than he could otherwise have been.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3194.844,
+      "end": 3197.464,
+      "label": "It must have been a huge force to the side of the head",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3197.464,
+      "end": 3198.874,
+      "label": "to almost knock his eye out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3198.874,
+      "end": 3203.744,
+      "label": "Yeah, it's actually relatively easy to do and, unfortunately,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3203.744,
+      "end": 3208.064,
+      "label": "if cats are struck at higher speeds, then they don't do terribly well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3208.064,
+      "end": 3211.714,
+      "label": "And, in this case, he's been hit at a relatively low speed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3211.714,
+      "end": 3215.324,
+      "label": "but obviously, it's enough to cause quite a lot of damage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3225.544,
+      "end": 3228.544,
+      "label": "Although this is a fairly straightforward operation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3228.544,
+      "end": 3231.499,
+      "label": "and should take about half an hour, Mark has to have a steady hand",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3231.499,
+      "end": 3234.969,
+      "label": "to deal with the intricate area around the eye. Once removed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3234.969,
+      "end": 3237.739,
+      "label": "it will simply be a case of sewing up the eye socket",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3237.739,
+      "end": 3239.889,
+      "label": "to leave a neat scar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3244.209,
+      "end": 3246.639,
+      "label": "Losing the eye won't be any great loss to him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3246.639,
+      "end": 3248.519,
+      "label": "He should be absolutely fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3248.519,
+      "end": 3251.989,
+      "label": "His vision will be a little limited in terms of how far round he can see",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3251.989,
+      "end": 3255.969,
+      "label": "but otherwise he should lead a normal, healthy life now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3255.969,
+      "end": 3259.439,
+      "label": "Georgie was up and about only hours after the op",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3259.439,
+      "end": 3261.549,
+      "label": "and is now feeding well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3261.549,
+      "end": 3264.829,
+      "label": "And Archie, the dog with the bad leg, was well enough to go home",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3264.829,
+      "end": 3267.499,
+      "label": "with his owner Clare that same day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3267.499,
+      "end": 3272.189,
+      "label": "Spending time with the vets here in Lewes has been a privilege.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3274.629,
+      "end": 3277.489,
+      "label": "I've learnt about the real stresses of cattle farming,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3277.489,
+      "end": 3280.489,
+      "label": "seen an emotional MOT on a thoroughbred horse",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3280.489,
+      "end": 3284.849,
+      "label": "and had a front-row seat at Polly the horse's dental appointment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3284.849,
+      "end": 3288.879,
+      "label": "Definitely a Country Tracks journey I won't forget.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3299.049,
+      "end": 3302.049,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3302.049,
+      "end": 3305.049,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3310.069,
+      "end": 3312.929,
+      "label": "What's so special about Christmas?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3312.929,
+      "end": 3315.599,
+      "label": "I despise Christmas!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3315.599,
+      "end": 3319.869,
+      "label": "It's Christmas Eve, we're asking for one moment of kindness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3319.869,
+      "end": 3321.699,
+      "label": "Then ask Father Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3323.149,
+      "end": 3325.209,
+      "label": "Time can be rewritten.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3325.209,
+      "end": 3326.429,
+      "label": "People can't!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3333.459,
+      "end": 3336.649,
+      "label": "Whatever happens tonight, remember...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3336.649,
+      "end": 3339.269,
+      "label": "you brought it on yourself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3339.269,
+      "end": 3343.539,
+      "label": "Who are you?! I'm the ghost of Christmas Past.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5553678758822864831"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5553678758822864831.vtt",
+    "converted_at": "2026-01-28T11:19:14.953545+00:00Z"
+  }
+}

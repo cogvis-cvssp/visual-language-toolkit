@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391156085.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391156085.sd.mp4?s=e8fc6e9956757197678db5994a24502edc565fc2&profile_id=164",
+  "glosses": [
+    "amazon"
+  ],
+  "metadata": {
+    "word": "amazon",
+    "entry_word": "Amazon",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391156085.sd.mp4?s=e8fc6e9956757197678db5994a24502edc565fc2&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/amazon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.665152+00:00Z"
+  }
+}

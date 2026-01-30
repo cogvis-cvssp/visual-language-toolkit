@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "48QmLVn7fqQ_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/48QmLVn7fqQ-8-rgb_front.mp4",
+  "duration_sec": 131.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 128.71,
+      "end": 131.84,
+      "label": "Fairly simple, straight forward, good, basic outfit.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Fairly simple, straight forward, good, basic outfit.",
+  "metadata": {
+    "video_id": "48QmLVn7fqQ",
+    "sentence_id": "48QmLVn7fqQ_24",
+    "video_name": "48QmLVn7fqQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.901935+00:00Z"
+  }
+}

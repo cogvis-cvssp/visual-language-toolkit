@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391933675.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391933675.sd.mp4?s=e78bfaed9d31e156dc0577c7b60dad2344d3831a&profile_id=164",
+  "glosses": [
+    "scorn"
+  ],
+  "metadata": {
+    "word": "scorn",
+    "entry_word": "Despise",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391933675.sd.mp4?s=e78bfaed9d31e156dc0577c7b60dad2344d3831a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/scorn"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.378378+00:00Z"
+  }
+}

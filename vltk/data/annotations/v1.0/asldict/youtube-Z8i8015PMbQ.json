@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Z8i8015PMbQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Z8i8015PMbQ.mp4",
+  "glosses": [
+    "Republic of India"
+  ],
+  "metadata": {
+    "word": "Republic of India",
+    "entry_word": "india",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Z8i8015PMbQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-india"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.815169+00:00Z"
+  }
+}

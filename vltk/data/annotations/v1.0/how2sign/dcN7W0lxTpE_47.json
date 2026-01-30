@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dcN7W0lxTpE_47",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dcN7W0lxTpE-8-rgb_front.mp4",
+  "duration_sec": 250.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 245.28,
+      "end": 250.09,
+      "label": "That was not seen in those consuming the raw tomato products.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That was not seen in those consuming the raw tomato products.",
+  "metadata": {
+    "video_id": "dcN7W0lxTpE",
+    "sentence_id": "dcN7W0lxTpE_47",
+    "video_name": "dcN7W0lxTpE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.258572+00:00Z"
+  }
+}

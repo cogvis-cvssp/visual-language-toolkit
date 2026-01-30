@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-vUKUin7LbYM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vUKUin7LbYM.mp4",
+  "glosses": [
+    "translate"
+  ],
+  "metadata": {
+    "word": "translate",
+    "entry_word": "interpret",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/vUKUin7LbYM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/translate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.877146+00:00Z"
+  }
+}

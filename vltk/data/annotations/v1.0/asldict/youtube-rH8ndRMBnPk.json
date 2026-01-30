@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-rH8ndRMBnPk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rH8ndRMBnPk.mp4",
+  "glosses": [
+    "upwards"
+  ],
+  "metadata": {
+    "word": "upwards",
+    "entry_word": "up",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/rH8ndRMBnPk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/upwards"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.603172+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0-0kX3XoMPQ_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0-0kX3XoMPQ-3-rgb_front.mp4",
+  "duration_sec": 62.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.31,
+      "end": 62.56,
+      "label": "Then we'll come up here and we'll draw the top, the little lid where they have, obviously pour in the oil and things like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then we'll come up here and we'll draw the top, the little lid where they have, obviously pour in the oil and things like that.",
+  "metadata": {
+    "video_id": "0-0kX3XoMPQ",
+    "sentence_id": "0-0kX3XoMPQ_7",
+    "video_name": "0-0kX3XoMPQ-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.465650+00:00Z"
+  }
+}

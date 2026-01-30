@@ -1,0 +1,2711 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "6238464908552364658",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/6238464908552364658.mp4",
+  "duration_sec": 1691.003,
+  "segments": [
+    {
+      "start": 10.42,
+      "end": 12.2,
+      "label": "'My name's Steve Backshall.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 12.2,
+      "end": 13.84,
+      "label": "Wo-o-oo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 13.84,
+      "end": 18.01,
+      "label": "'And this is my search for the Deadly 60.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 18.01,
+      "end": 20.59,
+      "label": "That's not just animals that are deadly to me...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 20.59,
+      "end": 23.45,
+      "label": "but animals that are deadly in their own world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 24.85,
+      "end": 27.62,
+      "label": "'My crew and I are travelling the planet.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.62,
+      "end": 29.5,
+      "label": "Are you coming with me?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 29.5,
+      "end": 31.37,
+      "label": "'Every step of the way.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 35.68,
+      "end": 37.61,
+      "label": "'Deadly.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 39.15,
+      "end": 41.26,
+      "label": "'Deadly is in paradise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 41.26,
+      "end": 44.78,
+      "label": "'Mexico's Yucatan Peninsula.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 44.78,
+      "end": 47.68,
+      "label": "'It's a miraculous place, lying between the Caribbean Sea",
+      "tier": "subtitle"
+    },
+    {
+      "start": 47.68,
+      "end": 49.56,
+      "label": "'and the Gulf of Mexico.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 49.56,
+      "end": 52.56,
+      "label": "'Home to pristine jungles...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 52.56,
+      "end": 57.9,
+      "label": "'seas alive with lethal fish you simply will not believe...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.9,
+      "end": 60.48,
+      "label": "'and it's peppered with cave systems,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.48,
+      "end": 64.89,
+      "label": "'some of which contain some spine-chilling predators.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 64.89,
+      "end": 67.23,
+      "label": "'We're going to be going underwater,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 67.23,
+      "end": 71.45,
+      "label": "'underground, and even doing both at once.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 71.45,
+      "end": 74.64,
+      "label": "'But first up, it's a high-octane marine mission,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 74.64,
+      "end": 77.36,
+      "label": "'and one of our toughest assignments yet.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 82.8,
+      "end": 85.7,
+      "label": "On Deadly 60, we do love a challenge, and the next animal",
+      "tier": "subtitle"
+    },
+    {
+      "start": 85.7,
+      "end": 88.42,
+      "label": "we're going looking for could be the most difficult,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.42,
+      "end": 90.39,
+      "label": "the most challenging, we've ever tried.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 90.39,
+      "end": 92.83,
+      "label": "Now, I know that might seem a little bit far-fetched",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.83,
+      "end": 95.41,
+      "label": "when I'm walking down a paradise beach just after dawn,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 95.41,
+      "end": 97.47,
+      "label": "but this isn't where we're searching.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 97.47,
+      "end": 99.63,
+      "label": "We're heading out there into the open ocean.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 99.63,
+      "end": 103.8,
+      "label": "We're going in search of the fastest fish on Earth - the sailfish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 103.8,
+      "end": 106.28,
+      "label": "'Growing up to 3m long,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.28,
+      "end": 109.05,
+      "label": "'with a distinctive spear-like upper jaw,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.05,
+      "end": 113.41,
+      "label": "'these imposing undersea snipers are the speedsters of the deep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 113.41,
+      "end": 116.78,
+      "label": "'They feed on shoals of smaller fish,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 116.78,
+      "end": 119.5,
+      "label": "'but gather in tight formation and move as one,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 119.5,
+      "end": 121.33,
+      "label": "'in what's known as a baitball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 121.33,
+      "end": 124.19,
+      "label": "'The idea is to confuse predators and work together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 124.19,
+      "end": 127.33,
+      "label": "'so that no single fish becomes an easy meal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.33,
+      "end": 129.35,
+      "label": "'The sailfish chase and herd the baitball,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 129.35,
+      "end": 132.25,
+      "label": "'trying desperately to knock the fish off balance,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.25,
+      "end": 135.63,
+      "label": "'whilst the small fish are doing everything they can to survive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 136.89,
+      "end": 140.08,
+      "label": "'So, to find the sailfish, first, we have to find a baitball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 140.08,
+      "end": 143.78,
+      "label": "'But as sailfish can obliterate a sardine shoal in minutes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 143.78,
+      "end": 145.33,
+      "label": "'we'll have to move fast.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 145.33,
+      "end": 148.05,
+      "label": "We have tried to film sailfish before,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.05,
+      "end": 150.25,
+      "label": "in Mozambique in East Africa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.25,
+      "end": 152.89,
+      "label": "We spent three days out at sea and saw nothing at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.89,
+      "end": 155.89,
+      "label": "This truly is one of the trickiest animals we could ever hope for,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 155.89,
+      "end": 158.79,
+      "label": "and the reason for that is that they're what as known as pelagic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 158.79,
+      "end": 160.76,
+      "label": "It means that they're an open sea fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 160.76,
+      "end": 163.81,
+      "label": "So, finding them at all is really, really hard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 163.81,
+      "end": 165.92,
+      "label": "All we've got to do is put in the hours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 177.31,
+      "end": 179.04,
+      "label": "We're just over an hour away from shore",
+      "tier": "subtitle"
+    },
+    {
+      "start": 179.04,
+      "end": 182.42,
+      "label": "and we're into prime sailfish-spotting habitat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 182.42,
+      "end": 185.89,
+      "label": "Now, really, it's just a question of spending as much time as we can,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 185.89,
+      "end": 188.47,
+      "label": "just looking out and trying to spot these baitballs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 188.47,
+      "end": 190.67,
+      "label": "They could be anywhere, and we've got quite a swell,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 190.67,
+      "end": 193.76,
+      "label": "making it really, really difficult to spot anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 193.76,
+      "end": 195.73,
+      "label": "These baitballs don't last very long.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 195.73,
+      "end": 198.4,
+      "label": "We're going to only have a few minutes to get into the water",
+      "tier": "subtitle"
+    },
+    {
+      "start": 198.4,
+      "end": 200.75,
+      "label": "and stand any chance of spotting this incredible fish",
+      "tier": "subtitle"
+    },
+    {
+      "start": 200.75,
+      "end": 203.14,
+      "label": "that we've come halfway round the world to find.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 204.26,
+      "end": 208.48,
+      "label": "'But the baitball itself is going to be submerged. So, out of sight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 210.73,
+      "end": 215.0,
+      "label": "'Well, luckily, we're not the only ones in search of a sardine feast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.0,
+      "end": 217.58,
+      "label": "'There are airborne huntsmen scouring the skies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 217.58,
+      "end": 219.03,
+      "label": "'We just need to follow them.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 219.03,
+      "end": 220.91,
+      "label": "BIRDS SQUAWK",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.91,
+      "end": 223.95,
+      "label": "These classic, formidable silhouettes above me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.95,
+      "end": 227.56,
+      "label": "are frigate birds. They're, themselves, fabulous predators",
+      "tier": "subtitle"
+    },
+    {
+      "start": 227.56,
+      "end": 230.38,
+      "label": "and really, really imposing animals,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 230.38,
+      "end": 232.63,
+      "label": "but these are the sign that we're looking out for,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 232.63,
+      "end": 236.09,
+      "label": "as they're going to be diving down, spotting the baitballs from above.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.09,
+      "end": 237.5,
+      "label": "They have far, far better eyes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 237.5,
+      "end": 240.45,
+      "label": "and a far broader range of vision than we could ever hope for.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 240.45,
+      "end": 243.55,
+      "label": "So, we're going to be watching the skies, watching these birds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.55,
+      "end": 247.02,
+      "label": "and hopefully, they will find the baitballs and the sailfish for us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 248.61,
+      "end": 249.92,
+      "label": "'What we need to look for",
+      "tier": "subtitle"
+    },
+    {
+      "start": 249.92,
+      "end": 252.36,
+      "label": "'is a change in behaviour in the frigate birds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.36,
+      "end": 255.97,
+      "label": "'as they dive to the surface in a frenzy of activity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 255.97,
+      "end": 258.88,
+      "label": "'They'll be our early warning system.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.88,
+      "end": 260.24,
+      "label": "Oh-h-h!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 260.24,
+      "end": 262.77,
+      "label": "'It wasn't long before we got our first glimpses,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 262.77,
+      "end": 266.19,
+      "label": "'and encountered some other people on the hunt for sailfish.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.64,
+      "end": 270.6,
+      "label": "We're not the only people out here today looking for big fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.6,
+      "end": 272.71,
+      "label": "There's lots of game fishing boats out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.71,
+      "end": 275.85,
+      "label": "There's one in front of us right now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 275.85,
+      "end": 278.61,
+      "label": "and it looks like they might have snagged something of a good size.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 278.61,
+      "end": 280.68,
+      "label": "This is obviously a good sign for us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.68,
+      "end": 283.21,
+      "label": "It means that there are sailfish out there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.21,
+      "end": 286.58,
+      "label": "although personally I'd always rather hunt an animal with a camera",
+      "tier": "subtitle"
+    },
+    {
+      "start": 286.58,
+      "end": 287.75,
+      "label": "than with a hook.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 287.75,
+      "end": 291.74,
+      "label": "'Sailfish can breach clear of the water when chasing prey,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 291.74,
+      "end": 294.08,
+      "label": "'seeking to remove parasites from their bodies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 294.08,
+      "end": 296.1,
+      "label": "'or trying to evade a fisherman's hook.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.1,
+      "end": 299.99,
+      "label": "'It's a tantalising glimpse of their acrobatic abilities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 299.99,
+      "end": 303.88,
+      "label": "'We'd been out on the choppy seas all day and about to head for home,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.88,
+      "end": 306.36,
+      "label": "'when something on the horizon caught my eye.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.36,
+      "end": 309.97,
+      "label": "OK, we've just got exactly the sign that we've been looking out for.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 309.97,
+      "end": 311.99,
+      "label": "There are frigate birds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 311.99,
+      "end": 316.12,
+      "label": "They're diving down, which looks like there could be a baitball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.12,
+      "end": 319.54,
+      "label": "So, time is now absolutely critical. Things are really going to kick off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 319.54,
+      "end": 322.82,
+      "label": "We've got to get over there and in the water as soon as possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 322.82,
+      "end": 324.27,
+      "label": "OK, guys, let's hit it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.27,
+      "end": 326.99,
+      "label": "'The sardines are going to be frantically fleeing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 326.99,
+      "end": 329.9,
+      "label": "'from the birds and the predators beneath.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 329.9,
+      "end": 332.15,
+      "label": "'Keeping up with them is going to be near impossible.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.15,
+      "end": 335.62,
+      "label": "This really is a once-in-a-lifetime opportunity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 335.62,
+      "end": 338.95,
+      "label": "There's obviously an enormous shoal of fish there",
+      "tier": "subtitle"
+    },
+    {
+      "start": 338.95,
+      "end": 341.99,
+      "label": "to have all of these birds active here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.99,
+      "end": 344.76,
+      "label": "Just got to get in right, because they're so fast,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 344.76,
+      "end": 348.93,
+      "label": "once they decide to take off, you have no chance of following them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 348.93,
+      "end": 350.66,
+      "label": "Right here. Right on the bottom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 350.66,
+      "end": 353.01,
+      "label": "Camera, camera, camera! Go, go, go, right there!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.01,
+      "end": 354.65,
+      "label": "Right here, right in front of you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 357.46,
+      "end": 361.49,
+      "label": "'I was hoping to see one sailfish, and at a distance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 361.49,
+      "end": 365.99,
+      "label": "'Instead, there's a menacing shoal of dark shapes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.99,
+      "end": 370.63,
+      "label": "'A pack of undersea wolves pursuing the sardines with murderous intent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.63,
+      "end": 374.15,
+      "label": "'Their hydrodynamic shape makes them look like dark torpedoes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.15,
+      "end": 375.93,
+      "label": "'and even casually cruising,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 375.93,
+      "end": 378.84,
+      "label": "'they disappear into the distance in seconds.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 381.89,
+      "end": 384.18,
+      "label": "This is absolutely unbelievable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.18,
+      "end": 389.34,
+      "label": "There must be 40 sailfish, maybe more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 389.34,
+      "end": 392.48,
+      "label": "Just an enormous shoal of them with genuine intent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 392.48,
+      "end": 396.18,
+      "label": "I haven't even actually seen the baitfish yet, and it was just",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.18,
+      "end": 399.28,
+      "label": "the merest of glances before they disappeared off into the blue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 399.28,
+      "end": 402.47,
+      "label": "If we can just get close enough, this is going to be unbelievable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.51,
+      "end": 411.42,
+      "label": "MUFFLED: Over there, look over there! Can you see them?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 411.42,
+      "end": 413.67,
+      "label": "Can you see them feeding?! Go, go, go, go, go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 413.67,
+      "end": 416.62,
+      "label": "'The sailfish have split the baitball,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 416.62,
+      "end": 418.36,
+      "label": "'isolating a smaller group.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 418.36,
+      "end": 421.59,
+      "label": "'This lot are as good as gone.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 423.89,
+      "end": 426.23,
+      "label": "'The sailfish glide past like shadows.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 426.23,
+      "end": 428.9,
+      "label": "'They're deceptively big and can weigh more than me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.9,
+      "end": 430.17,
+      "label": "'but their acceleration",
+      "tier": "subtitle"
+    },
+    {
+      "start": 430.17,
+      "end": 433.69,
+      "label": "'would put any speedboat or sports car to shame.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 433.69,
+      "end": 436.83,
+      "label": "'Their sickle-shaped tails power them through the water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 436.83,
+      "end": 439.59,
+      "label": "'They use their distinctive sail-like dorsal fins",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.59,
+      "end": 440.91,
+      "label": "'to herd the small fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.08,
+      "end": 447.52,
+      "label": "'The sardines frantically flock together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 447.52,
+      "end": 451.08,
+      "label": "'but they're battling the fastest force in the seas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 451.08,
+      "end": 454.27,
+      "label": "'The sailfish lash around with their rapier upper mandible,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 454.27,
+      "end": 456.7,
+      "label": "'separating and stunning the sardines.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 456.7,
+      "end": 459.23,
+      "label": "'It's utterly remorseless.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.14,
+      "end": 471.28,
+      "label": "I don't believe it. I just don't believe it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 471.28,
+      "end": 476.77,
+      "label": "There was clouds of the fastest predator in the sea",
+      "tier": "subtitle"
+    },
+    {
+      "start": 476.77,
+      "end": 479.39,
+      "label": "just circling around us, circling around us,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.39,
+      "end": 482.3,
+      "label": "coming up and hammering the small fish at the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 482.3,
+      "end": 484.55,
+      "label": "We've got to get back in as quickly as we can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.55,
+      "end": 488.25,
+      "label": "They're moving off in this direction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.5,
+      "end": 494.72,
+      "label": "There are so many sailfish, you can see the dorsal fins",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.72,
+      "end": 498.71,
+      "label": "actually cutting through the surface, almost like sharks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 498.71,
+      "end": 503.25,
+      "label": "Look! Thrashing through the water. Definitely time to get in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 503.25,
+      "end": 507.19,
+      "label": "There's the sardines! The sardines are here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.19,
+      "end": 509.39,
+      "label": "'Under ceaseless attack,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 509.39,
+      "end": 512.3,
+      "label": "'the bait-ball is diminishing minute by minute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.3,
+      "end": 516.05,
+      "label": "'The relentless onslaught continues from above,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.05,
+      "end": 518.3,
+      "label": "'with the swooping frigates.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 518.3,
+      "end": 522.8,
+      "label": "'Everywhere the hapless fish turn, they're torn to shreds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 525.85,
+      "end": 528.94,
+      "label": "'The sardines may be more manoeuvrable,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 528.94,
+      "end": 534.85,
+      "label": "'but in explosive bursts of straight speed, the sailfish has no equal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.85,
+      "end": 539.07,
+      "label": "'The bill slices side to side, disorientating the smaller fish,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 539.07,
+      "end": 542.3,
+      "label": "'leaving them as isolated, easy targets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 542.3,
+      "end": 546.57,
+      "label": "'The sardines will take any shelter on offer - even me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.09,
+      "end": 557.07,
+      "label": "'I'm in serious danger of getting skewered.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 557.07,
+      "end": 560.68,
+      "label": "'Once the bait-ball is diminished, the sailfish won't stop",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.68,
+      "end": 563.82,
+      "label": "'until every last fish is gone.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 582.52,
+      "end": 585.76,
+      "label": "'The sole memory of this dazzling display",
+      "tier": "subtitle"
+    },
+    {
+      "start": 585.76,
+      "end": 588.38,
+      "label": "'are snowflakes of shimmering scales.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 590.49,
+      "end": 593.07,
+      "label": "That was one of the most extraordinary things",
+      "tier": "subtitle"
+    },
+    {
+      "start": 593.07,
+      "end": 597.71,
+      "label": "I've ever seen, in a lifetime looking at wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 601.98,
+      "end": 606.62,
+      "label": "I've just been absolutely surrounded by one of the most",
+      "tier": "subtitle"
+    },
+    {
+      "start": 606.62,
+      "end": 610.14,
+      "label": "extraordinary predators on earth that is in its way,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.14,
+      "end": 612.85,
+      "label": "every bit as spectacular",
+      "tier": "subtitle"
+    },
+    {
+      "start": 612.85,
+      "end": 615.9,
+      "label": "as seeing lions tear apart a gazelle in Africa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 615.9,
+      "end": 619.89,
+      "label": "Within minutes, a huge shoal had been reduced to a few fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.89,
+      "end": 623.17,
+      "label": "There's no doubt in my mind that this is one of the most",
+      "tier": "subtitle"
+    },
+    {
+      "start": 623.17,
+      "end": 626.59,
+      "label": "extraordinary animals that's ever been on the Deadly 60.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.59,
+      "end": 631.79,
+      "label": "The fastest fish in the sea - the sailfish. Definitely deadly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 634.23,
+      "end": 637.65,
+      "label": "This swimming speedster can reach 68mph.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 637.65,
+      "end": 640.51,
+      "label": "A flick of their scimitar-shaped tail brings top speed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 640.51,
+      "end": 643.51,
+      "label": "in a millisecond. With their spear-like upper jaw,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 643.51,
+      "end": 646.42,
+      "label": "they stun their prey before gulping them down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 646.42,
+      "end": 648.25,
+      "label": "It's a true Deadly icon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 648.25,
+      "end": 650.36,
+      "label": "Scintillating sailfish...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.36,
+      "end": 652.33,
+      "label": "# Deadly! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.06,
+      "end": 657.67,
+      "label": "We're journeying even further from the Yucatan Peninsular mainland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 657.67,
+      "end": 662.59,
+      "label": "to the island of Cozumel - not exactly Caribbean weather,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 662.59,
+      "end": 665.69,
+      "label": "but it's not going to be raining underwater and that's where",
+      "tier": "subtitle"
+    },
+    {
+      "start": 665.69,
+      "end": 669.16,
+      "label": "we're heading, in search of some of the finest diving in Mexico.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 671.08,
+      "end": 673.94,
+      "label": "So below us now is a pristine coral reef",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.94,
+      "end": 676.0,
+      "label": "at around about 20 metres of water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.0,
+      "end": 678.3,
+      "label": "One thing about scuba-diving is that really,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.3,
+      "end": 680.08,
+      "label": "you have no idea what you'll find.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 680.08,
+      "end": 682.47,
+      "label": "You cannot predict it, but there's so many things",
+      "tier": "subtitle"
+    },
+    {
+      "start": 682.47,
+      "end": 685.42,
+      "label": "that live on reefs that we could easily put onto our list.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 685.42,
+      "end": 689.27,
+      "label": "My hopes are fairly high - fingers crossed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.27,
+      "end": 692.27,
+      "label": "So, after final preparations, with safety checks complete,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.27,
+      "end": 695.08,
+      "label": "we entered the underwater wonderland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 695.08,
+      "end": 700.0,
+      "label": "in search of something deadly, but different, to add to the list.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 703.52,
+      "end": 706.474,
+      "label": "Well, this is really impressive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.474,
+      "end": 708.114,
+      "label": "HE INHALES LOUDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 708.114,
+      "end": 713.784,
+      "label": "Exactly what you'd hope for from a Caribbean reef.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 713.784,
+      "end": 717.674,
+      "label": "The barrier reef that runs along the east coast of Mexico",
+      "tier": "subtitle"
+    },
+    {
+      "start": 717.674,
+      "end": 722.274,
+      "label": "and down through Belize is the second-longest in the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 722.274,
+      "end": 725.414,
+      "label": "after Australia's Great Barrier Reef.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 725.414,
+      "end": 727.474,
+      "label": "And it is truly magnificent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.644,
+      "end": 733.054,
+      "label": "There is so much life here, so much biodiversity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.784,
+      "end": 738.494,
+      "label": "And the colours are just exquisite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 742.664,
+      "end": 745.754,
+      "label": "'And it wasn't long before we stumbled upon our first",
+      "tier": "subtitle"
+    },
+    {
+      "start": 745.754,
+      "end": 747.954,
+      "label": "'killer candidate.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.994,
+      "end": 757.334,
+      "label": "Just sleeping underneath this overhang here is a nurse shark.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.334,
+      "end": 759.824,
+      "label": "They're very unusual sharks, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 759.824,
+      "end": 764.554,
+      "label": "Quite often, people will say that a shark needs to be swimming,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.554,
+      "end": 767.324,
+      "label": "it needs to be up in the water column",
+      "tier": "subtitle"
+    },
+    {
+      "start": 767.324,
+      "end": 771.074,
+      "label": "in order to drive water over its gills,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 771.074,
+      "end": 773.884,
+      "label": "but that's not always the case.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 773.884,
+      "end": 779.274,
+      "label": "These sharks have small holes behind their eyes called spiracles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 779.274,
+      "end": 781.474,
+      "label": "that they can breathe through,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 781.474,
+      "end": 785.464,
+      "label": "which enables them to lie like this, just chilling out in the daytime.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 785.464,
+      "end": 788.934,
+      "label": "At night though, they go out on the reef to hunt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 790.294,
+      "end": 793.054,
+      "label": "Looking at the front of the nose,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.054,
+      "end": 796.944,
+      "label": "there are two sensory barbels that hang down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.944,
+      "end": 798.864,
+      "label": "They use these to taste crustaceans",
+      "tier": "subtitle"
+    },
+    {
+      "start": 798.864,
+      "end": 802.474,
+      "label": "and other animals that are down in the sand on the seabed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 802.474,
+      "end": 805.764,
+      "label": "It uses those to sense its prey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.764,
+      "end": 808.624,
+      "label": "They're really rather wonderful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 808.624,
+      "end": 812.134,
+      "label": "I have a bit of a soft spot for nurse sharks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.134,
+      "end": 815.984,
+      "label": "'Definitely a good start, but we've had lots of sharks on the list.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.984,
+      "end": 819.494,
+      "label": "'This time, I'd like to find something more unusual.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.514,
+      "end": 826.014,
+      "label": "Some of the largest fish on the reef are groupers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.134,
+      "end": 828.444,
+      "label": "This is a black grouper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.604,
+      "end": 833.604,
+      "label": "Although it's actually changed colour quite dramatically",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.604,
+      "end": 837.264,
+      "label": "from where it was originally - it's now gone much, much lighter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 837.264,
+      "end": 840.404,
+      "label": "It has a huge lips,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 840.404,
+      "end": 842.604,
+      "label": "a big old mouth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 842.604,
+      "end": 844.384,
+      "label": "and they are predatory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 844.384,
+      "end": 847.764,
+      "label": "This particular species feeds on smaller fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.384,
+      "end": 851.844,
+      "label": "Nice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 854.044,
+      "end": 856.484,
+      "label": "'Another possible contender,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.484,
+      "end": 860.424,
+      "label": "'but I think we can find something with a bit more bite.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.424,
+      "end": 862.244,
+      "label": "Oh, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 864.404,
+      "end": 869.564,
+      "label": "Lurking underneath this crevice is truly a worthy contender",
+      "tier": "subtitle"
+    },
+    {
+      "start": 869.564,
+      "end": 872.284,
+      "label": "for my Deadly 60 list.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 872.284,
+      "end": 874.674,
+      "label": "It's a green Moray eel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.794,
+      "end": 880.064,
+      "label": "It's one of the largest species of Moray eel and this one here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 880.064,
+      "end": 885.264,
+      "label": "looks like he's probably as fat around as one of my legs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 885.264,
+      "end": 888.544,
+      "label": "He's huge! Probably over two metres long",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.544,
+      "end": 892.434,
+      "label": "and it's an animal that has quite a nasty reputation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 892.434,
+      "end": 896.934,
+      "label": "amongst divers and when you look inside their mouth, you can see why.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 896.934,
+      "end": 902.094,
+      "label": "They've got really quite an impressive set of teeth on them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.364,
+      "end": 907.434,
+      "label": "During the daytime, they do tend to hide out in crevices like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.434,
+      "end": 911.564,
+      "label": "Occasionally, they will go out on the reef to hunt, but normally,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 911.564,
+      "end": 917.564,
+      "label": "they just sit here waiting in ambush for something to come by.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 917.564,
+      "end": 922.624,
+      "label": "One of the things though that actually sets Morays apart",
+      "tier": "subtitle"
+    },
+    {
+      "start": 922.624,
+      "end": 924.594,
+      "label": "is their senses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 924.594,
+      "end": 928.304,
+      "label": "The eyes are quite milky, not tremendously useful,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 928.304,
+      "end": 931.444,
+      "label": "but they have an incredible sense of smell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 931.444,
+      "end": 934.304,
+      "label": "There are four nostrils.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 934.304,
+      "end": 937.344,
+      "label": "Two small, recessed ones just in front of the eyes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.344,
+      "end": 942.874,
+      "label": "and then at the end of the nose are two nostrils on tubes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 942.874,
+      "end": 944.844,
+      "label": "and those are incredibly good",
+      "tier": "subtitle"
+    },
+    {
+      "start": 944.844,
+      "end": 948.694,
+      "label": "at just plucking the tiniest scents out of the water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 948.694,
+      "end": 951.734,
+      "label": "Then it will snap out and grab a hold of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.734,
+      "end": 956.424,
+      "label": "usually things like fish, sometimes crabs and other crustaceans as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 958.254,
+      "end": 962.094,
+      "label": "The green Moray - he's a menacing monster",
+      "tier": "subtitle"
+    },
+    {
+      "start": 962.094,
+      "end": 964.914,
+      "label": "and I think has to go on my list.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 967.444,
+      "end": 969.034,
+      "label": "With huge, muscular bodies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 969.034,
+      "end": 971.144,
+      "label": "that can grow up to 2.5 metres long",
+      "tier": "subtitle"
+    },
+    {
+      "start": 971.144,
+      "end": 974.944,
+      "label": "and gaping jaws that are rammed with rows of pointy teeth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.944,
+      "end": 976.814,
+      "label": "these stealthy ambush predators",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.814,
+      "end": 980.854,
+      "label": "sniff out their prey and snatch it as it passes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.854,
+      "end": 982.914,
+      "label": "Moray eel...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 982.914,
+      "end": 984.604,
+      "label": "# Deadly! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.324,
+      "end": 990.834,
+      "label": "'For the final leg of our Mexican mission, we're heading underground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.834,
+      "end": 994.534,
+      "label": "'The Yucatan is peppered with caverns,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.534,
+      "end": 997.214,
+      "label": "'some of which are filled with sinister predators.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.214,
+      "end": 1001.334,
+      "label": "'Others offer some of the most dramatic spectacles imaginable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1001.334,
+      "end": 1003.964,
+      "label": "'Sunken wonderlands filled with water so clear,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.964,
+      "end": 1006.544,
+      "label": "'it feels like floating in air.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.544,
+      "end": 1011.224,
+      "label": "'These caves were formed when sea and water levels were much lower,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1011.224,
+      "end": 1014.084,
+      "label": "'but were later flooded with subterranean rivers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1014.084,
+      "end": 1015.724,
+      "label": "'They're called cenotes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1015.724,
+      "end": 1018.914,
+      "label": "'and are one of the wonders of the natural world.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1020.654,
+      "end": 1023.934,
+      "label": "This is just unbelievable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.934,
+      "end": 1029.274,
+      "label": "All of these formations - they're like thrones and chandeliers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1029.274,
+      "end": 1033.964,
+      "label": "It's just some curious subterranean sunken kingdom,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.964,
+      "end": 1036.404,
+      "label": "indescribably beautiful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.134,
+      "end": 1042.824,
+      "label": "'And amongst all this splendour, there is some wildlife.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.824,
+      "end": 1048.354,
+      "label": "Catfish are remarkably well adapted for living in these cave systems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1048.354,
+      "end": 1052.434,
+      "label": "Those long whiskers tapping around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1052.434,
+      "end": 1056.234,
+      "label": "They're called barbels and they're extremely sensitive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1058.524,
+      "end": 1062.654,
+      "label": "They're covered with receptors for tastes and smells",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.654,
+      "end": 1067.484,
+      "label": "and also thousands of very, very sensitive nerve endings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.704,
+      "end": 1073.104,
+      "label": "This animal is sensing its whole environment through those whiskers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1073.104,
+      "end": 1078.124,
+      "label": "so even in total darkness, it still knows what's going on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.124,
+      "end": 1081.824,
+      "label": "'Deeper in the cave, in a world that hasn't seen sunlight",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1081.824,
+      "end": 1086.604,
+      "label": "'in millions of years, it was as if we'd swum into a strange dream.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1086.604,
+      "end": 1091.204,
+      "label": "The water here has taken on a very, very curious consistency.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.204,
+      "end": 1097.764,
+      "label": "It's because we've dropped from clear, freshwater into salty water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1099.124,
+      "end": 1104.464,
+      "label": "It's called a halocline - an area where salty water, which is heavy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.464,
+      "end": 1108.214,
+      "label": "sits underneath the lighter freshwater.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1108.214,
+      "end": 1113.044,
+      "label": "Look at how the whole water has gone...all weird!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1113.044,
+      "end": 1116.934,
+      "label": "Very, very curious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1119.094,
+      "end": 1122.324,
+      "label": "'In the next chamber, we found another animal hanging out.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1125.374,
+      "end": 1128.004,
+      "label": "Some of these caves are the perfect place",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1128.004,
+      "end": 1130.764,
+      "label": "for bats to make their day roosts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1130.764,
+      "end": 1134.004,
+      "label": "They're really safe from predators in here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.004,
+      "end": 1137.424,
+      "label": "but there's one cave system on the Yucatan Peninsula",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1137.424,
+      "end": 1140.234,
+      "label": "that I know of where the predators have learnt exactly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.234,
+      "end": 1143.804,
+      "label": "where the bats live and they're nothing like so safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1143.804,
+      "end": 1146.284,
+      "label": "That's where we're headed to next.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.594,
+      "end": 1152.194,
+      "label": "This is our cave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1152.194,
+      "end": 1156.124,
+      "label": "Somewhere inside there is a massive colony of bats",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.124,
+      "end": 1158.984,
+      "label": "and the predators that are hunting for them...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.984,
+      "end": 1162.504,
+      "label": "Well, for a clue, I've got my snake stick with me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1162.504,
+      "end": 1165.594,
+      "label": "This cave is home to dazzling,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1165.594,
+      "end": 1168.874,
+      "label": "dangling hunters that have to be seen to be believed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1173.664,
+      "end": 1177.884,
+      "label": "The local people call this cave \"La Cueva de las Serpientes Colgantes\",",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1177.884,
+      "end": 1180.834,
+      "label": "or something like that - my Mexican isn't particularly good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1180.834,
+      "end": 1183.924,
+      "label": "But what it means is, \"the cave of the hanging serpents\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1183.924,
+      "end": 1186.134,
+      "label": "Which bodes well, I guess.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1186.134,
+      "end": 1189.554,
+      "label": "For lots of people, that should be their living nightmare,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1189.554,
+      "end": 1191.994,
+      "label": "but for me, it's a very exciting thought.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1191.994,
+      "end": 1195.034,
+      "label": "'The snakes are here because they eat the bats,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.034,
+      "end": 1198.644,
+      "label": "'but we're unlikely to see them hunting just yet.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1198.644,
+      "end": 1201.034,
+      "label": "One thing about cave that makes them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1201.034,
+      "end": 1204.744,
+      "label": "really, really good for wildlife is that they're constant -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1204.744,
+      "end": 1208.584,
+      "label": "they have constant temperature, the environment inside here tends",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1208.584,
+      "end": 1212.054,
+      "label": "to be very similar, day-in, day-out and the other thing is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.054,
+      "end": 1216.084,
+      "label": "the animals that live here tend to be constant in their behaviour, too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1216.084,
+      "end": 1221.994,
+      "label": "Every single day, they'll be pouring out to the outside to feed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1221.994,
+      "end": 1225.134,
+      "label": "The fact that they do that like clockwork means that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1225.134,
+      "end": 1228.364,
+      "label": "predators know exactly what they're going to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1229.394,
+      "end": 1234.134,
+      "label": "Where I'm expecting to find the snakes is at areas",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1234.134,
+      "end": 1237.364,
+      "label": "that are natural bottlenecks, where the bats are going to have to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1237.364,
+      "end": 1240.504,
+      "label": "pass through as they're heading out to feed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1241.914,
+      "end": 1245.154,
+      "label": "'The bats won't start properly emerging until nightfall,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1245.154,
+      "end": 1246.604,
+      "label": "'so in the meantime,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1246.604,
+      "end": 1250.444,
+      "label": "'I'd like to show you a snake before it's in full-on hunt mode.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.624,
+      "end": 1255.514,
+      "label": "'And here's one, lazing around before the deluge begins.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1258.324,
+      "end": 1263.154,
+      "label": "So... This is the snake that we've come here to find.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.134,
+      "end": 1266.194,
+      "label": "Isn't it beautiful?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.194,
+      "end": 1269.574,
+      "label": "It's a Mexican night snake",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1269.574,
+      "end": 1273.694,
+      "label": "and gorgeous, gorgeous colours",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.694,
+      "end": 1276.884,
+      "label": "running down the length of its body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1276.884,
+      "end": 1279.463,
+      "label": "And it's chosen to live in this cave",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1279.463,
+      "end": 1283.773,
+      "label": "because of the amount of food that's around here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1283.773,
+      "end": 1288.083,
+      "label": "Now, it might seem incredible that a snake of this size could",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1288.083,
+      "end": 1290.383,
+      "label": "catch something as big as a bat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1290.383,
+      "end": 1293.153,
+      "label": "I mean, it only has a very tiny head,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1293.153,
+      "end": 1296.943,
+      "label": "but it does have the ability to stretch its jaws",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1296.943,
+      "end": 1301.773,
+      "label": "and take in prey that's many, many times larger than its own head.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1301.773,
+      "end": 1304.163,
+      "label": "Look at the size of the eyes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.163,
+      "end": 1308.153,
+      "label": "They're huge in comparison to most snakes of this size.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1308.153,
+      "end": 1312.373,
+      "label": "So it's pretty good at seeing in near-total darkness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.373,
+      "end": 1315.843,
+      "label": "But it's also exceptional at striking out at animals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1315.843,
+      "end": 1318.693,
+      "label": "and catching them on the wing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.693,
+      "end": 1324.133,
+      "label": "The underside of the body is concave - acts almost like one big,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1324.133,
+      "end": 1328.023,
+      "label": "long suction cup and it also grips with these two portions",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.023,
+      "end": 1330.043,
+      "label": "of the underside of the body,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.043,
+      "end": 1333.133,
+      "label": "plus those scales there give it extra grip.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1333.133,
+      "end": 1338.293,
+      "label": "It makes them absolutely fantastic climbers - let's see it at work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1344.343,
+      "end": 1346.823,
+      "label": "'The first few bats are taking flight,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1346.823,
+      "end": 1350.763,
+      "label": "'but soon these caverns will be thronged with flapping wings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1350.763,
+      "end": 1353.673,
+      "label": "'We need to find one of those bottlenecks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.673,
+      "end": 1356.573,
+      "label": "'where the snakes are waiting to feed.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1356.573,
+      "end": 1360.283,
+      "label": "The main area that the bats are emerging from is a cave tunnel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1360.283,
+      "end": 1363.233,
+      "label": "just here, to the side of where I'm standing now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1363.233,
+      "end": 1366.703,
+      "label": "If we go in there with all of our bright lights, then the snakes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1366.703,
+      "end": 1370.403,
+      "label": "will simply call back into their holes, so the best thing for me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.403,
+      "end": 1372.283,
+      "label": "to do is go in on my own,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1372.283,
+      "end": 1376.173,
+      "label": "using this infrared camera with this light.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.173,
+      "end": 1378.463,
+      "label": "Hopefully, the snakes won't pick that up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.463,
+      "end": 1381.323,
+      "label": "and they'll be able to go about their business of hunting and",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1381.323,
+      "end": 1385.543,
+      "label": "I should stand at least a chance of seeing one catching a bat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1385.543,
+      "end": 1388.783,
+      "label": "So you guys wait out here, yeah? All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1388.783,
+      "end": 1390.233,
+      "label": "See you soon!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1396.793,
+      "end": 1400.033,
+      "label": "'Infrared light has a different wavelength to visible light,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1400.033,
+      "end": 1402.333,
+      "label": "'which means that animals can't see it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1402.333,
+      "end": 1406.033,
+      "label": "'But I can't see it, either, so I'm crawling around in the pitch",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.033,
+      "end": 1409.363,
+      "label": "'darkness and my only view is through the camera.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1411.753,
+      "end": 1412.873,
+      "label": "OK,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1412.873,
+      "end": 1416.723,
+      "label": "I've got a snake in front of me, in absolutely perfect position",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1416.723,
+      "end": 1420.233,
+      "label": "and posture, so I'm just going to hang out now",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1420.233,
+      "end": 1423.283,
+      "label": "and hope to catch it striking on camera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.583,
+      "end": 1432.373,
+      "label": "It's pulled itself back up into the rocks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1432.373,
+      "end": 1436.693,
+      "label": "It probably heard me and is feeling a bit intimidated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.693,
+      "end": 1440.253,
+      "label": "I might just have to push on a little bit further into the cave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1440.253,
+      "end": 1444.283,
+      "label": "'Every night, the bats have to run the gauntlet past these",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.283,
+      "end": 1447.893,
+      "label": "'hanging huntsmen to get out into the forests and feed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1447.893,
+      "end": 1450.613,
+      "label": "'There are tens of thousands of bats",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1450.613,
+      "end": 1454.643,
+      "label": "'and these must be some of the best-fed snakes on earth.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1458.023,
+      "end": 1460.223,
+      "label": "There's a snake. There's one right there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1460.223,
+      "end": 1463.883,
+      "label": "'The night snakes can get over a metre and a half in length",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1463.883,
+      "end": 1466.313,
+      "label": "'and this one doesn't look far off.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.313,
+      "end": 1469.083,
+      "label": "This is incredible. He's just hanging down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1469.083,
+      "end": 1470.773,
+      "label": "striking out into the air.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1471.803,
+      "end": 1474.383,
+      "label": "And it seems like it's the vibrations",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1474.383,
+      "end": 1477.573,
+      "label": "that are caused by the bats as they fly past that he's centring on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1477.573,
+      "end": 1481.973,
+      "label": "It's not so much other cues, as just the pure movement of the bats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1484.323,
+      "end": 1486.803,
+      "label": "He's got one. It's got one right now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1488.023,
+      "end": 1491.213,
+      "label": "I didn't quite get the strike on camera, but it's so fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1492.333,
+      "end": 1495.853,
+      "label": "It's wrapping coils of the body around the bat and now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1495.853,
+      "end": 1498.473,
+      "label": "what it's going to do is squeeze.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1498.473,
+      "end": 1501.993,
+      "label": "Science shows that constricting snakes can actually sense",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1501.993,
+      "end": 1504.523,
+      "label": "the heartbeat of their prey, so they can tell",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1504.523,
+      "end": 1509.443,
+      "label": "if the animal is still alive, so as soon as this bat is completely dead,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1509.443,
+      "end": 1512.683,
+      "label": "it will start to swallow it and that's when I can think about",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1512.683,
+      "end": 1515.213,
+      "label": "calling in the camera crew.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.213,
+      "end": 1520.223,
+      "label": "It's a phenomenal sight. These bats are leaving in enormous numbers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1520.223,
+      "end": 1523.323,
+      "label": "There are tens of thousands of bats flying through here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1523.323,
+      "end": 1525.103,
+      "label": "and they're travelling so quickly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1525.103,
+      "end": 1528.853,
+      "label": "but this snake, in total pitch darkness, still has",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.853,
+      "end": 1531.333,
+      "label": "the wherewithal, the speed, to strike out at",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.333,
+      "end": 1533.773,
+      "label": "and catch these bats in flight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1533.773,
+      "end": 1536.873,
+      "label": "It's just a remarkable feeding strategy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1539.023,
+      "end": 1540.993,
+      "label": "Johnny? Johnny!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1543.293,
+      "end": 1546.053,
+      "label": "'Now the night snake is swallowing the bat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1546.053,
+      "end": 1549.153,
+      "label": "'it shouldn't be put off by our lights.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1559.183,
+      "end": 1562.743,
+      "label": "You can see it's manoeuvred the bat so that it's headfirst",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1562.743,
+      "end": 1565.843,
+      "label": "and it's starting to work it down its throat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1567.013,
+      "end": 1569.923,
+      "label": "It's an extraordinary achievement,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1569.923,
+      "end": 1573.243,
+      "label": "just purely to get this bat down its throat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1577.793,
+      "end": 1580.603,
+      "label": "Look at that - it's pretty grotesque, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.603,
+      "end": 1585.433,
+      "label": "It's eating a bat that's many times larger than its own head.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1586.743,
+      "end": 1589.793,
+      "label": "You can see it's quite a fat-bodied snake.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.793,
+      "end": 1593.073,
+      "label": "I mean, once it's got this one down into its stomach,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1593.073,
+      "end": 1595.933,
+      "label": "it might easily feed again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1595.933,
+      "end": 1598.843,
+      "label": "possibly even twice more tonight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1598.843,
+      "end": 1602.453,
+      "label": "They are absolutely extraordinary snakes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1602.453,
+      "end": 1605.123,
+      "label": "I'm looking down into the tiny,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1605.123,
+      "end": 1607.893,
+      "label": "needle-sharp, backwards-pointing teeth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.893,
+      "end": 1611.123,
+      "label": "that are delivering that bat back into its gullet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1612.153,
+      "end": 1616.183,
+      "label": "You can see, it's having quite a struggle getting the animal down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.183,
+      "end": 1620.313,
+      "label": "You can see the exact shape of the bat running right down",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1620.313,
+      "end": 1622.613,
+      "label": "the back of its throat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.193,
+      "end": 1631.043,
+      "label": "The bat-munching Mexican night snake,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1631.043,
+      "end": 1635.223,
+      "label": "quick enough in strike to catch the fastest-flying mammals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1635.223,
+      "end": 1638.083,
+      "label": "on the wing. Definitely deadly!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1641.593,
+      "end": 1643.563,
+      "label": "With superb climbing skills,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1643.563,
+      "end": 1645.443,
+      "label": "they hang from the cave walls.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.443,
+      "end": 1647.593,
+      "label": "Hunting in total darkness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1647.593,
+      "end": 1650.693,
+      "label": "they pick up tiny vibrations from their prey, catching bats",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1650.693,
+      "end": 1653.973,
+      "label": "that are much bigger than their heads and swallowing them whole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1653.973,
+      "end": 1657.303,
+      "label": "These splendid, stealthy serpents are going on my list.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1657.303,
+      "end": 1659.313,
+      "label": "# Deadly! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1661.143,
+      "end": 1664.943,
+      "label": "'Join me next time as I continue my search for the Deadly 60.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1664.943,
+      "end": 1668.783,
+      "label": "This is one of the greatest spectacles I have ever witnessed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1683.823,
+      "end": 1687.583,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1688.563,
+      "end": 1691.003,
+      "label": "# Deadly! #",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "6238464908552364658"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/6238464908552364658.vtt",
+    "converted_at": "2026-01-28T11:58:45.287186+00:00Z"
+  }
+}

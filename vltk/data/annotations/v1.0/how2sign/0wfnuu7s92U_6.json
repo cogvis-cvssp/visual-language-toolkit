@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0wfnuu7s92U_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0wfnuu7s92U-5-rgb_front.mp4",
+  "duration_sec": 93.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 81.37,
+      "end": 93.4,
+      "label": "So, also keep in mind that you want to stay on the perimeter of the grocery store when you're shopping and these are the best ways to get the junk food out of your diet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, also keep in mind that you want to stay on the perimeter of the grocery store when you're shopping and these are the best ways to get the junk food out of your diet.",
+  "metadata": {
+    "video_id": "0wfnuu7s92U",
+    "sentence_id": "0wfnuu7s92U_6",
+    "video_name": "0wfnuu7s92U-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.189627+00:00Z"
+  }
+}

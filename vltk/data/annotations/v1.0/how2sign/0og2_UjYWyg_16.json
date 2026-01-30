@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0og2_UjYWyg_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0og2_UjYWyg-5-rgb_front.mp4",
+  "duration_sec": 119.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 103.06,
+      "end": 119.39,
+      "label": "Now to find out your exact amount you are going to grab this monitor, wrap your thumbs your hands around, your thumbs are on top and because you are doing this by yourself, you are going to press your start button.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now to find out your exact amount you are going to grab this monitor, wrap your thumbs your hands around, your thumbs are on top and because you are doing this by yourself, you are going to press your start button.",
+  "metadata": {
+    "video_id": "0og2_UjYWyg",
+    "sentence_id": "0og2_UjYWyg_16",
+    "video_name": "0og2_UjYWyg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.003267+00:00Z"
+  }
+}

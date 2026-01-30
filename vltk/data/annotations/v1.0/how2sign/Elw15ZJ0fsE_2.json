@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Elw15ZJ0fsE_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Elw15ZJ0fsE-8-rgb_front.mp4",
+  "duration_sec": 22.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.81,
+      "end": 22.91,
+      "label": "Now, this is not real grass, but you're getting closer to the real thing than plastic grass, certainly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, this is not real grass, but you're getting closer to the real thing than plastic grass, certainly.",
+  "metadata": {
+    "video_id": "Elw15ZJ0fsE",
+    "sentence_id": "Elw15ZJ0fsE_2",
+    "video_name": "Elw15ZJ0fsE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.121818+00:00Z"
+  }
+}

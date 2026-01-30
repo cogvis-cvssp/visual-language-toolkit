@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1byDxD7DePI_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1byDxD7DePI-8-rgb_front.mp4",
+  "duration_sec": 57.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 48.73,
+      "end": 57.11,
+      "label": "Then, once you see the guys, pretty much watch the people in front of you; when they start suiting up and hopping in their cars, that's probably the time for you to hop in your car.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then, once you see the guys, pretty much watch the people in front of you; when they start suiting up and hopping in their cars, that's probably the time for you to hop in your car.",
+  "metadata": {
+    "video_id": "1byDxD7DePI",
+    "sentence_id": "1byDxD7DePI_9",
+    "video_name": "1byDxD7DePI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.470503+00:00Z"
+  }
+}

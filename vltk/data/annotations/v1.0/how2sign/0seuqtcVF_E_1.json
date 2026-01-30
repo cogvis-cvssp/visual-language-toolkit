@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0seuqtcVF_E_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0seuqtcVF_E-5-rgb_front.mp4",
+  "duration_sec": 24.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.17,
+      "end": 24.51,
+      "label": "Now there's all types of bugs that affect our crops in the United States, and a big problem right now for all the corn industries is the corn ear worm.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now there's all types of bugs that affect our crops in the United States, and a big problem right now for all the corn industries is the corn ear worm.",
+  "metadata": {
+    "video_id": "0seuqtcVF_E",
+    "sentence_id": "0seuqtcVF_E_1",
+    "video_name": "0seuqtcVF_E-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.083939+00:00Z"
+  }
+}

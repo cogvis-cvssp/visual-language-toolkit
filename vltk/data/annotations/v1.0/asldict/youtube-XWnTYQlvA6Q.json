@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XWnTYQlvA6Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XWnTYQlvA6Q.mp4",
+  "glosses": [
+    "metallic element"
+  ],
+  "metadata": {
+    "word": "metallic element",
+    "entry_word": "metal",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XWnTYQlvA6Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/metallic-element"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.437162+00:00Z"
+  }
+}

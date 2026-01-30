@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1pPAkrfqnHg_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1pPAkrfqnHg-8-rgb_front.mp4",
+  "duration_sec": 113.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 103.57,
+      "end": 113.87,
+      "label": "We call it a curf, it's not important what you call it really, but the thing of it is we have to remember that this dimension is being lost, this amount of wood is being lost in our cut.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We call it a curf, it's not important what you call it really, but the thing of it is we have to remember that this dimension is being lost, this amount of wood is being lost in our cut.",
+  "metadata": {
+    "video_id": "1pPAkrfqnHg",
+    "sentence_id": "1pPAkrfqnHg_15",
+    "video_name": "1pPAkrfqnHg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.921912+00:00Z"
+  }
+}

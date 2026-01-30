@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-c1XTeGMpGFY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/c1XTeGMpGFY.mp4",
+  "glosses": [
+    "suffer"
+  ],
+  "metadata": {
+    "word": "suffer",
+    "entry_word": "suffer",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/c1XTeGMpGFY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/suffer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.943480+00:00Z"
+  }
+}

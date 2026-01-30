@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Dgty_NNa48_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Dgty_NNa48-5-rgb_front.mp4",
+  "duration_sec": 107.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 92.57,
+      "end": 107.6,
+      "label": "And that is what everything in the play, all the decisions in the play, are about this one major issue that has to resolved within the play.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And that is what everything in the play, all the decisions in the play, are about this one major issue that has to resolved within the play.",
+  "metadata": {
+    "video_id": "0Dgty_NNa48",
+    "sentence_id": "0Dgty_NNa48_12",
+    "video_name": "0Dgty_NNa48-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.830731+00:00Z"
+  }
+}

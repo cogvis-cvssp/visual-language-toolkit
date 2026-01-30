@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-Db1NJJFmVI_0_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-Db1NJJFmVI-8-rgb_front.mp4",
+  "duration_sec": 5.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.75,
+      "end": 5.18,
+      "label": "In this next clip we're going to be going over a hook kick. Ok. A hook is a very powerful kick.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this next clip we're going to be going over a hook kick. Ok. A hook is a very powerful kick.",
+  "metadata": {
+    "video_id": "-Db1NJJFmVI",
+    "sentence_id": "-Db1NJJFmVI_0_1",
+    "video_name": "-Db1NJJFmVI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.262423+00:00Z"
+  }
+}

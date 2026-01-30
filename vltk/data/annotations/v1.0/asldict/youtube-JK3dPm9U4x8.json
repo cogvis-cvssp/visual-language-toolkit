@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JK3dPm9U4x8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JK3dPm9U4x8.mp4",
+  "glosses": [
+    "populate"
+  ],
+  "metadata": {
+    "word": "populate",
+    "entry_word": "people",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JK3dPm9U4x8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/populate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.681841+00:00Z"
+  }
+}

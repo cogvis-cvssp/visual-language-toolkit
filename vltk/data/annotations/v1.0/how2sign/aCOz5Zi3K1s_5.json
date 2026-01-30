@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aCOz5Zi3K1s_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aCOz5Zi3K1s-3-rgb_front.mp4",
+  "duration_sec": 29.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.94,
+      "end": 29.71,
+      "label": "Some people really need the cap to feel that security that it gives you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some people really need the cap to feel that security that it gives you.",
+  "metadata": {
+    "video_id": "aCOz5Zi3K1s",
+    "sentence_id": "aCOz5Zi3K1s_5",
+    "video_name": "aCOz5Zi3K1s-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.420652+00:00Z"
+  }
+}

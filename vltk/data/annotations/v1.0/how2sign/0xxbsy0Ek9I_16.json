@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0xxbsy0Ek9I_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0xxbsy0Ek9I-5-rgb_front.mp4",
+  "duration_sec": 80.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.02,
+      "end": 80.2,
+      "label": "So what we can do is we can actually come through here and we can Quick Mask what we are going to keep here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what we can do is we can actually come through here and we can Quick Mask what we are going to keep here.",
+  "metadata": {
+    "video_id": "0xxbsy0Ek9I",
+    "sentence_id": "0xxbsy0Ek9I_16",
+    "video_name": "0xxbsy0Ek9I-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.222054+00:00Z"
+  }
+}

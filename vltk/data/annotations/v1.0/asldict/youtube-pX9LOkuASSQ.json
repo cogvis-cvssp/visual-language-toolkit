@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pX9LOkuASSQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pX9LOkuASSQ.mp4",
+  "glosses": [
+    "terminator"
+  ],
+  "metadata": {
+    "word": "terminator",
+    "entry_word": "exterminator",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pX9LOkuASSQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/terminator"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.374427+00:00Z"
+  }
+}

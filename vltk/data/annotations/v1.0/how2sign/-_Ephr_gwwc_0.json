@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-_Ephr_gwwc_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-_Ephr_gwwc-8-rgb_front.mp4",
+  "duration_sec": 4.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.49,
+      "end": 4.5,
+      "label": "Let's talk about managing your cat's bladder infection.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Let's talk about managing your cat's bladder infection.",
+  "metadata": {
+    "video_id": "-_Ephr_gwwc",
+    "sentence_id": "-_Ephr_gwwc_0",
+    "video_name": "-_Ephr_gwwc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.302336+00:00Z"
+  }
+}

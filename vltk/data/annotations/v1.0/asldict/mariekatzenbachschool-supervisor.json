@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-supervisor",
+  "dataset": "asldict",
+  "video_relative_path": "videos/supervisor.mp4",
+  "glosses": [
+    "supervisor"
+  ],
+  "metadata": {
+    "word": "supervisor",
+    "entry_word": "supervisor",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/supervisor.mp4",
+    "word_page_link": "https://www.signasl.org/sign/supervisor"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.004008+00:00Z"
+  }
+}

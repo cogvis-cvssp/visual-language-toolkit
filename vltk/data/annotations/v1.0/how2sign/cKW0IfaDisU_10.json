@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cKW0IfaDisU_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cKW0IfaDisU-3-rgb_front.mp4",
+  "duration_sec": 72.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.24,
+      "end": 72.53,
+      "label": "Again, we're just going to do it on a series of little cuts.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Again, we're just going to do it on a series of little cuts.",
+  "metadata": {
+    "video_id": "cKW0IfaDisU",
+    "sentence_id": "cKW0IfaDisU_10",
+    "video_name": "cKW0IfaDisU-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.989615+00:00Z"
+  }
+}

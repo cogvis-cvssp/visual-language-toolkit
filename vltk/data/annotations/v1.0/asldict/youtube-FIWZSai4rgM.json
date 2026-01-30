@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FIWZSai4rgM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FIWZSai4rgM.mp4",
+  "glosses": [
+    "nondeliveries"
+  ],
+  "metadata": {
+    "word": "nondeliveries",
+    "entry_word": "nondeliveries",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FIWZSai4rgM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nondeliveries"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.362274+00:00Z"
+  }
+}

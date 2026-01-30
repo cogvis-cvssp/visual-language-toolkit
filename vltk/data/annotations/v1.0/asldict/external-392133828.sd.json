@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392133828.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392133828.sd.mp4?s=d426a6e5e3d8c79949d28d3b3ccc4a7a09e17e82&profile_id=164",
+  "glosses": [
+    "fulfill"
+  ],
+  "metadata": {
+    "word": "fulfill",
+    "entry_word": "fulfill",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392133828.sd.mp4?s=d426a6e5e3d8c79949d28d3b3ccc4a7a09e17e82&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/fulfill"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.645897+00:00Z"
+  }
+}

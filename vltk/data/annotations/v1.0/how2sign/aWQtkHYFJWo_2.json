@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aWQtkHYFJWo_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aWQtkHYFJWo-5-rgb_front.mp4",
+  "duration_sec": 37.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.29,
+      "end": 37.42,
+      "label": "Early Chinese illustrators, I guess for lack of a better word, used to get their ink from different types of soot, from fire combined with certain foods and from different animal skins and carcasses and could write or draw using that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Early Chinese illustrators, I guess for lack of a better word, used to get their ink from different types of soot, from fire combined with certain foods and from different animal skins and carcasses and could write or draw using that.",
+  "metadata": {
+    "video_id": "aWQtkHYFJWo",
+    "sentence_id": "aWQtkHYFJWo_2",
+    "video_name": "aWQtkHYFJWo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.520094+00:00Z"
+  }
+}

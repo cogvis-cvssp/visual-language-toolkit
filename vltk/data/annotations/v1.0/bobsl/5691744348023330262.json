@@ -1,0 +1,6671 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5691744348023330262",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5691744348023330262.mp4",
+  "duration_sec": 4464.356,
+  "segments": [
+    {
+      "start": 7.207,
+      "end": 10.627,
+      "label": "'Hello, ladies and gentlemen. I'm your captain today and it's...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 10.627,
+      "end": 13.487,
+      "label": "I can't think of the last big plane crash. Can you, Eileen?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 13.487,
+      "end": 15.407,
+      "label": "'My colleague on the flight deck...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 15.407,
+      "end": 17.377,
+      "label": "You hear about ones in Russia or China",
+      "tier": "subtitle"
+    },
+    {
+      "start": 17.377,
+      "end": 19.907,
+      "label": "but they don't really count, do they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 19.907,
+      "end": 22.907,
+      "label": "See, I like a big plane crash before I fly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 22.907,
+      "end": 26.517,
+      "label": "Then you think, less chance of us being annihilated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 26.517,
+      "end": 30.267,
+      "label": "TANNOY: 'To Gate 55. This is the final call for...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 30.267,
+      "end": 33.227,
+      "label": "Come on! '..Peter Lewis, Amanda Lewis, Melissa Lewis...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 33.227,
+      "end": 36.597,
+      "label": "It has to be the furthest one away, doesn't it!? Ethan, hurry up, lad!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.597,
+      "end": 39.837,
+      "label": "'..and Ethan Lewis. Please proceed to Gate 55.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 39.837,
+      "end": 42.697,
+      "label": "What about the one that landed on that river in New York?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.697,
+      "end": 44.147,
+      "label": "What a fluke!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 44.147,
+      "end": 46.307,
+      "label": "I'm really sorry for the delay everybody,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 46.307,
+      "end": 48.877,
+      "label": "but we can't leave without our missing passengers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 48.877,
+      "end": 50.477,
+      "label": "Oh, that is just like them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 50.477,
+      "end": 52.677,
+      "label": "Holding up the whole plane, the holiday,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 52.677,
+      "end": 55.677,
+      "label": "ruining everyone's Christmas...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 55.677,
+      "end": 59.807,
+      "label": "I'm so excited. I've never been on a plane before!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 59.807,
+      "end": 62.197,
+      "label": "It's the first time for the both of us, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 64.067,
+      "end": 65.197,
+      "label": "No more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 66.507,
+      "end": 67.777,
+      "label": "Well, you've got to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 67.777,
+      "end": 70.397,
+      "label": "I can't. We'll miss the plane.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 70.397,
+      "end": 72.697,
+      "label": "We're going to Lapland for Christmas!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 72.697,
+      "end": 74.897,
+      "label": "I don't care. I'll give you a fiver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 74.897,
+      "end": 76.867,
+      "label": "Tenner? Done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.867,
+      "end": 80.057,
+      "label": "Now! What about me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 80.057,
+      "end": 82.167,
+      "label": "Cheeky little... The pair of you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 82.167,
+      "end": 85.357,
+      "label": "Do you think if we crashed on snow, it'd be soft enough to save us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 85.357,
+      "end": 87.557,
+      "label": "Or would the plane just break up and explode?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 87.557,
+      "end": 91.027,
+      "label": "Do you know, Ray, I hadn't even thought about that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 91.027,
+      "end": 95.527,
+      "label": "Hiya. We're here now. Panic's over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 95.527,
+      "end": 96.747,
+      "label": "Sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.747,
+      "end": 99.787,
+      "label": "What happened to you? Just getting sweets for the journey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 99.787,
+      "end": 101.857,
+      "label": "Oh, and Melissa wanted a poo. Mum!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 101.857,
+      "end": 105.417,
+      "label": "You know you've kept the whole plane waiting?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 105.417,
+      "end": 106.497,
+      "label": "Don't start Paula.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.497,
+      "end": 108.227,
+      "label": "Well, we're all here now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 108.227,
+      "end": 111.557,
+      "label": "And those, as well. Sorry, mate. Sorry about that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 115.777,
+      "end": 117.417,
+      "label": "I hate flying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 120.277,
+      "end": 124.027,
+      "label": "I thought Liam'd hate it, but he seems fine. Is he all right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 125.717,
+      "end": 127.407,
+      "label": "ENGINE POWERS UP",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.407,
+      "end": 128.617,
+      "label": "Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 128.617,
+      "end": 130.447,
+      "label": "Oh, my God!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 130.447,
+      "end": 131.947,
+      "label": "We're all going to die!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.587,
+      "end": 134.667,
+      "label": "What's that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.667,
+      "end": 139.587,
+      "label": "Rescue Remedy. Is it meant to be making that rattling sound?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 139.587,
+      "end": 142.967,
+      "label": "Look at the stewards. They fly all the time and they're always calm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 149.247,
+      "end": 152.107,
+      "label": "Give us some of that. Jack, you hold your nana's hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 153.837,
+      "end": 156.697,
+      "label": "I hope you don't crush your little fingers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.697,
+      "end": 158.347,
+      "label": "If I die, I'm going to kill you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 160.597,
+      "end": 162.607,
+      "label": "Jesus, Mary and Joseph.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 164.807,
+      "end": 166.457,
+      "label": "ENGINE QUIETENS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.457,
+      "end": 167.717,
+      "label": "Wasn't that brilliant?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 167.717,
+      "end": 169.687,
+      "label": "Oh, wonderful(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 173.527,
+      "end": 177.887,
+      "label": "MUSIC: \"Sleigh Ride\" sung in Finnish",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.487,
+      "end": 205.597,
+      "label": "Ham and tomato salad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 205.597,
+      "end": 207.287,
+      "label": "No mayo, that's Pete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 207.287,
+      "end": 209.577,
+      "label": "Thanks, Mum, you're a star.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.577,
+      "end": 212.677,
+      "label": "Cheese and onion and tomato, they're Mandy's. Cheers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 212.677,
+      "end": 215.957,
+      "label": "You haven't made us all butties, too? They'll be giving us food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.957,
+      "end": 218.207,
+      "label": "It's just a little something to tide us over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.207,
+      "end": 222.047,
+      "label": "You're on holiday. Stop mothering from now on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 222.047,
+      "end": 224.577,
+      "label": "Chicken salad, brown bread, extra tomato.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 224.577,
+      "end": 226.267,
+      "label": "Go on, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 227.957,
+      "end": 231.187,
+      "label": "Oh, and I've got some cheese strings for Liam.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 231.187,
+      "end": 233.587,
+      "label": "Mother, you are a lifesaver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 233.587,
+      "end": 235.927,
+      "label": "There you are, Ray. Ah, lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 235.927,
+      "end": 239.487,
+      "label": "Are you looking forward to meeting the reindeers and Santa? Oh, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.487,
+      "end": 243.377,
+      "label": "Santa came to our school, but it wasn't the real one, was it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.377,
+      "end": 248.017,
+      "label": "You could see his beard was all cotton wool, and he smelt of bins.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 248.017,
+      "end": 251.487,
+      "label": "He's one of the ones that helps Santa out, though, isn't he?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 251.487,
+      "end": 253.087,
+      "label": "As back up in emergencies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 253.087,
+      "end": 255.757,
+      "label": "We're going to see the real one, aren't we? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 255.757,
+      "end": 260.257,
+      "label": "I can't wait to see the Northern Lights. And do you think we'll see these Northern Lights?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 260.257,
+      "end": 263.117,
+      "label": "Deffo. A mate from work came last year, Gary Manilow...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.117,
+      "end": 266.207,
+      "label": "Barry Manilow? No, Gary Manilow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.207,
+      "end": 270.337,
+      "label": "He said it was like a '70s disco in the sky every night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.337,
+      "end": 272.447,
+      "label": "Can I have one of them lagers please, love?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.447,
+      "end": 274.277,
+      "label": "Here you are, sir. Ta.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 275.487,
+      "end": 277.087,
+      "label": "You're early doors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 277.087,
+      "end": 279.147,
+      "label": "It's Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 279.147,
+      "end": 281.207,
+      "label": "What are you looking forward to, Mum?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 281.207,
+      "end": 283.277,
+      "label": "Not having to cook the Christmas dinner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.277,
+      "end": 285.197,
+      "label": "There'll be none of that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.197,
+      "end": 287.537,
+      "label": "You can sit back, put your feet up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 287.537,
+      "end": 290.117,
+      "label": "There's just so many of us these days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 290.117,
+      "end": 292.697,
+      "label": "It's a military operation cooking for ten.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.697,
+      "end": 294.337,
+      "label": "Well, it's only nine this year...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.607,
+      "end": 297.287,
+      "label": "Ray!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 310.837,
+      "end": 314.217,
+      "label": "Just so as you know... I don't want to be here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.037,
+      "end": 317.117,
+      "label": "You don't say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 317.117,
+      "end": 319.697,
+      "label": "I mean, Christmas is all about sitting on the sofa",
+      "tier": "subtitle"
+    },
+    {
+      "start": 319.697,
+      "end": 321.717,
+      "label": "watching shite and eating crap.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 321.717,
+      "end": 326.077,
+      "label": "We've honed that over many years and our Christmas works.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 326.077,
+      "end": 327.577,
+      "label": "This is not Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 331.937,
+      "end": 334.607,
+      "label": "KIDS SHOUTING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 334.607,
+      "end": 336.617,
+      "label": "Why are you doing that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.617,
+      "end": 338.167,
+      "label": "Liam, why are you doing that?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 338.167,
+      "end": 340.747,
+      "label": "Eh, kids, be careful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 342.757,
+      "end": 344.447,
+      "label": "Very lively, aren't they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.857,
+      "end": 349.047,
+      "label": "They're what's known as \"kids\".",
+      "tier": "subtitle"
+    },
+    {
+      "start": 350.407,
+      "end": 352.137,
+      "label": "There's lots of you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 352.137,
+      "end": 354.197,
+      "label": "Bit overwhelmed, are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 354.197,
+      "end": 356.407,
+      "label": "Did you think we were all lottery winners?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 356.407,
+      "end": 358.327,
+      "label": "No, no, of course not!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 358.327,
+      "end": 360.907,
+      "label": "I shouldn't really be telling you this but...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 360.907,
+      "end": 363.767,
+      "label": "we can only afford this cos we're a family of drug dealers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.027,
+      "end": 368.217,
+      "label": "Very funny. See that lovely looking old woman back there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 368.217,
+      "end": 370.987,
+      "label": "And a serviette for the crumbs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.987,
+      "end": 375.197,
+      "label": "She's top dog. Keeps the whole of Birkenhead off its face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 375.197,
+      "end": 378.487,
+      "label": "No-one ever suspects. Perfect cover.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 378.487,
+      "end": 380.407,
+      "label": "So if you want to get off your bonce...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.407,
+      "end": 382.417,
+      "label": "just tip me the wink.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 450.586,
+      "end": 452.326,
+      "label": "Isn't it beautiful?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.326,
+      "end": 454.436,
+      "label": "Oh, it really is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 454.436,
+      "end": 456.686,
+      "label": "Here we are, then. In the wilderness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 456.686,
+      "end": 458.046,
+      "label": "Oh, it's friggin' freezin'.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 458.046,
+      "end": 462.826,
+      "label": "I spend all year working in Iceland, hating the cold and I end up here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.826,
+      "end": 465.446,
+      "label": "Oh, look! There's Venus. Oh, yeah, look at that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 465.446,
+      "end": 468.216,
+      "label": "It's one of the only stars you can see during the day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.216,
+      "end": 470.086,
+      "label": "because of its proximity to the Earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.086,
+      "end": 471.726,
+      "label": "It's not a star, it's a plane.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 473.136,
+      "end": 474.496,
+      "label": "So it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 476.086,
+      "end": 478.436,
+      "label": "Where's all the snow, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 478.436,
+      "end": 479.976,
+      "label": "It'll be here somewhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.976,
+      "end": 482.976,
+      "label": "Anyway, you don't need snow to have a good time, do we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.106,
+      "end": 497.416,
+      "label": "Hiya! What's your name?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 498.736,
+      "end": 499.946,
+      "label": "Mandy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.946,
+      "end": 503.096,
+      "label": "It's Magic Mandy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 503.096,
+      "end": 504.306,
+      "label": "Is it now? (!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 504.306,
+      "end": 507.076,
+      "label": "Hiya...hiya, I'm Ray.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.076,
+      "end": 510.916,
+      "label": "It's...Reindeer Ray!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 510.916,
+      "end": 512.846,
+      "label": "Oh! Um...Eileen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.846,
+      "end": 515.186,
+      "label": "It's...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 515.186,
+      "end": 518.606,
+      "label": "It's Extra Special Christmas Eileen!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 518.606,
+      "end": 521.796,
+      "label": "Right, OK. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 521.796,
+      "end": 524.746,
+      "label": "Hiya! I'm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 526.386,
+      "end": 528.356,
+      "label": "Jingle Jill!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 528.356,
+      "end": 530.606,
+      "label": "Who's going to search for Santa with me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.606,
+      "end": 531.876,
+      "label": "MUTED RESPONSE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 531.876,
+      "end": 536.096,
+      "label": "Rubbish schmubbish. Who's going to search for Santa with me?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.096,
+      "end": 537.686,
+      "label": "Me! Me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 537.686,
+      "end": 540.126,
+      "label": "Me! That's better.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 540.126,
+      "end": 544.156,
+      "label": "So this is the Pudding Bus and when we're on the Pudding Bus",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.156,
+      "end": 546.736,
+      "label": "we all need to sing the Pudding Bus song.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 546.736,
+      "end": 548.466,
+      "label": "Oh, for crying out loud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 548.466,
+      "end": 550.576,
+      "label": "Here goes...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 550.576,
+      "end": 553.906,
+      "label": "TESTS MICROPHONE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.906,
+      "end": 558.216,
+      "label": "# It's fat, it's round",
+      "tier": "subtitle"
+    },
+    {
+      "start": 558.216,
+      "end": 560.566,
+      "label": "# It's yummy in your tummy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.566,
+      "end": 562.906,
+      "label": "# Pudding Bus! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 562.906,
+      "end": 563.986,
+      "label": "She's funny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.986,
+      "end": 565.866,
+      "label": "Come on everyone, sing with me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.866,
+      "end": 569.896,
+      "label": "ALL: # It's fat, it's round,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 569.896,
+      "end": 572.186,
+      "label": "# It's yummy in your... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 572.186,
+      "end": 575.046,
+      "label": "Hang on, hang on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 575.046,
+      "end": 577.866,
+      "label": "There's someone over here who's not joining in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 577.866,
+      "end": 579.456,
+      "label": "And why weren't you singing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 582.266,
+      "end": 583.296,
+      "label": "I was just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 583.296,
+      "end": 585.976,
+      "label": "Being a big, old mis-bag Scrooge face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 585.976,
+      "end": 588.126,
+      "label": "BOOING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.126,
+      "end": 591.086,
+      "label": "Where's your Crimbo spirit, eh? What's your name again?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 591.086,
+      "end": 592.306,
+      "label": "Pete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.306,
+      "end": 595.766,
+      "label": "It's Pantomime Pete!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.766,
+      "end": 599.096,
+      "label": "You'll have to sing the Pudding Bus song all on your own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 600.366,
+      "end": 603.266,
+      "label": "I'm not really in the mood... You've got to!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.266,
+      "end": 607.016,
+      "label": "Why come to Lapland if you don't want to have fun, fun, fun, eh?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 611.666,
+      "end": 615.506,
+      "label": "Um... Cos... Well, last year, me...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 615.506,
+      "end": 617.806,
+      "label": "Listen, if he doesn't feel like joining in...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.806,
+      "end": 621.416,
+      "label": "Don't get involved or you'll be next! After me...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.416,
+      "end": 625.536,
+      "label": "# It's fat, it's round...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 625.536,
+      "end": 628.636,
+      "label": "(HALF-HEARTED) # It's yummy in your tummy...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.636,
+      "end": 630.036,
+      "label": "# Pudding Bus! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 630.036,
+      "end": 632.896,
+      "label": "You've got to sing or next time you'll be doing it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.896,
+      "end": 634.866,
+      "label": "in the Jingle Jill stocks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 634.866,
+      "end": 636.786,
+      "label": "Where all the naughty boys go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 637.866,
+      "end": 640.166,
+      "label": "I wouldn't like to get on the wrong side of her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 640.166,
+      "end": 641.806,
+      "label": "She could work for the Gestapo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 641.806,
+      "end": 644.386,
+      "label": "Well, she is right. He wasn't singing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 644.386,
+      "end": 648.836,
+      "label": "# Jingle Jill, Jingle Jill, Jingle all the way... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 648.836,
+      "end": 652.396,
+      "label": "ALL: # Oh, what fun it is to ride in a one horse open sleigh! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 656.756,
+      "end": 661.826,
+      "label": "# ..Oh, what fun it is to ride the Pudding Bus today, hey! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 664.916,
+      "end": 668.146,
+      "label": "Welcome, hello. Hello there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 668.146,
+      "end": 670.866,
+      "label": "Welcome to Hotel Santa. Go straight down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 670.866,
+      "end": 674.526,
+      "label": "Do we need all this stuff? You want them to have a Christmas, don't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 674.526,
+      "end": 676.966,
+      "label": "We didn't have to bring every single present!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.966,
+      "end": 680.156,
+      "label": "They're not waking up, thinking Santa hasn't been.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 680.156,
+      "end": 682.496,
+      "label": "We know Santa doesn't exist. We're not stupid!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 682.496,
+      "end": 687.516,
+      "label": "Melissa! Ethan! Don't be saying things like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.516,
+      "end": 691.166,
+      "label": "Don't worry, they didn't hear. These two still believe in all the magic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 691.166,
+      "end": 696.186,
+      "label": "I don't want anyone spoiling that. Come on, kids, lets find our rooms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 698.016,
+      "end": 701.766,
+      "label": "Ethan, come on. Leave him alone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 701.766,
+      "end": 703.166,
+      "label": "'Ho, Ho, Ho.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 705.276,
+      "end": 707.486,
+      "label": "KNOCK ON DOOR",
+      "tier": "subtitle"
+    },
+    {
+      "start": 711.986,
+      "end": 714.696,
+      "label": "Hiya. Hiya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 714.696,
+      "end": 716.626,
+      "label": "How's your room?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.626,
+      "end": 720.886,
+      "label": "It's lovely. It's all loveliness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 720.886,
+      "end": 724.776,
+      "label": "Are you doing that \"ness\" thing at the end of words again? I might be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 724.776,
+      "end": 727.826,
+      "label": "Look, I brought our Christmas with us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 727.826,
+      "end": 729.416,
+      "label": "Isn't that in the attic?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 729.416,
+      "end": 730.826,
+      "label": "Not any more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.826,
+      "end": 736.496,
+      "label": "Ah it's just not Christmas without our Family Faces Christmas Tree.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 736.496,
+      "end": 739.126,
+      "label": "Look at me. Look at my hair.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 739.126,
+      "end": 740.716,
+      "label": "How old is this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.716,
+      "end": 743.016,
+      "label": "I thought you'd want it in your room. Well...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 743.016,
+      "end": 744.426,
+      "label": "Look, there's you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.426,
+      "end": 747.796,
+      "label": "Oh, do you know, it gets me right in the spirit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 747.796,
+      "end": 751.316,
+      "label": "Good old Asda. And there's me dad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 752.676,
+      "end": 755.816,
+      "label": "I'm going to put you two together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.126,
+      "end": 758.436,
+      "label": "Isn't it brilliant?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 759.516,
+      "end": 760.826,
+      "label": "It's great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 767.066,
+      "end": 769.456,
+      "label": "Have they killed Rudolph?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 769.456,
+      "end": 771.326,
+      "label": "It's just pretend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 771.326,
+      "end": 774.046,
+      "label": "They've chopped his head off!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 774.046,
+      "end": 775.966,
+      "label": "There's another dead Rudolph's fur?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 775.966,
+      "end": 777.516,
+      "label": "Have they peeled off his skin?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 777.516,
+      "end": 779.016,
+      "label": "For crying out loud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 779.016,
+      "end": 780.986,
+      "label": "Was that sleigh bells?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.986,
+      "end": 783.706,
+      "label": "I think I hear Father Christmas! Quick!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.786,
+      "end": 795.516,
+      "label": "Now I'm boiling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.646,
+      "end": 799.126,
+      "label": "Excuse me, love, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 799.126,
+      "end": 801.756,
+      "label": "We look like we're going into outer space.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 802.876,
+      "end": 804.516,
+      "label": "I'll tie that properly for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 804.516,
+      "end": 806.866,
+      "label": "Mother, I'm 37 years of age.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 806.866,
+      "end": 808.036,
+      "label": "I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 808.036,
+      "end": 812.816,
+      "label": "Ethan, come here! Why did we bring these annoying kids with us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.816,
+      "end": 815.066,
+      "label": "I said come here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.066,
+      "end": 818.016,
+      "label": "Oh... Wrong one. Sorry, kids.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.016,
+      "end": 820.456,
+      "label": "This is just all we need, isn't it? Ethan?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 820.456,
+      "end": 823.126,
+      "label": "Melissa?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.126,
+      "end": 825.336,
+      "label": "Where the frig are they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 825.336,
+      "end": 826.926,
+      "label": "I can't see them anywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 831.806,
+      "end": 833.446,
+      "label": "They must be near about though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 835.176,
+      "end": 837.986,
+      "label": "ALL: # All of the other reindeer",
+      "tier": "subtitle"
+    },
+    {
+      "start": 837.986,
+      "end": 840.666,
+      "label": "# Used to laugh and call him names",
+      "tier": "subtitle"
+    },
+    {
+      "start": 840.666,
+      "end": 842.916,
+      "label": "# Like Pinocchio",
+      "tier": "subtitle"
+    },
+    {
+      "start": 842.916,
+      "end": 848.446,
+      "label": "# They wouldn't let poor Rudolph join in any reindeer games... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 848.446,
+      "end": 850.696,
+      "label": "Right, that's enough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.696,
+      "end": 852.526,
+      "label": "Oh, I was enjoying that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 852.526,
+      "end": 858.246,
+      "label": "Now, I think Santa might be very near, children!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 858.246,
+      "end": 861.476,
+      "label": "Ooh! I think we're going to find him any minute now!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 861.476,
+      "end": 865.506,
+      "label": "I can't take much more of her. I knew I shouldn't have come.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.506,
+      "end": 867.806,
+      "label": "I could be on the sofa now, in me jammies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 867.806,
+      "end": 869.866,
+      "label": "watching Kung-Fu Panda Two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 869.866,
+      "end": 873.386,
+      "label": "Thanks. Hey you must love it here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 873.386,
+      "end": 876.526,
+      "label": "Yes...it's everything you could wish for.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 877.976,
+      "end": 881.586,
+      "label": "I did, er... I did apply to go to Val d'Isere",
+      "tier": "subtitle"
+    },
+    {
+      "start": 881.586,
+      "end": 883.696,
+      "label": "on an 18 to 30, but...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 885.246,
+      "end": 887.026,
+      "label": "..I'd much rather be here(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.026,
+      "end": 891.476,
+      "label": "With all the crazy kids. I love kids, me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 891.476,
+      "end": 894.576,
+      "label": "Oi! You! Get down from there now, you little sh...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 894.576,
+      "end": 896.216,
+      "label": "Cherub.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 899.166,
+      "end": 902.306,
+      "label": "I thought it was ski mobiles, like the brochure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 902.306,
+      "end": 903.716,
+      "label": "They only work on snow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.716,
+      "end": 906.016,
+      "label": "And where is the snow? Don't ask me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.016,
+      "end": 907.796,
+      "label": "We might as well be in Aberystwyth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.796,
+      "end": 910.936,
+      "label": "It's only half an hour down the road. Are you sure about this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 910.936,
+      "end": 912.386,
+      "label": "It's just like riding a bike.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 912.386,
+      "end": 914.876,
+      "label": "Yeah, I haven't done that since I was in pigtails.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 914.876,
+      "end": 916.516,
+      "label": "Oh, give it a try. You'll love it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 916.516,
+      "end": 919.186,
+      "label": "It doesn't go fast, does it? Yeah. Hang on, wait there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 919.186,
+      "end": 922.796,
+      "label": "She doesn't have to if she doesn't want to. She's fine. Aren't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 922.796,
+      "end": 925.276,
+      "label": "Right so what do we do? Just squeeze this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.276,
+      "end": 927.626,
+      "label": "Jill! She does know how to...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.626,
+      "end": 928.796,
+      "label": "Mother!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 930.296,
+      "end": 932.126,
+      "label": "CRASH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 934.516,
+      "end": 936.485,
+      "label": "Nanny's dead!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.945,
+      "end": 940.705,
+      "label": "Ohh. We're coming, Eileen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 940.705,
+      "end": 943.055,
+      "label": "Agh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 944.505,
+      "end": 945.915,
+      "label": "You're lucky, Eileen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 945.915,
+      "end": 948.815,
+      "label": "Often, in motorbike accidents, people are decapitated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 948.815,
+      "end": 950.555,
+      "label": "Sliced clean off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.625,
+      "end": 954.725,
+      "label": "It's lovely this. The kids just love it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 955.985,
+      "end": 957.955,
+      "label": "Unusual. It could be beef.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 961.005,
+      "end": 962.135,
+      "label": "Or pork?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.345,
+      "end": 966.815,
+      "label": "Hey, Puddingers!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 966.815,
+      "end": 969.915,
+      "label": "Now, just to remind you there's a trip tomorrow night",
+      "tier": "subtitle"
+    },
+    {
+      "start": 969.915,
+      "end": 971.175,
+      "label": "you can still sign up for.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 971.175,
+      "end": 976.195,
+      "label": "It's the...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.195,
+      "end": 979.525,
+      "label": "Unforgettable Arctic Crossing Ceremony.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 979.525,
+      "end": 983.505,
+      "label": "'Spend a night in a traditional Lappish tepee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 983.505,
+      "end": 985.525,
+      "label": "'Gather round the crackling campfire",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.525,
+      "end": 989.745,
+      "label": "'and listen to fascinating tales from your local Sami guide",
+      "tier": "subtitle"
+    },
+    {
+      "start": 989.745,
+      "end": 992.225,
+      "label": "'as he enlightens you to the mysticism",
+      "tier": "subtitle"
+    },
+    {
+      "start": 992.225,
+      "end": 996.215,
+      "label": "'that shrouds this time-honoured custom.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 996.215,
+      "end": 999.355,
+      "label": "Umm, anyone interested, just give us a shout.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1000.945,
+      "end": 1002.865,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1004.325,
+      "end": 1006.755,
+      "label": "She's really sold that to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.755,
+      "end": 1009.715,
+      "label": "Sounds different. What d'you reckon?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.715,
+      "end": 1012.755,
+      "label": "Yeah, yeah, could do, if you fancy it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1012.755,
+      "end": 1015.195,
+      "label": "Well, no cos, tomorrow's Christmas Eve,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1015.195,
+      "end": 1019.225,
+      "label": "so we'll all be doing all our family stuff, our traditions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.225,
+      "end": 1023.215,
+      "label": "Oh, right, yeah. Well, maybe it's not right for the kids.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.215,
+      "end": 1026.215,
+      "label": "And you don't come all the way here to meet local people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1026.215,
+      "end": 1028.135,
+      "label": "We've got local people back home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1028.135,
+      "end": 1030.665,
+      "label": "Hiya. Are you joining us at the Ice Hotel?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1030.665,
+      "end": 1033.945,
+      "label": "Yeah. Mr and Mrs Robertson. Is that right? Great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.945,
+      "end": 1036.155,
+      "label": "Hiya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1036.155,
+      "end": 1039.055,
+      "label": "Oh, are you not joining us at the lovely ice hotel tonight?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1039.055,
+      "end": 1042.665,
+      "label": "Oh, I didn't put us down for that. I thought it might be too cold!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.665,
+      "end": 1048.195,
+      "label": "Is it also made of ice? Yes, the walls, beds, everything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1048.195,
+      "end": 1050.915,
+      "label": "There's even a honeymoon suite there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1050.915,
+      "end": 1052.415,
+      "label": "Aww!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1052.415,
+      "end": 1055.185,
+      "label": "There'll be no rumpy pumpy for them tonight!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1055.185,
+      "end": 1057.765,
+      "label": "It would freeze and snap off!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.765,
+      "end": 1060.155,
+      "label": "Oh, me head's banging. Have you got anything?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1060.155,
+      "end": 1063.055,
+      "label": "Me mum will. She's like a walking chemist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1072.525,
+      "end": 1074.635,
+      "label": "Did I really just see that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.635,
+      "end": 1077.355,
+      "label": "Right everyone, few reminders.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1077.355,
+      "end": 1080.685,
+      "label": "Don't leave anything in your ice rooms or it'll freeze solid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1080.685,
+      "end": 1083.315,
+      "label": "It's minus 40 in there!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1083.315,
+      "end": 1087.245,
+      "label": "You will need to layer up with thermals, gloves and hats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1087.245,
+      "end": 1091.985,
+      "label": "And no contact lenses! They will freeze your eyeballs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.985,
+      "end": 1093.955,
+      "label": "and you will be blind for life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1095.545,
+      "end": 1098.175,
+      "label": "OK. Off we go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1099.765,
+      "end": 1101.175,
+      "label": "Those poor people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.625,
+      "end": 1131.545,
+      "label": "KNOCK ON DOOR",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1136.845,
+      "end": 1140.695,
+      "label": "I've got a little elf here who wants to sleep with his nan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1141.815,
+      "end": 1146.595,
+      "label": "Oh, go on, I'm still not used to sleeping on me own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1146.595,
+      "end": 1148.615,
+      "label": "Night, Mum. Night love.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.615,
+      "end": 1154.285,
+      "label": "Do you think we'll see Father Christmas tomorrow?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.285,
+      "end": 1156.535,
+      "label": "Well, I hope so. Me too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.535,
+      "end": 1160.985,
+      "label": "I'm having a good time, but I don't understand how we keep missing him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1162.115,
+      "end": 1165.165,
+      "label": "Don't you worry about it. Night, night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1165.165,
+      "end": 1166.615,
+      "label": "Night, night, Nanny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1184.285,
+      "end": 1185.925,
+      "label": "Got room for another little elf?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1185.925,
+      "end": 1189.675,
+      "label": "There was a monster with big claws under the bed in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1189.675,
+      "end": 1191.885,
+      "label": "Come on, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1201.495,
+      "end": 1206.645,
+      "label": "Let's all go to sleep now. Night night. Night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1211.385,
+      "end": 1212.785,
+      "label": "Night, night!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.605,
+      "end": 1250.055,
+      "label": "Morning. Morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1250.055,
+      "end": 1251.795,
+      "label": "Are we the only two up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.795,
+      "end": 1254.325,
+      "label": "Yeah, looks that way. Do you want some tea?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1254.325,
+      "end": 1257.325,
+      "label": "Oh, yes, please, thank you very much. Oh, 'ello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1257.325,
+      "end": 1259.855,
+      "label": "HE SNEEZES That's disgusting. What did you expect?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1259.855,
+      "end": 1262.385,
+      "label": "It's a building made out of ice! It was your idea!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.385,
+      "end": 1265.575,
+      "label": "I wanted to go to Hawaii! You wanted to see the Northern Lights!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1265.575,
+      "end": 1269.515,
+      "label": "So much for the happy couple. I'm glad we gave that a wide berth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1269.515,
+      "end": 1271.345,
+      "label": "I'm staying there tomorrow night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.345,
+      "end": 1273.635,
+      "label": "Oh, you're not, are you?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.635,
+      "end": 1276.125,
+      "label": "Do you fancy some pickled fish?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1276.125,
+      "end": 1277.955,
+      "label": "I'd rather have a boiled egg.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.955,
+      "end": 1280.155,
+      "label": "What brings you to Lapland?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1280.155,
+      "end": 1284.325,
+      "label": "Oh, we just fancied a change. Something different really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1284.325,
+      "end": 1285.685,
+      "label": "Liam! Come on...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1285.685,
+      "end": 1287.795,
+      "label": "My son convinced me to come...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1287.795,
+      "end": 1291.165,
+      "label": "..it's only a dining room.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1291.165,
+      "end": 1294.215,
+      "label": "..I lost my wife six years ago now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1294.215,
+      "end": 1297.595,
+      "label": "Oh, I'm sorry to hear that. There's your tea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1297.595,
+      "end": 1299.515,
+      "label": "Oh, thank you very much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1299.515,
+      "end": 1302.655,
+      "label": "Morning, Dad. Oh, hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.655,
+      "end": 1304.715,
+      "label": "Hi, Grandad! Hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.715,
+      "end": 1307.295,
+      "label": "It's Maurice, by the way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1307.295,
+      "end": 1311.425,
+      "label": "Hiya, I'm Eileen. Well, I'll see you later. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1311.425,
+      "end": 1314.705,
+      "label": "Perkele! Is everything all right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1314.705,
+      "end": 1317.185,
+      "label": "What's the story with breakfast?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1317.185,
+      "end": 1320.515,
+      "label": "Herring. There is a lot of herring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.515,
+      "end": 1322.395,
+      "label": "Yes, but I'd like a sausage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1322.395,
+      "end": 1325.905,
+      "label": "I am cooking them now! I should not be doing this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1325.905,
+      "end": 1329.095,
+      "label": "It is Christmas and I'm cooking for people from Milton Keynes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1329.095,
+      "end": 1332.045,
+      "label": "and I don't even know where that is. It's just outside London.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.045,
+      "end": 1336.125,
+      "label": "It's famous for its roundabouts... Also...I don't care!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1342.315,
+      "end": 1344.655,
+      "label": "I've never seen the kids eat so much!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1344.655,
+      "end": 1346.485,
+      "label": "We've got to find out what they use.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.145,
+      "end": 1356.145,
+      "label": "Got any more of those sausages, mate? Not now!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1360.125,
+      "end": 1363.365,
+      "label": "Sausages, sausages, sausages!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.865,
+      "end": 1368.845,
+      "label": "Not want this. Sausages, sausages!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.955,
+      "end": 1373.485,
+      "label": "Hmm. Gorgeous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1379.015,
+      "end": 1383.475,
+      "label": "Me dad would have liked it here. Hm-mm. He loved Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1383.475,
+      "end": 1386.145,
+      "label": "Yeah. Putting up all the deccies and that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.145,
+      "end": 1389.145,
+      "label": "And if it snowed, all me mates in our street",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.145,
+      "end": 1392.385,
+      "label": "used to knock for him instead of me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.385,
+      "end": 1397.585,
+      "label": "Always throwing snowballs and... we'd build the biggest snowman!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1398.805,
+      "end": 1400.865,
+      "label": "He was messing about and that, wasn't he?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.225,
+      "end": 1409.815,
+      "label": "I wish he was here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1409.815,
+      "end": 1413.895,
+      "label": "What are you two doing sitting around yakking? I'm coming now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1414.975,
+      "end": 1416.805,
+      "label": "No time for that, come on! Chop chop!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1416.805,
+      "end": 1418.915,
+      "label": "Anyone would think we were on holiday(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.915,
+      "end": 1420.225,
+      "label": "Follow me Puddings!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1420.225,
+      "end": 1423.505,
+      "label": "We're meeting some furry friends to take us to Santa this morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1423.505,
+      "end": 1426.555,
+      "label": "Do they actually meet him today? Maybe, maybe, maybe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1426.555,
+      "end": 1430.305,
+      "label": "What's this about us having our Christmas dinner today, on Christmas Eve?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1430.305,
+      "end": 1433.075,
+      "label": "That's what they do round here. I'm not from round here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.075,
+      "end": 1437.475,
+      "label": "It's messing with me Christmas and I'm not happy. Oh, really? Why didn't you say? (!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1437.475,
+      "end": 1439.915,
+      "label": "DOGS BARK",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1442.215,
+      "end": 1446.005,
+      "label": "Look, it's all...doggy-ness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1446.005,
+      "end": 1448.355,
+      "label": "I thought she'd stopped doing that ness thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1448.355,
+      "end": 1451.075,
+      "label": "She's resurrected it for the festive season.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1451.075,
+      "end": 1455.715,
+      "label": "Oh, my God what's that smell? Oh, there's dog crap everywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1455.715,
+      "end": 1458.105,
+      "label": "Watch where you're walking, everybody.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1458.105,
+      "end": 1459.135,
+      "label": "This is gross.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1460.215,
+      "end": 1461.105,
+      "label": "Ethan!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1461.105,
+      "end": 1467.105,
+      "label": "Eww, you landed in dog poo! Urgh! Get it off me, get it off me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1467.105,
+      "end": 1469.585,
+      "label": "I've got hand wipes here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1469.585,
+      "end": 1471.935,
+      "label": "You would normally do this in snow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1474.465,
+      "end": 1477.085,
+      "label": "Yeah. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1477.085,
+      "end": 1482.385,
+      "label": "On your sleighs, everyone! Come on, quick!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1482.385,
+      "end": 1485.805,
+      "label": "We want to go in one on our own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.805,
+      "end": 1489.795,
+      "label": "Fine by me. You're doing me head in. I'd rather not have you in me face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1489.795,
+      "end": 1491.811,
+      "label": "It'll be romantic, just the two of us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1491.811,
+      "end": 1493.401,
+      "label": "Don't make my skin crawl.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1494.671,
+      "end": 1496.031,
+      "label": "Come on, Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1496.031,
+      "end": 1499.121,
+      "label": "Nah, I'll give this a miss. I'll stay here and look at the view.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.121,
+      "end": 1506.111,
+      "label": "We all ready? Let's seek out Santa my Christmas Pudding lovelies!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1506.111,
+      "end": 1508.451,
+      "label": "DOGS YAP",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1510.891,
+      "end": 1514.881,
+      "label": "Bye! Bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1518.441,
+      "end": 1521.811,
+      "label": "KIDS SHOUT EXCITEDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.421,
+      "end": 1532.221,
+      "label": "Hey, there! Slow down, slow down, we don't want you falling over!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1534.191,
+      "end": 1537.331,
+      "label": "Oh, all right, Eileen? Hey, Maurice. How were the huskies?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1537.331,
+      "end": 1540.051,
+      "label": "Oh...if I were you, I'd take these hand wipes with you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.051,
+      "end": 1543.521,
+      "label": "Oh, right. Thank you very much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1544.921,
+      "end": 1547.881,
+      "label": "What's his story? Aren't I allowed to talk to other people?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1547.881,
+      "end": 1550.171,
+      "label": "I saw him with you this morning and now...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1550.171,
+      "end": 1552.801,
+      "label": "He's just being friendly. He's a lovely bloke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.881,
+      "end": 1557.861,
+      "label": "Looks weird to me. If he starts hassling you, let me know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1557.861,
+      "end": 1560.581,
+      "label": "If he tries to talk to me again, I'll blow a whistle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1560.581,
+      "end": 1561.661,
+      "label": "sound the alarm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.581,
+      "end": 1566.441,
+      "label": "Does anyone want another quick ride on the huskies?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1566.441,
+      "end": 1568.081,
+      "label": "They said we can go round again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1568.081,
+      "end": 1571.041,
+      "label": "Hell, yeah! It's better than Oblivion at Alton Towers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.041,
+      "end": 1573.291,
+      "label": "And that takes some beating. Kids?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.291,
+      "end": 1575.301,
+      "label": "Will you keep an eye on the kids for us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1575.301,
+      "end": 1578.351,
+      "label": "And our two? They're no bother. You won't know they're there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1578.351,
+      "end": 1580.131,
+      "label": "I don't think me mum's up for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.131,
+      "end": 1583.081,
+      "label": "She doesn't mind. She loves spending time with them!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1583.081,
+      "end": 1586.741,
+      "label": "You know I do. It's just... Won't be long. Come on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1588.661,
+      "end": 1591.191,
+      "label": "Go on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1591.191,
+      "end": 1596.121,
+      "label": "I'm going to sit in that chair. You all play nicely with each other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.121,
+      "end": 1598.371,
+      "label": "Let's all pile on Jack!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1598.371,
+      "end": 1599.771,
+      "label": "I said nicely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1599.771,
+      "end": 1601.881,
+      "label": "Stop it, Ethan!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1603.571,
+      "end": 1606.521,
+      "label": "Pete... Melis... Ethan, get down from there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1606.521,
+      "end": 1610.691,
+      "label": "Me ma let's us do this. Well, your ma's not here, and I said get down!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.691,
+      "end": 1613.981,
+      "label": "I can see Santa going past the hotel. Can you?! Where?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.321,
+      "end": 1618.801,
+      "label": "Will you two behave yourselves!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1623.771,
+      "end": 1628.181,
+      "label": "Oh, my God. Let's see if there's something else on, shall we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.181,
+      "end": 1630.241,
+      "label": "SEXY MOANING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1633.431,
+      "end": 1634.791,
+      "label": "Mum?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1634.791,
+      "end": 1637.041,
+      "label": "SEXY MOANING GETS LOUDER",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1637.041,
+      "end": 1638.961,
+      "label": "Mum?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1641.021,
+      "end": 1642.431,
+      "label": "There.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1642.431,
+      "end": 1645.011,
+      "label": "Oh, Nan! What are you watching that for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.011,
+      "end": 1648.671,
+      "label": "We weren't watching it on purpose. They've had me run ragged.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.671,
+      "end": 1653.591,
+      "label": "Ethan was climbing over everything. It wouldn't be the Golden Child and his sidekick now, would it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1653.591,
+      "end": 1654.671,
+      "label": "It never is, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1654.671,
+      "end": 1657.101,
+      "label": "It's a bit much leaving me with all four of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1657.101,
+      "end": 1660.241,
+      "label": "We'll leave you to have some time on your own, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1660.241,
+      "end": 1662.311,
+      "label": "That's not what I meant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1662.311,
+      "end": 1665.591,
+      "label": "We should have thought. It's not my kids causing the trouble, Pete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1665.591,
+      "end": 1668.031,
+      "label": "It always comes back to my two, doesn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1668.031,
+      "end": 1670.701,
+      "label": "Paula didn't mean it like that. Yes, I did. I didn't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1672.291,
+      "end": 1674.451,
+      "label": "Look, why don't we leave you in peace?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1674.451,
+      "end": 1676.321,
+      "label": "You two, now!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1676.321,
+      "end": 1678.951,
+      "label": "And we'll see you at dinner in a while.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1678.951,
+      "end": 1681.571,
+      "label": "Bye, Nanny. Bye-bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1681.571,
+      "end": 1684.811,
+      "label": "Bye, darling. Bye, sweetie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1695.451,
+      "end": 1698.401,
+      "label": "Haista Vittu!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1702.531,
+      "end": 1704.451,
+      "label": "Oh, dear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1709.561,
+      "end": 1711.441,
+      "label": "I don't know where me mum is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1711.441,
+      "end": 1713.641,
+      "label": "I knocked but there was no answer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1713.641,
+      "end": 1716.871,
+      "label": "Oh, she'll have gone for a stroll. She'll be back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1716.871,
+      "end": 1720.761,
+      "label": "Look! I've got our table decorations.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1720.761,
+      "end": 1724.051,
+      "label": "I'm still in denial about having our Christmas dinner now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1724.051,
+      "end": 1727.231,
+      "label": "Did you know it's traditional to celebrate on Christmas Eve",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1727.231,
+      "end": 1729.251,
+      "label": "in Scandinavian countries because...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1729.251,
+      "end": 1733.281,
+      "label": "Well, it's not my tradition, before you give me a whole potted history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1733.281,
+      "end": 1736.801,
+      "label": "What are we doing tomorrow then? Maybe we're meeting Santa then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1736.801,
+      "end": 1739.471,
+      "label": "I wouldn't bet on it. I'd forget about seeing him, kid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1740.551,
+      "end": 1743.411,
+      "label": "But tomorrow's our last full day. Come on, you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1760.521,
+      "end": 1763.331,
+      "label": "Turn those carrots down or they'll be cooked to buggery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1764.781,
+      "end": 1768.391,
+      "label": "Mother! What the hell are you doing? Just helping out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1768.391,
+      "end": 1770.741,
+      "label": "To cook Christmas dinner?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1770.741,
+      "end": 1771.961,
+      "label": "It looks like it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1771.961,
+      "end": 1775.431,
+      "label": "The one thing you said you were looking forward to, was not cooking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1775.431,
+      "end": 1778.801,
+      "label": "a big meal for nine and now you're cooking it for a whole bloody hotel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1778.801,
+      "end": 1780.821,
+      "label": "Come on, you! Come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1780.821,
+      "end": 1783.681,
+      "label": "No, no, no! You can't leave me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1783.681,
+      "end": 1787.611,
+      "label": "It's all right. Yeah. Poor Teppo, he's been having a nightmare.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1787.611,
+      "end": 1789.541,
+      "label": "I don't care how Teppo's feeling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1789.541,
+      "end": 1794.271,
+      "label": "You were the one who said you needed a break. Now's not the time, Paula.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1794.271,
+      "end": 1797.081,
+      "label": "Oh! Teppo, your roasts are looking really good now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1798.301,
+      "end": 1800.361,
+      "label": "Why are you doing this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1800.361,
+      "end": 1803.131,
+      "label": "I don't know. I went for a walk and there he was.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1803.131,
+      "end": 1807.821,
+      "label": "She saved my life. Look at these beautiful roast potatoes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1807.821,
+      "end": 1811.191,
+      "label": "They do look nice. Me mum does the best roasties.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1811.191,
+      "end": 1813.581,
+      "label": "Right, Mum, I am not going to let you do this!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1813.581,
+      "end": 1818.831,
+      "label": "You can't take her away from me. Please, I beg you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1818.831,
+      "end": 1820.291,
+      "label": "Five minutes more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1820.291,
+      "end": 1821.741,
+      "label": "You're in the way, Paula.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1821.741,
+      "end": 1824.551,
+      "label": "Mother... Eileen, how do you feel about the broccoli?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1824.551,
+      "end": 1827.271,
+      "label": "I think you should leave it a little bit longer, love.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1833.091,
+      "end": 1835.101,
+      "label": "Guess who's cooking Christmas dinner?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1835.101,
+      "end": 1837.261,
+      "label": "Delia Smith? Me mother.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1837.261,
+      "end": 1838.661,
+      "label": "You what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1838.661,
+      "end": 1841.851,
+      "label": "At least it'll be proper. Save us eating some weird foreign muck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1841.851,
+      "end": 1844.431,
+      "label": "Will you have a word with her? She won't listen to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1844.431,
+      "end": 1847.661,
+      "label": "If that's what she wants to do, you can't stop her, can you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1847.661,
+      "end": 1850.661,
+      "label": "You can't let my mum cook dinner for the whole hotel!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1850.661,
+      "end": 1853.291,
+      "label": "She's most at home when she's in the kitchen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1855.021,
+      "end": 1856.851,
+      "label": "You're just going to drink, are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1859.291,
+      "end": 1861.731,
+      "label": "She's a grown woman, she can do what she wants.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1861.731,
+      "end": 1866.791,
+      "label": "I give up. Not there! That's where Grandad Ted would sit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1866.791,
+      "end": 1870.781,
+      "label": "This is for table seven. Peter won't eat broccoli.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1870.781,
+      "end": 1876.081,
+      "label": "Ethan and Melissa eat meat, carrots, gravy, nothing else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1876.081,
+      "end": 1878.331,
+      "label": "What am I doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1878.331,
+      "end": 1882.131,
+      "label": "Is this seat taken? Don't mind if I join you...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1882.131,
+      "end": 1885.221,
+      "label": "The tight gits weren't going to give us a Christmas dinner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1885.221,
+      "end": 1887.991,
+      "label": "Said I had to phone for a scabby pizza.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1887.991,
+      "end": 1891.171,
+      "label": "I wouldn't get treated like this in Val d'Isere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1891.171,
+      "end": 1896.001,
+      "label": "There'd be champagne, fancy finger food on tiny bits of bread.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1896.001,
+      "end": 1899.851,
+      "label": "Dead fit blokes with snowboards who can't get enough of me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1907.161,
+      "end": 1909.791,
+      "label": "Don't wait for me. You are joining us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1909.791,
+      "end": 1913.581,
+      "label": "Sure you don't want help with the pots and pans? Hush, Paula.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1913.581,
+      "end": 1916.301,
+      "label": "You haven't brought these with you, as well, have you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1916.301,
+      "end": 1917.381,
+      "label": "Can we start now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1918.461,
+      "end": 1920.941,
+      "label": "Um...we should say grace. Peter?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1920.941,
+      "end": 1924.271,
+      "label": "Oh! I didn't realise you were all God Squad. We're not really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1924.271,
+      "end": 1926.711,
+      "label": "It's just me dad used to say it at Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1926.711,
+      "end": 1930.041,
+      "label": "It's just a little tradition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1930.041,
+      "end": 1931.401,
+      "label": "You don't have to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1931.401,
+      "end": 1933.791,
+      "label": "I think I'd like to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1941.761,
+      "end": 1943.771,
+      "label": "What is it? 'For what we...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1943.771,
+      "end": 1946.351,
+      "label": "'For what we are about to receive,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1946.351,
+      "end": 1949.351,
+      "label": "'may the Lord make us truly thankful.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1949.351,
+      "end": 1951.791,
+      "label": "Amen. Amen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1951.791,
+      "end": 1953.851,
+      "label": "Yeah. You can start now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1953.851,
+      "end": 1956.241,
+      "label": "Finally!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1956.241,
+      "end": 1960.181,
+      "label": "You're not going to wait until we've had our Christmas dinner? I can't miss them!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1960.181,
+      "end": 1961.821,
+      "label": "Can you imagine if I go back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1961.821,
+      "end": 1965.241,
+      "label": "and Gary Manilow's seen the Northern Lights and not me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1965.241,
+      "end": 1966.461,
+      "label": "Barry Manilow?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1966.461,
+      "end": 1969.701,
+      "label": "It's really special that, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.701,
+      "end": 1972.271,
+      "label": "Oh, yeah, you go and look at the solar system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1974.711,
+      "end": 1977.291,
+      "label": "We don't need him to have a brilliant time, do we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1978.561,
+      "end": 1980.101,
+      "label": "This is great...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1980.101,
+      "end": 1981.791,
+      "label": "It's brilliant... just us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1983.061,
+      "end": 1986.341,
+      "label": "It's really special and festive and brilliant!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1992.241,
+      "end": 1997.261,
+      "label": "Hm-mm. This roast turkey tastes nice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1997.261,
+      "end": 1999.561,
+      "label": "I wish it was roast turkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1999.561,
+      "end": 2002.791,
+      "label": "I was looking forward to not eating rotten reindeer for once.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2009.121,
+      "end": 2011.091,
+      "label": "It's reindeer?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2011.091,
+      "end": 2012.591,
+      "label": "Oh, here we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2012.591,
+      "end": 2014.751,
+      "label": "Didn't you know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2014.751,
+      "end": 2017.281,
+      "label": "Is this Rudolph? Or Donner or Blitzen. Mandy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2017.281,
+      "end": 2020.001,
+      "label": "Or Dancer or Prancer. I'm not eating reindeer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2020.001,
+      "end": 2022.951,
+      "label": "Me too. I'm not eating dead reindeer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2022.951,
+      "end": 2025.571,
+      "label": "You've been eating reindeer the whole time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2025.571,
+      "end": 2029.891,
+      "label": "You had it yesterday for dinner, today for breakfast...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2031.811,
+      "end": 2033.781,
+      "label": "I've been eating Rudolph!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2035.041,
+      "end": 2038.511,
+      "label": "Well, you do get sick of it but...it's reindeer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2038.511,
+      "end": 2042.641,
+      "label": "Look, you two. You liked it when you didn't know what it was.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2042.641,
+      "end": 2046.011,
+      "label": "Eat your veggies. It's all touched the veggies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2047.511,
+      "end": 2051.081,
+      "label": "Is there anything else? They need to eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2051.081,
+      "end": 2053.941,
+      "label": "There's tins of beans. I could do them beans on toast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2053.941,
+      "end": 2056.281,
+      "label": "Would you? Are they reindeer beans?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2056.281,
+      "end": 2060.081,
+      "label": "No. Mum, don't you go anywhere. Are you serious?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2060.081,
+      "end": 2061.621,
+      "label": "She's only just sat down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2061.621,
+      "end": 2065.471,
+      "label": "Keep your hair on. She said she wasn't hungry and she offered.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2065.471,
+      "end": 2068.611,
+      "label": "I'd make it myself but I don't know where anything is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2070.161,
+      "end": 2074.001,
+      "label": "This reindeer is soo tasty!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2074.001,
+      "end": 2075.551,
+      "label": "Ethan!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2075.551,
+      "end": 2079.201,
+      "label": "Hmm! Will you ask your kids to stop winding mine up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2079.201,
+      "end": 2081.221,
+      "label": "They're only having a laugh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2081.221,
+      "end": 2083.331,
+      "label": "Some people would call it bullying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2083.331,
+      "end": 2084.971,
+      "label": "Someone with no sense of humour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2086.941,
+      "end": 2089.281,
+      "label": "I have got a sense of humour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2089.281,
+      "end": 2093.221,
+      "label": "I laugh at lots of things. I laugh many times a day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2104.001,
+      "end": 2106.301,
+      "label": "Am I leaving these beans or what? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2106.301,
+      "end": 2108.831,
+      "label": "Just forget the bloody beans! Oi, Patrick Moore.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2108.831,
+      "end": 2112.491,
+      "label": "Do you want to come and give us a hand? It's like Pearl Harbour over here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2112.491,
+      "end": 2114.931,
+      "label": "I need some fresh air.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2114.931,
+      "end": 2118.111,
+      "label": "Do you want me to go with you? No, finish your dinner. I'll be fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2126.361,
+      "end": 2128.991,
+      "label": "It wouldn't be Christmas without a bit of a barney.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2131.431,
+      "end": 2133.401,
+      "label": "Mum?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2133.401,
+      "end": 2136.021,
+      "label": "Give us a hand with this, will you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2136.021,
+      "end": 2138.551,
+      "label": "What are you doing? Where are you going?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2138.551,
+      "end": 2140.711,
+      "label": "I'm going on the Arctic Circle thingy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2140.711,
+      "end": 2142.111,
+      "label": "Who with?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2142.111,
+      "end": 2145.071,
+      "label": "No-one. On my own. What for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2145.071,
+      "end": 2147.931,
+      "label": "I fancy it. You can't just go off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2147.931,
+      "end": 2149.621,
+      "label": "Why not?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2150.651,
+      "end": 2152.761,
+      "label": "You'll be fine. I'll see you tomorrow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2152.761,
+      "end": 2154.871,
+      "label": "But it's Christmas Eve.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2154.871,
+      "end": 2156.461,
+      "label": "Ta ra.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2177.701,
+      "end": 2180.881,
+      "label": "We are now crossing into the Arctic Circle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2184.821,
+      "end": 2186.651,
+      "label": "So we're now in the Arctic Circle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2186.651,
+      "end": 2188.761,
+      "label": "Yes, apparently.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2188.761,
+      "end": 2191.621,
+      "label": "Do you know it does feel a bit chillier?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2195.791,
+      "end": 2198.601,
+      "label": "I can't believe we're going on another bloody trip now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2198.601,
+      "end": 2201.651,
+      "label": "After our Christmas dinner. This makes no sense to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2201.651,
+      "end": 2203.851,
+      "label": "It is a bit unusual but that's the itinerary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2203.851,
+      "end": 2207.131,
+      "label": "Everything's arse about tit. I should be on the sofa now farting,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2207.131,
+      "end": 2209.571,
+      "label": "watching someone getting raped in EastEnders.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2209.571,
+      "end": 2212.341,
+      "label": "That's Christmas. Not this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2212.341,
+      "end": 2214.641,
+      "label": "What are you two up to?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2214.641,
+      "end": 2217.071,
+      "label": "Why do we always get the blame for everything?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2217.071,
+      "end": 2220.121,
+      "label": "Because youse are the ones who are always arsing about.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2220.121,
+      "end": 2223.211,
+      "label": "Labelling's really destructive, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2223.211,
+      "end": 2227.861,
+      "label": "That everyone? Let's go find Santa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2227.861,
+      "end": 2230.341,
+      "label": "I don't trust a word she says now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2230.341,
+      "end": 2232.641,
+      "label": "Come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2242.621,
+      "end": 2246.841,
+      "label": "# Where the only water flowing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2246.841,
+      "end": 2250.871,
+      "label": "# Is the bitter sting of tears.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2250.871,
+      "end": 2255.001,
+      "label": "# And the Christmas bells that ring there",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2255.001,
+      "end": 2259.171,
+      "label": "# Are the clanging chimes of doom",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2259.171,
+      "end": 2266.301,
+      "label": "# Well, tonight, thank God it's them instead of you... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2271.641,
+      "end": 2276.891,
+      "label": "This is festive. Singing about children dying in Africa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2276.891,
+      "end": 2280.781,
+      "label": "# The only gift they'll get this year is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2280.781,
+      "end": 2283.311,
+      "label": "# Life... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2283.311,
+      "end": 2287.811,
+      "label": "Can I have some sweets, Mum? Give us some to shut us up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2287.811,
+      "end": 2290.481,
+      "label": "Here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2290.481,
+      "end": 2292.831,
+      "label": "Do their Royal Highnesses want any?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2292.831,
+      "end": 2296.061,
+      "label": "Nah. Don't want them getting all hyper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2297.421,
+      "end": 2299.721,
+      "label": "You don't want them to have too much fun, do you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2300.841,
+      "end": 2303.891,
+      "label": "I couldn't get a couple of bags off you, could I?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2306.241,
+      "end": 2309.191,
+      "label": "Look! She's dealing now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2309.191,
+      "end": 2311.631,
+      "label": "Don't be ridiculous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2311.631,
+      "end": 2313.411,
+      "label": "What sort of a holiday is this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2313.411,
+      "end": 2318.281,
+      "label": "We're going to turn the lights off and I want you all to close your eyes. Festive Frank...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2320.581,
+      "end": 2322.691,
+      "label": "What are they going to do us now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2322.691,
+      "end": 2326.301,
+      "label": "Ten, nine...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2326.301,
+      "end": 2328.321,
+      "label": "Eight...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2328.321,
+      "end": 2330.571,
+      "label": "Are we really going to see him now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2330.571,
+      "end": 2331.741,
+      "label": "Seven...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2331.741,
+      "end": 2333.241,
+      "label": "The tensions' killing us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2333.241,
+      "end": 2335.441,
+      "label": "Six...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2335.441,
+      "end": 2337.411,
+      "label": "Five...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2338.911,
+      "end": 2342.291,
+      "label": "Four... We're nearly there. Three...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2342.291,
+      "end": 2344.541,
+      "label": "Are we nearly there? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2344.541,
+      "end": 2345.891,
+      "label": "Three...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2345.891,
+      "end": 2348.191,
+      "label": "Give me strength.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2348.191,
+      "end": 2350.021,
+      "label": "Two and a half...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2363.011,
+      "end": 2364.831,
+      "label": "It's all magicness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2366.471,
+      "end": 2369.151,
+      "label": "One and three quarters...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2369.151,
+      "end": 2371.261,
+      "label": "They should have had her in Guantanamo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2371.261,
+      "end": 2373.841,
+      "label": "We'd have found Bin Laden years ago. Mandy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2373.841,
+      "end": 2376.511,
+      "label": "One... Now open your eyes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2378.761,
+      "end": 2382.511,
+      "label": "ALL: Wow! Whoa!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2384.111,
+      "end": 2388.471,
+      "label": "Welcome to Santa's Christmas Village.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2388.471,
+      "end": 2390.061,
+      "label": "Look at that down there!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2390.061,
+      "end": 2391.611,
+      "label": "Elves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2391.611,
+      "end": 2393.811,
+      "label": "Jingle!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2401.031,
+      "end": 2403.981,
+      "label": "Is this really where Santa lives?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2403.981,
+      "end": 2406.981,
+      "label": "You betcha! Yes!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2408.391,
+      "end": 2411.111,
+      "label": "Look at all the busy elves...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2411.111,
+      "end": 2416.361,
+      "label": "This is so cool. ..making the last minute presents.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2416.361,
+      "end": 2419.131,
+      "label": "BELLS JINGLE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2419.131,
+      "end": 2423.111,
+      "label": "Would any of the boys and girls like to help the elves make their own toys?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2423.111,
+      "end": 2425.311,
+      "label": "Me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2425.311,
+      "end": 2427.891,
+      "label": "What did you ask Santa for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2427.891,
+      "end": 2429.441,
+      "label": "A Lego City Space Centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2431.171,
+      "end": 2433.801,
+      "label": "I think this is it here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2435.111,
+      "end": 2440.031,
+      "label": "Really? This is mine?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2440.031,
+      "end": 2444.211,
+      "label": "I think so. Why don't you help the elves make it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2444.211,
+      "end": 2446.221,
+      "label": "And you guys, come on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2451.241,
+      "end": 2453.581,
+      "label": "Do you want to help the elves?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2453.581,
+      "end": 2456.021,
+      "label": "Do you think we're babies?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2457.941,
+      "end": 2461.031,
+      "label": "She threw her lamp to him and said,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2461.031,
+      "end": 2463.471,
+      "label": "\"I shall always be with you in the light.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2463.471,
+      "end": 2469.661,
+      "label": "She's a gonner. He cried 100 tears but he knew, with the lamp,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2469.661,
+      "end": 2472.241,
+      "label": "he still had his sweetheart with him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2474.021,
+      "end": 2478.291,
+      "label": "Suddenly, there was a big, big storm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2478.291,
+      "end": 2482.271,
+      "label": "The wind puffed out the lamp.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2485.831,
+      "end": 2488.601,
+      "label": "He screamed at the night sky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2488.601,
+      "end": 2492.301,
+      "label": "But then, he saw a bright star.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2492.301,
+      "end": 2495.681,
+      "label": "And another, and another.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2495.681,
+      "end": 2500.831,
+      "label": "And he knew it was Ilona looking down on him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2500.831,
+      "end": 2505.761,
+      "label": "Always. Wherever there was light, she was there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2505.761,
+      "end": 2510.121,
+      "label": "Her spirit would never leave him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2510.121,
+      "end": 2513.541,
+      "label": "QUIET APPLAUSE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2515.371,
+      "end": 2517.521,
+      "label": "Here's Santa's Post Office.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2517.521,
+      "end": 2521.511,
+      "label": "This is where the letters you send come to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2521.511,
+      "end": 2524.041,
+      "label": "Now, I'm sure you've all already sent your letters",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2524.041,
+      "end": 2527.371,
+      "label": "but, if there's anything you want to add,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2527.371,
+      "end": 2529.241,
+      "label": "now's your chance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2529.241,
+      "end": 2530.741,
+      "label": "Yes! Let's go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2539.131,
+      "end": 2543.121,
+      "label": "Hey! I'm doing this for us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2543.121,
+      "end": 2546.351,
+      "label": "I don't want our family to miss this experience.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2549.591,
+      "end": 2550.811,
+      "label": "Cloud breaker?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2550.811,
+      "end": 2553.951,
+      "label": "Cloud breaker. It sounds so magical. Thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2553.951,
+      "end": 2555.311,
+      "label": "Thank you very much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2555.311,
+      "end": 2557.041,
+      "label": "Cheers!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2557.041,
+      "end": 2558.541,
+      "label": "Cheers!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2559.761,
+      "end": 2561.731,
+      "label": "It isn't very strong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2566.701,
+      "end": 2568.291,
+      "label": "What is it, Cillit Bang?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2568.291,
+      "end": 2570.681,
+      "label": "That would clear out your tubes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2570.681,
+      "end": 2574.291,
+      "label": "I feel dead relaxed. I was getting so tense.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.291,
+      "end": 2576.401,
+      "label": "I just upped and left them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2576.401,
+      "end": 2578.611,
+      "label": "I've never done anything like that before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2578.611,
+      "end": 2581.561,
+      "label": "And I bet you're glad you did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2581.561,
+      "end": 2584.611,
+      "label": "Is it awful to say yes? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2584.611,
+      "end": 2586.431,
+      "label": "I love it here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2611.511,
+      "end": 2613.671,
+      "label": "This is where the elves all sleep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2613.671,
+      "end": 2616.761,
+      "label": "It's empty because they're all hard at work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2616.761,
+      "end": 2620.051,
+      "label": "There's someone in there. Shhhh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2623.611,
+      "end": 2627.171,
+      "label": "Oh yes, there does seem to be someone in this bed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2627.171,
+      "end": 2629.331,
+      "label": "Who do you think it is?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2629.331,
+      "end": 2630.881,
+      "label": "Goldilocks?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2630.881,
+      "end": 2633.081,
+      "label": "Mand, just cos you're not enjoying it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2633.081,
+      "end": 2635.091,
+      "label": "Let's just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2636.171,
+      "end": 2638.661,
+      "label": "Oh, look, she's woken up anyway.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2638.661,
+      "end": 2642.831,
+      "label": "She wouldn't if you'd shut up. Hello, little elf. What are you doing in bed?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2642.831,
+      "end": 2645.131,
+      "label": "I've been working very hard day and night",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2645.131,
+      "end": 2648.131,
+      "label": "making toys for all the good children in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2648.131,
+      "end": 2651.311,
+      "label": "I came here for a rest and I fell straight asleep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2651.311,
+      "end": 2654.691,
+      "label": "That's not very good. Someone'll be getting their P45.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2654.691,
+      "end": 2656.661,
+      "label": "Will you just pack it in for once?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2656.661,
+      "end": 2661.211,
+      "label": "You what? I've had enough of your snidey comments the whole time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2661.211,
+      "end": 2664.301,
+      "label": "You're ruining this for everyone else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2664.301,
+      "end": 2668.101,
+      "label": "All you've done is snipe at Pete and moan and slag everything off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2668.101,
+      "end": 2671.471,
+      "label": "If you didn't want to come, you should have stayed at home on your own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2684.041,
+      "end": 2686.471,
+      "label": "Sorry about that, little elf person.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2687.741,
+      "end": 2689.431,
+      "label": "Can she carry on?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2689.431,
+      "end": 2694.491,
+      "label": "Um, I've been working very hard",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2694.491,
+      "end": 2699.651,
+      "label": "day and night making toys for all the good children in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2699.651,
+      "end": 2702.181,
+      "label": "I came here for a rest and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2715.211,
+      "end": 2720.041,
+      "label": "Will I EVER meet Santa?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2720.041,
+      "end": 2722.621,
+      "label": "Will I ever see the Northern Lights?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2735.091,
+      "end": 2738.791,
+      "label": "Ah! Are you looking forward to Santa Claus coming tonight?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2738.791,
+      "end": 2741.321,
+      "label": "Will he come into my room in the middle of the night?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2741.321,
+      "end": 2745.211,
+      "label": "If you're lucky. But you'll definitely see him tomorrow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2745.211,
+      "end": 2747.881,
+      "label": "We're all off to his grotto in the morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2747.881,
+      "end": 2750.131,
+      "label": "Definitely, definitely?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2750.131,
+      "end": 2751.451,
+      "label": "Deffo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2751.451,
+      "end": 2754.961,
+      "label": "Is an old man going to come into my room in the middle of the night?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2754.961,
+      "end": 2758.381,
+      "label": "Is he going to try and hug me? Get into bed with me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2759.511,
+      "end": 2761.621,
+      "label": "Ah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2761.621,
+      "end": 2765.741,
+      "label": "You're not. It's Christmas Eve for Christ's sake.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2768.321,
+      "end": 2770.811,
+      "label": "I can hardly see, I am so tired.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2770.811,
+      "end": 2775.071,
+      "label": "But we always wrap the presents on Christmas Eve. It's the ritual.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2775.071,
+      "end": 2779.341,
+      "label": "Glass of Bailey's, carols from Kings, I do the paper you do the Sellotape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2779.341,
+      "end": 2782.621,
+      "label": "As soon as I've seen them, I'll be there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2782.621,
+      "end": 2786.931,
+      "label": "I can't go back having not seen them. What will I say to Gary Manilow?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2786.931,
+      "end": 2791.111,
+      "label": "I'm not leaving Lapland till I've seen these buggers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2794.621,
+      "end": 2800.201,
+      "label": "You look so content.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2800.201,
+      "end": 2804.181,
+      "label": "Yeah, I am, I think, for a moment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2804.181,
+      "end": 2806.721,
+      "label": "When I first got here, I thought, \"What am I doing?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2806.721,
+      "end": 2809.391,
+      "label": "This isn't your everyday holiday. No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2815.151,
+      "end": 2817.971,
+      "label": "Actually it's more than that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2821.011,
+      "end": 2823.831,
+      "label": "I lost my husband, Ted, this year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2823.831,
+      "end": 2825.331,
+      "label": "I'm sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2827.621,
+      "end": 2831.471,
+      "label": "I still find it really difficult to say those words.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2831.471,
+      "end": 2833.951,
+      "label": "I know, I do understand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2833.951,
+      "end": 2835.641,
+      "label": "I realised, when I got here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2835.641,
+      "end": 2840.191,
+      "label": "that I hadn't been on holiday for 40 years without Ted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2840.191,
+      "end": 2842.481,
+      "label": "I've missed him more here than I do at home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2844.411,
+      "end": 2846.981,
+      "label": "I miss him so much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2846.981,
+      "end": 2852.331,
+      "label": "I don't really know what to do with myself. I don't know who I am.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2857.911,
+      "end": 2861.941,
+      "label": "Do you know? I haven't talked about this to anyone before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2863.161,
+      "end": 2867.471,
+      "label": "I haven't been able to, haven't wanted to. So, thanks, Maurice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2867.471,
+      "end": 2872.161,
+      "label": "No, thank you. This has been the highlight of my whole trip.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2872.161,
+      "end": 2875.021,
+      "label": "Yeah, I wish I'd brought a camera.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2875.021,
+      "end": 2878.721,
+      "label": "I'm glad I got to share it with you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2878.721,
+      "end": 2881.111,
+      "label": "Oh, give over. I mean it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2882.281,
+      "end": 2884.771,
+      "label": "I've had a lovely time with you too, Maurice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2884.771,
+      "end": 2889.321,
+      "label": "It's funny, isn't it? Odd. We've both lost our other halves",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2889.321,
+      "end": 2893.301,
+      "label": "and yet we get to be here together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2893.301,
+      "end": 2897.751,
+      "label": "It's not what you'd expect when you come to see Father Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2897.751,
+      "end": 2901.081,
+      "label": "Together in this old mystical place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2901.081,
+      "end": 2903.141,
+      "label": "You're getting carried away now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2903.141,
+      "end": 2905.821,
+      "label": "Maybe it's fate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2905.821,
+      "end": 2910.271,
+      "label": "I think you've had too much of that blueberry whatsit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2910.271,
+      "end": 2914.351,
+      "label": "What? What? Have I got something on my face?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2914.351,
+      "end": 2916.221,
+      "label": "Don't say another word.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2916.221,
+      "end": 2917.911,
+      "label": "What are you doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2917.911,
+      "end": 2921.611,
+      "label": "Look, I know how you feel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2921.611,
+      "end": 2924.901,
+      "label": "You're frightened to move on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2924.901,
+      "end": 2927.148,
+      "label": "Come on. Don't be shy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2927.148,
+      "end": 2929.678,
+      "label": "No, Maurice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2932.028,
+      "end": 2933.718,
+      "label": "I thought that's what you wanted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2933.718,
+      "end": 2935.218,
+      "label": "Whatever gave you that idea?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2935.218,
+      "end": 2936.948,
+      "label": "Why have you come here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2936.948,
+      "end": 2939.338,
+      "label": "Told me everything?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2939.338,
+      "end": 2942.388,
+      "label": "I was just having a good time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2942.388,
+      "end": 2945.248,
+      "label": "I don't want that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2945.248,
+      "end": 2947.728,
+      "label": "It's the furthest thing from my mind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2963.578,
+      "end": 2966.998,
+      "label": "I should be in Val d'Isere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2966.998,
+      "end": 2969.158,
+      "label": "Me too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2969.158,
+      "end": 2974.078,
+      "label": "They have all the sexy, glamorous, beautiful people.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2974.078,
+      "end": 2977.828,
+      "label": "All partying and getting off our tits.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2977.828,
+      "end": 2981.438,
+      "label": "There'd be a fella for me there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2981.438,
+      "end": 2984.808,
+      "label": "There's a ski instructor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2984.808,
+      "end": 2989.828,
+      "label": "With tanned arms and strong thighs and an arse you'd want to bite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2989.828,
+      "end": 2993.438,
+      "label": "And he's called Rolf.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2993.438,
+      "end": 2996.058,
+      "label": "Or Sven.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2996.058,
+      "end": 2998.358,
+      "label": "Or Kevin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2998.358,
+      "end": 3002.208,
+      "label": "I'm not fussed about Kevin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3002.208,
+      "end": 3004.078,
+      "label": "And he'd take hold of me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3004.078,
+      "end": 3006.608,
+      "label": "We'd grapple at first. But then...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3010.078,
+      "end": 3016.498,
+      "label": "But I'm stuck here with a load of smelly, pushy kids. I hate kids.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3018.238,
+      "end": 3020.018,
+      "label": "Oh, I'm sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3020.018,
+      "end": 3022.548,
+      "label": "Don't worry about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3022.548,
+      "end": 3025.688,
+      "label": "I hate kids sometimes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3025.688,
+      "end": 3029.068,
+      "label": "Especially my own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3034.498,
+      "end": 3037.878,
+      "label": "MUSIC ON RADIO: \"O Come, Oh Come, Emmanuel\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3064.088,
+      "end": 3065.588,
+      "label": "Have you seen your dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3065.588,
+      "end": 3067.928,
+      "label": "Um...he was getting pissed in the bar earlier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3067.928,
+      "end": 3071.448,
+      "label": "Said he was going to throw drink at the problem. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3071.448,
+      "end": 3073.088,
+      "label": "She's going in there!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3088.128,
+      "end": 3090.338,
+      "label": "You two! Quick, run!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3091.648,
+      "end": 3094.738,
+      "label": "Have you ever seen them, the Northern Lights?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3094.738,
+      "end": 3096.478,
+      "label": "You mean revontulet?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3096.478,
+      "end": 3100.088,
+      "label": "Oh, is that what you call it? Revontulet, fox fires.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3100.088,
+      "end": 3101.818,
+      "label": "The foxes here are made of fire",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3101.818,
+      "end": 3104.678,
+      "label": "and they whisk up sparks into the sky with their tails.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3104.678,
+      "end": 3107.448,
+      "label": "Right. You shouldn't look out for them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3107.448,
+      "end": 3109.738,
+      "label": "If you do, they'll never appear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3109.738,
+      "end": 3111.428,
+      "label": "They will come in their own time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3111.428,
+      "end": 3114.008,
+      "label": "I wish someone would tell my son-in-law that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3119.588,
+      "end": 3122.538,
+      "label": "I'll stay here till I see them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3122.538,
+      "end": 3126.008,
+      "label": "Bloody Gary Manilow. He always thinks he's better than me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3126.008,
+      "end": 3129.858,
+      "label": "Just cos he got an iPhone 3GS before us. Well, not this time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3129.858,
+      "end": 3133.088,
+      "label": "Even back at school he was the first person to have a Rubik's Cube.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3133.088,
+      "end": 3135.428,
+      "label": "He used to charge us 5p to have a go on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3135.428,
+      "end": 3136.838,
+      "label": "Well, I'm going to show him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3136.838,
+      "end": 3140.398,
+      "label": "I've got the latest digital camera with GPS, 16 megapixels",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3140.398,
+      "end": 3141.948,
+      "label": "and image stabiliser.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3141.948,
+      "end": 3147.148,
+      "label": "I am going to see more and betterer lights than he ever, ever saw.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.148,
+      "end": 3149.638,
+      "label": "Yeah, I shall show him. I'll have the last laugh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3149.638,
+      "end": 3152.168,
+      "label": "(LAUGHING) Yeah! I will, won't I?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3152.168,
+      "end": 3154.418,
+      "label": "I will, won't I? Won't I?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3154.418,
+      "end": 3156.288,
+      "label": "Well, tell me I will...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3156.288,
+      "end": 3159.898,
+      "label": "You know what? I don't know and I really don't care!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3159.898,
+      "end": 3162.108,
+      "label": "Have you seen my useless husband?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3162.108,
+      "end": 3164.828,
+      "label": "I think I saw him going there. Where?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3164.828,
+      "end": 3167.588,
+      "label": "The health club. Well, that clearly wasn't him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3177.478,
+      "end": 3181.978,
+      "label": "MUMBLED VOICES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3181.978,
+      "end": 3184.378,
+      "label": "Do you want it a bit harder?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3184.378,
+      "end": 3186.108,
+      "label": "Ahh. That's great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3187.228,
+      "end": 3189.018,
+      "label": "Oh, Jill!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3190.468,
+      "end": 3191.918,
+      "label": "Mand!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3191.918,
+      "end": 3192.948,
+      "label": "Jingle Jill!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3192.948,
+      "end": 3196.138,
+      "label": "Hiya! Mand, I can explain. Jill was just helping...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3196.138,
+      "end": 3198.668,
+      "label": "Argh! That's just for starters.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3198.668,
+      "end": 3202.418,
+      "label": "Don't worry, once I've had him, I'll sort you out! Mand, calm down!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3202.418,
+      "end": 3204.808,
+      "label": "Argh! Were you having a jingle jump?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3204.808,
+      "end": 3206.778,
+      "label": "No! It's not what it looks like!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3206.778,
+      "end": 3208.608,
+      "label": "A jingle jerk? No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3208.608,
+      "end": 3210.908,
+      "label": "Argh! Mand! God, not my face!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3210.908,
+      "end": 3211.988,
+      "label": "Jill, wait!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3211.988,
+      "end": 3213.808,
+      "label": "Jill!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3216.858,
+      "end": 3219.718,
+      "label": "Hurry up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3219.718,
+      "end": 3221.778,
+      "label": "Wait for me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3228.678,
+      "end": 3232.568,
+      "label": "TRADITIONAL SCANDANAVIAN SONG",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3340.668,
+      "end": 3343.338,
+      "label": "Happy Christmas, Mr Reindeer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3355.288,
+      "end": 3358.338,
+      "label": "Wake up, wake up, wake up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3358.338,
+      "end": 3359.558,
+      "label": "Santa's been.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3359.558,
+      "end": 3363.308,
+      "label": "Has he? Oh, well, that's good(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3363.308,
+      "end": 3364.808,
+      "label": "Yeah, that's great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3364.808,
+      "end": 3367.388,
+      "label": "He brought me the Lego City Space Centre I asked for!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3367.388,
+      "end": 3369.118,
+      "label": "And I got me Moshi Monster!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3369.118,
+      "end": 3371.418,
+      "label": "Oh, well...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3371.418,
+      "end": 3372.868,
+      "label": "I'm made up for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3372.868,
+      "end": 3374.038,
+      "label": "So am I.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3375.308,
+      "end": 3377.048,
+      "label": "Come and see what else we've got!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3381.308,
+      "end": 3382.618,
+      "label": "Ohhh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3391.438,
+      "end": 3393.358,
+      "label": "Go and get your dad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3406.198,
+      "end": 3407.658,
+      "label": "Morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3415.438,
+      "end": 3417.308,
+      "label": "Listen, love, Jingle Jill was just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3417.308,
+      "end": 3421.198,
+      "label": "If I hear that whore's name again...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3427.958,
+      "end": 3432.218,
+      "label": "Didn't you do well? Got just what you wanted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3432.218,
+      "end": 3434.798,
+      "label": "Yeah(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3434.798,
+      "end": 3436.018,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3438.498,
+      "end": 3442.257,
+      "label": "Don't you want to play with the toys that Santa spent ages wrapping",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3442.257,
+      "end": 3444.417,
+      "label": "and carrying over here for you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3444.417,
+      "end": 3447.277,
+      "label": "We know you did it. I think you'll find it was Santa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3449.987,
+      "end": 3453.837,
+      "label": "Are we going to go and see him, then? Santa?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3453.837,
+      "end": 3456.747,
+      "label": "I'm not arsed. Are you kids?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3458.057,
+      "end": 3460.027,
+      "label": "Naah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3460.027,
+      "end": 3464.247,
+      "label": "Do you want to go so you can see Jill's Jingles again?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3464.247,
+      "end": 3465.457,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3467.947,
+      "end": 3471.557,
+      "label": "That's why we're here, isn't it? Santa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3472.817,
+      "end": 3475.447,
+      "label": "I really don't know why we're here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3486.647,
+      "end": 3489.187,
+      "label": "Faster, faster, faster!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3492.087,
+      "end": 3493.727,
+      "label": "Liam, put your snow suit on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3493.727,
+      "end": 3495.937,
+      "label": "I don't want to see Santa. He's creepy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3495.937,
+      "end": 3498.977,
+      "label": "No, he's not, he's magical! He gave you that Moshi Monster!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3498.977,
+      "end": 3500.947,
+      "label": "Now, please get ready!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3500.947,
+      "end": 3503.807,
+      "label": "Ray, will you get up? I'm knackered!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3503.807,
+      "end": 3506.717,
+      "label": "Well, you spent all night looking for a disco in the sky!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3506.717,
+      "end": 3508.257,
+      "label": "Up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3508.257,
+      "end": 3510.187,
+      "label": "Mum, hurry up, we'll miss the coach",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3510.187,
+      "end": 3512.337,
+      "label": "and we won't see Santa in his grotto.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3512.337,
+      "end": 3514.827,
+      "label": "We'll make it because I'm never late for anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3514.827,
+      "end": 3516.187,
+      "label": "Never ever, never never.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3516.187,
+      "end": 3518.577,
+      "label": "But it's leaving soon and it's our last chance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3518.577,
+      "end": 3522.607,
+      "label": "Well, run downstairs and ask them to wait five minutes. Quick!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3535.777,
+      "end": 3539.297,
+      "label": "No! No, wait!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3539.297,
+      "end": 3540.747,
+      "label": "Please wait.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3560.157,
+      "end": 3561.987,
+      "label": "Go on! You can do it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3563.907,
+      "end": 3565.407,
+      "label": "SHE COUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3565.407,
+      "end": 3568.267,
+      "label": "You know you were saying you had some, you know...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3568.267,
+      "end": 3570.987,
+      "label": "I don't suppose you've got anything left, have you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3570.987,
+      "end": 3575.387,
+      "label": "I've never done anything like this before. I'm so embarrassed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3575.387,
+      "end": 3578.107,
+      "label": "Don't worry. You're in luck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3578.107,
+      "end": 3583.317,
+      "label": "Really? We're frazzled and we're on holiday, so we thought...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3583.317,
+      "end": 3585.987,
+      "label": "One for you. One for your bloke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3587.067,
+      "end": 3589.267,
+      "label": "How much?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3589.267,
+      "end": 3591.797,
+      "label": "My treat. Merry Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3591.797,
+      "end": 3594.467,
+      "label": "Oh, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3594.467,
+      "end": 3595.737,
+      "label": "What are they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3597.147,
+      "end": 3599.347,
+      "label": "Let's just say you'll feel amazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3599.347,
+      "end": 3601.737,
+      "label": "They'll take all the edges away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3601.737,
+      "end": 3606.987,
+      "label": "And I tell you, they're very subtle, but the sex on these is great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3606.987,
+      "end": 3608.817,
+      "label": "Really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3610.597,
+      "end": 3612.847,
+      "label": "Really?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3617.487,
+      "end": 3619.267,
+      "label": "I could do with one meself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3634.877,
+      "end": 3637.227,
+      "label": "Jack?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3637.227,
+      "end": 3640.227,
+      "label": "Jack, what's the matter? What's happened?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3640.227,
+      "end": 3642.757,
+      "label": "I've missed the Pudding Bus to go and see Santa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3642.757,
+      "end": 3646.737,
+      "label": "It was my last chance. I'm not going to see him now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3650.767,
+      "end": 3654.377,
+      "label": "Right. Come with me, come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3658.457,
+      "end": 3660.707,
+      "label": "But I thought you didn't like husky rides?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3660.707,
+      "end": 3662.347,
+      "label": "I didn't, but I love them now!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3663.707,
+      "end": 3666.617,
+      "label": "Faster, faster!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3667.737,
+      "end": 3671.497,
+      "label": "The only bloody reason we're here is to see bloody Father Christmas!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3671.497,
+      "end": 3673.137,
+      "label": "He's not there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3673.137,
+      "end": 3674.817,
+      "label": "Neither is the bus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3675.947,
+      "end": 3677.777,
+      "label": "Ha! What?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3677.777,
+      "end": 3679.277,
+      "label": "He must have got on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3679.277,
+      "end": 3681.857,
+      "label": "Well, he wouldn't go without us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3683.497,
+      "end": 3684.897,
+      "label": "Would he?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3684.897,
+      "end": 3687.147,
+      "label": "Don't panic. He'll be on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3687.147,
+      "end": 3689.027,
+      "label": "I'll get them to call the coach.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3698.917,
+      "end": 3702.527,
+      "label": "Wow. Santa's here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3702.527,
+      "end": 3703.787,
+      "label": "Oh, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3703.787,
+      "end": 3706.937,
+      "label": "Maybe he is really real then,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3706.937,
+      "end": 3708.997,
+      "label": "cos I heard Ethan and Melissa say...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3708.997,
+      "end": 3712.647,
+      "label": "This is the real Santa. Only special people get brought here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3712.647,
+      "end": 3715.327,
+      "label": "There's no Jack Cooper with us...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3715.327,
+      "end": 3718.137,
+      "label": "We've got none of that family today. Thank God....",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3718.137,
+      "end": 3720.337,
+      "label": "Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3722.777,
+      "end": 3726.717,
+      "label": "You finished? Just a minute!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3726.717,
+      "end": 3728.257,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3728.257,
+      "end": 3730.227,
+      "label": "She said he's not on the bus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3730.227,
+      "end": 3733.417,
+      "label": "Oh, no! Now let's not get carried away with this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3733.417,
+      "end": 3736.327,
+      "label": "Is there anyone else he could be with? What about..?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3736.327,
+      "end": 3737.827,
+      "label": "Is Jack with you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3737.827,
+      "end": 3739.227,
+      "label": "No, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3739.227,
+      "end": 3740.967,
+      "label": "Where is he? He's disappeared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3740.967,
+      "end": 3742.557,
+      "label": "Oh, he'll turn up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3742.557,
+      "end": 3744.577,
+      "label": "Anyone else he could be with?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3744.577,
+      "end": 3745.837,
+      "label": "Me mother.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3745.837,
+      "end": 3750.487,
+      "label": "No! She's off on that bloody Arctic Roll thing, isn't she?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3750.487,
+      "end": 3753.857,
+      "label": "You don't think he's been abducted do you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3753.857,
+      "end": 3756.057,
+      "label": "PAULA SOBS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3756.057,
+      "end": 3757.747,
+      "label": "Nice one, Mand(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3761.127,
+      "end": 3763.417,
+      "label": "What will you ask Santa when you meet him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3763.417,
+      "end": 3766.377,
+      "label": "I'm going to ask him loads of questions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3766.377,
+      "end": 3770.027,
+      "label": "Find out how he gets the presents to everyone in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3803.407,
+      "end": 3805.467,
+      "label": "Hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3807.347,
+      "end": 3808.847,
+      "label": "Hello Santa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3808.847,
+      "end": 3810.017,
+      "label": "How are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3811.937,
+      "end": 3814.237,
+      "label": "I'm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3814.237,
+      "end": 3816.397,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3816.397,
+      "end": 3821.177,
+      "label": "So, what have you been doing while you've been here in Lapland?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3824.227,
+      "end": 3829.717,
+      "label": "Well, we've been on husky rides, ski mobiles, and the Pudding Bus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3829.717,
+      "end": 3832.667,
+      "label": "And did I bring all the presents you asked for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3832.667,
+      "end": 3834.217,
+      "label": "Oh, yeah. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3834.217,
+      "end": 3836.507,
+      "label": "My pleasure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3836.507,
+      "end": 3839.227,
+      "label": "Weren't you going to ask Santa some questions?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3840.357,
+      "end": 3843.867,
+      "label": "Yeah... I can't remember them now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3843.867,
+      "end": 3845.657,
+      "label": "Well, another time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3845.657,
+      "end": 3846.777,
+      "label": "Of course.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3847.997,
+      "end": 3850.577,
+      "label": "Here's a small present for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3851.837,
+      "end": 3853.247,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3855.587,
+      "end": 3858.637,
+      "label": "And for you too. I didn't expect a present.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3858.637,
+      "end": 3861.637,
+      "label": "Thank you, Santa, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3861.637,
+      "end": 3864.217,
+      "label": "Enjoy the rest of your stay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3872.937,
+      "end": 3876.687,
+      "label": "I can't wait to tell everyone that I met the real Santa!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3876.687,
+      "end": 3880.577,
+      "label": "I know! Your mum's going to be made up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3881.937,
+      "end": 3886.667,
+      "label": "Where the hell have you been?! With Nan to see Santa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3886.667,
+      "end": 3890.097,
+      "label": "He gave me a wooden reindeer and Nan got the Northern Lights.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3890.097,
+      "end": 3892.857,
+      "label": "You what? He missed the coach, so I took him meself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3892.857,
+      "end": 3895.387,
+      "label": "Show's over kids. Come on,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3895.387,
+      "end": 3898.387,
+      "label": "let's go to our room and watch some violent Finnish cartoons.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3898.387,
+      "end": 3899.517,
+      "label": "Oh, sick!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3899.517,
+      "end": 3901.157,
+      "label": "I want to, too!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3903.407,
+      "end": 3908.237,
+      "label": "You didn't think of telling us, letting us know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3908.237,
+      "end": 3909.827,
+      "label": "We only went to see Santa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3909.827,
+      "end": 3913.437,
+      "label": "We've been out of our minds. We thought he'd been abducted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3913.437,
+      "end": 3916.677,
+      "label": "In Lapland?! Who by? The Abominable Snowman?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3916.677,
+      "end": 3919.857,
+      "label": "I just felt like being a bit impulsive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3919.857,
+      "end": 3923.237,
+      "label": "We've come away as a family and you just flit off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3923.237,
+      "end": 3927.967,
+      "label": "Eh, now that's enough. Don't have a go at me. What have I done?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3930.597,
+      "end": 3932.847,
+      "label": "It's your fault we're here in the first place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3932.847,
+      "end": 3935.237,
+      "label": "Why are we here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3935.237,
+      "end": 3936.457,
+      "label": "You know why.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3936.457,
+      "end": 3939.357,
+      "label": "This is the last place we should be. None of this is right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3939.357,
+      "end": 3942.177,
+      "label": "Us being on holiday, pretending to be dead jolly!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3942.177,
+      "end": 3944.617,
+      "label": "It's what me dad would have wanted. Is it?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3944.617,
+      "end": 3950.097,
+      "label": "What, singing the Pudding Bus song and eating reindeer morning, noon and night?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3950.097,
+      "end": 3953.237,
+      "label": "We're only here because your son wanted to see Father Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3953.237,
+      "end": 3955.727,
+      "label": "We all wanted to get away. Did we?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3958.157,
+      "end": 3960.877,
+      "label": "I wish I'd never come.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3960.877,
+      "end": 3962.617,
+      "label": "Is that what all think?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3965.237,
+      "end": 3968.237,
+      "label": "It's a bit unusual, isn't it? But, in the end, I've enjoyed it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3969.877,
+      "end": 3972.407,
+      "label": "I just wanted us all to be together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3972.407,
+      "end": 3975.177,
+      "label": "I was only trying to do my best...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3977.057,
+      "end": 3980.617,
+      "label": "I just wanted everyone to have a great time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3980.617,
+      "end": 3984.037,
+      "label": "I didn't want anyone to be miserable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3984.037,
+      "end": 3985.587,
+      "label": "And she's off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3985.587,
+      "end": 3988.487,
+      "label": "PAULA SOBS UNCONTROLLABLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3988.487,
+      "end": 3991.067,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3991.067,
+      "end": 3993.507,
+      "label": "Hiya. Oh, hiya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3993.507,
+      "end": 3996.087,
+      "label": "I'd best go, I don't want the wife to catch us again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3996.087,
+      "end": 3997.867,
+      "label": "Why would that be?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3997.867,
+      "end": 3999.837,
+      "label": "Mand, I didn't mean nothing!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3999.837,
+      "end": 4001.097,
+      "label": "Mandy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4002.557,
+      "end": 4005.457,
+      "label": "Now Mandy, hear me out. I don't want a peep out of you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4005.457,
+      "end": 4007.237,
+      "label": "He just wanted someone to talk to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4007.237,
+      "end": 4010.427,
+      "label": "You what? He's unhappy. He's lost his father.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4010.427,
+      "end": 4011.927,
+      "label": "You don't need to tell me that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4011.927,
+      "end": 4015.537,
+      "label": "Jingle Jill listened! He needed a shoulder to cry on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4015.537,
+      "end": 4017.597,
+      "label": "He never got to say a proper goodbye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4017.597,
+      "end": 4021.497,
+      "label": "He didn't realise how serious it was. He thought he'd pull through.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4021.497,
+      "end": 4023.087,
+      "label": "And then it was too late.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4023.087,
+      "end": 4025.387,
+      "label": "How dare you tell me about my husband!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4025.387,
+      "end": 4029.317,
+      "label": "Jingle Jill's had a hard time too. She should be in Val d'Isere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4031.007,
+      "end": 4033.637,
+      "label": "Nobody's saying that. Now, calm down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4033.637,
+      "end": 4036.027,
+      "label": "Eileen. Excuse me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4036.027,
+      "end": 4038.887,
+      "label": "I want to talk to you about last night. Now's not the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4038.887,
+      "end": 4042.447,
+      "label": "I just want to apologise. Later, Maurice, later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4042.447,
+      "end": 4044.177,
+      "label": "Fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4048.217,
+      "end": 4050.607,
+      "label": "That's why you disappeared, all of a sudden!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4050.607,
+      "end": 4052.527,
+      "label": "It was a spur of the moment thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4052.527,
+      "end": 4055.147,
+      "label": "I didn't know what to do with meself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4055.147,
+      "end": 4057.827,
+      "label": "You were meant to be spending Christmas Eve with us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4057.827,
+      "end": 4061.247,
+      "label": "But you left us all alone for some creep you met at breakfast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4061.247,
+      "end": 4063.967,
+      "label": "I shouldn't have come back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4063.967,
+      "end": 4068.047,
+      "label": "Oh, don't think about us. You just think of yourself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4068.047,
+      "end": 4069.967,
+      "label": "That would make a refreshing change.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4069.967,
+      "end": 4072.547,
+      "label": "Don't you think you should explain yourself?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4072.547,
+      "end": 4074.937,
+      "label": "I don't have to defend myself to my own daughter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4074.937,
+      "end": 4076.617,
+      "label": "What would me dad say?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4076.617,
+      "end": 4079.907,
+      "label": "Me father not long dead in the ground and you're already moving on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4085.477,
+      "end": 4087.727,
+      "label": "You've gone too far now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4087.727,
+      "end": 4092.557,
+      "label": "Do you think I could forget your father like that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4092.557,
+      "end": 4094.907,
+      "label": "I couldn't and I don't want to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4096.447,
+      "end": 4099.407,
+      "label": "I still expect to turn the corner and he'll be there",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4099.407,
+      "end": 4102.447,
+      "label": "and everything will be like it was again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4102.447,
+      "end": 4106.247,
+      "label": "I went on the trip because it sounded nice",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4106.247,
+      "end": 4108.457,
+      "label": "and it was something I wanted to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4108.457,
+      "end": 4112.057,
+      "label": "For me. Not for anybody else, just for me. For once.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4112.057,
+      "end": 4115.997,
+      "label": "That bloke was there but that had nothing to do with anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4115.997,
+      "end": 4118.437,
+      "label": "So what else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4118.437,
+      "end": 4122.377,
+      "label": "Is there anything else you'd like to know while we're at it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4124.017,
+      "end": 4125.137,
+      "label": "No, I...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4125.137,
+      "end": 4126.267,
+      "label": "Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4140.097,
+      "end": 4141.967,
+      "label": "Mother...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4141.967,
+      "end": 4143.897,
+      "label": "Paula, I really don't need this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4143.897,
+      "end": 4145.537,
+      "label": "Look, hear me out...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4145.537,
+      "end": 4147.177,
+      "label": "Shut up. Don't tell me to shut up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4147.177,
+      "end": 4150.177,
+      "label": "Look, look!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4150.177,
+      "end": 4153.457,
+      "label": "Oh, my sweet Jesus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4153.457,
+      "end": 4155.607,
+      "label": "Would you look at that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4164.757,
+      "end": 4166.157,
+      "label": "I'm sorry Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4166.157,
+      "end": 4167.477,
+      "label": "Shush.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4173.517,
+      "end": 4175.587,
+      "label": "We should go and get Ray.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4175.587,
+      "end": 4177.507,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4177.507,
+      "end": 4179.477,
+      "label": "Oh, I wish me dad was here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4184.957,
+      "end": 4188.847,
+      "label": "He is here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4188.847,
+      "end": 4192.177,
+      "label": "He's there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4192.177,
+      "end": 4194.337,
+      "label": "He's right in front of us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4198.367,
+      "end": 4200.617,
+      "label": "Go and get the others.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4206.237,
+      "end": 4210.277,
+      "label": "Oi! Quick, quick! Come and see this!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4213.787,
+      "end": 4215.567,
+      "label": "It's the Northern Lights!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4218.987,
+      "end": 4221.947,
+      "label": "It was here. Is this a wind up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4221.947,
+      "end": 4224.947,
+      "label": "They'll come back. What are we waiting for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4224.947,
+      "end": 4227.287,
+      "label": "All I know is it's friggin' freezing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4227.287,
+      "end": 4231.277,
+      "label": "Not funny in the slightest. It was incredible, wasn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4231.277,
+      "end": 4233.147,
+      "label": "The whole sky lit up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4233.147,
+      "end": 4235.677,
+      "label": "Look, it's here! Look!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4236.807,
+      "end": 4238.537,
+      "label": "Look at that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4241.496,
+      "end": 4243.046,
+      "label": "Oh, cool!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4245.956,
+      "end": 4248.016,
+      "label": "Oh, my God.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4255.136,
+      "end": 4256.786,
+      "label": "Is it the end of the world now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4258.046,
+      "end": 4260.386,
+      "label": "I've seen better screensavers!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4260.386,
+      "end": 4262.736,
+      "label": "Will you shut your fat gob for once?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4267.846,
+      "end": 4269.436,
+      "label": "This is beautiful!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4273.236,
+      "end": 4275.066,
+      "label": "Your camera. Gary Manilow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4275.066,
+      "end": 4277.456,
+      "label": "Sod Gary Manilow. I got to see it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4279.426,
+      "end": 4280.926,
+      "label": "I got to see it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4292.546,
+      "end": 4293.816,
+      "label": "Sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4300.756,
+      "end": 4302.766,
+      "label": "It's amazing, isn't it, Mum?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4304.506,
+      "end": 4306.236,
+      "label": "Amazing...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4308.766,
+      "end": 4310.176,
+      "label": "..ness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4321.656,
+      "end": 4324.146,
+      "label": "This is perfect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4324.146,
+      "end": 4326.626,
+      "label": "Everything seems different.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4326.626,
+      "end": 4328.786,
+      "label": "In a good way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4328.786,
+      "end": 4330.616,
+      "label": "Maybe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4330.616,
+      "end": 4332.816,
+      "label": "Oi! Maybe not!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4332.816,
+      "end": 4334.696,
+      "label": "Come here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4334.696,
+      "end": 4336.616,
+      "label": "Go on, Dad! Get him!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4346.456,
+      "end": 4350.066,
+      "label": "MUSIC: Winter Wonderland sung in Finnish",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4365.916,
+      "end": 4369.616,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4369.616,
+      "end": 4373.316,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4461.736,
+      "end": 4461.916,
+      "label": "I am not your pupil. You are not the",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4461.966,
+      "end": 4462.106,
+      "label": "I am not your pupil. You are not the prosecutor",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4462.106,
+      "end": 4462.386,
+      "label": "and",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4462.386,
+      "end": 4462.576,
+      "label": "I",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4462.576,
+      "end": 4462.856,
+      "label": "am",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4462.856,
+      "end": 4463.096,
+      "label": "not",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4463.096,
+      "end": 4463.516,
+      "label": "be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4463.516,
+      "end": 4463.656,
+      "label": "the prosecutor and I am not be accused.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4463.656,
+      "end": 4463.886,
+      "label": "We",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4463.886,
+      "end": 4464.076,
+      "label": "are",
+      "tier": "subtitle"
+    },
+    {
+      "start": 4464.076,
+      "end": 4464.356,
+      "label": "equal.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5691744348023330262"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5691744348023330262.vtt",
+    "converted_at": "2026-01-28T11:08:55.174739+00:00Z"
+  }
+}

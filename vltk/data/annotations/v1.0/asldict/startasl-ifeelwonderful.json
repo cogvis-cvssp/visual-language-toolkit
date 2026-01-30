@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-ifeelwonderful",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ifeelwonderful.mp4",
+  "glosses": [
+    "i feel wonderful"
+  ],
+  "metadata": {
+    "word": "i feel wonderful",
+    "entry_word": "i feel wonderful",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/ifeelwonderful.mp4",
+    "word_page_link": "https://www.signasl.org/sign/i-feel-wonderful"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.464347+00:00Z"
+  }
+}

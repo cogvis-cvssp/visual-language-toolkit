@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fPRgGA3QYY_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fPRgGA3QYY-5-rgb_front.mp4",
+  "duration_sec": 21.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.96,
+      "end": 21.4,
+      "label": "It's the one I go to for most utilitarian tasks.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's the one I go to for most utilitarian tasks.",
+  "metadata": {
+    "video_id": "-fPRgGA3QYY",
+    "sentence_id": "-fPRgGA3QYY_2",
+    "video_name": "-fPRgGA3QYY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.447930+00:00Z"
+  }
+}

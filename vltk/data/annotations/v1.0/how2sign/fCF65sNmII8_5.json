@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fCF65sNmII8_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fCF65sNmII8-3-rgb_front.mp4",
+  "duration_sec": 41.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.79,
+      "end": 41.81,
+      "label": "For me all of those are summed up in Skyy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For me all of those are summed up in Skyy.",
+  "metadata": {
+    "video_id": "fCF65sNmII8",
+    "sentence_id": "fCF65sNmII8_5",
+    "video_name": "fCF65sNmII8-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.575958+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CQYIOWzYywU_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CQYIOWzYywU-5-rgb_front.mp4",
+  "duration_sec": 30.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.03,
+      "end": 30.68,
+      "label": "The piece of plastic that we're using is a thick piece of plastic, but it's a bit translucent, so you can see through, and it will be perfect for getting the images, placing the sheet of paper underneath and getting the images to show through so that we can go ahead and trace it onto the sheet of plastic.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The piece of plastic that we're using is a thick piece of plastic, but it's a bit translucent, so you can see through, and it will be perfect for getting the images, placing the sheet of paper underneath and getting the images to show through so that we can go ahead and trace it onto the sheet of plastic.",
+  "metadata": {
+    "video_id": "CQYIOWzYywU",
+    "sentence_id": "CQYIOWzYywU_1",
+    "video_name": "CQYIOWzYywU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.493372+00:00Z"
+  }
+}

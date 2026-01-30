@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bJQW6jZSuAA_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bJQW6jZSuAA-8-rgb_front.mp4",
+  "duration_sec": 60.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.29,
+      "end": 60.93,
+      "label": "This will help you not to have a blowout or something.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This will help you not to have a blowout or something.",
+  "metadata": {
+    "video_id": "bJQW6jZSuAA",
+    "sentence_id": "bJQW6jZSuAA_14",
+    "video_name": "bJQW6jZSuAA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.705109+00:00Z"
+  }
+}

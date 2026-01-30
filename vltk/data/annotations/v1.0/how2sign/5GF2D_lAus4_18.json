@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5GF2D_lAus4_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5GF2D_lAus4-8-rgb_front.mp4",
+  "duration_sec": 158.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 149.22,
+      "end": 158.17,
+      "label": "If you go with South African Cichlids, you want to stay with South African, you don't want to mix them with South American Cichlids.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you go with South African Cichlids, you want to stay with South African, you don't want to mix them with South American Cichlids.",
+  "metadata": {
+    "video_id": "5GF2D_lAus4",
+    "sentence_id": "5GF2D_lAus4_18",
+    "video_name": "5GF2D_lAus4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.048695+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GIopasbA6jY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GIopasbA6jY.mp4",
+  "glosses": [
+    "wanting"
+  ],
+  "metadata": {
+    "word": "wanting",
+    "entry_word": "deficiencies",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GIopasbA6jY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wanting"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.899412+00:00Z"
+  }
+}

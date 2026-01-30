@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-b0eL0WW_mHI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/b0eL0WW_mHI.mp4",
+  "glosses": [
+    "relaxant"
+  ],
+  "metadata": {
+    "word": "relaxant",
+    "entry_word": "relaxant",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/b0eL0WW_mHI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/relaxant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.688398+00:00Z"
+  }
+}

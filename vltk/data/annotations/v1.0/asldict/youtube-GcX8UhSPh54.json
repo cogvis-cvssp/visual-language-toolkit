@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GcX8UhSPh54",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GcX8UhSPh54.mp4",
+  "glosses": [
+    "all night"
+  ],
+  "metadata": {
+    "word": "all night",
+    "entry_word": "all night",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GcX8UhSPh54.mp4",
+    "word_page_link": "https://www.signasl.org/sign/all-night"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.583922+00:00Z"
+  }
+}

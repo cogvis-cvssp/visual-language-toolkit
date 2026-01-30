@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392169408.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392169408.sd.mp4?s=1f74717545de7f984c6d7842dda15a910dc5dd03&profile_id=164",
+  "glosses": [
+    "hear none"
+  ],
+  "metadata": {
+    "word": "hear none",
+    "entry_word": "Hear None",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392169408.sd.mp4?s=1f74717545de7f984c6d7842dda15a910dc5dd03&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hear-none"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.852899+00:00Z"
+  }
+}

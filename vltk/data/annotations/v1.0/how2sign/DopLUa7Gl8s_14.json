@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DopLUa7Gl8s_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DopLUa7Gl8s-5-rgb_front.mp4",
+  "duration_sec": 110.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 101.25,
+      "end": 110.87,
+      "label": "What you're concentrating on is pushing the board all the way down, and coming up and rising up with the board, OK.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What you're concentrating on is pushing the board all the way down, and coming up and rising up with the board, OK.",
+  "metadata": {
+    "video_id": "DopLUa7Gl8s",
+    "sentence_id": "DopLUa7Gl8s_14",
+    "video_name": "DopLUa7Gl8s-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.865399+00:00Z"
+  }
+}

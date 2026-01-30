@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eJ_G_kOahj0_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eJ_G_kOahj0-3-rgb_front.mp4",
+  "duration_sec": 54.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.92,
+      "end": 54.74,
+      "label": "But it also has a little stretch to it there's another type of rope that is made out of nylon it has less stretch to it that you can use for a certain mechanical systems to get pin boats off of rocks and other situations like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But it also has a little stretch to it there's another type of rope that is made out of nylon it has less stretch to it that you can use for a certain mechanical systems to get pin boats off of rocks and other situations like that.",
+  "metadata": {
+    "video_id": "eJ_G_kOahj0",
+    "sentence_id": "eJ_G_kOahj0_3",
+    "video_name": "eJ_G_kOahj0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.410361+00:00Z"
+  }
+}

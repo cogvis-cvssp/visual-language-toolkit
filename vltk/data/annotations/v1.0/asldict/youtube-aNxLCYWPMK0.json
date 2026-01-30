@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-aNxLCYWPMK0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/aNxLCYWPMK0.mp4",
+  "glosses": [
+    "sternutation"
+  ],
+  "metadata": {
+    "word": "sternutation",
+    "entry_word": "sneeze",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/aNxLCYWPMK0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sternutation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.702583+00:00Z"
+  }
+}

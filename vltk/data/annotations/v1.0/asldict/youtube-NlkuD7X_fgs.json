@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NlkuD7X_fgs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NlkuD7X_fgs.mp4",
+  "glosses": [
+    "lash"
+  ],
+  "metadata": {
+    "word": "lash",
+    "entry_word": "eyelashes",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NlkuD7X_fgs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lash"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.485106+00:00Z"
+  }
+}

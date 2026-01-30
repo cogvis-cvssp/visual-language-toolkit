@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "alsOytcPxas_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/alsOytcPxas-8-rgb_front.mp4",
+  "duration_sec": 34.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.72,
+      "end": 34.82,
+      "label": "You also might want to stick with a wine that's got low tannin so that we don't have a salt and tannin clash.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You also might want to stick with a wine that's got low tannin so that we don't have a salt and tannin clash.",
+  "metadata": {
+    "video_id": "alsOytcPxas",
+    "sentence_id": "alsOytcPxas_4",
+    "video_name": "alsOytcPxas-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.555199+00:00Z"
+  }
+}

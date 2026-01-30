@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0trr2UC5l5M_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0trr2UC5l5M-11-rgb_front.mp4",
+  "duration_sec": 127.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 118.52,
+      "end": 127.1,
+      "label": "Hi, now it's time to add the remaining six cups of stock.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, now it's time to add the remaining six cups of stock.",
+  "metadata": {
+    "video_id": "0trr2UC5l5M",
+    "sentence_id": "0trr2UC5l5M_9",
+    "video_name": "0trr2UC5l5M-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.124492+00:00Z"
+  }
+}

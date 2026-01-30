@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bbIbBpRt8IM_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bbIbBpRt8IM-5-rgb_front.mp4",
+  "duration_sec": 82.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.35,
+      "end": 82.31,
+      "label": "Hold it tail to tail, and just press, and this one, you don't really want to apply that much force to it, because it's just supposed to smooth it, but with the Base Grind, you do want to put something behind it, because you're trying to show, what is wrong with the board.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hold it tail to tail, and just press, and this one, you don't really want to apply that much force to it, because it's just supposed to smooth it, but with the Base Grind, you do want to put something behind it, because you're trying to show, what is wrong with the board.",
+  "metadata": {
+    "video_id": "bbIbBpRt8IM",
+    "sentence_id": "bbIbBpRt8IM_5",
+    "video_name": "bbIbBpRt8IM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.774683+00:00Z"
+  }
+}

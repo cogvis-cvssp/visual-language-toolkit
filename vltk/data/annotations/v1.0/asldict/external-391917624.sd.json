@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391917624.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391917624.sd.mp4?s=3591d51f83453599d33ab6c7ad683e4b73f7a8c7&profile_id=164",
+  "glosses": [
+    "deal cards"
+  ],
+  "metadata": {
+    "word": "deal cards",
+    "entry_word": "Deal Cards",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391917624.sd.mp4?s=3591d51f83453599d33ab6c7ad683e4b73f7a8c7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/deal-cards"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.975648+00:00Z"
+  }
+}

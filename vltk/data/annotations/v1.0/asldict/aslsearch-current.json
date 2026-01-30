@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-current",
+  "dataset": "asldict",
+  "video_relative_path": "videos/current.mp4",
+  "glosses": [
+    "current"
+  ],
+  "metadata": {
+    "word": "current",
+    "entry_word": "current",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/current.mp4",
+    "word_page_link": "https://www.signasl.org/sign/current"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.687401+00:00Z"
+  }
+}

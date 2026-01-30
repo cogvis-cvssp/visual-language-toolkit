@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "18cpZSBTUQE_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/18cpZSBTUQE-8-rgb_front.mp4",
+  "duration_sec": 31.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.31,
+      "end": 31.06,
+      "label": "Once you've trimmed it and it's complete no one will ever know.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once you've trimmed it and it's complete no one will ever know.",
+  "metadata": {
+    "video_id": "18cpZSBTUQE",
+    "sentence_id": "18cpZSBTUQE_5",
+    "video_name": "18cpZSBTUQE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.619333+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_dx7n545hbc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_dx7n545hbc.mp4",
+  "glosses": [
+    "bad headache"
+  ],
+  "metadata": {
+    "word": "bad headache",
+    "entry_word": "bad headache",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_dx7n545hbc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bad-headache"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.502433+00:00Z"
+  }
+}

@@ -1,0 +1,3473 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "6023600150138625826",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/6023600150138625826.mp4",
+  "duration_sec": 1674.327,
+  "segments": [
+    {
+      "start": 11.085,
+      "end": 13.005,
+      "label": "Hola, mis amigos!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 13.005,
+      "end": 15.915,
+      "label": "Bienvenidos a Barney's America Latina!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 15.915,
+      "end": 16.953,
+      "label": "Ariba, ariba!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 16.953,
+      "end": 17.983,
+      "label": "It's showtime!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 17.983,
+      "end": 20.793,
+      "label": "Let me introduce you to a carnival of creatures.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 20.793,
+      "end": 22.483,
+      "label": "From fabulous and freaky frogs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 22.483,
+      "end": 25.673000000000002,
+      "label": "to hollering howler monkeys, to manic, meat-eating plants.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 25.673000000000002,
+      "end": 27.403,
+      "label": "Magnifico!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.403,
+      "end": 31.153,
+      "label": "They're all connected to each other in this wonderful world of wildlife,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 31.153,
+      "end": 33.873,
+      "label": "by funny, fabulous and fantastic facts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 33.873,
+      "end": 35.003,
+      "label": "'Get on with it!'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 35.003,
+      "end": 36.083,
+      "label": "Oh, sorry!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.083,
+      "end": 40.343,
+      "label": "Tres, dos, uno! Es la hora de Barney's Latin America.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 50.233,
+      "end": 53.003,
+      "label": "Ahh, this is more like it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 53.003,
+      "end": 54.173,
+      "label": "Bit of a break, eh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 54.173,
+      "end": 55.203,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 55.203,
+      "end": 59.093,
+      "label": "Good weather, good company, good times.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 62.143,
+      "end": 63.503,
+      "label": "Oh, hey!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 63.503,
+      "end": 66.033,
+      "label": "Right! Take your ball back!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 72.083,
+      "end": 73.253,
+      "label": "Ow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.253,
+      "end": 77.803,
+      "label": "There's a note attached to it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 80.983,
+      "end": 84.273,
+      "label": "\"Dear Barney and Gemma, we, the animals of Latin America,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 84.273,
+      "end": 87.223,
+      "label": "\"feel that our football team has been ignored for far too long.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 87.223,
+      "end": 89.423,
+      "label": "BOTH: Football team?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 89.423,
+      "end": 91.443,
+      "label": "\"All we ever here is \"flamingo\" this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 91.443,
+      "end": 95.333,
+      "label": "\"killer whale\" that. Can they beat two defenders and score a goal? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 95.333,
+      "end": 99.413,
+      "label": "\"But we can. So we've been polishing up our football skills.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 99.413,
+      "end": 101.283,
+      "label": "BOTH: Football skills?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 101.283,
+      "end": 104.003,
+      "label": "\"And now we demand that our story be told.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.003,
+      "end": 106.303,
+      "label": "BOTH: \"Demand?\" Ooooh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.303,
+      "end": 109.353,
+      "label": "You're invited to take a grandstand seat to witness",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.353,
+      "end": 113.523,
+      "label": "some of the finest footwork, striking skills and awesome agility",
+      "tier": "subtitle"
+    },
+    {
+      "start": 113.523,
+      "end": 115.963,
+      "label": "that the animals of Latin America have to offer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 117.363,
+      "end": 118.863,
+      "label": "From the speedy sailfish",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.863,
+      "end": 121.393,
+      "label": "to the cunning caiman to the hovering hummingbird,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 121.393,
+      "end": 123.643,
+      "label": "prepare to be amazed by what you're about to see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 128.753,
+      "end": 132.033,
+      "label": "Yes, it's the Latin American football dream team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.033,
+      "end": 134.943,
+      "label": "And every team line-up needs keen commentators.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.943,
+      "end": 136.913,
+      "label": "So, what are we waiting for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 136.913,
+      "end": 138.553,
+      "label": "I've always wanted to do this!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 138.553,
+      "end": 140.663,
+      "label": "Let's go over to the commentary box!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 141.793,
+      "end": 144.653,
+      "label": "Well, hello, and welcome to Football Show Latino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.653,
+      "end": 147.833,
+      "label": "I'm Barney Harwood, and this is my co-commentator, Brian Hunt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 147.833,
+      "end": 151.403,
+      "label": "Now, the Latin American all-stars are manager-less at the moment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 151.403,
+      "end": 154.303,
+      "label": "after sacking their long term manager, Alpaca,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 154.303,
+      "end": 155.763,
+      "label": "for being, well, a bit woolly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 155.763,
+      "end": 156.833,
+      "label": "Yes, Barney,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.833,
+      "end": 158.613,
+      "label": "but let's not dwell on that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 158.613,
+      "end": 160.303,
+      "label": "The stadium is full.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 161.523,
+      "end": 163.873,
+      "label": "The crowd are about to pop with excitement.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.373,
+      "end": 167.013,
+      "label": "Let's meet the team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 169.443,
+      "end": 170.803,
+      "label": "So, in the show today,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.803,
+      "end": 172.963,
+      "label": "let's run through the team sheet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.963,
+      "end": 174.463,
+      "label": "and take a look at who's earned",
+      "tier": "subtitle"
+    },
+    {
+      "start": 174.463,
+      "end": 175.733,
+      "label": "a place in the final 11.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 175.733,
+      "end": 177.513,
+      "label": "Some players are still undecided,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 177.513,
+      "end": 180.933,
+      "label": "due to the delay in appointing a new manager. Let the show commence,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 180.933,
+      "end": 184.073,
+      "label": "we can watch the team sheet unfold as final selections are made.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 184.073,
+      "end": 185.763,
+      "label": "Allow us to present to you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 185.763,
+      "end": 188.293,
+      "label": "the all-star Latin American football team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 190.493,
+      "end": 192.933,
+      "label": "First it's the goalkeeper, the trickiest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 192.933,
+      "end": 195.183,
+      "label": "most specialist position on the pitch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 195.183,
+      "end": 198.463,
+      "label": "There are two players in the running for this key position.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 198.463,
+      "end": 200.243,
+      "label": "Two? Yes, two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 200.243,
+      "end": 203.383,
+      "label": "Actually, there's only one goalkeeper in football, not two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.383,
+      "end": 205.963,
+      "label": "Exactly, so let's see who is in contention",
+      "tier": "subtitle"
+    },
+    {
+      "start": 205.963,
+      "end": 207.843,
+      "label": "and what they could bring to the team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.523,
+      "end": 211.453,
+      "label": "First up, with a safe pair of hands,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 211.453,
+      "end": 214.313,
+      "label": "is Guyana's spider monkey, Monkinho.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.483,
+      "end": 218.953,
+      "label": "It's true, he does have phenomenal grip. His agility around the trees,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.953,
+      "end": 221.533,
+      "label": "and therefore the goal, can't be questioned.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 221.533,
+      "end": 224.903,
+      "label": "However... However, he's not the only agile Amazonian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 224.903,
+      "end": 227.013,
+      "label": "The other player fighting for this spot",
+      "tier": "subtitle"
+    },
+    {
+      "start": 227.013,
+      "end": 229.453,
+      "label": "is the pygmy marmoset Pygmito!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 230.433,
+      "end": 235.213,
+      "label": "I'm really fast between the sticks. Look at me! Go, go! Whee! Whee!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 235.213,
+      "end": 238.733,
+      "label": "This cheeky little customer hails from Peru and has immense agility.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.733,
+      "end": 239.813,
+      "label": "But most of all...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.813,
+      "end": 241.593,
+      "label": "He's tiny!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 241.593,
+      "end": 243.323,
+      "label": "He'd be rubbish in goal, look.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.323,
+      "end": 244.403,
+      "label": "BOOS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.403,
+      "end": 246.933,
+      "label": "I might be small, but I'm the number one round here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.933,
+      "end": 248.903,
+      "label": "Barney, can we please get back on track?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 250.403,
+      "end": 252.323,
+      "label": "Look, I've just found the team sheet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.323,
+      "end": 256.403,
+      "label": "and the old manager has clearly placed the spider monkey in goal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.403,
+      "end": 261.143,
+      "label": "But do we really want someone on the team whose idea of a half-time treat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.143,
+      "end": 263.953,
+      "label": "is a mouthful of mud pie? That is not mud, Barney,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.953,
+      "end": 266.813,
+      "label": "that is the latest healthy diet currently being adopted",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.813,
+      "end": 269.293,
+      "label": "by all the continent's greatest goalkeepers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 269.293,
+      "end": 270.653,
+      "label": "What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.653,
+      "end": 273.093,
+      "label": "To stave off infection and improve digestion,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.093,
+      "end": 275.393,
+      "label": "the spider monkey eats cool clumps of clay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 275.393,
+      "end": 276.613,
+      "label": "So, there you have it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 276.613,
+      "end": 279.513,
+      "label": "Agile, great grip and a healthy diet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 279.513,
+      "end": 281.343,
+      "label": "But what about the pygmy marmoset?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 281.343,
+      "end": 285.003,
+      "label": "He feeds on... Leaves? Berries?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.003,
+      "end": 286.083,
+      "label": "Bogeys. Bogeys?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 286.083,
+      "end": 289.873,
+      "label": "Only joking, it's gummy tree sap, actually.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.873,
+      "end": 292.593,
+      "label": "A lot of keepers chew gum, Barney,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.593,
+      "end": 295.413,
+      "label": "but you need more than stickiness to stop a penalty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.413,
+      "end": 299.113,
+      "label": "Anyway, the spider monkey had already been selected by the old manager.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 299.113,
+      "end": 300.233,
+      "label": "Fair play.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.233,
+      "end": 301.453,
+      "label": "The green goalie jersey",
+      "tier": "subtitle"
+    },
+    {
+      "start": 301.453,
+      "end": 302.913,
+      "label": "goes to the spider monkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 302.913,
+      "end": 304.503,
+      "label": "Let's just hope he doesn't have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 304.503,
+      "end": 306.193,
+      "label": "clay feet as well as clay breath.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.193,
+      "end": 308.113,
+      "label": "That's the goalkeeper sorted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 308.113,
+      "end": 310.923,
+      "label": "The spine of the team is looking strong already.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 312.943,
+      "end": 315.523,
+      "label": "I'm just getting some new information",
+      "tier": "subtitle"
+    },
+    {
+      "start": 315.523,
+      "end": 318.943,
+      "label": "that the Latin American All-stars are on the verge",
+      "tier": "subtitle"
+    },
+    {
+      "start": 318.943,
+      "end": 320.813,
+      "label": "of appointing a new manager!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.813,
+      "end": 323.913,
+      "label": "There's more news on that as we receive it, Barney.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 323.913,
+      "end": 327.143,
+      "label": "More news on that as we receive it, Barney, indeed, Brian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 329.633,
+      "end": 331.503,
+      "label": "Um, yes. OK, right,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 331.503,
+      "end": 334.133,
+      "label": "let's move on to the defence line-up, shall we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 334.133,
+      "end": 335.163,
+      "label": "First up, we have",
+      "tier": "subtitle"
+    },
+    {
+      "start": 335.163,
+      "end": 336.473,
+      "label": "a great player on the wing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.473,
+      "end": 337.923,
+      "label": "it's the fringe-lipped bat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.923,
+      "end": 338.963,
+      "label": "from Panama,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 338.963,
+      "end": 340.033,
+      "label": "Batistuta.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 340.033,
+      "end": 341.583,
+      "label": "No time for fringe players,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.583,
+      "end": 344.353,
+      "label": "this is all about the first team, 110%, all the way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 344.353,
+      "end": 346.883,
+      "label": "What's going on here? Is it floodlight failure?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 346.883,
+      "end": 348.523,
+      "label": "I don't understand. No, Barney,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 348.523,
+      "end": 351.853,
+      "label": "the fringe-lipped bat is just showing us his natural pitch sense.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 351.853,
+      "end": 357.243,
+      "label": "Thanks to his powers of echolocation, he can even play in pitch black.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 357.243,
+      "end": 359.823,
+      "label": "I'm not sure how pleased the new manager will be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 359.823,
+      "end": 362.963,
+      "label": "that his player has been caught out the night before a big game.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.943,
+      "end": 366.473,
+      "label": "Oh, I'm just receiving confirmation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 366.473,
+      "end": 369.143,
+      "label": "that we can go over for a press conference right now",
+      "tier": "subtitle"
+    },
+    {
+      "start": 369.143,
+      "end": 370.743,
+      "label": "to meet the new boss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.743,
+      "end": 374.073,
+      "label": "Yeah, I'm Venus Cardelus,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.073,
+      "end": 377.163,
+      "label": "I'm delighted to be taking over as the new boss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 377.163,
+      "end": 379.503,
+      "label": "Such a fantastic team of players.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 379.503,
+      "end": 383.863,
+      "label": "So how do you react to the all night partying of the bat?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.863,
+      "end": 387.103,
+      "label": "I heard about that, I'll have a word with the boy about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 387.103,
+      "end": 388.883,
+      "label": "Not too happy. Not too happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.883,
+      "end": 392.493,
+      "label": "Well, that was interesting, but let's get back to the fringe-lipped bat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 392.493,
+      "end": 396.663,
+      "label": "who is currently showing off his ability to pick off the opposition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 398.353,
+      "end": 401.583,
+      "label": "That was a cracking press conference. Brian, you were saying?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 404.073,
+      "end": 406.983,
+      "label": "The fringe-lipped bat has the incredible ability",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.983,
+      "end": 410.263,
+      "label": "of telling whether or not a frog is poisonous or not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 410.263,
+      "end": 412.843,
+      "label": "By listening to the frog's call with those sensitive ears,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 412.843,
+      "end": 416.263,
+      "label": "he can tell a frog that's good to eat from one that isn't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 416.263,
+      "end": 419.073,
+      "label": "Excellent, so we've got a defender that can eat frogs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.073,
+      "end": 421.093,
+      "label": "That'll come in really useful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 421.093,
+      "end": 423.993,
+      "label": "So, the fringe-lipped bat is the ideal link man",
+      "tier": "subtitle"
+    },
+    {
+      "start": 423.993,
+      "end": 426.243,
+      "label": "to take the ball from the spider monkey,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 426.243,
+      "end": 428.733,
+      "label": "as they are both careful about what they eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.733,
+      "end": 430.653,
+      "label": "Good diet leads to good fitness,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 430.653,
+      "end": 431.683,
+      "label": "I always said that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 431.683,
+      "end": 433.603,
+      "label": "Who's next on our defence line-up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 433.603,
+      "end": 435.953,
+      "label": "Our next defender is also the team captain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.563,
+      "end": 440.593,
+      "label": "He's menacing...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 440.593,
+      "end": 443.073,
+      "label": "..cunning...and a real predator.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 444.383,
+      "end": 447.953,
+      "label": "Just the kind to lead by example, it's the caiman,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 447.953,
+      "end": 448.983,
+      "label": "Caimandrinho.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 450.903,
+      "end": 454.283,
+      "label": "Let's take a look at some of his recent performances, shall we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 454.283,
+      "end": 455.923,
+      "label": "He leaps into the air with vigour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 455.923,
+      "end": 459.483,
+      "label": "crashing down on to the fish in the water below to stun them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 459.483,
+      "end": 461.173,
+      "label": "What a stunning player!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 464.643,
+      "end": 465.673,
+      "label": "On me head!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 467.923,
+      "end": 468.903,
+      "label": "Referee!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.593,
+      "end": 472.653,
+      "label": "Just look at how good he is in the air!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.653,
+      "end": 476.683,
+      "label": "But they're only playing against tiddly little fish, he's enormous!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 476.683,
+      "end": 478.513,
+      "label": "That's hardly a real test.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 478.513,
+      "end": 479.873,
+      "label": "This is just his warm up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.873,
+      "end": 482.313,
+      "label": "He'll happily take on amphibians, water birds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 482.313,
+      "end": 485.593,
+      "label": "and even wild pig, catching his target prey with one swift bite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 485.593,
+      "end": 487.183,
+      "label": "That ability to go with the flow",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.183,
+      "end": 490.513,
+      "label": "makes the caiman a deadly force in the centre of defence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.513,
+      "end": 492.903,
+      "label": "And he links nicely to the fringe-lipped bat,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 492.903,
+      "end": 495.343,
+      "label": "as they're both great players in the air.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 495.343,
+      "end": 498.763,
+      "label": "They haven't been wasting their time in the rainforest, have they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 498.763,
+      "end": 501.863,
+      "label": "This is beginning to look like a solid outfit. Indeed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 501.863,
+      "end": 505.043,
+      "label": "Now let's see who's the third member of our defence line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 505.043,
+      "end": 507.953,
+      "label": "It's the brown pelican, Browpeldo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.953,
+      "end": 510.393,
+      "label": "I know for a fact that the new manager is a big fan",
+      "tier": "subtitle"
+    },
+    {
+      "start": 510.393,
+      "end": 512.263,
+      "label": "of the swift, attacking defender.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.263,
+      "end": 515.503,
+      "label": "But wouldn't this brown pelican be the perfect wing back?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 515.503,
+      "end": 518.873,
+      "label": "Wing back? Get it? Yes, she's got wings, well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 518.873,
+      "end": 522.013,
+      "label": "But why else is the pelican in our team line-up?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.013,
+      "end": 523.843,
+      "label": "For starters, Mexico's brown pelican",
+      "tier": "subtitle"
+    },
+    {
+      "start": 523.843,
+      "end": 525.953,
+      "label": "doesn't mind playing in wet weather,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 525.953,
+      "end": 528.303,
+      "label": "she's the most sea-faring of all pelicans.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 528.303,
+      "end": 530.783,
+      "label": "Her real skill is accuracy to the target.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.783,
+      "end": 533.923,
+      "label": "She's the only pelican to use plunge-diving to catch her prey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 533.923,
+      "end": 536.789,
+      "label": "Hang on, you said \"diving.\" Isn't that cheating?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.789,
+      "end": 538.479,
+      "label": "Plunge-diving, a great technique",
+      "tier": "subtitle"
+    },
+    {
+      "start": 538.479,
+      "end": 541.149,
+      "label": "for getting quickly to a fast-moving target, like fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 541.149,
+      "end": 542.549,
+      "label": "Or a ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 542.549,
+      "end": 546.769,
+      "label": "Of course, she can spot a fish over 20 metres away,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 546.769,
+      "end": 549.769,
+      "label": "and hit the water at 70 kilometres per hour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 549.769,
+      "end": 552.259,
+      "label": "Wow, that's high-impact stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.059,
+      "end": 555.539,
+      "label": "She must have a big BILL for all her physio!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 555.539,
+      "end": 556.759,
+      "label": "Ha-ha, very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 556.759,
+      "end": 561.869,
+      "label": "Actually, air sacks under her skin cushion the impact of the water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 561.869,
+      "end": 565.479,
+      "label": "A great athlete and a great sweeper, what a player.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.479,
+      "end": 567.019,
+      "label": "Here, let me help you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 567.019,
+      "end": 569.839,
+      "label": "Oi, that's my fish! Give it back!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 569.839,
+      "end": 573.209,
+      "label": "Hmm, looks like concentration might be an issue, though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.209,
+      "end": 575.279,
+      "label": "Not really. You see, that bill pouch",
+      "tier": "subtitle"
+    },
+    {
+      "start": 575.279,
+      "end": 577.899,
+      "label": "is nearly three times as big as her stomach,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 577.899,
+      "end": 580.529,
+      "label": "and can hold three gallons of water and fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 580.529,
+      "end": 583.239,
+      "label": "That's like 77 bowls of porridge,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 583.239,
+      "end": 585.729,
+      "label": "so it can afford to lose the odd fish or two.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 585.729,
+      "end": 588.029,
+      "label": "Yes, but what's really great about this player",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.029,
+      "end": 589.999,
+      "label": "is her commitment to the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 589.999,
+      "end": 592.759,
+      "label": "As you can see, she's been working with the youth team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.759,
+      "end": 595.479,
+      "label": "A guiding hand, is that what you're about to tell me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.479,
+      "end": 598.899,
+      "label": "Oh! She's just stepped on one of the apprentices!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 598.899,
+      "end": 602.089,
+      "label": "Oh, nice, now she just poops on him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 602.089,
+      "end": 604.619,
+      "label": "Fully justified. Our brown pelican",
+      "tier": "subtitle"
+    },
+    {
+      "start": 604.619,
+      "end": 607.719,
+      "label": "will poop on its chicks to keep them cool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 607.719,
+      "end": 610.669,
+      "label": "I think it's an excellent new training technique.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.669,
+      "end": 612.449,
+      "label": "Well, it's certainly different.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 614.039,
+      "end": 617.139,
+      "label": "So, the brown pelican connects to the caiman because...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.139,
+      "end": 618.829,
+      "label": "They both look good in shorts?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 618.829,
+      "end": 622.529,
+      "label": "They both hit the right target every time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.529,
+      "end": 624.969,
+      "label": "Making the brown pelican the ideal defender",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.969,
+      "end": 626.699,
+      "label": "to take the ball from the caiman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.109,
+      "end": 631.339,
+      "label": "So, the bat, the caiman and the pelican are shaping up nicely",
+      "tier": "subtitle"
+    },
+    {
+      "start": 631.339,
+      "end": 633.169,
+      "label": "as one great defensive unit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 633.169,
+      "end": 636.259,
+      "label": "I think their new manager, Cardelus, really knows his stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 638.609,
+      "end": 641.279,
+      "label": "I'm a bit suspicious about this new manager,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 641.279,
+      "end": 644.049,
+      "label": "there's something about him I just don't get.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 644.049,
+      "end": 645.449,
+      "label": "Don't be so silly, Brian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 645.449,
+      "end": 647.369,
+      "label": "He's a football man, through and through.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.369,
+      "end": 649.619,
+      "label": "And rather good looking, don't you think?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 649.619,
+      "end": 652.479,
+      "label": "Not especially, I don't really like moustaches.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 652.479,
+      "end": 654.409,
+      "label": "Then you're in the wrong game, Brian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.409,
+      "end": 657.729,
+      "label": "If you can't wear a moustache proudly in football, where can you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 659.189,
+      "end": 662.049,
+      "label": "Let's move on to that tricky right back position, Barney.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 662.049,
+      "end": 665.699,
+      "label": "Here we have, fresh in from Galapagos United,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 665.699,
+      "end": 667.479,
+      "label": "a sleek, seamless player.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 667.479,
+      "end": 668.839,
+      "label": "The sea lion, Sealmino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 668.839,
+      "end": 670.529,
+      "label": "In tandem with the brown pelican,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 670.529,
+      "end": 673.059,
+      "label": "I can't think of a better pair on the defence line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.059,
+      "end": 674.839,
+      "label": "Yes, but Sealmino seems to be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 674.839,
+      "end": 677.699,
+      "label": "mopping up more of the sun than the opposition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 677.699,
+      "end": 680.469,
+      "label": "He's still suffering with a hamstring injury,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 680.469,
+      "end": 683.699,
+      "label": "so has to undergo vigorous physio with the lava lizard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 683.699,
+      "end": 686.049,
+      "label": "We'll have no more sliding tackles from you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 686.049,
+      "end": 689.709,
+      "label": "At 250 kilograms, he's got a lot of weight to pull around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.709,
+      "end": 692.939,
+      "label": "Wow! That's like four Gemmas, after a slice of chocolate cake",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.939,
+      "end": 694.909,
+      "label": "and six raspberry ripple ice-creams!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 694.909,
+      "end": 697.159,
+      "label": "Hardly a sportsman's physique.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 697.159,
+      "end": 699.599,
+      "label": "But a powerful presence to block those passes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 701.099,
+      "end": 703.349,
+      "label": "Hey, ugly, get off my beach!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 703.769,
+      "end": 706.209,
+      "label": "It's my beach!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.209,
+      "end": 707.609,
+      "label": "Step outside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 707.609,
+      "end": 710.799,
+      "label": "Hang on, what's Sealmino doing here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 712.389,
+      "end": 714.969,
+      "label": "He's throwing his weight around a bit, isn't he?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 714.969,
+      "end": 717.129,
+      "label": "He's just defending his territory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 717.129,
+      "end": 720.969,
+      "label": "The male sea lion loses his territory, on average, every 27 days,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 720.969,
+      "end": 722.569,
+      "label": "to some young upstart.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 722.569,
+      "end": 726.039,
+      "label": "A good tournament player, maybe, but not much good for a full season.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 726.039,
+      "end": 729.549,
+      "label": "And too prone to injury, one for the subs bench, I think.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 729.549,
+      "end": 731.429,
+      "label": "Not so fast. Take a look at",
+      "tier": "subtitle"
+    },
+    {
+      "start": 731.429,
+      "end": 733.769,
+      "label": "Sealmino's streamlined, seamless play.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 733.769,
+      "end": 735.689,
+      "label": "He's sure to be an asset on the pitch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 735.689,
+      "end": 737.609,
+      "label": "Is that a Mexican wave?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 737.609,
+      "end": 742.959,
+      "label": "Very funny! His bad temper might make him a risky choice for the team,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 742.959,
+      "end": 746.849,
+      "label": "but his confidence in the water puts him on the front line of defence",
+      "tier": "subtitle"
+    },
+    {
+      "start": 746.849,
+      "end": 748.399,
+      "label": "for those rainforest fixtures.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.399,
+      "end": 749.799,
+      "label": "Hello, Mum!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 749.799,
+      "end": 751.909,
+      "label": "Surf's up, dude! Woo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 751.909,
+      "end": 755.849,
+      "label": "So he's very talented in the water, just like the brown pelican.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 755.849,
+      "end": 757.489,
+      "label": "Great stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.489,
+      "end": 759.789,
+      "label": "So, that's the final defender in position.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 759.789,
+      "end": 761.149,
+      "label": "Magic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 765.789,
+      "end": 769.209,
+      "label": "Let's take a look at how this defence unit shape up together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 769.209,
+      "end": 773.709,
+      "label": "Yes, it's time for the pre-match zonal analysis sector...thingy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 775.119,
+      "end": 778.449,
+      "label": "I was thinking more of a reminder of what we've seen so far, Brian.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 778.449,
+      "end": 779.619,
+      "label": "Oh, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.599,
+      "end": 782.199,
+      "label": "First up, and at his agile best",
+      "tier": "subtitle"
+    },
+    {
+      "start": 782.199,
+      "end": 783.229,
+      "label": "between the sticks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.229,
+      "end": 785.709,
+      "label": "was the goalkeeping spider monkey, Monkinho!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 785.709,
+      "end": 789.929,
+      "label": "This stopper had the edge and the reach over his pygmy primate cousin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.929,
+      "end": 791.379,
+      "label": "Picking up the ball from his",
+      "tier": "subtitle"
+    },
+    {
+      "start": 791.379,
+      "end": 792.789,
+      "label": "goalkeeper is Batistuta,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 792.789,
+      "end": 794.809,
+      "label": "the fringe-lipped bat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 794.809,
+      "end": 798.419,
+      "label": "A smart diet regime makes Batistuta the ideal link man",
+      "tier": "subtitle"
+    },
+    {
+      "start": 798.419,
+      "end": 800.479,
+      "label": "for his clay-eating team-mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 802.589,
+      "end": 805.449,
+      "label": "Holding the line and leading by fierce example,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.449,
+      "end": 807.979,
+      "label": "is the caiman captain, Caimandrinho.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 807.979,
+      "end": 810.509,
+      "label": "Just like Batistuta, his great skill in the air",
+      "tier": "subtitle"
+    },
+    {
+      "start": 810.509,
+      "end": 812.619,
+      "label": "is sure to get the team leaping for glory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.619,
+      "end": 815.809,
+      "label": "Next up is Browpeldo, the brown pelican.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.809,
+      "end": 817.399,
+      "label": "Her precision to the target",
+      "tier": "subtitle"
+    },
+    {
+      "start": 817.399,
+      "end": 819.839,
+      "label": "makes her the perfect partner for the caiman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.589,
+      "end": 825.039,
+      "label": "Over on the right of defence",
+      "tier": "subtitle"
+    },
+    {
+      "start": 825.039,
+      "end": 826.399,
+      "label": "is the sea lion, Sealmino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 826.399,
+      "end": 828.419,
+      "label": "Together with the brown pelican,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 828.419,
+      "end": 830.809,
+      "label": "their skills in the water are sure to carry the team",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.809,
+      "end": 832.499,
+      "label": "through the wet weather games.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.529,
+      "end": 836.109,
+      "label": "So that's five on the list and six to go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 836.109,
+      "end": 839.199,
+      "label": "I think we've got a pretty solid defence there, Barney.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 839.199,
+      "end": 841.969,
+      "label": "But they'll need to get the ball up the field, won't they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.969,
+      "end": 845.249,
+      "label": "Absolutely, so let's move on to take a look at the midfield players.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 846.839,
+      "end": 850.539,
+      "label": "What would you say characterises a Latin American midfielder, Brian?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.539,
+      "end": 852.889,
+      "label": "Speed? Skill? Agility?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 852.889,
+      "end": 856.539,
+      "label": "We're currently waiting on the new manager to decide who to choose",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.539,
+      "end": 858.509,
+      "label": "for that first midfield position.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 858.509,
+      "end": 862.449,
+      "label": "Going head to head for a place on the team are two Cuban internationals -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.449,
+      "end": 865.729,
+      "label": "Saoulle the sailfish, and Delphino, the spinner dolphin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.729,
+      "end": 866.809,
+      "label": "Woo-hoo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 866.809,
+      "end": 869.389,
+      "label": "Let's look at what they're made of.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 870.889,
+      "end": 874.689,
+      "label": "Wow, just look at how quickly this team of spinners move,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 874.689,
+      "end": 877.219,
+      "label": "they'll have no trouble getting to the ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 878.389,
+      "end": 879.609,
+      "label": "Woo-hoo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 879.609,
+      "end": 882.839,
+      "label": "Showboating, showboating, plain and simple.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.839,
+      "end": 884.439,
+      "label": "We can't have that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 884.439,
+      "end": 887.389,
+      "label": "No, Barney, it may actually be a clever way of communicating.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.389,
+      "end": 889.449,
+      "label": "This lot are real team players.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 889.449,
+      "end": 892.029,
+      "label": "OK, maybe with a touch of ego thrown in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 892.029,
+      "end": 893.299,
+      "label": "Back of the net!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 893.299,
+      "end": 895.079,
+      "label": "The jury's still out for me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 895.079,
+      "end": 898.409,
+      "label": "Let's have a look at the sailfish, no doubts about this fella.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.409,
+      "end": 900.419,
+      "label": "Well, he's pretty sleek.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 900.419,
+      "end": 903.049,
+      "label": "He'll certainly add a bit of style to the team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.049,
+      "end": 905.199,
+      "label": "Just look at that slender...beak?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 905.199,
+      "end": 906.609,
+      "label": "Nose?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.609,
+      "end": 908.489,
+      "label": "It's actually his upper jaw,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.489,
+      "end": 909.989,
+      "label": "it juts out to form a long spear,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 909.989,
+      "end": 913.309,
+      "label": "which he will sometimes use to stun or skewer his prey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 913.309,
+      "end": 916.409,
+      "label": "I hope the opposition stays out of his way!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 916.409,
+      "end": 918.519,
+      "label": "And what a beautiful fin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.519,
+      "end": 920.389,
+      "label": "I'm not Finnish, I'm from Cuba!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 920.389,
+      "end": 923.159,
+      "label": "The characteristic sail helps Saoulle to round up the ball,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 923.159,
+      "end": 925.459,
+      "label": "setting him apart from other midfielders.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 926.629,
+      "end": 928.499,
+      "label": "That's a funny looking ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 928.499,
+      "end": 930.099,
+      "label": "It's a ball of fish,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 930.099,
+      "end": 932.959,
+      "label": "and that sail helps him keep them together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 932.959,
+      "end": 934.779,
+      "label": "making them easier to catch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 934.779,
+      "end": 937.829,
+      "label": "Just look at the way he brings his team-mates into play here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.829,
+      "end": 940.969,
+      "label": "Look, they're doing that ball thing again. Come on, lads, game on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 940.969,
+      "end": 944.019,
+      "label": "Quick, make a circle! Round and round and round.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 944.019,
+      "end": 947.439,
+      "label": "Shouldn't we make a different shape? Like a triangle or something?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.439,
+      "end": 951.989,
+      "label": "But it looks like Delphino has some great skills on the ball, too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.989,
+      "end": 953.629,
+      "label": "Volley, go on, volley it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 953.629,
+      "end": 956.349,
+      "label": "That's not a ball, it's a lump of seaweed!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 956.349,
+      "end": 957.379,
+      "label": "On me head!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 957.379,
+      "end": 961.179,
+      "label": "If you can have a ball made of fish, you can have a ball made of seaweed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 961.179,
+      "end": 963.609,
+      "label": "Just look at the way he handles the ball there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.609,
+      "end": 967.319,
+      "label": "You're not allowed to handle the ball, this is football!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 967.319,
+      "end": 969.619,
+      "label": "Flipper-ball! Hand-ball, flipper-ball,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 969.619,
+      "end": 972.189,
+      "label": "what we've got here is a clear case of hand-balls,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.189,
+      "end": 974.299,
+      "label": "so I'm afraid it's a red card for this lot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.409,
+      "end": 980.489,
+      "label": "Did I happen to mention the sailfish is the fastest fish in the sea?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.489,
+      "end": 983.119,
+      "label": "It can travel at around 110 kilometres an hour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 983.119,
+      "end": 984.239,
+      "label": "OK, news just in,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 984.239,
+      "end": 986.579,
+      "label": "we're being told that the new manager has chosen",
+      "tier": "subtitle"
+    },
+    {
+      "start": 986.579,
+      "end": 990.099,
+      "label": "Saoulle the sailfish for the right side of the midfield",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.099,
+      "end": 992.159,
+      "label": "to work in tandem with the sea lion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 993.239,
+      "end": 994.269,
+      "label": "Spot on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.269,
+      "end": 996.849,
+      "label": "With the ball passing between this streamlined duo,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 996.849,
+      "end": 998.729,
+      "label": "we're bound to see some seamless play.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 998.729,
+      "end": 1000.699,
+      "label": "Their collective speed will provide",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1000.699,
+      "end": 1001.729,
+      "label": "some great overlaps",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1001.729,
+      "end": 1003.269,
+      "label": "as the game gets into its flow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.269,
+      "end": 1005.239,
+      "label": "Let's hope the pitch is waterlogged,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1005.239,
+      "end": 1007.959,
+      "label": "to help the performance of these two marine marvels.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1007.959,
+      "end": 1010.449,
+      "label": "Who's next on the team sheet for midfield?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1010.449,
+      "end": 1014.899,
+      "label": "Next up is a player with great speed, style and flair.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1014.899,
+      "end": 1017.759,
+      "label": "Three great ingredients for an attacking midfielder.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1017.759,
+      "end": 1019.209,
+      "label": "Let me guess - Humandrino?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.209,
+      "end": 1021.739,
+      "label": "Swordbilldo. Billeko!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1023.429,
+      "end": 1024.459,
+      "label": "Lionel, actually.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1026.709,
+      "end": 1030.839,
+      "label": "Lionel comes from a large family of footballing hummingbirds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1030.839,
+      "end": 1034.169,
+      "label": "and they all have super speed and manoeuvrability in their genes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1034.169,
+      "end": 1036.979,
+      "label": "But you can't wear jeans to play football! Whatever next?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1036.979,
+      "end": 1040.259,
+      "label": "Hummingbirds may be small, but they are magic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.259,
+      "end": 1043.119,
+      "label": "They can flap their wings up to 80 times per second",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1043.119,
+      "end": 1047.099,
+      "label": "and can fly up, down, left, right and even backwards.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1047.099,
+      "end": 1049.069,
+      "label": "That's like the Robinho swizzle-dip",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.069,
+      "end": 1050.999,
+      "label": "and Tevez curl twirl rolled into one!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1050.999,
+      "end": 1054.789,
+      "label": "And they can fly at up to 85 kilometres per hour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1054.789,
+      "end": 1056.859,
+      "label": "That's 400 body lengths per second.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.859,
+      "end": 1058.589,
+      "label": "Uh, OK, is that all?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1058.589,
+      "end": 1062.289,
+      "label": "Well, Lionel is a sword-billed hummingbird,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.289,
+      "end": 1066.139,
+      "label": "so he has a beak that is four times the length of his body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1066.139,
+      "end": 1068.389,
+      "label": "As well as being super quick to the ball,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.389,
+      "end": 1071.619,
+      "label": "he can get himself into some seriously sweet scoring positions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.619,
+      "end": 1072.839,
+      "label": "That is impressive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1072.839,
+      "end": 1075.039,
+      "label": "With the joint speed and manoeuvrability",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1075.039,
+      "end": 1076.589,
+      "label": "of Saoulle the sailfish,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1076.589,
+      "end": 1079.539,
+      "label": "these sword billed wanderers make a great midfield pair.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1083.059,
+      "end": 1085.729,
+      "label": "So, that's two of our four midfielders sorted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1085.729,
+      "end": 1088.259,
+      "label": "I have to say, there's a lot of flair in this team,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.259,
+      "end": 1091.779,
+      "label": "but they're going to need some fancy footwork to keep hold of the ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1093.939,
+      "end": 1096.229,
+      "label": "Next in the line-up, in the centre of midfield",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1096.229,
+      "end": 1098.199,
+      "label": "is the wire-tailed manakin, Mankie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1098.199,
+      "end": 1100.639,
+      "label": "This pretty-boy is a great pitch communicator",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.639,
+      "end": 1102.419,
+      "label": "and definitely one for the ladies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1102.419,
+      "end": 1104.389,
+      "label": "Mankie, nice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.389,
+      "end": 1106.919,
+      "label": "Take a look at this training ground footage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.919,
+      "end": 1108.839,
+      "label": "Just look at the all-round beauty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1108.839,
+      "end": 1111.939,
+      "label": "elegance and grace of this Ecuadorian international.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1113.859,
+      "end": 1117.799,
+      "label": "That proves nothing, he's just dancing around like Drogba.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1117.799,
+      "end": 1119.199,
+      "label": "Or Peter Crouch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.519,
+      "end": 1123.989,
+      "label": "This stylish player uses his tail to signal to his team-mates,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1123.989,
+      "end": 1126.839,
+      "label": "so they can then play the ball exactly where he wants it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1126.839,
+      "end": 1128.719,
+      "label": "Fabulous team player!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1128.719,
+      "end": 1132.419,
+      "label": "It's a Latin American Footballer Of The Year Award for this fella.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1132.419,
+      "end": 1136.449,
+      "label": "Oh, er, yeah. I'd just like to thank my hairstylist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1137.529,
+      "end": 1141.239,
+      "label": "Oh, I see! He shakes his tail-feather like no-one else,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1141.239,
+      "end": 1144.139,
+      "label": "making him a real heartthrob with the WAGs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.139,
+      "end": 1147.799,
+      "label": "Oh, yes! These display matches may be the only chance he gets",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.799,
+      "end": 1149.669,
+      "label": "to build up his female fan base.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1149.669,
+      "end": 1152.859,
+      "label": "OK, so the manakin takes the centre of attention in midfield",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1152.859,
+      "end": 1154.169,
+      "label": "with his groovy moves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.169,
+      "end": 1155.769,
+      "label": "Paired with the hummingbird,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1155.769,
+      "end": 1158.769,
+      "label": "there's no shortage of graceful, stylish manoeuvres here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.769,
+      "end": 1161.629,
+      "label": "That's three of our four midfielders sorted, Barney.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1161.629,
+      "end": 1164.069,
+      "label": "Well, whilst you try and digest that, Brian,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1164.069,
+      "end": 1167.209,
+      "label": "I'm going to head to the dressing room and smooth things over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1168.569,
+      "end": 1170.959,
+      "label": "Er, right. Um, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1170.959,
+      "end": 1173.959,
+      "label": "Let's find out who's going to be the final midfield player...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1173.959,
+      "end": 1176.999,
+      "label": "Oh, hang on. It seems we can go over to the tunnel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1176.999,
+      "end": 1179.439,
+      "label": "for another pre-match chat with Bobvado Cardelus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1179.439,
+      "end": 1182.349,
+      "label": "So, Bob, how do you react to accusations that your team is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1182.349,
+      "end": 1186.149,
+      "label": "lightweight, showboating, preening and lacking any real toughness?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1186.149,
+      "end": 1188.539,
+      "label": "Well, you wouldn't be saying that if I put you in the room",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1188.539,
+      "end": 1190.929,
+      "label": "with our team captain, the caiman, now, would you? Er, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1190.929,
+      "end": 1195.289,
+      "label": "No, you'd probably be saying, \"Ee! Agh! Help!\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.289,
+      "end": 1196.929,
+      "label": "Ha ha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1196.929,
+      "end": 1201.009,
+      "label": "But now, I have taken the criticism on board and I'd like to announce",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1201.009,
+      "end": 1202.649,
+      "label": "a shock change in midfield.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1202.649,
+      "end": 1205.549,
+      "label": "Hey, wait a minute. I can play in that position.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1205.549,
+      "end": 1207.049,
+      "label": "No, you're off the team, mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1207.049,
+      "end": 1210.009,
+      "label": "I want a bit of aggression and control at the same time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1210.009,
+      "end": 1212.489,
+      "label": "so I'm going to put in the coati.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1214.608,
+      "end": 1216.008,
+      "label": "Well, that is a surprise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1216.008,
+      "end": 1222.198,
+      "label": "Carlo the coati is noted for his varied diet and scavenging tactics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1222.198,
+      "end": 1224.358,
+      "label": "As you can see from his past performances,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1224.358,
+      "end": 1225.668,
+      "label": "he's a real team player.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1225.668,
+      "end": 1228.948,
+      "label": "Hang on, he's just milling around, isn't he? Avoiding the action!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1228.948,
+      "end": 1230.728,
+      "label": "I'm beginning to wonder if the manager has made a mistake.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1230.728,
+      "end": 1234.858,
+      "label": "It may look like that, but that's because he's very sociable,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1234.858,
+      "end": 1237.668,
+      "label": "roaming around in groups in search of good pickings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1237.668,
+      "end": 1241.468,
+      "label": "He has a real team ethic as well as being a supreme scavenger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1241.468,
+      "end": 1243.668,
+      "label": "No prey is too dirty, or too ugly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1243.668,
+      "end": 1247.418,
+      "label": "This one will always get stuck in when the other midfielders won't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1249.058,
+      "end": 1251.078,
+      "label": "Hm! Needs some brown sauce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.078,
+      "end": 1254.408,
+      "label": "He also has a little trick up his tail",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1254.408,
+      "end": 1256.468,
+      "label": "that might surprise the opposition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1256.468,
+      "end": 1258.908,
+      "label": "He holds it up in the air to keep the team together",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1258.908,
+      "end": 1261.248,
+      "label": "and moves it around to signal to the others.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1261.248,
+      "end": 1263.078,
+      "label": "It also gives him great balance,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1263.078,
+      "end": 1266.168,
+      "label": "so he won't get knocked off his feet by his opponents.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.168,
+      "end": 1268.888,
+      "label": "So he can coordinate a whole team with just his tail?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1268.888,
+      "end": 1271.888,
+      "label": "Yep. He also has reversible ankle bones",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.888,
+      "end": 1276.248,
+      "label": "which enable him to climb down trees head first. Fancy footwork indeed!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1276.248,
+      "end": 1281.268,
+      "label": "So Carlo the coati is a perfect team-mate for Mankie the manakin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1281.268,
+      "end": 1284.458,
+      "label": "Because they both prefer a cream tea to a slice of orange at half-time?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1284.458,
+      "end": 1286.938,
+      "label": "No! Using their tails!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1286.938,
+      "end": 1289.328,
+      "label": "They both have great communication skills,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1289.328,
+      "end": 1291.958,
+      "label": "which help to keep the team on the ball at all times.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1291.958,
+      "end": 1294.958,
+      "label": "The coati joins the sailfish, hummingbird and manakin",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1294.958,
+      "end": 1296.598,
+      "label": "to complete the midfield.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1297.718,
+      "end": 1300.578,
+      "label": "Attack! Attack! Atta-a-a-ack!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1300.578,
+      "end": 1304.428,
+      "label": "Calm down! This is what Latin American football's all about.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.428,
+      "end": 1307.658,
+      "label": "From the Uruguay World Cup in 1930 to Mexico '86,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1307.658,
+      "end": 1311.408,
+      "label": "nothing says Latin American football more than attack.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1311.408,
+      "end": 1313.708,
+      "label": "It's not about moustaches any more then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1313.708,
+      "end": 1316.288,
+      "label": "It's all about the whiskers, baby.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1316.288,
+      "end": 1318.858,
+      "label": "And this cat has plenty of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.178,
+      "end": 1321.908,
+      "label": "Pretty!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1321.908,
+      "end": 1324.678,
+      "label": "And deadly. This is Marcello the margay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1327.348,
+      "end": 1331.428,
+      "label": "As sleek and nimble a goal-mouth predator as you are likely to find.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1331.428,
+      "end": 1332.978,
+      "label": "Great technique there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.978,
+      "end": 1335.688,
+      "label": "Just look at how he stalks around the penalty box in",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1335.688,
+      "end": 1338.788,
+      "label": "the same way as he protects the boundaries of his territory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1338.788,
+      "end": 1341.738,
+      "label": "Boom! On target! Back of the net.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1341.738,
+      "end": 1345.158,
+      "label": "Not only is this Brazilian predator deadly in the box,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1345.158,
+      "end": 1349.708,
+      "label": "he also has fantastic footwork. He's running away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1349.708,
+      "end": 1353.268,
+      "label": "Behave! He's tracking back. Just look at those feet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.268,
+      "end": 1357.258,
+      "label": "He can almost invert them completely to keep a firm grip on the surface",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1357.258,
+      "end": 1360.158,
+      "label": "as he nimbly gets back to help the midfield.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1360.158,
+      "end": 1364.098,
+      "label": "Hang on! It's just a butterfly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.098,
+      "end": 1367.058,
+      "label": "A great striker just makes it look easy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1367.058,
+      "end": 1369.168,
+      "label": "Haven't you noticed it's dark? Oh, yeah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.168,
+      "end": 1373.198,
+      "label": "The margay is nocturnal. He prefers to play at night,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1373.198,
+      "end": 1377.368,
+      "label": "liking nothing more than the midweek floodlit atmosphere of a cup tie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1377.368,
+      "end": 1381.538,
+      "label": "But Latin America is being played here at 3pm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1381.538,
+      "end": 1383.038,
+      "label": "That won't be a problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1383.038,
+      "end": 1386.458,
+      "label": "A mangay's dappled coat provides him with excellent camouflage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.458,
+      "end": 1389.088,
+      "label": "So he'll still be able to shake free his opponents",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.088,
+      "end": 1391.388,
+      "label": "and travel around the pitch undetected.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1391.388,
+      "end": 1393.918,
+      "label": "Even in broad daylight. Blink and you'll miss him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1393.918,
+      "end": 1398.038,
+      "label": "Precisely. So there we have our first striker, Marcello the margay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1398.038,
+      "end": 1401.978,
+      "label": "There should be a nice bit of link play between the coati and margay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1401.978,
+      "end": 1404.648,
+      "label": "Two nimble players with fancy footwork",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1404.648,
+      "end": 1406.898,
+      "label": "will ensure an efficient attack.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.898,
+      "end": 1409.668,
+      "label": "OK, so who's the other striker partnering the margay?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1411.678,
+      "end": 1414.818,
+      "label": "Well, this looks to be a controversial decision,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1414.818,
+      "end": 1417.638,
+      "label": "but it's the territorial maned wolf, Madaldo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1417.638,
+      "end": 1419.368,
+      "label": "A maned wolf? That's madness!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1419.368,
+      "end": 1423.078,
+      "label": "A dog playing alongside a cat? It'll never work!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1423.078,
+      "end": 1426.168,
+      "label": "Look at the poise of Madaldo! Look at the legs!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1426.168,
+      "end": 1429.918,
+      "label": "He can move when he wants to, use his height when he needs to,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1429.918,
+      "end": 1433.578,
+      "label": "strike like a real penalty-box predator.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.578,
+      "end": 1437.418,
+      "label": "That's a very non-league effort. Look at the opposition - a mouse!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1437.418,
+      "end": 1439.578,
+      "label": "Not top-flight, world-class performance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1439.578,
+      "end": 1441.778,
+      "label": "Even I'D look good against them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.778,
+      "end": 1446.228,
+      "label": "On the contrary, the maned wolf is the largest canine in Latin America,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1446.228,
+      "end": 1449.938,
+      "label": "an expert at playing on grass, a real lone hunter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1449.938,
+      "end": 1455.608,
+      "label": "And...he communicates by scent-marking with wee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1455.608,
+      "end": 1459.728,
+      "label": "Oh! Well, he's good at marking and protective of his territory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1459.728,
+      "end": 1462.828,
+      "label": "I can't see him liking the idea of joining a cat on the field",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1462.828,
+      "end": 1465.308,
+      "label": "but I guess he's a professional, so there we have it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1465.308,
+      "end": 1468.968,
+      "label": "Cat and dog! Margay and maned wolf.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.968,
+      "end": 1473.748,
+      "label": "Two great predatory attackers who are experts in protecting territory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1473.748,
+      "end": 1475.858,
+      "label": "The final additions to our line-up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1475.858,
+      "end": 1479.608,
+      "label": "OK, so time to take a look at the full team sheet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1479.608,
+      "end": 1482.988,
+      "label": "First up was Monkinho, the goalkeeping spider monkey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1482.988,
+      "end": 1486.598,
+      "label": "Super agile and as solid in goal as dried mud.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1486.598,
+      "end": 1489.598,
+      "label": "The ideal man to bring the ball into the back four",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1489.598,
+      "end": 1492.448,
+      "label": "is Batistuta, the fringe-lipped bat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1492.448,
+      "end": 1495.458,
+      "label": "Good diet leads to good sense for both these players.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1495.458,
+      "end": 1498.688,
+      "label": "The caiman captain, Caimandrinho has a taste for victory",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1498.688,
+      "end": 1501.218,
+      "label": "and is the perfect predator to head this all-star team.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1501.218,
+      "end": 1503.888,
+      "label": "He and the fringe-lipped bat are both excellent in the air",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1503.888,
+      "end": 1506.608,
+      "label": "and are sure to have the team leaping for glory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1506.608,
+      "end": 1509.048,
+      "label": "Next up is Browpeldo, the brown pelican.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1509.048,
+      "end": 1513.358,
+      "label": "Accuracy to the target makes him ideal to play beside the caiman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1513.358,
+      "end": 1515.798,
+      "label": "Next is the sea lion, Sealmino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1515.798,
+      "end": 1518.888,
+      "label": "A powerful player who might pack a punch, but with the brown pelican,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1518.888,
+      "end": 1521.888,
+      "label": "they're sure to win any wet-weather fixtures.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1521.888,
+      "end": 1524.848,
+      "label": "Next in line is sleek and powerful Saoulle the sailfish,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1524.848,
+      "end": 1526.768,
+      "label": "The fastest fish in football.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1526.768,
+      "end": 1530.328,
+      "label": "We'll see some streamlined, seamless play between him and the sea lion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1530.328,
+      "end": 1533.428,
+      "label": "With a similar physique is Lionel, the sword-billed hummingbird.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1533.428,
+      "end": 1537.408,
+      "label": "Equally quick and nippy, their joint speed and manoeuvrability",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1537.408,
+      "end": 1538.958,
+      "label": "will leave the opposition standing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1538.958,
+      "end": 1542.938,
+      "label": "In the middle of the park is... The swings? No, it's Mankie the manakin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1542.938,
+      "end": 1547.097,
+      "label": "Another stylish and graceful player to partner the hummingbird.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1547.097,
+      "end": 1551.137,
+      "label": "Shaking that tail-feather, he has great moves to communicate,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1551.137,
+      "end": 1553.857,
+      "label": "whilst making him a huge hit with the WAGS.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.857,
+      "end": 1556.287,
+      "label": "Collecting the ball from the manakin is Carlo the coati,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1556.287,
+      "end": 1557.507,
+      "label": "and equally good communicator.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1557.507,
+      "end": 1561.167,
+      "label": "Elective teamwork brings out the best in this player.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1561.167,
+      "end": 1564.727,
+      "label": "And playing the ball forward to attack, the coati links up with",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1564.727,
+      "end": 1566.367,
+      "label": "Marcello the margay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1566.367,
+      "end": 1571.057,
+      "label": "similarly fleet with flexible feet, it's a sure-footed combination.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.057,
+      "end": 1573.587,
+      "label": "This team is elevated from the lower leagues",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.587,
+      "end": 1578.227,
+      "label": "by another territorial pouncing predator - Madaldo the maned wolf.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1578.227,
+      "end": 1581.087,
+      "label": "What better time to prove he's top dog?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1581.087,
+      "end": 1584.227,
+      "label": "So there we have it, the final team line-up which should set them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1584.227,
+      "end": 1587.797,
+      "label": "well on their way to winning the Copa Latin American Championship.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.797,
+      "end": 1589.857,
+      "label": "Gemma Hunt. Football Show Latino.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.857,
+      "end": 1592.527,
+      "label": "Whilst we wait for the players to take to the pitch,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1592.527,
+      "end": 1595.107,
+      "label": "how do you react to suggestions that the cat and dog",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1595.107,
+      "end": 1597.077,
+      "label": "simply won't play together up front?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1597.077,
+      "end": 1599.467,
+      "label": "I think it's a lot of rubbish, Jeff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1599.467,
+      "end": 1603.687,
+      "label": "I've seen a dog and cat play before. They've a lot of history, sure,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1603.687,
+      "end": 1607.107,
+      "label": "but when it comes to football, they get on that pitch and score goals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.107,
+      "end": 1609.917,
+      "label": "and that's what football's all about. Once you score,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1609.917,
+      "end": 1612.217,
+      "label": "you win the game and people's hearts, Jeff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1612.217,
+      "end": 1615.077,
+      "label": "Right. Thank you. I think.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1615.077,
+      "end": 1616.767,
+      "label": "Is that the match ball? It is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.767,
+      "end": 1621.217,
+      "label": "I designed it myself... Oh, no! The ball!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1621.217,
+      "end": 1624.877,
+      "label": "Well, it looks like the new manager has let the match",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1624.877,
+      "end": 1628.717,
+      "label": "slip through his fingers even before the opposition has arrived.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1631.437,
+      "end": 1633.357,
+      "label": "Come here, you stupid ball.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1633.357,
+      "end": 1635.797,
+      "label": "Come here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1635.797,
+      "end": 1640.487,
+      "label": "Gem, don't just stand there. Help me catch the armadillo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1640.487,
+      "end": 1642.827,
+      "label": "I mean ball. Er, where's the moustache?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1642.827,
+      "end": 1646.057,
+      "label": "Barney! It IS you, I knew it! What are you doing?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1646.057,
+      "end": 1649.487,
+      "label": "Sorry, Gem, but I didn't want to stay in and read and be relaxing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1649.487,
+      "end": 1652.247,
+      "label": "The animals are so good at football, I wanted a bit of the action.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1652.247,
+      "end": 1655.107,
+      "label": "Well, you have now. He's there! Help me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1655.107,
+      "end": 1658.487,
+      "label": "Well, I suppose I'd better help him. Tune in next time",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1658.487,
+      "end": 1661.817,
+      "label": "for some extreme knitting from Nicaragua.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1668.237,
+      "end": 1671.287,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1671.287,
+      "end": 1674.327,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "6023600150138625826"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/6023600150138625826.vtt",
+    "converted_at": "2026-01-28T11:18:50.475137+00:00Z"
+  }
+}

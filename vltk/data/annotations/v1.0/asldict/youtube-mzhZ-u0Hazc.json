@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mzhZ-u0Hazc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mzhZ-u0Hazc.mp4",
+  "glosses": [
+    "hoarder"
+  ],
+  "metadata": {
+    "word": "hoarder",
+    "entry_word": "hoarder",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mzhZ-u0Hazc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hoarder"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.081462+00:00Z"
+  }
+}

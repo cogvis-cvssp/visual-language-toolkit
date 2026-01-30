@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pa_Ie2QfUkA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pa_Ie2QfUkA.mp4",
+  "glosses": [
+    "tragedy"
+  ],
+  "metadata": {
+    "word": "tragedy",
+    "entry_word": "calamities",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pa_Ie2QfUkA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tragedy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.839455+00:00Z"
+  }
+}

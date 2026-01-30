@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5oCNnSqiing",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5oCNnSqiing.mp4",
+  "glosses": [
+    "crisped"
+  ],
+  "metadata": {
+    "word": "crisped",
+    "entry_word": "crisped",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5oCNnSqiing.mp4",
+    "word_page_link": "https://www.signasl.org/sign/crisped"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.561491+00:00Z"
+  }
+}

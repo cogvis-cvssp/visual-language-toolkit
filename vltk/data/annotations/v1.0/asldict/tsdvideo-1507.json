@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-1507",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1507.mp4",
+  "glosses": [
+    "probability distribution"
+  ],
+  "metadata": {
+    "word": "probability distribution",
+    "entry_word": "probability distribution",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/1507.mp4",
+    "word_page_link": "https://www.signasl.org/sign/probability-distribution"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.964928+00:00Z"
+  }
+}

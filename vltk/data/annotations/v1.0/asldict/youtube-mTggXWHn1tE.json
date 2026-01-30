@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mTggXWHn1tE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mTggXWHn1tE.mp4",
+  "glosses": [
+    "blackmail"
+  ],
+  "metadata": {
+    "word": "blackmail",
+    "entry_word": "blackmail",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mTggXWHn1tE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/blackmail"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.048671+00:00Z"
+  }
+}

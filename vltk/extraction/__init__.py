@@ -20,38 +20,42 @@ Example usage:
 """
 
 from vltk.extraction.base import (
-    PoseExtractor,
     ExtractionConfig,
     ExtractionResult,
+    PoseExtractor,
     get_video_info,
     read_video_frames,
 )
+
 
 # Lazy imports to avoid loading heavy dependencies
 def __getattr__(name):
     """Lazy import extraction modules."""
     if name in ("MediaPipeExtractor", "MediaPipeConfig", "extract_mediapipe"):
         from vltk.extraction.mediapipe import (
-            MediaPipeExtractor,
             MediaPipeConfig,
+            MediaPipeExtractor,
             extract_mediapipe,
         )
+
         return locals()[name]
 
     elif name in ("WiLoRExtractor", "WiLoRConfig", "extract_wilor"):
         from vltk.extraction.wilor import (
-            WiLoRExtractor,
             WiLoRConfig,
+            WiLoRExtractor,
             extract_wilor,
         )
+
         return locals()[name]
 
     elif name in ("NLFExtractor", "NLFConfig", "extract_nlf"):
         from vltk.extraction.nlf import (
-            NLFExtractor,
             NLFConfig,
+            NLFExtractor,
             extract_nlf,
         )
+
         return locals()[name]
 
     elif name in ("PoseUplifter", "UpliftConfig", "uplift_poses"):
@@ -60,6 +64,7 @@ def __getattr__(name):
             UpliftConfig,
             uplift_poses,
         )
+
         return locals()[name]
 
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

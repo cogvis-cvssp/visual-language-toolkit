@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "12Y6ujgJ_2Q_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/12Y6ujgJ_2Q-8-rgb_front.mp4",
+  "duration_sec": 171.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 164.17,
+      "end": 171.91,
+      "label": "Now you have applied using the center hinge wet method application.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now you have applied using the center hinge wet method application.",
+  "metadata": {
+    "video_id": "12Y6ujgJ_2Q",
+    "sentence_id": "12Y6ujgJ_2Q_24",
+    "video_name": "12Y6ujgJ_2Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.396677+00:00Z"
+  }
+}

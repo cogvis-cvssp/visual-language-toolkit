@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11cwpeaDJzc_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11cwpeaDJzc-8-rgb_front.mp4",
+  "duration_sec": 28.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.2,
+      "end": 28.44,
+      "label": "But that's something - wearing a night guard is something you definitely want to wear on a consistent basis every night.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But that's something - wearing a night guard is something you definitely want to wear on a consistent basis every night.",
+  "metadata": {
+    "video_id": "11cwpeaDJzc",
+    "sentence_id": "11cwpeaDJzc_3",
+    "video_name": "11cwpeaDJzc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.352976+00:00Z"
+  }
+}

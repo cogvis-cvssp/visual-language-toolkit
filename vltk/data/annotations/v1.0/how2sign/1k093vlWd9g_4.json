@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1k093vlWd9g_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1k093vlWd9g-8-rgb_front.mp4",
+  "duration_sec": 50.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.35,
+      "end": 50.01,
+      "label": "Keep in mind you're going to be pulling design elements to create clothing, and the first part of that is drawing the actual female form, that the clothing is going to be displayed on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Keep in mind you're going to be pulling design elements to create clothing, and the first part of that is drawing the actual female form, that the clothing is going to be displayed on.",
+  "metadata": {
+    "video_id": "1k093vlWd9g",
+    "sentence_id": "1k093vlWd9g_4",
+    "video_name": "1k093vlWd9g-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.757341+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-1363",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1363.mp4",
+  "glosses": [
+    "contingent probability"
+  ],
+  "metadata": {
+    "word": "contingent probability",
+    "entry_word": "conditional probability",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/1363.mp4",
+    "word_page_link": "https://www.signasl.org/sign/contingent-probability"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.210659+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-x2FzV6D9mRg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/x2FzV6D9mRg.mp4",
+  "glosses": [
+    "ireful"
+  ],
+  "metadata": {
+    "word": "ireful",
+    "entry_word": "irate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/x2FzV6D9mRg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ireful"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.032883+00:00Z"
+  }
+}

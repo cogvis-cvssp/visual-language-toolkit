@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-kennel",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kennel.mp4",
+  "glosses": [
+    "kennel"
+  ],
+  "metadata": {
+    "word": "kennel",
+    "entry_word": "kennel",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/kennel.mp4",
+    "word_page_link": "https://www.signasl.org/sign/kennel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.296187+00:00Z"
+  }
+}

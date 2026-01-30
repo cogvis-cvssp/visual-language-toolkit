@@ -1,0 +1,2561 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5771679702385220455",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5771679702385220455.mp4",
+  "duration_sec": 1664.353,
+  "segments": [
+    {
+      "start": 5.272,
+      "end": 7.332,
+      "label": "No! Make it stop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 8.272,
+      "end": 10.382,
+      "label": "What are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 10.382,
+      "end": 13.942,
+      "label": "The more you use it, it's like it talks to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 13.942,
+      "end": 16.142,
+      "label": "I think it's evil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 16.142,
+      "end": 18.772,
+      "label": "Hello, son. Dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 18.772,
+      "end": 21.062,
+      "label": "'Jogging's for wimps.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 21.062,
+      "end": 23.412,
+      "label": "Get doing some push-ups, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 23.412,
+      "end": 25.562,
+      "label": "You take your dad to the attic and he comes down",
+      "tier": "subtitle"
+    },
+    {
+      "start": 25.562,
+      "end": 27.672,
+      "label": "and my dad's doing what your dad tells him to!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.672,
+      "end": 30.722,
+      "label": "Don't you go round accusing my dad of nicking stuff!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 30.722,
+      "end": 34.852,
+      "label": "Forget about those two. You see? He's got it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 34.852,
+      "end": 38.412,
+      "label": "I want you to forget about them completely. Clyde!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.412,
+      "end": 40.192,
+      "label": "Sorry, do I know you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 55.472,
+      "end": 58.522,
+      "label": "Are you OK, son? Yeah, yeah. I'm fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 58.522,
+      "end": 60.632,
+      "label": "You don't want to go back to Luke and Rani?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.632,
+      "end": 62.182,
+      "label": "Who?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 62.182,
+      "end": 66.402,
+      "label": "Oh, er, it doesn't matter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 67.902,
+      "end": 69.962,
+      "label": "Dad, what's that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 73.012,
+      "end": 75.072,
+      "label": "That's our future, Clydey-boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 77.042,
+      "end": 79.432,
+      "label": "Don't worry about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 84.632,
+      "end": 86.272,
+      "label": "I won't worry about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.662,
+      "end": 92.412,
+      "label": "So, how about you and me, we go away for a bit?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.412,
+      "end": 96.022,
+      "label": "I don't know. I should call Mum and let her know what we're up to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.022,
+      "end": 97.622,
+      "label": "You don't need to call your mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 97.622,
+      "end": 100.162,
+      "label": "PENDANT FIZZES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.662,
+      "end": 106.582,
+      "label": "I don't need to call my mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.582,
+      "end": 108.922,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 111.412,
+      "end": 112.952,
+      "label": "So, you want to go on a trip?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 112.952,
+      "end": 115.392,
+      "label": "Have you got a car? Oh, yeah. Back in Germany.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 115.392,
+      "end": 117.552,
+      "label": "But we could always get a new one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 117.552,
+      "end": 118.672,
+      "label": "He can do anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.672,
+      "end": 122.282,
+      "label": "He's got the pendant and he used it to make Clyde forget who we are!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 122.282,
+      "end": 123.922,
+      "label": "Mum would know what to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.922,
+      "end": 127.582,
+      "label": "But if we call her, we'll have to tell her Clyde brought his dad here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.582,
+      "end": 129.312,
+      "label": "But, if we don't then...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 131.192,
+      "end": 133.672,
+      "label": "No, it doesn't matter, just call her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.672,
+      "end": 134.702,
+      "label": "SPEED DIALS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 141.882,
+      "end": 143.522,
+      "label": "It's no good, Travast Polong!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 145.582,
+      "end": 147.412,
+      "label": "I'm going to find you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 158.422,
+      "end": 162.132,
+      "label": "IT CHATTERS AND LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.462,
+      "end": 167.102,
+      "label": "No answer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 167.102,
+      "end": 169.302,
+      "label": "I just don't know what to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 169.302,
+      "end": 170.942,
+      "label": "I do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 178.252,
+      "end": 179.662,
+      "label": "Wakey-wakey!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 179.662,
+      "end": 183.832,
+      "label": "COMPUTER BLEEPS What is it, Dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 183.832,
+      "end": 186.932,
+      "label": "Your computer is beeping. Someone wants to talk to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 186.932,
+      "end": 189.882,
+      "label": "Stop it beeping. COMPUTER BEEPS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 191.332,
+      "end": 194.522,
+      "label": "Luke! Tell him what time it is here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.522,
+      "end": 197.332,
+      "label": "Shut up! ..Hey, how are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 197.332,
+      "end": 199.722,
+      "label": "'I'm fine, but, I need your help.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 199.722,
+      "end": 202.262,
+      "label": "We need your help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 202.262,
+      "end": 203.522,
+      "label": "Maria?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.522,
+      "end": 207.552,
+      "label": "'Hi! Rani, yeah? Luke's told me all about you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 207.552,
+      "end": 209.942,
+      "label": "'How are you finding the whole alien thing?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.942,
+      "end": 211.732,
+      "label": "Yeah, it's cool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 211.732,
+      "end": 215.942,
+      "label": "All right, it's more than that. It's uber-cool. Tell me about it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.942,
+      "end": 218.382,
+      "label": "So, what can I do for you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 218.382,
+      "end": 221.802,
+      "label": "Actually, it's your dad we wanted to talk to. Dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 221.802,
+      "end": 223.542,
+      "label": "Yes, love? They want to talk to you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.542,
+      "end": 225.412,
+      "label": "Me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 225.412,
+      "end": 226.912,
+      "label": "Cool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 226.912,
+      "end": 229.162,
+      "label": "Uber-cool, in fact.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 229.162,
+      "end": 231.232,
+      "label": "Hey, Luke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 231.232,
+      "end": 234.042,
+      "label": "'Mr Jackson, Sarah Jane's not here, we need you.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.042,
+      "end": 236.292,
+      "label": "We're sending over a picture now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.292,
+      "end": 239.382,
+      "label": "'It's a drawing of an alien pendant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.382,
+      "end": 241.592,
+      "label": "'I'm Rani, by the way.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 241.592,
+      "end": 243.982,
+      "label": "Nice to meet you. What do you want me to do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.982,
+      "end": 247.772,
+      "label": "'You can hack into any computer, can't you, Mr Jackson?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 247.772,
+      "end": 251.382,
+      "label": "'We need you to get into UNIT. See if they know what this pendant is.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 251.382,
+      "end": 253.312,
+      "label": "What's UNIT?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 253.312,
+      "end": 256.122,
+      "label": "Unified Intelligence Taskforce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.122,
+      "end": 258.742,
+      "label": "They're like the army, but they deal with aliens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.742,
+      "end": 260.852,
+      "label": "I won't even ask how you know that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 260.852,
+      "end": 263.242,
+      "label": "'OK, OK, let's do it.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.102,
+      "end": 274.212,
+      "label": "Good afternoon, sir. Can I help you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.212,
+      "end": 276.652,
+      "label": "All right, mate? We're looking for a motor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 276.652,
+      "end": 279.282,
+      "label": "Something flashy, that'll turn girls' heads.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 279.282,
+      "end": 281.342,
+      "label": "Of course, sir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 281.342,
+      "end": 284.392,
+      "label": "What sort of price range are we looking at?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 284.392,
+      "end": 287.202,
+      "label": "Oh, money's not a problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 287.202,
+      "end": 290.112,
+      "label": "We offer a number of different payment schemes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 290.112,
+      "end": 292.542,
+      "label": "Save the patter, mate. I'm having this one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.542,
+      "end": 296.062,
+      "label": "It is a bit on the expensive side, sir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.062,
+      "end": 300.002,
+      "label": "I'm sure it is, but you're going to give it to us for free.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.002,
+      "end": 301.452,
+      "label": "PENDANT FIZZES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 301.452,
+      "end": 303.232,
+      "label": "ALIEN VOICES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.232,
+      "end": 306.092,
+      "label": "I-I'm going to give it to you for free.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 315.892,
+      "end": 318.372,
+      "label": "MOBILE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.392,
+      "end": 322.032,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 322.032,
+      "end": 324.892,
+      "label": "Hi, Clyde. You think you don't know me, but",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.892,
+      "end": 326.442,
+      "label": "you do, so please just listen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 326.442,
+      "end": 328.272,
+      "label": "Look, who are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.272,
+      "end": 330.702,
+      "label": "And why is your number in my phone?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 330.702,
+      "end": 334.312,
+      "label": "I just... I'm your best friend. You're a freak.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 334.312,
+      "end": 335.582,
+      "label": "Get lost.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.552,
+      "end": 338.722,
+      "label": "You ready?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 338.722,
+      "end": 340.412,
+      "label": "You betcha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.722,
+      "end": 344.392,
+      "label": "FOOTSTEPS APPROACH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 348.282,
+      "end": 352.742,
+      "label": "I gave my dad some water, but he won't stop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 354.662,
+      "end": 356.632,
+      "label": "HE PANTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 361.412,
+      "end": 364.272,
+      "label": "ENGINE REVS, TYRES SCREECH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 366.472,
+      "end": 367.922,
+      "label": "How's it going?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 367.922,
+      "end": 370.032,
+      "label": "Getting there. They've got firewalls.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.032,
+      "end": 373.882,
+      "label": "I did think we'd left this sort of thing behind us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 373.882,
+      "end": 375.802,
+      "label": "A-ha! Got it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 377.912,
+      "end": 379.642,
+      "label": "Oh, my God. Dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 379.642,
+      "end": 384.142,
+      "label": "It's the UNIT archives. A photo. December, 1940. What is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.142,
+      "end": 387.242,
+      "label": "It's what happens to you when you use the pendant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.832,
+      "end": 393.612,
+      "label": "Do you remember when you were a kid",
+      "tier": "subtitle"
+    },
+    {
+      "start": 393.612,
+      "end": 396.612,
+      "label": "and I said one day, I'd show you the world?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.612,
+      "end": 398.352,
+      "label": "Well, that's today, my son.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 403.082,
+      "end": 405.292,
+      "label": "What's that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 405.292,
+      "end": 407.112,
+      "label": "DISTORTED VOICE: Don't worry about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 411.052,
+      "end": 412.742,
+      "label": "I won't worry about it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 417.012,
+      "end": 418.272,
+      "label": "Arrr...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 422.872,
+      "end": 425.582,
+      "label": "UNIT know about it. The pendant belongs to this race",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.582,
+      "end": 428.591,
+      "label": "of creatures - the Berserkers. 'From Norse mythology?'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.591,
+      "end": 430.091,
+      "label": "Still the brainbox, Luke?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 430.091,
+      "end": 433.611,
+      "label": "The Berserkers were warriors who put on animal skins as armour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 433.611,
+      "end": 438.811,
+      "label": "And they were vicious, and mad and... Berserk?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 438.811,
+      "end": 440.691,
+      "label": "'Exactly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 440.691,
+      "end": 444.531,
+      "label": "'According to UNIT, they're this race of superbad alien soldiers who,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 444.531,
+      "end": 447.671,
+      "label": "'to build up their army, sent out loads of these pendants.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 447.671,
+      "end": 449.641,
+      "label": "How did one end up at the school?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 449.641,
+      "end": 453.531,
+      "label": "'The last sighting of it was at the Park Vale army barracks in Ealing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 453.531,
+      "end": 456.861,
+      "label": "'In December, 1940, the base was destroyed by a German bomb.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 456.861,
+      "end": 459.301,
+      "label": "'And that's where they built the school.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 459.301,
+      "end": 461.311,
+      "label": "What does it actually do to you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 461.311,
+      "end": 463.841,
+      "label": "Every time you use it, it changes you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 463.841,
+      "end": 466.841,
+      "label": "The Beserkers weren't wearing animal skins, they were changing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 466.841,
+      "end": 469.381,
+      "label": "into something people couldn't recognise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 469.381,
+      "end": 471.811,
+      "label": "If Clyde's dad is using the pendant,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 471.811,
+      "end": 474.201,
+      "label": "he's turning into one of the Berserkers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 474.201,
+      "end": 477.351,
+      "label": "Luke, Clyde's in real danger. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.351,
+      "end": 479.131,
+      "label": "Well, we'll deal with it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.131,
+      "end": 481.561,
+      "label": "We'll find them. How?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 481.561,
+      "end": 483.201,
+      "label": "He won't tell us where he is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 483.201,
+      "end": 485.601,
+      "label": "'He doesn't know us any more.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 485.601,
+      "end": 488.691,
+      "label": "I reckon I can help with that. Well, UNIT can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.521,
+      "end": 492.961,
+      "label": "They've got a satellite tracking system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 492.961,
+      "end": 495.441,
+      "label": "I need to put in Clyde's mobile phone number.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 502.281,
+      "end": 503.971,
+      "label": "Got him!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 503.971,
+      "end": 505.801,
+      "label": "You having fun? Oh, yeah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 505.801,
+      "end": 507.681,
+      "label": "D'you want more fun?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.681,
+      "end": 509.321,
+      "label": "Oh, yeah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 513.491,
+      "end": 517.711,
+      "label": "MUSIC: \"See The World\" by The Kooks",
+      "tier": "subtitle"
+    },
+    {
+      "start": 539.041,
+      "end": 540.351,
+      "label": "INAUDIBLE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 543.301,
+      "end": 546.771,
+      "label": "Look at that. Put it on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 546.771,
+      "end": 549.631,
+      "label": "Put these on. They're cool. They're cool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 551.511,
+      "end": 555.821,
+      "label": "Get in the car. We don't have time. You can play later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 555.821,
+      "end": 558.121,
+      "label": "I want some more stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.511,
+      "end": 562.621,
+      "label": "HE SNARLS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 562.621,
+      "end": 566.461,
+      "label": "TYRES SCREECH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 571.761,
+      "end": 573.591,
+      "label": "Hi, Mrs Langer. What have I told you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.591,
+      "end": 575.981,
+      "label": "Sorry, Carla. We need your help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 575.981,
+      "end": 578.231,
+      "label": "It's about Clyde.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.231,
+      "end": 580.101,
+      "label": "OK, kids. Belt up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 580.101,
+      "end": 583.851,
+      "label": "They're heading out of London. PHONE DIALS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.311,
+      "end": 592.811,
+      "label": "Pretty cool, yeah? We can do anything, go anywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.811,
+      "end": 595.901,
+      "label": "We're Kings of the Road. Kings of the World!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 598.951,
+      "end": 600.031,
+      "label": "You OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.781,
+      "end": 607.671,
+      "label": "Come on, what is it? It doesn't matter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 607.671,
+      "end": 611.601,
+      "label": "Just tell me what you're thinking. UNEARTHLY VOICES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 613.571,
+      "end": 614.981,
+      "label": "Why did you leave me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 618.591,
+      "end": 620.981,
+      "label": "Me and your mum. We weren't working.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 620.981,
+      "end": 623.701,
+      "label": "I know, but did you even try?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 623.701,
+      "end": 625.571,
+      "label": "Yeah, of course I did, but,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 625.571,
+      "end": 627.171,
+      "label": "these things happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 627.171,
+      "end": 632.651,
+      "label": "But you left me. I mean, today, it's been brilliant and",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.651,
+      "end": 636.361,
+      "label": "mad and everything, but you left me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 638.421,
+      "end": 640.151,
+      "label": "I was just a kid and you died.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 640.151,
+      "end": 642.921,
+      "label": "I didn't die! That's what it was like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.921,
+      "end": 646.531,
+      "label": "My whole life up until that point had been",
+      "tier": "subtitle"
+    },
+    {
+      "start": 646.531,
+      "end": 650.701,
+      "label": "you, Mum and me. The three of us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.701,
+      "end": 654.641,
+      "label": "And then suddenly it was just me and Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.641,
+      "end": 656.331,
+      "label": "And I was so scared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 657.921,
+      "end": 660.501,
+      "label": "Every night, when I went to bed, I thought,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.501,
+      "end": 663.731,
+      "label": "\"What if Mum leaves me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 663.731,
+      "end": 665.701,
+      "label": "\"What if I wake up and it's just me...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 665.701,
+      "end": 668.561,
+      "label": "\"alone?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 668.561,
+      "end": 671.001,
+      "label": "I never realised.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 671.001,
+      "end": 673.771,
+      "label": "I'm sorry. Yeah, I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.771,
+      "end": 676.111,
+      "label": "Look, I just want to make it up to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.111,
+      "end": 679.441,
+      "label": "I want to make it better. I just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 681.641,
+      "end": 683.561,
+      "label": "DEEP VOICE: Look at me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 685.631,
+      "end": 689.471,
+      "label": "I want you to forget all those feelings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.471,
+      "end": 692.701,
+      "label": "Forget how I left you. Forget how you were scared and lonely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.701,
+      "end": 694.491,
+      "label": "Forget it all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 698.801,
+      "end": 700.061,
+      "label": "I'll forget it all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.061,
+      "end": 701.941,
+      "label": "NORMAL VOICE: You OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 703.491,
+      "end": 707.001,
+      "label": "Yeah. Come on then, Dad, where are we going?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 707.001,
+      "end": 709.111,
+      "label": "It's a surprise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.111,
+      "end": 711.971,
+      "label": "Ah, tell me! You did say no secrets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 711.971,
+      "end": 714.971,
+      "label": "All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 714.971,
+      "end": 717.741,
+      "label": "I always said I'd show you the world, right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 717.741,
+      "end": 719.711,
+      "label": "Let's go and see it. Let's get a boat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 719.711,
+      "end": 721.441,
+      "label": "A yacht! We'll go everywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 721.441,
+      "end": 723.831,
+      "label": "Europe, America, Australia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 723.831,
+      "end": 726.361,
+      "label": "This is the chance of a lifetime.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 726.361,
+      "end": 728.141,
+      "label": "Around the world!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.141,
+      "end": 730.301,
+      "label": "In a yacht!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.301,
+      "end": 732.831,
+      "label": "I know but... but Mum...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 732.831,
+      "end": 736.021,
+      "label": "What about her? We should let her know if we're just",
+      "tier": "subtitle"
+    },
+    {
+      "start": 736.021,
+      "end": 738.131,
+      "label": "going away. I thought we were cool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 739.681,
+      "end": 741.791,
+      "label": "Right!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 741.791,
+      "end": 744.881,
+      "label": "DISTORTED VOICE: Just forget about her, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.881,
+      "end": 747.081,
+      "label": "Forget about your mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 753.411,
+      "end": 755.291,
+      "label": "I'll forget about Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 758.611,
+      "end": 761.381,
+      "label": "What did he say? He won't answer his phone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.381,
+      "end": 764.901,
+      "label": "Oh, he'll answer mine if he knows what's good for him!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 770.711,
+      "end": 773.051,
+      "label": "MOBILE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 776.851,
+      "end": 778.731,
+      "label": "Dad? What's \"Mum\"?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.231,
+      "end": 788.101,
+      "label": "It doesn't matter, mate. It's just us from now on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 788.101,
+      "end": 789.741,
+      "label": "MOBILE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.741,
+      "end": 793.731,
+      "label": "Why isn't he answering? Where is he? Luke's got it switched on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.731,
+      "end": 795.601,
+      "label": "Can you get it to work?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 795.601,
+      "end": 797.621,
+      "label": "And who are you talking to?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 797.621,
+      "end": 800.341,
+      "label": "Oh, just one of Luke's geeky mates.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 800.341,
+      "end": 802.311,
+      "label": "Geeky? Cheers for that, Rani.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 802.311,
+      "end": 804.131,
+      "label": "What are you doing to my sat-nav?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 804.131,
+      "end": 807.371,
+      "label": "It's just a tracking upgrade. Luke did it at Science Club.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 807.371,
+      "end": 809.291,
+      "label": "Yeah? OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 809.291,
+      "end": 810.931,
+      "label": "OK, it should be just about...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 810.931,
+      "end": 813.651,
+      "label": "Just about...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 813.651,
+      "end": 816.791,
+      "label": "there. Any luck?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 816.791,
+      "end": 819.651,
+      "label": "Yes. It worked, thank you, so much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 819.651,
+      "end": 822.561,
+      "label": "And that's definitely my Clyde on there? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 822.561,
+      "end": 825.421,
+      "label": "I want you to promise you'll talk to Sarah Jane",
+      "tier": "subtitle"
+    },
+    {
+      "start": 825.421,
+      "end": 827.061,
+      "label": "as soon as possible, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.061,
+      "end": 828.561,
+      "label": "Yeah, promise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 828.561,
+      "end": 833.011,
+      "label": "If Clyde's dad is... you know? You're putting yourselves in danger.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.011,
+      "end": 837.511,
+      "label": "I know. And we promise we'll be careful. We'll call you later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 842.571,
+      "end": 844.781,
+      "label": "And that's it? We just sit here and wait?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 844.781,
+      "end": 846.281,
+      "label": "What else can we do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 849.001,
+      "end": 850.921,
+      "label": "I've got an idea. Get typing, Dad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.921,
+      "end": 853.031,
+      "label": "And you thought we'd left it all behind!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 854.061,
+      "end": 856.641,
+      "label": "We're going to have such fun.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.641,
+      "end": 859.361,
+      "label": "You and me, travelling the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.361,
+      "end": 864.791,
+      "label": "The Langer boys in a yacht! It's gonna be...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 868.361,
+      "end": 870.421,
+      "label": "It's gonna be cool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.001,
+      "end": 883.121,
+      "label": "We're here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.281,
+      "end": 890.061,
+      "label": "They've stopped moving.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 890.061,
+      "end": 891.981,
+      "label": "You need to turn left here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 891.981,
+      "end": 895.221,
+      "label": "The marina? He wants to take him away!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 895.221,
+      "end": 896.911,
+      "label": "He wants to take my baby!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 896.911,
+      "end": 898.921,
+      "label": "I don't think so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.921,
+      "end": 901.971,
+      "label": "TYRES SCREECH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 905.061,
+      "end": 906.661,
+      "label": "Look at it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.661,
+      "end": 909.051,
+      "label": "There's nothing stopping us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 909.051,
+      "end": 912.191,
+      "label": "We can go anywhere out there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 912.191,
+      "end": 913.881,
+      "label": "Ow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 913.881,
+      "end": 915.471,
+      "label": "Dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 915.471,
+      "end": 917.021,
+      "label": "Dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 917.021,
+      "end": 919.031,
+      "label": "Dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 919.031,
+      "end": 920.581,
+      "label": "What's happening to you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 922.921,
+      "end": 927.381,
+      "label": "We just... need a boat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.381,
+      "end": 929.211,
+      "label": "Argh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 929.211,
+      "end": 932.631,
+      "label": "Clyde, help me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 932.631,
+      "end": 933.661,
+      "label": "Help!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 933.661,
+      "end": 936.001,
+      "label": "Someone help me, please!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 936.001,
+      "end": 937.551,
+      "label": "Please help my dad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 945.991,
+      "end": 947.961,
+      "label": "It's OK, Dad. Someone's coming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.881,
+      "end": 951.891,
+      "label": "You two, stay here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 953.771,
+      "end": 955.931,
+      "label": "She'll see the pendant - everything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 955.931,
+      "end": 958.551,
+      "label": "Clyde! Clyde!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 958.551,
+      "end": 962.301,
+      "label": "Please, please help us. My dad is ill and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 962.301,
+      "end": 963.801,
+      "label": "Oh... !",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.801,
+      "end": 965.721,
+      "label": "What are you doing?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.721,
+      "end": 967.501,
+      "label": "Get off me, you! Who are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 967.501,
+      "end": 971.111,
+      "label": "Clyde, that's not funny. Seriously, don't mess about. Not now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 971.111,
+      "end": 974.301,
+      "label": "How do you know my name? How does everyone know my name?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.301,
+      "end": 976.461,
+      "label": "You've got to help my dad, he's all I've got.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.461,
+      "end": 980.161,
+      "label": "It's me. It's Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.161,
+      "end": 982.081,
+      "label": "What have you done to him, Paul?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 982.081,
+      "end": 985.791,
+      "label": "I knew you were trouble, but I never knew you could be such a...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 990.521,
+      "end": 992.581,
+      "label": "..monster.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 992.581,
+      "end": 996.011,
+      "label": "He's not a monster. Dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.321,
+      "end": 998.871,
+      "label": "Please, will you help us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 998.871,
+      "end": 1001.161,
+      "label": "DISTORTED: What's happening to me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1001.161,
+      "end": 1003.091,
+      "label": "Mr Langer, it's the pendant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.091,
+      "end": 1006.651,
+      "label": "Every time you use it, it overpowers you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.651,
+      "end": 1008.571,
+      "label": "Clyde, get back. It's not safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1008.571,
+      "end": 1015.651,
+      "label": "He's my soldier and you can't stop us, cos if you do, if you try to,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1015.651,
+      "end": 1018.231,
+      "label": "I'll tell you to walk into the water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1018.231,
+      "end": 1021.791,
+      "label": "I'll destroy you all. HE LAUGHS MANIACALLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1022.871,
+      "end": 1027.091,
+      "label": "This whole world will do as I say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1027.091,
+      "end": 1028.591,
+      "label": "Dad, please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1028.591,
+      "end": 1034.401,
+      "label": "I'm a Berserker and you will follow my orders.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1034.401,
+      "end": 1037.211,
+      "label": "Oh, I don't think so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1041.671,
+      "end": 1042.701,
+      "label": "Sarah Jane!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.701,
+      "end": 1044.571,
+      "label": "HE SNARLS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1044.571,
+      "end": 1046.781,
+      "label": "I don't understand what's happening.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1046.781,
+      "end": 1051.091,
+      "label": "These people reckon I should know them, but I don't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.091,
+      "end": 1055.211,
+      "label": "Who are they? They are the most important people in your life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1055.211,
+      "end": 1057.041,
+      "label": "OK, Clyde,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1057.041,
+      "end": 1058.681,
+      "label": "I need you to trust me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1058.681,
+      "end": 1061.961,
+      "label": "You and me, we're going to sort all this out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1061.961,
+      "end": 1064.501,
+      "label": "We're going to put your dad right, before it's too late.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.501,
+      "end": 1066.421,
+      "label": "Now, come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1069.511,
+      "end": 1071.291,
+      "label": "Paul, now listen to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.291,
+      "end": 1073.031,
+      "label": "You love your son, yes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1075.701,
+      "end": 1078.331,
+      "label": "The war. I need him...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.331,
+      "end": 1079.781,
+      "label": "for the war.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1081.421,
+      "end": 1084.841,
+      "label": "He's my soldier and he's going to be just like me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.841,
+      "end": 1087.141,
+      "label": "Dad, no... Turn yourself back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1087.141,
+      "end": 1088.691,
+      "label": "Tell yourself to be human.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.691,
+      "end": 1094.731,
+      "label": "I'm better like this. I'm not useless or cool or scared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1094.731,
+      "end": 1096.331,
+      "label": "I'm a soldier.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1096.331,
+      "end": 1098.761,
+      "label": "I'm a Berserker.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1098.761,
+      "end": 1101.581,
+      "label": "I could get the pendant, put things right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1101.581,
+      "end": 1103.261,
+      "label": "No. I'm not going to let that happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.261,
+      "end": 1105.331,
+      "label": "What then? I can't lose him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.451,
+      "end": 1111.421,
+      "label": "Look at him. Deep down, he needs to know who he really is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.141,
+      "end": 1116.341,
+      "label": "Clyde, be careful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1119.911,
+      "end": 1123.231,
+      "label": "Dad? Remember the park in Hounslow where you used to take me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1123.231,
+      "end": 1124.881,
+      "label": "Just think back to that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.941,
+      "end": 1131.771,
+      "label": "Argh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.771,
+      "end": 1132.751,
+      "label": "Be careful, Clyde.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.341,
+      "end": 1135.421,
+      "label": "Remember...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.891,
+      "end": 1138.891,
+      "label": "Ich heisse Clyde Langer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1143.861,
+      "end": 1145.451,
+      "label": "Ahh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1145.451,
+      "end": 1148.551,
+      "label": "Remember how you felt when you first met me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.221,
+      "end": 1153.521,
+      "label": "Remember how you came back for me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1159.611,
+      "end": 1162.191,
+      "label": "I remember.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1162.191,
+      "end": 1164.821,
+      "label": "Look at the mirror. Look at your reflection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1164.821,
+      "end": 1166.691,
+      "label": "That isn't you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1166.691,
+      "end": 1168.661,
+      "label": "Just remember what you are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1168.661,
+      "end": 1174.571,
+      "label": "Remember before the pendant, no Beserkers, no mind control.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1174.571,
+      "end": 1177.661,
+      "label": "That's not you, Paul. You need to remember who you are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1189.521,
+      "end": 1191.111,
+      "label": "Argh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1194.631,
+      "end": 1197.441,
+      "label": "A-argh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1208.981,
+      "end": 1211.931,
+      "label": "That's it. You're human. Just like the rest of us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1217.041,
+      "end": 1218.021,
+      "label": "ALL: Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1218.021,
+      "end": 1220.091,
+      "label": "HE GROANS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1223.791,
+      "end": 1226.371,
+      "label": "SALESMAN: Where's the car gone?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1233.447,
+      "end": 1235.327,
+      "label": "Clyde?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.687,
+      "end": 1242.447,
+      "label": "You're not gonna cry, are you? THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.447,
+      "end": 1244.467,
+      "label": "All right, Rani?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1244.467,
+      "end": 1246.527,
+      "label": "Hi, Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1247.377,
+      "end": 1249.767,
+      "label": "Oh, my darling!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1253.467,
+      "end": 1255.017,
+      "label": "I love you, Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1259.327,
+      "end": 1262.747,
+      "label": "Dad...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1267.907,
+      "end": 1271.657,
+      "label": "Come on, back to the car. They need to talk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.657,
+      "end": 1274.277,
+      "label": "How did you know where to find us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1274.277,
+      "end": 1278.167,
+      "label": "We tried calling you. Alan searched the NHS database and found out which",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1278.167,
+      "end": 1280.797,
+      "label": "hospital I was in and he got a message to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1280.797,
+      "end": 1282.717,
+      "label": "I've got some very clever friends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1282.717,
+      "end": 1285.247,
+      "label": "What about this? You know what to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1288.817,
+      "end": 1293.027,
+      "label": "I've got it, haven't I? I've got my family back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1294.857,
+      "end": 1297.627,
+      "label": "The three of us,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1297.627,
+      "end": 1299.827,
+      "label": "back together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1299.827,
+      "end": 1303.627,
+      "label": "Mum, Dad and me. It doesn't work though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1303.627,
+      "end": 1305.967,
+      "label": "You can't make us be together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1305.967,
+      "end": 1309.857,
+      "label": "I could. I could use this. Make you love each other again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1309.857,
+      "end": 1312.207,
+      "label": "And history would repeat itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.207,
+      "end": 1313.747,
+      "label": "We'd fall out. We'd argue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1313.747,
+      "end": 1316.147,
+      "label": "We'd be unhappy, then I'd leave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1316.147,
+      "end": 1318.067,
+      "label": "Walk away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.067,
+      "end": 1320.597,
+      "label": "I could stop you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.597,
+      "end": 1322.707,
+      "label": "You could. Yeah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1322.707,
+      "end": 1324.437,
+      "label": "It wouldn't be real.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1327.157,
+      "end": 1330.437,
+      "label": "I'm going back to the car. Are you coming?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.437,
+      "end": 1331.987,
+      "label": "I want to say bye to Dad first.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1340.047,
+      "end": 1341.547,
+      "label": "I'm sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1349.477,
+      "end": 1350.977,
+      "label": "Mel's pregnant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1350.977,
+      "end": 1352.617,
+      "label": "What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1352.617,
+      "end": 1354.397,
+      "label": "That's why I ran away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1354.397,
+      "end": 1359.787,
+      "label": "I remembered what a useless dad I was to you. But I needed you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.427,
+      "end": 1363.157,
+      "label": "You're not a kid any more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1363.157,
+      "end": 1365.227,
+      "label": "You're cool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1365.227,
+      "end": 1366.767,
+      "label": "You don't need me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.097,
+      "end": 1371.647,
+      "label": "You're right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1371.647,
+      "end": 1373.147,
+      "label": "I don't need you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1375.347,
+      "end": 1379.057,
+      "label": "I've got Mum, Sarah Jane, Luke, Rani, Maria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1382.847,
+      "end": 1384.347,
+      "label": "So I don't need you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1387.117,
+      "end": 1389.367,
+      "label": "But I think that baby does.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.367,
+      "end": 1391.897,
+      "label": "Try not to mess it up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.247,
+      "end": 1411.917,
+      "label": "And you can take the car back, the clothes... everything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1411.917,
+      "end": 1414.817,
+      "label": "I'll go home with Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1439.757,
+      "end": 1442.107,
+      "label": "So, what was that all about?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1442.107,
+      "end": 1445.057,
+      "label": "Just, you know, what I do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1446.137,
+      "end": 1447.917,
+      "label": "It's dangerous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1447.917,
+      "end": 1450.967,
+      "label": "I've tried so hard to keep you safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1450.967,
+      "end": 1454.807,
+      "label": "Clyde, I can't cope with this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1454.807,
+      "end": 1456.867,
+      "label": "And I want to keep you safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1456.867,
+      "end": 1459.407,
+      "label": "I want you to be happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1459.407,
+      "end": 1463.017,
+      "label": "Mum, forget about the pendant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1463.017,
+      "end": 1467.227,
+      "label": "Forget about the aliens and forget about what I do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.827,
+      "end": 1472.157,
+      "label": "PENDANT FIZZES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1475.057,
+      "end": 1479.087,
+      "label": "Flip, it's cold. Where's your dad? Dad's gone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1479.087,
+      "end": 1481.947,
+      "label": "I'm sorry, Clyde.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1481.947,
+      "end": 1483.497,
+      "label": "Yeah, me too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1483.497,
+      "end": 1484.997,
+      "label": "Let's go home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1510.497,
+      "end": 1512.987,
+      "label": "Knock, knock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1512.987,
+      "end": 1515.047,
+      "label": "Come in, Clyde.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1522.737,
+      "end": 1525.967,
+      "label": "I came to say I'm... I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1525.967,
+      "end": 1528.407,
+      "label": "I shouldn't have brought him here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.407,
+      "end": 1531.407,
+      "label": "You wanted to impress your dad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.407,
+      "end": 1533.097,
+      "label": "I'd probably have done the same.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1535.577,
+      "end": 1540.077,
+      "label": "Do you miss your mum and dad? I can't really remember them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.077,
+      "end": 1542.377,
+      "label": "I was a baby when they died.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1544.297,
+      "end": 1546.407,
+      "label": "Yes, sometimes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1546.407,
+      "end": 1550.487,
+      "label": "I'd do anything just to see them again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1550.487,
+      "end": 1553.397,
+      "label": "Go on. Tell me what you're thinking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.397,
+      "end": 1555.037,
+      "label": "Well, sometimes...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1557.237,
+      "end": 1559.907,
+      "label": "Sometimes people think I'm not bothered by stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1559.907,
+      "end": 1561.837,
+      "label": "That I'm always...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.797,
+      "end": 1568.207,
+      "label": "Clyde, you don't have to be cool all the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1568.207,
+      "end": 1569.987,
+      "label": "There's a lot of my dad in me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1569.987,
+      "end": 1571.677,
+      "label": "I saw that today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1575.427,
+      "end": 1580.447,
+      "label": "And I think... I think if it wasn't for you lot, I'd be weaker,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.447,
+      "end": 1583.117,
+      "label": "like him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1583.117,
+      "end": 1586.587,
+      "label": "And I think you underestimate yourself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1588.087,
+      "end": 1589.817,
+      "label": "Now, go on. Get home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.817,
+      "end": 1591.317,
+      "label": "I'll see you tomorrow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1599.987,
+      "end": 1602.897,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1632.617,
+      "end": 1637.867,
+      "label": "Soon I will do battle once more with Sarah Jane Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1638.897,
+      "end": 1640.677,
+      "label": "She will return here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1640.677,
+      "end": 1645.887,
+      "label": "the one time and place that she cannot resist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.887,
+      "end": 1650.577,
+      "label": "And this time the triumph shall be mine!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1650.577,
+      "end": 1654.143,
+      "label": "HE LAUGHS EVILLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1658.213,
+      "end": 1661.213,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1661.213,
+      "end": 1664.353,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5771679702385220455"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5771679702385220455.vtt",
+    "converted_at": "2026-01-28T11:23:44.194409+00:00Z"
+  }
+}

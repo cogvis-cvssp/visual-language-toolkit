@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391196672.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391196672.sd.mp4?s=ed311da22385df8c1a862e4af44f45bc5a3449ac&profile_id=164",
+  "glosses": [
+    "tub"
+  ],
+  "metadata": {
+    "word": "tub",
+    "entry_word": "Bathtub",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391196672.sd.mp4?s=ed311da22385df8c1a862e4af44f45bc5a3449ac&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tub"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.023378+00:00Z"
+  }
+}

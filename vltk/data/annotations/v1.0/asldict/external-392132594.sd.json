@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392132594.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392132594.sd.mp4?s=b951cf3e44e2445d4a1554d3cc13dc3a25c17160&profile_id=164",
+  "glosses": [
+    "free trade"
+  ],
+  "metadata": {
+    "word": "free trade",
+    "entry_word": "Free Trade",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392132594.sd.mp4?s=b951cf3e44e2445d4a1554d3cc13dc3a25c17160&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/free-trade"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.545269+00:00Z"
+  }
+}

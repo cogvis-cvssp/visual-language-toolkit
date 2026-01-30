@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CY93hpQjdxQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CY93hpQjdxQ.mp4",
+  "glosses": [
+    "linegive me a line dating tricks"
+  ],
+  "metadata": {
+    "word": "linegive me a line dating tricks",
+    "entry_word": "line,give me a line-dating tricks",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CY93hpQjdxQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/linegive-me-a-line-dating-tricks"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.755614+00:00Z"
+  }
+}

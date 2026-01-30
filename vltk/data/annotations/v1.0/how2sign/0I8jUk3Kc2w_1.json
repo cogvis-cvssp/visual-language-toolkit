@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0I8jUk3Kc2w_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0I8jUk3Kc2w-5-rgb_front.mp4",
+  "duration_sec": 38.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.61,
+      "end": 38.92,
+      "label": "Traditionally you can stick with your tiered wedding cake and just accent it with fresh flowers or you can do a fondant frosting on your cake and you can actually have hand made flowers of sugar.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Traditionally you can stick with your tiered wedding cake and just accent it with fresh flowers or you can do a fondant frosting on your cake and you can actually have hand made flowers of sugar.",
+  "metadata": {
+    "video_id": "0I8jUk3Kc2w",
+    "sentence_id": "0I8jUk3Kc2w_1",
+    "video_name": "0I8jUk3Kc2w-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.949530+00:00Z"
+  }
+}

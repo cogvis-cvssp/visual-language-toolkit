@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "d-cJHsXcKCQ_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/d-cJHsXcKCQ-8-rgb_front.mp4",
+  "duration_sec": 82.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.42,
+      "end": 82.56,
+      "label": "But if you know the wave is there, it's standing up for you, it's behind you, you see it, turn and you want to paddle perpendicular.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But if you know the wave is there, it's standing up for you, it's behind you, you see it, turn and you want to paddle perpendicular.",
+  "metadata": {
+    "video_id": "d-cJHsXcKCQ",
+    "sentence_id": "d-cJHsXcKCQ_15",
+    "video_name": "d-cJHsXcKCQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.157553+00:00Z"
+  }
+}

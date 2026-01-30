@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fNgnONv_3I_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fNgnONv_3I-5-rgb_front.mp4",
+  "duration_sec": 185.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 173.0,
+      "end": 185.46,
+      "label": "One other thing, speaking of health issues, if you think you're going to be crawling on a particular day, and you have bad wrists or you have bad joints, take preventative measures.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One other thing, speaking of health issues, if you think you're going to be crawling on a particular day, and you have bad wrists or you have bad joints, take preventative measures.",
+  "metadata": {
+    "video_id": "-fNgnONv_3I",
+    "sentence_id": "-fNgnONv_3I_23",
+    "video_name": "-fNgnONv_3I-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.441591+00:00Z"
+  }
+}

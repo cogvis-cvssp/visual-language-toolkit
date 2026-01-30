@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pRRuLfLn-8c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pRRuLfLn-8c.mp4",
+  "glosses": [
+    "resiliency"
+  ],
+  "metadata": {
+    "word": "resiliency",
+    "entry_word": "resilience",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pRRuLfLn-8c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/resiliency"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.866001+00:00Z"
+  }
+}

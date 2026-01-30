@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EqAE7lhtR2M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EqAE7lhtR2M.mp4",
+  "glosses": [
+    "some form or fashion"
+  ],
+  "metadata": {
+    "word": "some form or fashion",
+    "entry_word": "some form or fashion",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EqAE7lhtR2M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/some-form-or-fashion"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.205263+00:00Z"
+  }
+}

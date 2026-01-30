@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Vhf7MSsHojI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Vhf7MSsHojI.mp4",
+  "glosses": [
+    "green thumb"
+  ],
+  "metadata": {
+    "word": "green thumb",
+    "entry_word": "green thumb",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Vhf7MSsHojI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/green-thumb"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.450250+00:00Z"
+  }
+}

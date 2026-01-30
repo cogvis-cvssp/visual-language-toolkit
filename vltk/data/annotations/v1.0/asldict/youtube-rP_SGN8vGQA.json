@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-rP_SGN8vGQA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rP_SGN8vGQA.mp4",
+  "glosses": [
+    "non issue"
+  ],
+  "metadata": {
+    "word": "non issue",
+    "entry_word": "dead letter",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/rP_SGN8vGQA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/non-issue"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.378832+00:00Z"
+  }
+}

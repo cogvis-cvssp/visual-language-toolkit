@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391913863.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391913863.sd.mp4?s=6ba2b224855b7d584d9a94725901fb30c1b64187&profile_id=164",
+  "glosses": [
+    "strikeout"
+  ],
+  "metadata": {
+    "word": "strikeout",
+    "entry_word": "cross out",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391913863.sd.mp4?s=6ba2b224855b7d584d9a94725901fb30c1b64187&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/strikeout"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.825553+00:00Z"
+  }
+}

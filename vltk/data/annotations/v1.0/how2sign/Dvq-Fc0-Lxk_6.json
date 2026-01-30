@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dvq-Fc0-Lxk_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dvq-Fc0-Lxk-5-rgb_front.mp4",
+  "duration_sec": 36.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.18,
+      "end": 36.02,
+      "label": "So when you get out of the shower you just want to take your towel and kind of go in and just remove as much water as possible.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So when you get out of the shower you just want to take your towel and kind of go in and just remove as much water as possible.",
+  "metadata": {
+    "video_id": "Dvq-Fc0-Lxk",
+    "sentence_id": "Dvq-Fc0-Lxk_6",
+    "video_name": "Dvq-Fc0-Lxk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.893837+00:00Z"
+  }
+}

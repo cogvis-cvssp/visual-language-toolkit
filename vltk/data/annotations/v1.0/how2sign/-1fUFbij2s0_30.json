@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-1fUFbij2s0_30",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-1fUFbij2s0-5-rgb_front.mp4",
+  "duration_sec": 215.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 208.59,
+      "end": 215.51,
+      "label": "You might, you might go from coarse to fine just to refine your edge.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You might, you might go from coarse to fine just to refine your edge.",
+  "metadata": {
+    "video_id": "-1fUFbij2s0",
+    "sentence_id": "-1fUFbij2s0_30",
+    "video_name": "-1fUFbij2s0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.071848+00:00Z"
+  }
+}

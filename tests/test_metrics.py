@@ -1,14 +1,11 @@
 """Tests for metrics module."""
 
-import numpy as np
-import pytest
-
 from vltk.data.core import Segment, SegmentList
 from vltk.metrics.segmentation import (
-    segmentation_metrics,
     boundary_f1,
-    segment_iou,
     frame_accuracy,
+    segment_iou,
+    segmentation_metrics,
 )
 
 
@@ -17,10 +14,12 @@ class TestSegmentationMetrics:
 
     def test_perfect_segmentation(self):
         """Test metrics with perfect predictions."""
-        segments = SegmentList([
-            Segment(start=0.0, end=1.0),
-            Segment(start=2.0, end=3.0),
-        ])
+        segments = SegmentList(
+            [
+                Segment(start=0.0, end=1.0),
+                Segment(start=2.0, end=3.0),
+            ]
+        )
 
         metrics = segmentation_metrics(segments, segments)
 
@@ -60,10 +59,12 @@ class TestBoundaryF1:
 
     def test_perfect_boundaries(self):
         """Test F1 with perfect boundaries."""
-        segments = SegmentList([
-            Segment(start=0.0, end=1.0),
-            Segment(start=1.0, end=2.0),
-        ])
+        segments = SegmentList(
+            [
+                Segment(start=0.0, end=1.0),
+                Segment(start=1.0, end=2.0),
+            ]
+        )
 
         f1 = boundary_f1(segments, segments)
 
@@ -71,14 +72,18 @@ class TestBoundaryF1:
 
     def test_partial_match(self):
         """Test F1 with partial boundary matches."""
-        predictions = SegmentList([
-            Segment(start=0.0, end=1.0),
-            Segment(start=1.0, end=2.0),
-        ])
-        references = SegmentList([
-            Segment(start=0.0, end=1.5),
-            Segment(start=1.5, end=2.0),
-        ])
+        predictions = SegmentList(
+            [
+                Segment(start=0.0, end=1.0),
+                Segment(start=1.0, end=2.0),
+            ]
+        )
+        references = SegmentList(
+            [
+                Segment(start=0.0, end=1.5),
+                Segment(start=1.5, end=2.0),
+            ]
+        )
 
         f1 = boundary_f1(predictions, references, tolerance_sec=0.1)
 
@@ -108,18 +113,22 @@ class TestSegmentIoU:
         # Intersection: 1.0-2.0 = 1.0
         # Union: 0.0-3.0 = 3.0
         # IoU = 1/3
-        assert abs(iou - 1/3) < 0.01
+        assert abs(iou - 1 / 3) < 0.01
 
     def test_multiple_segments(self):
         """Test IoU with multiple segments."""
-        predictions = SegmentList([
-            Segment(start=0.0, end=1.0),
-            Segment(start=2.0, end=3.0),
-        ])
-        references = SegmentList([
-            Segment(start=0.0, end=1.0),  # Perfect match
-            Segment(start=2.5, end=3.5),  # 50% overlap
-        ])
+        predictions = SegmentList(
+            [
+                Segment(start=0.0, end=1.0),
+                Segment(start=2.0, end=3.0),
+            ]
+        )
+        references = SegmentList(
+            [
+                Segment(start=0.0, end=1.0),  # Perfect match
+                Segment(start=2.5, end=3.5),  # 50% overlap
+            ]
+        )
 
         iou = segment_iou(predictions, references)
 

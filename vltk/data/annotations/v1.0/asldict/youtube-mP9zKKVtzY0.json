@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mP9zKKVtzY0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mP9zKKVtzY0.mp4",
+  "glosses": [
+    "blander"
+  ],
+  "metadata": {
+    "word": "blander",
+    "entry_word": "blander",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mP9zKKVtzY0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/blander"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.062221+00:00Z"
+  }
+}

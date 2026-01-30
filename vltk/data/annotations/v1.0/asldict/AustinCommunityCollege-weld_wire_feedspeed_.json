@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_wire_feedspeed_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_wire_feedspeed_.mp4",
+  "glosses": [
+    "wire feed speed"
+  ],
+  "metadata": {
+    "word": "wire feed speed",
+    "entry_word": "Wire Feed-Speed",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_wire_feedspeed_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wire-feed-speed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.199321+00:00Z"
+  }
+}

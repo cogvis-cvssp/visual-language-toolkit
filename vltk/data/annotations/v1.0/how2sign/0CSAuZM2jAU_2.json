@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0CSAuZM2jAU_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0CSAuZM2jAU-5-rgb_front.mp4",
+  "duration_sec": 31.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.42,
+      "end": 31.84,
+      "label": "There are some places that have a maximum of leash length of 6 feet and if that's the case you want to have a leash thats approximately this long.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There are some places that have a maximum of leash length of 6 feet and if that's the case you want to have a leash thats approximately this long.",
+  "metadata": {
+    "video_id": "0CSAuZM2jAU",
+    "sentence_id": "0CSAuZM2jAU_2",
+    "video_name": "0CSAuZM2jAU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.796824+00:00Z"
+  }
+}

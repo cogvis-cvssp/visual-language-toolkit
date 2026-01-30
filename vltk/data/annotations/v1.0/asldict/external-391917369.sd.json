@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391917369.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391917369.sd.mp4?s=34c0fe93eb24c9962071d72a743a092fec50fbed&profile_id=164",
+  "glosses": [
+    "deaf friendly"
+  ],
+  "metadata": {
+    "word": "deaf friendly",
+    "entry_word": "Deaf Friendly",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391917369.sd.mp4?s=34c0fe93eb24c9962071d72a743a092fec50fbed&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/deaf-friendly"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.966195+00:00Z"
+  }
+}

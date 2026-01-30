@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-b8awwNlQd1U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/b8awwNlQd1U.mp4",
+  "glosses": [
+    "bolder"
+  ],
+  "metadata": {
+    "word": "bolder",
+    "entry_word": "bolder",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/b8awwNlQd1U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bolder"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.286653+00:00Z"
+  }
+}

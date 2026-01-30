@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-nuG6ZVAnA8w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nuG6ZVAnA8w.mp4",
+  "glosses": [
+    "horselike"
+  ],
+  "metadata": {
+    "word": "horselike",
+    "entry_word": "horselike",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/nuG6ZVAnA8w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/horselike"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.233473+00:00Z"
+  }
+}

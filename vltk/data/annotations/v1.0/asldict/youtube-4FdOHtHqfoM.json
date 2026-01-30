@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-4FdOHtHqfoM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/4FdOHtHqfoM.mp4",
+  "glosses": [
+    "rock oil"
+  ],
+  "metadata": {
+    "word": "rock oil",
+    "entry_word": "petroleum",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/4FdOHtHqfoM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rock-oil"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.054664+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392179028.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392179028.sd.mp4?s=13831364f6c5de94efaa02bcd92dc6e9ffae0c3f&profile_id=164",
+  "glosses": [
+    "high heels"
+  ],
+  "metadata": {
+    "word": "high heels",
+    "entry_word": "High Heels",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392179028.sd.mp4?s=13831364f6c5de94efaa02bcd92dc6e9ffae0c3f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/high-heels"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.016579+00:00Z"
+  }
+}

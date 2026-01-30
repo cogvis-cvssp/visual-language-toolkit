@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-dWeG_tCd9ZY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dWeG_tCd9ZY.mp4",
+  "glosses": [
+    "consecutive"
+  ],
+  "metadata": {
+    "word": "consecutive",
+    "entry_word": "back to back",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/dWeG_tCd9ZY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/consecutive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.148452+00:00Z"
+  }
+}

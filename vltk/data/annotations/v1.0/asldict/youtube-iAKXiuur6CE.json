@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-iAKXiuur6CE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/iAKXiuur6CE.mp4",
+  "glosses": [
+    "recall"
+  ],
+  "metadata": {
+    "word": "recall",
+    "entry_word": "callback",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/iAKXiuur6CE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/recall"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.506101+00:00Z"
+  }
+}

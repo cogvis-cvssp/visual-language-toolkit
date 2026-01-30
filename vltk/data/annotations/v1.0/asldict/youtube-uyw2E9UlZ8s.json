@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uyw2E9UlZ8s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uyw2E9UlZ8s.mp4",
+  "glosses": [
+    "turned on"
+  ],
+  "metadata": {
+    "word": "turned on",
+    "entry_word": "ablaze",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uyw2E9UlZ8s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/turned-on"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.062236+00:00Z"
+  }
+}

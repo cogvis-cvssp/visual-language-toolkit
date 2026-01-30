@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "17bhb8Eom5g_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/17bhb8Eom5g-8-rgb_front.mp4",
+  "duration_sec": 38.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.45,
+      "end": 38.35,
+      "label": "All these are punching bags and if you practice martial arts they should have them or if you are doing gymnastics in a place they should also have other things that you can stack up that are very soft that you can practice going over.",
+      "tier": "translation"
+    }
+  ],
+  "text": "All these are punching bags and if you practice martial arts they should have them or if you are doing gymnastics in a place they should also have other things that you can stack up that are very soft that you can practice going over.",
+  "metadata": {
+    "video_id": "17bhb8Eom5g",
+    "sentence_id": "17bhb8Eom5g_4",
+    "video_name": "17bhb8Eom5g-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.566827+00:00Z"
+  }
+}

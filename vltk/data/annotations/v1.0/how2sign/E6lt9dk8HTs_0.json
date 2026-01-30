@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E6lt9dk8HTs_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E6lt9dk8HTs-8-rgb_front.mp4",
+  "duration_sec": 25.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.48,
+      "end": 25.36,
+      "label": "Now if we are talking about putting a hat away for a season, if necessary it is perfectly acceptable to take a hat like this, pack it, wrap it in a little dry cleaning plastic and gently put it into the top of a closet like so but over time that is not ideal, it will start to chaff the hat.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now if we are talking about putting a hat away for a season, if necessary it is perfectly acceptable to take a hat like this, pack it, wrap it in a little dry cleaning plastic and gently put it into the top of a closet like so but over time that is not ideal, it will start to chaff the hat.",
+  "metadata": {
+    "video_id": "E6lt9dk8HTs",
+    "sentence_id": "E6lt9dk8HTs_0",
+    "video_name": "E6lt9dk8HTs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.954014+00:00Z"
+  }
+}

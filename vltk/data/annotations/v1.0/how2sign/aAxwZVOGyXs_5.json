@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aAxwZVOGyXs_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aAxwZVOGyXs-5-rgb_front.mp4",
+  "duration_sec": 59.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.69,
+      "end": 59.94,
+      "label": "Like bunkers, it's very easy to get trapped in a structure like this and not be able to get back out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Like bunkers, it's very easy to get trapped in a structure like this and not be able to get back out.",
+  "metadata": {
+    "video_id": "aAxwZVOGyXs",
+    "sentence_id": "aAxwZVOGyXs_5",
+    "video_name": "aAxwZVOGyXs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.417115+00:00Z"
+  }
+}

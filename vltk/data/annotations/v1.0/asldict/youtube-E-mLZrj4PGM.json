@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-E-mLZrj4PGM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/E-mLZrj4PGM.mp4",
+  "glosses": [
+    "golden section"
+  ],
+  "metadata": {
+    "word": "golden section",
+    "entry_word": "golden section",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/E-mLZrj4PGM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/golden-section"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.203697+00:00Z"
+  }
+}

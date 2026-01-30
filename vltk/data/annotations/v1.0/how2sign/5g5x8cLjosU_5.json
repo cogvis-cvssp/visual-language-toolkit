@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5g5x8cLjosU_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5g5x8cLjosU-3-rgb_front.mp4",
+  "duration_sec": 57.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.84,
+      "end": 57.87,
+      "label": "Now you don't have to name them all, you know don't have to say on behalf of Jim, Tom, Sally, Bob, Ricky, no.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now you don't have to name them all, you know don't have to say on behalf of Jim, Tom, Sally, Bob, Ricky, no.",
+  "metadata": {
+    "video_id": "5g5x8cLjosU",
+    "sentence_id": "5g5x8cLjosU_5",
+    "video_name": "5g5x8cLjosU-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.147195+00:00Z"
+  }
+}

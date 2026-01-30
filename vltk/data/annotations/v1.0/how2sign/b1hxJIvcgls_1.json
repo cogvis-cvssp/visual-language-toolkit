@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "b1hxJIvcgls_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/b1hxJIvcgls-8-rgb_front.mp4",
+  "duration_sec": 13.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.28,
+      "end": 13.69,
+      "label": "So I'm going to have Gina extend her feet out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So I'm going to have Gina extend her feet out.",
+  "metadata": {
+    "video_id": "b1hxJIvcgls",
+    "sentence_id": "b1hxJIvcgls_1",
+    "video_name": "b1hxJIvcgls-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.631847+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fy64LazcBA4_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fy64LazcBA4-5-rgb_front.mp4",
+  "duration_sec": 47.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.52,
+      "end": 47.83,
+      "label": "After you are done and your hair is dry you are still going to have some curl and maybe a little bit of frizz left in it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "After you are done and your hair is dry you are still going to have some curl and maybe a little bit of frizz left in it.",
+  "metadata": {
+    "video_id": "fy64LazcBA4",
+    "sentence_id": "fy64LazcBA4_2",
+    "video_name": "fy64LazcBA4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.645716+00:00Z"
+  }
+}

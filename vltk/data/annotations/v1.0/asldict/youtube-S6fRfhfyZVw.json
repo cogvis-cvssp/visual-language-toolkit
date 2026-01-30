@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-S6fRfhfyZVw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/S6fRfhfyZVw.mp4",
+  "glosses": [
+    "deserter"
+  ],
+  "metadata": {
+    "word": "deserter",
+    "entry_word": "defector",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/S6fRfhfyZVw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/deserter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.255974+00:00Z"
+  }
+}

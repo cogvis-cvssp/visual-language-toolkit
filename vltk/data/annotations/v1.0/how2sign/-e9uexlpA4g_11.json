@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-e9uexlpA4g_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-e9uexlpA4g-5-rgb_front.mp4",
+  "duration_sec": 90.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.74,
+      "end": 90.78,
+      "label": "At first, it might be a little sore, but they'll feel better and they'll look better.",
+      "tier": "translation"
+    }
+  ],
+  "text": "At first, it might be a little sore, but they'll feel better and they'll look better.",
+  "metadata": {
+    "video_id": "-e9uexlpA4g",
+    "sentence_id": "-e9uexlpA4g_11",
+    "video_name": "-e9uexlpA4g-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.397765+00:00Z"
+  }
+}

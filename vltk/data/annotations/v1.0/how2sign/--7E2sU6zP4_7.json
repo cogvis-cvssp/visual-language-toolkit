@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "--7E2sU6zP4_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/--7E2sU6zP4-5-rgb_front.mp4",
+  "duration_sec": 95.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.01,
+      "end": 95.24,
+      "label": "And so what's happened with the idea of acanthus leaf, is that it has is taken on all these different creative looks.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And so what's happened with the idea of acanthus leaf, is that it has is taken on all these different creative looks.",
+  "metadata": {
+    "video_id": "--7E2sU6zP4",
+    "sentence_id": "--7E2sU6zP4_7",
+    "video_name": "--7E2sU6zP4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.009736+00:00Z"
+  }
+}

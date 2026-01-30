@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bnIoz-4U3xw_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bnIoz-4U3xw-8-rgb_front.mp4",
+  "duration_sec": 90.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.92,
+      "end": 90.5,
+      "label": "So I want to pick let's see we can scroll down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So I want to pick let's see we can scroll down.",
+  "metadata": {
+    "video_id": "bnIoz-4U3xw",
+    "sentence_id": "bnIoz-4U3xw_13",
+    "video_name": "bnIoz-4U3xw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.839233+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-IX2L0BYCWiI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IX2L0BYCWiI.mp4",
+  "glosses": [
+    "solder"
+  ],
+  "metadata": {
+    "word": "solder",
+    "entry_word": "solder",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/IX2L0BYCWiI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/solder"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.181534+00:00Z"
+  }
+}

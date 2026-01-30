@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DOc7dEiPdQo_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DOc7dEiPdQo-8-rgb_front.mp4",
+  "duration_sec": 63.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.97,
+      "end": 63.53,
+      "label": "Again, the thing that really surprises me in looking at this particular middleweight is the gear ratios, it's geared very high.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Again, the thing that really surprises me in looking at this particular middleweight is the gear ratios, it's geared very high.",
+  "metadata": {
+    "video_id": "DOc7dEiPdQo",
+    "sentence_id": "DOc7dEiPdQo_10",
+    "video_name": "DOc7dEiPdQo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.728106+00:00Z"
+  }
+}

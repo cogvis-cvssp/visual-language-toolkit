@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5wmHJ2neRQQ_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5wmHJ2neRQQ-5-rgb_front.mp4",
+  "duration_sec": 159.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 145.23,
+      "end": 159.75,
+      "label": "So what you don't want to do when you have a really strong right to left wind is go down the middle or even play near the left side, because the wind can push you out of bounds, or into a lot rough and trees.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what you don't want to do when you have a really strong right to left wind is go down the middle or even play near the left side, because the wind can push you out of bounds, or into a lot rough and trees.",
+  "metadata": {
+    "video_id": "5wmHJ2neRQQ",
+    "sentence_id": "5wmHJ2neRQQ_17",
+    "video_name": "5wmHJ2neRQQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.210946+00:00Z"
+  }
+}

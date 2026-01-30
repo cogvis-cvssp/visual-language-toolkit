@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hhX6C6l2JHA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hhX6C6l2JHA.mp4",
+  "glosses": [
+    "anemia"
+  ],
+  "metadata": {
+    "word": "anemia",
+    "entry_word": "anaemia",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hhX6C6l2JHA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/anemia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.753017+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392872366.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392872366.sd.mp4?s=8b65aa293509f86a9bd8a5efe7fe6c1836695922&profile_id=164",
+  "glosses": [
+    "Thailand"
+  ],
+  "metadata": {
+    "word": "Thailand",
+    "entry_word": "Thailand",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392872366.sd.mp4?s=8b65aa293509f86a9bd8a5efe7fe6c1836695922&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thailand"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.408156+00:00Z"
+  }
+}

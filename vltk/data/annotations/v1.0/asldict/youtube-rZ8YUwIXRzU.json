@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-rZ8YUwIXRzU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rZ8YUwIXRzU.mp4",
+  "glosses": [
+    "raise"
+  ],
+  "metadata": {
+    "word": "raise",
+    "entry_word": "raise",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/rZ8YUwIXRzU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/raise"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.376579+00:00Z"
+  }
+}

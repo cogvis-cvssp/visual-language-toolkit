@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ODfO21WATKY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ODfO21WATKY.mp4",
+  "glosses": [
+    "yesterday"
+  ],
+  "metadata": {
+    "word": "yesterday",
+    "entry_word": "yesterday",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ODfO21WATKY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/yesterday"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.383229+00:00Z"
+  }
+}

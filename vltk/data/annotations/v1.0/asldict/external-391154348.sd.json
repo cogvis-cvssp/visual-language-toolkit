@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391154348.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391154348.sd.mp4?s=9e4b26aecced9a45cea7b4171526acf43caa7984&profile_id=164",
+  "glosses": [
+    "dismay"
+  ],
+  "metadata": {
+    "word": "dismay",
+    "entry_word": "Alarm",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391154348.sd.mp4?s=9e4b26aecced9a45cea7b4171526acf43caa7984&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/dismay"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.546666+00:00Z"
+  }
+}

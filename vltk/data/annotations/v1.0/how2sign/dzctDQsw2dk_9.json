@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dzctDQsw2dk_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dzctDQsw2dk-8-rgb_front.mp4",
+  "duration_sec": 86.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.47,
+      "end": 86.99,
+      "label": "If you are a client who had very oily skin or little bit oiler skin you would not want to use this mask.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you are a client who had very oily skin or little bit oiler skin you would not want to use this mask.",
+  "metadata": {
+    "video_id": "dzctDQsw2dk",
+    "sentence_id": "dzctDQsw2dk_9",
+    "video_name": "dzctDQsw2dk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.333085+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-BLAME-552",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BLAME-552.mp4",
+  "glosses": [
+    "incriminate"
+  ],
+  "metadata": {
+    "word": "incriminate",
+    "entry_word": "accuse",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/BLAME-552.mp4",
+    "word_page_link": "https://www.signasl.org/sign/incriminate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.662120+00:00Z"
+  }
+}

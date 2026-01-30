@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FQXYLLhiWG0_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FQXYLLhiWG0-8-rgb_front.mp4",
+  "duration_sec": 36.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.48,
+      "end": 36.17,
+      "label": "It's a dance that you should love.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's a dance that you should love.",
+  "metadata": {
+    "video_id": "FQXYLLhiWG0",
+    "sentence_id": "FQXYLLhiWG0_8",
+    "video_name": "FQXYLLhiWG0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.233815+00:00Z"
+  }
+}

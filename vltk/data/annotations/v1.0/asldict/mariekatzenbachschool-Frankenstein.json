@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-Frankenstein",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Frankenstein.mp4",
+  "glosses": [
+    "Frankensteins monster"
+  ],
+  "metadata": {
+    "word": "Frankensteins monster",
+    "entry_word": "Frankenstein",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/Frankenstein.mp4",
+    "word_page_link": "https://www.signasl.org/sign/frankensteins-monster"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.523773+00:00Z"
+  }
+}

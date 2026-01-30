@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-1401",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1401.mp4",
+  "glosses": [
+    "Micropipette"
+  ],
+  "metadata": {
+    "word": "Micropipette",
+    "entry_word": "Micropipette",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/1401.mp4",
+    "word_page_link": "https://www.signasl.org/sign/micropipette"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.468854+00:00Z"
+  }
+}

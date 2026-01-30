@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DWvKuuJhmos_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DWvKuuJhmos-8-rgb_front.mp4",
+  "duration_sec": 108.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 105.33,
+      "end": 108.67,
+      "label": "Very few people see themselves as their job because you're not your job.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Very few people see themselves as their job because you're not your job.",
+  "metadata": {
+    "video_id": "DWvKuuJhmos",
+    "sentence_id": "DWvKuuJhmos_21",
+    "video_name": "DWvKuuJhmos-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.780544+00:00Z"
+  }
+}

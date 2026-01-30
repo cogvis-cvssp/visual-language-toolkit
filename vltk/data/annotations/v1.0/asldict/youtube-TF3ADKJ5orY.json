@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TF3ADKJ5orY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TF3ADKJ5orY.mp4",
+  "glosses": [
+    "qualifier"
+  ],
+  "metadata": {
+    "word": "qualifier",
+    "entry_word": "qualifier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TF3ADKJ5orY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/qualifier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.259746+00:00Z"
+  }
+}

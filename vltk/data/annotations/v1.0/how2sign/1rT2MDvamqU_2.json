@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1rT2MDvamqU_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1rT2MDvamqU-8-rgb_front.mp4",
+  "duration_sec": 24.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.79,
+      "end": 24.45,
+      "label": "One thing you can do is you can get one of these balls and if you sit at a desk, you can switch out your chair for about an hour and balance on this ball and that helps build your core.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One thing you can do is you can get one of these balls and if you sit at a desk, you can switch out your chair for about an hour and balance on this ball and that helps build your core.",
+  "metadata": {
+    "video_id": "1rT2MDvamqU",
+    "sentence_id": "1rT2MDvamqU_2",
+    "video_name": "1rT2MDvamqU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.976703+00:00Z"
+  }
+}

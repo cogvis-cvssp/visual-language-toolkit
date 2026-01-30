@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-noO-qL0Q6Cg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/noO-qL0Q6Cg.mp4",
+  "glosses": [
+    "bass"
+  ],
+  "metadata": {
+    "word": "bass",
+    "entry_word": "bass",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/noO-qL0Q6Cg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bass"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.655663+00:00Z"
+  }
+}

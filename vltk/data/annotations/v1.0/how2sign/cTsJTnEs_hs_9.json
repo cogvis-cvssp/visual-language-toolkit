@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cTsJTnEs_hs_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cTsJTnEs_hs-1-rgb_front.mp4",
+  "duration_sec": 58.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 55.9,
+      "end": 58.6,
+      "label": "John's going to demonstrate.",
+      "tier": "translation"
+    }
+  ],
+  "text": "John's going to demonstrate.",
+  "metadata": {
+    "video_id": "cTsJTnEs_hs",
+    "sentence_id": "cTsJTnEs_hs_9",
+    "video_name": "cTsJTnEs_hs-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.036230+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qjOsDnyMQpk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qjOsDnyMQpk.mp4",
+  "glosses": [
+    "hit"
+  ],
+  "metadata": {
+    "word": "hit",
+    "entry_word": "hit",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qjOsDnyMQpk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.062253+00:00Z"
+  }
+}

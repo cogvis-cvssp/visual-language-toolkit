@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tY8n8EvDwxk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tY8n8EvDwxk.mp4",
+  "glosses": [
+    "parade"
+  ],
+  "metadata": {
+    "word": "parade",
+    "entry_word": "parade",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tY8n8EvDwxk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/parade"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.999919+00:00Z"
+  }
+}

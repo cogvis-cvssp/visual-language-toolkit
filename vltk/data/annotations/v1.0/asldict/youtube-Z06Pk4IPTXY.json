@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Z06Pk4IPTXY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Z06Pk4IPTXY.mp4",
+  "glosses": [
+    "lump together"
+  ],
+  "metadata": {
+    "word": "lump together",
+    "entry_word": "lump together",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Z06Pk4IPTXY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lump-together"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.014614+00:00Z"
+  }
+}

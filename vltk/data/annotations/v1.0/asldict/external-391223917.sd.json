@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391223917.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391223917.sd.mp4?s=1c0841b69c84b72a6a63fef9efdebb735018b954&profile_id=164",
+  "glosses": [
+    "business strategy"
+  ],
+  "metadata": {
+    "word": "business strategy",
+    "entry_word": "Business Strategy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391223917.sd.mp4?s=1c0841b69c84b72a6a63fef9efdebb735018b954&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/business-strategy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.801419+00:00Z"
+  }
+}

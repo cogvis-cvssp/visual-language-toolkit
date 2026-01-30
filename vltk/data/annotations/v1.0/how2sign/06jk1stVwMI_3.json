@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "06jk1stVwMI_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/06jk1stVwMI-5-rgb_front.mp4",
+  "duration_sec": 18.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.01,
+      "end": 18.71,
+      "label": "I do have a blanket underneath her head for just a little bit of support on her neck.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I do have a blanket underneath her head for just a little bit of support on her neck.",
+  "metadata": {
+    "video_id": "06jk1stVwMI",
+    "sentence_id": "06jk1stVwMI_3",
+    "video_name": "06jk1stVwMI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.676551+00:00Z"
+  }
+}

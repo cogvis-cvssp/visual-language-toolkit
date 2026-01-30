@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391207938.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391207938.sd.mp4?s=ac5c1583c82fd50030a5ce6562db5ab08fe24f63&profile_id=164",
+  "glosses": [
+    "bomb"
+  ],
+  "metadata": {
+    "word": "bomb",
+    "entry_word": "Bomb",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391207938.sd.mp4?s=ac5c1583c82fd50030a5ce6562db5ab08fe24f63&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/bomb"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.296327+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-SoUixoigOTY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SoUixoigOTY.mp4",
+  "glosses": [
+    "wanderer"
+  ],
+  "metadata": {
+    "word": "wanderer",
+    "entry_word": "wanderer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/SoUixoigOTY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wanderer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.893760+00:00Z"
+  }
+}

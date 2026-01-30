@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aKF1llwN-O8_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aKF1llwN-O8-8-rgb_front.mp4",
+  "duration_sec": 45.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.53,
+      "end": 45.68,
+      "label": "There are clubs that actually go out and do maintenance on these trails, and it is a nice way to be social and hang out with other people who love the trail just like you and also make the trail a little bit nicer for the next persons that has got to hike through that section.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There are clubs that actually go out and do maintenance on these trails, and it is a nice way to be social and hang out with other people who love the trail just like you and also make the trail a little bit nicer for the next persons that has got to hike through that section.",
+  "metadata": {
+    "video_id": "aKF1llwN-O8",
+    "sentence_id": "aKF1llwN-O8_4",
+    "video_name": "aKF1llwN-O8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.469132+00:00Z"
+  }
+}

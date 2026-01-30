@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-DECIDE-2280",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DECIDE-2280.mp4",
+  "glosses": [
+    "make up ones mind"
+  ],
+  "metadata": {
+    "word": "make up ones mind",
+    "entry_word": "decide",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/DECIDE-2280.mp4",
+    "word_page_link": "https://www.signasl.org/sign/make-up-ones-mind"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.131415+00:00Z"
+  }
+}

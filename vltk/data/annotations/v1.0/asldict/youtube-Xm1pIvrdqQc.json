@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Xm1pIvrdqQc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Xm1pIvrdqQc.mp4",
+  "glosses": [
+    "stockyard"
+  ],
+  "metadata": {
+    "word": "stockyard",
+    "entry_word": "stockyard",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Xm1pIvrdqQc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stockyard"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.740169+00:00Z"
+  }
+}

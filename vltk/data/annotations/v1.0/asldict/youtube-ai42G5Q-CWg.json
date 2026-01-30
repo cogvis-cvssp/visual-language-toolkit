@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ai42G5Q-CWg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ai42G5Q-CWg.mp4",
+  "glosses": [
+    "amend"
+  ],
+  "metadata": {
+    "word": "amend",
+    "entry_word": "amend",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ai42G5Q-CWg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/amend"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.680432+00:00Z"
+  }
+}

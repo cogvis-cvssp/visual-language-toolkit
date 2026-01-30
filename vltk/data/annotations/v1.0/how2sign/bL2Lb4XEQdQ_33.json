@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bL2Lb4XEQdQ_33",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bL2Lb4XEQdQ-9-rgb_front.mp4",
+  "duration_sec": 232.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 222.19,
+      "end": 232.13,
+      "label": "And if you need to concentrate in certain areas you want to kind of pick up the tarleton.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And if you need to concentrate in certain areas you want to kind of pick up the tarleton.",
+  "metadata": {
+    "video_id": "bL2Lb4XEQdQ",
+    "sentence_id": "bL2Lb4XEQdQ_33",
+    "video_name": "bL2Lb4XEQdQ-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.713358+00:00Z"
+  }
+}

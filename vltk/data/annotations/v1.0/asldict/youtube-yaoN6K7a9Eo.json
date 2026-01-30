@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yaoN6K7a9Eo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yaoN6K7a9Eo.mp4",
+  "glosses": [
+    "gander"
+  ],
+  "metadata": {
+    "word": "gander",
+    "entry_word": "gander",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yaoN6K7a9Eo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gander"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.734101+00:00Z"
+  }
+}

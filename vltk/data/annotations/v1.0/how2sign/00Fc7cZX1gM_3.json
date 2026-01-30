@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "00Fc7cZX1gM_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/00Fc7cZX1gM-5-rgb_front.mp4",
+  "duration_sec": 26.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.28,
+      "end": 26.18,
+      "label": "She had been in a pet store that was abandoned and she was left without food and water, therefore she didn't have access to enough vitamin A.",
+      "tier": "translation"
+    }
+  ],
+  "text": "She had been in a pet store that was abandoned and she was left without food and water, therefore she didn't have access to enough vitamin A.",
+  "metadata": {
+    "video_id": "00Fc7cZX1gM",
+    "sentence_id": "00Fc7cZX1gM_3",
+    "video_name": "00Fc7cZX1gM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.515764+00:00Z"
+  }
+}

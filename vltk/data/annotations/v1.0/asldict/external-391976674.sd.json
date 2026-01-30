@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391976674.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391976674.sd.mp4?s=1ce504a144998bf8323a4e99aa38e3d757a99d17&profile_id=164",
+  "glosses": [
+    "diplomatic"
+  ],
+  "metadata": {
+    "word": "diplomatic",
+    "entry_word": "Diplomatic",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391976674.sd.mp4?s=1ce504a144998bf8323a4e99aa38e3d757a99d17&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/diplomatic"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.422778+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392416255.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392416255.sd.mp4?s=2d9a9968e00034e9869de312ac51978c39b23021&profile_id=164",
+  "glosses": [
+    "whole slew"
+  ],
+  "metadata": {
+    "word": "whole slew",
+    "entry_word": "plenty",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392416255.sd.mp4?s=2d9a9968e00034e9869de312ac51978c39b23021&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/whole-slew"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.124716+00:00Z"
+  }
+}

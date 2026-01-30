@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "43zfrZ1Zh2w_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/43zfrZ1Zh2w-8-rgb_front.mp4",
+  "duration_sec": 145.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 137.97,
+      "end": 145.13,
+      "label": "So, please put this big fish in a trash bag, seal the trash bag and put it in the trash can for proper disposable.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, please put this big fish in a trash bag, seal the trash bag and put it in the trash can for proper disposable.",
+  "metadata": {
+    "video_id": "43zfrZ1Zh2w",
+    "sentence_id": "43zfrZ1Zh2w_24",
+    "video_name": "43zfrZ1Zh2w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.843351+00:00Z"
+  }
+}

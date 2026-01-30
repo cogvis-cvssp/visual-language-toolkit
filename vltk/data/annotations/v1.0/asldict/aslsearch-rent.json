@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-rent",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rent.mp4",
+  "glosses": [
+    "rents"
+  ],
+  "metadata": {
+    "word": "rents",
+    "entry_word": "rent",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/rent.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rents"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.758425+00:00Z"
+  }
+}

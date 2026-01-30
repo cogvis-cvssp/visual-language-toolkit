@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6e1jgPOwS9k",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6e1jgPOwS9k.mp4",
+  "glosses": [
+    "order of business"
+  ],
+  "metadata": {
+    "word": "order of business",
+    "entry_word": "agenda",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6e1jgPOwS9k.mp4",
+    "word_page_link": "https://www.signasl.org/sign/order-of-business"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.758853+00:00Z"
+  }
+}

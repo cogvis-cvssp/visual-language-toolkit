@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pt7KbzEoTOE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pt7KbzEoTOE.mp4",
+  "glosses": [
+    "ultramodern"
+  ],
+  "metadata": {
+    "word": "ultramodern",
+    "entry_word": "ultramodern",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pt7KbzEoTOE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ultramodern"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.181038+00:00Z"
+  }
+}

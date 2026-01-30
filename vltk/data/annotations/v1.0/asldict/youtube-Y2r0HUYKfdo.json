@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Y2r0HUYKfdo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Y2r0HUYKfdo.mp4",
+  "glosses": [
+    "mar"
+  ],
+  "metadata": {
+    "word": "mar",
+    "entry_word": "blemish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Y2r0HUYKfdo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mar"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.212020+00:00Z"
+  }
+}

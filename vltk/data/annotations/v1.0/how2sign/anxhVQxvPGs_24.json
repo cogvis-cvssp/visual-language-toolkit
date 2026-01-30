@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "anxhVQxvPGs_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/anxhVQxvPGs-5-rgb_front.mp4",
+  "duration_sec": 208.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 203.6,
+      "end": 208.17,
+      "label": "All in all it's a really spectacular soup.",
+      "tier": "translation"
+    }
+  ],
+  "text": "All in all it's a really spectacular soup.",
+  "metadata": {
+    "video_id": "anxhVQxvPGs",
+    "sentence_id": "anxhVQxvPGs_24",
+    "video_name": "anxhVQxvPGs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.559792+00:00Z"
+  }
+}

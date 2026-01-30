@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XSe-szt_6dk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XSe-szt_6dk.mp4",
+  "glosses": [
+    "Nebuchadrezzar II"
+  ],
+  "metadata": {
+    "word": "Nebuchadrezzar II",
+    "entry_word": "Nebuchadnezzar",
+    "entry_source": "Obscure ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XSe-szt_6dk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nebuchadrezzar-ii"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.138984+00:00Z"
+  }
+}

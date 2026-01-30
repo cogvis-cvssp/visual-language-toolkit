@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eIOmY6ub-I0_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eIOmY6ub-I0-5-rgb_front.mp4",
+  "duration_sec": 69.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 66.1,
+      "end": 69.54,
+      "label": "I'm trying to mix all the sauce and the meat together.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm trying to mix all the sauce and the meat together.",
+  "metadata": {
+    "video_id": "eIOmY6ub-I0",
+    "sentence_id": "eIOmY6ub-I0_14",
+    "video_name": "eIOmY6ub-I0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.402183+00:00Z"
+  }
+}

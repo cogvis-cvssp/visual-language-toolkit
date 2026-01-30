@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2VaCIOSpIWc_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2VaCIOSpIWc-8-rgb_front.mp4",
+  "duration_sec": 82.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.08,
+      "end": 82.95,
+      "label": "Another thing to consider is checking to make sure there aren't any sharp edges on the toy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Another thing to consider is checking to make sure there aren't any sharp edges on the toy.",
+  "metadata": {
+    "video_id": "2VaCIOSpIWc",
+    "sentence_id": "2VaCIOSpIWc_14",
+    "video_name": "2VaCIOSpIWc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.358711+00:00Z"
+  }
+}

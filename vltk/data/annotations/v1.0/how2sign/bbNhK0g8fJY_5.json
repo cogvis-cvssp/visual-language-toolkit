@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bbNhK0g8fJY_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bbNhK0g8fJY-8-rgb_front.mp4",
+  "duration_sec": 31.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.3,
+      "end": 31.51,
+      "label": "See how her hair is blonde, going in this direction, and if you push the fur in this direction its almost a silver grey.",
+      "tier": "translation"
+    }
+  ],
+  "text": "See how her hair is blonde, going in this direction, and if you push the fur in this direction its almost a silver grey.",
+  "metadata": {
+    "video_id": "bbNhK0g8fJY",
+    "sentence_id": "bbNhK0g8fJY_5",
+    "video_name": "bbNhK0g8fJY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.779147+00:00Z"
+  }
+}

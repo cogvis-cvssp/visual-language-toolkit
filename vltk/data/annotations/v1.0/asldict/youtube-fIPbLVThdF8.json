@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fIPbLVThdF8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fIPbLVThdF8.mp4",
+  "glosses": [
+    "variation"
+  ],
+  "metadata": {
+    "word": "variation",
+    "entry_word": "mutant",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fIPbLVThdF8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/variation"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.674877+00:00Z"
+  }
+}

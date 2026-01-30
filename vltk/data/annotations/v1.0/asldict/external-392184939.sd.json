@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392184939.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392184939.sd.mp4?s=f8cec640340c282a3add7bf375802c478707da3c&profile_id=164",
+  "glosses": [
+    "hood cloth"
+  ],
+  "metadata": {
+    "word": "hood cloth",
+    "entry_word": "Hood (Cloth)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392184939.sd.mp4?s=f8cec640340c282a3add7bf375802c478707da3c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hood-cloth"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.191337+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392676119.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392676119.sd.mp4?s=6a1bfc436c3c8cbc27b5c1e18455ff9239d2f069&profile_id=164",
+  "glosses": [
+    "film camera"
+  ],
+  "metadata": {
+    "word": "film camera",
+    "entry_word": "Film Camera",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392676119.sd.mp4?s=6a1bfc436c3c8cbc27b5c1e18455ff9239d2f069&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/film-camera"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.086103+00:00Z"
+  }
+}

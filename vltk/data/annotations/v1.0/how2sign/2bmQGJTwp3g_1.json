@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2bmQGJTwp3g_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2bmQGJTwp3g-8-rgb_front.mp4",
+  "duration_sec": 10.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.92,
+      "end": 10.06,
+      "label": "There are two basic kinds of bags in terms of how they are built.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There are two basic kinds of bags in terms of how they are built.",
+  "metadata": {
+    "video_id": "2bmQGJTwp3g",
+    "sentence_id": "2bmQGJTwp3g_1",
+    "video_name": "2bmQGJTwp3g-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.421037+00:00Z"
+  }
+}

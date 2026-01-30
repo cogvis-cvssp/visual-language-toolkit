@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391146443.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391146443.sd.mp4?s=37c376a05e844e829be4c41ff46d0cb27dc983e0&profile_id=164",
+  "glosses": [
+    "habit forming"
+  ],
+  "metadata": {
+    "word": "habit forming",
+    "entry_word": "Addictive",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391146443.sd.mp4?s=37c376a05e844e829be4c41ff46d0cb27dc983e0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/habit-forming"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.600889+00:00Z"
+  }
+}

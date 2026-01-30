@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-1382",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1382.mp4",
+  "glosses": [
+    "graduated cylinder"
+  ],
+  "metadata": {
+    "word": "graduated cylinder",
+    "entry_word": "Graduated cylinder",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/1382.mp4",
+    "word_page_link": "https://www.signasl.org/sign/graduated-cylinder"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.325938+00:00Z"
+  }
+}

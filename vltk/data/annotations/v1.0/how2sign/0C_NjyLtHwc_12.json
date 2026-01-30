@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0C_NjyLtHwc_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0C_NjyLtHwc-8-rgb_front.mp4",
+  "duration_sec": 48.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.8,
+      "end": 48.4,
+      "label": "If you yanked it really hard I bet it would just come right out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you yanked it really hard I bet it would just come right out.",
+  "metadata": {
+    "video_id": "0C_NjyLtHwc",
+    "sentence_id": "0C_NjyLtHwc_12",
+    "video_name": "0C_NjyLtHwc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.799321+00:00Z"
+  }
+}

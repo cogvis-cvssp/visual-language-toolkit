@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-Bz0BNwqAE4_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-Bz0BNwqAE4-5-rgb_front.mp4",
+  "duration_sec": 28.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.15,
+      "end": 28.35,
+      "label": "And this little lesson isn't specific really to electric or acoustic guitar, so either is fine.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And this little lesson isn't specific really to electric or acoustic guitar, so either is fine.",
+  "metadata": {
+    "video_id": "-Bz0BNwqAE4",
+    "sentence_id": "-Bz0BNwqAE4_5",
+    "video_name": "-Bz0BNwqAE4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.235560+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "azQqsfnTGgs_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/azQqsfnTGgs-5-rgb_front.mp4",
+  "duration_sec": 54.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.19,
+      "end": 54.47,
+      "label": "So, the application for that would be just me hitting the root of my hair just going like this and putting it on the root of the hair, exactly where it belongs.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, the application for that would be just me hitting the root of my hair just going like this and putting it on the root of the hair, exactly where it belongs.",
+  "metadata": {
+    "video_id": "azQqsfnTGgs",
+    "sentence_id": "azQqsfnTGgs_5",
+    "video_name": "azQqsfnTGgs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.602901+00:00Z"
+  }
+}

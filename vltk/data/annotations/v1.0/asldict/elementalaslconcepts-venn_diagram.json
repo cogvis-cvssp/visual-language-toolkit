@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-venn_diagram",
+  "dataset": "asldict",
+  "video_relative_path": "videos/venn_diagram.mp4",
+  "glosses": [
+    "Venns diagram"
+  ],
+  "metadata": {
+    "word": "Venns diagram",
+    "entry_word": "venn diagram",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/venn_diagram.mp4",
+    "word_page_link": "https://www.signasl.org/sign/venns-diagram"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.702706+00:00Z"
+  }
+}

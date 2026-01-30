@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391193409.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391193409.sd.mp4?s=b71b54a6fa097737e9af2ac5259dea603f90eef4&profile_id=164",
+  "glosses": [
+    "barrier"
+  ],
+  "metadata": {
+    "word": "barrier",
+    "entry_word": "Barrier",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391193409.sd.mp4?s=b71b54a6fa097737e9af2ac5259dea603f90eef4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/barrier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.624147+00:00Z"
+  }
+}

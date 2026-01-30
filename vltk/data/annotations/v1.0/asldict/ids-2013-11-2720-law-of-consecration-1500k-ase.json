@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ids-2013-11-2720-law-of-consecration-1500k-ase",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2013-11-2720-law-of-consecration-1500k-ase.mp4",
+  "glosses": [
+    "Law of Consecration"
+  ],
+  "metadata": {
+    "word": "Law of Consecration",
+    "entry_word": "Law of Consecration",
+    "entry_source": "Latter Day Saints",
+    "video_link": "https://media.signbsl.com/videos/asl/ids/mp4/2013-11-2720-law-of-consecration-1500k-ase.mp4",
+    "word_page_link": "https://www.signasl.org/sign/law-of-consecration"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.545998+00:00Z"
+  }
+}

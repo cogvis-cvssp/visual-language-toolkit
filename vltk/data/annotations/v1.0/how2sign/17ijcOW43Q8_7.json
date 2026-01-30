@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "17ijcOW43Q8_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/17ijcOW43Q8-8-rgb_front.mp4",
+  "duration_sec": 41.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.34,
+      "end": 41.54,
+      "label": "Color is another thing that is valuable to know.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Color is another thing that is valuable to know.",
+  "metadata": {
+    "video_id": "17ijcOW43Q8",
+    "sentence_id": "17ijcOW43Q8_7",
+    "video_name": "17ijcOW43Q8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.579044+00:00Z"
+  }
+}

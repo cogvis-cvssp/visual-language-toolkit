@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-8erktiwe8pg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/8erktiwe8pg.mp4",
+  "glosses": [
+    "lancer"
+  ],
+  "metadata": {
+    "word": "lancer",
+    "entry_word": "lancer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/8erktiwe8pg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lancer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.444459+00:00Z"
+  }
+}

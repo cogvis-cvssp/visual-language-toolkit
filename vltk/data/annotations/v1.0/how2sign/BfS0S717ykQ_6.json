@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BfS0S717ykQ_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BfS0S717ykQ-2-rgb_front.mp4",
+  "duration_sec": 40.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.9,
+      "end": 40.04,
+      "label": "It is a treatment that you would use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It is a treatment that you would use.",
+  "metadata": {
+    "video_id": "BfS0S717ykQ",
+    "sentence_id": "BfS0S717ykQ_6",
+    "video_name": "BfS0S717ykQ-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.338512+00:00Z"
+  }
+}

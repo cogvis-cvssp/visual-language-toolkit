@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hePukl8JP-I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hePukl8JP-I.mp4",
+  "glosses": [
+    "seasick"
+  ],
+  "metadata": {
+    "word": "seasick",
+    "entry_word": "carsick",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hePukl8JP-I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/seasick"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.444278+00:00Z"
+  }
+}

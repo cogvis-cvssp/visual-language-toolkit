@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-f7SsUKdd7iE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/f7SsUKdd7iE.mp4",
+  "glosses": [
+    "four days"
+  ],
+  "metadata": {
+    "word": "four days",
+    "entry_word": "four days",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/f7SsUKdd7iE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/four-days"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.484143+00:00Z"
+  }
+}

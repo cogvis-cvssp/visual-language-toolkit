@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-euMRdZvO74_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-euMRdZvO74-5-rgb_front.mp4",
+  "duration_sec": 79.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.36,
+      "end": 79.67,
+      "label": "I'll show you how to look at that, and how you determine the general gear ratio of these cycles.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'll show you how to look at that, and how you determine the general gear ratio of these cycles.",
+  "metadata": {
+    "video_id": "-euMRdZvO74",
+    "sentence_id": "-euMRdZvO74_13",
+    "video_name": "-euMRdZvO74-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.428326+00:00Z"
+  }
+}

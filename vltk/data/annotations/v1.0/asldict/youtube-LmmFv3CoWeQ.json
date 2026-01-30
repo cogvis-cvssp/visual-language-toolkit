@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LmmFv3CoWeQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LmmFv3CoWeQ.mp4",
+  "glosses": [
+    "nonresident"
+  ],
+  "metadata": {
+    "word": "nonresident",
+    "entry_word": "nonresident",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LmmFv3CoWeQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonresident"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.396109+00:00Z"
+  }
+}

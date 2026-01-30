@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392281091.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392281091.sd.mp4?s=2e5894df2b16774f9d145fb49e84e48419fed337&profile_id=164",
+  "glosses": [
+    "magazine"
+  ],
+  "metadata": {
+    "word": "magazine",
+    "entry_word": "Magazine",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392281091.sd.mp4?s=2e5894df2b16774f9d145fb49e84e48419fed337&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/magazine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.071943+00:00Z"
+  }
+}

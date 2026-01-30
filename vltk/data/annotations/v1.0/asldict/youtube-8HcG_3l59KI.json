@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-8HcG_3l59KI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/8HcG_3l59KI.mp4",
+  "glosses": [
+    "third year"
+  ],
+  "metadata": {
+    "word": "third year",
+    "entry_word": "junior",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/8HcG_3l59KI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/third-year"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.485500+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-wind",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wind.mp4",
+  "glosses": [
+    "wind"
+  ],
+  "metadata": {
+    "word": "wind",
+    "entry_word": "wind",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/wind.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wind"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.170884+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-SHY-1046",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SHY-1046.mp4",
+  "glosses": [
+    "bashful"
+  ],
+  "metadata": {
+    "word": "bashful",
+    "entry_word": "bashful",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/SHY-1046.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bashful"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.644931+00:00Z"
+  }
+}

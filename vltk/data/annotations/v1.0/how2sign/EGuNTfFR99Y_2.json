@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EGuNTfFR99Y_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EGuNTfFR99Y-8-rgb_front.mp4",
+  "duration_sec": 26.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.68,
+      "end": 26.14,
+      "label": "Now, as a first base coach or a third base coach you have to be smart, you have to have a lot of experience, you have to make split second decisions and know the capabilities of not only the players on your team, but the players on the other team.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, as a first base coach or a third base coach you have to be smart, you have to have a lot of experience, you have to make split second decisions and know the capabilities of not only the players on your team, but the players on the other team.",
+  "metadata": {
+    "video_id": "EGuNTfFR99Y",
+    "sentence_id": "EGuNTfFR99Y_2",
+    "video_name": "EGuNTfFR99Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.995567+00:00Z"
+  }
+}

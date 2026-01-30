@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0q_iyR8gV38_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0q_iyR8gV38-5-rgb_front.mp4",
+  "duration_sec": 62.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.65,
+      "end": 62.84,
+      "label": "And the reason why I'm going away from the eye area is that's just to avoid any infection or irritation.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And the reason why I'm going away from the eye area is that's just to avoid any infection or irritation.",
+  "metadata": {
+    "video_id": "0q_iyR8gV38",
+    "sentence_id": "0q_iyR8gV38_4",
+    "video_name": "0q_iyR8gV38-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.041916+00:00Z"
+  }
+}

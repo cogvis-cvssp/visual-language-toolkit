@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7-KtnoGmcys",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7-KtnoGmcys.mp4",
+  "glosses": [
+    "hypovitaminosis"
+  ],
+  "metadata": {
+    "word": "hypovitaminosis",
+    "entry_word": "avitaminosis",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7-KtnoGmcys.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hypovitaminosis"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.409873+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "10om04b2LIw_28",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/10om04b2LIw-8-rgb_front.mp4",
+  "duration_sec": 144.77,
+  "split": "train",
+  "segments": [
+    {
+      "start": 144.16,
+      "end": 144.77,
+      "label": "So there you go.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So there you go.",
+  "metadata": {
+    "video_id": "10om04b2LIw",
+    "sentence_id": "10om04b2LIw_28",
+    "video_name": "10om04b2LIw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.330269+00:00Z"
+  }
+}

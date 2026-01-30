@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0GJk5oID0PA_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0GJk5oID0PA-3-rgb_front.mp4",
+  "duration_sec": 13.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.45,
+      "end": 13.4,
+      "label": "Hi, my name is Rachel and I'm the owner of austinstylewatch.com street fashion site, and I'm also a freelance fashion reporter, and today we're going to talk about how to choose the right neck line for your body.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, my name is Rachel and I'm the owner of austinstylewatch.com street fashion site, and I'm also a freelance fashion reporter, and today we're going to talk about how to choose the right neck line for your body.",
+  "metadata": {
+    "video_id": "0GJk5oID0PA",
+    "sentence_id": "0GJk5oID0PA_0",
+    "video_name": "0GJk5oID0PA-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.898302+00:00Z"
+  }
+}

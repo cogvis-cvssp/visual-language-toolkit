@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392169285.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392169285.sd.mp4?s=b179e921909f04c1d5ef7e334145782d877d429d&profile_id=164",
+  "glosses": [
+    "willful"
+  ],
+  "metadata": {
+    "word": "willful",
+    "entry_word": "Headstrong",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392169285.sd.mp4?s=b179e921909f04c1d5ef7e334145782d877d429d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/willful"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.163415+00:00Z"
+  }
+}

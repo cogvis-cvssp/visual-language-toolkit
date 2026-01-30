@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391977235.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391977235.sd.mp4?s=34d7c5fe23efff0275fae197a79deb7afe84af83&profile_id=164",
+  "glosses": [
+    "disapprove"
+  ],
+  "metadata": {
+    "word": "disapprove",
+    "entry_word": "Disapprove",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391977235.sd.mp4?s=34d7c5fe23efff0275fae197a79deb7afe84af83&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/disapprove"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.460240+00:00Z"
+  }
+}

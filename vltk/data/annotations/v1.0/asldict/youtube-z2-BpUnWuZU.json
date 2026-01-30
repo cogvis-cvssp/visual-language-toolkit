@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-z2-BpUnWuZU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/z2-BpUnWuZU.mp4",
+  "glosses": [
+    "proposal"
+  ],
+  "metadata": {
+    "word": "proposal",
+    "entry_word": "proposal",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/z2-BpUnWuZU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/proposal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.066995+00:00Z"
+  }
+}

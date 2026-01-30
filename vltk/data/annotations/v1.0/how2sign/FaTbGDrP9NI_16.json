@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FaTbGDrP9NI_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FaTbGDrP9NI-8-rgb_front.mp4",
+  "duration_sec": 102.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 98.92,
+      "end": 102.41,
+      "label": "But they don't export as much because they like to drink it as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But they don't export as much because they like to drink it as well.",
+  "metadata": {
+    "video_id": "FaTbGDrP9NI",
+    "sentence_id": "FaTbGDrP9NI_16",
+    "video_name": "FaTbGDrP9NI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.265082+00:00Z"
+  }
+}

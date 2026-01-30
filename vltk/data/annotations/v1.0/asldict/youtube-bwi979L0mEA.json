@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bwi979L0mEA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bwi979L0mEA.mp4",
+  "glosses": [
+    "supercharge"
+  ],
+  "metadata": {
+    "word": "supercharge",
+    "entry_word": "boost",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bwi979L0mEA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/supercharge"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.990756+00:00Z"
+  }
+}

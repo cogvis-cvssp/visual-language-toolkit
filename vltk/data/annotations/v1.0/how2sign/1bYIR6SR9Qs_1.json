@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1bYIR6SR9Qs_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1bYIR6SR9Qs-8-rgb_front.mp4",
+  "duration_sec": 9.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 3.29,
+      "end": 9.53,
+      "label": "We're going to show you how to do a roll, that will let you overcome that fear, so if you do fall on the ground, you won't hurt yourself in this manner.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to show you how to do a roll, that will let you overcome that fear, so if you do fall on the ground, you won't hurt yourself in this manner.",
+  "metadata": {
+    "video_id": "1bYIR6SR9Qs",
+    "sentence_id": "1bYIR6SR9Qs_1",
+    "video_name": "1bYIR6SR9Qs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.458332+00:00Z"
+  }
+}

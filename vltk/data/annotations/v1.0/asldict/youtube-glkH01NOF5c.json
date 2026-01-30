@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-glkH01NOF5c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/glkH01NOF5c.mp4",
+  "glosses": [
+    "arf"
+  ],
+  "metadata": {
+    "word": "arf",
+    "entry_word": "arf",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/glkH01NOF5c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/arf"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.041968+00:00Z"
+  }
+}

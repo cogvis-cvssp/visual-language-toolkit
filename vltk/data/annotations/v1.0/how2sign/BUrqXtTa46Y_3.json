@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BUrqXtTa46Y_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BUrqXtTa46Y-8-rgb_front.mp4",
+  "duration_sec": 32.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.92,
+      "end": 32.97,
+      "label": "And once you determine which division your child is in, you're going to have to find your local league and you can do that by contacting either the parks or the little league office.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And once you determine which division your child is in, you're going to have to find your local league and you can do that by contacting either the parks or the little league office.",
+  "metadata": {
+    "video_id": "BUrqXtTa46Y",
+    "sentence_id": "BUrqXtTa46Y_3",
+    "video_name": "BUrqXtTa46Y-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.293135+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qf6TTmK49s0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qf6TTmK49s0.mp4",
+  "glosses": [
+    "manumitter"
+  ],
+  "metadata": {
+    "word": "manumitter",
+    "entry_word": "emancipator",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qf6TTmK49s0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/manumitter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.203871+00:00Z"
+  }
+}

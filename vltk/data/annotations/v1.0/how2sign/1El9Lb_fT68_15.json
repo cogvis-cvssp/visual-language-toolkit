@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1El9Lb_fT68_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1El9Lb_fT68-5-rgb_front.mp4",
+  "duration_sec": 198.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 185.76,
+      "end": 198.43,
+      "label": "Sometimes when you do this, if you're not doing it correctly, your back will let you know, it will hurt, or something will start bothering you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Sometimes when you do this, if you're not doing it correctly, your back will let you know, it will hurt, or something will start bothering you.",
+  "metadata": {
+    "video_id": "1El9Lb_fT68",
+    "sentence_id": "1El9Lb_fT68_15",
+    "video_name": "1El9Lb_fT68-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.802352+00:00Z"
+  }
+}

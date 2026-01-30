@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dh6-yhJ30pY_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dh6-yhJ30pY-8-rgb_front.mp4",
+  "duration_sec": 49.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.5,
+      "end": 49.57,
+      "label": "So I'm going to do this in three motions.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So I'm going to do this in three motions.",
+  "metadata": {
+    "video_id": "dh6-yhJ30pY",
+    "sentence_id": "dh6-yhJ30pY_5",
+    "video_name": "dh6-yhJ30pY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.270615+00:00Z"
+  }
+}

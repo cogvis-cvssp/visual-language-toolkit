@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "18PiUlfjLEQ_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/18PiUlfjLEQ-2-rgb_front.mp4",
+  "duration_sec": 75.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.58,
+      "end": 75.36,
+      "label": "So you can eat more at a time because you've got room in your stomach.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you can eat more at a time because you've got room in your stomach.",
+  "metadata": {
+    "video_id": "18PiUlfjLEQ",
+    "sentence_id": "18PiUlfjLEQ_10",
+    "video_name": "18PiUlfjLEQ-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.607641+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Dna82kryPY_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Dna82kryPY-8-rgb_front.mp4",
+  "duration_sec": 56.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.76,
+      "end": 56.68,
+      "label": "One more time.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One more time.",
+  "metadata": {
+    "video_id": "3Dna82kryPY",
+    "sentence_id": "3Dna82kryPY_8",
+    "video_name": "3Dna82kryPY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.584537+00:00Z"
+  }
+}

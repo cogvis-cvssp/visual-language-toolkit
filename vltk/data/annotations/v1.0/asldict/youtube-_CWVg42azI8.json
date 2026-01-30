@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_CWVg42azI8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_CWVg42azI8.mp4",
+  "glosses": [
+    "obligingness"
+  ],
+  "metadata": {
+    "word": "obligingness",
+    "entry_word": "complaisance",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_CWVg42azI8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/obligingness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.529677+00:00Z"
+  }
+}

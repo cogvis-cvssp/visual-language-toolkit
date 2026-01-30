@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CdaX8MDsJkc_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CdaX8MDsJkc-5-rgb_front.mp4",
+  "duration_sec": 57.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.56,
+      "end": 57.99,
+      "label": "And what we're going to do is cut off both ends.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And what we're going to do is cut off both ends.",
+  "metadata": {
+    "video_id": "CdaX8MDsJkc",
+    "sentence_id": "CdaX8MDsJkc_10",
+    "video_name": "CdaX8MDsJkc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.536237+00:00Z"
+  }
+}

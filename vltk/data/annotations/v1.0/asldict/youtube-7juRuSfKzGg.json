@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7juRuSfKzGg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7juRuSfKzGg.mp4",
+  "glosses": [
+    "google"
+  ],
+  "metadata": {
+    "word": "google",
+    "entry_word": "google",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7juRuSfKzGg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/google"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.257716+00:00Z"
+  }
+}

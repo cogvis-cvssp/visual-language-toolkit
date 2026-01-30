@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392382572.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392382572.sd.mp4?s=3b39ff043e706888d644675506130e508763cdd6&profile_id=164",
+  "glosses": [
+    "nine months"
+  ],
+  "metadata": {
+    "word": "nine months",
+    "entry_word": "Nine Months",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392382572.sd.mp4?s=3b39ff043e706888d644675506130e508763cdd6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/nine-months"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.294269+00:00Z"
+  }
+}

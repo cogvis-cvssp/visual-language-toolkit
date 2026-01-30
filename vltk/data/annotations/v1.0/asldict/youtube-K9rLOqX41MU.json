@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-K9rLOqX41MU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/K9rLOqX41MU.mp4",
+  "glosses": [
+    "spartan"
+  ],
+  "metadata": {
+    "word": "spartan",
+    "entry_word": "spartan",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/K9rLOqX41MU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spartan"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.289151+00:00Z"
+  }
+}

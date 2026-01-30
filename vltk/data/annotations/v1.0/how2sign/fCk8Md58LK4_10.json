@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fCk8Md58LK4_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fCk8Md58LK4-4-rgb_front.mp4",
+  "duration_sec": 64.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.23,
+      "end": 64.33,
+      "label": "\"Yes or we could go out to eat\"\".\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "\"Yes or we could go out to eat\"\".\"",
+  "metadata": {
+    "video_id": "fCk8Md58LK4",
+    "sentence_id": "fCk8Md58LK4_10",
+    "video_name": "fCk8Md58LK4-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.577282+00:00Z"
+  }
+}

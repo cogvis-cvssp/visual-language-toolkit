@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aHUC2fh-jfQ_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aHUC2fh-jfQ-8-rgb_front.mp4",
+  "duration_sec": 24.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.94,
+      "end": 24.01,
+      "label": "Some people don't, some people go to the videographer first.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some people don't, some people go to the videographer first.",
+  "metadata": {
+    "video_id": "aHUC2fh-jfQ",
+    "sentence_id": "aHUC2fh-jfQ_3",
+    "video_name": "aHUC2fh-jfQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.460881+00:00Z"
+  }
+}

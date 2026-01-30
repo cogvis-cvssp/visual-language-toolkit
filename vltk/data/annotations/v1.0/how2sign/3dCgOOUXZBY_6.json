@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3dCgOOUXZBY_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3dCgOOUXZBY-8-rgb_front.mp4",
+  "duration_sec": 50.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.15,
+      "end": 50.75,
+      "label": "All that's happening is that I'm getting a little more control over the stick because I have two of my control stick in contact with it, instead of just one like this.",
+      "tier": "translation"
+    }
+  ],
+  "text": "All that's happening is that I'm getting a little more control over the stick because I have two of my control stick in contact with it, instead of just one like this.",
+  "metadata": {
+    "video_id": "3dCgOOUXZBY",
+    "sentence_id": "3dCgOOUXZBY_6",
+    "video_name": "3dCgOOUXZBY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.719632+00:00Z"
+  }
+}

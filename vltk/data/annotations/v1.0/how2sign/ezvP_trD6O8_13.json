@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ezvP_trD6O8_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ezvP_trD6O8-5-rgb_front.mp4",
+  "duration_sec": 109.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 102.86,
+      "end": 109.34,
+      "label": "So, three ways -- all of them should work fine if you take your time and do it right, but leave a little bit of a gap.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, three ways -- all of them should work fine if you take your time and do it right, but leave a little bit of a gap.",
+  "metadata": {
+    "video_id": "ezvP_trD6O8",
+    "sentence_id": "ezvP_trD6O8_13",
+    "video_name": "ezvP_trD6O8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.535467+00:00Z"
+  }
+}

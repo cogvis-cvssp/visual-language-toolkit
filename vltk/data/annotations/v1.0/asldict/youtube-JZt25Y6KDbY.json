@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JZt25Y6KDbY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JZt25Y6KDbY.mp4",
+  "glosses": [
+    "Daucus carota sativa"
+  ],
+  "metadata": {
+    "word": "Daucus carota sativa",
+    "entry_word": "carrot",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JZt25Y6KDbY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/daucus-carota-sativa"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.924305+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c4Az5nStT7I_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c4Az5nStT7I-2-rgb_front.mp4",
+  "duration_sec": 104.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.82,
+      "end": 104.16,
+      "label": "The reason why we are in the bathroom today is that for some reason cats are drawn to the bathroom when they're not feeling well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The reason why we are in the bathroom today is that for some reason cats are drawn to the bathroom when they're not feeling well.",
+  "metadata": {
+    "video_id": "c4Az5nStT7I",
+    "sentence_id": "c4Az5nStT7I_16",
+    "video_name": "c4Az5nStT7I-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.940777+00:00Z"
+  }
+}

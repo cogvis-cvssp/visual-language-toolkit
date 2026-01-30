@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ez2bCEZMTgc_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ez2bCEZMTgc-5-rgb_front.mp4",
+  "duration_sec": 76.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.7,
+      "end": 76.48,
+      "label": "The best way to do that is to leave your cell phone in your car that's in the parking lot, because there is nothing as important as that interview when you're there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The best way to do that is to leave your cell phone in your car that's in the parking lot, because there is nothing as important as that interview when you're there.",
+  "metadata": {
+    "video_id": "ez2bCEZMTgc",
+    "sentence_id": "ez2bCEZMTgc_11",
+    "video_name": "ez2bCEZMTgc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.524100+00:00Z"
+  }
+}

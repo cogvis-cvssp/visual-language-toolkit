@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-c2c__hKcykw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/c2c__hKcykw.mp4",
+  "glosses": [
+    "yellowish brown"
+  ],
+  "metadata": {
+    "word": "yellowish brown",
+    "entry_word": "buff",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/c2c__hKcykw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/yellowish-brown"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.376950+00:00Z"
+  }
+}

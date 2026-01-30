@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Iz51SvzhYVI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Iz51SvzhYVI.mp4",
+  "glosses": [
+    "sportswriter"
+  ],
+  "metadata": {
+    "word": "sportswriter",
+    "entry_word": "sportswriter",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Iz51SvzhYVI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sportswriter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.407932+00:00Z"
+  }
+}

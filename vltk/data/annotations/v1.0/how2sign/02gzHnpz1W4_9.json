@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "02gzHnpz1W4_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/02gzHnpz1W4-8-rgb_front.mp4",
+  "duration_sec": 41.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.38,
+      "end": 41.1,
+      "label": "So that they are kind of making this nice figure of eight as it comes around.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that they are kind of making this nice figure of eight as it comes around.",
+  "metadata": {
+    "video_id": "02gzHnpz1W4",
+    "sentence_id": "02gzHnpz1W4_9",
+    "video_name": "02gzHnpz1W4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.584719+00:00Z"
+  }
+}

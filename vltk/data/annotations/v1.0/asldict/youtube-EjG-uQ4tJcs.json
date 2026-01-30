@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EjG-uQ4tJcs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EjG-uQ4tJcs.mp4",
+  "glosses": [
+    "crocodile"
+  ],
+  "metadata": {
+    "word": "crocodile",
+    "entry_word": "crocodile",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EjG-uQ4tJcs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/crocodile"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.571185+00:00Z"
+  }
+}

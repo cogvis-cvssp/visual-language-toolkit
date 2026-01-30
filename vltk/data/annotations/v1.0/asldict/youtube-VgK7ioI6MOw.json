@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VgK7ioI6MOw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VgK7ioI6MOw.mp4",
+  "glosses": [
+    "wispy"
+  ],
+  "metadata": {
+    "word": "wispy",
+    "entry_word": "vague",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VgK7ioI6MOw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wispy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.206856+00:00Z"
+  }
+}

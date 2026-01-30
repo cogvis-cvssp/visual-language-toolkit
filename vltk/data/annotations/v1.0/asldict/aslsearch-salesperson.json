@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-salesperson",
+  "dataset": "asldict",
+  "video_relative_path": "videos/salesperson.mp4",
+  "glosses": [
+    "salesperson"
+  ],
+  "metadata": {
+    "word": "salesperson",
+    "entry_word": "salesperson",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/salesperson.mp4",
+    "word_page_link": "https://www.signasl.org/sign/salesperson"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.232640+00:00Z"
+  }
+}

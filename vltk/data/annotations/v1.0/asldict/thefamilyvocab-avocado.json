@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "thefamilyvocab-avocado",
+  "dataset": "asldict",
+  "video_relative_path": "videos/avocado.mp4",
+  "glosses": [
+    "avocado pear"
+  ],
+  "metadata": {
+    "word": "avocado pear",
+    "entry_word": "avocado",
+    "entry_source": "thefamilyvocab",
+    "video_link": "https://media.signbsl.com/videos/asl/thefamilyvocab/mp4/avocado.mp4",
+    "word_page_link": "https://www.signasl.org/sign/avocado-pear"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.369744+00:00Z"
+  }
+}

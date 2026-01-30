@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1fPFcBdBziw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1fPFcBdBziw-8-rgb_front.mp4",
+  "duration_sec": 18.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.37,
+      "end": 18.91,
+      "label": "You can certainly buy them from a hobby shop like mine.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can certainly buy them from a hobby shop like mine.",
+  "metadata": {
+    "video_id": "1fPFcBdBziw",
+    "sentence_id": "1fPFcBdBziw_4",
+    "video_name": "1fPFcBdBziw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.588663+00:00Z"
+  }
+}

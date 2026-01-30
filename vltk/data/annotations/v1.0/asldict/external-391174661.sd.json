@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391174661.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391174661.sd.mp4?s=dd430cb7d5c7f561ca5248699d069a53ffef2375&profile_id=164",
+  "glosses": [
+    "autism"
+  ],
+  "metadata": {
+    "word": "autism",
+    "entry_word": "Autism",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391174661.sd.mp4?s=dd430cb7d5c7f561ca5248699d069a53ffef2375&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/autism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.325426+00:00Z"
+  }
+}

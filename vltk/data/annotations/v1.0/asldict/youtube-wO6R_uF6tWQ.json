@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wO6R_uF6tWQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wO6R_uF6tWQ.mp4",
+  "glosses": [
+    "wear"
+  ],
+  "metadata": {
+    "word": "wear",
+    "entry_word": "assume",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wO6R_uF6tWQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wear"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.981522+00:00Z"
+  }
+}

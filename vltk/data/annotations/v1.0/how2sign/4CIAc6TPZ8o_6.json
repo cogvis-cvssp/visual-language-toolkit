@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4CIAc6TPZ8o_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4CIAc6TPZ8o-3-rgb_front.mp4",
+  "duration_sec": 61.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.1,
+      "end": 61.84,
+      "label": "And they don't need to be perfectly round, it doesn't really matter what shape they end up being.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And they don't need to be perfectly round, it doesn't really matter what shape they end up being.",
+  "metadata": {
+    "video_id": "4CIAc6TPZ8o",
+    "sentence_id": "4CIAc6TPZ8o_6",
+    "video_name": "4CIAc6TPZ8o-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.930703+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D-2jxcZeURM_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D-2jxcZeURM-4-rgb_front.mp4",
+  "duration_sec": 79.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.39,
+      "end": 79.75,
+      "label": "The other reason, picking wheels, is for the ride that you get and how it feels while you're cruising.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The other reason, picking wheels, is for the ride that you get and how it feels while you're cruising.",
+  "metadata": {
+    "video_id": "D-2jxcZeURM",
+    "sentence_id": "D-2jxcZeURM_8",
+    "video_name": "D-2jxcZeURM-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.630944+00:00Z"
+  }
+}

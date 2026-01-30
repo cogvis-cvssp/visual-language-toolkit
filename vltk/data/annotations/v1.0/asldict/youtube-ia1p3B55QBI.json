@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ia1p3B55QBI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ia1p3B55QBI.mp4",
+  "glosses": [
+    "pastry"
+  ],
+  "metadata": {
+    "word": "pastry",
+    "entry_word": "pastries",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ia1p3B55QBI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pastry"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.082035+00:00Z"
+  }
+}

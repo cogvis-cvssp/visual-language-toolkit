@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392381114.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392381114.sd.mp4?s=37b80cedd5be94b85483d6f1bbcc1274d6265f55&profile_id=164",
+  "glosses": [
+    "Nepal"
+  ],
+  "metadata": {
+    "word": "Nepal",
+    "entry_word": "Nepal",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392381114.sd.mp4?s=37b80cedd5be94b85483d6f1bbcc1274d6265f55&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/nepal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.176130+00:00Z"
+  }
+}

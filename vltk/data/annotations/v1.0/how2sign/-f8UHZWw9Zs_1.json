@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-f8UHZWw9Zs_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-f8UHZWw9Zs-5-rgb_front.mp4",
+  "duration_sec": 36.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.47,
+      "end": 36.8,
+      "label": "Now, one thing you should remember; when you're at the symphony you're going to be sitting, and you're going to be sitting for quite some time, so really, the most important thing is you want to wear something where you're going to be comfortable.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, one thing you should remember; when you're at the symphony you're going to be sitting, and you're going to be sitting for quite some time, so really, the most important thing is you want to wear something where you're going to be comfortable.",
+  "metadata": {
+    "video_id": "-f8UHZWw9Zs",
+    "sentence_id": "-f8UHZWw9Zs_1",
+    "video_name": "-f8UHZWw9Zs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.434917+00:00Z"
+  }
+}

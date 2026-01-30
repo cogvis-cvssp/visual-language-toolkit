@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PHQJruzKIJM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PHQJruzKIJM.mp4",
+  "glosses": [
+    "nosy parker"
+  ],
+  "metadata": {
+    "word": "nosy parker",
+    "entry_word": "busybodies",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PHQJruzKIJM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nosy-parker"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.438220+00:00Z"
+  }
+}

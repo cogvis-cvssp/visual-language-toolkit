@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "075s9DECj2k_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/075s9DECj2k-5-rgb_front.mp4",
+  "duration_sec": 91.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.04,
+      "end": 91.74,
+      "label": "My arms are going to be nice and straight as they were in all the drills that I have showed you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "My arms are going to be nice and straight as they were in all the drills that I have showed you.",
+  "metadata": {
+    "video_id": "075s9DECj2k",
+    "sentence_id": "075s9DECj2k_7",
+    "video_name": "075s9DECj2k-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.689279+00:00Z"
+  }
+}

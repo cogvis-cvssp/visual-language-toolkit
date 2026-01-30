@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FW1gcMU_joc_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FW1gcMU_joc-5-rgb_front.mp4",
+  "duration_sec": 45.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.71,
+      "end": 45.3,
+      "label": "The longer the henna stays on the skin the darker it will eventually be and the longer it will last.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The longer the henna stays on the skin the darker it will eventually be and the longer it will last.",
+  "metadata": {
+    "video_id": "FW1gcMU_joc",
+    "sentence_id": "FW1gcMU_joc_3",
+    "video_name": "FW1gcMU_joc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.252182+00:00Z"
+  }
+}

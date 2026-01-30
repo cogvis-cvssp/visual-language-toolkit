@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-szBxn4y1KA8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/szBxn4y1KA8.mp4",
+  "glosses": [
+    "stolon"
+  ],
+  "metadata": {
+    "word": "stolon",
+    "entry_word": "runner",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/szBxn4y1KA8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stolon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.742021+00:00Z"
+  }
+}

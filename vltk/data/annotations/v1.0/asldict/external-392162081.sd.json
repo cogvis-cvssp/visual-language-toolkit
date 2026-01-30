@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392162081.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392162081.sd.mp4?s=5af07d3d16229d3f8b7562c698e35fe9c545df86&profile_id=164",
+  "glosses": [
+    "hairspray"
+  ],
+  "metadata": {
+    "word": "hairspray",
+    "entry_word": "Hairspray",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392162081.sd.mp4?s=5af07d3d16229d3f8b7562c698e35fe9c545df86&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hairspray"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.621423+00:00Z"
+  }
+}

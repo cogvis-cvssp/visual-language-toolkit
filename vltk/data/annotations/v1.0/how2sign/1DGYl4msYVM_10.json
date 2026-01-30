@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DGYl4msYVM_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DGYl4msYVM-5-rgb_front.mp4",
+  "duration_sec": 118.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 107.76,
+      "end": 118.08,
+      "label": "At first you're going to notice that you may end up pivoting with your front wheels, and with your foot on the nose to get yourself all the way around.",
+      "tier": "translation"
+    }
+  ],
+  "text": "At first you're going to notice that you may end up pivoting with your front wheels, and with your foot on the nose to get yourself all the way around.",
+  "metadata": {
+    "video_id": "1DGYl4msYVM",
+    "sentence_id": "1DGYl4msYVM_10",
+    "video_name": "1DGYl4msYVM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.726702+00:00Z"
+  }
+}

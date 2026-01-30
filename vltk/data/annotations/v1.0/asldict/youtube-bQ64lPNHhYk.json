@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bQ64lPNHhYk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bQ64lPNHhYk.mp4",
+  "glosses": [
+    "stylist"
+  ],
+  "metadata": {
+    "word": "stylist",
+    "entry_word": "hairdresser",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bQ64lPNHhYk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stylist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.875813+00:00Z"
+  }
+}

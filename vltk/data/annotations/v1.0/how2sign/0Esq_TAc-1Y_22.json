@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Esq_TAc-1Y_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Esq_TAc-1Y-5-rgb_front.mp4",
+  "duration_sec": 142.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 126.65,
+      "end": 142.32,
+      "label": "You would really have no reason to cut the body hair, but if you are not showing your dog and you do want to trim up some of it then this would give you a more natural look than if you just used the straight shears, which would just cut a blunt end.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You would really have no reason to cut the body hair, but if you are not showing your dog and you do want to trim up some of it then this would give you a more natural look than if you just used the straight shears, which would just cut a blunt end.",
+  "metadata": {
+    "video_id": "0Esq_TAc-1Y",
+    "sentence_id": "0Esq_TAc-1Y_22",
+    "video_name": "0Esq_TAc-1Y-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.874233+00:00Z"
+  }
+}

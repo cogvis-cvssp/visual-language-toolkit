@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-eyUS8rgc8hQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eyUS8rgc8hQ.mp4",
+  "glosses": [
+    "elephant"
+  ],
+  "metadata": {
+    "word": "elephant",
+    "entry_word": "elephant",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/eyUS8rgc8hQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/elephant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.214514+00:00Z"
+  }
+}

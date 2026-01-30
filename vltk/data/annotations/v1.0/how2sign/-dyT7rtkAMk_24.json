@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-dyT7rtkAMk_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-dyT7rtkAMk-5-rgb_front.mp4",
+  "duration_sec": 149.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 126.43,
+      "end": 149.0,
+      "label": "And the other thing I would add for training for road racing is do a little bit of that base miles training where you're at 75%, 80%, 90% of your max for an extended period of time, and maybe you're doing that on your Wednesday.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And the other thing I would add for training for road racing is do a little bit of that base miles training where you're at 75%, 80%, 90% of your max for an extended period of time, and maybe you're doing that on your Wednesday.",
+  "metadata": {
+    "video_id": "-dyT7rtkAMk",
+    "sentence_id": "-dyT7rtkAMk_24",
+    "video_name": "-dyT7rtkAMk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.393359+00:00Z"
+  }
+}

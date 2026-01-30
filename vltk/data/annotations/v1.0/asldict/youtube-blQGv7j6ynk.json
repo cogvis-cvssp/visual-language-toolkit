@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-blQGv7j6ynk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/blQGv7j6ynk.mp4",
+  "glosses": [
+    "radioactive"
+  ],
+  "metadata": {
+    "word": "radioactive",
+    "entry_word": "radioactive",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/blQGv7j6ynk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/radioactive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.348321+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "12gp5ivyz5M_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/12gp5ivyz5M-8-rgb_front.mp4",
+  "duration_sec": 45.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.89,
+      "end": 45.33,
+      "label": "It not only shows me my New York to Niagara Falls map, and where I'm going to be stopping in between, but it'll also allow me to put in my selection of date and time and all the information in my itinerary, and quickly come up with the pricing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It not only shows me my New York to Niagara Falls map, and where I'm going to be stopping in between, but it'll also allow me to put in my selection of date and time and all the information in my itinerary, and quickly come up with the pricing.",
+  "metadata": {
+    "video_id": "12gp5ivyz5M",
+    "sentence_id": "12gp5ivyz5M_7",
+    "video_name": "12gp5ivyz5M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.403248+00:00Z"
+  }
+}

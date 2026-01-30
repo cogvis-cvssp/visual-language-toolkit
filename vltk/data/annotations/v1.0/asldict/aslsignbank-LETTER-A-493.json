@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-LETTER-A-493",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LETTER-A-493.mp4",
+  "glosses": [
+    "A"
+  ],
+  "metadata": {
+    "word": "A",
+    "entry_word": "A",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/LETTER-A-493.mp4",
+    "word_page_link": "https://www.signasl.org/sign/a"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.010345+00:00Z"
+  }
+}

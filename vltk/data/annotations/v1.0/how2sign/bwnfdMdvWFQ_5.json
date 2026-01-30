@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bwnfdMdvWFQ_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bwnfdMdvWFQ-4-rgb_front.mp4",
+  "duration_sec": 47.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.84,
+      "end": 47.43,
+      "label": "Not only does it have to do with properly hydrating your body with water just because someone drinks more water does not mean that their skin is going to actually be hydrated like they want to and have that healthy skin glow but you have to properly treat your skin as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Not only does it have to do with properly hydrating your body with water just because someone drinks more water does not mean that their skin is going to actually be hydrated like they want to and have that healthy skin glow but you have to properly treat your skin as well.",
+  "metadata": {
+    "video_id": "bwnfdMdvWFQ",
+    "sentence_id": "bwnfdMdvWFQ_5",
+    "video_name": "bwnfdMdvWFQ-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.896744+00:00Z"
+  }
+}

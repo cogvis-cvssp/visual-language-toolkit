@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391989249.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391989249.sd.mp4?s=74e456ced37c165d4e56cd24da12c1240764ff6c&profile_id=164",
+  "glosses": [
+    "driver"
+  ],
+  "metadata": {
+    "word": "driver",
+    "entry_word": "Driver",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391989249.sd.mp4?s=74e456ced37c165d4e56cd24da12c1240764ff6c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/driver"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.914174+00:00Z"
+  }
+}

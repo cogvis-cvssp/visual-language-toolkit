@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392548029.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392548029.sd.mp4?s=55c853e5df82856594473524cdae105395bbf9ae&profile_id=164",
+  "glosses": [
+    "unfair"
+  ],
+  "metadata": {
+    "word": "unfair",
+    "entry_word": "Unfair",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392548029.sd.mp4?s=55c853e5df82856594473524cdae105395bbf9ae&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/unfair"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.354740+00:00Z"
+  }
+}

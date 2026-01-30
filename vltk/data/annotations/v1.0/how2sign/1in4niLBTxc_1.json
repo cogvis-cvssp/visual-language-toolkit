@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1in4niLBTxc_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1in4niLBTxc-8-rgb_front.mp4",
+  "duration_sec": 7.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.82,
+      "end": 7.11,
+      "label": "Most guys put a little bit of hockey tape on there for you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Most guys put a little bit of hockey tape on there for you.",
+  "metadata": {
+    "video_id": "1in4niLBTxc",
+    "sentence_id": "1in4niLBTxc_1",
+    "video_name": "1in4niLBTxc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.717010+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aLhtVMR3SNw_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aLhtVMR3SNw-5-rgb_front.mp4",
+  "duration_sec": 18.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.54,
+      "end": 18.85,
+      "label": "When you're talking about dribbling the basketball nothing looks more beautiful than a crossover dribble executed the right way, but just for our drill sake, we're going to start with the basics.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When you're talking about dribbling the basketball nothing looks more beautiful than a crossover dribble executed the right way, but just for our drill sake, we're going to start with the basics.",
+  "metadata": {
+    "video_id": "aLhtVMR3SNw",
+    "sentence_id": "aLhtVMR3SNw_0",
+    "video_name": "aLhtVMR3SNw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.471135+00:00Z"
+  }
+}

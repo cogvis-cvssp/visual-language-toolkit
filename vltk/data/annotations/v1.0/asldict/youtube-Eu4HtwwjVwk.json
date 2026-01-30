@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Eu4HtwwjVwk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Eu4HtwwjVwk.mp4",
+  "glosses": [
+    "twelve noon"
+  ],
+  "metadata": {
+    "word": "twelve noon",
+    "entry_word": "noon",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Eu4HtwwjVwk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/twelve-noon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.104953+00:00Z"
+  }
+}

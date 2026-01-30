@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DG-NczwMCoM_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DG-NczwMCoM-5-rgb_front.mp4",
+  "duration_sec": 76.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.79,
+      "end": 76.51,
+      "label": "These chicken enchiladas are not about the chicken or it's not about the beef and it's not about over filling.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These chicken enchiladas are not about the chicken or it's not about the beef and it's not about over filling.",
+  "metadata": {
+    "video_id": "DG-NczwMCoM",
+    "sentence_id": "DG-NczwMCoM_8",
+    "video_name": "DG-NczwMCoM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.710535+00:00Z"
+  }
+}

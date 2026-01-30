@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZnARL5h4uy0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZnARL5h4uy0.mp4",
+  "glosses": [
+    "pencil sharpener"
+  ],
+  "metadata": {
+    "word": "pencil sharpener",
+    "entry_word": "pencil sharpener",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZnARL5h4uy0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pencil-sharpener"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.182904+00:00Z"
+  }
+}

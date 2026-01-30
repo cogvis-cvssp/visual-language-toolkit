@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fqEO3MuTlEE_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fqEO3MuTlEE-5-rgb_front.mp4",
+  "duration_sec": 65.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.76,
+      "end": 65.72,
+      "label": "Bring it up high.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Bring it up high.",
+  "metadata": {
+    "video_id": "fqEO3MuTlEE",
+    "sentence_id": "fqEO3MuTlEE_12",
+    "video_name": "fqEO3MuTlEE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.621734+00:00Z"
+  }
+}

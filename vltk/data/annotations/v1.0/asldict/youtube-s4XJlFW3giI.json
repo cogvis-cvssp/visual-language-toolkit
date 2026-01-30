@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-s4XJlFW3giI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/s4XJlFW3giI.mp4",
+  "glosses": [
+    "cancel"
+  ],
+  "metadata": {
+    "word": "cancel",
+    "entry_word": "cancel",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/s4XJlFW3giI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cancel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.971111+00:00Z"
+  }
+}

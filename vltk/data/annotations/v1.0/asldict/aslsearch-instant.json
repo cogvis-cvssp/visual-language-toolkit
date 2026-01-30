@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-instant",
+  "dataset": "asldict",
+  "video_relative_path": "videos/instant.mp4",
+  "glosses": [
+    "second"
+  ],
+  "metadata": {
+    "word": "second",
+    "entry_word": "instant",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/instant.mp4",
+    "word_page_link": "https://www.signasl.org/sign/second"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.453337+00:00Z"
+  }
+}

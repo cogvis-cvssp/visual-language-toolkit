@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1QJtPze0F3k_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1QJtPze0F3k-8-rgb_front.mp4",
+  "duration_sec": 83.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.68,
+      "end": 83.29,
+      "label": "But basically all a toothbrush is, is a cleaning tool that's of the appropriate size and shape to clean the object that you're trying to clean.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But basically all a toothbrush is, is a cleaning tool that's of the appropriate size and shape to clean the object that you're trying to clean.",
+  "metadata": {
+    "video_id": "1QJtPze0F3k",
+    "sentence_id": "1QJtPze0F3k_9",
+    "video_name": "1QJtPze0F3k-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.053610+00:00Z"
+  }
+}

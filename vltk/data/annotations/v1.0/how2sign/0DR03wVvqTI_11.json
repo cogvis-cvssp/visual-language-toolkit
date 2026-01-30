@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0DR03wVvqTI_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0DR03wVvqTI-8-rgb_front.mp4",
+  "duration_sec": 48.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.65,
+      "end": 48.21,
+      "label": "It's very important that you water them, at least once a day, or every two days.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's very important that you water them, at least once a day, or every two days.",
+  "metadata": {
+    "video_id": "0DR03wVvqTI",
+    "sentence_id": "0DR03wVvqTI_11",
+    "video_name": "0DR03wVvqTI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.822252+00:00Z"
+  }
+}

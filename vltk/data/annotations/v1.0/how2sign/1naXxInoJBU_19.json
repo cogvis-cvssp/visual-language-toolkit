@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1naXxInoJBU_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1naXxInoJBU-8-rgb_front.mp4",
+  "duration_sec": 126.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 121.01,
+      "end": 126.95,
+      "label": "And if you're a curious fellow, you could cut the end of the candle and take a look at what came out of your ear.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And if you're a curious fellow, you could cut the end of the candle and take a look at what came out of your ear.",
+  "metadata": {
+    "video_id": "1naXxInoJBU",
+    "sentence_id": "1naXxInoJBU_19",
+    "video_name": "1naXxInoJBU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.880983+00:00Z"
+  }
+}

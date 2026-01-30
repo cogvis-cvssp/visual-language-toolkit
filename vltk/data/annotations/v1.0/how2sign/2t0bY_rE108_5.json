@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2t0bY_rE108_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2t0bY_rE108-8-rgb_front.mp4",
+  "duration_sec": 31.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.57,
+      "end": 31.56,
+      "label": "Most microwaves will have a 30 second thing, so if you just want something to be in there for 30 seconds or to add 30 seconds to whatever you have.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Most microwaves will have a 30 second thing, so if you just want something to be in there for 30 seconds or to add 30 seconds to whatever you have.",
+  "metadata": {
+    "video_id": "2t0bY_rE108",
+    "sentence_id": "2t0bY_rE108_5",
+    "video_name": "2t0bY_rE108-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.504533+00:00Z"
+  }
+}

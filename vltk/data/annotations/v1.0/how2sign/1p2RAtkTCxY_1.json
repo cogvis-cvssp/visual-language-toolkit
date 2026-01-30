@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1p2RAtkTCxY_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1p2RAtkTCxY-11-rgb_front.mp4",
+  "duration_sec": 54.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.39,
+      "end": 54.09,
+      "label": "It grows in nice close bunches.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It grows in nice close bunches.",
+  "metadata": {
+    "video_id": "1p2RAtkTCxY",
+    "sentence_id": "1p2RAtkTCxY_1",
+    "video_name": "1p2RAtkTCxY-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.907446+00:00Z"
+  }
+}

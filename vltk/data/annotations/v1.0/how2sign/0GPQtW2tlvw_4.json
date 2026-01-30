@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0GPQtW2tlvw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0GPQtW2tlvw-8-rgb_front.mp4",
+  "duration_sec": 24.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.77,
+      "end": 24.0,
+      "label": "But when you're picking it out, a lot of people will find a picture, trace it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But when you're picking it out, a lot of people will find a picture, trace it.",
+  "metadata": {
+    "video_id": "0GPQtW2tlvw",
+    "sentence_id": "0GPQtW2tlvw_4",
+    "video_name": "0GPQtW2tlvw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.908446+00:00Z"
+  }
+}

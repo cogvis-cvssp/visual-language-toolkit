@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-B0GueDqaoY_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-B0GueDqaoY-8-rgb_front.mp4",
+  "duration_sec": 70.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.75,
+      "end": 70.95,
+      "label": "I've taken photographs of things and used that as a basis.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I've taken photographs of things and used that as a basis.",
+  "metadata": {
+    "video_id": "-B0GueDqaoY",
+    "sentence_id": "-B0GueDqaoY_13",
+    "video_name": "-B0GueDqaoY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.201820+00:00Z"
+  }
+}

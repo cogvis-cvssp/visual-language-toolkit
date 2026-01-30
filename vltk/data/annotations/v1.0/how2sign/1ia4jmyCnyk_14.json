@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ia4jmyCnyk_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ia4jmyCnyk-8-rgb_front.mp4",
+  "duration_sec": 87.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.98,
+      "end": 87.11,
+      "label": "It gives you that straight iron effect and smoothness without having to use such intense heat that the straight iron has.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It gives you that straight iron effect and smoothness without having to use such intense heat that the straight iron has.",
+  "metadata": {
+    "video_id": "1ia4jmyCnyk",
+    "sentence_id": "1ia4jmyCnyk_14",
+    "video_name": "1ia4jmyCnyk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.697533+00:00Z"
+  }
+}

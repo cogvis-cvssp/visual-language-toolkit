@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslbricks-shiny",
+  "dataset": "asldict",
+  "video_relative_path": "videos/shiny.mp4",
+  "glosses": [
+    "sunshiny"
+  ],
+  "metadata": {
+    "word": "sunshiny",
+    "entry_word": "shiny",
+    "entry_source": "ASL Bricks",
+    "video_link": "https://media.signbsl.com/videos/asl/aslbricks/mp4/shiny.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sunshiny"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.986148+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Cy_2KKiE9GE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Cy_2KKiE9GE.mp4",
+  "glosses": [
+    "cmere"
+  ],
+  "metadata": {
+    "word": "cmere",
+    "entry_word": "c'mere",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Cy_2KKiE9GE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cmere"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.762222+00:00Z"
+  }
+}

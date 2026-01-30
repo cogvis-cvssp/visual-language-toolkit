@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BoBx1pDyFog_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BoBx1pDyFog-8-rgb_front.mp4",
+  "duration_sec": 112.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 103.14,
+      "end": 112.41,
+      "label": "Stop is where the transfers of energy occurs off of the rod tip and then that, by stopping the rod, the line pivots off the end and keeps going.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Stop is where the transfers of energy occurs off of the rod tip and then that, by stopping the rod, the line pivots off the end and keeps going.",
+  "metadata": {
+    "video_id": "BoBx1pDyFog",
+    "sentence_id": "BoBx1pDyFog_16",
+    "video_name": "BoBx1pDyFog-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.362592+00:00Z"
+  }
+}

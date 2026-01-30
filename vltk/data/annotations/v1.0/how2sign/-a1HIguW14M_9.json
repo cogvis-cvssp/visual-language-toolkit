@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-a1HIguW14M_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-a1HIguW14M-8-rgb_front.mp4",
+  "duration_sec": 108.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 98.03,
+      "end": 108.65,
+      "label": "So we will move on the next step which is to drop beads of solider onto it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So we will move on the next step which is to drop beads of solider onto it.",
+  "metadata": {
+    "video_id": "-a1HIguW14M",
+    "sentence_id": "-a1HIguW14M_9",
+    "video_name": "-a1HIguW14M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.304132+00:00Z"
+  }
+}

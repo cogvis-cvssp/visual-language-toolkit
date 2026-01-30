@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BQGyl8K8KZE_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BQGyl8K8KZE-8-rgb_front.mp4",
+  "duration_sec": 60.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.78,
+      "end": 60.91,
+      "label": "Here she's going to step out to the right, she's going to come down, again, trying to keep those knees behind the toes, so lean back just a little bit for me, Karie.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Here she's going to step out to the right, she's going to come down, again, trying to keep those knees behind the toes, so lean back just a little bit for me, Karie.",
+  "metadata": {
+    "video_id": "BQGyl8K8KZE",
+    "sentence_id": "BQGyl8K8KZE_8",
+    "video_name": "BQGyl8K8KZE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.272488+00:00Z"
+  }
+}

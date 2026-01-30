@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1szb5o0HENU_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1szb5o0HENU-8-rgb_front.mp4",
+  "duration_sec": 8.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.02,
+      "end": 8.27,
+      "label": "But I'm going to use the pillow here for a little bit of her comfort, and my comfort.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But I'm going to use the pillow here for a little bit of her comfort, and my comfort.",
+  "metadata": {
+    "video_id": "1szb5o0HENU",
+    "sentence_id": "1szb5o0HENU_1",
+    "video_name": "1szb5o0HENU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.038036+00:00Z"
+  }
+}

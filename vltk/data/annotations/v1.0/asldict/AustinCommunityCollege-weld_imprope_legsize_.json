@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_imprope_legsize_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_imprope_legsize_.mp4",
+  "glosses": [
+    "improper leg size"
+  ],
+  "metadata": {
+    "word": "improper leg size",
+    "entry_word": "Improper Leg Size",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_imprope_legsize_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/improper-leg-size"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.592370+00:00Z"
+  }
+}

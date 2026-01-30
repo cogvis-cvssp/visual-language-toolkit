@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1V7ct19BMBE_0_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1V7ct19BMBE-3-rgb_front.mp4",
+  "duration_sec": 24.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.21,
+      "end": 24.2,
+      "label": "So, let's talk abut pest management in the hoophouse. Thankfully there aren't as many pest pressures or disease pressures in the hoophouse and that's largely because of the nice dry environment, the diseases, the plagues, the lights, the fungal infection, they just don't attack plants when their nice and hygienic and dry on top.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, let's talk abut pest management in the hoophouse. Thankfully there aren't as many pest pressures or disease pressures in the hoophouse and that's largely because of the nice dry environment, the diseases, the plagues, the lights, the fungal infection, they just don't attack plants when their nice and hygienic and dry on top.",
+  "metadata": {
+    "video_id": "1V7ct19BMBE",
+    "sentence_id": "1V7ct19BMBE_0_1",
+    "video_name": "1V7ct19BMBE-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.228175+00:00Z"
+  }
+}

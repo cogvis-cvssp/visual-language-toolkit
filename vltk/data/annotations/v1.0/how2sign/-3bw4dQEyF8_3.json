@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-3bw4dQEyF8_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-3bw4dQEyF8-5-rgb_front.mp4",
+  "duration_sec": 45.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.85,
+      "end": 45.31,
+      "label": "Find a place where you can sit with the victim, placing them head down, and supporting the head.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Find a place where you can sit with the victim, placing them head down, and supporting the head.",
+  "metadata": {
+    "video_id": "-3bw4dQEyF8",
+    "sentence_id": "-3bw4dQEyF8_3",
+    "video_name": "-3bw4dQEyF8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.081400+00:00Z"
+  }
+}

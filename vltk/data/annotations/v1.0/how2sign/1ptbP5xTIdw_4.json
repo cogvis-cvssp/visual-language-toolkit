@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ptbP5xTIdw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ptbP5xTIdw-8-rgb_front.mp4",
+  "duration_sec": 28.04,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.96,
+      "end": 28.04,
+      "label": "Now as I rotate, I'm bending my knees bringing them forward as much as I can all the way to one side, bringing them back again.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now as I rotate, I'm bending my knees bringing them forward as much as I can all the way to one side, bringing them back again.",
+  "metadata": {
+    "video_id": "1ptbP5xTIdw",
+    "sentence_id": "1ptbP5xTIdw_4",
+    "video_name": "1ptbP5xTIdw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.934996+00:00Z"
+  }
+}

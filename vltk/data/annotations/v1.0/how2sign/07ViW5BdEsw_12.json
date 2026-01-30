@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "07ViW5BdEsw_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/07ViW5BdEsw-1-rgb_front.mp4",
+  "duration_sec": 102.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 92.24,
+      "end": 102.69,
+      "label": "We're going to go back and forth covering new areas, again flipping my towel frequently, so that I've got a fresh new area as I go over it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to go back and forth covering new areas, again flipping my towel frequently, so that I've got a fresh new area as I go over it.",
+  "metadata": {
+    "video_id": "07ViW5BdEsw",
+    "sentence_id": "07ViW5BdEsw_12",
+    "video_name": "07ViW5BdEsw-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.713685+00:00Z"
+  }
+}

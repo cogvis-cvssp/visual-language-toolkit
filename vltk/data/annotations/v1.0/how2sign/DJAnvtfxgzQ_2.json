@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DJAnvtfxgzQ_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DJAnvtfxgzQ-5-rgb_front.mp4",
+  "duration_sec": 21.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.43,
+      "end": 21.26,
+      "label": "First you have your two basic clefts; your treble cleft and your basic cleft, so we will start here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First you have your two basic clefts; your treble cleft and your basic cleft, so we will start here.",
+  "metadata": {
+    "video_id": "DJAnvtfxgzQ",
+    "sentence_id": "DJAnvtfxgzQ_2",
+    "video_name": "DJAnvtfxgzQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.715528+00:00Z"
+  }
+}

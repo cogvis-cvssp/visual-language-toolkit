@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tT2D137KQ_o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tT2D137KQ_o.mp4",
+  "glosses": [
+    "unconfined"
+  ],
+  "metadata": {
+    "word": "unconfined",
+    "entry_word": "unconfined",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tT2D137KQ_o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unconfined"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.254969+00:00Z"
+  }
+}

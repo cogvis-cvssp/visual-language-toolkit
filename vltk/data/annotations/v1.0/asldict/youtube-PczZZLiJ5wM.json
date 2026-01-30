@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PczZZLiJ5wM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PczZZLiJ5wM.mp4",
+  "glosses": [
+    "crayons"
+  ],
+  "metadata": {
+    "word": "crayons",
+    "entry_word": "crayon",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PczZZLiJ5wM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/crayons"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.501320+00:00Z"
+  }
+}

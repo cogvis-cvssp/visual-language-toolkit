@@ -1,16 +1,13 @@
 """Tests for rotation conversion utilities."""
 
 import numpy as np
-import pytest
 
 from vltk.data.rotations import (
-    axis_angle_to_matrix,
-    matrix_to_axis_angle,
-    matrix_to_6d,
-    rotation_6d_to_matrix,
-    axis_angle_to_6d,
-    rotation_6d_to_axis_angle,
     RotationConverter,
+    axis_angle_to_matrix,
+    matrix_to_6d,
+    matrix_to_axis_angle,
+    rotation_6d_to_matrix,
 )
 
 

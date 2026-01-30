@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391917512.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391917512.sd.mp4?s=b26c61c8282fa7add9bc40fae0b605dead5662a0&profile_id=164",
+  "glosses": [
+    "deaf world"
+  ],
+  "metadata": {
+    "word": "deaf world",
+    "entry_word": "Deaf World",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391917512.sd.mp4?s=b26c61c8282fa7add9bc40fae0b605dead5662a0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/deaf-world"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.968731+00:00Z"
+  }
+}

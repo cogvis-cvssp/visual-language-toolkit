@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "philosophy-Real%20(Reality)-HD",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Real%20(Reality)-HD.mp4",
+  "glosses": [
+    "real reality"
+  ],
+  "metadata": {
+    "word": "real reality",
+    "entry_word": "Real (Reality)",
+    "entry_source": "ASL Philosophy Resource",
+    "video_link": "https://media.signbsl.com/videos/asl/philosophy/mp4/Real%20(Reality)-HD.mp4",
+    "word_page_link": "https://www.signasl.org/sign/real-reality"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.468924+00:00Z"
+  }
+}

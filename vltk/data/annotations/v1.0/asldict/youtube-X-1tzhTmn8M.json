@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-X-1tzhTmn8M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/X-1tzhTmn8M.mp4",
+  "glosses": [
+    "ungoverned"
+  ],
+  "metadata": {
+    "word": "ungoverned",
+    "entry_word": "unchecked",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/X-1tzhTmn8M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ungoverned"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.375758+00:00Z"
+  }
+}

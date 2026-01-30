@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-Mh116LnU3Ag",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Mh116LnU3Ag.mp4",
+  "glosses": [
+    "sentence"
+  ],
+  "metadata": {
+    "word": "sentence",
+    "entry_word": "Sentence",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/Mh116LnU3Ag.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sentence"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.556871+00:00Z"
+  }
+}

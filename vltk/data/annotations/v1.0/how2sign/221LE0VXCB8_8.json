@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "221LE0VXCB8_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/221LE0VXCB8-8-rgb_front.mp4",
+  "duration_sec": 76.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.88,
+      "end": 76.25,
+      "label": "But it's very unlikely that these two small teeth here could do the work of four.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But it's very unlikely that these two small teeth here could do the work of four.",
+  "metadata": {
+    "video_id": "221LE0VXCB8",
+    "sentence_id": "221LE0VXCB8_8",
+    "video_name": "221LE0VXCB8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.189414+00:00Z"
+  }
+}

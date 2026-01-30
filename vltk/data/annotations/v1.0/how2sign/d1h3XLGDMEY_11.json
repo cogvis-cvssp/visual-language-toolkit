@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "d1h3XLGDMEY_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/d1h3XLGDMEY-8-rgb_front.mp4",
+  "duration_sec": 100.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 91.98,
+      "end": 100.09,
+      "label": "If you decide to use the same card but as a Visa transaction or a credit transaction, they're going to be taking the funds 72 hours after the transaction.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you decide to use the same card but as a Visa transaction or a credit transaction, they're going to be taking the funds 72 hours after the transaction.",
+  "metadata": {
+    "video_id": "d1h3XLGDMEY",
+    "sentence_id": "d1h3XLGDMEY_11",
+    "video_name": "d1h3XLGDMEY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.168554+00:00Z"
+  }
+}

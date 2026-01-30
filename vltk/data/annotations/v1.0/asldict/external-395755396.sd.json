@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395755396.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395755396.sd.mp4?s=8f99833478e872811a5232380ff3a74bba450590&profile_id=164",
+  "glosses": [
+    "circus"
+  ],
+  "metadata": {
+    "word": "circus",
+    "entry_word": "Circus",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395755396.sd.mp4?s=8f99833478e872811a5232380ff3a74bba450590&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/circus"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.600569+00:00Z"
+  }
+}

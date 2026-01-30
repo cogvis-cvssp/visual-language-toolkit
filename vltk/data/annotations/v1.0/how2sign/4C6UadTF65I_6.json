@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4C6UadTF65I_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4C6UadTF65I-8-rgb_front.mp4",
+  "duration_sec": 65.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.95,
+      "end": 65.66,
+      "label": "And what this is going to do is when you go to dip this pot in the glaze, which I'll demonstrate in a moment, this glaze will resist, I mean this wax will resist the glaze.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And what this is going to do is when you go to dip this pot in the glaze, which I'll demonstrate in a moment, this glaze will resist, I mean this wax will resist the glaze.",
+  "metadata": {
+    "video_id": "4C6UadTF65I",
+    "sentence_id": "4C6UadTF65I_6",
+    "video_name": "4C6UadTF65I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.928083+00:00Z"
+  }
+}

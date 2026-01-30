@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "005j20-PoLw_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/005j20-PoLw-5-rgb_front.mp4",
+  "duration_sec": 27.79,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.64,
+      "end": 27.79,
+      "label": "Alright, so picking it up just a little bit; we can keep it nice and thick on top there o.k.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Alright, so picking it up just a little bit; we can keep it nice and thick on top there o.k.",
+  "metadata": {
+    "video_id": "005j20-PoLw",
+    "sentence_id": "005j20-PoLw_2",
+    "video_name": "005j20-PoLw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.501490+00:00Z"
+  }
+}

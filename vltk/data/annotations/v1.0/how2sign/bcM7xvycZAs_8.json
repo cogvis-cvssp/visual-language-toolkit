@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bcM7xvycZAs_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bcM7xvycZAs-8-rgb_front.mp4",
+  "duration_sec": 44.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.12,
+      "end": 44.82,
+      "label": "That's another complication.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That's another complication.",
+  "metadata": {
+    "video_id": "bcM7xvycZAs",
+    "sentence_id": "bcM7xvycZAs_8",
+    "video_name": "bcM7xvycZAs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.786482+00:00Z"
+  }
+}

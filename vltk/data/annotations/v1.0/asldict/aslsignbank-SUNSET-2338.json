@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-SUNSET-2338",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SUNSET-2338.mp4",
+  "glosses": [
+    "moonset"
+  ],
+  "metadata": {
+    "word": "moonset",
+    "entry_word": "moonset",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/SUNSET-2338.mp4",
+    "word_page_link": "https://www.signasl.org/sign/moonset"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.723637+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-576",
+  "dataset": "asldict",
+  "video_relative_path": "videos/576.mp4",
+  "glosses": [
+    "side view"
+  ],
+  "metadata": {
+    "word": "side view",
+    "entry_word": "side view",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/576.mp4",
+    "word_page_link": "https://www.signasl.org/sign/side-view"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.837364+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391909436.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391909436.sd.mp4?s=7244b2841b7f4725d39eed9e20ea51854fedf826&profile_id=164",
+  "glosses": [
+    "correction fluid"
+  ],
+  "metadata": {
+    "word": "correction fluid",
+    "entry_word": "Correction Fluid",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391909436.sd.mp4?s=7244b2841b7f4725d39eed9e20ea51854fedf826&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/correction-fluid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.327395+00:00Z"
+  }
+}

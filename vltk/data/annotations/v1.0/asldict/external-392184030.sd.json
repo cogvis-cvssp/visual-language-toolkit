@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392184030.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392184030.sd.mp4?s=b9a00a74a4a12787e6fe7aa9166bc004e13a9944&profile_id=164",
+  "glosses": [
+    "take hold"
+  ],
+  "metadata": {
+    "word": "take hold",
+    "entry_word": "Hold",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392184030.sd.mp4?s=b9a00a74a4a12787e6fe7aa9166bc004e13a9944&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/take-hold"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.204802+00:00Z"
+  }
+}

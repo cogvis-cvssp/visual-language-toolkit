@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14fs-ot5KCc_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14fs-ot5KCc-8-rgb_front.mp4",
+  "duration_sec": 135.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 132.28,
+      "end": 135.98,
+      "label": "Now a lot of us, when we're landing our tucks, you're going to be in this position down here on the floor a lot when you land your tucks.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now a lot of us, when we're landing our tucks, you're going to be in this position down here on the floor a lot when you land your tucks.",
+  "metadata": {
+    "video_id": "14fs-ot5KCc",
+    "sentence_id": "14fs-ot5KCc_21",
+    "video_name": "14fs-ot5KCc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.461890+00:00Z"
+  }
+}

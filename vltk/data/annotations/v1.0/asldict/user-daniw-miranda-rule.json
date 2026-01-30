@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "user-daniw-miranda-rule",
+  "dataset": "asldict",
+  "video_relative_path": "videos/miranda-rule.mp4",
+  "glosses": [
+    "Miranda rule"
+  ],
+  "metadata": {
+    "word": "Miranda rule",
+    "entry_word": "Miranda rule",
+    "entry_source": "Dani W.",
+    "video_link": "https://media.signbsl.com/videos/asl/user/daniw/mp4/miranda-rule.mp4",
+    "word_page_link": "https://www.signasl.org/sign/miranda-rule"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.560596+00:00Z"
+  }
+}

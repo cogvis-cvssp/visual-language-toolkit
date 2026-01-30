@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-auto_water_pump_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/auto_water_pump_.mp4",
+  "glosses": [
+    "water pump"
+  ],
+  "metadata": {
+    "word": "water pump",
+    "entry_word": "Water pump",
+    "entry_source": "Austin Community College (Automotive)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/auto_water_pump_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/water-pump"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.958160+00:00Z"
+  }
+}

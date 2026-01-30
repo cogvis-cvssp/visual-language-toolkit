@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-eighty",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eighty.mp4",
+  "glosses": [
+    "fourscore"
+  ],
+  "metadata": {
+    "word": "fourscore",
+    "entry_word": "eighty",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/eighty.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fourscore"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.489588+00:00Z"
+  }
+}

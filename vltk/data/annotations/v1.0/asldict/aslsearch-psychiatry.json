@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-psychiatry",
+  "dataset": "asldict",
+  "video_relative_path": "videos/psychiatry.mp4",
+  "glosses": [
+    "psychopathology"
+  ],
+  "metadata": {
+    "word": "psychopathology",
+    "entry_word": "psychiatry",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/psychiatry.mp4",
+    "word_page_link": "https://www.signasl.org/sign/psychopathology"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.120667+00:00Z"
+  }
+}

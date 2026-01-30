@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3wrA8v-xDlg_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3wrA8v-xDlg-8-rgb_front.mp4",
+  "duration_sec": 4.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.49,
+      "end": 4.42,
+      "label": "This idea for a vest style is a fitted half vest.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This idea for a vest style is a fitted half vest.",
+  "metadata": {
+    "video_id": "3wrA8v-xDlg",
+    "sentence_id": "3wrA8v-xDlg_0",
+    "video_name": "3wrA8v-xDlg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.804738+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-KnOD4NrPVrQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KnOD4NrPVrQ.mp4",
+  "glosses": [
+    "ironing"
+  ],
+  "metadata": {
+    "word": "ironing",
+    "entry_word": "ironing",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/KnOD4NrPVrQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ironing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.039359+00:00Z"
+  }
+}

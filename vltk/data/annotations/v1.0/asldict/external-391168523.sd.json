@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391168523.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391168523.sd.mp4?s=b7909e025024d27877c13c516beec9c49f56084c&profile_id=164",
+  "glosses": [
+    "April"
+  ],
+  "metadata": {
+    "word": "April",
+    "entry_word": "April",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391168523.sd.mp4?s=b7909e025024d27877c13c516beec9c49f56084c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/april"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.991703+00:00Z"
+  }
+}

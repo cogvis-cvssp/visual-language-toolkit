@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EmxarfGOKd0_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EmxarfGOKd0-8-rgb_front.mp4",
+  "duration_sec": 119.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 108.81,
+      "end": 119.54,
+      "label": "Sometimes they lack vitamin A, which is not something that is taken in in large amounts, but it is something that is found in most reptile supplements.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Sometimes they lack vitamin A, which is not something that is taken in in large amounts, but it is something that is found in most reptile supplements.",
+  "metadata": {
+    "video_id": "EmxarfGOKd0",
+    "sentence_id": "EmxarfGOKd0_16",
+    "video_name": "EmxarfGOKd0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.132689+00:00Z"
+  }
+}

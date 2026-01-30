@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0mqwTXQN-x8_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0mqwTXQN-x8-5-rgb_front.mp4",
+  "duration_sec": 49.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.47,
+      "end": 49.12,
+      "label": "So if you hit a great second shot that might leave you a short putt to make your birdie but you always have to count on trying to get a par on every hole and that would mean that you're a pretty proficient golfer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So if you hit a great second shot that might leave you a short putt to make your birdie but you always have to count on trying to get a par on every hole and that would mean that you're a pretty proficient golfer.",
+  "metadata": {
+    "video_id": "0mqwTXQN-x8",
+    "sentence_id": "0mqwTXQN-x8_1",
+    "video_name": "0mqwTXQN-x8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.994118+00:00Z"
+  }
+}

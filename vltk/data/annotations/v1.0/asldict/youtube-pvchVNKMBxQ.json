@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pvchVNKMBxQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pvchVNKMBxQ.mp4",
+  "glosses": [
+    "springlike"
+  ],
+  "metadata": {
+    "word": "springlike",
+    "entry_word": "springlike",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pvchVNKMBxQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/springlike"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.431111+00:00Z"
+  }
+}

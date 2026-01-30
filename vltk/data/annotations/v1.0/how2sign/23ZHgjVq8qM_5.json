@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23ZHgjVq8qM_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23ZHgjVq8qM-5-rgb_front.mp4",
+  "duration_sec": 70.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.33,
+      "end": 70.06,
+      "label": "Now there are so many different types of photography that you can create different types of resumes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now there are so many different types of photography that you can create different types of resumes.",
+  "metadata": {
+    "video_id": "23ZHgjVq8qM",
+    "sentence_id": "23ZHgjVq8qM_5",
+    "video_name": "23ZHgjVq8qM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.241649+00:00Z"
+  }
+}

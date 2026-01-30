@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslbricks-translation",
+  "dataset": "asldict",
+  "video_relative_path": "videos/translation.mp4",
+  "glosses": [
+    "versions"
+  ],
+  "metadata": {
+    "word": "versions",
+    "entry_word": "translation",
+    "entry_source": "ASL Bricks",
+    "video_link": "https://media.signbsl.com/videos/asl/aslbricks/mp4/translation.mp4",
+    "word_page_link": "https://www.signasl.org/sign/versions"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.722185+00:00Z"
+  }
+}

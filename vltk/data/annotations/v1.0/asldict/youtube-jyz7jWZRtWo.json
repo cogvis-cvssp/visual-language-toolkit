@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jyz7jWZRtWo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jyz7jWZRtWo.mp4",
+  "glosses": [
+    "whimper"
+  ],
+  "metadata": {
+    "word": "whimper",
+    "entry_word": "whimper",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jyz7jWZRtWo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/whimper"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.087622+00:00Z"
+  }
+}

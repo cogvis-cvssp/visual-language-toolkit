@@ -1,16 +1,14 @@
 """Tests for analysis module."""
 
 import numpy as np
-import pytest
 
-from vltk.data.core import Sample
 from vltk.analysis.datasets import (
-    lexical_statistics,
     compare_datasets,
+    lexical_statistics,
     pos_analysis,
     vocabulary_growth,
-    LexicalStatistics,
 )
+from vltk.data.core import Sample
 
 
 class TestLexicalStatistics:
@@ -100,10 +98,12 @@ class TestCompareDatasets:
             Sample(id="2", glosses=["B", "C", "D"]),
         ]
 
-        comparison = compare_datasets({
-            "Dataset1": samples1,
-            "Dataset2": samples2,
-        })
+        comparison = compare_datasets(
+            {
+                "Dataset1": samples1,
+                "Dataset2": samples2,
+            }
+        )
 
         # Overlap: B, C (2 items)
         # Union: A, B, C, D (4 items)
@@ -116,10 +116,12 @@ class TestCompareDatasets:
         samples1 = [Sample(id="1", glosses=["A", "B", "C"])]
         samples2 = [Sample(id="2", glosses=["B", "C", "D"])]
 
-        comparison = compare_datasets({
-            "Dataset1": samples1,
-            "Dataset2": samples2,
-        })
+        comparison = compare_datasets(
+            {
+                "Dataset1": samples1,
+                "Dataset2": samples2,
+            }
+        )
 
         assert "A" in comparison.unique_glosses["Dataset1"]
         assert "D" in comparison.unique_glosses["Dataset2"]
@@ -129,10 +131,12 @@ class TestCompareDatasets:
         samples1 = [Sample(id=str(i)) for i in range(10)]
         samples2 = [Sample(id=str(i)) for i in range(20)]
 
-        comparison = compare_datasets({
-            "Small": samples1,
-            "Large": samples2,
-        })
+        comparison = compare_datasets(
+            {
+                "Small": samples1,
+                "Large": samples2,
+            }
+        )
 
         assert comparison.sample_counts["Small"] == 10
         assert comparison.sample_counts["Large"] == 20

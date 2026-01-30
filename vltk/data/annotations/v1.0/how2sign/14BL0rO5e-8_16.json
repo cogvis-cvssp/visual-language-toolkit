@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14BL0rO5e-8_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14BL0rO5e-8-8-rgb_front.mp4",
+  "duration_sec": 100.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.05,
+      "end": 100.93,
+      "label": "A flush is five cards of the same suit whether it be hearts, diamonds, spades or clubs in a non-sequential order.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A flush is five cards of the same suit whether it be hearts, diamonds, spades or clubs in a non-sequential order.",
+  "metadata": {
+    "video_id": "14BL0rO5e-8",
+    "sentence_id": "14BL0rO5e-8_16",
+    "video_name": "14BL0rO5e-8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.438035+00:00Z"
+  }
+}

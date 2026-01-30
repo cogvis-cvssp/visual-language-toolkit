@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bHEw7t7tJsc_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bHEw7t7tJsc-5-rgb_front.mp4",
+  "duration_sec": 57.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.05,
+      "end": 57.95,
+      "label": "Because it's in a little bit, I'm going to go ahead and cut it out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Because it's in a little bit, I'm going to go ahead and cut it out.",
+  "metadata": {
+    "video_id": "bHEw7t7tJsc",
+    "sentence_id": "bHEw7t7tJsc_14",
+    "video_name": "bHEw7t7tJsc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.693659+00:00Z"
+  }
+}

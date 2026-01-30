@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391391343.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391391343.sd.mp4?s=514cbb18acc973ffb1c0fb0596186497e3108a64&profile_id=164",
+  "glosses": [
+    "coins"
+  ],
+  "metadata": {
+    "word": "coins",
+    "entry_word": "Coin",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391391343.sd.mp4?s=514cbb18acc973ffb1c0fb0596186497e3108a64&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/coins"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.822408+00:00Z"
+  }
+}

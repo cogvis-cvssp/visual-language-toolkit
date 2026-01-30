@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BXa-8t_3mHs_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BXa-8t_3mHs-8-rgb_front.mp4",
+  "duration_sec": 13.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.76,
+      "end": 13.34,
+      "label": "Now a hand plane is a very useful tool when you actually want to smooth out or take a curve out of the edge of the board.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now a hand plane is a very useful tool when you actually want to smooth out or take a curve out of the edge of the board.",
+  "metadata": {
+    "video_id": "BXa-8t_3mHs",
+    "sentence_id": "BXa-8t_3mHs_3",
+    "video_name": "BXa-8t_3mHs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.302321+00:00Z"
+  }
+}

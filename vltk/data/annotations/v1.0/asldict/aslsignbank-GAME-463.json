@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-GAME-463",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GAME-463.mp4",
+  "glosses": [
+    "game"
+  ],
+  "metadata": {
+    "word": "game",
+    "entry_word": "game",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/GAME-463.mp4",
+    "word_page_link": "https://www.signasl.org/sign/game"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.728627+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EPayNV0Nmqk_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EPayNV0Nmqk-5-rgb_front.mp4",
+  "duration_sec": 92.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 91.11,
+      "end": 92.92,
+      "label": "That's what a compliment is all about.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That's what a compliment is all about.",
+  "metadata": {
+    "video_id": "EPayNV0Nmqk",
+    "sentence_id": "EPayNV0Nmqk_23",
+    "video_name": "EPayNV0Nmqk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.024819+00:00Z"
+  }
+}

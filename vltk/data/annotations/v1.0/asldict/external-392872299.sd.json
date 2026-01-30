@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392872299.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392872299.sd.mp4?s=d5000d8d2679a72cf56a1ef2b539309c3ea036be&profile_id=164",
+  "glosses": [
+    "technology"
+  ],
+  "metadata": {
+    "word": "technology",
+    "entry_word": "technology",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392872299.sd.mp4?s=d5000d8d2679a72cf56a1ef2b539309c3ea036be&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/technology"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.309992+00:00Z"
+  }
+}

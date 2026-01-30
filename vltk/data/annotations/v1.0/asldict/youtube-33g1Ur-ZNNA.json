@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-33g1Ur-ZNNA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/33g1Ur-ZNNA.mp4",
+  "glosses": [
+    "zero in"
+  ],
+  "metadata": {
+    "word": "zero in",
+    "entry_word": "zero in",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/33g1Ur-ZNNA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/zero-in"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.439994+00:00Z"
+  }
+}

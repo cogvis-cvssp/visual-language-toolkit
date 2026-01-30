@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-nkrWh0PpQVI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nkrWh0PpQVI.mp4",
+  "glosses": [
+    "poor man"
+  ],
+  "metadata": {
+    "word": "poor man",
+    "entry_word": "pauper",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/nkrWh0PpQVI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/poor-man"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.670898+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FOHNo-685Bw_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FOHNo-685Bw-5-rgb_front.mp4",
+  "duration_sec": 22.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.92,
+      "end": 22.06,
+      "label": "As you can see, the form is very simple and we can do it on our own for free.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you can see, the form is very simple and we can do it on our own for free.",
+  "metadata": {
+    "video_id": "FOHNo-685Bw",
+    "sentence_id": "FOHNo-685Bw_3",
+    "video_name": "FOHNo-685Bw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.228533+00:00Z"
+  }
+}

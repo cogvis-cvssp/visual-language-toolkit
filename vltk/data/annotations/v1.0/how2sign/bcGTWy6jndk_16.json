@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bcGTWy6jndk_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bcGTWy6jndk-8-rgb_front.mp4",
+  "duration_sec": 89.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 84.68,
+      "end": 89.39,
+      "label": "Now you can see that our butter has been nicely creamed and we are ready for the next step.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now you can see that our butter has been nicely creamed and we are ready for the next step.",
+  "metadata": {
+    "video_id": "bcGTWy6jndk",
+    "sentence_id": "bcGTWy6jndk_16",
+    "video_name": "bcGTWy6jndk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.781604+00:00Z"
+  }
+}

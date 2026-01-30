@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1PmWOoJTEiw_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1PmWOoJTEiw-8-rgb_front.mp4",
+  "duration_sec": 22.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.16,
+      "end": 22.33,
+      "label": "After the guy runs a good pattern and gets open and the quarterback makes a good throw we have to make sure we make the catch.",
+      "tier": "translation"
+    }
+  ],
+  "text": "After the guy runs a good pattern and gets open and the quarterback makes a good throw we have to make sure we make the catch.",
+  "metadata": {
+    "video_id": "1PmWOoJTEiw",
+    "sentence_id": "1PmWOoJTEiw_3",
+    "video_name": "1PmWOoJTEiw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.019813+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cQBrXCcfDyc_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cQBrXCcfDyc-5-rgb_front.mp4",
+  "duration_sec": 73.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.46,
+      "end": 73.97,
+      "label": "Can you hold it?",
+      "tier": "translation"
+    }
+  ],
+  "text": "Can you hold it?",
+  "metadata": {
+    "video_id": "cQBrXCcfDyc",
+    "sentence_id": "cQBrXCcfDyc_16",
+    "video_name": "cQBrXCcfDyc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.011149+00:00Z"
+  }
+}

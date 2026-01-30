@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aPlDljTG2Bo_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aPlDljTG2Bo-1-rgb_front.mp4",
+  "duration_sec": 118.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 108.24,
+      "end": 118.55,
+      "label": "Give that bird some time to realize that this is not negative, suddenly... again, this is negative reinforcement, and you want to try to avoid punishing the bird.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Give that bird some time to realize that this is not negative, suddenly... again, this is negative reinforcement, and you want to try to avoid punishing the bird.",
+  "metadata": {
+    "video_id": "aPlDljTG2Bo",
+    "sentence_id": "aPlDljTG2Bo_22",
+    "video_name": "aPlDljTG2Bo-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.492317+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fNgnONv_3I_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fNgnONv_3I-5-rgb_front.mp4",
+  "duration_sec": 129.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.4,
+      "end": 129.69,
+      "label": "So the best crawl for this is a leopard crawl, which is down on your knees and down on your elbows, and you're going to crawl pretty much like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So the best crawl for this is a leopard crawl, which is down on your knees and down on your elbows, and you're going to crawl pretty much like that.",
+  "metadata": {
+    "video_id": "-fNgnONv_3I",
+    "sentence_id": "-fNgnONv_3I_14",
+    "video_name": "-fNgnONv_3I-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.439316+00:00Z"
+  }
+}

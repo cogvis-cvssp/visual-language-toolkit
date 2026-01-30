@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube--OExHoX6q2I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/-OExHoX6q2I.mp4",
+  "glosses": [
+    "harry potter"
+  ],
+  "metadata": {
+    "word": "harry potter",
+    "entry_word": "Harry Potter",
+    "entry_source": "Obscure ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/-OExHoX6q2I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/harry-potter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.745855+00:00Z"
+  }
+}

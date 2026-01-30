@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BDaJ3z2nOIY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BDaJ3z2nOIY.mp4",
+  "glosses": [
+    "close window"
+  ],
+  "metadata": {
+    "word": "close window",
+    "entry_word": "close window",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BDaJ3z2nOIY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/close-window"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.732113+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1f6MTI3qidQ_34",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1f6MTI3qidQ-8-rgb_front.mp4",
+  "duration_sec": 151.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 143.37,
+      "end": 151.0,
+      "label": "Last, but not least, this is a great one to get the crowd going.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Last, but not least, this is a great one to get the crowd going.",
+  "metadata": {
+    "video_id": "1f6MTI3qidQ",
+    "sentence_id": "1f6MTI3qidQ_34",
+    "video_name": "1f6MTI3qidQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.580977+00:00Z"
+  }
+}

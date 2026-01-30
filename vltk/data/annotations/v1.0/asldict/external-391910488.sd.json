@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391910488.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391910488.sd.mp4?s=10a18f205efe0401ddd118399b11fbf6599e4281&profile_id=164",
+  "glosses": [
+    "cotton wool"
+  ],
+  "metadata": {
+    "word": "cotton wool",
+    "entry_word": "Cotton",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391910488.sd.mp4?s=10a18f205efe0401ddd118399b11fbf6599e4281&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cotton-wool"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.360239+00:00Z"
+  }
+}

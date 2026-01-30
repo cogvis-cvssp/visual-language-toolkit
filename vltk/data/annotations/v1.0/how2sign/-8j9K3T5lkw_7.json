@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-8j9K3T5lkw_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-8j9K3T5lkw-8-rgb_front.mp4",
+  "duration_sec": 43.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.0,
+      "end": 43.71,
+      "label": "Okay, so the latissimus dorsi connects along the iliac crest, up along the thoracic spine here, and then up into the shoulder and down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Okay, so the latissimus dorsi connects along the iliac crest, up along the thoracic spine here, and then up into the shoulder and down.",
+  "metadata": {
+    "video_id": "-8j9K3T5lkw",
+    "sentence_id": "-8j9K3T5lkw_7",
+    "video_name": "-8j9K3T5lkw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.128619+00:00Z"
+  }
+}

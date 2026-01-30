@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-BKq3iOBB9k_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-BKq3iOBB9k-3-rgb_front.mp4",
+  "duration_sec": 17.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.37,
+      "end": 17.47,
+      "label": "Note cards are a great thing to use, and most people prefer small cards for note cards.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Note cards are a great thing to use, and most people prefer small cards for note cards.",
+  "metadata": {
+    "video_id": "-BKq3iOBB9k",
+    "sentence_id": "-BKq3iOBB9k_3",
+    "video_name": "-BKq3iOBB9k-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.221939+00:00Z"
+  }
+}

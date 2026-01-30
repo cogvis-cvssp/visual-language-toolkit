@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "thefamilyvocab-Kamala-Harris",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Kamala-Harris.mp4",
+  "glosses": [
+    "Kamala Harris"
+  ],
+  "metadata": {
+    "word": "Kamala Harris",
+    "entry_word": "Kamala Harris",
+    "entry_source": "thefamilyvocab",
+    "video_link": "https://media.signbsl.com/videos/asl/thefamilyvocab/mp4/Kamala-Harris.mp4",
+    "word_page_link": "https://www.signasl.org/sign/kamala-harris"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.279319+00:00Z"
+  }
+}

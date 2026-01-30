@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QM_tRPs5-lw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QM_tRPs5-lw.mp4",
+  "glosses": [
+    "reader"
+  ],
+  "metadata": {
+    "word": "reader",
+    "entry_word": "lector",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QM_tRPs5-lw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reader"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.450784+00:00Z"
+  }
+}

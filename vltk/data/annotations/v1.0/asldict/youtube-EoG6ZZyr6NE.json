@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EoG6ZZyr6NE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EoG6ZZyr6NE.mp4",
+  "glosses": [
+    "Panthera leo"
+  ],
+  "metadata": {
+    "word": "Panthera leo",
+    "entry_word": "lion",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EoG6ZZyr6NE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/panthera-leo"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.979900+00:00Z"
+  }
+}

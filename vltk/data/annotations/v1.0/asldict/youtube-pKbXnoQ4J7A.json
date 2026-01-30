@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pKbXnoQ4J7A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pKbXnoQ4J7A.mp4",
+  "glosses": [
+    "lambda"
+  ],
+  "metadata": {
+    "word": "lambda",
+    "entry_word": "Lambda",
+    "entry_source": "Quantum ASL (Physics)",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pKbXnoQ4J7A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lambda"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.437606+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-cNgx6d4IDDw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cNgx6d4IDDw.mp4",
+  "glosses": [
+    "cut in announcement"
+  ],
+  "metadata": {
+    "word": "cut in announcement",
+    "entry_word": "cut in-announcement",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/cNgx6d4IDDw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cut-in-announcement"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.794762+00:00Z"
+  }
+}

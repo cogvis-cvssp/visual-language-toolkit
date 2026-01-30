@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZvcG9y7Ojuc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZvcG9y7Ojuc.mp4",
+  "glosses": [
+    "download"
+  ],
+  "metadata": {
+    "word": "download",
+    "entry_word": "download",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZvcG9y7Ojuc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/download"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.776309+00:00Z"
+  }
+}

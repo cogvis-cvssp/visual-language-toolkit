@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392535726.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392535726.sd.mp4?s=4475ed21d8513467f04cf6494205d4ee57002d94&profile_id=164",
+  "glosses": [
+    "turkey"
+  ],
+  "metadata": {
+    "word": "turkey",
+    "entry_word": "Turkey",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392535726.sd.mp4?s=4475ed21d8513467f04cf6494205d4ee57002d94&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/turkey"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.045924+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395729015.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395729015.sd.mp4?s=228d9a971dca29a0bfe442a78221d7c6b74ba141&profile_id=164",
+  "glosses": [
+    "centipede"
+  ],
+  "metadata": {
+    "word": "centipede",
+    "entry_word": "Centipede",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395729015.sd.mp4?s=228d9a971dca29a0bfe442a78221d7c6b74ba141&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/centipede"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.261838+00:00Z"
+  }
+}

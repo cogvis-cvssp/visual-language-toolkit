@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mjvZ9Y12Xms",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mjvZ9Y12Xms.mp4",
+  "glosses": [
+    "gaseous"
+  ],
+  "metadata": {
+    "word": "gaseous",
+    "entry_word": "gaseous",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mjvZ9Y12Xms.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gaseous"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.758383+00:00Z"
+  }
+}

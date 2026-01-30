@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-488S0keN7KU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/488S0keN7KU.mp4",
+  "glosses": [
+    "five times"
+  ],
+  "metadata": {
+    "word": "five times",
+    "entry_word": "five times",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/488S0keN7KU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/five-times"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.182430+00:00Z"
+  }
+}

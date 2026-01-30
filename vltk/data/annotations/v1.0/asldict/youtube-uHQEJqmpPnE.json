@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uHQEJqmpPnE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uHQEJqmpPnE.mp4",
+  "glosses": [
+    "yell at"
+  ],
+  "metadata": {
+    "word": "yell at",
+    "entry_word": "yell at",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uHQEJqmpPnE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/yell-at"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.371836+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XvjMdlYokbs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XvjMdlYokbs.mp4",
+  "glosses": [
+    "by the numbers"
+  ],
+  "metadata": {
+    "word": "by the numbers",
+    "entry_word": "by the numbers",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XvjMdlYokbs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/by-the-numbers"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.861834+00:00Z"
+  }
+}

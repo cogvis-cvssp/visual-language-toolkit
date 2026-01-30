@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mcmnmxg64U_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mcmnmxg64U-8-rgb_front.mp4",
+  "duration_sec": 17.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.39,
+      "end": 17.6,
+      "label": "Now, this one is kind of an odd shape.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, this one is kind of an odd shape.",
+  "metadata": {
+    "video_id": "1mcmnmxg64U",
+    "sentence_id": "1mcmnmxg64U_6",
+    "video_name": "1mcmnmxg64U-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.838011+00:00Z"
+  }
+}

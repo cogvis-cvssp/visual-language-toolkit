@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-N3kY4twuvZo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/N3kY4twuvZo.mp4",
+  "glosses": [
+    "receiving"
+  ],
+  "metadata": {
+    "word": "receiving",
+    "entry_word": "Receiving",
+    "entry_source": "ASL Kids",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/N3kY4twuvZo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/receiving"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.511536+00:00Z"
+  }
+}

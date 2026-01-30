@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-KPKRQjWzyNw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KPKRQjWzyNw.mp4",
+  "glosses": [
+    "vial"
+  ],
+  "metadata": {
+    "word": "vial",
+    "entry_word": "phial",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/KPKRQjWzyNw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vial"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.751335+00:00Z"
+  }
+}

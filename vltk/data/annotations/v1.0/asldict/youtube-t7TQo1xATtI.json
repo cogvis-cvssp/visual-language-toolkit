@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-t7TQo1xATtI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/t7TQo1xATtI.mp4",
+  "glosses": [
+    "punch"
+  ],
+  "metadata": {
+    "word": "punch",
+    "entry_word": "punch",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/t7TQo1xATtI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/punch"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.171242+00:00Z"
+  }
+}

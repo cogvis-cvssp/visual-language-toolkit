@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-bKHI_VTZ1Q_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-bKHI_VTZ1Q-8-rgb_front.mp4",
+  "duration_sec": 16.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.69,
+      "end": 16.05,
+      "label": "You want to make sure that the nails have been roughed up, that you've applied the tips and that they're not hanging off the side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to make sure that the nails have been roughed up, that you've applied the tips and that they're not hanging off the side.",
+  "metadata": {
+    "video_id": "-bKHI_VTZ1Q",
+    "sentence_id": "-bKHI_VTZ1Q_1",
+    "video_name": "-bKHI_VTZ1Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.332302+00:00Z"
+  }
+}

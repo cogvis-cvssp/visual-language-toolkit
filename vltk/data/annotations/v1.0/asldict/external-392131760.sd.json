@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392131760.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392131760.sd.mp4?s=5d1f49e5f086e50afd429ea07d88007fb9a0ce82&profile_id=164",
+  "glosses": [
+    "four dimensional"
+  ],
+  "metadata": {
+    "word": "four dimensional",
+    "entry_word": "Four Dimensional",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392131760.sd.mp4?s=5d1f49e5f086e50afd429ea07d88007fb9a0ce82&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/four-dimensional"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.484729+00:00Z"
+  }
+}

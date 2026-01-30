@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EhkIOccpxGw_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EhkIOccpxGw-5-rgb_front.mp4",
+  "duration_sec": 51.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.03,
+      "end": 51.09,
+      "label": "There is a number of good patterns ideas that you can get from your local fabric store.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There is a number of good patterns ideas that you can get from your local fabric store.",
+  "metadata": {
+    "video_id": "EhkIOccpxGw",
+    "sentence_id": "EhkIOccpxGw_5",
+    "video_name": "EhkIOccpxGw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.111007+00:00Z"
+  }
+}

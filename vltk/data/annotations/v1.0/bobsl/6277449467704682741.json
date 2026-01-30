@@ -1,0 +1,2759 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "6277449467704682741",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/6277449467704682741.mp4",
+  "duration_sec": 1674.613,
+  "segments": [
+    {
+      "start": 29.297,
+      "end": 31.167,
+      "label": "Ingrid's lying low.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 31.167,
+      "end": 33.797,
+      "label": "I think Malik getting dusted hit her hard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 33.797,
+      "end": 38.057,
+      "label": "Ingrid with feelings? More chance of Renfield winning Miss Transylvania.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.057,
+      "end": 39.707,
+      "label": "Have you seen this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 39.707,
+      "end": 42.607,
+      "label": "There should be more protection for minorities like us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.607,
+      "end": 44.247,
+      "label": "You're being paranoid, Dad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 44.247,
+      "end": 47.157,
+      "label": "You really shouldn't read that paper. It just winds you up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 47.157,
+      "end": 48.377,
+      "label": "GLASS SHATTERS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 48.377,
+      "end": 49.877,
+      "label": "Garlic gas! Out!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 55.217,
+      "end": 57.657,
+      "label": "Paranoid, am I? GLASS SHATTERS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.657,
+      "end": 59.437,
+      "label": "It's another one! Go, go, go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.797,
+      "end": 63.657,
+      "label": "Someone really means business.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 63.657,
+      "end": 65.907,
+      "label": "GLASS SHATTERS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 65.907,
+      "end": 68.017,
+      "label": "THEY COUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 69.797,
+      "end": 73.357,
+      "label": "Come on! You have to go. I'll be fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 74.537,
+      "end": 76.637,
+      "label": "Or maybe not...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.637,
+      "end": 78.937,
+      "label": "HE COUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 91.647,
+      "end": 93.847,
+      "label": "PEOPLE COUGHING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 93.847,
+      "end": 97.687,
+      "label": "What's happening? It's like we're under attack from an army.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 97.687,
+      "end": 101.857,
+      "label": "I saw about half a dozen of 'em creeping about outside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 101.857,
+      "end": 104.157,
+      "label": "When they saw me, they scarpered.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.157,
+      "end": 106.927,
+      "label": "There's definitely something serious going on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 110.907,
+      "end": 114.617,
+      "label": "In a matter of weeks I've been imprisoned in a UV cage,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.617,
+      "end": 118.687,
+      "label": "garlic gassed, twice, and generally harassed in my own home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.687,
+      "end": 122.727,
+      "label": "I haven't felt so under threat since the Great Peasant attack.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 122.727,
+      "end": 126.047,
+      "label": "Fiery brands and angry pitchforks everywhere I looked...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 126.047,
+      "end": 127.977,
+      "label": "HE SHRIEKS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.977,
+      "end": 131.067,
+      "label": "Only me. A parcel for Master Vlad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 131.067,
+      "end": 133.687,
+      "label": "Knock first, you imbecile!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.687,
+      "end": 137.627,
+      "label": "My nerves are in shreds - as, by the way, is my shirt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 137.627,
+      "end": 141.657,
+      "label": "If ever I have the misfortune to have my life saved by you again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 141.657,
+      "end": 144.757,
+      "label": "Renfield, take a little more care, will you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.757,
+      "end": 148.507,
+      "label": "You really are the ungrateful dead, Dad, aren't you? What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.507,
+      "end": 150.757,
+      "label": "Thanks for saving us, Renfield.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.757,
+      "end": 152.347,
+      "label": "Yeah, nice one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.347,
+      "end": 154.737,
+      "label": "All in a day's work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 154.737,
+      "end": 156.707,
+      "label": "I was wondering, Master,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.707,
+      "end": 162.197,
+      "label": "if you were thinking perhaps of rewarding my heroic deed?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 162.197,
+      "end": 166.457,
+      "label": "I don't know. Maybe bring forward my bite-by date or something?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.457,
+      "end": 170.677,
+      "label": "Typical! Making this all about you, you, you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.677,
+      "end": 173.017,
+      "label": "But I so want to be a vampire, Master.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 173.017,
+      "end": 176.257,
+      "label": "With all this bother going on, if you were to bite me now,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.257,
+      "end": 178.317,
+      "label": "I might be able to help out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 178.317,
+      "end": 181.647,
+      "label": "You were going to bite me in 13 leap years' time anyway so...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.647,
+      "end": 183.847,
+      "label": "HE CACKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 183.847,
+      "end": 187.557,
+      "label": "Oh, Renfield, Renfield...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 187.557,
+      "end": 190.367,
+      "label": "Is there no limit to the depths of your stupidity?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 190.367,
+      "end": 194.257,
+      "label": "A leap year is made up of four normal years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.257,
+      "end": 198.567,
+      "label": "So 13 leap years is actually 40. No, wait a minute, 60...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 198.567,
+      "end": 200.487,
+      "label": "No, that's not right either.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 200.487,
+      "end": 203.957,
+      "label": "52. Idiot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.957,
+      "end": 207.947,
+      "label": "52 years away. By then you'll be far too frail",
+      "tier": "subtitle"
+    },
+    {
+      "start": 207.947,
+      "end": 210.477,
+      "label": "and dribbly to bother with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 210.477,
+      "end": 213.287,
+      "label": "I see. Fooled again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.287,
+      "end": 217.177,
+      "label": "Well, it wasn't really that difficult. So...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 217.177,
+      "end": 219.197,
+      "label": "Was there anything else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 219.197,
+      "end": 222.057,
+      "label": "Thanks again, Renfield. Goodbye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 225.477,
+      "end": 227.207,
+      "label": "What is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 229.177,
+      "end": 233.355,
+      "label": "It's a stake - with my name on it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 233.355,
+      "end": 236.825,
+      "label": "Another threat! This has gone too far!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 236.825,
+      "end": 239.685,
+      "label": "Why are you getting your fangs in a twist?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.685,
+      "end": 241.185,
+      "label": "We all knew this was coming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.535,
+      "end": 246.485,
+      "label": "The whole vampire world knows that Golden Boy here is going to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.485,
+      "end": 249.765,
+      "label": "be 18 in a few days, get all his powers and become invincible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 249.765,
+      "end": 252.955,
+      "label": "All our enemies are going to want to dust him while they still can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.955,
+      "end": 254.545,
+      "label": "Right. Right...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.545,
+      "end": 258.245,
+      "label": "We need to leave Garside or we'll be trapped like bats in a cave-in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.245,
+      "end": 261.625,
+      "label": "Go outside? Yes. They'll tear us to bits.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.625,
+      "end": 265.795,
+      "label": "We need to batten down the hatches in...in some way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 265.795,
+      "end": 270.575,
+      "label": "A lockdown! Secure Garside and lay low until Vlad's big day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.575,
+      "end": 274.185,
+      "label": "Brilliant idea, Dad! Well, yes, I thought so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 275.265,
+      "end": 277.465,
+      "label": "And I know just the... Stop!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 277.465,
+      "end": 280.755,
+      "label": "Can't you see you're doing exactly what she wants you to do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 282.675,
+      "end": 285.625,
+      "label": "Excuse me. This is a family conference.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.625,
+      "end": 289.045,
+      "label": "First rule of a lockdown, no outsiders,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.045,
+      "end": 292.285,
+      "label": "so if you wouldn't mind flapping off...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.285,
+      "end": 294.115,
+      "label": "Talitha's going nowhere!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 294.115,
+      "end": 298.845,
+      "label": "She was nearly gassed too, when you were conveniently elsewhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 298.845,
+      "end": 301.145,
+      "label": "I was on my way to rescue you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 301.145,
+      "end": 302.975,
+      "label": "Renfield just got there first.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 304.335,
+      "end": 306.395,
+      "label": "You can't trust her, Count.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.395,
+      "end": 309.345,
+      "label": "Of course I can't. But forewarned is forearmed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 311.595,
+      "end": 316.985,
+      "label": "And I shall be keeping a very, very close eye on her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 321.015,
+      "end": 325.895,
+      "label": "I really can't tell you what an honour this is, Your Magnificence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 325.895,
+      "end": 329.035,
+      "label": "Yes, yes! Now to business.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 329.035,
+      "end": 333.255,
+      "label": "I was thinking UV lights, garlic bomb dispensers - the whole works.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 333.255,
+      "end": 337.375,
+      "label": "My motion sensors are already picking up a large number",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.375,
+      "end": 340.515,
+      "label": "of hostile vampires loitering around the perimeter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 340.515,
+      "end": 343.475,
+      "label": "Really? How many, exactly?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 343.475,
+      "end": 347.835,
+      "label": "Well, difficult to put an exact figure on either, Your Greatness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 347.835,
+      "end": 353.085,
+      "label": "Try. I'd say we're talking around about 40 assassins and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.085,
+      "end": 354.625,
+      "label": "HE GASPS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 354.625,
+      "end": 356.035,
+      "label": "SCANNER BEEPS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 356.035,
+      "end": 357.625,
+      "label": "Make that 42.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 357.625,
+      "end": 360.955,
+      "label": "Right. Right. Get straight to work. If anyone wants me,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 360.955,
+      "end": 363.675,
+      "label": "I'll be barricaded in my study.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.675,
+      "end": 367.565,
+      "label": "Count Dracula. The Big Daddy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 367.565,
+      "end": 369.305,
+      "label": "HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 369.305,
+      "end": 372.305,
+      "label": "I'm guessing he doesn't know how close we are?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 372.305,
+      "end": 375.865,
+      "label": "We are not close. We're not even in the same postcode.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 375.865,
+      "end": 380.275,
+      "label": "I'm growing on you, I can tell. Quit being so irritating and focus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.275,
+      "end": 383.135,
+      "label": "I've only got four days left to dust my brother - so no more",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.135,
+      "end": 386.835,
+      "label": "slip-ups, like being spotted by Renfield throwing the garlic bombs!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 386.835,
+      "end": 391.195,
+      "label": "And who were the others with you? They were all me. Holograms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.195,
+      "end": 394.335,
+      "label": "And Renfield spotting me was all part of the plan,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 394.335,
+      "end": 397.335,
+      "label": "adds to the idea there's a bunch of nutters out there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 397.335,
+      "end": 400.895,
+      "label": "Hmm. My deviousness is obviously rubbing off on you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.895,
+      "end": 406.335,
+      "label": "So, if the baddies don't exist, why the security system?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.335,
+      "end": 408.775,
+      "label": "Operation Divide and Conquer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.775,
+      "end": 412.475,
+      "label": "That's for me to know and for you to watch and admire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 415.385,
+      "end": 418.195,
+      "label": "I don't know why I bother with this family.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 418.195,
+      "end": 421.195,
+      "label": "They don't appreciate my cleaning or my cooking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 424.055,
+      "end": 427.055,
+      "label": "What's that? Cup of cold beetles' spit, your fave.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.055,
+      "end": 428.835,
+      "label": "Oh...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 428.835,
+      "end": 430.195,
+      "label": "Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 430.195,
+      "end": 433.575,
+      "label": "I actually felt sorry for you when Dad laughed at you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 433.575,
+      "end": 439.295,
+      "label": "Crushed dreams, thwarted ambition - it's the story of my life too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.295,
+      "end": 442.055,
+      "label": "You need to stand up to him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 442.055,
+      "end": 443.835,
+      "label": "Hah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 443.835,
+      "end": 445.435,
+      "label": "Too scared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.435,
+      "end": 449.935,
+      "label": "You know, I've always been fascinated by your potions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 449.935,
+      "end": 452.935,
+      "label": "You have? Really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.935,
+      "end": 457.105,
+      "label": "Hey, I remember when you gave your Great Aunt Repugnia",
+      "tier": "subtitle"
+    },
+    {
+      "start": 457.105,
+      "end": 458.695,
+      "label": "a dose of love potion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 458.695,
+      "end": 462.495,
+      "label": "Old battle-axe chased me all over the castle for a kiss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.495,
+      "end": 464.605,
+      "label": "Her false fangs kept falling out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 464.605,
+      "end": 467.415,
+      "label": "I got suck marks all over my face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 467.415,
+      "end": 470.555,
+      "label": "Happy days. Oh, yeah. Happy days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.555,
+      "end": 472.715,
+      "label": "Why don't you let me",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.715,
+      "end": 476.185,
+      "label": "put a little bit of backbone in your beetles' spit?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 476.185,
+      "end": 478.195,
+      "label": "Help you stand up to Dad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 478.195,
+      "end": 480.495,
+      "label": "No, I couldn't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.495,
+      "end": 482.935,
+      "label": "It's the only way you'll get what you want.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.995,
+      "end": 488.745,
+      "label": "Maybe you are right. I mean, what harm will it do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.015,
+      "end": 491.555,
+      "label": "OK then, do it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 491.555,
+      "end": 495.025,
+      "label": "Just two drops, mind - my potions are very potent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.485,
+      "end": 501.125,
+      "label": "Oh. One of your pots is boiling over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 501.125,
+      "end": 503.555,
+      "label": "Oh, no!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 503.555,
+      "end": 505.805,
+      "label": "Keeping a eye on me, eh, Dad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 505.805,
+      "end": 507.595,
+      "label": "You won't see this one coming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.095,
+      "end": 516.775,
+      "label": "It's a summons from the High Council. They need to see me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.775,
+      "end": 519.825,
+      "label": "Urgently, apparently. What's going on?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 519.825,
+      "end": 522.825,
+      "label": "Someone's trying to get me out of the way. Ingrid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.825,
+      "end": 525.025,
+      "label": "Who else? You have to go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 525.025,
+      "end": 529.905,
+      "label": "If you shun a summons from the High Council, you'll be dust.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 529.905,
+      "end": 532.245,
+      "label": "Don't worry, I can handle her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 533.565,
+      "end": 536.185,
+      "label": "It'll be a challenge without my vampire powers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.185,
+      "end": 539.325,
+      "label": "but I'm going to be Vampire Number One in a few days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 539.325,
+      "end": 545.325,
+      "label": "I ought to be able to deal with my own big sister. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 545.325,
+      "end": 548.325,
+      "label": "But maybe I'll leave her a little going-away present",
+      "tier": "subtitle"
+    },
+    {
+      "start": 548.325,
+      "end": 549.825,
+      "label": "that'll give you an edge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.125,
+      "end": 555.035,
+      "label": "What do you want? I'm off to the Vampire High Council.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 555.035,
+      "end": 558.215,
+      "label": "Big news. Say hi to Councillor Hack for me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 558.215,
+      "end": 560.185,
+      "label": "How did you know I was seeing Hack?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.185,
+      "end": 562.345,
+      "label": "He's Head of Vampire Resources.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 562.345,
+      "end": 566.045,
+      "label": "Anybody who goes to the High Council goes through him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 566.045,
+      "end": 567.685,
+      "label": "Are we done now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 567.685,
+      "end": 569.565,
+      "label": "Just one more thing...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 569.565,
+      "end": 573.405,
+      "label": "If anything happens to Vlad while I'm away,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.405,
+      "end": 577.765,
+      "label": "I will take great pleasure in turning you into a pile of dust.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 579.785,
+      "end": 581.755,
+      "label": "Let go of my arm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.755,
+      "end": 584.285,
+      "label": "Now we're done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.125,
+      "end": 590.145,
+      "label": "A bat tag!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 590.145,
+      "end": 592.155,
+      "label": "Insolent biter trash!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 593.565,
+      "end": 596.185,
+      "label": "WHIRRING AND BEEPING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 597.505,
+      "end": 599.095,
+      "label": "Here she comes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 599.095,
+      "end": 600.405,
+      "label": "HE CACKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 600.405,
+      "end": 602.705,
+      "label": "We should have thought of this years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 602.705,
+      "end": 605.615,
+      "label": "I am the daughter of the House of Dracula -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 605.615,
+      "end": 608.375,
+      "label": "practically royalty - and she has tagged me like...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 608.375,
+      "end": 611.045,
+      "label": "Some scheming, conniving, treacherous vixen?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 611.045,
+      "end": 612.545,
+      "label": "Good call I'd say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 612.545,
+      "end": 614.985,
+      "label": "DOOR OPENS, WHISTLING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 614.985,
+      "end": 619.865,
+      "label": "About time! Dinner's late, Renfield. You really are becoming very sloppy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.175,
+      "end": 624.405,
+      "label": "There you go. I didn't order these. What are they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.405,
+      "end": 625.765,
+      "label": "Armadillo fondants.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 625.765,
+      "end": 629.565,
+      "label": "I don't eat fondants! And armadillo gives me wind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 629.565,
+      "end": 632.335,
+      "label": "That's tough. I love 'em.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 637.625,
+      "end": 640.485,
+      "label": "Get off of there! No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 640.485,
+      "end": 642.975,
+      "label": "I am sorry. Did he just say no?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.975,
+      "end": 645.735,
+      "label": "Yes! Are you all right, Renfield?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 645.735,
+      "end": 647.985,
+      "label": "You know what, I am marvellous!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.985,
+      "end": 651.695,
+      "label": "I've finally woken up and smelled the coffin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 651.695,
+      "end": 656.005,
+      "label": "I'm not doing anything more for you until...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 656.005,
+      "end": 657.695,
+      "label": "Bitey, bitey, bitey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.035,
+      "end": 663.695,
+      "label": "You dare give me ultimatums?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 663.695,
+      "end": 665.705,
+      "label": "I'll take that as a no, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 665.705,
+      "end": 670.345,
+      "label": "In which case, I'm going to make your life a misery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 670.345,
+      "end": 673.775,
+      "label": "In fact, I'm going to make all your lives a misery!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.775,
+      "end": 676.025,
+      "label": "You mean just Dad, surely?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.025,
+      "end": 678.555,
+      "label": "No! I've had enough of the lot of you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.555,
+      "end": 679.915,
+      "label": "Come here, son.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 683.995,
+      "end": 685.495,
+      "label": "Come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.705,
+      "end": 696.225,
+      "label": "Don't forget I know all about a certain secret box full of evil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 696.225,
+      "end": 699.505,
+      "label": "Look, Renfield, let's talk about this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 699.505,
+      "end": 702.695,
+      "label": "Don't bargain with the rodent! Dad! Leave this to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 702.695,
+      "end": 704.385,
+      "label": "HE SIGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.385,
+      "end": 709.025,
+      "label": "Come on, Renfield, you're part of the family. Sort of.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.025,
+      "end": 710.945,
+      "label": "When's my birthday, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 715.215,
+      "end": 717.835,
+      "label": "And I bet you can't remember my first name either.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 717.835,
+      "end": 720.695,
+      "label": "Keith! Nigel?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 720.695,
+      "end": 723.605,
+      "label": "Susan. Susan!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 724.865,
+      "end": 732.465,
+      "label": "It's Percival! Per-ci-val! You're all going to pay for that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 732.465,
+      "end": 734.715,
+      "label": "Enough!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.715,
+      "end": 740.195,
+      "label": "I'm going to throw the insolent newt off the roof.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.195,
+      "end": 742.305,
+      "label": "Did he just walk through the wall?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 742.305,
+      "end": 745.775,
+      "label": "No. Of course not. He just slipped into one of the secret passageways.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 745.775,
+      "end": 748.255,
+      "label": "There're hundreds of them under Garside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.255,
+      "end": 750.975,
+      "label": "And Renfield probably knows them better than me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 750.975,
+      "end": 753.655,
+      "label": "How else do you think he gets around the place with that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 753.655,
+      "end": 755.475,
+      "label": "ridiculous trolley of his?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 755.475,
+      "end": 757.405,
+      "label": "Oh, great! Thanks for the heads up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.405,
+      "end": 760.115,
+      "label": "That means he could creep up and stake any one of us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 760.115,
+      "end": 762.655,
+      "label": "Yes, yes, quicker than you can say...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 762.655,
+      "end": 765.465,
+      "label": "P... P... What was his name again?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 772.965,
+      "end": 776.665,
+      "label": "Hi. I'm Councillor Hack. Thank you for coming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 776.665,
+      "end": 780.275,
+      "label": "Smoky Panda, very rare, would you like some?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.275,
+      "end": 781.875,
+      "label": "No, thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 781.875,
+      "end": 784.025,
+      "label": "I'm in a bit of a rush so I'd appreciate it if...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 784.025,
+      "end": 787.125,
+      "label": "Sorry. No special treatment. No, but I really need...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.125,
+      "end": 791.195,
+      "label": "No exceptions. You'll have to take a ticket and join the queue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.165,
+      "end": 794.575,
+      "label": "Queue?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 803.665,
+      "end": 805.965,
+      "label": "SHE SIGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 810.045,
+      "end": 812.485,
+      "label": "That explains a lot. Ah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.485,
+      "end": 815.205,
+      "label": "I knew the pusillanimous little reptile",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.205,
+      "end": 817.125,
+      "label": "wouldn't stand up to me normally.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 817.125,
+      "end": 819.605,
+      "label": "This has Ingrid's name written all over it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.345,
+      "end": 825.375,
+      "label": "Oh, yes. Always missing when the bats come home to roost.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 825.375,
+      "end": 828.375,
+      "label": "Don't worry. We'll soon track her down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 828.375,
+      "end": 829.915,
+      "label": "First things first,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 829.915,
+      "end": 833.205,
+      "label": "we need to find the antidote in Renfield's potion book.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 835.685,
+      "end": 838.455,
+      "label": "I am sure if Renfield can work it out, so can we.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.265,
+      "end": 844.265,
+      "label": "I've got it! I've got it! Really? Yes. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 844.265,
+      "end": 847.875,
+      "label": "Let's abandon this and simply crush Renfield out of existence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 847.875,
+      "end": 851.675,
+      "label": "He just saved our lives. He deserves better. And?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 851.675,
+      "end": 854.995,
+      "label": "And we've got vampire-assassins.com queuing up outside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 854.995,
+      "end": 858.515,
+      "label": "There's dozens of them and only three of us. We might need him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 858.515,
+      "end": 860.105,
+      "label": "HE SCOFFS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.105,
+      "end": 863.675,
+      "label": "It says the main ingredient are lily-livers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 863.675,
+      "end": 865.645,
+      "label": "Lily-livers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.645,
+      "end": 867.565,
+      "label": "Lily-livers, you say?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 870.895,
+      "end": 873.045,
+      "label": "You don't want to cure me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 873.045,
+      "end": 876.425,
+      "label": "You just want to turn me back into your personal doormat!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.425,
+      "end": 880.125,
+      "label": "Well, guess what, it isn't going to happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.755,
+      "end": 884.715,
+      "label": "HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 886.875,
+      "end": 889.125,
+      "label": "There goes any chance of an antidote.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 892.265,
+      "end": 894.005,
+      "label": "COUNTER TURNS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 896.295,
+      "end": 897.845,
+      "label": "ALARM SOUNDS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 897.845,
+      "end": 901.175,
+      "label": "'Fire alert! Would everybody please leave the building.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 901.175,
+      "end": 904.075,
+      "label": "'This is not a drill, I repeat, this is not a drill.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.075,
+      "end": 905.205,
+      "label": "No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.625,
+      "end": 910.835,
+      "label": "At last, Piers! Where have you been?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 910.835,
+      "end": 913.685,
+      "label": "I've been bat-tagged so they know my every move.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 913.685,
+      "end": 916.455,
+      "label": "Is the security system up and running yet?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 916.455,
+      "end": 918.475,
+      "label": "Yes... Erm... Great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.475,
+      "end": 922.125,
+      "label": "Renfield might be a bit of a problem but looks like we're still on track.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 922.125,
+      "end": 924.655,
+      "label": "I'm not sure that's the case... Evening all!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.785,
+      "end": 929.485,
+      "label": "I'm so, so sorry. I'm sorry. I... Oh, no!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 929.485,
+      "end": 934.035,
+      "label": "Oh, yes! He's been glued to the chair. To be fair...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 934.035,
+      "end": 936.845,
+      "label": "Master always said my hamster porridge",
+      "tier": "subtitle"
+    },
+    {
+      "start": 936.845,
+      "end": 940.225,
+      "label": "was like wallpaper paste. Now, if you'll excuse me, I'm going",
+      "tier": "subtitle"
+    },
+    {
+      "start": 940.225,
+      "end": 943.315,
+      "label": "to have lots of fun with your security system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 943.315,
+      "end": 945.845,
+      "label": "Toodle-pip.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 945.845,
+      "end": 949.415,
+      "label": "You gave this to Renfield, didn't you? Me? Why would I?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.415,
+      "end": 952.555,
+      "label": "What was that? Yeah, I was going to mention...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 952.555,
+      "end": 955.035,
+      "label": "Renfield's got control of the new security system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 955.035,
+      "end": 957.705,
+      "label": "Why would Piers put UV beams on the inside?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 957.705,
+      "end": 960.145,
+      "label": "In case one of the assassins broke in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 960.145,
+      "end": 962.065,
+      "label": "He's thorough - what can I say?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 962.065,
+      "end": 964.225,
+      "label": "Renfield's playing with us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 964.225,
+      "end": 966.615,
+      "label": "Worm! He's going to pay for this!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 966.615,
+      "end": 968.205,
+      "label": "# I don't feel like dancing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.205,
+      "end": 969.945,
+      "label": "# No, sir, no dancing today",
+      "tier": "subtitle"
+    },
+    {
+      "start": 969.945,
+      "end": 972.425,
+      "label": "# Don't feel like dancin', dancin'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.425,
+      "end": 974.255,
+      "label": "Now you're dancing to my tune!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.255,
+      "end": 975.755,
+      "label": "# Don't feel like dancin'... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.785,
+      "end": 979.555,
+      "label": "False alarm. What a surprise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 983.865,
+      "end": 985.645,
+      "label": "You are kidding me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.035,
+      "end": 1000.175,
+      "label": "We'll be OK here. No UV beams or cameras.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1000.175,
+      "end": 1001.955,
+      "label": "How can you be so sure?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1001.955,
+      "end": 1005.855,
+      "label": "Just guessing! All the other beams have been in wide open spaces.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1005.855,
+      "end": 1009.745,
+      "label": "Are we just going to stand here and wait for Renfield to obliterate us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.745,
+      "end": 1011.665,
+      "label": "No, I have a plan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1011.665,
+      "end": 1015.093,
+      "label": "Renfield's not the only one who can use the secret passageways.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1015.093,
+      "end": 1017.573,
+      "label": "HE CLEARS THROAT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.073,
+      "end": 1021.233,
+      "label": "Oh. Come on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1021.233,
+      "end": 1024.233,
+      "label": "DOOR CREAKS OPEN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1024.233,
+      "end": 1027.843,
+      "label": "Me first. Pa-pa-pa! You need to take care.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1027.843,
+      "end": 1030.463,
+      "label": "Some of these passages go on for miles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1030.463,
+      "end": 1033.793,
+      "label": "One wrong turn and you could get lost for years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.793,
+      "end": 1038.623,
+      "label": "Some have disappeared forever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1038.623,
+      "end": 1043.033,
+      "label": "But you know the safe way? Of course I do. It's...thatta way. Left?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1043.033,
+      "end": 1045.563,
+      "label": "LASER ZAP Ah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1047.673,
+      "end": 1049.733,
+      "label": "SHE SCREAMS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.733,
+      "end": 1051.793,
+      "label": "Dad!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1053.293,
+      "end": 1056.013,
+      "label": "What was that? You said you knew which way to go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.013,
+      "end": 1059.203,
+      "label": "I lied. I needed a guinea pig and who better than her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1059.203,
+      "end": 1060.843,
+      "label": "LASER ZAP Dad!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.483,
+      "end": 1067.363,
+      "label": "You can't hide forever. I'll find you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1077.013,
+      "end": 1080.393,
+      "label": "We can't just leave Ingrid in there. We should go back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1082.263,
+      "end": 1083.583,
+      "label": "No chance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1083.583,
+      "end": 1086.533,
+      "label": "Our enemies are lining up outside to finish us off",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1086.533,
+      "end": 1090.003,
+      "label": "and thanks to her, I'm not even safe in my own home!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1090.003,
+      "end": 1092.113,
+      "label": "DISTANT THUMPS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1092.113,
+      "end": 1095.763,
+      "label": "Renfield! I'll rip him limb from limb.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1095.763,
+      "end": 1098.813,
+      "label": "For the last time, you will not harm Renfield.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1098.813,
+      "end": 1100.223,
+      "label": "If you insist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.033,
+      "end": 1107.863,
+      "label": "UV beams on the inside? Not your finest moment!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1107.863,
+      "end": 1111.753,
+      "label": "Easy. Put your fangs away, Dad, he can help us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1111.753,
+      "end": 1114.283,
+      "label": "How did you get here without Renfield seeing you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.283,
+      "end": 1117.983,
+      "label": "I fed false images to the CCTV cameras. Where's Ingrid?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1117.983,
+      "end": 1121.413,
+      "label": "Gone. Forever, with any luck. What? Where?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1121.413,
+      "end": 1123.893,
+      "label": "She's lost in the secret passageways.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1123.893,
+      "end": 1127.313,
+      "label": "But we'll find her, I promise - as soon as we've sorted Renfield.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1127.313,
+      "end": 1128.813,
+      "label": "Will you help us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1130.923,
+      "end": 1134.623,
+      "label": "If I can have the alarm unit for Ingrid's tag. Sure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.623,
+      "end": 1136.503,
+      "label": "Incoming!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1142.783,
+      "end": 1144.753,
+      "label": "SPOOKY NOISES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.753,
+      "end": 1146.633,
+      "label": "SHE SHRIEKS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.283,
+      "end": 1153.753,
+      "label": "This is not good. Not good at all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1155.253,
+      "end": 1159.003,
+      "label": "What exactly are you doing? He'll work out we're back here soon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1159.003,
+      "end": 1161.773,
+      "label": "I just need a few more seconds. OK, I'm ready.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1161.773,
+      "end": 1164.203,
+      "label": "You sure you want to go after Ingrid alone?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1164.203,
+      "end": 1167.583,
+      "label": "If you just wait... I can't, she might be in trouble.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1167.583,
+      "end": 1169.973,
+      "label": "Don't worry, sweet fangs! I'm coming!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1172.133,
+      "end": 1175.223,
+      "label": "Sweet fangs?! Ingrid involved with a breather?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1175.223,
+      "end": 1178.273,
+      "label": "Does run in the family. Me and Erin, you and Miss McCauley...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1178.273,
+      "end": 1180.993,
+      "label": "you and my mum, you and Jonno's mum, you and Robin's...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1180.993,
+      "end": 1184.033,
+      "label": "All right, all right. Point made. Can we just get on?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1188.533,
+      "end": 1190.553,
+      "label": "Wow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1190.553,
+      "end": 1194.773,
+      "label": "This feels like I'm the hunter in Search for Warriors' Gold 4!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1194.773,
+      "end": 1197.303,
+      "label": "GROANING NOISE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1197.303,
+      "end": 1201.893,
+      "label": "OK, now it feels like I'm the hunted in Search for Warriors' Gold 4.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1203.533,
+      "end": 1205.603,
+      "label": "SCANNER BEEPING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.253,
+      "end": 1213.613,
+      "label": "Gotcha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1213.613,
+      "end": 1217.323,
+      "label": "Hi, Renfield! Think he can see us yet?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1217.323,
+      "end": 1221.253,
+      "label": "Bound to. Even that buffoon must have found us by now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1221.253,
+      "end": 1224.113,
+      "label": "Who's he calling a buffoon! Take that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1224.113,
+      "end": 1226.083,
+      "label": "Boring!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1226.083,
+      "end": 1228.713,
+      "label": "We're not running away any more, Renfield.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1228.713,
+      "end": 1232.183,
+      "label": "We know you haven't got the guts to actually hit us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.183,
+      "end": 1236.633,
+      "label": "Once a spineless amoeba, always a spineless amoeba.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1236.633,
+      "end": 1238.223,
+      "label": "You think so, do you?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1238.223,
+      "end": 1241.133,
+      "label": "Well, let's see how you like these apples, then, eh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1243.103,
+      "end": 1248.113,
+      "label": "Is that the best you can do, you pathetic pile of bat droppings?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.113,
+      "end": 1252.193,
+      "label": "Take that, and that, and this. And try one more of these, eh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1258.193,
+      "end": 1260.303,
+      "label": "I've done it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1260.303,
+      "end": 1262.183,
+      "label": "I've dusted Master Vlad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1265.273,
+      "end": 1266.963,
+      "label": "And the Master.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1269.023,
+      "end": 1271.043,
+      "label": "DOOR OPENS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.043,
+      "end": 1272.963,
+      "label": "Good news, I can see you now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1276.153,
+      "end": 1278.123,
+      "label": "Is this going to take much longer?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1280.983,
+      "end": 1285.153,
+      "label": "Right then, Tabitha... My name's Talitha.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1285.153,
+      "end": 1288.103,
+      "label": "Really? Are you sure?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1288.103,
+      "end": 1289.933,
+      "label": "Yes, I'm sure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1291.433,
+      "end": 1295.513,
+      "label": "Oh, dear. There appears to have been an error.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1296.633,
+      "end": 1298.183,
+      "label": "Sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1314.963,
+      "end": 1317.543,
+      "label": "COUNT KNOCKS ON THE DOOR",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1317.543,
+      "end": 1320.823,
+      "label": "Guess who?! What? How did you...? It was very simple.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1320.823,
+      "end": 1323.263,
+      "label": "I CGI'd a picture of two piles of dust,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1323.263,
+      "end": 1326.123,
+      "label": "overlaid it onto a still of the living room,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1326.123,
+      "end": 1329.873,
+      "label": "and then relayed it back to you, giving you a false feed on the CCTV.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1329.873,
+      "end": 1331.743,
+      "label": "That's my boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1331.743,
+      "end": 1336.013,
+      "label": "Well, Piers showed me how to do it, and it was kind of his idea...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1336.013,
+      "end": 1339.013,
+      "label": "But apart from that, it was all me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1339.013,
+      "end": 1344.733,
+      "label": "And now I intend to cause you enormous pain and suffering.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1346.703,
+      "end": 1349.563,
+      "label": "I wouldn't if I were you...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1349.563,
+      "end": 1351.713,
+      "label": "You see, as a precaution,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1351.713,
+      "end": 1356.403,
+      "label": "I've programmed the security system to shut down in ten minutes' time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1356.403,
+      "end": 1360.153,
+      "label": "leaving you open to attack by that army of assassins.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1360.153,
+      "end": 1364.463,
+      "label": "Of course, there is an override sequence, but I'm the only",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.463,
+      "end": 1367.753,
+      "label": "one who knows it - and I'll only input it on one condition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1368.963,
+      "end": 1370.473,
+      "label": "Bitey, bitey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.373,
+      "end": 1379.283,
+      "label": "GROWLING AND HISSING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1379.283,
+      "end": 1381.293,
+      "label": "SHE GASPS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1381.293,
+      "end": 1384.953,
+      "label": "Wow! You are pleased to see me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.123,
+      "end": 1394.233,
+      "label": "Momentary lapse, won't happen again. How did you find me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1395.503,
+      "end": 1398.643,
+      "label": "Turned this into a receiver and tracked you using your tag.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1398.643,
+      "end": 1401.783,
+      "label": "Just need to link it back to the main unit upstairs...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1401.783,
+      "end": 1403.983,
+      "label": "No, wait - did you steal it from Vlad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.983,
+      "end": 1406.613,
+      "label": "No, he gave it to me. He was worried about you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.613,
+      "end": 1408.863,
+      "label": "Were you seriously going to dust him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.863,
+      "end": 1410.693,
+      "label": "We're Draculas. It's what we do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1410.693,
+      "end": 1413.693,
+      "label": "But he's your brother. You'd miss him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1413.693,
+      "end": 1418.333,
+      "label": "Look. Can we just get out of here, please?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.333,
+      "end": 1421.283,
+      "label": "GROWLING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.283,
+      "end": 1423.723,
+      "label": "As much as I've dreamt of this moment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1423.723,
+      "end": 1426.813,
+      "label": "I didn't intend it to be my last on the planet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1426.813,
+      "end": 1429.953,
+      "label": "Come on, it's this way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1432.953,
+      "end": 1435.203,
+      "label": "You're going to have to bite him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1435.203,
+      "end": 1436.703,
+      "label": "Never.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.703,
+      "end": 1439.423,
+      "label": "Dad, if those defences go down, we'll be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1439.423,
+      "end": 1442.473,
+      "label": "invaded by dozens of assassins all desperate to dust us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1442.473,
+      "end": 1445.843,
+      "label": "Do you really want a Ramanga sitting on your throne?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1445.843,
+      "end": 1448.523,
+      "label": "Pfft! Less than three minutes left.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1448.523,
+      "end": 1451.983,
+      "label": "In a few days, I'm going to be The Chosen One and I am going to have to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1451.983,
+      "end": 1454.523,
+      "label": "accept all the responsibility that comes with that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1454.523,
+      "end": 1457.333,
+      "label": "I don't want to - but apparently, it's my destiny,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1457.333,
+      "end": 1459.253,
+      "label": "and I'm stuck with it, forever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1459.253,
+      "end": 1462.773,
+      "label": "All you're being asked to do is put your family first.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1462.773,
+      "end": 1464.783,
+      "label": "Is that really too much to ask?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1464.783,
+      "end": 1467.363,
+      "label": "You're certainly growing into your new role.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.583,
+      "end": 1470.603,
+      "label": "Very well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1470.603,
+      "end": 1478.383,
+      "label": "Do that computer-y thing and I'll bite you, you snivelling slug.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1478.383,
+      "end": 1481.993,
+      "label": "Oh, no, you're not tricking me again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1481.993,
+      "end": 1485.883,
+      "label": "Bite me first, then I'll give you the code. Two minutes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.883,
+      "end": 1487.853,
+      "label": "You doubt my word?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.853,
+      "end": 1493.613,
+      "label": "Course I do, cos you're a big, fat liar. Two minutes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1493.613,
+      "end": 1496.243,
+      "label": "Fat!? I am the same size now as I was in 1680.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1496.243,
+      "end": 1497.883,
+      "label": "Will you just do it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1497.883,
+      "end": 1502.383,
+      "label": "Can we please at least wash his neck first? Look at it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1502.383,
+      "end": 1507.583,
+      "label": "I've got a hanky. You could give me a quick spit wash with that, eh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1507.583,
+      "end": 1509.603,
+      "label": "HE GROANS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1511.433,
+      "end": 1513.213,
+      "label": "Never mind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1520.753,
+      "end": 1523.433,
+      "label": "We're back! Thank you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1523.433,
+      "end": 1525.353,
+      "label": "DRACULA CLEARS THROAT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1525.353,
+      "end": 1528.863,
+      "label": "Oh, you made it. How very disappointing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.493,
+      "end": 1535.753,
+      "label": "Good job, breather! What happened with Renfield?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1537.583,
+      "end": 1540.633,
+      "label": "Ah. Ta-da!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.633,
+      "end": 1542.553,
+      "label": "Ta-da!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1542.553,
+      "end": 1543.863,
+      "label": "Oh. Ah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1543.863,
+      "end": 1549.353,
+      "label": "So you actually bit that flea-ridden... I had no choice!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1549.353,
+      "end": 1552.163,
+      "label": "The insect threatened to lower the defences",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.163,
+      "end": 1555.963,
+      "label": "and let in the horde of assassins. Oh, the assassins, right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.963,
+      "end": 1558.163,
+      "label": "Get us something to drink, Renfield.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1558.163,
+      "end": 1559.473,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.463,
+      "end": 1566.553,
+      "label": "Actually, that potion seems to be losing effect",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1566.553,
+      "end": 1569.463,
+      "label": "since I turned into a biter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1569.463,
+      "end": 1572.133,
+      "label": "How about a squirrel smoothie? Anything!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1572.133,
+      "end": 1576.493,
+      "label": "Anything that'll take the disgusting taste of you out of my mouth!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1576.493,
+      "end": 1578.373,
+      "label": "Tomato juice. Whatever!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1578.373,
+      "end": 1580.803,
+      "label": "Taken the reins already, eh, bro?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.803,
+      "end": 1584.133,
+      "label": "OK, Master Vlad. Back in a jiffy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1585.733,
+      "end": 1587.133,
+      "label": "LOUD CRASH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.133,
+      "end": 1589.383,
+      "label": "THEY LAUGH, RENFIELD GROANS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.383,
+      "end": 1590.703,
+      "label": "I'll walk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1592.623,
+      "end": 1594.633,
+      "label": "Is everything OK? How was the VHC?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1595.763,
+      "end": 1597.073,
+      "label": "Total waste of time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1599.413,
+      "end": 1602.883,
+      "label": "Wait a minute, how did you get past the security system?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1602.883,
+      "end": 1604.853,
+      "label": "Ah, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1604.853,
+      "end": 1607.383,
+      "label": "Well, if you can get past it, so can the assassins!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.383,
+      "end": 1608.983,
+      "label": "Assassins? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.293,
+      "end": 1612.023,
+      "label": "I didn't see any assassins.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.663,
+      "end": 1615.073,
+      "label": "SHE WHISTLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1619.013,
+      "end": 1620.933,
+      "label": "This is awkward.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.483,
+      "end": 1634.903,
+      "label": "I bit...that slimy, unwashed...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1636.123,
+      "end": 1637.673,
+      "label": "For nothing!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1637.673,
+      "end": 1640.993,
+      "label": "OK, look, look, we'll hold our hands up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1640.993,
+      "end": 1643.573,
+      "label": "We've not been 100% honest with you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1643.573,
+      "end": 1645.823,
+      "label": "and we're really sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.823,
+      "end": 1648.683,
+      "label": "But Ingrid has learnt her lesson and from now on,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.683,
+      "end": 1650.563,
+      "label": "she just wants to be a team player.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1651.873,
+      "end": 1653.423,
+      "label": "Right, sweet fangs?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1654.923,
+      "end": 1657.873,
+      "label": "Possibly, just maybe not as wussy as you said it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1660.453,
+      "end": 1663.923,
+      "label": "It's not like you have much of a choice, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1663.923,
+      "end": 1669.403,
+      "label": "In three days, Vlad will be master of all he surveys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1669.403,
+      "end": 1674.613,
+      "label": "Don't count your bats, Dad, a lot can happen in 72 hours.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "6277449467704682741"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/6277449467704682741.vtt",
+    "converted_at": "2026-01-28T11:49:41.161834+00:00Z"
+  }
+}

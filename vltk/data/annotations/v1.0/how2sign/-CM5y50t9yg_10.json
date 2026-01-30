@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-CM5y50t9yg_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-CM5y50t9yg-8-rgb_front.mp4",
+  "duration_sec": 57.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.35,
+      "end": 57.76,
+      "label": "It is important to wake up and have some water or sports drink so that you go into your race properly hydrated because I guarantee you after your race, you might be dehydrated.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It is important to wake up and have some water or sports drink so that you go into your race properly hydrated because I guarantee you after your race, you might be dehydrated.",
+  "metadata": {
+    "video_id": "-CM5y50t9yg",
+    "sentence_id": "-CM5y50t9yg_10",
+    "video_name": "-CM5y50t9yg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.242471+00:00Z"
+  }
+}

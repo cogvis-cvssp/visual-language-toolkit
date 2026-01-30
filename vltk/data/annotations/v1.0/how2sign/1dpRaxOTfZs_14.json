@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1dpRaxOTfZs_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1dpRaxOTfZs-8-rgb_front.mp4",
+  "duration_sec": 82.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.18,
+      "end": 82.28,
+      "label": "That should all be included in the contract so that you're not coming back later after your wedding day saying hey I need this, this and this and he's saying no you can't do that or no I won't do that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That should all be included in the contract so that you're not coming back later after your wedding day saying hey I need this, this and this and he's saying no you can't do that or no I won't do that.",
+  "metadata": {
+    "video_id": "1dpRaxOTfZs",
+    "sentence_id": "1dpRaxOTfZs_14",
+    "video_name": "1dpRaxOTfZs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.543826+00:00Z"
+  }
+}

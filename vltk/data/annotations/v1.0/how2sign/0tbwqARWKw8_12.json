@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0tbwqARWKw8_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0tbwqARWKw8-4-rgb_front.mp4",
+  "duration_sec": 118.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.58,
+      "end": 118.1,
+      "label": "On this particular vehicle, the scissors jack is made to fit into a notch in the front and it's just behind the wheel right there and you'll find a large metal seam that runs down and that seam will run vertical and it places right in that notch there and you're just going to crank it upward in position and it will fit into that notch to raise the vehicle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "On this particular vehicle, the scissors jack is made to fit into a notch in the front and it's just behind the wheel right there and you'll find a large metal seam that runs down and that seam will run vertical and it places right in that notch there and you're just going to crank it upward in position and it will fit into that notch to raise the vehicle.",
+  "metadata": {
+    "video_id": "0tbwqARWKw8",
+    "sentence_id": "0tbwqARWKw8_12",
+    "video_name": "0tbwqARWKw8-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.117103+00:00Z"
+  }
+}

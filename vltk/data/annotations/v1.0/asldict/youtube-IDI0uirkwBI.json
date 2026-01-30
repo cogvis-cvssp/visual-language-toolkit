@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-IDI0uirkwBI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IDI0uirkwBI.mp4",
+  "glosses": [
+    "swipe card"
+  ],
+  "metadata": {
+    "word": "swipe card",
+    "entry_word": "swipe card",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/IDI0uirkwBI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/swipe-card"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.114962+00:00Z"
+  }
+}

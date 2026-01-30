@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DOUfX5-ExYc_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DOUfX5-ExYc-3-rgb_front.mp4",
+  "duration_sec": 28.28,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.62,
+      "end": 28.28,
+      "label": "Many people can only take their hips off the floor, just a little bit, because they feel the pressure inside their shoulders and arms.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Many people can only take their hips off the floor, just a little bit, because they feel the pressure inside their shoulders and arms.",
+  "metadata": {
+    "video_id": "DOUfX5-ExYc",
+    "sentence_id": "DOUfX5-ExYc_2",
+    "video_name": "DOUfX5-ExYc-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.726089+00:00Z"
+  }
+}

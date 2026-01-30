@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "tsdvideo-1215",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1215.mp4",
+  "glosses": [
+    "clustering"
+  ],
+  "metadata": {
+    "word": "clustering",
+    "entry_word": "cluster",
+    "entry_source": "Texas Math Sign Language",
+    "video_link": "https://media.signbsl.com/videos/asl/tsdvideo/mp4/1215.mp4",
+    "word_page_link": "https://www.signasl.org/sign/clustering"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.754531+00:00Z"
+  }
+}

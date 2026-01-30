@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-9KqRMBAAsA_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-9KqRMBAAsA-3-rgb_front.mp4",
+  "duration_sec": 73.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.79,
+      "end": 73.58,
+      "label": "Notice that one pole on the extension cord is larger than the other so it will only go in one way.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Notice that one pole on the extension cord is larger than the other so it will only go in one way.",
+  "metadata": {
+    "video_id": "-9KqRMBAAsA",
+    "sentence_id": "-9KqRMBAAsA_8",
+    "video_name": "-9KqRMBAAsA-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.159270+00:00Z"
+  }
+}

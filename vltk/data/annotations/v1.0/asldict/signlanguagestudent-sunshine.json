@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-sunshine",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sunshine.mp4",
+  "glosses": [
+    "sunshine"
+  ],
+  "metadata": {
+    "word": "sunshine",
+    "entry_word": "sunshine",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/sunshine.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sunshine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.984507+00:00Z"
+  }
+}

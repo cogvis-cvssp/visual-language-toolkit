@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392645459.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392645459.sd.mp4?s=67c51ae88e2674b3f411bb7ba843ef01c07f5692&profile_id=164",
+  "glosses": [
+    "alarm clock"
+  ],
+  "metadata": {
+    "word": "alarm clock",
+    "entry_word": "Alarm Clock",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392645459.sd.mp4?s=67c51ae88e2674b3f411bb7ba843ef01c07f5692&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/alarm-clock"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.526177+00:00Z"
+  }
+}

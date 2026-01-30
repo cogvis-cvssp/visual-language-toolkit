@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lGAo2cAKx1U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lGAo2cAKx1U.mp4",
+  "glosses": [
+    "sorbet"
+  ],
+  "metadata": {
+    "word": "sorbet",
+    "entry_word": "sherbert",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lGAo2cAKx1U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sorbet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.229127+00:00Z"
+  }
+}

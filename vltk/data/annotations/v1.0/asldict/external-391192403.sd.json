@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391192403.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391192403.sd.mp4?s=86662b4e225350bdea1a2f7152ed7c81f452fbc6&profile_id=164",
+  "glosses": [
+    "quicky"
+  ],
+  "metadata": {
+    "word": "quicky",
+    "entry_word": "Band Aid",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391192403.sd.mp4?s=86662b4e225350bdea1a2f7152ed7c81f452fbc6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/quicky"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.302873+00:00Z"
+  }
+}

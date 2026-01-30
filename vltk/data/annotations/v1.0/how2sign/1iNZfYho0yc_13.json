@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1iNZfYho0yc_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1iNZfYho0yc-11-rgb_front.mp4",
+  "duration_sec": 119.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 111.21,
+      "end": 119.66,
+      "label": "We get twelve and now subtract the number you started with which was nine and you'll see that you'll get a three.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We get twelve and now subtract the number you started with which was nine and you'll see that you'll get a three.",
+  "metadata": {
+    "video_id": "1iNZfYho0yc",
+    "sentence_id": "1iNZfYho0yc_13",
+    "video_name": "1iNZfYho0yc-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.692294+00:00Z"
+  }
+}

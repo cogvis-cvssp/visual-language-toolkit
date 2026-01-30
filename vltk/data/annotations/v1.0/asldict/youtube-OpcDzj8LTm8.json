@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OpcDzj8LTm8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OpcDzj8LTm8.mp4",
+  "glosses": [
+    "day to day normalregular"
+  ],
+  "metadata": {
+    "word": "day to day normalregular",
+    "entry_word": "day to day-normal,regular",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OpcDzj8LTm8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/day-to-day-normalregular"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.941011+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391215449.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391215449.sd.mp4?s=4dee1f80f5e1ddf4971b0aad9151e667431b58fd&profile_id=164",
+  "glosses": [
+    "bright"
+  ],
+  "metadata": {
+    "word": "bright",
+    "entry_word": "Bright",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391215449.sd.mp4?s=4dee1f80f5e1ddf4971b0aad9151e667431b58fd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/bright"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.565712+00:00Z"
+  }
+}

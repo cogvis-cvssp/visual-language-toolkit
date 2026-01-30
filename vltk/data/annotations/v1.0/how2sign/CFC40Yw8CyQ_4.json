@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CFC40Yw8CyQ_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CFC40Yw8CyQ-8-rgb_front.mp4",
+  "duration_sec": 53.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.25,
+      "end": 53.95,
+      "label": "And those of us that go to competitions and take our dogs to compete various places have all trained our dogs to stay inside an indoor enclosure like this.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And those of us that go to competitions and take our dogs to compete various places have all trained our dogs to stay inside an indoor enclosure like this.",
+  "metadata": {
+    "video_id": "CFC40Yw8CyQ",
+    "sentence_id": "CFC40Yw8CyQ_4",
+    "video_name": "CFC40Yw8CyQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.442998+00:00Z"
+  }
+}

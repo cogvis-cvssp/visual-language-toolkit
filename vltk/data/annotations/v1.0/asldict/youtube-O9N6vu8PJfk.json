@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-O9N6vu8PJfk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/O9N6vu8PJfk.mp4",
+  "glosses": [
+    "unburden"
+  ],
+  "metadata": {
+    "word": "unburden",
+    "entry_word": "unburden",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/O9N6vu8PJfk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unburden"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.228793+00:00Z"
+  }
+}

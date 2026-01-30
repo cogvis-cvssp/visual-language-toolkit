@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DOc7dEiPdQo_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DOc7dEiPdQo-8-rgb_front.mp4",
+  "duration_sec": 80.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.41,
+      "end": 80.37,
+      "label": "You can look at this chain ring and there are data bases on the web that show different variations of chain rings, but you can determine the manufacturer of this bike, just based on this chain ring.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can look at this chain ring and there are data bases on the web that show different variations of chain rings, but you can determine the manufacturer of this bike, just based on this chain ring.",
+  "metadata": {
+    "video_id": "DOc7dEiPdQo",
+    "sentence_id": "DOc7dEiPdQo_12",
+    "video_name": "DOc7dEiPdQo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.728650+00:00Z"
+  }
+}

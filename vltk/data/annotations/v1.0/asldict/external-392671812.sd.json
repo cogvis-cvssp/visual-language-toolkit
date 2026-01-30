@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392671812.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392671812.sd.mp4?s=161eb3ea5923df6aba6706a02dd8bbc45b8e1a4b&profile_id=164",
+  "glosses": [
+    "dog show"
+  ],
+  "metadata": {
+    "word": "dog show",
+    "entry_word": "Dog Show",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392671812.sd.mp4?s=161eb3ea5923df6aba6706a02dd8bbc45b8e1a4b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/dog-show"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.681383+00:00Z"
+  }
+}

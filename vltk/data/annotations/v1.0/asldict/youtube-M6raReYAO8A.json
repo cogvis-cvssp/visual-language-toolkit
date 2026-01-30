@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-M6raReYAO8A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/M6raReYAO8A.mp4",
+  "glosses": [
+    "grin like a cheshire cat"
+  ],
+  "metadata": {
+    "word": "grin like a cheshire cat",
+    "entry_word": "grin like a cheshire cat",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/M6raReYAO8A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/grin-like-a-cheshire-cat"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.473799+00:00Z"
+  }
+}

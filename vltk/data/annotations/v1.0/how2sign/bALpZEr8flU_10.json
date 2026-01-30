@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bALpZEr8flU_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bALpZEr8flU-8-rgb_front.mp4",
+  "duration_sec": 59.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.18,
+      "end": 59.11,
+      "label": "I didn't want to pull the weak hair that's already been you know hurt and damaged from all the stuff she did.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I didn't want to pull the weak hair that's already been you know hurt and damaged from all the stuff she did.",
+  "metadata": {
+    "video_id": "bALpZEr8flU",
+    "sentence_id": "bALpZEr8flU_10",
+    "video_name": "bALpZEr8flU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.668084+00:00Z"
+  }
+}

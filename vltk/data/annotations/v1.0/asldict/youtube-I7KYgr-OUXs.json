@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-I7KYgr-OUXs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/I7KYgr-OUXs.mp4",
+  "glosses": [
+    "five days ago"
+  ],
+  "metadata": {
+    "word": "five days ago",
+    "entry_word": "five days ago",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/I7KYgr-OUXs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/five-days-ago"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.178305+00:00Z"
+  }
+}

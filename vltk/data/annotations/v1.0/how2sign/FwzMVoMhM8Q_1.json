@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FwzMVoMhM8Q_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FwzMVoMhM8Q-8-rgb_front.mp4",
+  "duration_sec": 17.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.16,
+      "end": 17.14,
+      "label": "And Ashley actually has very good hair and the reason I chose her is we can all of the techniques on Ashley.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And Ashley actually has very good hair and the reason I chose her is we can all of the techniques on Ashley.",
+  "metadata": {
+    "video_id": "FwzMVoMhM8Q",
+    "sentence_id": "FwzMVoMhM8Q_1",
+    "video_name": "FwzMVoMhM8Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.326208+00:00Z"
+  }
+}

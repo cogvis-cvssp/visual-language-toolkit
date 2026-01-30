@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DGYl4msYVM_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DGYl4msYVM-5-rgb_front.mp4",
+  "duration_sec": 96.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 82.22,
+      "end": 96.78,
+      "label": "Now, you're going to want your body to be well beyond the 180 position before you even get the tail on the ground, and this is going to help you get all the way around.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, you're going to want your body to be well beyond the 180 position before you even get the tail on the ground, and this is going to help you get all the way around.",
+  "metadata": {
+    "video_id": "1DGYl4msYVM",
+    "sentence_id": "1DGYl4msYVM_8",
+    "video_name": "1DGYl4msYVM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.729446+00:00Z"
+  }
+}

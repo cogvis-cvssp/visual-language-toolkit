@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ids-2013-11-2305-hope-look-forward-1500k-ase",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2013-11-2305-hope-look-forward-1500k-ase.mp4",
+  "glosses": [
+    "Hope Look forward"
+  ],
+  "metadata": {
+    "word": "Hope Look forward",
+    "entry_word": "Hope, Look forward",
+    "entry_source": "Latter Day Saints",
+    "video_link": "https://media.signbsl.com/videos/asl/ids/mp4/2013-11-2305-hope-look-forward-1500k-ase.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hope-look-forward"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.209324+00:00Z"
+  }
+}

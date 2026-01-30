@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "unoclimb-upOoEue49LE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/upOoEue49LE.mp4",
+  "glosses": [
+    "standing to sue"
+  ],
+  "metadata": {
+    "word": "standing to sue",
+    "entry_word": "Standing to Sue",
+    "entry_source": "Project CLIMB (Legal signs)",
+    "video_link": "https://media.signbsl.com/videos/asl/unoclimb/mp4/upOoEue49LE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/standing-to-sue"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.531244+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-uV-Z15NYFmc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/uV-Z15NYFmc.mp4",
+  "glosses": [
+    "unaligned"
+  ],
+  "metadata": {
+    "word": "unaligned",
+    "entry_word": "unaligned",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/uV-Z15NYFmc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unaligned"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.195008+00:00Z"
+  }
+}

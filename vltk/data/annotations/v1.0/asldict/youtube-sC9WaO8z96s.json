@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sC9WaO8z96s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sC9WaO8z96s.mp4",
+  "glosses": [
+    "appeal"
+  ],
+  "metadata": {
+    "word": "appeal",
+    "entry_word": "appeal",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sC9WaO8z96s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/appeal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.936960+00:00Z"
+  }
+}

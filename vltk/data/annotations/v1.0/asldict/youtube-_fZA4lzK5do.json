@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_fZA4lzK5do",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_fZA4lzK5do.mp4",
+  "glosses": [
+    "procaine hydrochloride"
+  ],
+  "metadata": {
+    "word": "procaine hydrochloride",
+    "entry_word": "novocaine",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_fZA4lzK5do.mp4",
+    "word_page_link": "https://www.signasl.org/sign/procaine-hydrochloride"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.970221+00:00Z"
+  }
+}

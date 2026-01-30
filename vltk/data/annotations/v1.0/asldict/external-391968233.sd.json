@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391968233.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391968233.sd.mp4?s=f9a510672a8531a646f6678390fa9ac1729d46d4&profile_id=164",
+  "glosses": [
+    "die"
+  ],
+  "metadata": {
+    "word": "die",
+    "entry_word": "dice",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391968233.sd.mp4?s=f9a510672a8531a646f6678390fa9ac1729d46d4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/die"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.358219+00:00Z"
+  }
+}

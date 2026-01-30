@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fNgnONv_3I_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fNgnONv_3I-5-rgb_front.mp4",
+  "duration_sec": 20.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.7,
+      "end": 20.18,
+      "label": "It might not look as straight as this snake bunker, but trust me, there's always a low crawling area for you sneaky, crawly types.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It might not look as straight as this snake bunker, but trust me, there's always a low crawling area for you sneaky, crawly types.",
+  "metadata": {
+    "video_id": "-fNgnONv_3I",
+    "sentence_id": "-fNgnONv_3I_3",
+    "video_name": "-fNgnONv_3I-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.442421+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f6LINKBu7io_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f6LINKBu7io-8-rgb_front.mp4",
+  "duration_sec": 83.79,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.01,
+      "end": 83.79,
+      "label": "So, you can make it from either one, it depends on what your pocket book is like.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, you can make it from either one, it depends on what your pocket book is like.",
+  "metadata": {
+    "video_id": "f6LINKBu7io",
+    "sentence_id": "f6LINKBu7io_17",
+    "video_name": "f6LINKBu7io-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.550938+00:00Z"
+  }
+}

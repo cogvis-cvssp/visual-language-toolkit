@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DG-NczwMCoM_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DG-NczwMCoM-5-rgb_front.mp4",
+  "duration_sec": 14.77,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.43,
+      "end": 14.77,
+      "label": "I'm going to show you how to slice your chicken for the chicken enchiladas.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm going to show you how to slice your chicken for the chicken enchiladas.",
+  "metadata": {
+    "video_id": "DG-NczwMCoM",
+    "sentence_id": "DG-NczwMCoM_2",
+    "video_name": "DG-NczwMCoM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.707338+00:00Z"
+  }
+}

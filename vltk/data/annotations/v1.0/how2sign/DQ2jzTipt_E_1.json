@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DQ2jzTipt_E_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DQ2jzTipt_E-5-rgb_front.mp4",
+  "duration_sec": 17.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.06,
+      "end": 17.03,
+      "label": "Dribbling a soccer ball is one of the most important things in play soccer, because if you can't control and dribble the ball, it'll make it very hard to play the game.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Dribbling a soccer ball is one of the most important things in play soccer, because if you can't control and dribble the ball, it'll make it very hard to play the game.",
+  "metadata": {
+    "video_id": "DQ2jzTipt_E",
+    "sentence_id": "DQ2jzTipt_E_1",
+    "video_name": "DQ2jzTipt_E-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.740472+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-gA60Hb7wUNY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/gA60Hb7wUNY.mp4",
+  "glosses": [
+    "moribund"
+  ],
+  "metadata": {
+    "word": "moribund",
+    "entry_word": "moribund",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/gA60Hb7wUNY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/moribund"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.740133+00:00Z"
+  }
+}

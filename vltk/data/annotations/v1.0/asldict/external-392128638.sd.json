@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392128638.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392128638.sd.mp4?s=c45bf5f442bd0c110d5a9bd7c82b9beeeed6439b&profile_id=164",
+  "glosses": [
+    "wince"
+  ],
+  "metadata": {
+    "word": "wince",
+    "entry_word": "Flinch",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392128638.sd.mp4?s=c45bf5f442bd0c110d5a9bd7c82b9beeeed6439b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wince"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.169465+00:00Z"
+  }
+}

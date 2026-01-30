@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fSMk9kNeZJc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fSMk9kNeZJc.mp4",
+  "glosses": [
+    "tidy up"
+  ],
+  "metadata": {
+    "word": "tidy up",
+    "entry_word": "straighten",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fSMk9kNeZJc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tidy-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.594612+00:00Z"
+  }
+}

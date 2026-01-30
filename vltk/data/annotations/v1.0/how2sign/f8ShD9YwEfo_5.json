@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f8ShD9YwEfo_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f8ShD9YwEfo-2-rgb_front.mp4",
+  "duration_sec": 37.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.67,
+      "end": 37.85,
+      "label": "But what it'll do is it'll bring up a window on your computer that brings up the Task Manager.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But what it'll do is it'll bring up a window on your computer that brings up the Task Manager.",
+  "metadata": {
+    "video_id": "f8ShD9YwEfo",
+    "sentence_id": "f8ShD9YwEfo_5",
+    "video_name": "f8ShD9YwEfo-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.562993+00:00Z"
+  }
+}

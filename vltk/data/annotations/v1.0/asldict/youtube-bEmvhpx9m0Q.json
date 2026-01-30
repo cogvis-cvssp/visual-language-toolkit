@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bEmvhpx9m0Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bEmvhpx9m0Q.mp4",
+  "glosses": [
+    "bullshitter"
+  ],
+  "metadata": {
+    "word": "bullshitter",
+    "entry_word": "bullshitter",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bEmvhpx9m0Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bullshitter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.722042+00:00Z"
+  }
+}

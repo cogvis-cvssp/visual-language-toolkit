@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CnycvXFq8H4_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CnycvXFq8H4-5-rgb_front.mp4",
+  "duration_sec": 68.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.05,
+      "end": 68.46,
+      "label": "Those of you who are more fair are going to want to have higher number sunscreen, so you want to shoot for a 30, 45.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Those of you who are more fair are going to want to have higher number sunscreen, so you want to shoot for a 30, 45.",
+  "metadata": {
+    "video_id": "CnycvXFq8H4",
+    "sentence_id": "CnycvXFq8H4_9",
+    "video_name": "CnycvXFq8H4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.592453+00:00Z"
+  }
+}

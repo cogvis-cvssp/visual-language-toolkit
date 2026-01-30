@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11whCAUxiQc_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11whCAUxiQc-8-rgb_front.mp4",
+  "duration_sec": 98.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 88.76,
+      "end": 98.97,
+      "label": "And I'll probably extend that all the way through the rest of the mural with an idea of trees.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And I'll probably extend that all the way through the rest of the mural with an idea of trees.",
+  "metadata": {
+    "video_id": "11whCAUxiQc",
+    "sentence_id": "11whCAUxiQc_10",
+    "video_name": "11whCAUxiQc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.368235+00:00Z"
+  }
+}

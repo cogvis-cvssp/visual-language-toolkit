@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-Do%20you%20want%20a%20hamburger%20or%20a%20hot%20dog",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Do%20you%20want%20a%20hamburger%20or%20a%20hot%20dog.mp4",
+  "glosses": [
+    "do you want a hamburger or a hot dog"
+  ],
+  "metadata": {
+    "word": "do you want a hamburger or a hot dog",
+    "entry_word": "Do you want a hamburger or a hot dog",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/Do%20you%20want%20a%20hamburger%20or%20a%20hot%20dog.mp4",
+    "word_page_link": "https://www.signasl.org/sign/do-you-want-a-hamburger-or-a-hot-dog"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.801095+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LRpocEokfEQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LRpocEokfEQ.mp4",
+  "glosses": [
+    "wane"
+  ],
+  "metadata": {
+    "word": "wane",
+    "entry_word": "wane",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LRpocEokfEQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wane"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.894803+00:00Z"
+  }
+}

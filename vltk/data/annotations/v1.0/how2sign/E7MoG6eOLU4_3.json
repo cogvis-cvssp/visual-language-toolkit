@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E7MoG6eOLU4_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E7MoG6eOLU4-5-rgb_front.mp4",
+  "duration_sec": 52.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.83,
+      "end": 52.5,
+      "label": "I use the yolk and the white and then I'm going to stick a little flour on it and I'm going to stick it the egg a little bit again just to re-wet it and then I'm going to put some breading on there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I use the yolk and the white and then I'm going to stick a little flour on it and I'm going to stick it the egg a little bit again just to re-wet it and then I'm going to put some breading on there.",
+  "metadata": {
+    "video_id": "E7MoG6eOLU4",
+    "sentence_id": "E7MoG6eOLU4_3",
+    "video_name": "E7MoG6eOLU4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.955875+00:00Z"
+  }
+}

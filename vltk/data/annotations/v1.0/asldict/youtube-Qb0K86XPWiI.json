@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Qb0K86XPWiI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Qb0K86XPWiI.mp4",
+  "glosses": [
+    "washing"
+  ],
+  "metadata": {
+    "word": "washing",
+    "entry_word": "laundry",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Qb0K86XPWiI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/washing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.927733+00:00Z"
+  }
+}

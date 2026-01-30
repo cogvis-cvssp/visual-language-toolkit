@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391392850.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391392850.sd.mp4?s=f67b33027c54bb2f83c7c7fa7d2020dd66387c8c&profile_id=164",
+  "glosses": [
+    "remark"
+  ],
+  "metadata": {
+    "word": "remark",
+    "entry_word": "Comment",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391392850.sd.mp4?s=f67b33027c54bb2f83c7c7fa7d2020dd66387c8c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/remark"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.724102+00:00Z"
+  }
+}

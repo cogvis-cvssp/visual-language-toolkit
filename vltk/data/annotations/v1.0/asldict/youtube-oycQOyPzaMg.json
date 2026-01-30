@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oycQOyPzaMg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oycQOyPzaMg.mp4",
+  "glosses": [
+    "tattoo"
+  ],
+  "metadata": {
+    "word": "tattoo",
+    "entry_word": "tattoo",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oycQOyPzaMg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tattoo"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.280750+00:00Z"
+  }
+}

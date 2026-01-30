@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-fax%20machine",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fax%20machine.mp4",
+  "glosses": [
+    "fax machine"
+  ],
+  "metadata": {
+    "word": "fax machine",
+    "entry_word": "fax machine",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/fax%20machine.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fax-machine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.925639+00:00Z"
+  }
+}

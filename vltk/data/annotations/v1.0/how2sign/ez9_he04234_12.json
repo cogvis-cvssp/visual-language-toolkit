@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ez9_he04234_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ez9_he04234-8-rgb_front.mp4",
+  "duration_sec": 72.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.96,
+      "end": 72.37,
+      "label": "Then from there, like permanent press, short, and pre-wash, I honestly don't use that much.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then from there, like permanent press, short, and pre-wash, I honestly don't use that much.",
+  "metadata": {
+    "video_id": "ez9_he04234",
+    "sentence_id": "ez9_he04234_12",
+    "video_name": "ez9_he04234-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.527855+00:00Z"
+  }
+}

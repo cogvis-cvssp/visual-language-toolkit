@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2LmjgQZmc64_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2LmjgQZmc64-8-rgb_front.mp4",
+  "duration_sec": 66.2,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.05,
+      "end": 66.2,
+      "label": "want to check in and if you're not sure, if you get oil and you've had it for a little bit of time, please smell it first.",
+      "tier": "translation"
+    }
+  ],
+  "text": "want to check in and if you're not sure, if you get oil and you've had it for a little bit of time, please smell it first.",
+  "metadata": {
+    "video_id": "2LmjgQZmc64",
+    "sentence_id": "2LmjgQZmc64_11",
+    "video_name": "2LmjgQZmc64-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.334143+00:00Z"
+  }
+}

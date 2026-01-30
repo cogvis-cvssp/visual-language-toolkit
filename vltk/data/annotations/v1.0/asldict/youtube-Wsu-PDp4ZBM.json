@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Wsu-PDp4ZBM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Wsu-PDp4ZBM.mp4",
+  "glosses": [
+    "hopper"
+  ],
+  "metadata": {
+    "word": "hopper",
+    "entry_word": "grasshopper",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Wsu-PDp4ZBM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/hopper"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.209982+00:00Z"
+  }
+}

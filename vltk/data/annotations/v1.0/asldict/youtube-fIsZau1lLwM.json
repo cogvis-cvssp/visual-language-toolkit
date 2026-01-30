@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fIsZau1lLwM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fIsZau1lLwM.mp4",
+  "glosses": [
+    "add in"
+  ],
+  "metadata": {
+    "word": "add in",
+    "entry_word": "add in",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fIsZau1lLwM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/add-in"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.294858+00:00Z"
+  }
+}

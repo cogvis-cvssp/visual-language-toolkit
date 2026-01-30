@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392142560.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392142560.sd.mp4?s=0e74fa1c030d7cbc3e8b4943d8a4b3f51f11ceb9&profile_id=164",
+  "glosses": [
+    "grammatical gender"
+  ],
+  "metadata": {
+    "word": "grammatical gender",
+    "entry_word": "Gender",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392142560.sd.mp4?s=0e74fa1c030d7cbc3e8b4943d8a4b3f51f11ceb9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/grammatical-gender"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.335825+00:00Z"
+  }
+}

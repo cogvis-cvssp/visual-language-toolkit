@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sq_WJH8Guds",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sq_WJH8Guds.mp4",
+  "glosses": [
+    "sucker"
+  ],
+  "metadata": {
+    "word": "sucker",
+    "entry_word": "chump",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sq_WJH8Guds.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sucker"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.937347+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "16AA5BXiVGo_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/16AA5BXiVGo-8-rgb_front.mp4",
+  "duration_sec": 45.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.59,
+      "end": 45.67,
+      "label": "Which is an iron heavy base also you'll find it in a red transfer the earlier the iron stone base is heavier base to it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Which is an iron heavy base also you'll find it in a red transfer the earlier the iron stone base is heavier base to it.",
+  "metadata": {
+    "video_id": "16AA5BXiVGo",
+    "sentence_id": "16AA5BXiVGo_3",
+    "video_name": "16AA5BXiVGo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.529923+00:00Z"
+  }
+}

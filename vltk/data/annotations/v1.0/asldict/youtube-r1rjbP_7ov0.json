@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-r1rjbP_7ov0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/r1rjbP_7ov0.mp4",
+  "glosses": [
+    "constitutionalism"
+  ],
+  "metadata": {
+    "word": "constitutionalism",
+    "entry_word": "constitutionalism",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/r1rjbP_7ov0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/constitutionalism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.175476+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-CmdMw3PKV8_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-CmdMw3PKV8-8-rgb_front.mp4",
+  "duration_sec": 38.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.4,
+      "end": 38.24,
+      "label": "Now, one type of vintage shoe that I absolutely love and a lot of vintage know hower's out there know they're really fun.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, one type of vintage shoe that I absolutely love and a lot of vintage know hower's out there know they're really fun.",
+  "metadata": {
+    "video_id": "-CmdMw3PKV8",
+    "sentence_id": "-CmdMw3PKV8_5",
+    "video_name": "-CmdMw3PKV8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.254871+00:00Z"
+  }
+}

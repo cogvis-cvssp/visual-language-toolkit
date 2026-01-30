@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-K2kWKX-UDGM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/K2kWKX-UDGM.mp4",
+  "glosses": [
+    "gunshot"
+  ],
+  "metadata": {
+    "word": "gunshot",
+    "entry_word": "gunshot",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/K2kWKX-UDGM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/gunshot"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.576096+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ca54J6D5hkA_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ca54J6D5hkA-5-rgb_front.mp4",
+  "duration_sec": 101.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 86.46,
+      "end": 101.32,
+      "label": "We've also made the axle integrated into the crank arm itself, makes for a much stronger, much larger axle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We've also made the axle integrated into the crank arm itself, makes for a much stronger, much larger axle.",
+  "metadata": {
+    "video_id": "ca54J6D5hkA",
+    "sentence_id": "ca54J6D5hkA_9",
+    "video_name": "ca54J6D5hkA-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.063572+00:00Z"
+  }
+}

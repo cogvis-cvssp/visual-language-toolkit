@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-oDvfaA4YdoI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/oDvfaA4YdoI.mp4",
+  "glosses": [
+    "watt"
+  ],
+  "metadata": {
+    "word": "watt",
+    "entry_word": "watt",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/oDvfaA4YdoI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/watt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.960844+00:00Z"
+  }
+}

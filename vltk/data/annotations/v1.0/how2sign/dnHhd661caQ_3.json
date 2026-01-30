@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dnHhd661caQ_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dnHhd661caQ-8-rgb_front.mp4",
+  "duration_sec": 28.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.56,
+      "end": 28.67,
+      "label": "So, you're going to take both of these, we're going to have our lighter paint color and we're going to lightly dip these in here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, you're going to take both of these, we're going to have our lighter paint color and we're going to lightly dip these in here.",
+  "metadata": {
+    "video_id": "dnHhd661caQ",
+    "sentence_id": "dnHhd661caQ_3",
+    "video_name": "dnHhd661caQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.286066+00:00Z"
+  }
+}

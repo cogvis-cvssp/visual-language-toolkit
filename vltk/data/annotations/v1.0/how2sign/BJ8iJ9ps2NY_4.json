@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BJ8iJ9ps2NY_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BJ8iJ9ps2NY-8-rgb_front.mp4",
+  "duration_sec": 62.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.53,
+      "end": 62.3,
+      "label": "A lot of times youâll meet people who say they sell real estate and theyâre Real Estate Agents, but they may not be a Realtor, Iâm a Realtor and I belong to a Real Estate Association, and by being a Realtor I have to pay quite a bit of money every year to belong to that association, but I get all the tools and the resources that I need to market your home properly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A lot of times youâll meet people who say they sell real estate and theyâre Real Estate Agents, but they may not be a Realtor, Iâm a Realtor and I belong to a Real Estate Association, and by being a Realtor I have to pay quite a bit of money every year to belong to that association, but I get all the tools and the resources that I need to market your home properly.",
+  "metadata": {
+    "video_id": "BJ8iJ9ps2NY",
+    "sentence_id": "BJ8iJ9ps2NY_4",
+    "video_name": "BJ8iJ9ps2NY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.235293+00:00Z"
+  }
+}

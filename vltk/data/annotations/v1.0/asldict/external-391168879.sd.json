@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391168879.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391168879.sd.mp4?s=7a0796a3223e24c1aebde8d2e64d3cf33e702f07&profile_id=164",
+  "glosses": [
+    "reason"
+  ],
+  "metadata": {
+    "word": "reason",
+    "entry_word": "argue",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391168879.sd.mp4?s=7a0796a3223e24c1aebde8d2e64d3cf33e702f07&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/reason"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.485010+00:00Z"
+  }
+}

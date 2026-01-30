@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bypEEFgkWyw_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bypEEFgkWyw-8-rgb_front.mp4",
+  "duration_sec": 19.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.52,
+      "end": 19.61,
+      "label": "But it's probably more important to talk about why homework was invented.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But it's probably more important to talk about why homework was invented.",
+  "metadata": {
+    "video_id": "bypEEFgkWyw",
+    "sentence_id": "bypEEFgkWyw_5",
+    "video_name": "bypEEFgkWyw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.918198+00:00Z"
+  }
+}

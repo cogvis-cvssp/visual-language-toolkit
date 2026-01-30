@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11YofC1i8zc_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11YofC1i8zc-8-rgb_front.mp4",
+  "duration_sec": 46.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.91,
+      "end": 46.43,
+      "label": "It does not even look good.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It does not even look good.",
+  "metadata": {
+    "video_id": "11YofC1i8zc",
+    "sentence_id": "11YofC1i8zc_7",
+    "video_name": "11YofC1i8zc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.344841+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1UAQ4pUqRwo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1UAQ4pUqRwo-3-rgb_front.mp4",
+  "duration_sec": 7.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.41,
+      "end": 7.83,
+      "label": "There's three ways you can be involved or not involved in the Union.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's three ways you can be involved or not involved in the Union.",
+  "metadata": {
+    "video_id": "1UAQ4pUqRwo",
+    "sentence_id": "1UAQ4pUqRwo_1",
+    "video_name": "1UAQ4pUqRwo-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.175282+00:00Z"
+  }
+}

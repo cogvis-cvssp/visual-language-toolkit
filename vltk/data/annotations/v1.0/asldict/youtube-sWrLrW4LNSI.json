@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sWrLrW4LNSI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sWrLrW4LNSI.mp4",
+  "glosses": [
+    "boil to the surface"
+  ],
+  "metadata": {
+    "word": "boil to the surface",
+    "entry_word": "boil to the surface",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sWrLrW4LNSI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/boil-to-the-surface"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.284223+00:00Z"
+  }
+}

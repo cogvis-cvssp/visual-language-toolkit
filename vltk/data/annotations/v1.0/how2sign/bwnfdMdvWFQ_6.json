@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bwnfdMdvWFQ_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bwnfdMdvWFQ-4-rgb_front.mp4",
+  "duration_sec": 62.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.4,
+      "end": 62.94,
+      "label": "With dehydrated skin you want to definitely do proper home care treatments, your masks on a bi-weekly basis, you want to break down your papayas to break down those dead skin cells because you don't want to get that surface build up but at the same time with dehydrated skin moisturizing is the most important step for them as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "With dehydrated skin you want to definitely do proper home care treatments, your masks on a bi-weekly basis, you want to break down your papayas to break down those dead skin cells because you don't want to get that surface build up but at the same time with dehydrated skin moisturizing is the most important step for them as well.",
+  "metadata": {
+    "video_id": "bwnfdMdvWFQ",
+    "sentence_id": "bwnfdMdvWFQ_6",
+    "video_name": "bwnfdMdvWFQ-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.896952+00:00Z"
+  }
+}

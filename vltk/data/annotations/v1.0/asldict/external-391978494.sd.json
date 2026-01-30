@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391978494.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391978494.sd.mp4?s=df5cc17d695978acb7c9b4651df5cf09fc93596f&profile_id=164",
+  "glosses": [
+    "disclaim"
+  ],
+  "metadata": {
+    "word": "disclaim",
+    "entry_word": "Disclaim",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391978494.sd.mp4?s=df5cc17d695978acb7c9b4651df5cf09fc93596f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/disclaim"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.478218+00:00Z"
+  }
+}

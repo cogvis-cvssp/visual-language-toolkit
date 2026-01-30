@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-before%20(in%20the%20past)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/before%20(in%20the%20past).mp4",
+  "glosses": [
+    "earlier"
+  ],
+  "metadata": {
+    "word": "earlier",
+    "entry_word": "before",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/before%20(in%20the%20past).mp4",
+    "word_page_link": "https://www.signasl.org/sign/earlier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.048060+00:00Z"
+  }
+}

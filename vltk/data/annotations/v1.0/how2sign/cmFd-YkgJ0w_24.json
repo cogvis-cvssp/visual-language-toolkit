@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cmFd-YkgJ0w_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cmFd-YkgJ0w-9-rgb_front.mp4",
+  "duration_sec": 142.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 137.15,
+      "end": 142.43,
+      "label": "Russel here is going to show how to pull it off without using the loop.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Russel here is going to show how to pull it off without using the loop.",
+  "metadata": {
+    "video_id": "cmFd-YkgJ0w",
+    "sentence_id": "cmFd-YkgJ0w_24",
+    "video_name": "cmFd-YkgJ0w-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.112712+00:00Z"
+  }
+}

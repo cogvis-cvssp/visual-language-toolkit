@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11pWSXWId2A_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11pWSXWId2A-8-rgb_front.mp4",
+  "duration_sec": 41.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.24,
+      "end": 41.87,
+      "label": "Communicating with your second basemen, on who's covering.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Communicating with your second basemen, on who's covering.",
+  "metadata": {
+    "video_id": "11pWSXWId2A",
+    "sentence_id": "11pWSXWId2A_7",
+    "video_name": "11pWSXWId2A-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.367024+00:00Z"
+  }
+}

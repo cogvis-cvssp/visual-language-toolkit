@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D_w6T4nO-KA_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D_w6T4nO-KA-8-rgb_front.mp4",
+  "duration_sec": 108.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 104.27,
+      "end": 108.87,
+      "label": "Same thing, you grab it by the tip, you hold it to your side, you just let it out just like you would a frisbee and when you get your arm executed fully out you just want to sort of snap it out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Same thing, you grab it by the tip, you hold it to your side, you just let it out just like you would a frisbee and when you get your arm executed fully out you just want to sort of snap it out.",
+  "metadata": {
+    "video_id": "D_w6T4nO-KA",
+    "sentence_id": "D_w6T4nO-KA_16",
+    "video_name": "D_w6T4nO-KA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.811411+00:00Z"
+  }
+}

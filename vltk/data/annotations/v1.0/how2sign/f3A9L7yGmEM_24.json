@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f3A9L7yGmEM_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f3A9L7yGmEM-3-rgb_front.mp4",
+  "duration_sec": 113.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 111.25,
+      "end": 113.23,
+      "label": "You have to think the ball around the course.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You have to think the ball around the course.",
+  "metadata": {
+    "video_id": "f3A9L7yGmEM",
+    "sentence_id": "f3A9L7yGmEM_24",
+    "video_name": "f3A9L7yGmEM-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.543522+00:00Z"
+  }
+}

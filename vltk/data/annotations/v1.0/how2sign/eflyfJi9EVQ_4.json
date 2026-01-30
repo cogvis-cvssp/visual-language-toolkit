@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eflyfJi9EVQ_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eflyfJi9EVQ-8-rgb_front.mp4",
+  "duration_sec": 46.77,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.15,
+      "end": 46.77,
+      "label": "If your getting the same sit you like the fabric you can reuse the fabric but please destroy the hardness straps, try to destroy the sit as best as possible and we also ask that you get a sharpie and mark the sit in crash do not use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If your getting the same sit you like the fabric you can reuse the fabric but please destroy the hardness straps, try to destroy the sit as best as possible and we also ask that you get a sharpie and mark the sit in crash do not use.",
+  "metadata": {
+    "video_id": "eflyfJi9EVQ",
+    "sentence_id": "eflyfJi9EVQ_4",
+    "video_name": "eflyfJi9EVQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.496485+00:00Z"
+  }
+}

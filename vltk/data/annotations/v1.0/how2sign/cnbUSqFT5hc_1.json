@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cnbUSqFT5hc_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cnbUSqFT5hc-5-rgb_front.mp4",
+  "duration_sec": 19.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.51,
+      "end": 19.3,
+      "label": "And today, we're making a campfire in my backyard in the snow, in the winter months which is something we actually love to do, be able to spend as much time as we can outdoors.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And today, we're making a campfire in my backyard in the snow, in the winter months which is something we actually love to do, be able to spend as much time as we can outdoors.",
+  "metadata": {
+    "video_id": "cnbUSqFT5hc",
+    "sentence_id": "cnbUSqFT5hc_1",
+    "video_name": "cnbUSqFT5hc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.117201+00:00Z"
+  }
+}

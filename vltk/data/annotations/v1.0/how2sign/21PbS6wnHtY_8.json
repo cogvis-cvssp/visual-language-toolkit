@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "21PbS6wnHtY_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/21PbS6wnHtY-5-rgb_front.mp4",
+  "duration_sec": 62.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 53.37,
+      "end": 62.34,
+      "label": "So turn it to the wrong side and just fold up the fabric just a little.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So turn it to the wrong side and just fold up the fabric just a little.",
+  "metadata": {
+    "video_id": "21PbS6wnHtY",
+    "sentence_id": "21PbS6wnHtY_8",
+    "video_name": "21PbS6wnHtY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.178381+00:00Z"
+  }
+}

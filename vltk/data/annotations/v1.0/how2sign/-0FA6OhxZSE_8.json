@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0FA6OhxZSE_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0FA6OhxZSE-5-rgb_front.mp4",
+  "duration_sec": 88.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 78.05,
+      "end": 88.69,
+      "label": "I'm just trying to get certain areas and show the white on the top of the red.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm just trying to get certain areas and show the white on the top of the red.",
+  "metadata": {
+    "video_id": "-0FA6OhxZSE",
+    "sentence_id": "-0FA6OhxZSE_8",
+    "video_name": "-0FA6OhxZSE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.032966+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BdWaaSDDu6Q_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BdWaaSDDu6Q-8-rgb_front.mp4",
+  "duration_sec": 64.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.83,
+      "end": 64.44,
+      "label": "Now the tools that we have, probably 30 or 40 years ago, if you've got some that are that old, and it's not hard to have, because if you've kept a lathe for a number of years, you usually had a set of tools, it came with carbon steel.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now the tools that we have, probably 30 or 40 years ago, if you've got some that are that old, and it's not hard to have, because if you've kept a lathe for a number of years, you usually had a set of tools, it came with carbon steel.",
+  "metadata": {
+    "video_id": "BdWaaSDDu6Q",
+    "sentence_id": "BdWaaSDDu6Q_8",
+    "video_name": "BdWaaSDDu6Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.329234+00:00Z"
+  }
+}

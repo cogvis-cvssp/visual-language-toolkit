@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dIhOvhzskUg_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dIhOvhzskUg-8-rgb_front.mp4",
+  "duration_sec": 82.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.86,
+      "end": 82.49,
+      "label": "The next nail you have to make sure sometimes people are they use there pencil or some tools that pushes against the nail so it pulls the nail and goes to the left or to the right.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The next nail you have to make sure sometimes people are they use there pencil or some tools that pushes against the nail so it pulls the nail and goes to the left or to the right.",
+  "metadata": {
+    "video_id": "dIhOvhzskUg",
+    "sentence_id": "dIhOvhzskUg_6",
+    "video_name": "dIhOvhzskUg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.198802+00:00Z"
+  }
+}

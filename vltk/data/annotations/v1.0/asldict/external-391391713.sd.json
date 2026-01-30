@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391391713.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391391713.sd.mp4?s=87b5ad346d2092f6cf3aefb6ba59075093787ef7&profile_id=164",
+  "glosses": [
+    "give way"
+  ],
+  "metadata": {
+    "word": "give way",
+    "entry_word": "collapse",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391391713.sd.mp4?s=87b5ad346d2092f6cf3aefb6ba59075093787ef7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/give-way"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.066243+00:00Z"
+  }
+}

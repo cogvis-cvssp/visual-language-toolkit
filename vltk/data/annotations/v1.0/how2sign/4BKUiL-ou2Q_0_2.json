@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4BKUiL-ou2Q_0_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4BKUiL-ou2Q-8-rgb_front.mp4",
+  "duration_sec": 13.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.22,
+      "end": 13.27,
+      "label": "Hi, I'm John Jackson from Remax Suburban in St. Louis, Missouri. I'm going to talk to you a little bit about that and how that process works.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, I'm John Jackson from Remax Suburban in St. Louis, Missouri. I'm going to talk to you a little bit about that and how that process works.",
+  "metadata": {
+    "video_id": "4BKUiL-ou2Q",
+    "sentence_id": "4BKUiL-ou2Q_0_2",
+    "video_name": "4BKUiL-ou2Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.918238+00:00Z"
+  }
+}

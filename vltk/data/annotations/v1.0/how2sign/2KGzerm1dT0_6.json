@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2KGzerm1dT0_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2KGzerm1dT0-5-rgb_front.mp4",
+  "duration_sec": 38.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.1,
+      "end": 38.93,
+      "label": "In order to get rid of algae, there's some simple tips you can do, in cleaning your tank.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In order to get rid of algae, there's some simple tips you can do, in cleaning your tank.",
+  "metadata": {
+    "video_id": "2KGzerm1dT0",
+    "sentence_id": "2KGzerm1dT0_6",
+    "video_name": "2KGzerm1dT0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.322134+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eJIeFdrw4hM_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eJIeFdrw4hM-8-rgb_front.mp4",
+  "duration_sec": 103.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.05,
+      "end": 103.84,
+      "label": "Something else that I have tried, that I've had a lot of success with is when I'm learning students names, if I get their name wrong, I have to take them out for a cup of coffee, and they really like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Something else that I have tried, that I've had a lot of success with is when I'm learning students names, if I get their name wrong, I have to take them out for a cup of coffee, and they really like that.",
+  "metadata": {
+    "video_id": "eJIeFdrw4hM",
+    "sentence_id": "eJIeFdrw4hM_11",
+    "video_name": "eJIeFdrw4hM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.405882+00:00Z"
+  }
+}

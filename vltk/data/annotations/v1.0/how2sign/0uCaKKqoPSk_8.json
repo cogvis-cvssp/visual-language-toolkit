@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0uCaKKqoPSk_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0uCaKKqoPSk-8-rgb_front.mp4",
+  "duration_sec": 62.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.37,
+      "end": 62.97,
+      "label": "Well clay has drainage in the fact that if you put a big raised bed above it the water will just kind of go underneath the clay and leave the bag so your plant is pretty much just going to stay dry because they are up above the clay or if you have sand there is great drainage there so you don't have good soil so if you put a raised bed on top of that sand then you have got great soil with great drainage and everything is going to do really well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Well clay has drainage in the fact that if you put a big raised bed above it the water will just kind of go underneath the clay and leave the bag so your plant is pretty much just going to stay dry because they are up above the clay or if you have sand there is great drainage there so you don't have good soil so if you put a raised bed on top of that sand then you have got great soil with great drainage and everything is going to do really well.",
+  "metadata": {
+    "video_id": "0uCaKKqoPSk",
+    "sentence_id": "0uCaKKqoPSk_8",
+    "video_name": "0uCaKKqoPSk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.136623+00:00Z"
+  }
+}

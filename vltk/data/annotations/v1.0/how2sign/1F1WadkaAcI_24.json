@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1F1WadkaAcI_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1F1WadkaAcI-5-rgb_front.mp4",
+  "duration_sec": 100.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.66,
+      "end": 100.33,
+      "label": "You're supposed to count until twenty, yeah.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You're supposed to count until twenty, yeah.",
+  "metadata": {
+    "video_id": "1F1WadkaAcI",
+    "sentence_id": "1F1WadkaAcI_24",
+    "video_name": "1F1WadkaAcI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.812685+00:00Z"
+  }
+}

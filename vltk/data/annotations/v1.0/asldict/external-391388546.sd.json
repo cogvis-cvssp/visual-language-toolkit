@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391388546.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391388546.sd.mp4?s=855f300973933831736193000ac437dcfef0bd89&profile_id=164",
+  "glosses": [
+    "optical lens"
+  ],
+  "metadata": {
+    "word": "optical lens",
+    "entry_word": "Camera Lens",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391388546.sd.mp4?s=855f300973933831736193000ac437dcfef0bd89&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/optical-lens"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.733903+00:00Z"
+  }
+}

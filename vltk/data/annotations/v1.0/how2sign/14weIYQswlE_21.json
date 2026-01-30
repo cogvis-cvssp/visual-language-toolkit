@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14weIYQswlE_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14weIYQswlE-8-rgb_front.mp4",
+  "duration_sec": 68.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.21,
+      "end": 68.24,
+      "label": "So we have here on eight.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So we have here on eight.",
+  "metadata": {
+    "video_id": "14weIYQswlE",
+    "sentence_id": "14weIYQswlE_21",
+    "video_name": "14weIYQswlE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.485277+00:00Z"
+  }
+}

@@ -22,6 +22,10 @@ export const DEFAULT_API_TIMEOUT = 30000
 // Extended timeout for long-running operations (5 minutes)
 export const EXTENDED_API_TIMEOUT = 300000
 
+// Retry configuration for transient failures
+const MAX_RETRIES = 3
+const RETRY_DELAY = 1000
+
 /**
  * Custom error class for timeout errors
  */
@@ -62,18 +66,32 @@ async function fetchWithTimeout(
 interface FetchAPIOptions extends RequestInit {
   /** Request timeout in milliseconds. Defaults to DEFAULT_API_TIMEOUT (30s) */
   timeout?: number
+  /** Whether to retry on 5xx errors. Defaults to true for GET requests. */
+  retryOn5xx?: boolean
+}
+
+/**
+ * Delay helper for retry logic
+ */
+function delay(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms))
 }
 
 async function fetchAPI<T>(
   endpoint: string,
-  options?: FetchAPIOptions
+  options?: FetchAPIOptions,
+  retryCount: number = 0
 ): Promise<T> {
-  const { timeout = DEFAULT_API_TIMEOUT, ...fetchOptions } = options || {}
+  const { timeout = DEFAULT_API_TIMEOUT, retryOn5xx, ...fetchOptions } = options || {}
   const method = fetchOptions?.method || 'GET'
   const startTime = performance.now()
+  // By default, only retry GET requests (idempotent operations)
+  const shouldRetry = retryOn5xx ?? (method === 'GET')
 
-  // Log the request
-  apiLogger.request(endpoint, method, fetchOptions?.body ? { hasBody: true } : undefined)
+  // Log the request (only on first attempt)
+  if (retryCount === 0) {
+    apiLogger.request(endpoint, method, fetchOptions?.body ? { hasBody: true } : undefined)
+  }
 
   try {
     const response = await fetchWithTimeout(
@@ -89,6 +107,18 @@ async function fetchAPI<T>(
 
     const duration = Math.round(performance.now() - startTime)
 
+    // Retry on 5xx server errors
+    if (response.status >= 500 && shouldRetry && retryCount < MAX_RETRIES) {
+      const retryDelayMs = RETRY_DELAY * (retryCount + 1) // Exponential backoff
+      apiLogger.error(endpoint, new Error(`Server error ${response.status}, retrying in ${retryDelayMs}ms...`), {
+        status: response.status,
+        duration,
+        retryCount: retryCount + 1,
+      })
+      await delay(retryDelayMs)
+      return fetchAPI<T>(endpoint, options, retryCount + 1)
+    }
+
     if (!response.ok) {
       const error = await response.json().catch(() => ({ detail: response.statusText }))
       const errorMessage = error.detail || `API error: ${response.status}`
@@ -97,11 +127,18 @@ async function fetchAPI<T>(
     }
 
     const data = await response.json()
-    apiLogger.response(endpoint, response.status, { duration })
+    apiLogger.response(endpoint, response.status, { duration, ...(retryCount > 0 && { retriesNeeded: retryCount }) })
     return data
   } catch (error) {
     const duration = Math.round(performance.now() - startTime)
     if (error instanceof ApiTimeoutError) {
+      // Retry on timeout for idempotent requests
+      if (shouldRetry && retryCount < MAX_RETRIES) {
+        const retryDelayMs = RETRY_DELAY * (retryCount + 1)
+        apiLogger.error(endpoint, error, { duration, timeout: true, retryCount: retryCount + 1 })
+        await delay(retryDelayMs)
+        return fetchAPI<T>(endpoint, options, retryCount + 1)
+      }
       apiLogger.error(endpoint, error, { duration, timeout: true })
       throw new Error(`Request timed out. The server took too long to respond. Please try again.`)
     }
@@ -1071,4 +1108,298 @@ export async function startFeatureExtraction(
  */
 export async function detectNamingPatterns(path: string): Promise<NamingPatternDetection[]> {
   return fetchAPI(`/features/detect-patterns?path=${encodeURIComponent(path)}`)
+}
+
+// ============================================================================
+// Embedding Visualization API
+// ============================================================================
+
+export interface EmbeddingPoint {
+  sample_id: string
+  x: number
+  y: number
+  z?: number
+  gloss: string | null
+  signer_id: string | null
+  video_path: string | null
+  cluster_id: number
+  label: string
+}
+
+export interface VisualizationResponse {
+  dataset_name: string
+  projection_method: string
+  num_points: number
+  points: EmbeddingPoint[]
+  unique_labels: string[]
+  explained_variance?: number[]
+  statistics: Record<string, unknown>
+}
+
+export interface EmbeddingVisualizationOptions {
+  projectionMethod?: 'pca' | 'tsne' | 'umap'
+  colorBy?: 'gloss' | 'signer' | 'cluster'
+  clusterMethod?: 'none' | 'hdbscan' | 'kmeans'
+  maxSamples?: number
+}
+
+/**
+ * Compute SignRep embeddings for a dataset.
+ * This must be called before getEmbeddingVisualization.
+ */
+export async function computeEmbeddings(
+  datasetName: string,
+  options?: {
+    maxSamples?: number
+    aggregation?: 'mean' | 'max' | 'first' | 'last'
+    forceRecompute?: boolean
+  }
+): Promise<{
+  dataset_name: string
+  num_embeddings: number
+  embedding_dim: number
+  cached: boolean
+  compute_time_sec?: number
+  errors: string[]
+}> {
+  return fetchAPI('/embeddings/compute', {
+    method: 'POST',
+    body: JSON.stringify({
+      dataset_name: datasetName,
+      max_samples: options?.maxSamples ?? 500,
+      aggregation: options?.aggregation ?? 'mean',
+      force_recompute: options?.forceRecompute ?? false,
+    }),
+    timeout: EXTENDED_API_TIMEOUT, // Embedding computation can take a while
+  })
+}
+
+/**
+ * Get embedding visualization data for a dataset.
+ * Projects high-dimensional embeddings to 2D using PCA, t-SNE, or UMAP.
+ * Requires embeddings to be computed first via computeEmbeddings().
+ */
+export async function getEmbeddingVisualization(
+  datasetName: string,
+  options?: EmbeddingVisualizationOptions
+): Promise<VisualizationResponse> {
+  return fetchAPI('/embeddings/visualize', {
+    method: 'POST',
+    body: JSON.stringify({
+      dataset_name: datasetName,
+      projection_method: options?.projectionMethod ?? 'pca',
+      cluster_method: options?.clusterMethod ?? 'none',
+      max_samples: options?.maxSamples ?? 500,
+    }),
+    timeout: EXTENDED_API_TIMEOUT, // Dimensionality reduction can take a while
+  })
+}
+
+/**
+ * Check embedding cache status for a dataset.
+ */
+export async function getEmbeddingStatus(
+  datasetName: string
+): Promise<{
+  dataset_name: string
+  cached: boolean
+  num_embeddings: number
+  embedding_dim: number
+  cached_at: string | null
+  expires_in_sec: number | null
+  signrep_available: boolean
+  signrep_loaded: boolean
+}> {
+  return fetchAPI(`/embeddings/status/${encodeURIComponent(datasetName)}`)
+}
+
+// ============================================================================
+// Video Classification API (for Embedding Workflow)
+// ============================================================================
+
+export interface SampleClassification {
+  sample_id: string
+  classification: 'ready-to-embed' | 'needs-segmentation' | 'needs-features' | 'unannotated'
+  video_path: string | null
+  video_duration_sec: number | null
+  has_video: boolean
+  has_poses: boolean
+  has_segments: boolean
+  has_glosses: boolean
+  num_segments: number
+  reason: string
+}
+
+export interface DatasetClassificationResponse {
+  dataset_name: string
+  total_samples: number
+  ready_count: number
+  needs_segmentation_count: number
+  needs_features_count: number
+  unannotated_count: number
+  samples: SampleClassification[]
+  prerequisites: {
+    has_videos: boolean
+    has_poses: boolean
+    has_annotations: boolean
+  }
+  recommended_action: string
+}
+
+export interface DatasetPrerequisites {
+  dataset_name: string
+  has_videos: boolean
+  has_poses: boolean
+  has_segments: boolean
+  has_embeddings: boolean
+  video_count: number
+  pose_count: number
+  segment_count: number
+  embedding_count: number
+  all_ready: boolean
+  next_step: string
+  next_step_description: string
+}
+
+/**
+ * Classify dataset samples for embedding workflow.
+ * Determines which samples are ready, need segmentation, or need features.
+ */
+export async function classifyDatasetForEmbedding(
+  datasetName: string,
+  maxSamples = 100
+): Promise<DatasetClassificationResponse> {
+  return fetchAPI(`/embeddings/classify?dataset_name=${encodeURIComponent(datasetName)}&max_samples=${maxSamples}`, {
+    method: 'POST',
+  })
+}
+
+/**
+ * Get prerequisite status for embedding visualization.
+ */
+export async function getDatasetPrerequisites(datasetName: string): Promise<DatasetPrerequisites> {
+  return fetchAPI(`/embeddings/prerequisites/${encodeURIComponent(datasetName)}`)
+}
+
+/**
+ * Start an embedding computation job with GPU management.
+ */
+export async function startEmbeddingJob(
+  datasetName: string,
+  options?: {
+    maxSamples?: number
+    aggregation?: 'mean' | 'max' | 'first' | 'last'
+  }
+): Promise<{
+  job_id: string | null
+  status: string
+  message: string
+  cached: boolean
+  num_embeddings: number
+}> {
+  return fetchAPI('/embeddings/compute/job', {
+    method: 'POST',
+    body: JSON.stringify({
+      dataset_name: datasetName,
+      max_samples: options?.maxSamples ?? 500,
+      aggregation: options?.aggregation ?? 'mean',
+    }),
+  })
+}
+
+// ============================================================================
+// GPU & Jobs API
+// ============================================================================
+
+export interface GPUInfo {
+  device_id: number
+  name: string
+  total_memory_mb: number
+  used_memory_mb: number
+  free_memory_mb: number
+  utilization_percent: number
+  temperature_celsius: number | null
+  timestamp: string
+}
+
+export interface JobInfo {
+  job_id: string
+  job_type: 'extraction' | 'embedding' | 'segmentation'
+  status: 'pending' | 'queued' | 'running' | 'cancelling' | 'cancelled' | 'completed' | 'failed'
+  created_at: string
+  started_at: string | null
+  completed_at: string | null
+  progress_percent: number
+  current_step: string
+  total_items: number
+  processed_items: number
+  error: string | null
+  warnings: string[]
+  metadata: Record<string, unknown>
+  result: Record<string, unknown>
+}
+
+export interface SystemStatusResponse {
+  gpu_available: boolean
+  gpus: GPUInfo[]
+  has_active_gpu_job: boolean
+  current_gpu_job_id: string | null
+  current_gpu_job: JobInfo | null
+  total_jobs: number
+  pending_jobs: number
+  running_jobs: number
+}
+
+/**
+ * Get system status including GPU info and active jobs.
+ */
+export async function getSystemStatus(): Promise<SystemStatusResponse> {
+  return fetchAPI('/jobs/status')
+}
+
+/**
+ * Get detailed GPU information.
+ */
+export async function getGPUStatus(): Promise<GPUInfo[]> {
+  return fetchAPI('/jobs/gpu')
+}
+
+/**
+ * List jobs with optional filtering.
+ */
+export async function listJobs(options?: {
+  jobType?: 'extraction' | 'embedding' | 'segmentation'
+  status?: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled'
+  limit?: number
+}): Promise<JobInfo[]> {
+  const params = new URLSearchParams()
+  if (options?.jobType) params.set('job_type', options.jobType)
+  if (options?.status) params.set('status', options.status)
+  if (options?.limit) params.set('limit', options.limit.toString())
+  return fetchAPI(`/jobs/list?${params}`)
+}
+
+/**
+ * Get detailed information about a specific job.
+ */
+export async function getJobInfo(jobId: string): Promise<JobInfo> {
+  return fetchAPI(`/jobs/${jobId}`)
+}
+
+/**
+ * Cancel a running or pending job.
+ */
+export async function cancelJob(jobId: string): Promise<{
+  job_id: string
+  status: string
+  message: string
+}> {
+  return fetchAPI(`/jobs/${jobId}/cancel`, { method: 'POST' })
+}
+
+/**
+ * Force release GPU memory.
+ */
+export async function forceReleaseGPU(): Promise<{ status: string; message: string }> {
+  return fetchAPI('/jobs/gpu/release', { method: 'POST' })
 }

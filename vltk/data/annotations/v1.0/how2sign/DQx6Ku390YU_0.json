@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DQx6Ku390YU_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DQx6Ku390YU-8-rgb_front.mp4",
+  "duration_sec": 8.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.09,
+      "end": 8.18,
+      "label": "Hi my name is Dr. Art Bowler and I am a psychologist in Manhattan New York City where I have my own private practice.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi my name is Dr. Art Bowler and I am a psychologist in Manhattan New York City where I have my own private practice.",
+  "metadata": {
+    "video_id": "DQx6Ku390YU",
+    "sentence_id": "DQx6Ku390YU_0",
+    "video_name": "DQx6Ku390YU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.756142+00:00Z"
+  }
+}

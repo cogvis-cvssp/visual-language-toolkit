@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dqMEvM8Sr4Y_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dqMEvM8Sr4Y-5-rgb_front.mp4",
+  "duration_sec": 84.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 77.31,
+      "end": 84.16,
+      "label": "You want to make sure you are holding the button in still on the other side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to make sure you are holding the button in still on the other side.",
+  "metadata": {
+    "video_id": "dqMEvM8Sr4Y",
+    "sentence_id": "dqMEvM8Sr4Y_6",
+    "video_name": "dqMEvM8Sr4Y-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.307719+00:00Z"
+  }
+}

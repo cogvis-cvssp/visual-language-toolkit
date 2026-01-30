@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0w7kbbBYrME_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0w7kbbBYrME-8-rgb_front.mp4",
+  "duration_sec": 46.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.31,
+      "end": 46.82,
+      "label": "Now if you want to you can come all the way down and rest your head on your arm and we lift, exhale, inhale, down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now if you want to you can come all the way down and rest your head on your arm and we lift, exhale, inhale, down.",
+  "metadata": {
+    "video_id": "0w7kbbBYrME",
+    "sentence_id": "0w7kbbBYrME_4",
+    "video_name": "0w7kbbBYrME-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.174115+00:00Z"
+  }
+}

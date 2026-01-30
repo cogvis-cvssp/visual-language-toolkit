@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-stay%20calm",
+  "dataset": "asldict",
+  "video_relative_path": "videos/stay%20calm.mp4",
+  "glosses": [
+    "stay calm"
+  ],
+  "metadata": {
+    "word": "stay calm",
+    "entry_word": "stay calm",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/stay%20calm.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stay-calm"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.581332+00:00Z"
+  }
+}

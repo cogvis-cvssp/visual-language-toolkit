@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ae-aDKmfg50",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ae-aDKmfg50.mp4",
+  "glosses": [
+    "Uber"
+  ],
+  "metadata": {
+    "word": "Uber",
+    "entry_word": "Uber",
+    "entry_source": "Obscure ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ae-aDKmfg50.mp4",
+    "word_page_link": "https://www.signasl.org/sign/uber"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.169970+00:00Z"
+  }
+}

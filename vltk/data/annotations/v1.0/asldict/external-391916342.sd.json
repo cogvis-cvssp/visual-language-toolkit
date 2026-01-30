@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391916342.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391916342.sd.mp4?s=ef965173260e3dab6da52d093a5c0ddc5be1f8b9&profile_id=164",
+  "glosses": [
+    "dance"
+  ],
+  "metadata": {
+    "word": "dance",
+    "entry_word": "Dance",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391916342.sd.mp4?s=ef965173260e3dab6da52d093a5c0ddc5be1f8b9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/dance"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.873654+00:00Z"
+  }
+}

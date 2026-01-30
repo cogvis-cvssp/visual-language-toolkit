@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1cbTN8a73zo_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1cbTN8a73zo-5-rgb_front.mp4",
+  "duration_sec": 112.58,
+  "split": "train",
+  "segments": [
+    {
+      "start": 100.71,
+      "end": 112.58,
+      "label": "The critical thing about finding a moon sign is remembering that sometimes the moon changes signs during the day because it moves so quickly.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The critical thing about finding a moon sign is remembering that sometimes the moon changes signs during the day because it moves so quickly.",
+  "metadata": {
+    "video_id": "1cbTN8a73zo",
+    "sentence_id": "1cbTN8a73zo_11",
+    "video_name": "1cbTN8a73zo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.502611+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392384077.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392384077.sd.mp4?s=4fd3d1e533e4f6c5398a9ea99981b4a2232359be&profile_id=164",
+  "glosses": [
+    "open book"
+  ],
+  "metadata": {
+    "word": "open book",
+    "entry_word": "Open Book",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392384077.sd.mp4?s=4fd3d1e533e4f6c5398a9ea99981b4a2232359be&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/open-book"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.700540+00:00Z"
+  }
+}

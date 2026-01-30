@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dwxB_OaeAAg_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dwxB_OaeAAg-8-rgb_front.mp4",
+  "duration_sec": 53.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.75,
+      "end": 53.51,
+      "label": "So, if you want to use the YiXing, you don't have to worry about using any filter, there's already a filter that's inside these teapots and the tea is put in.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, if you want to use the YiXing, you don't have to worry about using any filter, there's already a filter that's inside these teapots and the tea is put in.",
+  "metadata": {
+    "video_id": "dwxB_OaeAAg",
+    "sentence_id": "dwxB_OaeAAg_5",
+    "video_name": "dwxB_OaeAAg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.324367+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0tbwqARWKw8_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0tbwqARWKw8-4-rgb_front.mp4",
+  "duration_sec": 20.19,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.5,
+      "end": 20.19,
+      "label": "One is the scissors-type jack and that's jack that's most commonly found on most vehicles today for the emergency jack for using--for lifting the vehicle, for changing a tire.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One is the scissors-type jack and that's jack that's most commonly found on most vehicles today for the emergency jack for using--for lifting the vehicle, for changing a tire.",
+  "metadata": {
+    "video_id": "0tbwqARWKw8",
+    "sentence_id": "0tbwqARWKw8_3",
+    "video_name": "0tbwqARWKw8-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.120480+00:00Z"
+  }
+}

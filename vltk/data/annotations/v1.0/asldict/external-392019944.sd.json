@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392019944.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392019944.sd.mp4?s=7486ba0d40e89663380f4a23d162ee86cbdfddd7&profile_id=164",
+  "glosses": [
+    "overstate"
+  ],
+  "metadata": {
+    "word": "overstate",
+    "entry_word": "Exaggerate",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392019944.sd.mp4?s=7486ba0d40e89663380f4a23d162ee86cbdfddd7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/overstate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.883112+00:00Z"
+  }
+}

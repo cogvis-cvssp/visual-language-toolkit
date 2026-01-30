@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-funnel",
+  "dataset": "asldict",
+  "video_relative_path": "videos/funnel.mp4",
+  "glosses": [
+    "funnel shape"
+  ],
+  "metadata": {
+    "word": "funnel shape",
+    "entry_word": "funnel",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/funnel.mp4",
+    "word_page_link": "https://www.signasl.org/sign/funnel-shape"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.672214+00:00Z"
+  }
+}

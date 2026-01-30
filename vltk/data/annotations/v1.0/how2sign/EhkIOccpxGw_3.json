@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EhkIOccpxGw_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EhkIOccpxGw-5-rgb_front.mp4",
+  "duration_sec": 35.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.59,
+      "end": 35.06,
+      "label": "A table such this large table here in front of me you might chose to just make a table cloth and trim the edge with fringe or just simple turn the edges under.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A table such this large table here in front of me you might chose to just make a table cloth and trim the edge with fringe or just simple turn the edges under.",
+  "metadata": {
+    "video_id": "EhkIOccpxGw",
+    "sentence_id": "EhkIOccpxGw_3",
+    "video_name": "EhkIOccpxGw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.110528+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jm9_yq28uac",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jm9_yq28uac.mp4",
+  "glosses": [
+    "disadvantaged"
+  ],
+  "metadata": {
+    "word": "disadvantaged",
+    "entry_word": "disadvantaged",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jm9_yq28uac.mp4",
+    "word_page_link": "https://www.signasl.org/sign/disadvantaged"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.452008+00:00Z"
+  }
+}

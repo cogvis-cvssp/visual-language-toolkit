@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "handsofgrace-_84uPqD8zIs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_84uPqD8zIs.mp4",
+  "glosses": [
+    "archbishop"
+  ],
+  "metadata": {
+    "word": "archbishop",
+    "entry_word": "Archbishop",
+    "entry_source": "Hands of Grace",
+    "video_link": "https://media.signbsl.com/videos/asl/handsofgrace/mp4/_84uPqD8zIs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/archbishop"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.012881+00:00Z"
+  }
+}

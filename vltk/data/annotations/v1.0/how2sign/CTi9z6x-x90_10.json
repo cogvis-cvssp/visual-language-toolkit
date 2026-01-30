@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CTi9z6x-x90_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CTi9z6x-x90-3-rgb_front.mp4",
+  "duration_sec": 77.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.53,
+      "end": 77.61,
+      "label": "If you're staying in one spot and never moving from the right or to the left, people are going to pass you by that you don't need to pass you by and they're going to score points off of you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're staying in one spot and never moving from the right or to the left, people are going to pass you by that you don't need to pass you by and they're going to score points off of you.",
+  "metadata": {
+    "video_id": "CTi9z6x-x90",
+    "sentence_id": "CTi9z6x-x90_10",
+    "video_name": "CTi9z6x-x90-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.508861+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-so2VHhGEf84",
+  "dataset": "asldict",
+  "video_relative_path": "videos/so2VHhGEf84.mp4",
+  "glosses": [
+    "paranormal"
+  ],
+  "metadata": {
+    "word": "paranormal",
+    "entry_word": "paranormal",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/so2VHhGEf84.mp4",
+    "word_page_link": "https://www.signasl.org/sign/paranormal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.008723+00:00Z"
+  }
+}

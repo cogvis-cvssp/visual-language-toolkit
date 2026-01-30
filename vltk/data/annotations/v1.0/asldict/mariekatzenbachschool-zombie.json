@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-zombie",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zombie.mp4",
+  "glosses": [
+    "zombie"
+  ],
+  "metadata": {
+    "word": "zombie",
+    "entry_word": "zombie",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/zombie.mp4",
+    "word_page_link": "https://www.signasl.org/sign/zombie"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.452847+00:00Z"
+  }
+}

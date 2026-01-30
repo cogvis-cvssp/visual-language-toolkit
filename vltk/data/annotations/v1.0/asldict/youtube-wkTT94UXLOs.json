@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wkTT94UXLOs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wkTT94UXLOs.mp4",
+  "glosses": [
+    "murderess"
+  ],
+  "metadata": {
+    "word": "murderess",
+    "entry_word": "murderess",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wkTT94UXLOs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/murderess"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.912525+00:00Z"
+  }
+}

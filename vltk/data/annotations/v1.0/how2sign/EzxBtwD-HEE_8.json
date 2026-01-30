@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EzxBtwD-HEE_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EzxBtwD-HEE-5-rgb_front.mp4",
+  "duration_sec": 92.39,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.03,
+      "end": 92.39,
+      "label": "We're going to stick in the closet at an angle and we're going to tip it up onto our ledges and position it where you want it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to stick in the closet at an angle and we're going to tip it up onto our ledges and position it where you want it.",
+  "metadata": {
+    "video_id": "EzxBtwD-HEE",
+    "sentence_id": "EzxBtwD-HEE_8",
+    "video_name": "EzxBtwD-HEE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.160947+00:00Z"
+  }
+}

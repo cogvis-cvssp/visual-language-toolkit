@@ -9,6 +9,15 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
+# Import hdf5plugin early to register LZ4 and other compression filters
+# This must happen before h5py opens any files with these compressions
+try:
+    import hdf5plugin  # noqa: F401
+except ImportError:
+    pass  # hdf5plugin is optional, but needed for LZ4-compressed files
+
+from vltk.exceptions import FormatError
+
 if TYPE_CHECKING:
     from vltk.data.core import PoseSequence
 
@@ -245,9 +254,7 @@ def save_poses_h5(
                     # Newer hdf5plugin returns dict - extract the tuple
                     compression_kwargs = {
                         "compression": lz4_filter.filter_id,
-                        "compression_opts": tuple(filter_opts.values())
-                        if filter_opts
-                        else None,
+                        "compression_opts": tuple(filter_opts.values()) if filter_opts else None,
                     }
                 elif filter_opts is None or isinstance(filter_opts, (tuple, int)):
                     # Older format or no options
@@ -358,7 +365,7 @@ def load_poses_h5(
             # WiLoR format - need to handle sparse
             data = _load_sparse_poses(f)
         else:
-            raise ValueError(f"No pose data found in {path}")
+            raise FormatError(f"No pose data found in {path}. Expected 'poses' or 'kpts_3d' key.")
 
         # Load confidence if available
         confidence = None
@@ -421,6 +428,7 @@ def _load_sparse_poses(f) -> np.ndarray:
 
         for frame in range(num_frames):
             start, count = frame_idx[frame]
+            start, count = int(start), int(count)
             if start >= 0 and count > 0:
                 for i in range(min(count, 2)):  # Max 2 hands
                     det_idx = start + i
@@ -434,6 +442,7 @@ def _load_sparse_poses(f) -> np.ndarray:
 
         for frame in range(num_frames):
             start, count = frame_idx[frame]
+            start, count = int(start), int(count)
             if start >= 0 and count > 0:
                 data[frame] = kpts_3d[start]
 

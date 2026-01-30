@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cZbKzFhPbsg_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cZbKzFhPbsg-8-rgb_front.mp4",
+  "duration_sec": 145.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 129.31,
+      "end": 145.33,
+      "label": "Which is an outstanding feature for some one who's pursuing the career of dentistry because there's a lot of dentist that are baby boomers and because of that the access to dental care is becoming decrease very rapidly so it's a great time for someone to pursue dentistry.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Which is an outstanding feature for some one who's pursuing the career of dentistry because there's a lot of dentist that are baby boomers and because of that the access to dental care is becoming decrease very rapidly so it's a great time for someone to pursue dentistry.",
+  "metadata": {
+    "video_id": "cZbKzFhPbsg",
+    "sentence_id": "cZbKzFhPbsg_15",
+    "video_name": "cZbKzFhPbsg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.053258+00:00Z"
+  }
+}

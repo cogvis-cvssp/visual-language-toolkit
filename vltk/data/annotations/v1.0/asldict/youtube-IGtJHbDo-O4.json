@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-IGtJHbDo-O4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IGtJHbDo-O4.mp4",
+  "glosses": [
+    "cross that bridge when you come to it"
+  ],
+  "metadata": {
+    "word": "cross that bridge when you come to it",
+    "entry_word": "cross that bridge when you come to it",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/IGtJHbDo-O4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cross-that-bridge-when-you-come-to-it"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.594983+00:00Z"
+  }
+}

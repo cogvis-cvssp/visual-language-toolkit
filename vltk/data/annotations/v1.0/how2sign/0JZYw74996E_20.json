@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0JZYw74996E_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0JZYw74996E-5-rgb_front.mp4",
+  "duration_sec": 135.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 124.4,
+      "end": 135.48,
+      "label": "It only takes about a 10th of a turn on the release screw to open up the hydraulic circuit and allow the jack to collapse.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It only takes about a 10th of a turn on the release screw to open up the hydraulic circuit and allow the jack to collapse.",
+  "metadata": {
+    "video_id": "0JZYw74996E",
+    "sentence_id": "0JZYw74996E_20",
+    "video_name": "0JZYw74996E-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.977312+00:00Z"
+  }
+}

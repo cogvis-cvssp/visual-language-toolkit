@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-n1x2AAn0G6U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/n1x2AAn0G6U.mp4",
+  "glosses": [
+    "strait"
+  ],
+  "metadata": {
+    "word": "strait",
+    "entry_word": "strait",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/n1x2AAn0G6U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/strait"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.792193+00:00Z"
+  }
+}

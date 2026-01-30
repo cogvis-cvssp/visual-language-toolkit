@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WJ5V-iLWbWw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WJ5V-iLWbWw.mp4",
+  "glosses": [
+    "nonreciprocal"
+  ],
+  "metadata": {
+    "word": "nonreciprocal",
+    "entry_word": "nonreciprocal",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WJ5V-iLWbWw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nonreciprocal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.393947+00:00Z"
+  }
+}

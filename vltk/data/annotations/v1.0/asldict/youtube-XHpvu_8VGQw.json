@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XHpvu_8VGQw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XHpvu_8VGQw.mp4",
+  "glosses": [
+    "slow witted"
+  ],
+  "metadata": {
+    "word": "slow witted",
+    "entry_word": "feebleminded",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XHpvu_8VGQw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/slow-witted"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.023045+00:00Z"
+  }
+}

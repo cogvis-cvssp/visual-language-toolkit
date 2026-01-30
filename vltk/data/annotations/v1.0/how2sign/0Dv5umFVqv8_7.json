@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0Dv5umFVqv8_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0Dv5umFVqv8-8-rgb_front.mp4",
+  "duration_sec": 36.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.11,
+      "end": 36.55,
+      "label": "So what you can do before you jump over the hose is just try jumping with you and the scooter.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So what you can do before you jump over the hose is just try jumping with you and the scooter.",
+  "metadata": {
+    "video_id": "0Dv5umFVqv8",
+    "sentence_id": "0Dv5umFVqv8_7",
+    "video_name": "0Dv5umFVqv8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.841267+00:00Z"
+  }
+}

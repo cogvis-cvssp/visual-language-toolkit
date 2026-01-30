@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5zQwo76RWPw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5zQwo76RWPw.mp4",
+  "glosses": [
+    "module"
+  ],
+  "metadata": {
+    "word": "module",
+    "entry_word": "faculty",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5zQwo76RWPw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/module"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.655858+00:00Z"
+  }
+}

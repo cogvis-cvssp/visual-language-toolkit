@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-muxC0ag0ceI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/muxC0ag0ceI.mp4",
+  "glosses": [
+    "undeclared"
+  ],
+  "metadata": {
+    "word": "undeclared",
+    "entry_word": "undeclared",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/muxC0ag0ceI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/undeclared"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.272842+00:00Z"
+  }
+}

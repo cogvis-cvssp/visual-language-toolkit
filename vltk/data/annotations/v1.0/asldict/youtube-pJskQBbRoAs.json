@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pJskQBbRoAs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pJskQBbRoAs.mp4",
+  "glosses": [
+    "medical examiner"
+  ],
+  "metadata": {
+    "word": "medical examiner",
+    "entry_word": "coroner",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pJskQBbRoAs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/medical-examiner"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.347731+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392522598.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392522598.sd.mp4?s=a591e7f25cc91eee7fe002b2251db58354ef19b2&profile_id=164",
+  "glosses": [
+    "tobacco"
+  ],
+  "metadata": {
+    "word": "tobacco",
+    "entry_word": "Tobacco",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392522598.sd.mp4?s=a591e7f25cc91eee7fe002b2251db58354ef19b2&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tobacco"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.683313+00:00Z"
+  }
+}

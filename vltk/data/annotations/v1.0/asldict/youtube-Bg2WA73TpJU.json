@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Bg2WA73TpJU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Bg2WA73TpJU.mp4",
+  "glosses": [
+    "insomnia"
+  ],
+  "metadata": {
+    "word": "insomnia",
+    "entry_word": "insomnia",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Bg2WA73TpJU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/insomnia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.862257+00:00Z"
+  }
+}

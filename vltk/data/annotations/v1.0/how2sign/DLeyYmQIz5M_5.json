@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DLeyYmQIz5M_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DLeyYmQIz5M-3-rgb_front.mp4",
+  "duration_sec": 57.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.11,
+      "end": 57.9,
+      "label": "There's also numerous websites on the Internet that supposedly offer free legal advice and I would caution you that when you avail yourself of these services, you are getting exactly that, what you are paying for, free legal advice.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There's also numerous websites on the Internet that supposedly offer free legal advice and I would caution you that when you avail yourself of these services, you are getting exactly that, what you are paying for, free legal advice.",
+  "metadata": {
+    "video_id": "DLeyYmQIz5M",
+    "sentence_id": "DLeyYmQIz5M_5",
+    "video_name": "DLeyYmQIz5M-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.724227+00:00Z"
+  }
+}

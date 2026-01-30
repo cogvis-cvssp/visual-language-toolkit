@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14_GpqYx36s_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14_GpqYx36s-8-rgb_front.mp4",
+  "duration_sec": 22.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.56,
+      "end": 22.27,
+      "label": "Make sure it's getting down into the water.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make sure it's getting down into the water.",
+  "metadata": {
+    "video_id": "14_GpqYx36s",
+    "sentence_id": "14_GpqYx36s_4",
+    "video_name": "14_GpqYx36s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.454322+00:00Z"
+  }
+}

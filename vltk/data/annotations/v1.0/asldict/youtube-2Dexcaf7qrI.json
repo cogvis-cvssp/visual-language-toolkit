@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2Dexcaf7qrI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2Dexcaf7qrI.mp4",
+  "glosses": [
+    "conveyor"
+  ],
+  "metadata": {
+    "word": "conveyor",
+    "entry_word": "conveyer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2Dexcaf7qrI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/conveyor"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.248485+00:00Z"
+  }
+}

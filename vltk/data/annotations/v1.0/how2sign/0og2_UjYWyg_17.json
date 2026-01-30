@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0og2_UjYWyg_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0og2_UjYWyg-5-rgb_front.mp4",
+  "duration_sec": 128.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 119.86,
+      "end": 128.1,
+      "label": "And it's going to blink, you will see those little blinks down below where it says low, normal, high and very high.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And it's going to blink, you will see those little blinks down below where it says low, normal, high and very high.",
+  "metadata": {
+    "video_id": "0og2_UjYWyg",
+    "sentence_id": "0og2_UjYWyg_17",
+    "video_name": "0og2_UjYWyg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.003474+00:00Z"
+  }
+}

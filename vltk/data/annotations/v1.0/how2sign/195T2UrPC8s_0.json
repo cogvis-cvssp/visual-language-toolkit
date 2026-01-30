@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "195T2UrPC8s_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/195T2UrPC8s-8-rgb_front.mp4",
+  "duration_sec": 11.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.37,
+      "end": 11.97,
+      "label": "GINA KENNEDY: One of the Bandhas in yoga, Uddiyana Bandha, drawing your belly button into the spine is one that we like to work on and use for abdominal core strength which you use throughout your yoga practice.",
+      "tier": "translation"
+    }
+  ],
+  "text": "GINA KENNEDY: One of the Bandhas in yoga, Uddiyana Bandha, drawing your belly button into the spine is one that we like to work on and use for abdominal core strength which you use throughout your yoga practice.",
+  "metadata": {
+    "video_id": "195T2UrPC8s",
+    "sentence_id": "195T2UrPC8s_0",
+    "video_name": "195T2UrPC8s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.620456+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0AZFdfnzrog_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0AZFdfnzrog-8-rgb_front.mp4",
+  "duration_sec": 45.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.32,
+      "end": 45.64,
+      "label": "Then again, if you don't like something and you're only wearing it, perhaps because it was a gift or a family heirloom, chances are you're not going to enjoy wearing it as much as if you liked it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then again, if you don't like something and you're only wearing it, perhaps because it was a gift or a family heirloom, chances are you're not going to enjoy wearing it as much as if you liked it.",
+  "metadata": {
+    "video_id": "0AZFdfnzrog",
+    "sentence_id": "0AZFdfnzrog_5",
+    "video_name": "0AZFdfnzrog-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.773929+00:00Z"
+  }
+}

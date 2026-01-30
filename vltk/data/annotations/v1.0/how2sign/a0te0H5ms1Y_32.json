@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a0te0H5ms1Y_32",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a0te0H5ms1Y-9-rgb_front.mp4",
+  "duration_sec": 182.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 181.2,
+      "end": 182.44,
+      "label": "Now you can fill this in yourself.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now you can fill this in yourself.",
+  "metadata": {
+    "video_id": "a0te0H5ms1Y",
+    "sentence_id": "a0te0H5ms1Y_32",
+    "video_name": "a0te0H5ms1Y-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.380764+00:00Z"
+  }
+}

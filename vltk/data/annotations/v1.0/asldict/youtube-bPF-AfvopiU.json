@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bPF-AfvopiU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bPF-AfvopiU.mp4",
+  "glosses": [
+    "abort"
+  ],
+  "metadata": {
+    "word": "abort",
+    "entry_word": "abort",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bPF-AfvopiU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/abort"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.131184+00:00Z"
+  }
+}

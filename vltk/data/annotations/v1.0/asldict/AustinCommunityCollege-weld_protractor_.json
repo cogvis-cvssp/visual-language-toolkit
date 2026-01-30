@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-weld_protractor_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/weld_protractor_.mp4",
+  "glosses": [
+    "protractor"
+  ],
+  "metadata": {
+    "word": "protractor",
+    "entry_word": "Protractor",
+    "entry_source": "Austin Community College (Welding)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/weld_protractor_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/protractor"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.089148+00:00Z"
+  }
+}

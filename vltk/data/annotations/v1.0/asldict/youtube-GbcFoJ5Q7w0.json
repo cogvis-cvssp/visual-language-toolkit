@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GbcFoJ5Q7w0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GbcFoJ5Q7w0.mp4",
+  "glosses": [
+    "Turdus migratorius"
+  ],
+  "metadata": {
+    "word": "Turdus migratorius",
+    "entry_word": "robin",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GbcFoJ5Q7w0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/turdus-migratorius"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.043905+00:00Z"
+  }
+}

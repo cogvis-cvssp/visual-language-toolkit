@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xAjBLgB-IOA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xAjBLgB-IOA.mp4",
+  "glosses": [
+    "soothe"
+  ],
+  "metadata": {
+    "word": "soothe",
+    "entry_word": "solace",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xAjBLgB-IOA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/soothe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.225083+00:00Z"
+  }
+}

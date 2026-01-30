@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391392298.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391392298.sd.mp4?s=ebbfd82942b238d71f76c62b67e51db39da963f8&profile_id=164",
+  "glosses": [
+    "comatose"
+  ],
+  "metadata": {
+    "word": "comatose",
+    "entry_word": "Comatose",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391392298.sd.mp4?s=ebbfd82942b238d71f76c62b67e51db39da963f8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/comatose"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.872104+00:00Z"
+  }
+}

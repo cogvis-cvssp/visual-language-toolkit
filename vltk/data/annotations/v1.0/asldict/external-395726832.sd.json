@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395726832.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395726832.sd.mp4?s=e3d69cf043fb64cbb645cc051f0f9146e3dc6fc6&profile_id=164",
+  "glosses": [
+    "careless"
+  ],
+  "metadata": {
+    "word": "careless",
+    "entry_word": "Careless",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395726832.sd.mp4?s=e3d69cf043fb64cbb645cc051f0f9146e3dc6fc6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/careless"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.083608+00:00Z"
+  }
+}

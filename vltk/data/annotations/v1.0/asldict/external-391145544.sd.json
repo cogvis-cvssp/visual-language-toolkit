@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391145544.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391145544.sd.mp4?s=6dd801c1cf2d7825e5c9c8ed02f7601aa6ab44dc&profile_id=164",
+  "glosses": [
+    "loathe"
+  ],
+  "metadata": {
+    "word": "loathe",
+    "entry_word": "Abhor",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391145544.sd.mp4?s=6dd801c1cf2d7825e5c9c8ed02f7601aa6ab44dc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/loathe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.849635+00:00Z"
+  }
+}

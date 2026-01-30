@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392384479.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392384479.sd.mp4?s=777eb75a6e0342a1b57f2e73681f8b2112a0f7a4&profile_id=164",
+  "glosses": [
+    "orb"
+  ],
+  "metadata": {
+    "word": "orb",
+    "entry_word": "Orb",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392384479.sd.mp4?s=777eb75a6e0342a1b57f2e73681f8b2112a0f7a4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/orb"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.748600+00:00Z"
+  }
+}

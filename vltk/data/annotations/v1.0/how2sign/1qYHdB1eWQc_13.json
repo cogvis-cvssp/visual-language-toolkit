@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1qYHdB1eWQc_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1qYHdB1eWQc-8-rgb_front.mp4",
+  "duration_sec": 107.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 95.59,
+      "end": 107.25,
+      "label": "So we can tape there and leave it there to continue stimulate the point because this is on a lung channel, so that help the lung function.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So we can tape there and leave it there to continue stimulate the point because this is on a lung channel, so that help the lung function.",
+  "metadata": {
+    "video_id": "1qYHdB1eWQc",
+    "sentence_id": "1qYHdB1eWQc_13",
+    "video_name": "1qYHdB1eWQc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.960013+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "C8GFJV9AXYM_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/C8GFJV9AXYM-8-rgb_front.mp4",
+  "duration_sec": 27.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.28,
+      "end": 27.47,
+      "label": "And, put a good amount of glue on there because this tacky glue, Elmer's glue, that's all going to dry clear.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, put a good amount of glue on there because this tacky glue, Elmer's glue, that's all going to dry clear.",
+  "metadata": {
+    "video_id": "C8GFJV9AXYM",
+    "sentence_id": "C8GFJV9AXYM_2",
+    "video_name": "C8GFJV9AXYM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.422319+00:00Z"
+  }
+}

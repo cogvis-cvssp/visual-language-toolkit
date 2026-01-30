@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0oHN9y80NME_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0oHN9y80NME-5-rgb_front.mp4",
+  "duration_sec": 96.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.89,
+      "end": 96.81,
+      "label": "That is not the case today things have changed drastically it was just an old wise tail that was said down the way.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That is not the case today things have changed drastically it was just an old wise tail that was said down the way.",
+  "metadata": {
+    "video_id": "0oHN9y80NME",
+    "sentence_id": "0oHN9y80NME_9",
+    "video_name": "0oHN9y80NME-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.998743+00:00Z"
+  }
+}

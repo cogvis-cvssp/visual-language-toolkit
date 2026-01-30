@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-clean",
+  "dataset": "asldict",
+  "video_relative_path": "videos/clean.mp4",
+  "glosses": [
+    "clean"
+  ],
+  "metadata": {
+    "word": "clean",
+    "entry_word": "clean",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/clean.mp4",
+    "word_page_link": "https://www.signasl.org/sign/clean"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.662338+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391208794.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391208794.sd.mp4?s=c920add84b81096b2ca600f38998f45fd786c059&profile_id=164",
+  "glosses": [
+    "clerking"
+  ],
+  "metadata": {
+    "word": "clerking",
+    "entry_word": "Bookkeeping",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391208794.sd.mp4?s=c920add84b81096b2ca600f38998f45fd786c059&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/clerking"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.683753+00:00Z"
+  }
+}

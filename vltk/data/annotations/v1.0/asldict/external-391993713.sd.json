@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391993713.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391993713.sd.mp4?s=f3b6933a6fa291e2acfaab37393fe1acefd6858e&profile_id=164",
+  "glosses": [
+    "dysphemism"
+  ],
+  "metadata": {
+    "word": "dysphemism",
+    "entry_word": "Dysphemism",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391993713.sd.mp4?s=f3b6933a6fa291e2acfaab37393fe1acefd6858e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/dysphemism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.037004+00:00Z"
+  }
+}

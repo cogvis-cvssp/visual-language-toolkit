@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5CGdJ5Cuv5M_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5CGdJ5Cuv5M-8-rgb_front.mp4",
+  "duration_sec": 12.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.68,
+      "end": 12.66,
+      "label": "Getting in to jail happens when you roll a two of a kind three times.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Getting in to jail happens when you roll a two of a kind three times.",
+  "metadata": {
+    "video_id": "5CGdJ5Cuv5M",
+    "sentence_id": "5CGdJ5Cuv5M_2",
+    "video_name": "5CGdJ5Cuv5M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.043674+00:00Z"
+  }
+}

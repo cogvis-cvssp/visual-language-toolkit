@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5xJEFXSwAvE_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5xJEFXSwAvE-8-rgb_front.mp4",
+  "duration_sec": 58.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.02,
+      "end": 58.13,
+      "label": "Often times riders get much too close to the cow in their enthusiasm and effort to work it and then we loose the timing that we need to get our horse positioned to stop that cow on the wall.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Often times riders get much too close to the cow in their enthusiasm and effort to work it and then we loose the timing that we need to get our horse positioned to stop that cow on the wall.",
+  "metadata": {
+    "video_id": "5xJEFXSwAvE",
+    "sentence_id": "5xJEFXSwAvE_7",
+    "video_name": "5xJEFXSwAvE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.221603+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-yank",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yank.mp4",
+  "glosses": [
+    "Yankee"
+  ],
+  "metadata": {
+    "word": "Yankee",
+    "entry_word": "yank",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/yank.mp4",
+    "word_page_link": "https://www.signasl.org/sign/yankee"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.355966+00:00Z"
+  }
+}

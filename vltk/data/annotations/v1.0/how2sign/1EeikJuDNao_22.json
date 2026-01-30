@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1EeikJuDNao_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1EeikJuDNao-5-rgb_front.mp4",
+  "duration_sec": 226.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 219.13,
+      "end": 226.49,
+      "label": "And it's advisable to have a Q-Tip at your disposal and a little bit of water.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And it's advisable to have a Q-Tip at your disposal and a little bit of water.",
+  "metadata": {
+    "video_id": "1EeikJuDNao",
+    "sentence_id": "1EeikJuDNao_22",
+    "video_name": "1EeikJuDNao-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.793295+00:00Z"
+  }
+}

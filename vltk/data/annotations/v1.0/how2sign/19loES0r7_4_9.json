@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "19loES0r7_4_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/19loES0r7_4-8-rgb_front.mp4",
+  "duration_sec": 78.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.13,
+      "end": 78.64,
+      "label": "Having a good set of gloves, these are a heavy duty glove.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Having a good set of gloves, these are a heavy duty glove.",
+  "metadata": {
+    "video_id": "19loES0r7_4",
+    "sentence_id": "19loES0r7_4_9",
+    "video_name": "19loES0r7_4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.646389+00:00Z"
+  }
+}

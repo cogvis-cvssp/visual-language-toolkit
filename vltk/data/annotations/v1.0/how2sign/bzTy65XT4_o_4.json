@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bzTy65XT4_o_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bzTy65XT4_o-3-rgb_front.mp4",
+  "duration_sec": 38.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.11,
+      "end": 38.08,
+      "label": "Get a good amount there, mix it in, and what I like to do is put it mainly in the center of my lip.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Get a good amount there, mix it in, and what I like to do is put it mainly in the center of my lip.",
+  "metadata": {
+    "video_id": "bzTy65XT4_o",
+    "sentence_id": "bzTy65XT4_o_4",
+    "video_name": "bzTy65XT4_o-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.921883+00:00Z"
+  }
+}

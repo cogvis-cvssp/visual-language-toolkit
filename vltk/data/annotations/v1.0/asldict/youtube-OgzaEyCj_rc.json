@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-OgzaEyCj_rc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/OgzaEyCj_rc.mp4",
+  "glosses": [
+    "wad"
+  ],
+  "metadata": {
+    "word": "wad",
+    "entry_word": "crumple",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/OgzaEyCj_rc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wad"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.858141+00:00Z"
+  }
+}

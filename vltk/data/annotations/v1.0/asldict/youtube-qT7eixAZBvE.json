@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qT7eixAZBvE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qT7eixAZBvE.mp4",
+  "glosses": [
+    "burn light"
+  ],
+  "metadata": {
+    "word": "burn light",
+    "entry_word": "burn light",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qT7eixAZBvE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/burn-light"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.768250+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0rqurUFgdJo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0rqurUFgdJo-5-rgb_front.mp4",
+  "duration_sec": 105.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 30.17,
+      "end": 105.01,
+      "label": "It is more of a harkening back to the 40's era design and we have a very high waist but I added in a keyhole right there to show some skin so it is not so covered up and then buttons which they don't button or anything but they are there for looks and the top I have in order to not make it look so modest and old I added a top that is strapless but it still retains a lot of coverage and it has buttons for the detail as well and this is the kind of thing that I don't personally like but you have to throw out whatever goes from the brain to your hand, just draw it and you never know where it will take you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It is more of a harkening back to the 40's era design and we have a very high waist but I added in a keyhole right there to show some skin so it is not so covered up and then buttons which they don't button or anything but they are there for looks and the top I have in order to not make it look so modest and old I added a top that is strapless but it still retains a lot of coverage and it has buttons for the detail as well and this is the kind of thing that I don't personally like but you have to throw out whatever goes from the brain to your hand, just draw it and you never know where it will take you.",
+  "metadata": {
+    "video_id": "0rqurUFgdJo",
+    "sentence_id": "0rqurUFgdJo_1",
+    "video_name": "0rqurUFgdJo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.055041+00:00Z"
+  }
+}

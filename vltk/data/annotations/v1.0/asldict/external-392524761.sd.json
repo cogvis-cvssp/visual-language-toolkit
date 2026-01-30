@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392524761.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392524761.sd.mp4?s=f92bd7d23c2f7dc4d73084bc8448c2ae308b1596&profile_id=164",
+  "glosses": [
+    "too bad"
+  ],
+  "metadata": {
+    "word": "too bad",
+    "entry_word": "Too Bad",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392524761.sd.mp4?s=f92bd7d23c2f7dc4d73084bc8448c2ae308b1596&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/too-bad"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.733512+00:00Z"
+  }
+}

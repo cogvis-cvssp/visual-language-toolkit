@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392143485.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392143485.sd.mp4?s=b8d8879c0f9d8820daec9d6666bd4436adc97f5d&profile_id=164",
+  "glosses": [
+    "start out"
+  ],
+  "metadata": {
+    "word": "start out",
+    "entry_word": "Get",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392143485.sd.mp4?s=b8d8879c0f9d8820daec9d6666bd4436adc97f5d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/start-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.554544+00:00Z"
+  }
+}

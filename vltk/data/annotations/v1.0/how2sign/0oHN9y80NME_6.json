@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0oHN9y80NME_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0oHN9y80NME-5-rgb_front.mp4",
+  "duration_sec": 65.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.84,
+      "end": 65.66,
+      "label": "If I was going to use this liner, I probably go to a different frame.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If I was going to use this liner, I probably go to a different frame.",
+  "metadata": {
+    "video_id": "0oHN9y80NME",
+    "sentence_id": "0oHN9y80NME_6",
+    "video_name": "0oHN9y80NME-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.998125+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-cjui5FUrLQ_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-cjui5FUrLQ-5-rgb_front.mp4",
+  "duration_sec": 79.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.9,
+      "end": 79.54,
+      "label": "Really rely on the support of the chair here, even though you feel your feet and your legs supporting you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Really rely on the support of the chair here, even though you feel your feet and your legs supporting you.",
+  "metadata": {
+    "video_id": "-cjui5FUrLQ",
+    "sentence_id": "-cjui5FUrLQ_7",
+    "video_name": "-cjui5FUrLQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.355321+00:00Z"
+  }
+}

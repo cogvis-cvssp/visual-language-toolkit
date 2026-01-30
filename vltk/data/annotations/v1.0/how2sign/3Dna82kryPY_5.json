@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Dna82kryPY_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Dna82kryPY-8-rgb_front.mp4",
+  "duration_sec": 32.96,
+  "split": "train",
+  "segments": [
+    {
+      "start": 25.61,
+      "end": 32.96,
+      "label": "As you step, the front leg has to pivot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you step, the front leg has to pivot.",
+  "metadata": {
+    "video_id": "3Dna82kryPY",
+    "sentence_id": "3Dna82kryPY_5",
+    "video_name": "3Dna82kryPY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.583914+00:00Z"
+  }
+}

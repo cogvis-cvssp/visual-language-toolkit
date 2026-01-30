@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14PatN6qnsQ_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14PatN6qnsQ-8-rgb_front.mp4",
+  "duration_sec": 16.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.47,
+      "end": 16.13,
+      "label": "Take a steady hand, rest it on your wheel, or your leg or whatever and just put it right up next to your piece.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Take a steady hand, rest it on your wheel, or your leg or whatever and just put it right up next to your piece.",
+  "metadata": {
+    "video_id": "14PatN6qnsQ",
+    "sentence_id": "14PatN6qnsQ_1",
+    "video_name": "14PatN6qnsQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.444703+00:00Z"
+  }
+}

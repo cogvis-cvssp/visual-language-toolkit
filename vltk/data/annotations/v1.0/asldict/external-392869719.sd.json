@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392869719.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392869719.sd.mp4?s=3a4d9c6d26be743a638499a74c46754a93d40603&profile_id=164",
+  "glosses": [
+    "cozen"
+  ],
+  "metadata": {
+    "word": "cozen",
+    "entry_word": "rip off",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392869719.sd.mp4?s=3a4d9c6d26be743a638499a74c46754a93d40603&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cozen"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.453650+00:00Z"
+  }
+}

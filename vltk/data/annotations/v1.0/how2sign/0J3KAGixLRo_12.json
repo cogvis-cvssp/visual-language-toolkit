@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0J3KAGixLRo_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0J3KAGixLRo-5-rgb_front.mp4",
+  "duration_sec": 89.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.65,
+      "end": 89.67,
+      "label": "But once you get it, you can actually have a lot of power coming out of a 720, and it's a really cool kick that you'd use in performances and shows.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But once you get it, you can actually have a lot of power coming out of a 720, and it's a really cool kick that you'd use in performances and shows.",
+  "metadata": {
+    "video_id": "0J3KAGixLRo",
+    "sentence_id": "0J3KAGixLRo_12",
+    "video_name": "0J3KAGixLRo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.967980+00:00Z"
+  }
+}

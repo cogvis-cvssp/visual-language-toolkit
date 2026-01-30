@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3HTL6h2RYjQ_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3HTL6h2RYjQ-8-rgb_front.mp4",
+  "duration_sec": 79.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.05,
+      "end": 79.78,
+      "label": "However though, there are different types of curling irons, one would be your basic, which this is probably what you would use, and one would be your Marcel.",
+      "tier": "translation"
+    }
+  ],
+  "text": "However though, there are different types of curling irons, one would be your basic, which this is probably what you would use, and one would be your Marcel.",
+  "metadata": {
+    "video_id": "3HTL6h2RYjQ",
+    "sentence_id": "3HTL6h2RYjQ_5",
+    "video_name": "3HTL6h2RYjQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.613509+00:00Z"
+  }
+}

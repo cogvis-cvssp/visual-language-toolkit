@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392428293.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392428293.sd.mp4?s=883575d119f5826d57e88c3ce84f6bec1870cf72&profile_id=164",
+  "glosses": [
+    "psychedelic trip"
+  ],
+  "metadata": {
+    "word": "psychedelic trip",
+    "entry_word": "Psychedelic Trip",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392428293.sd.mp4?s=883575d119f5826d57e88c3ce84f6bec1870cf72&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/psychedelic-trip"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.113480+00:00Z"
+  }
+}

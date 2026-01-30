@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "199hEEkd1aU_34",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/199hEEkd1aU-8-rgb_front.mp4",
+  "duration_sec": 179.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 174.22,
+      "end": 179.34,
+      "label": "This is just my simple enchilada recipe and this is the vegetarian version.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is just my simple enchilada recipe and this is the vegetarian version.",
+  "metadata": {
+    "video_id": "199hEEkd1aU",
+    "sentence_id": "199hEEkd1aU_34",
+    "video_name": "199hEEkd1aU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.629599+00:00Z"
+  }
+}

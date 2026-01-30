@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YUcW_LxqZJM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YUcW_LxqZJM.mp4",
+  "glosses": [
+    "dear"
+  ],
+  "metadata": {
+    "word": "dear",
+    "entry_word": "darling",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YUcW_LxqZJM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dear"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.981207+00:00Z"
+  }
+}

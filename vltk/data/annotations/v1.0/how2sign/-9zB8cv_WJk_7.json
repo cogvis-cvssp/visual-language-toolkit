@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-9zB8cv_WJk_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-9zB8cv_WJk-8-rgb_front.mp4",
+  "duration_sec": 83.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.49,
+      "end": 83.53,
+      "label": "If you're lucky enough to be able to do that, then from there you can pretty much pick at it and tear that piece out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you're lucky enough to be able to do that, then from there you can pretty much pick at it and tear that piece out.",
+  "metadata": {
+    "video_id": "-9zB8cv_WJk",
+    "sentence_id": "-9zB8cv_WJk_7",
+    "video_name": "-9zB8cv_WJk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.171290+00:00Z"
+  }
+}

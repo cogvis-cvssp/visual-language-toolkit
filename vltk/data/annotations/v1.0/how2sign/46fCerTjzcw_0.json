@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "46fCerTjzcw_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/46fCerTjzcw-3-rgb_front.mp4",
+  "duration_sec": 7.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 3.47,
+      "end": 7.26,
+      "label": "Hi, weâre going to talk a little bit about whitewater raft designs.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, weâre going to talk a little bit about whitewater raft designs.",
+  "metadata": {
+    "video_id": "46fCerTjzcw",
+    "sentence_id": "46fCerTjzcw_0",
+    "video_name": "46fCerTjzcw-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.857882+00:00Z"
+  }
+}

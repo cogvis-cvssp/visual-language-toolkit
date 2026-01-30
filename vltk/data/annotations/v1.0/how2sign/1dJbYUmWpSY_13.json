@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1dJbYUmWpSY_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1dJbYUmWpSY-8-rgb_front.mp4",
+  "duration_sec": 109.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 101.97,
+      "end": 109.29,
+      "label": "If it is a child that has head control the angle does not need to be quiet 45 in could be a little more steep.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If it is a child that has head control the angle does not need to be quiet 45 in could be a little more steep.",
+  "metadata": {
+    "video_id": "1dJbYUmWpSY",
+    "sentence_id": "1dJbYUmWpSY_13",
+    "video_name": "1dJbYUmWpSY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.533669+00:00Z"
+  }
+}

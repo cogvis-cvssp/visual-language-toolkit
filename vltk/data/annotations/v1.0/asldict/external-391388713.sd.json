@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391388713.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391388713.sd.mp4?s=5f1d9b98e4867398e496d8a3b1663147b71385ca&profile_id=164",
+  "glosses": [
+    "Canada"
+  ],
+  "metadata": {
+    "word": "Canada",
+    "entry_word": "Canada",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391388713.sd.mp4?s=5f1d9b98e4867398e496d8a3b1663147b71385ca&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/canada"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.968454+00:00Z"
+  }
+}

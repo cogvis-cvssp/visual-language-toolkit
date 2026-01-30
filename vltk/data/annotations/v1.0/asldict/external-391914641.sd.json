@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391914641.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391914641.sd.mp4?s=123452cc642bb8d0cae6f5f12ec312592eb19737&profile_id=164",
+  "glosses": [
+    "cued speech"
+  ],
+  "metadata": {
+    "word": "cued speech",
+    "entry_word": "Cued Speech",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391914641.sd.mp4?s=123452cc642bb8d0cae6f5f12ec312592eb19737&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cued-speech"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.653551+00:00Z"
+  }
+}

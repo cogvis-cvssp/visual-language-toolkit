@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-k7H0etdvmLc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/k7H0etdvmLc.mp4",
+  "glosses": [
+    "Valentine"
+  ],
+  "metadata": {
+    "word": "Valentine",
+    "entry_word": "valentine",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/k7H0etdvmLc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/valentine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.649764+00:00Z"
+  }
+}

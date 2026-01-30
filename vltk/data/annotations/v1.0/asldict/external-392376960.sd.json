@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392376960.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392376960.sd.mp4?s=37a5a2c492583570c6c43428c1861f7b428db957&profile_id=164",
+  "glosses": [
+    "ribbon"
+  ],
+  "metadata": {
+    "word": "ribbon",
+    "entry_word": "Medal",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392376960.sd.mp4?s=37a5a2c492583570c6c43428c1861f7b428db957&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/ribbon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.979204+00:00Z"
+  }
+}

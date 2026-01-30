@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kCfrgUj-PyM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kCfrgUj-PyM.mp4",
+  "glosses": [
+    "Islamize"
+  ],
+  "metadata": {
+    "word": "Islamize",
+    "entry_word": "islamize",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kCfrgUj-PyM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/islamize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.065867+00:00Z"
+  }
+}

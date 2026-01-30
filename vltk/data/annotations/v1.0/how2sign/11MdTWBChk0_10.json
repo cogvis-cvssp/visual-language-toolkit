@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11MdTWBChk0_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11MdTWBChk0-8-rgb_front.mp4",
+  "duration_sec": 79.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.41,
+      "end": 79.84,
+      "label": "Then when you walk, this will give you the stability that you need.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then when you walk, this will give you the stability that you need.",
+  "metadata": {
+    "video_id": "11MdTWBChk0",
+    "sentence_id": "11MdTWBChk0_10",
+    "video_name": "11MdTWBChk0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.334111+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392383775.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392383775.sd.mp4?s=0aca84543f91a4741d839bff4fa029e10ee80638&profile_id=164",
+  "glosses": [
+    "not yet"
+  ],
+  "metadata": {
+    "word": "not yet",
+    "entry_word": "Not Yet",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392383775.sd.mp4?s=0aca84543f91a4741d839bff4fa029e10ee80638&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/not-yet"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.459372+00:00Z"
+  }
+}

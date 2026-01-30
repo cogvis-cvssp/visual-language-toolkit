@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1cDoGd8wPfw_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1cDoGd8wPfw-5-rgb_front.mp4",
+  "duration_sec": 15.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.7,
+      "end": 15.18,
+      "label": "The one, the end of two and the four.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The one, the end of two and the four.",
+  "metadata": {
+    "video_id": "1cDoGd8wPfw",
+    "sentence_id": "1cDoGd8wPfw_3",
+    "video_name": "1cDoGd8wPfw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.480960+00:00Z"
+  }
+}

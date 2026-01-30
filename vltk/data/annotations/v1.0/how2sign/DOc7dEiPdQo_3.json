@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DOc7dEiPdQo_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DOc7dEiPdQo-8-rgb_front.mp4",
+  "duration_sec": 22.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.55,
+      "end": 22.92,
+      "label": "Now, if you'll look at this chain ring, this is called the chain ring, it's huge, it's fifty two teeth.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, if you'll look at this chain ring, this is called the chain ring, it's huge, it's fifty two teeth.",
+  "metadata": {
+    "video_id": "DOc7dEiPdQo",
+    "sentence_id": "DOc7dEiPdQo_3",
+    "video_name": "DOc7dEiPdQo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.729062+00:00Z"
+  }
+}

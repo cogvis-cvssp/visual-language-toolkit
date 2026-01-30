@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-social%20studies",
+  "dataset": "asldict",
+  "video_relative_path": "videos/social%20studies.mp4",
+  "glosses": [
+    "social studies"
+  ],
+  "metadata": {
+    "word": "social studies",
+    "entry_word": "social studies",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/social%20studies.mp4",
+    "word_page_link": "https://www.signasl.org/sign/social-studies"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.150346+00:00Z"
+  }
+}

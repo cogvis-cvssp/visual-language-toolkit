@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391168675.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391168675.sd.mp4?s=aae06e26bfadc7d0c30e5ef2f00385b96c99d966&profile_id=164",
+  "glosses": [
+    "toilsome"
+  ],
+  "metadata": {
+    "word": "toilsome",
+    "entry_word": "Arduous",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391168675.sd.mp4?s=aae06e26bfadc7d0c30e5ef2f00385b96c99d966&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/toilsome"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.701890+00:00Z"
+  }
+}

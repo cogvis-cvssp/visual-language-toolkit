@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395766433.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395766433.sd.mp4?s=d752cd6fea6ebe75bbf308c8c887bbd7d1212b58&profile_id=164",
+  "glosses": [
+    "cleats"
+  ],
+  "metadata": {
+    "word": "cleats",
+    "entry_word": "Cleats",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395766433.sd.mp4?s=d752cd6fea6ebe75bbf308c8c887bbd7d1212b58&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/cleats"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.678054+00:00Z"
+  }
+}

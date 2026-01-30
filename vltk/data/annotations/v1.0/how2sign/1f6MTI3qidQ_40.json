@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1f6MTI3qidQ_40",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1f6MTI3qidQ-8-rgb_front.mp4",
+  "duration_sec": 173.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 164.23,
+      "end": 173.21,
+      "label": "So now that you've learned your basic motions, we can go ahead and put them in to combinations which will then become your movements for a cheer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So now that you've learned your basic motions, we can go ahead and put them in to combinations which will then become your movements for a cheer.",
+  "metadata": {
+    "video_id": "1f6MTI3qidQ",
+    "sentence_id": "1f6MTI3qidQ_40",
+    "video_name": "1f6MTI3qidQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.582301+00:00Z"
+  }
+}

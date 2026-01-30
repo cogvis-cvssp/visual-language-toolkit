@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "02CpakICRL4_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/02CpakICRL4-8-rgb_front.mp4",
+  "duration_sec": 38.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.86,
+      "end": 38.3,
+      "label": "This throw put right spin on the disc for a lefty all the right and left things are opposite.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This throw put right spin on the disc for a lefty all the right and left things are opposite.",
+  "metadata": {
+    "video_id": "02CpakICRL4",
+    "sentence_id": "02CpakICRL4_4",
+    "video_name": "02CpakICRL4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.558287+00:00Z"
+  }
+}

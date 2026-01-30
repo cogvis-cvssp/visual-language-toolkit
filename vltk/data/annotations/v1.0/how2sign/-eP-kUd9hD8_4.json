@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-eP-kUd9hD8_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-eP-kUd9hD8-5-rgb_front.mp4",
+  "duration_sec": 52.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.1,
+      "end": 52.05,
+      "label": "Now you can imagine this.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now you can imagine this.",
+  "metadata": {
+    "video_id": "-eP-kUd9hD8",
+    "sentence_id": "-eP-kUd9hD8_4",
+    "video_name": "-eP-kUd9hD8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.409334+00:00Z"
+  }
+}

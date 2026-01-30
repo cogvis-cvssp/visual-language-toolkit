@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392543763.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392543763.sd.mp4?s=5ea62bfb4ce56d58c019e1c42038d5367da7dce9&profile_id=164",
+  "glosses": [
+    "unidentified flying object"
+  ],
+  "metadata": {
+    "word": "unidentified flying object",
+    "entry_word": "UFO",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392543763.sd.mp4?s=5ea62bfb4ce56d58c019e1c42038d5367da7dce9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/unidentified-flying-object"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.389394+00:00Z"
+  }
+}

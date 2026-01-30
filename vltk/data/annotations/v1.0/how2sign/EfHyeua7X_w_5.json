@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EfHyeua7X_w_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EfHyeua7X_w-8-rgb_front.mp4",
+  "duration_sec": 66.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.38,
+      "end": 66.44,
+      "label": "What I asked them to do by just picking up the glass and putting their nose in it, and smelling, was just to get the initial impression of the smell of a wine, or the wine's primary or first aroma, and a wine's primary or first aroma will be; smells like wine.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What I asked them to do by just picking up the glass and putting their nose in it, and smelling, was just to get the initial impression of the smell of a wine, or the wine's primary or first aroma, and a wine's primary or first aroma will be; smells like wine.",
+  "metadata": {
+    "video_id": "EfHyeua7X_w",
+    "sentence_id": "EfHyeua7X_w_5",
+    "video_name": "EfHyeua7X_w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.102205+00:00Z"
+  }
+}

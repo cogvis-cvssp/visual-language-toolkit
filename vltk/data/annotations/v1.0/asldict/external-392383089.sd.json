@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392383089.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392383089.sd.mp4?s=b817863cf143c71559b3c99ab6bc2b58c77760da&profile_id=164",
+  "glosses": [
+    "nixon richard"
+  ],
+  "metadata": {
+    "word": "nixon richard",
+    "entry_word": "Nixon Richard",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392383089.sd.mp4?s=b817863cf143c71559b3c99ab6bc2b58c77760da&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/nixon-richard"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.321359+00:00Z"
+  }
+}

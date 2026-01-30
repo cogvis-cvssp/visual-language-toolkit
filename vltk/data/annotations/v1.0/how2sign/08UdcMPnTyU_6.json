@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "08UdcMPnTyU_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/08UdcMPnTyU-5-rgb_front.mp4",
+  "duration_sec": 80.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.4,
+      "end": 80.7,
+      "label": "Working 10 to 15 reps, 3 sets on each side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Working 10 to 15 reps, 3 sets on each side.",
+  "metadata": {
+    "video_id": "08UdcMPnTyU",
+    "sentence_id": "08UdcMPnTyU_6",
+    "video_name": "08UdcMPnTyU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.734350+00:00Z"
+  }
+}

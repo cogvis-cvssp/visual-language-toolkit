@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Dna82kryPY_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Dna82kryPY-8-rgb_front.mp4",
+  "duration_sec": 66.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 56.96,
+      "end": 66.21,
+      "label": "So you take the front leg, step over to the side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you take the front leg, step over to the side.",
+  "metadata": {
+    "video_id": "3Dna82kryPY",
+    "sentence_id": "3Dna82kryPY_9",
+    "video_name": "3Dna82kryPY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.584733+00:00Z"
+  }
+}

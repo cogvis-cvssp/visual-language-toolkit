@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CeKujp1wr9o_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CeKujp1wr9o-5-rgb_front.mp4",
+  "duration_sec": 61.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 49.46,
+      "end": 61.09,
+      "label": "By mixing antifreeze with the water, it will lower the freezing point and will raise the boiling point of the liquid.",
+      "tier": "translation"
+    }
+  ],
+  "text": "By mixing antifreeze with the water, it will lower the freezing point and will raise the boiling point of the liquid.",
+  "metadata": {
+    "video_id": "CeKujp1wr9o",
+    "sentence_id": "CeKujp1wr9o_6",
+    "video_name": "CeKujp1wr9o-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.542216+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ypYKgSPHkA_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ypYKgSPHkA-8-rgb_front.mp4",
+  "duration_sec": 81.3,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.51,
+      "end": 81.3,
+      "label": "If my armor had already been extended, and I had been in mid-attack and touched, even just after I had stepped off with one foot, the touch would still be in my favor.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If my armor had already been extended, and I had been in mid-attack and touched, even just after I had stepped off with one foot, the touch would still be in my favor.",
+  "metadata": {
+    "video_id": "1ypYKgSPHkA",
+    "sentence_id": "1ypYKgSPHkA_10",
+    "video_name": "1ypYKgSPHkA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.081176+00:00Z"
+  }
+}

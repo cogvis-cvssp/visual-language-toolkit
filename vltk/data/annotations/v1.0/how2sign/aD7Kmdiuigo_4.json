@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aD7Kmdiuigo_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aD7Kmdiuigo-5-rgb_front.mp4",
+  "duration_sec": 29.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.02,
+      "end": 29.52,
+      "label": "But you have to be prepared.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But you have to be prepared.",
+  "metadata": {
+    "video_id": "aD7Kmdiuigo",
+    "sentence_id": "aD7Kmdiuigo_4",
+    "video_name": "aD7Kmdiuigo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.438275+00:00Z"
+  }
+}

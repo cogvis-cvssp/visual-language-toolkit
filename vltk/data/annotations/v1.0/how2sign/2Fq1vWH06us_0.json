@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Fq1vWH06us_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Fq1vWH06us-5-rgb_front.mp4",
+  "duration_sec": 6.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.12,
+      "end": 6.69,
+      "label": "In this video, I'm going to be talking about what I call over under.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this video, I'm going to be talking about what I call over under.",
+  "metadata": {
+    "video_id": "2Fq1vWH06us",
+    "sentence_id": "2Fq1vWH06us_0",
+    "video_name": "2Fq1vWH06us-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.304747+00:00Z"
+  }
+}

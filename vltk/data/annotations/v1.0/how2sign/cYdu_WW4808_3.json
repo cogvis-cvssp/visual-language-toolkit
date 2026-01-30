@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cYdu_WW4808_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cYdu_WW4808-5-rgb_front.mp4",
+  "duration_sec": 33.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 15.64,
+      "end": 33.52,
+      "label": "Basically it's going to have the same arm hole as your shell, as your basic sleeveless shell.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Basically it's going to have the same arm hole as your shell, as your basic sleeveless shell.",
+  "metadata": {
+    "video_id": "cYdu_WW4808",
+    "sentence_id": "cYdu_WW4808_3",
+    "video_name": "cYdu_WW4808-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.049611+00:00Z"
+  }
+}

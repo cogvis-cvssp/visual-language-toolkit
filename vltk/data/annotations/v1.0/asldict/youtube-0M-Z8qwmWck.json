@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-0M-Z8qwmWck",
+  "dataset": "asldict",
+  "video_relative_path": "videos/0M-Z8qwmWck.mp4",
+  "glosses": [
+    "loon"
+  ],
+  "metadata": {
+    "word": "loon",
+    "entry_word": "birdbrain",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/0M-Z8qwmWck.mp4",
+    "word_page_link": "https://www.signasl.org/sign/loon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.928341+00:00Z"
+  }
+}

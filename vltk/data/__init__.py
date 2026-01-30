@@ -2,8 +2,18 @@
 Data structures and loading utilities for VLTK.
 """
 
-from vltk.data.core import PoseSequence, Segment, SegmentList, Sample
-from vltk.data.formats import load_poses, save_poses, convert_poses, list_formats
+from vltk.data.core import PoseSequence, Sample, Segment, SegmentList
+from vltk.data.feature_manager import (
+    ExtractionPlan,
+    ExtractionStep,
+    FeatureAvailability,
+    FeatureConnectionConfig,
+    FeatureConnectionManager,
+    FeatureSource,
+    FeatureSummary,
+    get_feature_manager,
+)
+from vltk.data.formats import convert_poses, list_formats, load_poses, save_poses
 from vltk.data.rotations import RotationConverter, axis_angle_to_matrix, matrix_to_6d
 
 __all__ = [
@@ -12,6 +22,15 @@ __all__ = [
     "Segment",
     "SegmentList",
     "Sample",
+    # Feature management
+    "FeatureConnectionManager",
+    "FeatureConnectionConfig",
+    "FeatureSource",
+    "FeatureAvailability",
+    "FeatureSummary",
+    "ExtractionPlan",
+    "ExtractionStep",
+    "get_feature_manager",
     # Format utilities
     "load_poses",
     "save_poses",

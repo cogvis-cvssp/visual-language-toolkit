@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-A5UVy0JqplY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/A5UVy0JqplY.mp4",
+  "glosses": [
+    "Republic of Malawi"
+  ],
+  "metadata": {
+    "word": "Republic of Malawi",
+    "entry_word": "Malawi",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/A5UVy0JqplY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-malawi"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.821105+00:00Z"
+  }
+}

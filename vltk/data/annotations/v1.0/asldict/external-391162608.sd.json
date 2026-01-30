@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391162608.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391162608.sd.mp4?s=de7905bcd6b3ac08b4d508cff32fd475b6567bf9&profile_id=164",
+  "glosses": [
+    "and"
+  ],
+  "metadata": {
+    "word": "and",
+    "entry_word": "and",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391162608.sd.mp4?s=de7905bcd6b3ac08b4d508cff32fd475b6567bf9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/and"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.744235+00:00Z"
+  }
+}

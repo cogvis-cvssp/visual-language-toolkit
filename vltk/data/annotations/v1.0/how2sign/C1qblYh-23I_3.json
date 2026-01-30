@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "C1qblYh-23I_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/C1qblYh-23I-5-rgb_front.mp4",
+  "duration_sec": 22.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.45,
+      "end": 22.21,
+      "label": "I'm going to come into the warrior stance and place her arm, the opposite arm that I'll be working on over my leg so she's comfortable.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm going to come into the warrior stance and place her arm, the opposite arm that I'll be working on over my leg so she's comfortable.",
+  "metadata": {
+    "video_id": "C1qblYh-23I",
+    "sentence_id": "C1qblYh-23I_3",
+    "video_name": "C1qblYh-23I-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.400545+00:00Z"
+  }
+}

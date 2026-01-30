@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392678642.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392678642.sd.mp4?s=22e4bec69b89cb265665e27c0819cd6d1efb25cb&profile_id=164",
+  "glosses": [
+    "gluten free"
+  ],
+  "metadata": {
+    "word": "gluten free",
+    "entry_word": "Gluten Free",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392678642.sd.mp4?s=22e4bec69b89cb265665e27c0819cd6d1efb25cb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/gluten-free"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.129625+00:00Z"
+  }
+}

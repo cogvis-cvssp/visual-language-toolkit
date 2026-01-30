@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aG2-aeelqto_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aG2-aeelqto-5-rgb_front.mp4",
+  "duration_sec": 111.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 99.06,
+      "end": 111.6,
+      "label": "You don't want to leave that laptop on all the time because it will burn in an image on the screen after you know months and months of using it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You don't want to leave that laptop on all the time because it will burn in an image on the screen after you know months and months of using it.",
+  "metadata": {
+    "video_id": "aG2-aeelqto",
+    "sentence_id": "aG2-aeelqto_9",
+    "video_name": "aG2-aeelqto-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.448476+00:00Z"
+  }
+}

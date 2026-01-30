@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391911904.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391911904.sd.mp4?s=098f56a0ee4be31177cdf0ff3474503233f530b8&profile_id=164",
+  "glosses": [
+    "creepy crawly"
+  ],
+  "metadata": {
+    "word": "creepy crawly",
+    "entry_word": "Creepy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391911904.sd.mp4?s=098f56a0ee4be31177cdf0ff3474503233f530b8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/creepy-crawly"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.536770+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c2KLK-rr89U_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c2KLK-rr89U-8-rgb_front.mp4",
+  "duration_sec": 93.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 82.65,
+      "end": 93.67,
+      "label": "Bring out the claws there, it's tail is going to be up, maybe even waving a little bit, adding a couple of lines if you want to add the idea of motion.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Bring out the claws there, it's tail is going to be up, maybe even waving a little bit, adding a couple of lines if you want to add the idea of motion.",
+  "metadata": {
+    "video_id": "c2KLK-rr89U",
+    "sentence_id": "c2KLK-rr89U_17",
+    "video_name": "c2KLK-rr89U-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.936186+00:00Z"
+  }
+}

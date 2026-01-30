@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392404807.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392404807.sd.mp4?s=3e30a154f1a0e8d821dca4a2a89b719bdf05f89c&profile_id=164",
+  "glosses": [
+    "sway"
+  ],
+  "metadata": {
+    "word": "sway",
+    "entry_word": "Persuade",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392404807.sd.mp4?s=3e30a154f1a0e8d821dca4a2a89b719bdf05f89c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/sway"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.083811+00:00Z"
+  }
+}

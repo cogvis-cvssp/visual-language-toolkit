@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "18PiUlfjLEQ_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/18PiUlfjLEQ-2-rgb_front.mp4",
+  "duration_sec": 173.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 160.62,
+      "end": 173.57,
+      "label": "So when your baby drops, the bladder, which is right here, the baby's going to drop into your pelvis deeper in there and put that pressure on the bladder.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So when your baby drops, the bladder, which is right here, the baby's going to drop into your pelvis deeper in there and put that pressure on the bladder.",
+  "metadata": {
+    "video_id": "18PiUlfjLEQ",
+    "sentence_id": "18PiUlfjLEQ_23",
+    "video_name": "18PiUlfjLEQ-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.610752+00:00Z"
+  }
+}

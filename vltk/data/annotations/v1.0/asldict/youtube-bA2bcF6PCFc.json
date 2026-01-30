@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bA2bcF6PCFc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bA2bcF6PCFc.mp4",
+  "glosses": [
+    "doe"
+  ],
+  "metadata": {
+    "word": "doe",
+    "entry_word": "doe",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bA2bcF6PCFc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/doe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.672277+00:00Z"
+  }
+}

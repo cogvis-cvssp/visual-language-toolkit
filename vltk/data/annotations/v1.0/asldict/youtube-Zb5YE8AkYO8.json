@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Zb5YE8AkYO8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Zb5YE8AkYO8.mp4",
+  "glosses": [
+    "magnetize"
+  ],
+  "metadata": {
+    "word": "magnetize",
+    "entry_word": "magnetise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Zb5YE8AkYO8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/magnetize"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.079107+00:00Z"
+  }
+}

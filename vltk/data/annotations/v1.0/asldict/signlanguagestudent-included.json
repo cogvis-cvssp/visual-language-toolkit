@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-included",
+  "dataset": "asldict",
+  "video_relative_path": "videos/included.mp4",
+  "glosses": [
+    "included"
+  ],
+  "metadata": {
+    "word": "included",
+    "entry_word": "included",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/included.mp4",
+    "word_page_link": "https://www.signasl.org/sign/included"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.645469+00:00Z"
+  }
+}

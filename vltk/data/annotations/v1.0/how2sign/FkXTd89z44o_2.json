@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FkXTd89z44o_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FkXTd89z44o-5-rgb_front.mp4",
+  "duration_sec": 15.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.84,
+      "end": 15.5,
+      "label": "In this segment I'm going to show a tip on how to get your sideburns even.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this segment I'm going to show a tip on how to get your sideburns even.",
+  "metadata": {
+    "video_id": "FkXTd89z44o",
+    "sentence_id": "FkXTd89z44o_2",
+    "video_name": "FkXTd89z44o-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.289547+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392164174.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392164174.sd.mp4?s=8f2cdf93cf4b9a383cdeeffb2e1bbe146ba82a5a&profile_id=164",
+  "glosses": [
+    "tag on"
+  ],
+  "metadata": {
+    "word": "tag on",
+    "entry_word": "Hang On",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392164174.sd.mp4?s=8f2cdf93cf4b9a383cdeeffb2e1bbe146ba82a5a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tag-on"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.178227+00:00Z"
+  }
+}

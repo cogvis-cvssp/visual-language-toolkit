@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Wi6OXn18YZw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Wi6OXn18YZw.mp4",
+  "glosses": [
+    "very well"
+  ],
+  "metadata": {
+    "word": "very well",
+    "entry_word": "alright",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Wi6OXn18YZw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/very-well"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.735609+00:00Z"
+  }
+}

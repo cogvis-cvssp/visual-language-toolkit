@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1mrUTikYY-c_33",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1mrUTikYY-c-11-rgb_front.mp4",
+  "duration_sec": 127.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 123.9,
+      "end": 127.14,
+      "label": "And, what it is it is just a finely chopped fiber glass.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, what it is it is just a finely chopped fiber glass.",
+  "metadata": {
+    "video_id": "1mrUTikYY-c",
+    "sentence_id": "1mrUTikYY-c_33",
+    "video_name": "1mrUTikYY-c-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.859406+00:00Z"
+  }
+}

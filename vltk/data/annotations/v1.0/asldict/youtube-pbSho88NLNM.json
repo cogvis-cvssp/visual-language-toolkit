@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pbSho88NLNM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pbSho88NLNM.mp4",
+  "glosses": [
+    "provoke"
+  ],
+  "metadata": {
+    "word": "provoke",
+    "entry_word": "hassle",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pbSho88NLNM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/provoke"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.099283+00:00Z"
+  }
+}

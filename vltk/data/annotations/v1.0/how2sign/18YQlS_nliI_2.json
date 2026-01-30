@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "18YQlS_nliI_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/18YQlS_nliI-8-rgb_front.mp4",
+  "duration_sec": 22.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.52,
+      "end": 22.29,
+      "label": "You learned a little bit of why to chose minerals over the over the counter products, how to apply and course our different materials needed to apply our different application.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You learned a little bit of why to chose minerals over the over the counter products, how to apply and course our different materials needed to apply our different application.",
+  "metadata": {
+    "video_id": "18YQlS_nliI",
+    "sentence_id": "18YQlS_nliI_2",
+    "video_name": "18YQlS_nliI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.613155+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391967862.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391967862.sd.mp4?s=ee968686fc96abd3ab531b915b0f6e431fc32bdd&profile_id=164",
+  "glosses": [
+    "diamond"
+  ],
+  "metadata": {
+    "word": "diamond",
+    "entry_word": "Diamond",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391967862.sd.mp4?s=ee968686fc96abd3ab531b915b0f6e431fc32bdd&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/diamond"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.338522+00:00Z"
+  }
+}

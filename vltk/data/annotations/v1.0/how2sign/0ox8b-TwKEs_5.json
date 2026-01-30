@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0ox8b-TwKEs_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0ox8b-TwKEs-5-rgb_front.mp4",
+  "duration_sec": 75.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.01,
+      "end": 75.81,
+      "label": "And some of these websites even have questionnaires.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And some of these websites even have questionnaires.",
+  "metadata": {
+    "video_id": "0ox8b-TwKEs",
+    "sentence_id": "0ox8b-TwKEs_5",
+    "video_name": "0ox8b-TwKEs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.008585+00:00Z"
+  }
+}

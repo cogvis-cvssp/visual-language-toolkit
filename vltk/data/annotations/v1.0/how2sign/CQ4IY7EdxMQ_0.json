@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CQ4IY7EdxMQ_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CQ4IY7EdxMQ-3-rgb_front.mp4",
+  "duration_sec": 0.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.07,
+      "end": 0.38,
+      "label": "O.k.",
+      "tier": "translation"
+    }
+  ],
+  "text": "O.k.",
+  "metadata": {
+    "video_id": "CQ4IY7EdxMQ",
+    "sentence_id": "CQ4IY7EdxMQ_0",
+    "video_name": "CQ4IY7EdxMQ-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.487669+00:00Z"
+  }
+}

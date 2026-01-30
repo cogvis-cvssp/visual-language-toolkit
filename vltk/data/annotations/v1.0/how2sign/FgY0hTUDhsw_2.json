@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FgY0hTUDhsw_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FgY0hTUDhsw-5-rgb_front.mp4",
+  "duration_sec": 10.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 7.99,
+      "end": 10.18,
+      "label": "They have to cover your entire shin.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They have to cover your entire shin.",
+  "metadata": {
+    "video_id": "FgY0hTUDhsw",
+    "sentence_id": "FgY0hTUDhsw_2",
+    "video_name": "FgY0hTUDhsw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.282047+00:00Z"
+  }
+}

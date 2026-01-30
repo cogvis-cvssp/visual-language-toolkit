@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1UAQ4pUqRwo_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1UAQ4pUqRwo-3-rgb_front.mp4",
+  "duration_sec": 53.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 51.77,
+      "end": 53.36,
+      "label": "You gotta work really hard.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You gotta work really hard.",
+  "metadata": {
+    "video_id": "1UAQ4pUqRwo",
+    "sentence_id": "1UAQ4pUqRwo_8",
+    "video_name": "1UAQ4pUqRwo-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.177367+00:00Z"
+  }
+}

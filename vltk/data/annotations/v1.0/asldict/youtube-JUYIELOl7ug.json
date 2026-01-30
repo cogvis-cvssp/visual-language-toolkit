@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-JUYIELOl7ug",
+  "dataset": "asldict",
+  "video_relative_path": "videos/JUYIELOl7ug.mp4",
+  "glosses": [
+    "treeline"
+  ],
+  "metadata": {
+    "word": "treeline",
+    "entry_word": "timberline",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/JUYIELOl7ug.mp4",
+    "word_page_link": "https://www.signasl.org/sign/treeline"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.926816+00:00Z"
+  }
+}

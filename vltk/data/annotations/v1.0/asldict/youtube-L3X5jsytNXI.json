@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-L3X5jsytNXI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/L3X5jsytNXI.mp4",
+  "glosses": [
+    "lightfaced"
+  ],
+  "metadata": {
+    "word": "lightfaced",
+    "entry_word": "lightfaced",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/L3X5jsytNXI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lightfaced"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.717561+00:00Z"
+  }
+}

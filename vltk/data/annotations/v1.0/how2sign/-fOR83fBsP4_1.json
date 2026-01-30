@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fOR83fBsP4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fOR83fBsP4-3-rgb_front.mp4",
+  "duration_sec": 10.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 2.1,
+      "end": 10.73,
+      "label": "I wanted to talk to you about some things not to do when training your bird.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I wanted to talk to you about some things not to do when training your bird.",
+  "metadata": {
+    "video_id": "-fOR83fBsP4",
+    "sentence_id": "-fOR83fBsP4_1",
+    "video_name": "-fOR83fBsP4-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.443905+00:00Z"
+  }
+}

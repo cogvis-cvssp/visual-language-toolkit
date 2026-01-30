@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "valleybible-Apostle",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Apostle.mp4",
+  "glosses": [
+    "apostles"
+  ],
+  "metadata": {
+    "word": "apostles",
+    "entry_word": "Apostle",
+    "entry_source": "Valley Bible",
+    "video_link": "https://media.signbsl.com/videos/asl/valleybible/mp4/Apostle.mp4",
+    "word_page_link": "https://www.signasl.org/sign/apostles"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.926330+00:00Z"
+  }
+}

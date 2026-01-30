@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-goal",
+  "dataset": "asldict",
+  "video_relative_path": "videos/goal.mp4",
+  "glosses": [
+    "goal"
+  ],
+  "metadata": {
+    "word": "goal",
+    "entry_word": "goal",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/goal.mp4",
+    "word_page_link": "https://www.signasl.org/sign/goal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.145720+00:00Z"
+  }
+}

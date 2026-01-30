@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BvrPJdRBNp8_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BvrPJdRBNp8-3-rgb_front.mp4",
+  "duration_sec": 10.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.49,
+      "end": 10.41,
+      "label": "OK, so I've been giving you a breakdown on the copper foiling as far as materials for your foiled glass project.",
+      "tier": "translation"
+    }
+  ],
+  "text": "OK, so I've been giving you a breakdown on the copper foiling as far as materials for your foiled glass project.",
+  "metadata": {
+    "video_id": "BvrPJdRBNp8",
+    "sentence_id": "BvrPJdRBNp8_0",
+    "video_name": "BvrPJdRBNp8-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.395776+00:00Z"
+  }
+}

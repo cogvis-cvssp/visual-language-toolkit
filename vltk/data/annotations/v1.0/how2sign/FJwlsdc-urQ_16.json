@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FJwlsdc-urQ_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FJwlsdc-urQ-8-rgb_front.mp4",
+  "duration_sec": 76.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.23,
+      "end": 76.4,
+      "label": "Leave it close to the hair, follow the hair shaft all the way down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Leave it close to the hair, follow the hair shaft all the way down.",
+  "metadata": {
+    "video_id": "FJwlsdc-urQ",
+    "sentence_id": "FJwlsdc-urQ_16",
+    "video_name": "FJwlsdc-urQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.222886+00:00Z"
+  }
+}

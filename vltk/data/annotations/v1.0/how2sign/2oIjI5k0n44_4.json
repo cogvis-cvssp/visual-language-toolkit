@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2oIjI5k0n44_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2oIjI5k0n44-5-rgb_front.mp4",
+  "duration_sec": 34.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.38,
+      "end": 34.37,
+      "label": "Now we walk to the right, look right, sweep the left knee.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now we walk to the right, look right, sweep the left knee.",
+  "metadata": {
+    "video_id": "2oIjI5k0n44",
+    "sentence_id": "2oIjI5k0n44_4",
+    "video_name": "2oIjI5k0n44-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.474175+00:00Z"
+  }
+}

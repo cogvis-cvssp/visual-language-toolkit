@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392671870.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392671870.sd.mp4?s=30b521a1710cf664777acbc03645d4c5513dddf0&profile_id=164",
+  "glosses": [
+    "forget"
+  ],
+  "metadata": {
+    "word": "forget",
+    "entry_word": "Draw A Blank",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392671870.sd.mp4?s=30b521a1710cf664777acbc03645d4c5513dddf0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/forget"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.416924+00:00Z"
+  }
+}

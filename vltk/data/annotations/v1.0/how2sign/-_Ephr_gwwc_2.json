@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-_Ephr_gwwc_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-_Ephr_gwwc-8-rgb_front.mp4",
+  "duration_sec": 14.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.19,
+      "end": 14.68,
+      "label": "Once they've seen a urinalysis and can determine if there's an infection present, then generally antibiotics are going to be needed to treat them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once they've seen a urinalysis and can determine if there's an infection present, then generally antibiotics are going to be needed to treat them.",
+  "metadata": {
+    "video_id": "-_Ephr_gwwc",
+    "sentence_id": "-_Ephr_gwwc_2",
+    "video_name": "-_Ephr_gwwc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.302725+00:00Z"
+  }
+}

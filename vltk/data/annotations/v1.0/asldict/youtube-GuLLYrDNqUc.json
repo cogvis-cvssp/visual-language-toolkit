@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GuLLYrDNqUc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GuLLYrDNqUc.mp4",
+  "glosses": [
+    "bulletproof"
+  ],
+  "metadata": {
+    "word": "bulletproof",
+    "entry_word": "bulletproof",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GuLLYrDNqUc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bulletproof"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.718666+00:00Z"
+  }
+}

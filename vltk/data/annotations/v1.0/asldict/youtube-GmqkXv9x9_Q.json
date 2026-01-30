@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GmqkXv9x9_Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GmqkXv9x9_Q.mp4",
+  "glosses": [
+    "judged"
+  ],
+  "metadata": {
+    "word": "judged",
+    "entry_word": "judged",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GmqkXv9x9_Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/judged"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.230049+00:00Z"
+  }
+}

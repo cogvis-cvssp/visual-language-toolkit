@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392645815.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392645815.sd.mp4?s=d0c90a4085faac20052251b83f75e00ec4ced852&profile_id=164",
+  "glosses": [
+    "avalanche"
+  ],
+  "metadata": {
+    "word": "avalanche",
+    "entry_word": "Avalanche",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392645815.sd.mp4?s=d0c90a4085faac20052251b83f75e00ec4ced852&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/avalanche"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.357431+00:00Z"
+  }
+}

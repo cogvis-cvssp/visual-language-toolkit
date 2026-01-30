@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bcWI0N1pIq0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bcWI0N1pIq0.mp4",
+  "glosses": [
+    "light on"
+  ],
+  "metadata": {
+    "word": "light on",
+    "entry_word": "LIGHT ON",
+    "entry_source": "Valencia ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bcWI0N1pIq0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/light-on"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.725246+00:00Z"
+  }
+}

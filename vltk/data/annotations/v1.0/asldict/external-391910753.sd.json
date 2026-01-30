@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391910753.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391910753.sd.mp4?s=f0ceaaf163de6f48ac052f904a64218621ef0b47&profile_id=164",
+  "glosses": [
+    "court reporter"
+  ],
+  "metadata": {
+    "word": "court reporter",
+    "entry_word": "Court Reporter",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391910753.sd.mp4?s=f0ceaaf163de6f48ac052f904a64218621ef0b47&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/court-reporter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.425283+00:00Z"
+  }
+}

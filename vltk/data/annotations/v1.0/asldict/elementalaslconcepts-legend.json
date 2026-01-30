@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-legend",
+  "dataset": "asldict",
+  "video_relative_path": "videos/legend.mp4",
+  "glosses": [
+    "legend"
+  ],
+  "metadata": {
+    "word": "legend",
+    "entry_word": "legend",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/legend.mp4",
+    "word_page_link": "https://www.signasl.org/sign/legend"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.617916+00:00Z"
+  }
+}

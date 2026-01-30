@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392153676.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392153676.sd.mp4?s=168ae9152b128bb69a37aee9b0ae4a523560a543&profile_id=164",
+  "glosses": [
+    "salutations"
+  ],
+  "metadata": {
+    "word": "salutations",
+    "entry_word": "Greeting",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392153676.sd.mp4?s=168ae9152b128bb69a37aee9b0ae4a523560a543&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/salutations"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.243613+00:00Z"
+  }
+}

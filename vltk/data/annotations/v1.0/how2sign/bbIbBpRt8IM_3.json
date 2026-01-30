@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bbIbBpRt8IM_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bbIbBpRt8IM-5-rgb_front.mp4",
+  "duration_sec": 56.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.35,
+      "end": 56.56,
+      "label": "I mean, it does fill in the gouge, but it doesn't make it nice and flat, so what you're going to need to do with that, again is, same exact sort of thing as the Base Grind.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I mean, it does fill in the gouge, but it doesn't make it nice and flat, so what you're going to need to do with that, again is, same exact sort of thing as the Base Grind.",
+  "metadata": {
+    "video_id": "bbIbBpRt8IM",
+    "sentence_id": "bbIbBpRt8IM_3",
+    "video_name": "bbIbBpRt8IM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.774275+00:00Z"
+  }
+}

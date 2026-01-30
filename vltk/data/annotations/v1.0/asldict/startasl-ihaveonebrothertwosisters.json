@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-ihaveonebrothertwosisters",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ihaveonebrothertwosisters.mp4",
+  "glosses": [
+    "i have one brother two sisters"
+  ],
+  "metadata": {
+    "word": "i have one brother two sisters",
+    "entry_word": "i have one brother two sisters",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/ihaveonebrothertwosisters.mp4",
+    "word_page_link": "https://www.signasl.org/sign/i-have-one-brother-two-sisters"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.472475+00:00Z"
+  }
+}

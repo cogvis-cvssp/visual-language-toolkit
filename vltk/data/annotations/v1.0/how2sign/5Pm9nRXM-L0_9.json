@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5Pm9nRXM-L0_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5Pm9nRXM-L0-8-rgb_front.mp4",
+  "duration_sec": 51.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 43.04,
+      "end": 51.76,
+      "label": "You release the dog as you give the dog, as you give the command to search, and when the dog finds you he gets tons of praise, and and it's just this big game.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You release the dog as you give the dog, as you give the command to search, and when the dog finds you he gets tons of praise, and and it's just this big game.",
+  "metadata": {
+    "video_id": "5Pm9nRXM-L0",
+    "sentence_id": "5Pm9nRXM-L0_9",
+    "video_name": "5Pm9nRXM-L0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.073081+00:00Z"
+  }
+}

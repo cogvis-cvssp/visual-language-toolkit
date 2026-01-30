@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-AQSx2WclMEI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/AQSx2WclMEI.mp4",
+  "glosses": [
+    "bashful"
+  ],
+  "metadata": {
+    "word": "bashful",
+    "entry_word": "bashful",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/AQSx2WclMEI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bashful"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.645220+00:00Z"
+  }
+}

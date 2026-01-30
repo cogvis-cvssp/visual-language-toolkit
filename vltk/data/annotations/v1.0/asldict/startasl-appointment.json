@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-appointment",
+  "dataset": "asldict",
+  "video_relative_path": "videos/appointment.mp4",
+  "glosses": [
+    "reserve"
+  ],
+  "metadata": {
+    "word": "reserve",
+    "entry_word": "reserve",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/appointment.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reserve"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.851799+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392430167.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392430167.sd.mp4?s=e85eed9071e52dd6ad0d7ec0fb1015ec5a13249d&profile_id=164",
+  "glosses": [
+    "register"
+  ],
+  "metadata": {
+    "word": "register",
+    "entry_word": "Register",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392430167.sd.mp4?s=e85eed9071e52dd6ad0d7ec0fb1015ec5a13249d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/register"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.645899+00:00Z"
+  }
+}

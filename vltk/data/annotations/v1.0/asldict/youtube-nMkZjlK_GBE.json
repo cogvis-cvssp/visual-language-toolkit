@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-nMkZjlK_GBE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nMkZjlK_GBE.mp4",
+  "glosses": [
+    "tone"
+  ],
+  "metadata": {
+    "word": "tone",
+    "entry_word": "tone",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/nMkZjlK_GBE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tone"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.719845+00:00Z"
+  }
+}

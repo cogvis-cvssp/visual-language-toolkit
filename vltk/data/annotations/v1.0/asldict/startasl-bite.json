@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-bite",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bite.mp4",
+  "glosses": [
+    "seize with teeth"
+  ],
+  "metadata": {
+    "word": "seize with teeth",
+    "entry_word": "bite",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/bite.mp4",
+    "word_page_link": "https://www.signasl.org/sign/seize-with-teeth"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.496875+00:00Z"
+  }
+}

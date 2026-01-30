@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-9Kic0QsCYs_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-9Kic0QsCYs-8-rgb_front.mp4",
+  "duration_sec": 4.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.87,
+      "end": 4.9,
+      "label": "I'm the owner and chef of Kashmir Indian Restaurant in Budapest.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm the owner and chef of Kashmir Indian Restaurant in Budapest.",
+  "metadata": {
+    "video_id": "-9Kic0QsCYs",
+    "sentence_id": "-9Kic0QsCYs_2",
+    "video_name": "-9Kic0QsCYs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.156519+00:00Z"
+  }
+}

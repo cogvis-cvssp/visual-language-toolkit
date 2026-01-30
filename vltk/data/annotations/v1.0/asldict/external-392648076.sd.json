@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392648076.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392648076.sd.mp4?s=f0a0b69069659bb6079d656fe298396e0b50f517&profile_id=164",
+  "glosses": [
+    "uppish"
+  ],
+  "metadata": {
+    "word": "uppish",
+    "entry_word": "Big Headed",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392648076.sd.mp4?s=f0a0b69069659bb6079d656fe298396e0b50f517&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/uppish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.584753+00:00Z"
+  }
+}

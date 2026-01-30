@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mK2EDY2mbPw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mK2EDY2mbPw.mp4",
+  "glosses": [
+    "incendiary bomb"
+  ],
+  "metadata": {
+    "word": "incendiary bomb",
+    "entry_word": "incendiaries",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mK2EDY2mbPw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/incendiary-bomb"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.629589+00:00Z"
+  }
+}

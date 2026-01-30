@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cQBrXCcfDyc_42",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cQBrXCcfDyc-5-rgb_front.mp4",
+  "duration_sec": 212.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 205.24,
+      "end": 212.07,
+      "label": "So, they give me the dollar in my hand.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, they give me the dollar in my hand.",
+  "metadata": {
+    "video_id": "cQBrXCcfDyc",
+    "sentence_id": "cQBrXCcfDyc_42",
+    "video_name": "cQBrXCcfDyc-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.016712+00:00Z"
+  }
+}

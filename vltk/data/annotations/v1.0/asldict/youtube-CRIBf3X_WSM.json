@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CRIBf3X_WSM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CRIBf3X_WSM.mp4",
+  "glosses": [
+    "readying"
+  ],
+  "metadata": {
+    "word": "readying",
+    "entry_word": "preparation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CRIBf3X_WSM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/readying"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.454993+00:00Z"
+  }
+}

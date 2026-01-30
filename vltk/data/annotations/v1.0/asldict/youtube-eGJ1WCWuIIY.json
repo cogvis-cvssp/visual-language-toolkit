@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-eGJ1WCWuIIY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/eGJ1WCWuIIY.mp4",
+  "glosses": [
+    "swoon"
+  ],
+  "metadata": {
+    "word": "swoon",
+    "entry_word": "swoon",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/eGJ1WCWuIIY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/swoon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.127484+00:00Z"
+  }
+}

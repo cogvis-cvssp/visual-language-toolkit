@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-dz_y2gIOWzE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dz_y2gIOWzE.mp4",
+  "glosses": [
+    "switch hit"
+  ],
+  "metadata": {
+    "word": "switch hit",
+    "entry_word": "switch hit",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/dz_y2gIOWzE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/switch-hit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.121368+00:00Z"
+  }
+}

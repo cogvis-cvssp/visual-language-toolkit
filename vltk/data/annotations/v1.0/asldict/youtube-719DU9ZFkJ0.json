@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-719DU9ZFkJ0",
+  "dataset": "asldict",
+  "video_relative_path": "videos/719DU9ZFkJ0.mp4",
+  "glosses": [
+    "Malaysia"
+  ],
+  "metadata": {
+    "word": "Malaysia",
+    "entry_word": "malaysia",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/719DU9ZFkJ0.mp4",
+    "word_page_link": "https://www.signasl.org/sign/malaysia"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.137061+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DiLm4237V8s_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DiLm4237V8s-8-rgb_front.mp4",
+  "duration_sec": 44.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.67,
+      "end": 44.01,
+      "label": "You want to make sure that he is able to determine your dog's personality and ask questions.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You want to make sure that he is able to determine your dog's personality and ask questions.",
+  "metadata": {
+    "video_id": "DiLm4237V8s",
+    "sentence_id": "DiLm4237V8s_5",
+    "video_name": "DiLm4237V8s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.853487+00:00Z"
+  }
+}

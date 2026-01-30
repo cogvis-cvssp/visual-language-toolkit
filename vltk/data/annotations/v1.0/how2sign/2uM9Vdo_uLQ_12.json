@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2uM9Vdo_uLQ_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2uM9Vdo_uLQ-8-rgb_front.mp4",
+  "duration_sec": 50.38,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.04,
+      "end": 50.38,
+      "label": "So Daniel comes in, I'm here, to the side, catch that leg, and load him up on your hips.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So Daniel comes in, I'm here, to the side, catch that leg, and load him up on your hips.",
+  "metadata": {
+    "video_id": "2uM9Vdo_uLQ",
+    "sentence_id": "2uM9Vdo_uLQ_12",
+    "video_name": "2uM9Vdo_uLQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.510416+00:00Z"
+  }
+}

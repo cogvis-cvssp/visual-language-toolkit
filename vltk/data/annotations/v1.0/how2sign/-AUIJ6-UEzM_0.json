@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-AUIJ6-UEzM_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-AUIJ6-UEzM-8-rgb_front.mp4",
+  "duration_sec": 12.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.9,
+      "end": 12.78,
+      "label": "And you've learned today a lot of different ways to set up adaptable seating, adaptable paddles, paddling techniques, and so forth, for adaptive canoeing programs for people with disabilities.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you've learned today a lot of different ways to set up adaptable seating, adaptable paddles, paddling techniques, and so forth, for adaptive canoeing programs for people with disabilities.",
+  "metadata": {
+    "video_id": "-AUIJ6-UEzM",
+    "sentence_id": "-AUIJ6-UEzM_0",
+    "video_name": "-AUIJ6-UEzM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.183539+00:00Z"
+  }
+}

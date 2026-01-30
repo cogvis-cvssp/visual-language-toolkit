@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392437131.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392437131.sd.mp4?s=dec25d02af4532b2ec843b953238db8b8f6ae5ee&profile_id=164",
+  "glosses": [
+    "remove"
+  ],
+  "metadata": {
+    "word": "remove",
+    "entry_word": "remove",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392437131.sd.mp4?s=dec25d02af4532b2ec843b953238db8b8f6ae5ee&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/remove"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.742313+00:00Z"
+  }
+}

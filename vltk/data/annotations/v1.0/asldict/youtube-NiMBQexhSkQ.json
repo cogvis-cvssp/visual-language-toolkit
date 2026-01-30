@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NiMBQexhSkQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NiMBQexhSkQ.mp4",
+  "glosses": [
+    "tier"
+  ],
+  "metadata": {
+    "word": "tier",
+    "entry_word": "tier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NiMBQexhSkQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.598859+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2uw1MV-N3Ec_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2uw1MV-N3Ec-3-rgb_front.mp4",
+  "duration_sec": 60.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 46.87,
+      "end": 60.46,
+      "label": "And beach volleyball is used every once and a while, but not a whole lot, because the sand is very unstable, and you can't get a good, you can't get your hand on the ground, and have a flat surface to get up the volleyball.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And beach volleyball is used every once and a while, but not a whole lot, because the sand is very unstable, and you can't get a good, you can't get your hand on the ground, and have a flat surface to get up the volleyball.",
+  "metadata": {
+    "video_id": "2uw1MV-N3Ec",
+    "sentence_id": "2uw1MV-N3Ec_4",
+    "video_name": "2uw1MV-N3Ec-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.517413+00:00Z"
+  }
+}

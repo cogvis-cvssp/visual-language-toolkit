@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BoBx1pDyFog_35",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BoBx1pDyFog-8-rgb_front.mp4",
+  "duration_sec": 219.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 214.24,
+      "end": 219.95,
+      "label": "You'll notice here that the distance between the rod and my forearm or wrist is 45 degrees.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You'll notice here that the distance between the rod and my forearm or wrist is 45 degrees.",
+  "metadata": {
+    "video_id": "BoBx1pDyFog",
+    "sentence_id": "BoBx1pDyFog_35",
+    "video_name": "BoBx1pDyFog-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.366508+00:00Z"
+  }
+}

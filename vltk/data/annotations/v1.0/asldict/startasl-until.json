@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-until",
+  "dataset": "asldict",
+  "video_relative_path": "videos/until.mp4",
+  "glosses": [
+    "until"
+  ],
+  "metadata": {
+    "word": "until",
+    "entry_word": "until",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/until.mp4",
+    "word_page_link": "https://www.signasl.org/sign/until"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.545280+00:00Z"
+  }
+}

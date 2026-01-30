@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-lonely",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lonely.mp4",
+  "glosses": [
+    "lonesome"
+  ],
+  "metadata": {
+    "word": "lonesome",
+    "entry_word": "lonely",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/lonely.mp4",
+    "word_page_link": "https://www.signasl.org/sign/lonesome"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.891811+00:00Z"
+  }
+}

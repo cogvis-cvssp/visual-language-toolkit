@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Aq_KJZR-2w_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Aq_KJZR-2w-5-rgb_front.mp4",
+  "duration_sec": 24.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.39,
+      "end": 24.8,
+      "label": "So I'm going to ask Faith to just turn back on the diagonal and come in to her Gomukasan legs, cow face.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So I'm going to ask Faith to just turn back on the diagonal and come in to her Gomukasan legs, cow face.",
+  "metadata": {
+    "video_id": "3Aq_KJZR-2w",
+    "sentence_id": "3Aq_KJZR-2w_1",
+    "video_name": "3Aq_KJZR-2w-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.563826+00:00Z"
+  }
+}

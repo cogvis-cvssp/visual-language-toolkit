@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3TH0mPZ3gbE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3TH0mPZ3gbE.mp4",
+  "glosses": [
+    "you"
+  ],
+  "metadata": {
+    "word": "you",
+    "entry_word": "you",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3TH0mPZ3gbE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/you"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.394309+00:00Z"
+  }
+}

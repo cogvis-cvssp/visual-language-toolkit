@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-LjvXt7oBMZY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LjvXt7oBMZY.mp4",
+  "glosses": [
+    "noneffective"
+  ],
+  "metadata": {
+    "word": "noneffective",
+    "entry_word": "noneffective",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/LjvXt7oBMZY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/noneffective"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.366600+00:00Z"
+  }
+}

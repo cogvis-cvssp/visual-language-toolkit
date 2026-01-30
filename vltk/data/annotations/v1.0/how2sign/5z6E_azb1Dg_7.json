@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5z6E_azb1Dg_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5z6E_azb1Dg-3-rgb_front.mp4",
+  "duration_sec": 25.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.55,
+      "end": 25.51,
+      "label": "Now, I know I only dropped one stitch that time, but let's pretend that I had dropped another just for practice.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, I know I only dropped one stitch that time, but let's pretend that I had dropped another just for practice.",
+  "metadata": {
+    "video_id": "5z6E_azb1Dg",
+    "sentence_id": "5z6E_azb1Dg_7",
+    "video_name": "5z6E_azb1Dg-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.226696+00:00Z"
+  }
+}

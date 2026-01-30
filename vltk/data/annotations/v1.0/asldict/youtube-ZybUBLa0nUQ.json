@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ZybUBLa0nUQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ZybUBLa0nUQ.mp4",
+  "glosses": [
+    "shrinking"
+  ],
+  "metadata": {
+    "word": "shrinking",
+    "entry_word": "shrinking",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ZybUBLa0nUQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shrinking"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.797683+00:00Z"
+  }
+}

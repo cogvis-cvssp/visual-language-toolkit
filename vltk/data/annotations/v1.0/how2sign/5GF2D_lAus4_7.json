@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5GF2D_lAus4_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5GF2D_lAus4-8-rgb_front.mp4",
+  "duration_sec": 63.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 44.44,
+      "end": 63.59,
+      "label": "Now obviously if you get a ten inch fish, yeah he could live in here but, you get to a ten inch fish Oscar, something like that, you're going to want to go with a bigger tank, cause that's not going to be really fair to the fish to go with a ten inch fish in this, this, this small of a tank, wouldn't be fair to, to, the fish and you wouldn't enjoy it either.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now obviously if you get a ten inch fish, yeah he could live in here but, you get to a ten inch fish Oscar, something like that, you're going to want to go with a bigger tank, cause that's not going to be really fair to the fish to go with a ten inch fish in this, this, this small of a tank, wouldn't be fair to, to, the fish and you wouldn't enjoy it either.",
+  "metadata": {
+    "video_id": "5GF2D_lAus4",
+    "sentence_id": "5GF2D_lAus4_7",
+    "video_name": "5GF2D_lAus4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.050569+00:00Z"
+  }
+}

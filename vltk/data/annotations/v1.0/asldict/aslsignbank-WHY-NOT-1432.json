@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-WHY-NOT-1432",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WHY-NOT-1432.mp4",
+  "glosses": [
+    "why not"
+  ],
+  "metadata": {
+    "word": "why not",
+    "entry_word": "why not",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/WHY-NOT-1432.mp4",
+    "word_page_link": "https://www.signasl.org/sign/why-not"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.135891+00:00Z"
+  }
+}

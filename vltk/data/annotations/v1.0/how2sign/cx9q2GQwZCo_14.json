@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cx9q2GQwZCo_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cx9q2GQwZCo-8-rgb_front.mp4",
+  "duration_sec": 76.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.33,
+      "end": 76.54,
+      "label": "You've got your headrest which is really padded and that's really nice, you've got your chest plate, you see this one moves up and down, you've got your seat, you've got your leg guards and you've got your hand rest, your forearm rest.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You've got your headrest which is really padded and that's really nice, you've got your chest plate, you see this one moves up and down, you've got your seat, you've got your leg guards and you've got your hand rest, your forearm rest.",
+  "metadata": {
+    "video_id": "cx9q2GQwZCo",
+    "sentence_id": "cx9q2GQwZCo_14",
+    "video_name": "cx9q2GQwZCo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.143500+00:00Z"
+  }
+}

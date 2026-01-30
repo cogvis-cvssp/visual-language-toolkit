@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BRBt1zOfZnc_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BRBt1zOfZnc-3-rgb_front.mp4",
+  "duration_sec": 61.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 58.06,
+      "end": 61.57,
+      "label": "We sort of feed off each other.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We sort of feed off each other.",
+  "metadata": {
+    "video_id": "BRBt1zOfZnc",
+    "sentence_id": "BRBt1zOfZnc_9",
+    "video_name": "BRBt1zOfZnc-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.280981+00:00Z"
+  }
+}

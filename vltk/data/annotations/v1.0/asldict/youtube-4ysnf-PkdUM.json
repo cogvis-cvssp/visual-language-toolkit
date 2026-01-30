@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-4ysnf-PkdUM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/4ysnf-PkdUM.mp4",
+  "glosses": [
+    "budding"
+  ],
+  "metadata": {
+    "word": "budding",
+    "entry_word": "budding",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/4ysnf-PkdUM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/budding"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.688492+00:00Z"
+  }
+}

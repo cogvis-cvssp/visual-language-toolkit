@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-a9uCz7Bo5E_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-a9uCz7Bo5E-8-rgb_front.mp4",
+  "duration_sec": 209.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 204.38,
+      "end": 209.64,
+      "label": "But if you're wanting something that looks more like a real animal, then you might want to do snake like slitted pupils.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But if you're wanting something that looks more like a real animal, then you might want to do snake like slitted pupils.",
+  "metadata": {
+    "video_id": "-a9uCz7Bo5E",
+    "sentence_id": "-a9uCz7Bo5E_19",
+    "video_name": "-a9uCz7Bo5E-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.306337+00:00Z"
+  }
+}

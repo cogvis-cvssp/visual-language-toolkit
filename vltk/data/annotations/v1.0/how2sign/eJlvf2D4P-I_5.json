@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eJlvf2D4P-I_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eJlvf2D4P-I-5-rgb_front.mp4",
+  "duration_sec": 40.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.85,
+      "end": 40.82,
+      "label": "But if you want to go separate ways then you can actually buy an infuser that suits you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But if you want to go separate ways then you can actually buy an infuser that suits you.",
+  "metadata": {
+    "video_id": "eJlvf2D4P-I",
+    "sentence_id": "eJlvf2D4P-I_5",
+    "video_name": "eJlvf2D4P-I-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.413596+00:00Z"
+  }
+}

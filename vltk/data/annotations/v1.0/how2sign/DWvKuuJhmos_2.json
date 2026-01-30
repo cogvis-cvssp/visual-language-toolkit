@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DWvKuuJhmos_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DWvKuuJhmos-8-rgb_front.mp4",
+  "duration_sec": 8.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 4.4,
+      "end": 8.32,
+      "label": "And we're going to talk about self-image and writing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And we're going to talk about self-image and writing.",
+  "metadata": {
+    "video_id": "DWvKuuJhmos",
+    "sentence_id": "DWvKuuJhmos_2",
+    "video_name": "DWvKuuJhmos-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.780136+00:00Z"
+  }
+}

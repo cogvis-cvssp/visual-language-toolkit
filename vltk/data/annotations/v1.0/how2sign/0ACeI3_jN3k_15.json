@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0ACeI3_jN3k_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0ACeI3_jN3k-8-rgb_front.mp4",
+  "duration_sec": 62.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.67,
+      "end": 62.1,
+      "label": "Make that, get them to know you a little bit so they feel comfortable working with you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make that, get them to know you a little bit so they feel comfortable working with you.",
+  "metadata": {
+    "video_id": "0ACeI3_jN3k",
+    "sentence_id": "0ACeI3_jN3k_15",
+    "video_name": "0ACeI3_jN3k-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.767733+00:00Z"
+  }
+}

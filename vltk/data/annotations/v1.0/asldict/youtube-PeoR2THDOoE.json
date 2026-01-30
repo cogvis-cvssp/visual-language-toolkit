@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PeoR2THDOoE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PeoR2THDOoE.mp4",
+  "glosses": [
+    "vanity"
+  ],
+  "metadata": {
+    "word": "vanity",
+    "entry_word": "vanities",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PeoR2THDOoE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vanity"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.666351+00:00Z"
+  }
+}

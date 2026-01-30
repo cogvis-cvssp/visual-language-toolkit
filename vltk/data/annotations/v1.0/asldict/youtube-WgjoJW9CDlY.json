@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WgjoJW9CDlY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WgjoJW9CDlY.mp4",
+  "glosses": [
+    "affine"
+  ],
+  "metadata": {
+    "word": "affine",
+    "entry_word": "affine",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WgjoJW9CDlY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/affine"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.404832+00:00Z"
+  }
+}

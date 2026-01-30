@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-mKmK81hhSFI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/mKmK81hhSFI.mp4",
+  "glosses": [
+    "tv camera"
+  ],
+  "metadata": {
+    "word": "tv camera",
+    "entry_word": "video",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/mKmK81hhSFI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tv-camera"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.090957+00:00Z"
+  }
+}

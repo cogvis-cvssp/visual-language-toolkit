@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dtgTGUzrAAU_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dtgTGUzrAAU-5-rgb_front.mp4",
+  "duration_sec": 56.41,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.26,
+      "end": 56.41,
+      "label": "I also have a skillet I sometimes use if I'm going to cook about ten breasts of chicken at once if you've got a big party, the big skillet, I'll actually bring that out in a little bit when we heat up our tortillas, but, right now this serves us and suits us for about five breasts.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I also have a skillet I sometimes use if I'm going to cook about ten breasts of chicken at once if you've got a big party, the big skillet, I'll actually bring that out in a little bit when we heat up our tortillas, but, right now this serves us and suits us for about five breasts.",
+  "metadata": {
+    "video_id": "dtgTGUzrAAU",
+    "sentence_id": "dtgTGUzrAAU_4",
+    "video_name": "dtgTGUzrAAU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.312747+00:00Z"
+  }
+}

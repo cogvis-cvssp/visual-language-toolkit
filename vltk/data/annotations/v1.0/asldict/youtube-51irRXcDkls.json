@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-51irRXcDkls",
+  "dataset": "asldict",
+  "video_relative_path": "videos/51irRXcDkls.mp4",
+  "glosses": [
+    "sands"
+  ],
+  "metadata": {
+    "word": "sands",
+    "entry_word": "littoral",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/51irRXcDkls.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sands"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.260829+00:00Z"
+  }
+}

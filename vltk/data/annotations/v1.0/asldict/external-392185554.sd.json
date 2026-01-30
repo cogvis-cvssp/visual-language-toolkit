@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392185554.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392185554.sd.mp4?s=c6a74ebcb1ec7754efb33b8a3013f6806bcc7701&profile_id=164",
+  "glosses": [
+    "host"
+  ],
+  "metadata": {
+    "word": "host",
+    "entry_word": "Host",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392185554.sd.mp4?s=c6a74ebcb1ec7754efb33b8a3013f6806bcc7701&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/host"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.243176+00:00Z"
+  }
+}

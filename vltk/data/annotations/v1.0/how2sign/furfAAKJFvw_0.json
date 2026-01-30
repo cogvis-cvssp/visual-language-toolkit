@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "furfAAKJFvw_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/furfAAKJFvw-4-rgb_front.mp4",
+  "duration_sec": 3.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.71,
+      "end": 3.88,
+      "label": "So, what is Japanese green tea?",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, what is Japanese green tea?",
+  "metadata": {
+    "video_id": "furfAAKJFvw",
+    "sentence_id": "furfAAKJFvw_0",
+    "video_name": "furfAAKJFvw-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.631558+00:00Z"
+  }
+}

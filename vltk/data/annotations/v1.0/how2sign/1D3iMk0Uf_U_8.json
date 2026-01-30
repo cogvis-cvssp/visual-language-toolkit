@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1D3iMk0Uf_U_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1D3iMk0Uf_U-5-rgb_front.mp4",
+  "duration_sec": 187.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 129.33,
+      "end": 187.31,
+      "label": "Also sometimes we deal as a teacher with outdated computers in our classroom; outdated materials and books, and; and sometimes we do have some difficulty getting the supplies that we need.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Also sometimes we deal as a teacher with outdated computers in our classroom; outdated materials and books, and; and sometimes we do have some difficulty getting the supplies that we need.",
+  "metadata": {
+    "video_id": "1D3iMk0Uf_U",
+    "sentence_id": "1D3iMk0Uf_U_8",
+    "video_name": "1D3iMk0Uf_U-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.709566+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0JdYlTf9Y8_0_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0JdYlTf9Y8-5-rgb_front.mp4",
+  "duration_sec": 12.69,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.34,
+      "end": 12.69,
+      "label": "In this clip we're going to talk about how to buy a trophy. Most people will come into my show room and they'll ask me how much is a twenty inch trophy.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this clip we're going to talk about how to buy a trophy. Most people will come into my show room and they'll ask me how much is a twenty inch trophy.",
+  "metadata": {
+    "video_id": "-0JdYlTf9Y8",
+    "sentence_id": "-0JdYlTf9Y8_0_1",
+    "video_name": "-0JdYlTf9Y8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.033378+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TpMWkAVN-yo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TpMWkAVN-yo.mp4",
+  "glosses": [
+    "cover"
+  ],
+  "metadata": {
+    "word": "cover",
+    "entry_word": "blanket",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TpMWkAVN-yo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cover"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.432679+00:00Z"
+  }
+}

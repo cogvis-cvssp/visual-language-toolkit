@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ug9UQ2KEguo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ug9UQ2KEguo.mp4",
+  "glosses": [
+    "wimpy"
+  ],
+  "metadata": {
+    "word": "wimpy",
+    "entry_word": "wimpy",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ug9UQ2KEguo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wimpy"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.168091+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Vbpwbs8laIQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Vbpwbs8laIQ.mp4",
+  "glosses": [
+    "under"
+  ],
+  "metadata": {
+    "word": "under",
+    "entry_word": "under",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Vbpwbs8laIQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/under"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.276613+00:00Z"
+  }
+}

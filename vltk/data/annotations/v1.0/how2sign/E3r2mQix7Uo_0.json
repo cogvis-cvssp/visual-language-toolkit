@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "E3r2mQix7Uo_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/E3r2mQix7Uo-5-rgb_front.mp4",
+  "duration_sec": 4.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.96,
+      "end": 4.9,
+      "label": "Let's talk about the dice that are used for craps.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Let's talk about the dice that are used for craps.",
+  "metadata": {
+    "video_id": "E3r2mQix7Uo",
+    "sentence_id": "E3r2mQix7Uo_0",
+    "video_name": "E3r2mQix7Uo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.939703+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392700162.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392700162.sd.mp4?s=34aca6d5e9aacab9ae6654f0a03abb26af70c51d&profile_id=164",
+  "glosses": [
+    "pity subject"
+  ],
+  "metadata": {
+    "word": "pity subject",
+    "entry_word": "Pity (Subject)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392700162.sd.mp4?s=34aca6d5e9aacab9ae6654f0a03abb26af70c51d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pity-subject"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.453368+00:00Z"
+  }
+}

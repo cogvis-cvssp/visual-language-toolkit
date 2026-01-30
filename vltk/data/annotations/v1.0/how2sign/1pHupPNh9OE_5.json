@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1pHupPNh9OE_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1pHupPNh9OE-11-rgb_front.mp4",
+  "duration_sec": 114.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.9,
+      "end": 114.27,
+      "label": "We're going to rinse this off and we're going to add some horseradish.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We're going to rinse this off and we're going to add some horseradish.",
+  "metadata": {
+    "video_id": "1pHupPNh9OE",
+    "sentence_id": "1pHupPNh9OE_5",
+    "video_name": "1pHupPNh9OE-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.919925+00:00Z"
+  }
+}

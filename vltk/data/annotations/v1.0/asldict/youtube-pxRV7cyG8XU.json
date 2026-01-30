@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pxRV7cyG8XU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pxRV7cyG8XU.mp4",
+  "glosses": [
+    "umbrage"
+  ],
+  "metadata": {
+    "word": "umbrage",
+    "entry_word": "umbrage",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pxRV7cyG8XU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/umbrage"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.184723+00:00Z"
+  }
+}

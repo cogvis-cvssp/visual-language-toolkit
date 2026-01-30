@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eUkBa7h9VGM_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eUkBa7h9VGM-5-rgb_front.mp4",
+  "duration_sec": 75.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 68.09,
+      "end": 75.1,
+      "label": "These presses are fairly expensive, they can cost a couple hundred dollars but they're a vital part of a darkroom.",
+      "tier": "translation"
+    }
+  ],
+  "text": "These presses are fairly expensive, they can cost a couple hundred dollars but they're a vital part of a darkroom.",
+  "metadata": {
+    "video_id": "eUkBa7h9VGM",
+    "sentence_id": "eUkBa7h9VGM_6",
+    "video_name": "eUkBa7h9VGM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.461727+00:00Z"
+  }
+}

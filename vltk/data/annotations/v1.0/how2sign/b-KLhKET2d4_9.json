@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "b-KLhKET2d4_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/b-KLhKET2d4-2-rgb_front.mp4",
+  "duration_sec": 79.65,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.0,
+      "end": 79.65,
+      "label": "When you're washing blue jeans you don't want to wash more than four pair at a time and the reason why is, it's such heavy fabric that your washer, it can really wear on your washer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "When you're washing blue jeans you don't want to wash more than four pair at a time and the reason why is, it's such heavy fabric that your washer, it can really wear on your washer.",
+  "metadata": {
+    "video_id": "b-KLhKET2d4",
+    "sentence_id": "b-KLhKET2d4_9",
+    "video_name": "b-KLhKET2d4-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.618191+00:00Z"
+  }
+}

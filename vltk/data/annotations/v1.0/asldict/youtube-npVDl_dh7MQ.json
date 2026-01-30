@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-npVDl_dh7MQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/npVDl_dh7MQ.mp4",
+  "glosses": [
+    "have a bun in the oven"
+  ],
+  "metadata": {
+    "word": "have a bun in the oven",
+    "entry_word": "gestate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/npVDl_dh7MQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/have-a-bun-in-the-oven"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.776539+00:00Z"
+  }
+}

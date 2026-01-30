@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fZAj2tR2WlY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fZAj2tR2WlY.mp4",
+  "glosses": [
+    "rainforest"
+  ],
+  "metadata": {
+    "word": "rainforest",
+    "entry_word": "rainforest",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fZAj2tR2WlY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rainforest"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.374803+00:00Z"
+  }
+}

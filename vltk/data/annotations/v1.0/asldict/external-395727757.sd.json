@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-395727757.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/395727757.sd.mp4?s=028d0d2e1010941cd11dc0945a84cd8b0568adcf&profile_id=164",
+  "glosses": [
+    "catering"
+  ],
+  "metadata": {
+    "word": "catering",
+    "entry_word": "Catering",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/395727757.sd.mp4?s=028d0d2e1010941cd11dc0945a84cd8b0568adcf&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/catering"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.195144+00:00Z"
+  }
+}

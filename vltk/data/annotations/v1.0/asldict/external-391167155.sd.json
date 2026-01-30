@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391167155.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391167155.sd.mp4?s=912703c32bf54b48b6b523b64e2a69ba919c761d&profile_id=164",
+  "glosses": [
+    "application"
+  ],
+  "metadata": {
+    "word": "application",
+    "entry_word": "Application",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391167155.sd.mp4?s=912703c32bf54b48b6b523b64e2a69ba919c761d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/application"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.956947+00:00Z"
+  }
+}

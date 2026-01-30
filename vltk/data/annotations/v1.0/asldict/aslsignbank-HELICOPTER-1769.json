@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-HELICOPTER-1769",
+  "dataset": "asldict",
+  "video_relative_path": "videos/HELICOPTER-1769.mp4",
+  "glosses": [
+    "whirlybird"
+  ],
+  "metadata": {
+    "word": "whirlybird",
+    "entry_word": "helicopter",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/HELICOPTER-1769.mp4",
+    "word_page_link": "https://www.signasl.org/sign/whirlybird"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.095791+00:00Z"
+  }
+}

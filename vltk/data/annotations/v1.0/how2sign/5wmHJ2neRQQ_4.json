@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5wmHJ2neRQQ_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5wmHJ2neRQQ-5-rgb_front.mp4",
+  "duration_sec": 32.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.35,
+      "end": 32.98,
+      "label": "Or if it's a real strong wind, it could blow it into the out of bounds on the left side.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Or if it's a real strong wind, it could blow it into the out of bounds on the left side.",
+  "metadata": {
+    "video_id": "5wmHJ2neRQQ",
+    "sentence_id": "5wmHJ2neRQQ_4",
+    "video_name": "5wmHJ2neRQQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.211532+00:00Z"
+  }
+}

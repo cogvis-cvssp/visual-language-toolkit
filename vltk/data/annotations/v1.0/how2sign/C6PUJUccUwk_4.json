@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "C6PUJUccUwk_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/C6PUJUccUwk-5-rgb_front.mp4",
+  "duration_sec": 97.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.89,
+      "end": 97.11,
+      "label": "The actual process of bonding, because of the size of the sections you are taking, which are very, very small, you're going to take very small bunches of hair in order to create that bond -- it's a very time consuming process, and it'll probably take anywhere from three to five hours in order to do your entire head, to get the desired length that you need, or the desired amount of volume that you need.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The actual process of bonding, because of the size of the sections you are taking, which are very, very small, you're going to take very small bunches of hair in order to create that bond -- it's a very time consuming process, and it'll probably take anywhere from three to five hours in order to do your entire head, to get the desired length that you need, or the desired amount of volume that you need.",
+  "metadata": {
+    "video_id": "C6PUJUccUwk",
+    "sentence_id": "C6PUJUccUwk_4",
+    "video_name": "C6PUJUccUwk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.413161+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-MINE-3333",
+  "dataset": "asldict",
+  "video_relative_path": "videos/MINE-3333.mp4",
+  "glosses": [
+    "archeology"
+  ],
+  "metadata": {
+    "word": "archeology",
+    "entry_word": "archeology",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/MINE-3333.mp4",
+    "word_page_link": "https://www.signasl.org/sign/archeology"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.014524+00:00Z"
+  }
+}

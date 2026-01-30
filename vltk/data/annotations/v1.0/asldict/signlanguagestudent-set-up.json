@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-set-up",
+  "dataset": "asldict",
+  "video_relative_path": "videos/set-up.mp4",
+  "glosses": [
+    "setup"
+  ],
+  "metadata": {
+    "word": "setup",
+    "entry_word": "set up",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/set-up.mp4",
+    "word_page_link": "https://www.signasl.org/sign/setup"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.627615+00:00Z"
+  }
+}

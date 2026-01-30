@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TiwASi3igoc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TiwASi3igoc.mp4",
+  "glosses": [
+    "outskirt"
+  ],
+  "metadata": {
+    "word": "outskirt",
+    "entry_word": "outskirt",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TiwASi3igoc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/outskirt"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.835408+00:00Z"
+  }
+}

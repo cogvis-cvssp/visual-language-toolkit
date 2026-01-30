@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f1R7MZSlOOg_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f1R7MZSlOOg-5-rgb_front.mp4",
+  "duration_sec": 63.86,
+  "split": "train",
+  "segments": [
+    {
+      "start": 57.34,
+      "end": 63.86,
+      "label": "We are going to go ahead and bring it up to 15 pounds of pressure, cook it for about 10 minutes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We are going to go ahead and bring it up to 15 pounds of pressure, cook it for about 10 minutes.",
+  "metadata": {
+    "video_id": "f1R7MZSlOOg",
+    "sentence_id": "f1R7MZSlOOg_7",
+    "video_name": "f1R7MZSlOOg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.538894+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391222305.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391222305.sd.mp4?s=ac4f184dcb522f0fe2d07c99ed2a58c8d6fdfa54&profile_id=164",
+  "glosses": [
+    "bump shape"
+  ],
+  "metadata": {
+    "word": "bump shape",
+    "entry_word": "Bump (Shape)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391222305.sd.mp4?s=ac4f184dcb522f0fe2d07c99ed2a58c8d6fdfa54&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/bump-shape"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.731419+00:00Z"
+  }
+}

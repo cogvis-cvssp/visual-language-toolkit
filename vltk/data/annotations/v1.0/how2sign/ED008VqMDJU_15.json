@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ED008VqMDJU_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ED008VqMDJU-3-rgb_front.mp4",
+  "duration_sec": 65.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.5,
+      "end": 65.55,
+      "label": "They love for you to have to figure out what it is that you're upset about.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They love for you to have to figure out what it is that you're upset about.",
+  "metadata": {
+    "video_id": "ED008VqMDJU",
+    "sentence_id": "ED008VqMDJU_15",
+    "video_name": "ED008VqMDJU-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.971826+00:00Z"
+  }
+}

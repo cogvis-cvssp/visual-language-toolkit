@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DxFIaxNaCZI_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DxFIaxNaCZI-8-rgb_front.mp4",
+  "duration_sec": 63.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.86,
+      "end": 63.85,
+      "label": "So in order to make our plant more secure.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So in order to make our plant more secure.",
+  "metadata": {
+    "video_id": "DxFIaxNaCZI",
+    "sentence_id": "DxFIaxNaCZI_17",
+    "video_name": "DxFIaxNaCZI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.904531+00:00Z"
+  }
+}

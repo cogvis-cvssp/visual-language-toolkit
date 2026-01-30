@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1oXGJIpW3h8_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1oXGJIpW3h8-11-rgb_front.mp4",
+  "duration_sec": 169.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 164.11,
+      "end": 169.21,
+      "label": "You never know what the effects it might have.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You never know what the effects it might have.",
+  "metadata": {
+    "video_id": "1oXGJIpW3h8",
+    "sentence_id": "1oXGJIpW3h8_12",
+    "video_name": "1oXGJIpW3h8-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.895382+00:00Z"
+  }
+}

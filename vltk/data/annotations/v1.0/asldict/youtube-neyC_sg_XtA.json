@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-neyC_sg_XtA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/neyC_sg_XtA.mp4",
+  "glosses": [
+    "North Star State"
+  ],
+  "metadata": {
+    "word": "North Star State",
+    "entry_word": "minnesota",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/neyC_sg_XtA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/north-star-state"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.427430+00:00Z"
+  }
+}

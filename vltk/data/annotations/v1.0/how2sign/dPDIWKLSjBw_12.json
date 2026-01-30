@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dPDIWKLSjBw_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dPDIWKLSjBw-2-rgb_front.mp4",
+  "duration_sec": 101.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 91.47,
+      "end": 101.85,
+      "label": "But maps are set up to use true north unless you're right on an agnotic line and at that point it's going to use magnetic north.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But maps are set up to use true north unless you're right on an agnotic line and at that point it's going to use magnetic north.",
+  "metadata": {
+    "video_id": "dPDIWKLSjBw",
+    "sentence_id": "dPDIWKLSjBw_12",
+    "video_name": "dPDIWKLSjBw-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.207817+00:00Z"
+  }
+}

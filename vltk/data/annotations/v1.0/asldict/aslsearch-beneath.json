@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-beneath",
+  "dataset": "asldict",
+  "video_relative_path": "videos/beneath.mp4",
+  "glosses": [
+    "to a lower place"
+  ],
+  "metadata": {
+    "word": "to a lower place",
+    "entry_word": "beneath",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/beneath.mp4",
+    "word_page_link": "https://www.signasl.org/sign/to-a-lower-place"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.678974+00:00Z"
+  }
+}

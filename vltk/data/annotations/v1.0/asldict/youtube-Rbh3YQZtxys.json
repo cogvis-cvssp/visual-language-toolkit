@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Rbh3YQZtxys",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Rbh3YQZtxys.mp4",
+  "glosses": [
+    "siena"
+  ],
+  "metadata": {
+    "word": "siena",
+    "entry_word": "Siena",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Rbh3YQZtxys.mp4",
+    "word_page_link": "https://www.signasl.org/sign/siena"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.838978+00:00Z"
+  }
+}

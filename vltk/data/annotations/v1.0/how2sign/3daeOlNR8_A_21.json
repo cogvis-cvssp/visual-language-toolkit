@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3daeOlNR8_A_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3daeOlNR8_A-5-rgb_front.mp4",
+  "duration_sec": 206.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 196.59,
+      "end": 206.48,
+      "label": "Depending on your cat's usage and how many litter boxes you have in the house.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Depending on your cat's usage and how many litter boxes you have in the house.",
+  "metadata": {
+    "video_id": "3daeOlNR8_A",
+    "sentence_id": "3daeOlNR8_A_21",
+    "video_name": "3daeOlNR8_A-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.726611+00:00Z"
+  }
+}

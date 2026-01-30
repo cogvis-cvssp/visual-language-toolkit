@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4BKUiL-ou2Q_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4BKUiL-ou2Q-8-rgb_front.mp4",
+  "duration_sec": 36.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 28.72,
+      "end": 36.33,
+      "label": "It will show decks and porches and make sure that everything is built within the regulations for that local municipality.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It will show decks and porches and make sure that everything is built within the regulations for that local municipality.",
+  "metadata": {
+    "video_id": "4BKUiL-ou2Q",
+    "sentence_id": "4BKUiL-ou2Q_6",
+    "video_name": "4BKUiL-ou2Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.919633+00:00Z"
+  }
+}

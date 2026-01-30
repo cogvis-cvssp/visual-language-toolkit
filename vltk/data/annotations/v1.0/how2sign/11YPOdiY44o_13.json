@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11YPOdiY44o_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11YPOdiY44o-8-rgb_front.mp4",
+  "duration_sec": 121.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 109.7,
+      "end": 121.94,
+      "label": "It's a small space that you're living in, you've got to figure out different ways to do it, different ways to manipulate it so that you're not in violation of the rules of the institution or in violation of other people's space and it's not an easy thing to do.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's a small space that you're living in, you've got to figure out different ways to do it, different ways to manipulate it so that you're not in violation of the rules of the institution or in violation of other people's space and it's not an easy thing to do.",
+  "metadata": {
+    "video_id": "11YPOdiY44o",
+    "sentence_id": "11YPOdiY44o_13",
+    "video_name": "11YPOdiY44o-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.340401+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "02WRxAwx-Bo_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/02WRxAwx-Bo-8-rgb_front.mp4",
+  "duration_sec": 72.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.19,
+      "end": 72.76,
+      "label": "So, you can get acquainted with one another.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, you can get acquainted with one another.",
+  "metadata": {
+    "video_id": "02WRxAwx-Bo",
+    "sentence_id": "02WRxAwx-Bo_12",
+    "video_name": "02WRxAwx-Bo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.572114+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1VQZlvupNgo_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1VQZlvupNgo-5-rgb_front.mp4",
+  "duration_sec": 161.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 129.88,
+      "end": 161.93,
+      "label": "Some great ways to use this compost in the garden is to actually till it as a amendment and work into your soil, but what I have done over the years and part of the reason I have such a nice loose soil is simply to use this in the garden as a mulch, and as I plant new plants I simply come in mulch around it with a little bit of compost.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Some great ways to use this compost in the garden is to actually till it as a amendment and work into your soil, but what I have done over the years and part of the reason I have such a nice loose soil is simply to use this in the garden as a mulch, and as I plant new plants I simply come in mulch around it with a little bit of compost.",
+  "metadata": {
+    "video_id": "1VQZlvupNgo",
+    "sentence_id": "1VQZlvupNgo_16",
+    "video_name": "1VQZlvupNgo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.236346+00:00Z"
+  }
+}

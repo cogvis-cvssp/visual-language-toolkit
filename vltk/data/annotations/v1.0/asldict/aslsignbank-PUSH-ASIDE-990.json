@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-PUSH-ASIDE-990",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PUSH-ASIDE-990.mp4",
+  "glosses": [
+    "clear out"
+  ],
+  "metadata": {
+    "word": "clear out",
+    "entry_word": "clear out",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/PUSH-ASIDE-990.mp4",
+    "word_page_link": "https://www.signasl.org/sign/clear-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.676003+00:00Z"
+  }
+}

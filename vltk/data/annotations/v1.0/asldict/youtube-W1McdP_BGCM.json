@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-W1McdP_BGCM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/W1McdP_BGCM.mp4",
+  "glosses": [
+    "superstate"
+  ],
+  "metadata": {
+    "word": "superstate",
+    "entry_word": "superstate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/W1McdP_BGCM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/superstate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.001851+00:00Z"
+  }
+}

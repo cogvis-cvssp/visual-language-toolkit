@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "01okYWMvD-0_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/01okYWMvD-0-3-rgb_front.mp4",
+  "duration_sec": 7.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.76,
+      "end": 7.24,
+      "label": "Hello, my name is Sophia, I own the salon in Austin, Texas, Sophia Beauty Barber Salon.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hello, my name is Sophia, I own the salon in Austin, Texas, Sophia Beauty Barber Salon.",
+  "metadata": {
+    "video_id": "01okYWMvD-0",
+    "sentence_id": "01okYWMvD-0_0",
+    "video_name": "01okYWMvD-0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.549844+00:00Z"
+  }
+}

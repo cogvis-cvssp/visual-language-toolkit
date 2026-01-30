@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392172426.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392172426.sd.mp4?s=ac5f339bbb8fd929ad3c10eaaa1a8e6fd5a3a5cb&profile_id=164",
+  "glosses": [
+    "hearwashing"
+  ],
+  "metadata": {
+    "word": "hearwashing",
+    "entry_word": "Hearwashing",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392172426.sd.mp4?s=ac5f339bbb8fd929ad3c10eaaa1a8e6fd5a3a5cb&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/hearwashing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.872371+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-0BynF9TSNI_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-0BynF9TSNI-5-rgb_front.mp4",
+  "duration_sec": 84.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 84.13,
+      "end": 84.92,
+      "label": "I hope you make it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I hope you make it.",
+  "metadata": {
+    "video_id": "-0BynF9TSNI",
+    "sentence_id": "-0BynF9TSNI_13",
+    "video_name": "-0BynF9TSNI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.029366+00:00Z"
+  }
+}

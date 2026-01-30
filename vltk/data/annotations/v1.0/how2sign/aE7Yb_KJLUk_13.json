@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aE7Yb_KJLUk_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aE7Yb_KJLUk-8-rgb_front.mp4",
+  "duration_sec": 76.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.46,
+      "end": 76.09,
+      "label": "But as soon as we place a blue portal this will open and this ball will go into the orange portal and come out of the blue portal wherever we place it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But as soon as we place a blue portal this will open and this ball will go into the orange portal and come out of the blue portal wherever we place it.",
+  "metadata": {
+    "video_id": "aE7Yb_KJLUk",
+    "sentence_id": "aE7Yb_KJLUk_13",
+    "video_name": "aE7Yb_KJLUk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.440257+00:00Z"
+  }
+}

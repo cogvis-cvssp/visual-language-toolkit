@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Ub9l9pnjGUM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Ub9l9pnjGUM.mp4",
+  "glosses": [
+    "semiarid"
+  ],
+  "metadata": {
+    "word": "semiarid",
+    "entry_word": "semiarid",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Ub9l9pnjGUM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/semiarid"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.524581+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391200910.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391200910.sd.mp4?s=2ff810570e965cbae44cb88ece8a263bf301798a&profile_id=164",
+  "glosses": [
+    "berlin germany"
+  ],
+  "metadata": {
+    "word": "berlin germany",
+    "entry_word": "Berlin Germany",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391200910.sd.mp4?s=2ff810570e965cbae44cb88ece8a263bf301798a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/berlin-germany"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.880470+00:00Z"
+  }
+}

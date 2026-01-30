@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6T2tA6p8D3A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6T2tA6p8D3A.mp4",
+  "glosses": [
+    "nod off"
+  ],
+  "metadata": {
+    "word": "nod off",
+    "entry_word": "fall asleep",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6T2tA6p8D3A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nod-off"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.335619+00:00Z"
+  }
+}

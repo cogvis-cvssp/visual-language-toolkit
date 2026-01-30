@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392694539.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392694539.sd.mp4?s=f912675688d414a2e82072b3f22991b455a37b42&profile_id=164",
+  "glosses": [
+    "paralyzed"
+  ],
+  "metadata": {
+    "word": "paralyzed",
+    "entry_word": "Paralyzed",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392694539.sd.mp4?s=f912675688d414a2e82072b3f22991b455a37b42&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/paralyzed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.006112+00:00Z"
+  }
+}

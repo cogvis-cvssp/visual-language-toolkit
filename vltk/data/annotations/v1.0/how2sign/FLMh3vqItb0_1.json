@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "FLMh3vqItb0_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/FLMh3vqItb0-5-rgb_front.mp4",
+  "duration_sec": 21.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.17,
+      "end": 21.01,
+      "label": "Now, before we put our clothes in the dryer, the first thing we want to do is we want to get the lint trap out and we want to run our fingers or this surface, and you want to make sure that you remove any lint.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, before we put our clothes in the dryer, the first thing we want to do is we want to get the lint trap out and we want to run our fingers or this surface, and you want to make sure that you remove any lint.",
+  "metadata": {
+    "video_id": "FLMh3vqItb0",
+    "sentence_id": "FLMh3vqItb0_1",
+    "video_name": "FLMh3vqItb0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.225761+00:00Z"
+  }
+}

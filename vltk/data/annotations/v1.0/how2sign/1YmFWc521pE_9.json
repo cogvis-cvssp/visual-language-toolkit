@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1YmFWc521pE_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1YmFWc521pE-8-rgb_front.mp4",
+  "duration_sec": 87.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.99,
+      "end": 87.95,
+      "label": "In the next segment I'm going to cover the publicity and the out rage of capacity of the building if you will for your organization, stay with me.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In the next segment I'm going to cover the publicity and the out rage of capacity of the building if you will for your organization, stay with me.",
+  "metadata": {
+    "video_id": "1YmFWc521pE",
+    "sentence_id": "1YmFWc521pE_9",
+    "video_name": "1YmFWc521pE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.338122+00:00Z"
+  }
+}

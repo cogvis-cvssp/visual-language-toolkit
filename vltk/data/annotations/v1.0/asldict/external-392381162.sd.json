@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392381162.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392381162.sd.mp4?s=657ee4938f84a212bf47eeb5d8efa010ab022057&profile_id=164",
+  "glosses": [
+    "Neptune"
+  ],
+  "metadata": {
+    "word": "Neptune",
+    "entry_word": "Neptune",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392381162.sd.mp4?s=657ee4938f84a212bf47eeb5d8efa010ab022057&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/neptune"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.178149+00:00Z"
+  }
+}

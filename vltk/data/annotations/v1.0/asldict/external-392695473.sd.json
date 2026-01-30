@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392695473.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392695473.sd.mp4?s=f521eda3423bf687658731102179ec3a38665bf3&profile_id=164",
+  "glosses": [
+    "phone charger"
+  ],
+  "metadata": {
+    "word": "phone charger",
+    "entry_word": "Phone Charger",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392695473.sd.mp4?s=f521eda3423bf687658731102179ec3a38665bf3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/phone-charger"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.308171+00:00Z"
+  }
+}

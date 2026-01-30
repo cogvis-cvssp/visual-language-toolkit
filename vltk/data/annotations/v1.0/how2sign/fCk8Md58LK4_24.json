@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fCk8Md58LK4_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fCk8Md58LK4-4-rgb_front.mp4",
+  "duration_sec": 127.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 118.58,
+      "end": 127.78,
+      "label": "So, instead of \"yes or \"\"what we want to do is we want to do \"\"yes and,â but this demonstration gets you an idea for what happens when you have these \"\"yes, or\"\" conversations.\"",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, instead of \"yes or \"\"what we want to do is we want to do \"\"yes and,â but this demonstration gets you an idea for what happens when you have these \"\"yes, or\"\" conversations.\"",
+  "metadata": {
+    "video_id": "fCk8Md58LK4",
+    "sentence_id": "fCk8Md58LK4_24",
+    "video_name": "fCk8Md58LK4-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.580151+00:00Z"
+  }
+}

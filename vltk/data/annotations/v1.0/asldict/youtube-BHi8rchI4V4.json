@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BHi8rchI4V4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BHi8rchI4V4.mp4",
+  "glosses": [
+    "unexploded"
+  ],
+  "metadata": {
+    "word": "unexploded",
+    "entry_word": "undischarged",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BHi8rchI4V4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unexploded"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.351949+00:00Z"
+  }
+}

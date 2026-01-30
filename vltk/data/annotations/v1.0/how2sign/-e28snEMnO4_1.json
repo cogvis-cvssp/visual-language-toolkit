@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-e28snEMnO4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-e28snEMnO4-5-rgb_front.mp4",
+  "duration_sec": 18.74,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.76,
+      "end": 18.74,
+      "label": "Unless you're designing a couture collection, which is going to go run down the runway, and nobody's ever going to buy it, it's going to be more of a show.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Unless you're designing a couture collection, which is going to go run down the runway, and nobody's ever going to buy it, it's going to be more of a show.",
+  "metadata": {
+    "video_id": "-e28snEMnO4",
+    "sentence_id": "-e28snEMnO4_1",
+    "video_name": "-e28snEMnO4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.395755+00:00Z"
+  }
+}

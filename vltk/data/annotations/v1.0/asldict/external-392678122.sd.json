@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392678122.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392678122.sd.mp4?s=dd819f24f41a05dd8facf5f8210efe98da4540af&profile_id=164",
+  "glosses": [
+    "fuel guage"
+  ],
+  "metadata": {
+    "word": "fuel guage",
+    "entry_word": "Fuel Guage",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392678122.sd.mp4?s=dd819f24f41a05dd8facf5f8210efe98da4540af&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/fuel-guage"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.644101+00:00Z"
+  }
+}

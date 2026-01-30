@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TL8p--BjvAI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TL8p--BjvAI.mp4",
+  "glosses": [
+    "perjure"
+  ],
+  "metadata": {
+    "word": "perjure",
+    "entry_word": "perjure",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TL8p--BjvAI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/perjure"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.239250+00:00Z"
+  }
+}

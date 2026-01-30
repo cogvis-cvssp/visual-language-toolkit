@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-l_aBsu7kVqI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/l_aBsu7kVqI.mp4",
+  "glosses": [
+    "forget"
+  ],
+  "metadata": {
+    "word": "forget",
+    "entry_word": "forget",
+    "entry_source": "Valencia ASL",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/l_aBsu7kVqI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/forget"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.416622+00:00Z"
+  }
+}

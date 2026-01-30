@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bUKEbA5pB_Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bUKEbA5pB_Y.mp4",
+  "glosses": [
+    "shoes"
+  ],
+  "metadata": {
+    "word": "shoes",
+    "entry_word": "shoes",
+    "entry_source": "ASL Kids",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bUKEbA5pB_Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shoes"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.739884+00:00Z"
+  }
+}

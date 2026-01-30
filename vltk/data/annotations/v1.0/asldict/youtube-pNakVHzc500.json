@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pNakVHzc500",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pNakVHzc500.mp4",
+  "glosses": [
+    "railcard"
+  ],
+  "metadata": {
+    "word": "railcard",
+    "entry_word": "railcard",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pNakVHzc500.mp4",
+    "word_page_link": "https://www.signasl.org/sign/railcard"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.363968+00:00Z"
+  }
+}

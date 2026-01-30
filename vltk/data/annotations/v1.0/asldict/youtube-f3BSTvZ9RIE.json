@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-f3BSTvZ9RIE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/f3BSTvZ9RIE.mp4",
+  "glosses": [
+    "oh please"
+  ],
+  "metadata": {
+    "word": "oh please",
+    "entry_word": "oh please",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/f3BSTvZ9RIE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/oh-please"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.604886+00:00Z"
+  }
+}

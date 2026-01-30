@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3B0A6eQJMdQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3B0A6eQJMdQ.mp4",
+  "glosses": [
+    "bitch"
+  ],
+  "metadata": {
+    "word": "bitch",
+    "entry_word": "bitch",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3B0A6eQJMdQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/bitch"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.019597+00:00Z"
+  }
+}

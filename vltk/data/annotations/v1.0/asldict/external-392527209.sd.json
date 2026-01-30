@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392527209.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392527209.sd.mp4?s=6b5d833e7d0075f2e5ef076094806c04097dc9a2&profile_id=164",
+  "glosses": [
+    "townhouse"
+  ],
+  "metadata": {
+    "word": "townhouse",
+    "entry_word": "Townhouse",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392527209.sd.mp4?s=6b5d833e7d0075f2e5ef076094806c04097dc9a2&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/townhouse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.804310+00:00Z"
+  }
+}

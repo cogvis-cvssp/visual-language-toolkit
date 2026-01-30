@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-1079",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1079.mp4",
+  "glosses": [
+    "topology star"
+  ],
+  "metadata": {
+    "word": "topology star",
+    "entry_word": "Topology Star",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/1079.mp4",
+    "word_page_link": "https://www.signasl.org/sign/topology-star"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.752368+00:00Z"
+  }
+}

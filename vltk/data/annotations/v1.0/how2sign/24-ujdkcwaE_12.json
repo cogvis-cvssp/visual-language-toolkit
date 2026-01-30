@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "24-ujdkcwaE_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/24-ujdkcwaE-5-rgb_front.mp4",
+  "duration_sec": 131.22,
+  "split": "train",
+  "segments": [
+    {
+      "start": 115.55,
+      "end": 131.22,
+      "label": "If you feel like you want something where you would have a food that you would throw a white wine at, specifically like a Sauvignon Blanc, something like seafood or shellfish, same thing goes with Ginjo sake.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you feel like you want something where you would have a food that you would throw a white wine at, specifically like a Sauvignon Blanc, something like seafood or shellfish, same thing goes with Ginjo sake.",
+  "metadata": {
+    "video_id": "24-ujdkcwaE",
+    "sentence_id": "24-ujdkcwaE_12",
+    "video_name": "24-ujdkcwaE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.270682+00:00Z"
+  }
+}

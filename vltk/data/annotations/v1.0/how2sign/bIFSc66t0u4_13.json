@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bIFSc66t0u4_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bIFSc66t0u4-8-rgb_front.mp4",
+  "duration_sec": 188.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 177.3,
+      "end": 188.54,
+      "label": "In this way our children not only grow in geographical literacy, they also make real connections with why geography is important to their every day life in the future as well as right now.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this way our children not only grow in geographical literacy, they also make real connections with why geography is important to their every day life in the future as well as right now.",
+  "metadata": {
+    "video_id": "bIFSc66t0u4",
+    "sentence_id": "bIFSc66t0u4_13",
+    "video_name": "bIFSc66t0u4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.700846+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e2nHkrL-Ejo_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e2nHkrL-Ejo-5-rgb_front.mp4",
+  "duration_sec": 56.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 42.74,
+      "end": 56.01,
+      "label": "First off, that this creature comes into play with four 1/ 1 counters on it, which means it comes into play as a 4/4, and it also has Trample.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First off, that this creature comes into play with four 1/ 1 counters on it, which means it comes into play as a 4/4, and it also has Trample.",
+  "metadata": {
+    "video_id": "e2nHkrL-Ejo",
+    "sentence_id": "e2nHkrL-Ejo_5",
+    "video_name": "e2nHkrL-Ejo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.334013+00:00Z"
+  }
+}

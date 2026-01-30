@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5wmHJ2neRQQ_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5wmHJ2neRQQ-5-rgb_front.mp4",
+  "duration_sec": 118.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 113.07,
+      "end": 118.55,
+      "label": "So those are the ways you deal with the right to left wind.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So those are the ways you deal with the right to left wind.",
+  "metadata": {
+    "video_id": "5wmHJ2neRQQ",
+    "sentence_id": "5wmHJ2neRQQ_12",
+    "video_name": "5wmHJ2neRQQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.209884+00:00Z"
+  }
+}

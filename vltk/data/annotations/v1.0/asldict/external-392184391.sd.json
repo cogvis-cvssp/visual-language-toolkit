@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392184391.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392184391.sd.mp4?s=24da7943ac06f9e934c36e18caa71e19735f03df&profile_id=164",
+  "glosses": [
+    "place"
+  ],
+  "metadata": {
+    "word": "place",
+    "entry_word": "Home",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392184391.sd.mp4?s=24da7943ac06f9e934c36e18caa71e19735f03df&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/place"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.466242+00:00Z"
+  }
+}

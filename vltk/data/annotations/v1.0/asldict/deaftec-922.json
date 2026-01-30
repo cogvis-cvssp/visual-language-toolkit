@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-922",
+  "dataset": "asldict",
+  "video_relative_path": "videos/922.mp4",
+  "glosses": [
+    "auditing"
+  ],
+  "metadata": {
+    "word": "auditing",
+    "entry_word": "Auditing",
+    "entry_source": "DeafTec",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec/mp4/922.mp4",
+    "word_page_link": "https://www.signasl.org/sign/auditing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.292903+00:00Z"
+  }
+}

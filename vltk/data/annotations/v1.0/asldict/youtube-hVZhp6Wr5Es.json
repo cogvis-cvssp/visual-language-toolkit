@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-hVZhp6Wr5Es",
+  "dataset": "asldict",
+  "video_relative_path": "videos/hVZhp6Wr5Es.mp4",
+  "glosses": [
+    "telescope"
+  ],
+  "metadata": {
+    "word": "telescope",
+    "entry_word": "telescope",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/hVZhp6Wr5Es.mp4",
+    "word_page_link": "https://www.signasl.org/sign/telescope"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.327646+00:00Z"
+  }
+}

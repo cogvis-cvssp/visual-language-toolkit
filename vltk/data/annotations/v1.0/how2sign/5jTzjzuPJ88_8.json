@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5jTzjzuPJ88_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5jTzjzuPJ88-3-rgb_front.mp4",
+  "duration_sec": 58.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 52.31,
+      "end": 58.78,
+      "label": "Racket back, you're hand and arm go out to the right and you're turning it over.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Racket back, you're hand and arm go out to the right and you're turning it over.",
+  "metadata": {
+    "video_id": "5jTzjzuPJ88",
+    "sentence_id": "5jTzjzuPJ88_8",
+    "video_name": "5jTzjzuPJ88-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.153231+00:00Z"
+  }
+}

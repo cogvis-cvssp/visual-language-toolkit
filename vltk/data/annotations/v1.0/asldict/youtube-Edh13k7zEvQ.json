@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Edh13k7zEvQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Edh13k7zEvQ.mp4",
+  "glosses": [
+    "chase your tail"
+  ],
+  "metadata": {
+    "word": "chase your tail",
+    "entry_word": "chase your tail",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Edh13k7zEvQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/chase-your-tail"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.382292+00:00Z"
+  }
+}

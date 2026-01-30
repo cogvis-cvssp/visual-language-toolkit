@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ldxbnCN4DmA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ldxbnCN4DmA.mp4",
+  "glosses": [
+    "Monte Carlo"
+  ],
+  "metadata": {
+    "word": "Monte Carlo",
+    "entry_word": "Monte Carlo",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ldxbnCN4DmA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/monte-carlo"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.713558+00:00Z"
+  }
+}

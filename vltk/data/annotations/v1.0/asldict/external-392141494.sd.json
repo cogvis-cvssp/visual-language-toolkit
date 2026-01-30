@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392141494.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392141494.sd.mp4?s=fc24d801b02d3dd0fcbdcf4696792dd5142439b6&profile_id=164",
+  "glosses": [
+    "what is more"
+  ],
+  "metadata": {
+    "word": "what is more",
+    "entry_word": "furthermore",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392141494.sd.mp4?s=fc24d801b02d3dd0fcbdcf4696792dd5142439b6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/what-is-more"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.063263+00:00Z"
+  }
+}

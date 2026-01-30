@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392756111.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392756111.sd.mp4?s=822d28961ed4ffb4465de1dd091587593a1c08a8&profile_id=164",
+  "glosses": [
+    "time zone ahead"
+  ],
+  "metadata": {
+    "word": "time zone ahead",
+    "entry_word": "Time Zone Ahead",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392756111.sd.mp4?s=822d28961ed4ffb4465de1dd091587593a1c08a8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/time-zone-ahead"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.636932+00:00Z"
+  }
+}

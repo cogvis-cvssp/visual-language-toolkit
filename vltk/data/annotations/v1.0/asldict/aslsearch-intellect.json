@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-intellect",
+  "dataset": "asldict",
+  "video_relative_path": "videos/intellect.mp4",
+  "glosses": [
+    "mind"
+  ],
+  "metadata": {
+    "word": "mind",
+    "entry_word": "intellect",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/intellect.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mind"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.530338+00:00Z"
+  }
+}

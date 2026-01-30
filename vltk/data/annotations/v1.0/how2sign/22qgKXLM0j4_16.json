@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "22qgKXLM0j4_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/22qgKXLM0j4-5-rgb_front.mp4",
+  "duration_sec": 112.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 98.95,
+      "end": 112.81,
+      "label": "I want to start it sort of slow speed, till it starts to incorporate the sugar and then bring it up to about a medium speed.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I want to start it sort of slow speed, till it starts to incorporate the sugar and then bring it up to about a medium speed.",
+  "metadata": {
+    "video_id": "22qgKXLM0j4",
+    "sentence_id": "22qgKXLM0j4_16",
+    "video_name": "22qgKXLM0j4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.207838+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-5Fh99gpZY4Y",
+  "dataset": "asldict",
+  "video_relative_path": "videos/5Fh99gpZY4Y.mp4",
+  "glosses": [
+    "perfectionism"
+  ],
+  "metadata": {
+    "word": "perfectionism",
+    "entry_word": "perfectionism",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/5Fh99gpZY4Y.mp4",
+    "word_page_link": "https://www.signasl.org/sign/perfectionism"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.219566+00:00Z"
+  }
+}

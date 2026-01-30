@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392127492.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392127492.sd.mp4?s=51540f732b93f053b6919d46f940bb047d1d85ce&profile_id=164",
+  "glosses": [
+    "five days"
+  ],
+  "metadata": {
+    "word": "five days",
+    "entry_word": "Five Days",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392127492.sd.mp4?s=51540f732b93f053b6919d46f940bb047d1d85ce&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/five-days"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.178147+00:00Z"
+  }
+}

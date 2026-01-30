@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PdX1OGB-WFw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PdX1OGB-WFw.mp4",
+  "glosses": [
+    "trend"
+  ],
+  "metadata": {
+    "word": "trend",
+    "entry_word": "trend",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PdX1OGB-WFw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/trend"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.933333+00:00Z"
+  }
+}

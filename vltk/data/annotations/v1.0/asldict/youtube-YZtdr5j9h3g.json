@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-YZtdr5j9h3g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/YZtdr5j9h3g.mp4",
+  "glosses": [
+    "peanut butter"
+  ],
+  "metadata": {
+    "word": "peanut butter",
+    "entry_word": "peanut butter",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/YZtdr5j9h3g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/peanut-butter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.138801+00:00Z"
+  }
+}

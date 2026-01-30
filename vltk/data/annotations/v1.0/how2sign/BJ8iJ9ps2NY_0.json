@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BJ8iJ9ps2NY_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BJ8iJ9ps2NY-8-rgb_front.mp4",
+  "duration_sec": 0.77,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.52,
+      "end": 0.77,
+      "label": "Hi!",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi!",
+  "metadata": {
+    "video_id": "BJ8iJ9ps2NY",
+    "sentence_id": "BJ8iJ9ps2NY_0",
+    "video_name": "BJ8iJ9ps2NY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.234434+00:00Z"
+  }
+}

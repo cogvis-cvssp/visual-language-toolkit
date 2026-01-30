@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-98Dc1XXwork",
+  "dataset": "asldict",
+  "video_relative_path": "videos/98Dc1XXwork.mp4",
+  "glosses": [
+    "fourteen"
+  ],
+  "metadata": {
+    "word": "fourteen",
+    "entry_word": "14",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/98Dc1XXwork.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fourteen"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.492646+00:00Z"
+  }
+}

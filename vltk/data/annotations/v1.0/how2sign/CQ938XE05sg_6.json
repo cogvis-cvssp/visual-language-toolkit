@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CQ938XE05sg_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CQ938XE05sg-8-rgb_front.mp4",
+  "duration_sec": 45.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.61,
+      "end": 45.09,
+      "label": "Having a convenient oil filter wrench like this certainly makes the job a lot easier to remove your oil filter and it also will not damage the oil filter.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Having a convenient oil filter wrench like this certainly makes the job a lot easier to remove your oil filter and it also will not damage the oil filter.",
+  "metadata": {
+    "video_id": "CQ938XE05sg",
+    "sentence_id": "CQ938XE05sg_6",
+    "video_name": "CQ938XE05sg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.492333+00:00Z"
+  }
+}

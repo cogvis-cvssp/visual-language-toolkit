@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CXf8I9XN144_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CXf8I9XN144-3-rgb_front.mp4",
+  "duration_sec": 65.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.27,
+      "end": 65.7,
+      "label": "For princess seams, as you would see on a jacket, we will of course, neckline, shell top arms, and then these I have shown going straight down in a V all the way to the waist.",
+      "tier": "translation"
+    }
+  ],
+  "text": "For princess seams, as you would see on a jacket, we will of course, neckline, shell top arms, and then these I have shown going straight down in a V all the way to the waist.",
+  "metadata": {
+    "video_id": "CXf8I9XN144",
+    "sentence_id": "CXf8I9XN144_7",
+    "video_name": "CXf8I9XN144-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.522511+00:00Z"
+  }
+}

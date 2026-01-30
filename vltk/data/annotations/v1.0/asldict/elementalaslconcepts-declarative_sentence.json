@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-declarative_sentence",
+  "dataset": "asldict",
+  "video_relative_path": "videos/declarative_sentence.mp4",
+  "glosses": [
+    "declaratory"
+  ],
+  "metadata": {
+    "word": "declaratory",
+    "entry_word": "declarative",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/declarative_sentence.mp4",
+    "word_page_link": "https://www.signasl.org/sign/declaratory"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.023199+00:00Z"
+  }
+}

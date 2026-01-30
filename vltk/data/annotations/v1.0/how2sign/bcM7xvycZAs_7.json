@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bcM7xvycZAs_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bcM7xvycZAs-8-rgb_front.mp4",
+  "duration_sec": 43.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.2,
+      "end": 43.09,
+      "label": "So that can be difficult where you have a patient that has a really bad gag reflex that you can't get a very good impression on.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So that can be difficult where you have a patient that has a really bad gag reflex that you can't get a very good impression on.",
+  "metadata": {
+    "video_id": "bcM7xvycZAs",
+    "sentence_id": "bcM7xvycZAs_7",
+    "video_name": "bcM7xvycZAs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.786275+00:00Z"
+  }
+}

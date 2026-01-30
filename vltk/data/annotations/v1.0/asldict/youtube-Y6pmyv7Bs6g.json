@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Y6pmyv7Bs6g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Y6pmyv7Bs6g.mp4",
+  "glosses": [
+    "fuselage"
+  ],
+  "metadata": {
+    "word": "fuselage",
+    "entry_word": "fuselage",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Y6pmyv7Bs6g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fuselage"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.688255+00:00Z"
+  }
+}

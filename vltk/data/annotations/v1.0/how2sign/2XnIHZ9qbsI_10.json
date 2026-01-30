@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2XnIHZ9qbsI_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2XnIHZ9qbsI-5-rgb_front.mp4",
+  "duration_sec": 112.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 97.1,
+      "end": 112.7,
+      "label": "So, to do that we have to have an elevation on the cue that's pretty much vertical and know exactly where to hit the cue ball and exactly what speed to stroke it at in order to get it to do that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, to do that we have to have an elevation on the cue that's pretty much vertical and know exactly where to hit the cue ball and exactly what speed to stroke it at in order to get it to do that.",
+  "metadata": {
+    "video_id": "2XnIHZ9qbsI",
+    "sentence_id": "2XnIHZ9qbsI_10",
+    "video_name": "2XnIHZ9qbsI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.369390+00:00Z"
+  }
+}

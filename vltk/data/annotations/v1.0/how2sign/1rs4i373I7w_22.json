@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1rs4i373I7w_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1rs4i373I7w-8-rgb_front.mp4",
+  "duration_sec": 131.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 122.06,
+      "end": 131.87,
+      "label": "The solution to this problem is to pull out the calendar and list what kinds of special occasions will be coming up in the next 3 to 6 months.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The solution to this problem is to pull out the calendar and list what kinds of special occasions will be coming up in the next 3 to 6 months.",
+  "metadata": {
+    "video_id": "1rs4i373I7w",
+    "sentence_id": "1rs4i373I7w_22",
+    "video_name": "1rs4i373I7w-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.993485+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2fTOklTjdMM_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2fTOklTjdMM-1-rgb_front.mp4",
+  "duration_sec": 54.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 45.4,
+      "end": 54.25,
+      "label": "So, some batteries have a side post which means that the connecting contact point is on the side of the battery.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, some batteries have a side post which means that the connecting contact point is on the side of the battery.",
+  "metadata": {
+    "video_id": "2fTOklTjdMM",
+    "sentence_id": "2fTOklTjdMM_9",
+    "video_name": "2fTOklTjdMM-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.436567+00:00Z"
+  }
+}

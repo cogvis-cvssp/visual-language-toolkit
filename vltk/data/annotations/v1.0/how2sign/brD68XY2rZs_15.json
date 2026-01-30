@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "brD68XY2rZs_15",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/brD68XY2rZs-8-rgb_front.mp4",
+  "duration_sec": 69.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.1,
+      "end": 69.87,
+      "label": "So, everybody is walking around the room and they're going to pick this other person and I say just keep your eye on them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So, everybody is walking around the room and they're going to pick this other person and I say just keep your eye on them.",
+  "metadata": {
+    "video_id": "brD68XY2rZs",
+    "sentence_id": "brD68XY2rZs_15",
+    "video_name": "brD68XY2rZs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.857585+00:00Z"
+  }
+}

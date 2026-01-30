@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lk_f20JO1xg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lk_f20JO1xg.mp4",
+  "glosses": [
+    "reverb"
+  ],
+  "metadata": {
+    "word": "reverb",
+    "entry_word": "reverb",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lk_f20JO1xg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reverb"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.944336+00:00Z"
+  }
+}

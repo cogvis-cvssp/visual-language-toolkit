@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-make-monthly-payments",
+  "dataset": "asldict",
+  "video_relative_path": "videos/make-monthly-payments.mp4",
+  "glosses": [
+    "make monthly payments"
+  ],
+  "metadata": {
+    "word": "make monthly payments",
+    "entry_word": "make monthly payments",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/make-monthly-payments.mp4",
+    "word_page_link": "https://www.signasl.org/sign/make-monthly-payments"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.121247+00:00Z"
+  }
+}

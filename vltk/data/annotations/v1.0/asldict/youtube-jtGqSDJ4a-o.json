@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-jtGqSDJ4a-o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/jtGqSDJ4a-o.mp4",
+  "glosses": [
+    "reborn"
+  ],
+  "metadata": {
+    "word": "reborn",
+    "entry_word": "reborn",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/jtGqSDJ4a-o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/reborn"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.494994+00:00Z"
+  }
+}

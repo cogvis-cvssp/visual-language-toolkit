@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-sanctify",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sanctify.mp4",
+  "glosses": [
+    "sanctify"
+  ],
+  "metadata": {
+    "word": "sanctify",
+    "entry_word": "sanctify",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/sanctify.mp4",
+    "word_page_link": "https://www.signasl.org/sign/sanctify"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.252647+00:00Z"
+  }
+}

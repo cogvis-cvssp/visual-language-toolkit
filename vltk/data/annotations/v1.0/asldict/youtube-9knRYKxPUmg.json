@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-9knRYKxPUmg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/9knRYKxPUmg.mp4",
+  "glosses": [
+    "terrible"
+  ],
+  "metadata": {
+    "word": "terrible",
+    "entry_word": "horrendous",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/9knRYKxPUmg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/terrible"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.382769+00:00Z"
+  }
+}

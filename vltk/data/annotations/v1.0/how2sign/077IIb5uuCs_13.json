@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "077IIb5uuCs_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/077IIb5uuCs-5-rgb_front.mp4",
+  "duration_sec": 96.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 89.8,
+      "end": 96.11,
+      "label": "Spinning them faster is another trick in itself just throwing them is hard enough for most people.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Spinning them faster is another trick in itself just throwing them is hard enough for most people.",
+  "metadata": {
+    "video_id": "077IIb5uuCs",
+    "sentence_id": "077IIb5uuCs_13",
+    "video_name": "077IIb5uuCs-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.690778+00:00Z"
+  }
+}

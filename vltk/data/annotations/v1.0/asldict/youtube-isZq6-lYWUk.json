@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-isZq6-lYWUk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/isZq6-lYWUk.mp4",
+  "glosses": [
+    "calibrator"
+  ],
+  "metadata": {
+    "word": "calibrator",
+    "entry_word": "calibrator",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/isZq6-lYWUk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/calibrator"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.904022+00:00Z"
+  }
+}

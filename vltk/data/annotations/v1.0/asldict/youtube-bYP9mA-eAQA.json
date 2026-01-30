@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bYP9mA-eAQA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bYP9mA-eAQA.mp4",
+  "glosses": [
+    "catch as catch can"
+  ],
+  "metadata": {
+    "word": "catch as catch can",
+    "entry_word": "catch as catch can",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bYP9mA-eAQA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/catch-as-catch-can"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.181601+00:00Z"
+  }
+}

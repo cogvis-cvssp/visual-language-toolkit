@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392759728.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392759728.sd.mp4?s=b84bb500e3ca17b026af829f5a034a4074586a02&profile_id=164",
+  "glosses": [
+    "wheres the bathroom"
+  ],
+  "metadata": {
+    "word": "wheres the bathroom",
+    "entry_word": "Where's The Bathroom?",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392759728.sd.mp4?s=b84bb500e3ca17b026af829f5a034a4074586a02&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wheres-the-bathroom"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.081078+00:00Z"
+  }
+}

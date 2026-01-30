@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-t3cY3RqROAk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/t3cY3RqROAk.mp4",
+  "glosses": [
+    "shell"
+  ],
+  "metadata": {
+    "word": "shell",
+    "entry_word": "husk",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/t3cY3RqROAk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shell"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.703075+00:00Z"
+  }
+}

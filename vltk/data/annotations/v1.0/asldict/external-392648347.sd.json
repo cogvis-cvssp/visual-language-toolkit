@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392648347.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392648347.sd.mp4?s=c8a656e45b9ee67fe8875ff5c502c66f2ee7233d&profile_id=164",
+  "glosses": [
+    "boiling mad"
+  ],
+  "metadata": {
+    "word": "boiling mad",
+    "entry_word": "Boiling Mad",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392648347.sd.mp4?s=c8a656e45b9ee67fe8875ff5c502c66f2ee7233d&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/boiling-mad"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.283538+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "57bbRJn0xec_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/57bbRJn0xec-1-rgb_front.mp4",
+  "duration_sec": 100.42,
+  "split": "train",
+  "segments": [
+    {
+      "start": 94.3,
+      "end": 100.42,
+      "label": "The idea is when she's done with these she'll almost reach failure, so she'll be pressing until she can no longer press the weight anymore.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The idea is when she's done with these she'll almost reach failure, so she'll be pressing until she can no longer press the weight anymore.",
+  "metadata": {
+    "video_id": "57bbRJn0xec",
+    "sentence_id": "57bbRJn0xec_22",
+    "video_name": "57bbRJn0xec-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.032447+00:00Z"
+  }
+}

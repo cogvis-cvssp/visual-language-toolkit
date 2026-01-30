@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392270894.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392270894.sd.mp4?s=194a5e1dcb93fb0ce4c35825fd2d1ac9e9d97cd6&profile_id=164",
+  "glosses": [
+    "look down upon"
+  ],
+  "metadata": {
+    "word": "look down upon",
+    "entry_word": "Look Down Upon",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392270894.sd.mp4?s=194a5e1dcb93fb0ce4c35825fd2d1ac9e9d97cd6&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/look-down-upon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.913540+00:00Z"
+  }
+}

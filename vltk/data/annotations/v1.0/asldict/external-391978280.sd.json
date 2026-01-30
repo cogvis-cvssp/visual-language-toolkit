@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391978280.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391978280.sd.mp4?s=31ef032c9d7051c128e487a0610244e8b61cfb2f&profile_id=164",
+  "glosses": [
+    "pay out"
+  ],
+  "metadata": {
+    "word": "pay out",
+    "entry_word": "Disburse",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391978280.sd.mp4?s=31ef032c9d7051c128e487a0610244e8b61cfb2f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pay-out"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.121039+00:00Z"
+  }
+}

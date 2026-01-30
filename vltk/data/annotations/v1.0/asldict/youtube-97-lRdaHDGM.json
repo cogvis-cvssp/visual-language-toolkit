@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-97-lRdaHDGM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/97-lRdaHDGM.mp4",
+  "glosses": [
+    "perfume"
+  ],
+  "metadata": {
+    "word": "perfume",
+    "entry_word": "perfume",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/97-lRdaHDGM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/perfume"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.225018+00:00Z"
+  }
+}

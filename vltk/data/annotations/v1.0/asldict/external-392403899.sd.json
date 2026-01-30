@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392403899.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392403899.sd.mp4?s=9fdf2e46661034286110c180b448c7bd3a4966c3&profile_id=164",
+  "glosses": [
+    "possibly"
+  ],
+  "metadata": {
+    "word": "possibly",
+    "entry_word": "Perhaps",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392403899.sd.mp4?s=9fdf2e46661034286110c180b448c7bd3a4966c3&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/possibly"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.718304+00:00Z"
+  }
+}

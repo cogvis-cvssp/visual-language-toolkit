@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1fTH1XCkQNw_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1fTH1XCkQNw-8-rgb_front.mp4",
+  "duration_sec": 35.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.13,
+      "end": 35.94,
+      "label": "Then you hit the ground and you do the same thing again, you're leaning in the direction you want to turn and then you torque the unicycle in that direction to come with you.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then you hit the ground and you do the same thing again, you're leaning in the direction you want to turn and then you torque the unicycle in that direction to come with you.",
+  "metadata": {
+    "video_id": "1fTH1XCkQNw",
+    "sentence_id": "1fTH1XCkQNw_4",
+    "video_name": "1fTH1XCkQNw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.592068+00:00Z"
+  }
+}

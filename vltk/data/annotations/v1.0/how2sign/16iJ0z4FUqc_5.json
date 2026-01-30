@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "16iJ0z4FUqc_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/16iJ0z4FUqc-8-rgb_front.mp4",
+  "duration_sec": 14.71,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.19,
+      "end": 14.71,
+      "label": "There is no way you can clean around your items.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There is no way you can clean around your items.",
+  "metadata": {
+    "video_id": "16iJ0z4FUqc",
+    "sentence_id": "16iJ0z4FUqc_5",
+    "video_name": "16iJ0z4FUqc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.546124+00:00Z"
+  }
+}

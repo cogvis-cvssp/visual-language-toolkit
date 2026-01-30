@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "10SU1bmcfAw_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/10SU1bmcfAw-5-rgb_front.mp4",
+  "duration_sec": 103.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 95.86,
+      "end": 103.1,
+      "label": "The purpose is behind that is if you?re going to some place of high altitude these will balloon out as you go up in altitude.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The purpose is behind that is if you?re going to some place of high altitude these will balloon out as you go up in altitude.",
+  "metadata": {
+    "video_id": "10SU1bmcfAw",
+    "sentence_id": "10SU1bmcfAw_14",
+    "video_name": "10SU1bmcfAw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.302795+00:00Z"
+  }
+}

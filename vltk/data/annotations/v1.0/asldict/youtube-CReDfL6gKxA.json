@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-CReDfL6gKxA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CReDfL6gKxA.mp4",
+  "glosses": [
+    "unrelieved"
+  ],
+  "metadata": {
+    "word": "unrelieved",
+    "entry_word": "undiminished",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/CReDfL6gKxA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unrelieved"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.491277+00:00Z"
+  }
+}

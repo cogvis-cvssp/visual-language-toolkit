@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4Af-nxPvbgY_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4Af-nxPvbgY-5-rgb_front.mp4",
+  "duration_sec": 97.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.97,
+      "end": 97.35,
+      "label": "Then, you'll break it off and go straight across the field and the quarterback will try to hit you with more of a deep route than the slant (video demo).",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then, you'll break it off and go straight across the field and the quarterback will try to hit you with more of a deep route than the slant (video demo).",
+  "metadata": {
+    "video_id": "4Af-nxPvbgY",
+    "sentence_id": "4Af-nxPvbgY_11",
+    "video_name": "4Af-nxPvbgY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.916244+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-pineapple2",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pineapple2.mp4",
+  "glosses": [
+    "pineapple"
+  ],
+  "metadata": {
+    "word": "pineapple",
+    "entry_word": "pineapple",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/pineapple2.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pineapple"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.410876+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bwLhAEu1h90_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bwLhAEu1h90-5-rgb_front.mp4",
+  "duration_sec": 40.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 29.0,
+      "end": 40.09,
+      "label": "Most of them have a chicken line that runs around the outside that's to help you get back in the boat or to hold on to.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Most of them have a chicken line that runs around the outside that's to help you get back in the boat or to hold on to.",
+  "metadata": {
+    "video_id": "bwLhAEu1h90",
+    "sentence_id": "bwLhAEu1h90_5",
+    "video_name": "bwLhAEu1h90-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.894471+00:00Z"
+  }
+}

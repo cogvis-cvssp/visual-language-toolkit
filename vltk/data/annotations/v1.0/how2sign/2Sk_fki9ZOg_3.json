@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2Sk_fki9ZOg_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2Sk_fki9ZOg-3-rgb_front.mp4",
+  "duration_sec": 24.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.11,
+      "end": 24.89,
+      "label": "Go into all programs, under Microsoft Office, let's select Outlook.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Go into all programs, under Microsoft Office, let's select Outlook.",
+  "metadata": {
+    "video_id": "2Sk_fki9ZOg",
+    "sentence_id": "2Sk_fki9ZOg_3",
+    "video_name": "2Sk_fki9ZOg-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.354768+00:00Z"
+  }
+}

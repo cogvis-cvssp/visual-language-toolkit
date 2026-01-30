@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dFaHc--TlxQ_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dFaHc--TlxQ-5-rgb_front.mp4",
+  "duration_sec": 13.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.2,
+      "end": 13.59,
+      "label": "But there is some disadvantages also.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But there is some disadvantages also.",
+  "metadata": {
+    "video_id": "dFaHc--TlxQ",
+    "sentence_id": "dFaHc--TlxQ_1",
+    "video_name": "dFaHc--TlxQ-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.189210+00:00Z"
+  }
+}

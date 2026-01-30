@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "buc5dUzP57k_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/buc5dUzP57k-3-rgb_front.mp4",
+  "duration_sec": 22.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.1,
+      "end": 22.7,
+      "label": "Classroom does not have to mean 8 - 5 sitting in the classroom.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Classroom does not have to mean 8 - 5 sitting in the classroom.",
+  "metadata": {
+    "video_id": "buc5dUzP57k",
+    "sentence_id": "buc5dUzP57k_5",
+    "video_name": "buc5dUzP57k-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.878044+00:00Z"
+  }
+}

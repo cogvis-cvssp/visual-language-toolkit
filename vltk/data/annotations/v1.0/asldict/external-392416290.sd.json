@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392416290.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392416290.sd.mp4?s=69c4fcca6bbad931709a48aa53bdf2d3c58548b9&profile_id=164",
+  "glosses": [
+    "plowing"
+  ],
+  "metadata": {
+    "word": "plowing",
+    "entry_word": "Plowing",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392416290.sd.mp4?s=69c4fcca6bbad931709a48aa53bdf2d3c58548b9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/plowing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.564744+00:00Z"
+  }
+}

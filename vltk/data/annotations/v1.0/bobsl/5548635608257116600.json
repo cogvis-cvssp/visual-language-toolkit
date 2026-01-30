@@ -1,0 +1,3377 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5548635608257116600",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5548635608257116600.mp4",
+  "duration_sec": 1812.813,
+  "segments": [
+    {
+      "start": 10.223,
+      "end": 12.423,
+      "label": "# We've got a television show of our own",
+      "tier": "subtitle"
+    },
+    {
+      "start": 12.423,
+      "end": 15.333,
+      "label": "# Making stuff that's been designed by you lot at home",
+      "tier": "subtitle"
+    },
+    {
+      "start": 15.333,
+      "end": 18.803,
+      "label": "# Building your inventions the best that we can",
+      "tier": "subtitle"
+    },
+    {
+      "start": 18.803,
+      "end": 21.943,
+      "label": "# Mostly out of rubbish from the back of our van",
+      "tier": "subtitle"
+    },
+    {
+      "start": 21.943,
+      "end": 25.503,
+      "label": "# We've even got a title that'll grab your attention",
+      "tier": "subtitle"
+    },
+    {
+      "start": 25.503,
+      "end": 27.003,
+      "label": "# All together now! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 30.803,
+      "end": 32.863,
+      "label": "BAGPIPES DRONE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 32.863,
+      "end": 34.183,
+      "label": "This is dreadful!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 34.183,
+      "end": 37.503,
+      "label": "We've got inventions to be choosing, work to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 37.503,
+      "end": 39.153,
+      "label": "Stop this! Please stop this!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 39.153,
+      "end": 41.023,
+      "label": "PHONE RINGING Stop it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 41.023,
+      "end": 42.853,
+      "label": "OUCHO SPEAKS CACTINIAN What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.853,
+      "end": 44.113,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 44.113,
+      "end": 45.613,
+      "label": "The phone, yes, all right!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 47.963,
+      "end": 50.633,
+      "label": "Hang on, I'm always answering the phone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 50.633,
+      "end": 52.323,
+      "label": "Why don't you do it for a change?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 52.323,
+      "end": 54.013,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 54.013,
+      "end": 56.353,
+      "label": "I don't care if it's bagpipe practice...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 57.293,
+      "end": 61.133,
+      "label": "Hark! That sounds like a pigeon princess being held prisoner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 61.133,
+      "end": 63.433,
+      "label": "I am coming, my pretty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 63.433,
+      "end": 65.303,
+      "label": "Nelson, away!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 66.763,
+      "end": 68.163,
+      "label": "..that doesn't add up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 68.163,
+      "end": 70.093,
+      "label": "No, answer the phone! No. Answer it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 70.093,
+      "end": 71.403,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 71.403,
+      "end": 72.763,
+      "label": "What do you mean it's gone?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 74.913,
+      "end": 76.933,
+      "label": "Right, what have you done with it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.933,
+      "end": 78.763,
+      "label": "Have you tried eating it again?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 78.763,
+      "end": 79.933,
+      "label": "I've told you before!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 79.933,
+      "end": 82.843,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 85.463,
+      "end": 89.023,
+      "label": "Oh. Oi! Give me my phone back, you lousy pigeon!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 89.023,
+      "end": 90.713,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 90.713,
+      "end": 92.733,
+      "label": "I'm not climbing the tree, it's high.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.733,
+      "end": 96.103,
+      "label": "Those two down there will never take you away from me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.103,
+      "end": 101.403,
+      "label": "What if the Big Big Cheese tries to phone? We'll get in trouble! Oi!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 101.403,
+      "end": 104.123,
+      "label": "We need to find an invention that can help get it back,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.123,
+      "end": 105.713,
+      "label": "something to do with height.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 105.713,
+      "end": 108.573,
+      "label": "I think I saw something that might be able to help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 108.573,
+      "end": 109.653,
+      "label": "Oh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 111.483,
+      "end": 113.213,
+      "label": "Yes! Yes, this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 113.213,
+      "end": 114.903,
+      "label": "It's called the Spy Buggy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.903,
+      "end": 117.993,
+      "label": "It's from Joshua in Willesden and it throws things",
+      "tier": "subtitle"
+    },
+    {
+      "start": 117.993,
+      "end": 120.763,
+      "label": "in the air so maybe we can knock it out of the tree.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 120.763,
+      "end": 123.063,
+      "label": "Right, let's go. To Willesden!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.183,
+      "end": 129.433,
+      "label": "This is it. Great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 129.433,
+      "end": 133.093,
+      "label": "This is going to be brilliant. It's my favourite bit, the surprise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.093,
+      "end": 134.923,
+      "label": "Joshua's in his house over there...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.923,
+      "end": 136.283,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 136.283,
+      "end": 138.013,
+      "label": "Oh, it's this way? Oh, right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 138.013,
+      "end": 140.643,
+      "label": "Oh, it's this way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 140.643,
+      "end": 144.393,
+      "label": "Oh, it IS this way. So, it's definitely THAT house?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.393,
+      "end": 146.033,
+      "label": "It's left.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 146.033,
+      "end": 147.583,
+      "label": "It's definitely left?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 149.123,
+      "end": 152.593,
+      "label": "Right. So, it's that way, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.593,
+      "end": 156.673,
+      "label": "This way. Let me just have a look at that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.673,
+      "end": 158.403,
+      "label": "Oh! Oh, no. No, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 158.403,
+      "end": 162.723,
+      "label": "I see what's wrong here. Yeah. Yeah. This is a map of Paris! Not London!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 162.723,
+      "end": 165.113,
+      "label": "Let's just ask directions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.113,
+      "end": 167.873,
+      "label": "Oh. Excuse me, mate. We're trying to find the house",
+      "tier": "subtitle"
+    },
+    {
+      "start": 167.873,
+      "end": 170.123,
+      "label": "of someone called Joshua. I am Josh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.123,
+      "end": 171.953,
+      "label": "Surprise! Oh, dear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 171.953,
+      "end": 173.783,
+      "label": "It's not a surprise, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 173.783,
+      "end": 176.223,
+      "label": "He knows now. Come this way, Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.223,
+      "end": 178.283,
+      "label": "Let's follow him, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 178.283,
+      "end": 180.303,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.613,
+      "end": 184.703,
+      "label": "No, it's not nice here in Paris, because we're not in Paris.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 184.703,
+      "end": 186.443,
+      "label": "I thought we'd established that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 186.443,
+      "end": 190.053,
+      "label": "Excuse me, we're supposed to be talking about the Spy Buggy here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 190.053,
+      "end": 191.503,
+      "label": "Oh! Oh, yeah. Yeah, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 191.503,
+      "end": 193.383,
+      "label": "You've seen the show before? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 193.383,
+      "end": 194.883,
+      "label": "Well, you know what to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 202.993,
+      "end": 205.473,
+      "label": "I would like to invent the Spy Buggy -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 205.473,
+      "end": 210.863,
+      "label": "a car which sends secret messages and has a water gun on it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 210.863,
+      "end": 215.223,
+      "label": "so I can organise a secret spy party after school.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.223,
+      "end": 221.083,
+      "label": "I want to send messages to friends to tell them where the party is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 221.083,
+      "end": 225.673,
+      "label": "And I want to drive my Spy Buggy to the party and then spray at anybody",
+      "tier": "subtitle"
+    },
+    {
+      "start": 225.673,
+      "end": 228.583,
+      "label": "that gets too close.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 228.583,
+      "end": 232.103,
+      "label": "A Spy Buggy. Right. Now, what's all this about messages?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 232.103,
+      "end": 234.963,
+      "label": "I'd like to send messages to my friends",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.963,
+      "end": 237.533,
+      "label": "in the library and the computer room.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 237.533,
+      "end": 240.443,
+      "label": "And you want to launch those through the window? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 240.443,
+      "end": 243.113,
+      "label": "OK, right. And could it launch other things,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.113,
+      "end": 246.583,
+      "label": "to knock stuff out of trees, maybe? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.583,
+      "end": 247.663,
+      "label": "Excellent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 247.663,
+      "end": 251.183,
+      "label": "# Ed And Oucho's Excellent Adventures. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 251.183,
+      "end": 253.433,
+      "label": "We need to start building this Spy Buggy,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 253.433,
+      "end": 254.887,
+      "label": "I don't know where to start.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.887,
+      "end": 256.147,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.147,
+      "end": 257.887,
+      "label": "What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 259.427,
+      "end": 261.167,
+      "label": "I am not passing you that banana.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.167,
+      "end": 264.397,
+      "label": "It's not time to eat, We need inspiration.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 264.397,
+      "end": 267.167,
+      "label": "How are we going to build this so it can fire messages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.167,
+      "end": 270.167,
+      "label": "into Joshua's school window...Oucho?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.917,
+      "end": 273.677,
+      "label": "Oucho!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.677,
+      "end": 275.787,
+      "label": "Hey, man. I DO declare",
+      "tier": "subtitle"
+    },
+    {
+      "start": 275.787,
+      "end": 279.167,
+      "label": "that is a classic example of gravity in action.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 279.167,
+      "end": 282.867,
+      "label": "No, it's a banana. No, man, it's gravity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 282.867,
+      "end": 284.977,
+      "label": "Gravity is all around us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 284.977,
+      "end": 289.387,
+      "label": "It's an invisible force which causes objects to pull towards one another.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.387,
+      "end": 292.247,
+      "label": "Oh. Interesting, but no use to us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.247,
+      "end": 296.047,
+      "label": "Hey, calm down, man. Relax.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.047,
+      "end": 300.777,
+      "label": "It is of help, because you were talking about projectiles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 300.777,
+      "end": 303.637,
+      "label": "Er, no, we were talking about things flying through the air.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.637,
+      "end": 306.967,
+      "label": "Yes, man. These are call projectiles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.967,
+      "end": 310.057,
+      "label": "and gravity has a large part to play in that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 310.057,
+      "end": 312.727,
+      "label": "Oh, does it? Boring!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 312.727,
+      "end": 314.607,
+      "label": "Listen and learn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.527,
+      "end": 319.297,
+      "label": "Say you were to throw something up in the air.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 319.297,
+      "end": 322.337,
+      "label": "It would go up, and as long as nothing got in its way,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 322.337,
+      "end": 324.357,
+      "label": "it would fall back down to earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.357,
+      "end": 325.627,
+      "label": "Due to gravity?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 325.627,
+      "end": 328.857,
+      "label": "Yeah, man. But you have to make sure you throw it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.857,
+      "end": 332.607,
+      "label": "with the right amount of force. The harder you throw it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.607,
+      "end": 336.217,
+      "label": "the longer takes gravity to pull it back to the ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.217,
+      "end": 339.307,
+      "label": "Right. When we build the Spy Buggy, we have to apply a force",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.307,
+      "end": 340.997,
+      "label": "to our object to get it in the air.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 340.997,
+      "end": 344.747,
+      "label": "But we have to remember that gravity will bring it back down to earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 344.747,
+      "end": 346.627,
+      "label": "What are you talking about, man?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 346.627,
+      "end": 349.717,
+      "label": "You were telling me about gravity, Benson. Remember?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.717,
+      "end": 353.097,
+      "label": "Ha-ha! No, man, I don't remember.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.097,
+      "end": 355.067,
+      "label": "And by the way, who are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 355.067,
+      "end": 356.657,
+      "label": "ED SIGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 356.657,
+      "end": 359.327,
+      "label": "Maybe we should just have him with chips. Di.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 360.027,
+      "end": 363.457,
+      "label": "Oh, this is going to be the easiest invention ever, mate. Di.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.457,
+      "end": 365.237,
+      "label": "We'll have this done in no time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.237,
+      "end": 366.967,
+      "label": "Joshua can have his secret party,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 366.967,
+      "end": 371.377,
+      "label": "we'll get our mobile and the Big Big Cheese will be none the wiser.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 371.377,
+      "end": 374.607,
+      "label": "We've got to think of something that will give us enough force",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.607,
+      "end": 376.347,
+      "label": "to push something into the sky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 376.347,
+      "end": 378.877,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 378.877,
+      "end": 381.177,
+      "label": "Newspaper?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 381.177,
+      "end": 382.677,
+      "label": "A hamster?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.677,
+      "end": 385.857,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 385.857,
+      "end": 388.957,
+      "label": "Yeah, the Clumsy Twins are trying to cross the Grand Canyon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.957,
+      "end": 391.397,
+      "label": "in a circus cannon. How is that relevant to us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.397,
+      "end": 395.237,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 395.237,
+      "end": 397.157,
+      "label": "Oh, that's a great idea!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 397.157,
+      "end": 399.227,
+      "label": "We could ask to borrow their cannon!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 399.227,
+      "end": 402.037,
+      "label": "That'll give us enough force for Joshua's messages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.037,
+      "end": 405.507,
+      "label": "and then we can get our phone back off that pesky pigeon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.867,
+      "end": 409.157,
+      "label": "# Ed And Oucho's Excellent Adventures. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 410.617,
+      "end": 411.927,
+      "label": "JOSHUA!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 413.847,
+      "end": 416.847,
+      "label": "Hi, Ed. Hi, Oucho. Hi, Joshua.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 416.847,
+      "end": 419.847,
+      "label": "Have we got a treat for you. We've pushed the boat out here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.847,
+      "end": 422.007,
+      "label": "Do you want to see your Spy Buggy? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 422.007,
+      "end": 425.097,
+      "label": "Here is your Spy Buggy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.097,
+      "end": 427.017,
+      "label": "# Da-da da-da da da-dah! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.017,
+      "end": 429.407,
+      "label": "Spy Buggy! Is that it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 429.407,
+      "end": 431.947,
+      "label": "Yeah, that's it. It's not even red and black.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 431.947,
+      "end": 434.337,
+      "label": "What, it's not even red and black?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 434.337,
+      "end": 437.807,
+      "label": "What's this? Red. Black. Why does it say twins on it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 437.807,
+      "end": 439.917,
+      "label": "What? It doesn't say twins on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.917,
+      "end": 441.787,
+      "label": "You need to see it being tested.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 441.787,
+      "end": 445.537,
+      "label": "This could be dangerous, stand back. This could be dangerous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 445.537,
+      "end": 448.257,
+      "label": "Oucho was saying he'd like to jump the Grand Canyon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 448.257,
+      "end": 450.647,
+      "label": "and he's volunteered to test your Spy Buggy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 450.647,
+      "end": 452.287,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.287,
+      "end": 455.947,
+      "label": "(No, you didn't, but I can't find anything else to fit in the hole. )",
+      "tier": "subtitle"
+    },
+    {
+      "start": 455.947,
+      "end": 458.527,
+      "label": "(There's some bananas in it for you if you do it. )",
+      "tier": "subtitle"
+    },
+    {
+      "start": 458.527,
+      "end": 461.527,
+      "label": "Oh! Losserly. Yeah, I thought that would persuade you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 461.527,
+      "end": 465.317,
+      "label": "Ladies and gentlemen, I give you the amazing flying Oucho!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 465.317,
+      "end": 466.727,
+      "label": "Oucho, are you ready?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 466.727,
+      "end": 468.647,
+      "label": "Di!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.647,
+      "end": 470.007,
+      "label": "Fire!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.007,
+      "end": 471.277,
+      "label": "Aargh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.307,
+      "end": 473.337,
+      "label": "What? Huh?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 476.287,
+      "end": 479.147,
+      "label": "Well, that didn't exactly go as planned.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.147,
+      "end": 480.837,
+      "label": "No, not really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.837,
+      "end": 482.667,
+      "label": "It was far too powerful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 482.667,
+      "end": 485.107,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 485.107,
+      "end": 488.147,
+      "label": "Yeah, we'll measure the distance that the Spy Buggy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 488.147,
+      "end": 489.747,
+      "label": "is hidden from the window.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 489.747,
+      "end": 491.807,
+      "label": "So, if we... Wait a minute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 491.807,
+      "end": 493.967,
+      "label": "What? When did you get back?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.997,
+      "end": 497.107,
+      "label": "Why have you got that tennis stuff?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 497.107,
+      "end": 499.307,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.307,
+      "end": 500.947,
+      "label": "You've been to Wimbledon?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 500.947,
+      "end": 504.277,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 504.277,
+      "end": 507.327,
+      "label": "The cannon did NOT fire you into Wimbledon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.327,
+      "end": 510.747,
+      "label": "This is all sounding a little far-fetched to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 510.747,
+      "end": 514.077,
+      "label": "'Yes, it's me, Jonny Sinus, reporting to you live...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 514.077,
+      "end": 516.187,
+      "label": "Not him. Who let him back on the telly?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.187,
+      "end": 518.617,
+      "label": "'..from the Wimbledon championships.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 518.617,
+      "end": 525.087,
+      "label": "'Earlier on today, a cactus... Yes, you heard me right, a cactus!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 525.087,
+      "end": 528.887,
+      "label": "'made an unusual entry into Wimbledon through the roof!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 528.887,
+      "end": 530.057,
+      "label": "'Unbelievable!'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.057,
+      "end": 531.377,
+      "label": "What?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 532.637,
+      "end": 534.137,
+      "label": "Mmm-hmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.137,
+      "end": 536.057,
+      "label": "Sorry I doubted you there, mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.057,
+      "end": 538.357,
+      "label": "Wimbledon's miles away, isn't it? Di.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 538.357,
+      "end": 540.417,
+      "label": "That circus cannon IS too strong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 540.417,
+      "end": 542.437,
+      "label": "Right, come on. Let's have a think.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 542.437,
+      "end": 545.947,
+      "label": "Oh, I know! Jonny Sinus - he knows a lot about hitting things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 545.947,
+      "end": 548.017,
+      "label": "Oh, that's a good idea. Yeah, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 548.017,
+      "end": 551.107,
+      "label": "We should talk to Jonny Sinus. Erm, where's the phone?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 551.107,
+      "end": 553.597,
+      "label": "Oh, in the bath.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.597,
+      "end": 554.667,
+      "label": "Oh, no...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 554.667,
+      "end": 556.307,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 556.307,
+      "end": 558.377,
+      "label": "Yes, I know, I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 558.377,
+      "end": 560.527,
+      "label": "Oh, what's that over there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.527,
+      "end": 561.887,
+      "label": "Very convenient.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 561.887,
+      "end": 564.567,
+      "label": "ED PANTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 566.297,
+      "end": 568.777,
+      "label": "Oh, what's his number?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.777,
+      "end": 571.597,
+      "label": "I'll have to use my BBC presenting skills.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 571.597,
+      "end": 573.937,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.937,
+      "end": 575.957,
+      "label": "Hello, BBC switchboard?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 575.957,
+      "end": 578.157,
+      "label": "It's Ed Petrie from CBBC -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.157,
+      "end": 582.287,
+      "label": "the genius, handsome and talented presenter?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 582.287,
+      "end": 584.157,
+      "label": "What do you mean, who?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 584.157,
+      "end": 586.737,
+      "label": "Just put me through to Jonny Sinus, would you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.897,
+      "end": 591.147,
+      "label": "Hello? Jonny Sinus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 591.147,
+      "end": 593.677,
+      "label": "You'll have to be quick, I'm busy at the moment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 593.677,
+      "end": 596.157,
+      "label": "It's Ed. Ed Petrie. Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 596.157,
+      "end": 598.597,
+      "label": "From the children's department! What is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 598.597,
+      "end": 602.627,
+      "label": "I need your help. We're trying to fire messages through a window.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 602.627,
+      "end": 606.237,
+      "label": "We tried a circus cannon, but it was too powerful. Can you help us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 606.237,
+      "end": 608.437,
+      "label": "Right, Mr Petrie. Right, right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 608.437,
+      "end": 611.397,
+      "label": "I used to be Britain's best tennis player, you know?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 611.397,
+      "end": 614.207,
+      "label": "So I know a bit about launching things with force.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 614.207,
+      "end": 617.397,
+      "label": "I got every serve into the back of the net.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.397,
+      "end": 619.597,
+      "label": "Travelled the world, you know. Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.597,
+      "end": 623.487,
+      "label": "You need to know about trajectories and speed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 623.487,
+      "end": 625.227,
+      "label": "Trajectories...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 625.227,
+      "end": 628.367,
+      "label": "Imagine throwing a tennis ball through the air.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.367,
+      "end": 632.067,
+      "label": "The path it takes is called the trajectory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.067,
+      "end": 635.257,
+      "label": "The trajectory of any object will always be curved,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 635.257,
+      "end": 638.677,
+      "label": "as gravity is pulling it down to earth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 638.677,
+      "end": 639.807,
+      "label": "Oh, right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 639.807,
+      "end": 642.897,
+      "label": "But what if something's going too far?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.897,
+      "end": 644.767,
+      "label": "You need to give it less force.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 644.767,
+      "end": 647.817,
+      "label": "The more force you give your projectile,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.817,
+      "end": 649.367,
+      "label": "the faster it will go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 649.367,
+      "end": 650.917,
+      "label": "The faster something goes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.917,
+      "end": 652.697,
+      "label": "the more distance it will travel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 652.697,
+      "end": 655.317,
+      "label": "before it falls to the ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 655.317,
+      "end": 659.167,
+      "label": "Projectiles, we've heard of them. If you don't want your projectile",
+      "tier": "subtitle"
+    },
+    {
+      "start": 659.167,
+      "end": 661.647,
+      "label": "or message to go very far, give it less force.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 661.647,
+      "end": 667.177,
+      "label": "The circus cannon wasn't right. You need something like my MASSIVE arm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 667.177,
+      "end": 672.007,
+      "label": "Nothing beats the precision and grace of my massive arm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 672.007,
+      "end": 676.037,
+      "label": "Right, but you're in Wimbledon and we need to build this Spy Buggy now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.037,
+      "end": 678.807,
+      "label": "Oh. Oh, right, Mr Petrie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.807,
+      "end": 681.807,
+      "label": "Oh, well, in that case, you need a force-testing machine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 681.807,
+      "end": 685.887,
+      "label": "to test how much force you need to send your messages, Mr Petrie.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 685.887,
+      "end": 687.485,
+      "label": "Oh, right. Have you got one?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.485,
+      "end": 692.875,
+      "label": "Eh, no. But I have got my MASSIVE arm, Mr Petrie. It's really big!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.875,
+      "end": 695.315,
+      "label": "Eh, yeah, right, thanks. Bye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 697.655,
+      "end": 700.745,
+      "label": "Right, guys, Jonny Sinus has offered us the use of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.745,
+      "end": 702.815,
+      "label": "his massive arm for your Spy Buggy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 702.815,
+      "end": 704.215,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.215,
+      "end": 705.765,
+      "label": "No, it's not brilliant,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 705.765,
+      "end": 708.345,
+      "label": "because although it is a VERY kind offer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 708.345,
+      "end": 710.595,
+      "label": "it's not exactly practical, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 710.595,
+      "end": 713.175,
+      "label": "So, what we need is a force-testing machine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 713.175,
+      "end": 716.735,
+      "label": "to measure the force needed to deliver Joshua's messages.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.735,
+      "end": 721.005,
+      "label": "But first we need to measure the distance to the school window.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 721.005,
+      "end": 723.905,
+      "label": "Yes. Joshua's going to be able to deliver his messages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 723.905,
+      "end": 727.095,
+      "label": "and we're going to be able to knock that phone out of that tree.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 727.095,
+      "end": 729.715,
+      "label": "We need to go to your school and do some measuring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 729.715,
+      "end": 731.545,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 731.545,
+      "end": 734.175,
+      "label": "You're going to sort out the machine?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.175,
+      "end": 735.815,
+      "label": "So let me get this straight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 735.815,
+      "end": 739.475,
+      "label": "I'm going to leave ordering important machinery to a pot plant?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 739.475,
+      "end": 740.685,
+      "label": "Sounds good to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.685,
+      "end": 742.845,
+      "label": "Yeah, you're right. Let's go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 751.375,
+      "end": 755.645,
+      "label": "OK, Joshua, Oucho's sorted us out with a tennis ball launcher.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 755.645,
+      "end": 757.095,
+      "label": "Where did you get this from?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.095,
+      "end": 758.455,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 758.455,
+      "end": 759.765,
+      "label": "Oh, from Wimbledon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 759.765,
+      "end": 762.205,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 762.205,
+      "end": 763.565,
+      "label": "Oh, from Sue Barker?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 763.565,
+      "end": 765.345,
+      "label": "Oh, she's nice, isn't she?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 765.345,
+      "end": 768.115,
+      "label": "Oh, she IS nice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 768.115,
+      "end": 771.765,
+      "label": "She is nice! She's a nice lady. Nice. So.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 771.765,
+      "end": 773.925,
+      "label": "We've measured how far you're going to be",
+      "tier": "subtitle"
+    },
+    {
+      "start": 773.925,
+      "end": 775.845,
+      "label": "from your friends in the school.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 775.845,
+      "end": 778.335,
+      "label": "So, X marks the spots where your friends are",
+      "tier": "subtitle"
+    },
+    {
+      "start": 778.335,
+      "end": 781.525,
+      "label": "and we are going to pretend to be the Spy Buggy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 781.525,
+      "end": 785.415,
+      "label": "Now, this force-testing machine will apply force to a projectile",
+      "tier": "subtitle"
+    },
+    {
+      "start": 785.415,
+      "end": 788.135,
+      "label": "in there, so we can work out how much force we need.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 788.135,
+      "end": 791.925,
+      "label": "Unfortunately, we haven't anything to put your messages in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 791.925,
+      "end": 793.665,
+      "label": "I've searched high and low.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.665,
+      "end": 797.975,
+      "label": "So, for the time being, we're going to use THESE...bags of jam.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 797.975,
+      "end": 800.135,
+      "label": "I'm sure we'll find something else,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 800.135,
+      "end": 803.315,
+      "label": "making sure it's the same weight. So catch these in that bowl!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 803.315,
+      "end": 806.605,
+      "label": "There's a few holes in it, but it'll be fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 806.605,
+      "end": 808.945,
+      "label": "OK, let's try ten units of force? Di.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.745,
+      "end": 813.865,
+      "label": "Oh, it went too far!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 813.865,
+      "end": 815.415,
+      "label": "Right, ten's way too much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.415,
+      "end": 818.325,
+      "label": "So, let's try one. One unit of force.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 822.075,
+      "end": 826.995,
+      "label": "I don't think that's enough. What do you reckon? Five?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 826.995,
+      "end": 829.105,
+      "label": "Five. Let's go for five.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 829.105,
+      "end": 833.555,
+      "label": "Fire! Pretty good. Pretty good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 835.615,
+      "end": 838.245,
+      "label": "Right, now we know the amount of force we need",
+      "tier": "subtitle"
+    },
+    {
+      "start": 838.245,
+      "end": 841.245,
+      "label": "to deliver your messages. Let's build this thing!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 851.225,
+      "end": 853.855,
+      "label": "It's a good job there's a scrap yard down the road.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 853.855,
+      "end": 856.295,
+      "label": "These engine parts are the right colour. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 856.295,
+      "end": 858.825,
+      "label": "You wanted it to be black and red, didn't you? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 858.825,
+      "end": 861.125,
+      "label": "We've got that set at the right force.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 861.125,
+      "end": 863.415,
+      "label": "This is all coming together, my friend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 863.415,
+      "end": 865.665,
+      "label": "But there's just one thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.665,
+      "end": 867.495,
+      "label": "Yeah? You see the water pistol?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 867.495,
+      "end": 870.495,
+      "label": "Where is it? I need it to spray everybody who comes near.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 870.495,
+      "end": 874.105,
+      "label": "Yeah. Yeah, yeah. I know about that. So, I was thinking",
+      "tier": "subtitle"
+    },
+    {
+      "start": 874.105,
+      "end": 876.545,
+      "label": "we could use this. I use it to annoy Oucho.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.545,
+      "end": 878.045,
+      "label": "Have a look at this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 879.685,
+      "end": 881.935,
+      "label": "OUCHO SQUEALS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 881.935,
+      "end": 884.095,
+      "label": "It's the gift that keeps on giving!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 884.095,
+      "end": 886.765,
+      "label": "Have you found anything to put the messages in yet?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 886.765,
+      "end": 889.575,
+      "label": "Yes, I've very nearly got that sorted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 889.575,
+      "end": 892.295,
+      "label": "Yes, I have. It is pretty much done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 892.295,
+      "end": 895.815,
+      "label": "It's all locked down. All right, cheers, mate. Thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 896.845,
+      "end": 897.915,
+      "label": "Argh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.625,
+      "end": 900.405,
+      "label": "Messages, messages...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 901.345,
+      "end": 902.415,
+      "label": "Ooh, cake!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.405,
+      "end": 904.815,
+      "label": "Buckaw! Buckaw!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.185,
+      "end": 911.045,
+      "label": "Joshua! Joshua, look what I found. Tennis balls. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 911.045,
+      "end": 913.955,
+      "label": "We could cut these open and put your messages inside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 913.955,
+      "end": 915.735,
+      "label": "Need to paint them red and black.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 915.735,
+      "end": 918.175,
+      "label": "Red and black tennis balls it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.175,
+      "end": 919.995,
+      "label": "What are these messages going to say?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 919.995,
+      "end": 922.995,
+      "label": "They're going to say when and where the party will be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 922.995,
+      "end": 926.285,
+      "label": "Oh, great. Well, we're always up for a party, aren't we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 926.285,
+      "end": 929.755,
+      "label": "Right, let's get this loaded up and then we can test this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 929.755,
+      "end": 932.935,
+      "label": "So just make sure that goes all the way down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 932.935,
+      "end": 935.235,
+      "label": "Joshua, launch the ball!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 937.065,
+      "end": 938.935,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 938.935,
+      "end": 942.365,
+      "label": "What? No! We knew how much force we needed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 942.365,
+      "end": 947.615,
+      "label": "That should have gone further. You don't love me, I'm not Dolly Parton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.615,
+      "end": 950.185,
+      "label": "OUCHO SPEAKS CACTINIAN I haven't got a cowboy hat on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 950.185,
+      "end": 952.765,
+      "label": "Right, we have to give this a serious rethink.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 952.765,
+      "end": 957.125,
+      "label": "This calls for tea and cake, and lots of it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 957.125,
+      "end": 959.045,
+      "label": "Back to the van! Back to the van!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 959.045,
+      "end": 962.285,
+      "label": "Back to the van! Back to the van!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 962.285,
+      "end": 964.295,
+      "label": "Back to the van!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.845,
+      "end": 967.485,
+      "label": "No, that isn't better.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 967.485,
+      "end": 970.585,
+      "label": "We've still got no idea what's wrong. We must be missing something.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 970.585,
+      "end": 973.535,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 975.315,
+      "end": 977.985,
+      "label": "I'm not asking Dr Destruction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 977.985,
+      "end": 980.095,
+      "label": "He's not the loveliest scientist in world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.095,
+      "end": 983.615,
+      "label": "He's evil, and I'm not ringing him. Oh, go on, Ed, he IS a scientist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 983.615,
+      "end": 985.305,
+      "label": "An evil scientist!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.305,
+      "end": 989.985,
+      "label": "He'll take your Spy Buggy and turn it into a weapon of destruction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 989.985,
+      "end": 994.065,
+      "label": "OUCHO SPEAKS CACTINIAN Oh, go on. He's not lovely!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.065,
+      "end": 997.675,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.675,
+      "end": 999.975,
+      "label": "The Big Big Cheese does not think he's lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 999.975,
+      "end": 1001.985,
+      "label": "Oh, the Big Big Cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1001.985,
+      "end": 1005.035,
+      "label": "We have to get that phone back in case he's trying to ring us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1005.035,
+      "end": 1007.425,
+      "label": "All right, for the sake of getting the sack,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1007.425,
+      "end": 1010.055,
+      "label": "I'll ring an evil scientist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1010.055,
+      "end": 1012.495,
+      "label": "I bet Richard Hammond doesn't have these problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1024.065,
+      "end": 1026.465,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1026.465,
+      "end": 1028.385,
+      "label": "Is that Dr Destruction?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1028.385,
+      "end": 1031.715,
+      "label": "Destruction residence, evil do-monger and genius",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.715,
+      "end": 1036.965,
+      "label": "scientist Dr Destruction speaking, master of all that can be destroyed!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1039.075,
+      "end": 1040.805,
+      "label": "Why does he have to laugh so loudly?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.805,
+      "end": 1042.965,
+      "label": "It's Ed Petrie here. I need some help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.965,
+      "end": 1047.745,
+      "label": "Need help, do you? Help doing what, causing right, chaos and plague?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1047.745,
+      "end": 1050.745,
+      "label": "No. No. Look, we're building a Spy Buggy, and we need to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1050.745,
+      "end": 1052.475,
+      "label": "launch messages through a window.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1052.475,
+      "end": 1056.135,
+      "label": "The Spy Buggy of doom and destruction? HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.135,
+      "end": 1058.195,
+      "label": "No, no, its just a Spy Buggy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1058.195,
+      "end": 1060.825,
+      "label": "Stop laughing like that and listen. Sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1060.825,
+      "end": 1062.795,
+      "label": "HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.795,
+      "end": 1066.215,
+      "label": "Oops. Sorry. Look, look, the messages keep going different",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1066.215,
+      "end": 1069.265,
+      "label": "distances, even though we're using the same force each time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1069.265,
+      "end": 1074.465,
+      "label": "Ah, sounds like you need knowledge of the angle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.465,
+      "end": 1077.835,
+      "label": "of trajectory. Yes. Yes, perhaps we do, but",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1077.835,
+      "end": 1079.625,
+      "label": "I don't have a clue what that is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1079.625,
+      "end": 1083.835,
+      "label": "The distance your message travels is not only affected by its speed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1083.835,
+      "end": 1086.745,
+      "label": "but also the angle you launch it at.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1086.745,
+      "end": 1091.105,
+      "label": "Imagine you had two deadly laser beams of doom",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.105,
+      "end": 1096.685,
+      "label": "and fired them from the same spot but you rotated one away from the other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1096.685,
+      "end": 1100.525,
+      "label": "The space between them is called the angle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.525,
+      "end": 1103.665,
+      "label": "This angle is measured in degrees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.665,
+      "end": 1105.965,
+      "label": "But what does that mean for the Spy Buggy?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1105.965,
+      "end": 1110.705,
+      "label": "Well, when throwing things, you always have gravity to contend with,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1110.705,
+      "end": 1113.845,
+      "label": "which is always pulling everything to the ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1113.845,
+      "end": 1117.545,
+      "label": "If you launch your messages at a high angle, although they will go up high,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1117.545,
+      "end": 1120.925,
+      "label": "they will not go forward very fast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.925,
+      "end": 1125.275,
+      "label": "That means they will not go very far before they are pulled to the ground.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1125.275,
+      "end": 1129.035,
+      "label": "But if you fire your messages at a low angle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.035,
+      "end": 1131.285,
+      "label": "they will not go very far either.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.285,
+      "end": 1135.215,
+      "label": "Because although they are going forwards faster, they do not go",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.215,
+      "end": 1139.205,
+      "label": "very high, so they will hit the ground very quickly, and that is no",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.205,
+      "end": 1141.735,
+      "label": "use when one is planning destruction!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1141.735,
+      "end": 1143.745,
+      "label": "HE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1143.745,
+      "end": 1146.005,
+      "label": "I said stop laughing!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1146.005,
+      "end": 1147.645,
+      "label": "Oh. Sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1147.645,
+      "end": 1151.625,
+      "label": "You have to find an angle which will allow your messages to go fast enough",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.625,
+      "end": 1156.785,
+      "label": "forwards and high enough to hit their target and destroy the world!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.785,
+      "end": 1159.505,
+      "label": "Right, but how do we know what the angle is?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1159.505,
+      "end": 1161.655,
+      "label": "Ah! Well, that's easy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1161.655,
+      "end": 1164.855,
+      "label": "You need an inclinometer. A pink long metre? Inclinometer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1164.855,
+      "end": 1171.695,
+      "label": "An ink thermometer? An inclinometer of evil, doom, destruction and chaos!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1171.695,
+      "end": 1176.295,
+      "label": "Oh, an inclinometer, got you. What's that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1176.295,
+      "end": 1179.195,
+      "label": "It's an angle-testing machine. Ah, hang on, hang on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1179.195,
+      "end": 1183.365,
+      "label": "We've had one testing machine in this programme. We only do one test each show.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1183.365,
+      "end": 1186.795,
+      "label": "If you want to make this Spy Buggy of doom and destruction and take over",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1186.795,
+      "end": 1190.355,
+      "label": "the world, you need to know the right force and angle,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1190.355,
+      "end": 1193.445,
+      "label": "so you need another testing machine, an angle-testing machine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1193.445,
+      "end": 1195.365,
+      "label": "Right. OK, then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.365,
+      "end": 1198.655,
+      "label": "I don't suppose you've got an inclinometer, have you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1198.655,
+      "end": 1201.515,
+      "label": "Yes, I have the angle-testing machine and the inclinometer",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1201.515,
+      "end": 1203.905,
+      "label": "of death and destruction!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1203.905,
+      "end": 1206.245,
+      "label": "Right. Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1206.245,
+      "end": 1209.055,
+      "label": "Can I borrow it? If it will help you build a Spy Buggy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1209.055,
+      "end": 1213.235,
+      "label": "of doom and destruction, then it will be my pleasure to lend it to you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1213.235,
+      "end": 1215.525,
+      "label": "HE CACKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1217.265,
+      "end": 1218.805,
+      "label": "Great. Great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1218.805,
+      "end": 1221.055,
+      "label": "Erm, thank you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1221.055,
+      "end": 1223.875,
+      "label": "OK, Josh, here we are again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1223.875,
+      "end": 1226.875,
+      "label": "Now, Dr Destruction has lent me this inclinometer and",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1226.875,
+      "end": 1230.385,
+      "label": "angle-testing machine to find the right angle to deliver your messages.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1230.385,
+      "end": 1233.105,
+      "label": "These fake windows are the same distance and height as",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1233.105,
+      "end": 1235.545,
+      "label": "the windows at your school.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1235.545,
+      "end": 1237.415,
+      "label": "Yes. Now, unfortunately,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1237.415,
+      "end": 1239.525,
+      "label": "I haven't painted those message balls.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.525,
+      "end": 1242.485,
+      "label": "I've been so absent-minded! So instead, I'm firing this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.485,
+      "end": 1244.175,
+      "label": "They're balloons of custard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1244.175,
+      "end": 1246.045,
+      "label": "So, are you ready? Yep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1246.045,
+      "end": 1248.015,
+      "label": "Right, let's find the angle we need.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1249.795,
+      "end": 1252.185,
+      "label": "Fire!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1252.185,
+      "end": 1257.105,
+      "label": "Whoa! I tried to get that in the computer room window, but it was too low.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1257.105,
+      "end": 1258.465,
+      "label": "Let's crank this up a bit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1258.465,
+      "end": 1261.145,
+      "label": "At a slightly higher angle this time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1261.145,
+      "end": 1262.735,
+      "label": "Fire!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.735,
+      "end": 1264.845,
+      "label": "Yes! It went through! Yes!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.845,
+      "end": 1268.265,
+      "label": "It's 49.7 degrees, that one. Let's move on to the library window now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1269.855,
+      "end": 1271.925,
+      "label": "Here we go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.925,
+      "end": 1276.285,
+      "label": "Oh, nearly. That was too low. Let's try a higher angle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1276.285,
+      "end": 1278.115,
+      "label": "Are you ready?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1278.115,
+      "end": 1280.595,
+      "label": "Yep. Fire!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1282.615,
+      "end": 1286.035,
+      "label": "Yes! Library window! It went through! Yes!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1286.035,
+      "end": 1288.325,
+      "label": "54.7 degrees, it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1288.325,
+      "end": 1291.655,
+      "label": "We've got all the angles we need. You know what we can do now? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1291.655,
+      "end": 1293.905,
+      "label": "BOTH: GET BUILDING!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1299.535,
+      "end": 1302.485,
+      "label": "# This week's inventor was Josh from Willesden",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.485,
+      "end": 1306.005,
+      "label": "# With a car which launches messages and has a water gun",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1306.005,
+      "end": 1310.225,
+      "label": "# We needed it to help get our phone back, you see, cos Nelson",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1310.225,
+      "end": 1312.565,
+      "label": "# Had nicked it and was sat in a tree",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.565,
+      "end": 1316.365,
+      "label": "# Benson had some information that was worthwhile about",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1316.365,
+      "end": 1319.555,
+      "label": "# Applying enough force when throwing a projectile",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1319.555,
+      "end": 1323.305,
+      "label": "# Gravity will always bring it back down, of course, that's how gravity",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1323.305,
+      "end": 1325.735,
+      "label": "# Rolls, it's the invisible force",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1325.735,
+      "end": 1330.665,
+      "label": "# I said how about the Clumsy Twins' cannon, for instance?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.665,
+      "end": 1333.095,
+      "label": "# Tested it, and Oucho set off into the distance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1333.095,
+      "end": 1335.675,
+      "label": "# Ours is fairly monstrous This was a minus",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1335.675,
+      "end": 1338.345,
+      "label": "# He travelled too far, so I called Johnny Sinus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1340.885,
+      "end": 1345.995,
+      "label": "# Trajectory, the path an object takes through the air is curved",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1345.995,
+      "end": 1348.665,
+      "label": "# Trajectory",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1348.665,
+      "end": 1351.245,
+      "label": "# We got a tennis-ball firing machine and observed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1355.365,
+      "end": 1358.505,
+      "label": "# Measure the distance so we knew how far",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1358.505,
+      "end": 1362.165,
+      "label": "# Worked out the force by gunging Joshua",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1362.165,
+      "end": 1365.445,
+      "label": "# It didn't work, what were we forgetting?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1365.445,
+      "end": 1369.995,
+      "label": "# The balls were different distances, despite the same settings",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.995,
+      "end": 1372.715,
+      "label": "# Dr D had some advice that's hard to digest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1372.715,
+      "end": 1376.505,
+      "label": "# Break with tradition, try another test",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.505,
+      "end": 1381.105,
+      "label": "# The distance something travels is not just down to speed, the angle of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1381.105,
+      "end": 1385.185,
+      "label": "# trajectory is what you need",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1387.715,
+      "end": 1392.775,
+      "label": "# Trajectory, the inclinometer really cut the mustard",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.775,
+      "end": 1399.335,
+      "label": "# Trajectory, so we fired balloons that were filled with custard",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1399.335,
+      "end": 1404.405,
+      "label": "# Excellent Inventions. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.275,
+      "end": 1408.855,
+      "label": "Well, Joshua, here we are at your school",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.855,
+      "end": 1410.685,
+      "label": "with your completed Spy Buggy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1410.685,
+      "end": 1412.885,
+      "label": "To be honest, I'm quite surprised.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1412.885,
+      "end": 1415.975,
+      "label": "What?! What do you mean? We haven't let anyone down yet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1415.975,
+      "end": 1419.585,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1419.585,
+      "end": 1421.515,
+      "label": "Apart from that one time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.515,
+      "end": 1423.435,
+      "label": "But they'll never show that on TV.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1423.435,
+      "end": 1427.515,
+      "label": "Right, Joshua asked us to make him a Spy Buggy so that he could drive to",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1427.515,
+      "end": 1430.235,
+      "label": "school and deliver secret messages to his friends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1430.235,
+      "end": 1432.805,
+      "label": "Shall we show everyone at home? Yep. Here it is!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1436.695,
+      "end": 1438.995,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1438.995,
+      "end": 1442.705,
+      "label": "No, that's not it. No, you know that's not it, you helped build it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1442.705,
+      "end": 1444.485,
+      "label": "No, no, no, here it is!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1450.715,
+      "end": 1453.435,
+      "label": "Pretty cool. Now, Joshua, quick checklist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1453.435,
+      "end": 1457.095,
+      "label": "Have you the messages loaded up in those message balls?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1457.095,
+      "end": 1460.185,
+      "label": "Check. Wonder if he's ever heard of e-mails.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1460.185,
+      "end": 1463.565,
+      "label": "Do you know the angle to set the message launcher to deliver the",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1463.565,
+      "end": 1466.705,
+      "label": "messages to your friends in the library and the computer room?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.705,
+      "end": 1468.955,
+      "label": "Check. And do you know the distance?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.955,
+      "end": 1470.595,
+      "label": "Check. That's everything checked.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1470.595,
+      "end": 1472.565,
+      "label": "Right, we've got a party to organise. Check!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1472.565,
+      "end": 1474.955,
+      "label": "Yes, check that. Check.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1474.955,
+      "end": 1476.825,
+      "label": "Yes, everything's checked.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1476.825,
+      "end": 1478.935,
+      "label": "Get those balls airborne. Go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1516.725,
+      "end": 1520.515,
+      "label": "\"Top secret: secret spy party message.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1520.515,
+      "end": 1524.315,
+      "label": "\"Please attend. Time...\" \"..after the school bell rings, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1524.315,
+      "end": 1529.565,
+      "label": "\"By the big tyre.\" \"Once read, destroy all evidence of this message.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.725,
+      "end": 1542.505,
+      "label": "How did it go, Joshua?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1542.505,
+      "end": 1544.235,
+      "label": "Great. Did you deliver them all?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1544.235,
+      "end": 1549.115,
+      "label": "Yep. What time are your friends getting here? When the school bell rings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1549.115,
+      "end": 1550.985,
+      "label": "BELL RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1556.095,
+      "end": 1557.975,
+      "label": "Delicious!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1566.365,
+      "end": 1567.865,
+      "label": "Hey, guys, how's it going? Di!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1567.865,
+      "end": 1571.005,
+      "label": "Great. Joshua, we were just wondering, could we borrow your",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.005,
+      "end": 1573.255,
+      "label": "invention for an hour or two? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.255,
+      "end": 1575.785,
+      "label": "Losserly. We can get our phone back. Di!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1575.785,
+      "end": 1579.445,
+      "label": "Hey, you! Oh, I think there is a bit you haven't tested out yet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1579.445,
+      "end": 1581.925,
+      "label": "Quick, quick, guys, guys, over here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1581.925,
+      "end": 1585.025,
+      "label": "Over here. Who said you could have a party here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1585.025,
+      "end": 1586.525,
+      "label": "Aargh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1586.525,
+      "end": 1590.365,
+      "label": "THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1593.605,
+      "end": 1596.695,
+      "label": "Right, we better get the Spy Buggy and get out of here. Di!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.695,
+      "end": 1599.415,
+      "label": "PHONE CHATTER",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1599.415,
+      "end": 1601.525,
+      "label": "What? What's that? What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1601.525,
+      "end": 1604.195,
+      "label": "What's happened to your sweet, sweet coos of love?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1604.195,
+      "end": 1606.915,
+      "label": "Hey, go on, get out of here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1606.915,
+      "end": 1608.645,
+      "label": "Hold the phone!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.105,
+      "end": 1613.805,
+      "label": "Unbelievable! It fell down out of the tree after all that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.805,
+      "end": 1618.025,
+      "label": "What a relief. Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1618.025,
+      "end": 1619.765,
+      "label": "Oh, hello, boss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1619.765,
+      "end": 1622.525,
+      "label": "Yeah, I know we haven't been answering the phone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1622.525,
+      "end": 1627.305,
+      "label": "Yeah, we've had a few problems, but we did build a cracking invention.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1627.305,
+      "end": 1630.075,
+      "label": "Yeah, well, I'll tell you about it later. Got to go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1630.075,
+      "end": 1632.415,
+      "label": "In a bit of a hurry. OK, love you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1632.415,
+      "end": 1633.965,
+      "label": "I mean...bye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1633.965,
+      "end": 1636.585,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1636.585,
+      "end": 1639.915,
+      "label": "Yeah, I suppose I did handle her quite well there, yeah. Di.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1639.915,
+      "end": 1641.935,
+      "label": "Well, I think women respect this voice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1641.935,
+      "end": 1646.155,
+      "label": "It's the voice of authority, of dignity, the voice of a true",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1646.155,
+      "end": 1647.695,
+      "label": "British gentleman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1647.695,
+      "end": 1650.655,
+      "label": "PIGEON COOS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1654.643,
+      "end": 1656.143,
+      "label": "Yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1656.143,
+      "end": 1658.063,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1658.063,
+      "end": 1659.753,
+      "label": "Yeah, let's go, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1659.753,
+      "end": 1663.783,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1663.783,
+      "end": 1666.173,
+      "label": "I know I smell of pigeon poo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1666.173,
+      "end": 1668.843,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1668.843,
+      "end": 1671.053,
+      "label": "No, I don't think women like that, either.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1671.053,
+      "end": 1674.523,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1674.523,
+      "end": 1676.633,
+      "label": "Yeah, I feel like a bit of a fool.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1676.633,
+      "end": 1678.833,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1678.833,
+      "end": 1680.843,
+      "label": "Yes, I know I've got pigeon poo on me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1680.843,
+      "end": 1682.443,
+      "label": "I think we've established that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1682.443,
+      "end": 1684.083,
+      "label": "OUCHO SPEAKS CACTINIAN",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1709.493,
+      "end": 1711.833,
+      "label": "I hate graffiti.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1711.833,
+      "end": 1716.383,
+      "label": "I hate graffiti because it affects loads of people in this community.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1716.383,
+      "end": 1718.633,
+      "label": "It makes the place look worse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1720.223,
+      "end": 1722.663,
+      "label": "My friend feels the same way I do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1722.663,
+      "end": 1728.523,
+      "label": "Graffiti messes up the streets and it takes money to clean it up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1730.583,
+      "end": 1736.583,
+      "label": "Usually, it's used in a bad way - on walls, pavements, council property.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1736.583,
+      "end": 1743.333,
+      "label": "It gets out of control with, like, words that are not very appropriate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1743.333,
+      "end": 1747.883,
+      "label": "This is my brother and he feels the same way I do about graffiti.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1747.883,
+      "end": 1751.543,
+      "label": "I hate graffiti - it makes our area look bad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1751.543,
+      "end": 1756.133,
+      "label": "Near our house, the bus stop has been vandalised by breaking windows,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1756.133,
+      "end": 1759.883,
+      "label": "everything on the ground, graffiti on the chairs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1759.883,
+      "end": 1762.693,
+      "label": "When I see it, it makes me feel sad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1764.103,
+      "end": 1766.913,
+      "label": "Graffiti is done mostly by teenagers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1766.913,
+      "end": 1770.903,
+      "label": "I think they do it cos they're bored.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1770.903,
+      "end": 1774.983,
+      "label": "It disturbs people and makes them feel uncomfortable in the area.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1774.983,
+      "end": 1779.953,
+      "label": "It affects the neighbours. They live next to a wall covered in graffiti.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1781.073,
+      "end": 1785.953,
+      "label": "I want to stop it and make people think about what they're doing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1785.953,
+      "end": 1788.153,
+      "label": "and ask them why they're doing it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1788.153,
+      "end": 1790.823,
+      "label": "I clean the graffiti with my broom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1792.323,
+      "end": 1796.403,
+      "label": "There should be a special place for graffiti - a graffiti art gallery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1796.403,
+      "end": 1798.703,
+      "label": "The council should take more action.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1798.703,
+      "end": 1801.793,
+      "label": "People can see it if they want to, not because they HAVE to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1801.793,
+      "end": 1804.463,
+      "label": "The people who graffiti should be punished.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1806.433,
+      "end": 1808.823,
+      "label": "This is how you clean graffiti up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1809.763,
+      "end": 1812.813,
+      "label": "That's what I think about graffiti.",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5548635608257116600"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5548635608257116600.vtt",
+    "converted_at": "2026-01-28T11:50:37.343976+00:00Z"
+  }
+}

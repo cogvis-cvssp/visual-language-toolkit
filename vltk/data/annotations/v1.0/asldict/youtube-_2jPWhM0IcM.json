@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_2jPWhM0IcM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_2jPWhM0IcM.mp4",
+  "glosses": [
+    "snuffle"
+  ],
+  "metadata": {
+    "word": "snuffle",
+    "entry_word": "blub",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_2jPWhM0IcM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/snuffle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.125821+00:00Z"
+  }
+}

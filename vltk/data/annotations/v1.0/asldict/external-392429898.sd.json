@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392429898.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392429898.sd.mp4?s=2e4337e7d48ee6a0b19fb2cbcb5267ad64145dbe&profile_id=164",
+  "glosses": [
+    "reflect"
+  ],
+  "metadata": {
+    "word": "reflect",
+    "entry_word": "Reflect",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392429898.sd.mp4?s=2e4337e7d48ee6a0b19fb2cbcb5267ad64145dbe&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/reflect"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.614581+00:00Z"
+  }
+}

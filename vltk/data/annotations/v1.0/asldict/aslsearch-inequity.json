@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-inequity",
+  "dataset": "asldict",
+  "video_relative_path": "videos/inequity.mp4",
+  "glosses": [
+    "unfairness"
+  ],
+  "metadata": {
+    "word": "unfairness",
+    "entry_word": "inequity",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/inequity.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unfairness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.355626+00:00Z"
+  }
+}

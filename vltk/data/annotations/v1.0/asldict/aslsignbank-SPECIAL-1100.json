@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-SPECIAL-1100",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SPECIAL-1100.mp4",
+  "glosses": [
+    "specially"
+  ],
+  "metadata": {
+    "word": "specially",
+    "entry_word": "especially",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/SPECIAL-1100.mp4",
+    "word_page_link": "https://www.signasl.org/sign/specially"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.303873+00:00Z"
+  }
+}

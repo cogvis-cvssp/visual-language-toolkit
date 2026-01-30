@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392025109.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392025109.sd.mp4?s=49e3e6f55240ec2e2f281c4ae40bd500ef4c9451&profile_id=164",
+  "glosses": [
+    "show"
+  ],
+  "metadata": {
+    "word": "show",
+    "entry_word": "exhibit",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392025109.sd.mp4?s=49e3e6f55240ec2e2f281c4ae40bd500ef4c9451&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/show"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.782941+00:00Z"
+  }
+}

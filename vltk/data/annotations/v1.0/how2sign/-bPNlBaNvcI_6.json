@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-bPNlBaNvcI_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-bPNlBaNvcI-8-rgb_front.mp4",
+  "duration_sec": 38.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.38,
+      "end": 38.9,
+      "label": "And then all you're going to do is you're going to pull it back, just like the wrist shot, but then you're going to pull all of your weight back on to the back foot, and then you're going to transfer your weight on to the front foot.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then all you're going to do is you're going to pull it back, just like the wrist shot, but then you're going to pull all of your weight back on to the back foot, and then you're going to transfer your weight on to the front foot.",
+  "metadata": {
+    "video_id": "-bPNlBaNvcI",
+    "sentence_id": "-bPNlBaNvcI_6",
+    "video_name": "-bPNlBaNvcI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.337996+00:00Z"
+  }
+}

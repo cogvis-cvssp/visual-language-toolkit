@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D_w6T4nO-KA_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D_w6T4nO-KA-8-rgb_front.mp4",
+  "duration_sec": 127.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 119.46,
+      "end": 127.06,
+      "label": "That is just a little bit more information about Ninja Stars and how to get started in throwing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That is just a little bit more information about Ninja Stars and how to get started in throwing.",
+  "metadata": {
+    "video_id": "D_w6T4nO-KA",
+    "sentence_id": "D_w6T4nO-KA_18",
+    "video_name": "D_w6T4nO-KA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.811917+00:00Z"
+  }
+}

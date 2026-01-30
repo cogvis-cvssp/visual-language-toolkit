@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dIhOvhzskUg_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dIhOvhzskUg-8-rgb_front.mp4",
+  "duration_sec": 34.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.11,
+      "end": 34.32,
+      "label": "So we pick out a 9 and apply it okay it is about the right size.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So we pick out a 9 and apply it okay it is about the right size.",
+  "metadata": {
+    "video_id": "dIhOvhzskUg",
+    "sentence_id": "dIhOvhzskUg_2",
+    "video_name": "dIhOvhzskUg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.198057+00:00Z"
+  }
+}

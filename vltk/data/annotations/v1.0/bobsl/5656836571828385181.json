@@ -1,0 +1,5729 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5656836571828385181",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5656836571828385181.mp4",
+  "duration_sec": 3493.412,
+  "segments": [
+    {
+      "start": 8.955,
+      "end": 13.925,
+      "label": "This programme contains some scenes which some viewers may find upsetting",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.285,
+      "end": 32.905,
+      "label": "Release, that's what we long for - an end to our craving...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.485,
+      "end": 44.765,
+      "label": "Until then, we are locked into our bodies, consumed by what we lack...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 46.835,
+      "end": 50.765,
+      "label": "...at the mercy of ourselves and of each other.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 52.735,
+      "end": 56.345,
+      "label": "Release, that's what we long for.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 61.315,
+      "end": 62.485,
+      "label": "What? Am I for you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 68.725,
+      "end": 70.415,
+      "label": "Or are you taking me to someone else?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 97.885,
+      "end": 98.915,
+      "label": "BIRDSONG",
+      "tier": "subtitle"
+    },
+    {
+      "start": 98.915,
+      "end": 100.925,
+      "label": "INTERCOM RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 100.925,
+      "end": 102.425,
+      "label": "Mmm!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.365,
+      "end": 106.415,
+      "label": "Postman Pat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 108.385,
+      "end": 111.805,
+      "label": "Oh, sorry, Pat. Your name's not down on the list.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 111.805,
+      "end": 115.505,
+      "label": "Detective Inspector Hale. Oh, Hale!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 115.505,
+      "end": 117.475,
+      "label": "Right. BUZZ",
+      "tier": "subtitle"
+    },
+    {
+      "start": 131.915,
+      "end": 134.165,
+      "label": "Hmm, you brought me a present!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.165,
+      "end": 136.465,
+      "label": "Thought I'd give you a hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 138.905,
+      "end": 140.825,
+      "label": "You should have left it where it was.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 140.825,
+      "end": 144.055,
+      "label": "That's what I told the woman whose dog dug it up in the woods.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.055,
+      "end": 145.415,
+      "label": "She brought it into the nick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 145.415,
+      "end": 148.655,
+      "label": "I've been up there with the Scene Of Crime guys - nothing else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.655,
+      "end": 149.915,
+      "label": "Thief, chopped his hand off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 149.915,
+      "end": 151.935,
+      "label": "But he's still alive - severance postmortem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 151.935,
+      "end": 154.795,
+      "label": "Mm. Good. Male or female?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 154.795,
+      "end": 156.945,
+      "label": "I'd say male and weeks. Implement?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.945,
+      "end": 159.195,
+      "label": "Chainsaw, hacksaw, jigsaw? No, unserrated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 159.195,
+      "end": 160.695,
+      "label": "Axe? Could be, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 160.695,
+      "end": 162.295,
+      "label": "Sharp force, trauma and crushing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 162.295,
+      "end": 164.445,
+      "label": "Do you want to do the DNA? Yeah, sure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 164.445,
+      "end": 165.575,
+      "label": "Have you got the coordinates of the find site?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.575,
+      "end": 167.305,
+      "label": "Oh, yeah. I'll do that geodata",
+      "tier": "subtitle"
+    },
+    {
+      "start": 167.305,
+      "end": 168.485,
+      "label": "and I'll get it up on screen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.215,
+      "end": 174.575,
+      "label": "OK, the hand has been degloved. Outer skin's gone - no fingerprints.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 174.575,
+      "end": 176.595,
+      "label": "The killer did that? No, decomposition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.595,
+      "end": 179.455,
+      "label": "Sloughs off after one or two weeks. The owner's dog probably ate it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 179.455,
+      "end": 181.135,
+      "label": "We don't know there's a killer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.135,
+      "end": 181.185,
+      "label": "I know he didn't bury his own hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 183.575,
+      "end": 187.325,
+      "label": "Whoa, look at this place! And the hand was found near here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 187.325,
+      "end": 188.455,
+      "label": "Yup.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 188.455,
+      "end": 191.405,
+      "label": "You know who lives there, don't you? Harold Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 191.405,
+      "end": 193.185,
+      "label": "The Harold Penton? Who?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 193.185,
+      "end": 197.175,
+      "label": "Made his money in the '80s, '90s - property, also asset stripped",
+      "tier": "subtitle"
+    },
+    {
+      "start": 197.175,
+      "end": 199.895,
+      "label": "a few vulnerable companies. Wasn't there a pension fund thing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 201.675,
+      "end": 203.175,
+      "label": "When you've got that much money,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.175,
+      "end": 205.935,
+      "label": "you live outside the law, outside of society, or at least...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 205.935,
+      "end": 207.245,
+      "label": "you think you can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 207.245,
+      "end": 211.145,
+      "label": "He's locked himself away in there for the last 20 years. Total recluse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 211.145,
+      "end": 213.575,
+      "label": "Conducts all his business on the phone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.575,
+      "end": 215.035,
+      "label": "What's wrong with that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.035,
+      "end": 216.715,
+      "label": "All right, here it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.715,
+      "end": 220.145,
+      "label": "Three months ago, an 18-year-old boy, Sam Villiers, worked in the grounds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.145,
+      "end": 221.925,
+      "label": "reported that he'd been sexually assaulted",
+      "tier": "subtitle"
+    },
+    {
+      "start": 221.925,
+      "end": 224.645,
+      "label": "by Harold Penton. The next day,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 224.645,
+      "end": 229.285,
+      "label": "suddenly drops the charges... then he disappears.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 229.285,
+      "end": 231.065,
+      "label": "And you think that's his hand?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 231.065,
+      "end": 231.115,
+      "label": "Well, we can't trace him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.375,
+      "end": 239.735,
+      "label": "Where are we going?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 244.705,
+      "end": 247.235,
+      "label": "Oh, mate, you don't want me to look at you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 247.235,
+      "end": 248.695,
+      "label": "I won't look at you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 249.725,
+      "end": 252.115,
+      "label": "We've got a positive on narcotics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.115,
+      "end": 254.555,
+      "label": "There's a speck of heroin deep under his fingernail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.555,
+      "end": 256.615,
+      "label": "Sam Villiers could have been a user.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.615,
+      "end": 258.815,
+      "label": "Dealer. A drug dealer. Rival gang dismembered him",
+      "tier": "subtitle"
+    },
+    {
+      "start": 258.815,
+      "end": 261.625,
+      "label": "and then to avoid detection they scatter his body over ten counties.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.625,
+      "end": 264.585,
+      "label": "Stick with the material, Oggy. Why ten?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 264.585,
+      "end": 267.305,
+      "label": "Two hands, two feet, two arms, two legs, torso, head - ten.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.305,
+      "end": 270.775,
+      "label": "Oh, right(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.775,
+      "end": 272.925,
+      "label": "See, he's cleverer than he pretends to be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 272.925,
+      "end": 274.145,
+      "label": "Foxes bury food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.145,
+      "end": 277.805,
+      "label": "How far would they go before they buried the food?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 277.805,
+      "end": 280.665,
+      "label": "Not far. Probable radius...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.665,
+      "end": 284.225,
+      "label": "less than a kilometre. Uh-huh. I'll get the warrant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 284.225,
+      "end": 285.955,
+      "label": "And let's go and see Mr Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.955,
+      "end": 287.885,
+      "label": "If you loved me you'd go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 288.865,
+      "end": 290.505,
+      "label": "You'll be back in no time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.005,
+      "end": 293.085,
+      "label": "No time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 293.085,
+      "end": 296.975,
+      "label": "He sounds like a sicko, though. What if he wants to hurt me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.975,
+      "end": 298.565,
+      "label": "Don't be a pussy! Shut up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 298.565,
+      "end": 301.995,
+      "label": "Don't go, suit yourself, and then we won't have any gear! That won't hurt, will it?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 304.385,
+      "end": 307.715,
+      "label": "There used to be a public footpath running through these grounds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 307.715,
+      "end": 311.085,
+      "label": "Penton closed it. Got his security guards to menace the walkers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 311.085,
+      "end": 313.105,
+      "label": "I didn't know you rambled. PEACOCKS CRY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 313.105,
+      "end": 314.745,
+      "label": "What other hobbies have you got?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 314.745,
+      "end": 317.275,
+      "label": "Look at the right to roam campaigns in the 1930s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 317.275,
+      "end": 320.225,
+      "label": "They helped to inform the creation of the welfare state.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.225,
+      "end": 323.085,
+      "label": "It's not about hobbies, it's about whose country it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 323.085,
+      "end": 324.915,
+      "label": "The rich screw the poor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.915,
+      "end": 326.275,
+      "label": "Yes, they do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 326.275,
+      "end": 328.575,
+      "label": "So, what are you hoping for here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.575,
+      "end": 332.275,
+      "label": "Well, you know, rape and murder. Oh, and world peace, of course(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 334.435,
+      "end": 335.935,
+      "label": "DI Hale. Good morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 335.935,
+      "end": 339.405,
+      "label": "Mister, er... West. What's the problem?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.405,
+      "end": 341.505,
+      "label": "Do you live here? Yes, I work for Mr Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.505,
+      "end": 343.155,
+      "label": "Can we come in?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 343.155,
+      "end": 344.795,
+      "label": "Please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 344.795,
+      "end": 347.695,
+      "label": "PEACOCKS CRY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 348.685,
+      "end": 349.995,
+      "label": "DOOR SHUTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.995,
+      "end": 353.275,
+      "label": "CLOCK STRIKES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.275,
+      "end": 356.045,
+      "label": "Have you worked for him long? Only 30 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 357.075,
+      "end": 360.725,
+      "label": "So, er, what is the problem? Oh, we need to speak to Mr Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 360.725,
+      "end": 362.325,
+      "label": "I'm sorry, that isn't possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 362.325,
+      "end": 364.055,
+      "label": "(Oh, is he OUT?)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 364.055,
+      "end": 364.105,
+      "label": "He's not out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.515,
+      "end": 369.355,
+      "label": "No, I didn't mean out in a gay way. Neither did I.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 369.355,
+      "end": 371.795,
+      "label": "It's a health issue. Hm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 371.795,
+      "end": 374.795,
+      "label": "What's the issue? What's wrong with him? Chronic lung condition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.795,
+      "end": 380.185,
+      "label": "Exacerbated by a number of phobias centring around human contact.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.185,
+      "end": 384.405,
+      "label": "If you try to interview him now, you'd be breaching explicit medical advice...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.405,
+      "end": 384.455,
+      "label": "It's not an interview.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 384.455,
+      "end": 385.575,
+      "label": "It's not an interview.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 385.575,
+      "end": 388.715,
+      "label": "..which will give you a lot of legal problems.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.715,
+      "end": 391.295,
+      "label": "Would you like it in black and white...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.295,
+      "end": 392.655,
+      "label": "from his doctor?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 395.935,
+      "end": 399.595,
+      "label": "Only one phobia really. Fear of justice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.815,
+      "end": 403.435,
+      "label": "So, tell me, Mr West...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 404.655,
+      "end": 406.245,
+      "label": "..why do you think we're here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.245,
+      "end": 407.985,
+      "label": "I have no idea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 407.985,
+      "end": 409.065,
+      "label": "We found a hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 409.065,
+      "end": 410.605,
+      "label": "A right hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 410.605,
+      "end": 413.095,
+      "label": "And you're his right-hand man, aren't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 413.095,
+      "end": 416.795,
+      "label": "So we'd presume that it came from this property.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 416.795,
+      "end": 418.535,
+      "label": "It's not Mr Penton's, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 418.535,
+      "end": 420.455,
+      "label": "He hasn't lost one lately, has he?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 420.455,
+      "end": 421.435,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 421.435,
+      "end": 423.545,
+      "label": "No? I'm thinking it may be some kind of",
+      "tier": "subtitle"
+    },
+    {
+      "start": 423.545,
+      "end": 427.435,
+      "label": "terrible money-counting accident. He's trying to aggravate me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.435,
+      "end": 429.455,
+      "label": "Did you cut the body up? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 429.455,
+      "end": 432.645,
+      "label": "Ah... What body?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 434.325,
+      "end": 437.095,
+      "label": "OK, this is harassment. We need to find him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 437.095,
+      "end": 441.505,
+      "label": "You need a warrant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 453.035,
+      "end": 454.725,
+      "label": "This is for the grounds only.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 454.725,
+      "end": 457.905,
+      "label": "So get out of this house.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 457.905,
+      "end": 459.265,
+      "label": "Please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 473.095,
+      "end": 474.875,
+      "label": "BEEPING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 476.755,
+      "end": 478.765,
+      "label": "Did you see Penton?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 478.765,
+      "end": 480.645,
+      "label": "Yeah, looks scared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.645,
+      "end": 482.195,
+      "label": "Good, so he should.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 482.195,
+      "end": 485.985,
+      "label": "Like he'd sentenced himself to solitary confinement.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 485.985,
+      "end": 487.395,
+      "label": "Oh, what? You feel sorry for him?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.395,
+      "end": 489.645,
+      "label": "Yeah. Me too(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 489.645,
+      "end": 493.675,
+      "label": "I mean, you can't help sympathising with a reclusive sociopath, can you(?)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 493.675,
+      "end": 494.845,
+      "label": "Poor thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.845,
+      "end": 496.205,
+      "label": "Must be so isolated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.205,
+      "end": 502.115,
+      "label": "The hand was found 100 metres on the other side of that point in the wall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 502.115,
+      "end": 504.085,
+      "label": "OK? Yup.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 504.085,
+      "end": 505.635,
+      "label": "He sounds like a sicko though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 505.635,
+      "end": 506.705,
+      "label": "What if he wants to hurt me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 506.705,
+      "end": 508.395,
+      "label": "Don't be a pussy! Shut up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 508.395,
+      "end": 511.065,
+      "label": "There's a possible fox trail here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 518.615,
+      "end": 519.645,
+      "label": "Eve?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 521.425,
+      "end": 522.465,
+      "label": "Yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 527.005,
+      "end": 530.615,
+      "label": "HE COUGHS AND SPLUTTERS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 530.615,
+      "end": 535.355,
+      "label": "Hale! Someone was digging here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 535.355,
+      "end": 537.465,
+      "label": "No body?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 537.465,
+      "end": 539.805,
+      "label": "No. An attempted grave, but they couldn't get deep enough",
+      "tier": "subtitle"
+    },
+    {
+      "start": 539.805,
+      "end": 541.305,
+      "label": "too many roots. See the spade cuts?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 543.185,
+      "end": 544.355,
+      "label": "Right. Would have gone",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.355,
+      "end": 546.185,
+      "label": "straight through the wrist, I suppose. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 546.185,
+      "end": 547.585,
+      "label": "So he gave up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 549.045,
+      "end": 549.085,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.463,
+      "end": 555.893,
+      "label": "He's identified this as the perfect burial place -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 555.893,
+      "end": 559.173,
+      "label": "it's secluded - but...hadn't reckoned on the roots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.203,
+      "end": 562.643,
+      "label": "So he goes off to find a new burial place,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 562.643,
+      "end": 564.183,
+      "label": "comes back to pick up the body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 564.183,
+      "end": 566.813,
+      "label": "Mr Fox has run off with a severed hand. That works, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 566.813,
+      "end": 568.503,
+      "label": "In theory, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.503,
+      "end": 569.813,
+      "label": "What killed these?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 571.223,
+      "end": 574.873,
+      "label": "Where would be the perfect place for the new burial site?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 574.873,
+      "end": 577.683,
+      "label": "No trees, soft ground. A vegetable garden?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 577.683,
+      "end": 578.863,
+      "label": "A vegetable garden's good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 578.863,
+      "end": 580.503,
+      "label": "Loose soil. Turned frequently.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 580.503,
+      "end": 582.003,
+      "label": "Yeah, but too easily discovered.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 582.003,
+      "end": 585.703,
+      "label": "Well, you cover it with compost and disguise it. Compost. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 585.703,
+      "end": 586.733,
+      "label": "Cook it. What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 586.733,
+      "end": 588.943,
+      "label": "Compost generates heat. Accelerates decay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.943,
+      "end": 591.053,
+      "label": "Cooks the flesh right off the bone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 591.053,
+      "end": 592.123,
+      "label": "A great place to bury a body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.123,
+      "end": 593.623,
+      "label": "Anything?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 593.623,
+      "end": 595.363,
+      "label": "Yeah, there's a lot of heat from the core.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.363,
+      "end": 597.233,
+      "label": "Naturally.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 597.233,
+      "end": 598.313,
+      "label": "You've found something?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 598.313,
+      "end": 600.753,
+      "label": "Materials in a state of rapid decomposition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 600.753,
+      "end": 601.833,
+      "label": "A reactive compost heap.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 601.833,
+      "end": 604.593,
+      "label": "Thermal won't tell us if it's animal or vegetable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 604.593,
+      "end": 606.143,
+      "label": "So what's the point of having the gizmo?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 606.143,
+      "end": 608.443,
+      "label": "Why not get a dog? Ah, hang on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 608.443,
+      "end": 611.063,
+      "label": "Woof, woof! Big hot spot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 616.173,
+      "end": 617.343,
+      "label": "This is a lot older.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.343,
+      "end": 619.923,
+      "label": "From the bottom? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.923,
+      "end": 623.443,
+      "label": "So, does that mean somebody has dug down into it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 623.443,
+      "end": 624.893,
+      "label": "A month ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.893,
+      "end": 626.343,
+      "label": "Mike, get me a tub.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.273,
+      "end": 632.063,
+      "label": "Oggy, help me out with this. Is this what I think it is?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 636.053,
+      "end": 637.223,
+      "label": "Hello, mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 637.223,
+      "end": 638.813,
+      "label": "Dermestidae.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 638.813,
+      "end": 642.803,
+      "label": "Skin beetle, consistent with the fourth stage of cadaver decomposition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.803,
+      "end": 644.533,
+      "label": "We're in the right place. Mm-hm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 644.533,
+      "end": 648.283,
+      "label": "LABOURED BREATHING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 652.033,
+      "end": 653.863,
+      "label": "What are the five stages again?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 653.863,
+      "end": 655.973,
+      "label": "Fresh, bloat, active decay,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 655.973,
+      "end": 658.413,
+      "label": "advanced decay, dry remains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.573,
+      "end": 661.883,
+      "label": "Story of my marriage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.653,
+      "end": 678.753,
+      "label": "You fell to Earth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.753,
+      "end": 680.303,
+      "label": "you got lost...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 682.553,
+      "end": 685.793,
+      "label": "..and left behind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 685.793,
+      "end": 687.473,
+      "label": "FLIES BUZZ",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.473,
+      "end": 689.913,
+      "label": "I'll go and break the good news.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 691.553,
+      "end": 692.683,
+      "label": "Sean.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 696.853,
+      "end": 698.583,
+      "label": "Help me out, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 698.583,
+      "end": 700.603,
+      "label": "Just a ten bag.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.603,
+      "end": 701.823,
+      "label": "I'll pay you tomorrow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 701.823,
+      "end": 706.323,
+      "label": "No. No, see that's the thing about tomorrow, man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 706.323,
+      "end": 707.963,
+      "label": "It never comes. It will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 710.443,
+      "end": 712.603,
+      "label": "You... You need to make someone happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 715.133,
+      "end": 716.213,
+      "label": "Move!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 723.993,
+      "end": 728.353,
+      "label": "PEACOCKS CRY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 732.293,
+      "end": 733.413,
+      "label": "Where are you off to?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.963,
+      "end": 737.263,
+      "label": "I'm, er, taking Mr Penton for a drive.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 737.263,
+      "end": 738.763,
+      "label": "What's that, his wallet?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 741.813,
+      "end": 744.903,
+      "label": "You should say goodbye to your career, mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.903,
+      "end": 746.213,
+      "label": "He's got the best lawyers in the country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 746.213,
+      "end": 748.843,
+      "label": "So you're leaving now, are you? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.843,
+      "end": 750.903,
+      "label": "Are you going to take the body with you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 753.153,
+      "end": 754.183,
+      "label": "Yeah, that's right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 754.183,
+      "end": 755.683,
+      "label": "We found him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.093,
+      "end": 758.263,
+      "label": "No comment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 758.263,
+      "end": 761.783,
+      "label": "Whose body? That's what you're supposed to say. Whose body?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 763.843,
+      "end": 766.143,
+      "label": "So, who murdered him? Was it you or Penton?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 766.143,
+      "end": 769.563,
+      "label": "OK, if you want to arrest somebody, arrest me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 769.563,
+      "end": 772.043,
+      "label": "I'll bet Mr Penton's worried sick, isn't he?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 772.043,
+      "end": 775.423,
+      "label": "Why don't you pop up there and tell him that he's got every right to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 779.543,
+      "end": 781.003,
+      "label": "Oh, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.573,
+      "end": 785.263,
+      "label": "..have you got his passport?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.253,
+      "end": 794.123,
+      "label": "Thank you. Tell Mr Penton that I'm really looking forward to meeting him...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 794.123,
+      "end": 796.843,
+      "label": "after I've got what I want from the body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 805.893,
+      "end": 807.303,
+      "label": "Like an alien.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 807.303,
+      "end": 811.423,
+      "label": "His skin proved too thin for this world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.423,
+      "end": 814.373,
+      "label": "You got Sam Villiers' dental records? Yeah, they've just come through,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 814.373,
+      "end": 816.583,
+      "label": "but this is not Sam Villiers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 816.583,
+      "end": 818.033,
+      "label": "It's not him?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.223,
+      "end": 823.003,
+      "label": "We're still working on his clothes, but, um,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.003,
+      "end": 827.873,
+      "label": "no ID. There's just a syringe - unused, still packaged -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.873,
+      "end": 829.843,
+      "label": "and the key in his pocket.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 829.843,
+      "end": 833.313,
+      "label": "Into one of a million doors. The body decomposed more rapidly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.313,
+      "end": 836.033,
+      "label": "in compost than it would have done underground,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 836.033,
+      "end": 840.203,
+      "label": "which makes cause of death difficult to determine,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 840.203,
+      "end": 843.113,
+      "label": "but there's no sign of blunt trauma, bullet or knife wounds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 843.113,
+      "end": 844.843,
+      "label": "Asphyxiation? Could be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 844.843,
+      "end": 848.173,
+      "label": "Strangulation? Suffocation?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 848.173,
+      "end": 851.133,
+      "label": "I'll need to work on the airways and lungs, which aren't well preserved.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 851.133,
+      "end": 853.803,
+      "label": "Informant. They cut out his tongue and buried him in grass,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 853.803,
+      "end": 855.023,
+      "label": "like a warning to grasses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 855.023,
+      "end": 857.273,
+      "label": "They cut out his tongue?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 857.273,
+      "end": 858.393,
+      "label": "Mm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 858.393,
+      "end": 859.943,
+      "label": "Eaten, I think.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.943,
+      "end": 862.103,
+      "label": "By maggots, not cannibals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.103,
+      "end": 869.463,
+      "label": "OK, liver sample says heroin addict, plus two different STDs in the blood",
+      "tier": "subtitle"
+    },
+    {
+      "start": 870.633,
+      "end": 871.803,
+      "label": "Rent boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.803,
+      "end": 873.773,
+      "label": "What? Sexually transmitted diseases,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 873.773,
+      "end": 875.323,
+      "label": "plus smack,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 877.761,
+      "end": 880.481,
+      "label": "West picks him up, takes him back to the mansion",
+      "tier": "subtitle"
+    },
+    {
+      "start": 880.481,
+      "end": 884.561,
+      "label": "so that he can satisfy Penton's perverted lust. It fits.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 884.561,
+      "end": 887.321,
+      "label": "This is a guy who's afraid to go out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.321,
+      "end": 891.071,
+      "label": "he's a confirmed bachelor, there's the sexual assault allegations...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 891.071,
+      "end": 893.931,
+      "label": "Sorry, when you say perverted, do you just mean gay?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 893.931,
+      "end": 898.531,
+      "label": "No, Rosa. When I say perverted, I mean someone paying for sex...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.531,
+      "end": 899.651,
+      "label": "and then killing them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 901.531,
+      "end": 903.921,
+      "label": "So Penton doesn't like human contact? SHE MOUTHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 903.921,
+      "end": 906.311,
+      "label": "Let's go and visit his doctor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.311,
+      "end": 907.811,
+      "label": "There is a thing called patient confidentiality...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.811,
+      "end": 912.541,
+      "label": "There is a thing called murder, and this guy is hiding behind your diagnosis,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 912.541,
+      "end": 913.861,
+      "label": "so we'd like to hear it from you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 915.401,
+      "end": 917.331,
+      "label": "HE SIGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 917.331,
+      "end": 920.281,
+      "label": "It's, um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 920.281,
+      "end": 923.421,
+      "label": "Mental/emotional and physical.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.391,
+      "end": 927.641,
+      "label": "He doesn't want to be touched by human hand...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.641,
+      "end": 929.941,
+      "label": "or human anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 929.941,
+      "end": 933.171,
+      "label": "Nor does he want to touch. The prospect horrifies him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 933.171,
+      "end": 936.451,
+      "label": "When you say \"horrifies him\", what do you mean? It disgusts him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 936.451,
+      "end": 942.871,
+      "label": "Yes. Revulsion, nausea, and, er, an overriding panic,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 942.871,
+      "end": 945.731,
+      "label": "which can affect his ability to breathe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 945.731,
+      "end": 949.721,
+      "label": "His lung capacity isn't great anyway and he had TB as a child,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.721,
+      "end": 953.981,
+      "label": "which may account for his fear of contact - his fear of infection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 953.981,
+      "end": 957.731,
+      "label": "The body that we found in the grounds was a young man, a prostitute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 957.731,
+      "end": 960.081,
+      "label": "Does Mr Penton use rent boys?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 960.081,
+      "end": 963.501,
+      "label": "Of course not! I've just explained his condition.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.501,
+      "end": 965.661,
+      "label": "Yeah, well, maybe he's making it up, you know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 965.661,
+      "end": 969.641,
+      "label": "to avoid the boring stuff, give himself a bit more space, bit of time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 969.641,
+      "end": 972.781,
+      "label": "a bit more privacy to play with who he wants to. Maybe...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.781,
+      "end": 974.801,
+      "label": "he's deceived you, Dr Grove.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.801,
+      "end": 976.491,
+      "label": "I don't think so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.491,
+      "end": 978.881,
+      "label": "Well, we need to speak to Mr Penton now",
+      "tier": "subtitle"
+    },
+    {
+      "start": 978.881,
+      "end": 980.421,
+      "label": "and we'd like to take a DNA sample from him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.421,
+      "end": 984.311,
+      "label": "I don't want to encounter any medical problems,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 984.311,
+      "end": 986.471,
+      "label": "so do you mind coming with us?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.781,
+      "end": 988.721,
+      "label": "HE MOUTHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 991.251,
+      "end": 993.361,
+      "label": "OK, mate, I just need to put you to sleep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 996.031,
+      "end": 998.191,
+      "label": "Sorry, I mean death.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 999.411,
+      "end": 1002.551,
+      "label": "The plants from the first burial site were killed by cold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1008.551,
+      "end": 1009.861,
+      "label": "What, frost?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1009.861,
+      "end": 1013.611,
+      "label": "Colder, like something minus 20 was pressed down upon them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1015.541,
+      "end": 1018.861,
+      "label": "The body - it was frozen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1022.471,
+      "end": 1027.721,
+      "label": "Penton kills the kid, they don't know what to do with the body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1027.721,
+      "end": 1031.621,
+      "label": "They need time to think, so...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.621,
+      "end": 1033.491,
+      "label": "they put it in the freezer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1033.491,
+      "end": 1037.711,
+      "label": "come back to the burial a couple of days later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1037.711,
+      "end": 1040.481,
+      "label": "Or weeks later. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1054.301,
+      "end": 1056.371,
+      "label": "Don't eat all the ice cream, children(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1059.181,
+      "end": 1061.571,
+      "label": "And, er, why do they need to look in the freezer?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1061.571,
+      "end": 1066.121,
+      "label": "You look worried. It's all right - they won't touch the ice cream.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1067.481,
+      "end": 1073.011,
+      "label": "Now, we need to take saliva samples, so, um, do you mind opening your mouth?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1081.681,
+      "end": 1083.041,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1083.041,
+      "end": 1086.511,
+      "label": "Right, let's do Mr Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1095.091,
+      "end": 1099.351,
+      "label": "MONITOR BEEPS STEADILY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1102.031,
+      "end": 1103.711,
+      "label": "Mr Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.711,
+      "end": 1107.421,
+      "label": "BREATHLESSLY: You've come... to take something from me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1107.421,
+      "end": 1108.681,
+      "label": "Yeah, we have.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1108.681,
+      "end": 1112.621,
+      "label": "I just need to wipe the inside of your cheek with this, gently.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1112.621,
+      "end": 1114.501,
+      "label": "Then you've got me...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1114.501,
+      "end": 1116.701,
+      "label": "HE WHEEZES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1116.701,
+      "end": 1119.141,
+      "label": "..in your system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1119.141,
+      "end": 1122.371,
+      "label": "Oh, it's your system too. It's our system.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1122.371,
+      "end": 1126.591,
+      "label": "You're a citizen, you pay tax...don't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1126.591,
+      "end": 1131.331,
+      "label": "It is safe, Mr Penton. Minimal risk of infection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.331,
+      "end": 1133.951,
+      "label": "I won't touch you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1133.951,
+      "end": 1135.501,
+      "label": "HE BREATHES RAPIDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.611,
+      "end": 1145.151,
+      "label": "HE PANTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1145.151,
+      "end": 1149.981,
+      "label": "Thank you. This will take a while to process.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1149.981,
+      "end": 1154.481,
+      "label": "And then we'll see if it matches... what we found inside the dead boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.481,
+      "end": 1157.581,
+      "label": "BREATHLESSLY: What did you find inside him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1157.581,
+      "end": 1158.891,
+      "label": "Guess.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.891,
+      "end": 1164.751,
+      "label": "HE PANTS HEAVILY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1164.751,
+      "end": 1167.981,
+      "label": "That's provocation! You're deliberately exacerbating his condition!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1167.981,
+      "end": 1169.581,
+      "label": "Doctor, you're a witness to this!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1169.581,
+      "end": 1171.551,
+      "label": "Let's all just calm down, yes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1171.551,
+      "end": 1173.941,
+      "label": "Now you've got what you came for.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1173.941,
+      "end": 1176.281,
+      "label": "Thank you. Mr Penton needs to rest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1177.311,
+      "end": 1178.951,
+      "label": "I'll be in touch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.921,
+      "end": 1198.971,
+      "label": "Nice bluff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1198.971,
+      "end": 1201.831,
+      "label": "I use \"nice\" in the sense of cruel and unethical.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1201.831,
+      "end": 1205.251,
+      "label": "Might not be a bluff. You might find an ace...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1205.251,
+      "end": 1209.421,
+      "label": "a trace in the hole. Semen? I don't think so.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1209.421,
+      "end": 1211.111,
+      "label": "Decomposition's too advanced.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1211.111,
+      "end": 1212.991,
+      "label": "Pleased with yourself?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.991,
+      "end": 1215.571,
+      "label": "Can I go now? I have to pick up my kids.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1215.571,
+      "end": 1217.161,
+      "label": "Sure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1218.471,
+      "end": 1219.501,
+      "label": "Thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1227.331,
+      "end": 1232.581,
+      "label": "So...put me out of my misery. Anything interesting in the freezer?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.581,
+      "end": 1235.681,
+      "label": "Just a bit of blood. Blood? Blood's good!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1235.681,
+      "end": 1237.881,
+      "label": "Well, only if it's human.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1244.071,
+      "end": 1246.511,
+      "label": "Eve? Yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1246.511,
+      "end": 1248.101,
+      "label": "First blood sample's bovine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.101,
+      "end": 1250.721,
+      "label": "Oh... OK, thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1259.441,
+      "end": 1261.551,
+      "label": "Rosa, do you recognise this mould?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1261.551,
+      "end": 1262.581,
+      "label": "Hmm?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.741,
+      "end": 1269.341,
+      "label": "Er, it's paper. I'd say 180 gsm, non-gloss,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1269.341,
+      "end": 1273.691,
+      "label": "peach base, two...no, three-colour print.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.691,
+      "end": 1275.621,
+      "label": "Business card maybe?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1275.621,
+      "end": 1277.071,
+      "label": "Mind you, it's square.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.071,
+      "end": 1279.411,
+      "label": "Oh, see this ragged edge,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1279.411,
+      "end": 1281.621,
+      "label": "someone's probably just torn a strip off it, for a roach, maybe?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1281.621,
+      "end": 1285.371,
+      "label": "Roach, a cockroach? You joker!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1285.371,
+      "end": 1287.711,
+      "label": "You're not joking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1287.711,
+      "end": 1290.811,
+      "label": "A roach - a little cylinder that you use for a filter for a spliff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1292.681,
+      "end": 1295.311,
+      "label": "Have you never skinned up before?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1295.311,
+      "end": 1298.541,
+      "label": "Yeah...obviously.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1298.541,
+      "end": 1300.421,
+      "label": "I'm not seven.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1300.421,
+      "end": 1302.711,
+      "label": "ROSA CHUCKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.711,
+      "end": 1304.961,
+      "label": "A roach...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.961,
+      "end": 1306.701,
+      "label": "Roach.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1321.561,
+      "end": 1323.201,
+      "label": "Torch...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1329.711,
+      "end": 1331.071,
+      "label": "Eve?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1331.071,
+      "end": 1332.861,
+      "label": "Eve!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.811,
+      "end": 1356.531,
+      "label": "Come back in. Sorry about that. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1356.531,
+      "end": 1360.231,
+      "label": "OK. People do come and go, they disappear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1360.231,
+      "end": 1362.721,
+      "label": "Often we don't know if they've gone home or what.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1362.721,
+      "end": 1365.671,
+      "label": "But I'm wondering if it's Jason. Not tall, you said?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1365.671,
+      "end": 1367.121,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1367.121,
+      "end": 1368.671,
+      "label": "Right, hang on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1370.081,
+      "end": 1372.661,
+      "label": "Er, has anyone seen Jason this past month?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1372.661,
+      "end": 1375.141,
+      "label": "MURMURING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1375.141,
+      "end": 1376.921,
+      "label": "Jason?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.921,
+      "end": 1378.661,
+      "label": "About this height,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.661,
+      "end": 1381.191,
+      "label": "dark hair, smackhead.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1381.191,
+      "end": 1383.111,
+      "label": "Sean, you seen him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1383.111,
+      "end": 1386.021,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.021,
+      "end": 1387.941,
+      "label": "I bet it's Jason.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.96,
+      "end": 1391.32,
+      "label": "Shit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.49,
+      "end": 1394.65,
+      "label": "Sorry. Do you have an address?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1394.65,
+      "end": 1397.7,
+      "label": "I've got his phone number.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1398.68,
+      "end": 1400.04,
+      "label": "Haven't got an address.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1400.04,
+      "end": 1403.79,
+      "label": "He lived in a squat, derelict street in Southfields.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.79,
+      "end": 1406.93,
+      "label": "I gave him a lift home a couple of months ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.93,
+      "end": 1408.48,
+      "label": "Kelsey Road,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.48,
+      "end": 1412.18,
+      "label": "about halfway down on the right-hand side coming from city centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1414.43,
+      "end": 1415.98,
+      "label": "Thank you. Thanks very much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1415.98,
+      "end": 1419.68,
+      "label": "He's one of those ones who wouldn't look after himself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1419.68,
+      "end": 1419.73,
+      "label": "\"you're not well, see the doctor,\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1422.4,
+      "end": 1425.35,
+      "label": "Nice kid. Not a survivor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1435.95,
+      "end": 1437.45,
+      "label": "Cheers, mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1453.43,
+      "end": 1456.48,
+      "label": "SIREN WAILS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1456.48,
+      "end": 1458.4,
+      "label": "I wonder who killed this street.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1458.4,
+      "end": 1459.53,
+      "label": "No-one you can prosecute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1459.53,
+      "end": 1462.11,
+      "label": "DOG BARKS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.76,
+      "end": 1469.98,
+      "label": "So...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1475.37,
+      "end": 1477.39,
+      "label": "Anything? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1495.81,
+      "end": 1498.48,
+      "label": "Bingo. Hmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1498.48,
+      "end": 1500.5,
+      "label": "Let's see what's left behind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1502.05,
+      "end": 1503.12,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1510.86,
+      "end": 1511.89,
+      "label": "Anyone there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.86,
+      "end": 1532.61,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1532.61,
+      "end": 1534.39,
+      "label": "Is he alive?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1534.39,
+      "end": 1535.66,
+      "label": "Just about.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1535.66,
+      "end": 1536.69,
+      "label": "Hey...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1536.69,
+      "end": 1538.05,
+      "label": "HE SHOUTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1538.05,
+      "end": 1540.06,
+      "label": "What you doing here?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.06,
+      "end": 1541.19,
+      "label": "SHOUTING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1541.19,
+      "end": 1543.25,
+      "label": "Please! Get off!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1544.71,
+      "end": 1545.92,
+      "label": "Drop the knife!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1548.55,
+      "end": 1549.96,
+      "label": "Police!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1549.96,
+      "end": 1551.22,
+      "label": "Wait, he's dropped the knife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1551.22,
+      "end": 1552.63,
+      "label": "What have I done?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.63,
+      "end": 1554.27,
+      "label": "The other guy that lives here, young guy?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1554.27,
+      "end": 1557.55,
+      "label": "Jason? Have you found him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1559.89,
+      "end": 1563.41,
+      "label": "Is he OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1563.41,
+      "end": 1566.97,
+      "label": "No! I'm sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1566.97,
+      "end": 1569.22,
+      "label": "Jason's dead.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.0,
+      "end": 1573.21,
+      "label": "Here, come and sit on the bed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1573.21,
+      "end": 1574.61,
+      "label": "Where's his family live?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1574.61,
+      "end": 1576.07,
+      "label": "I don't know - he wasn't in touch with them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1576.07,
+      "end": 1578.13,
+      "label": "You're not well. I'm just going to take your temperature.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1578.13,
+      "end": 1580.05,
+      "label": "When did you last see him? Hey!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1580.05,
+      "end": 1582.86,
+      "label": "Now concentrate! I need... He is too ill to be interrogated!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1582.86,
+      "end": 1584.97,
+      "label": "Is there someone who can look after you? Your parents?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1584.97,
+      "end": 1586.29,
+      "label": "No, I don't...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1586.29,
+      "end": 1587.74,
+      "label": "Look, hang on... What's your name?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.74,
+      "end": 1589.66,
+      "label": "Sam. I'm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.66,
+      "end": 1593.13,
+      "label": "Sam Villiers. Can I see Jason, please?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1593.13,
+      "end": 1595.19,
+      "label": "Sam Villiers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1595.19,
+      "end": 1598.76,
+      "label": "You used to work for Harold Penton? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1603.82,
+      "end": 1605.84,
+      "label": "Well, of course you can see him, son.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1605.84,
+      "end": 1607.62,
+      "label": "No problem, no problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1607.62,
+      "end": 1610.19,
+      "label": "You can identify the body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1614.7,
+      "end": 1615.91,
+      "label": "See you later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1618.07,
+      "end": 1619.62,
+      "label": "I love you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1633.54,
+      "end": 1635.27,
+      "label": "Familiar?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1636.45,
+      "end": 1637.52,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1643.99,
+      "end": 1645.49,
+      "label": "Thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1653.89,
+      "end": 1654.96,
+      "label": "Are you sure?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1661.62,
+      "end": 1662.7,
+      "label": "All right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1667.01,
+      "end": 1668.42,
+      "label": "Jesus!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1668.42,
+      "end": 1669.82,
+      "label": "Sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1669.82,
+      "end": 1671.61,
+      "label": "Oh, Sam!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1671.61,
+      "end": 1674.61,
+      "label": "Whoa, he's banged himself. Get him some water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1674.61,
+      "end": 1677.0,
+      "label": "HE COUGHS Are you all right, lad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1681.26,
+      "end": 1684.12,
+      "label": "Interesting, the way he's...not dead.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1684.12,
+      "end": 1685.48,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1686.7,
+      "end": 1688.11,
+      "label": "You know that thing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1688.11,
+      "end": 1690.45,
+      "label": "you weigh someone just before and just after they die",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1690.45,
+      "end": 1692.94,
+      "label": "and there's a difference of 21 grams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1692.94,
+      "end": 1694.62,
+      "label": "Hmm, not much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1694.62,
+      "end": 1696.69,
+      "label": "The weight of the soul.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1699.31,
+      "end": 1700.95,
+      "label": "Is he a junkie too?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1700.95,
+      "end": 1702.36,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1702.36,
+      "end": 1702.4,
+      "label": "Why do they do it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1705.97,
+      "end": 1707.84,
+      "label": "Because you feel fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1708.92,
+      "end": 1710.33,
+      "label": "Best you've ever felt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1710.33,
+      "end": 1712.06,
+      "label": "Heaven.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1713.98,
+      "end": 1715.58,
+      "label": "And then you wake up...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1717.22,
+      "end": 1718.06,
+      "label": "..in hell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1721.86,
+      "end": 1724.39,
+      "label": "So you'll meet me back here when you've done,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1724.39,
+      "end": 1726.92,
+      "label": "you give me the cash and I'll give you some good shit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1726.92,
+      "end": 1728.98,
+      "label": "HE COUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1728.98,
+      "end": 1730.34,
+      "label": "SIREN WAILS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1733.44,
+      "end": 1737.24,
+      "label": "No! I know you did not just try and thieve from me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1740.52,
+      "end": 1742.91,
+      "label": "Meet me here when you're done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1752.71,
+      "end": 1755.8,
+      "label": "You were working for Penton and he sexually assaulted you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.8,
+      "end": 1756.97,
+      "label": "I don't want to go there!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1756.97,
+      "end": 1759.22,
+      "label": "You made the allegation and then you withdrew it. Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1759.22,
+      "end": 1760.21,
+      "label": "Did he scare you off?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1761.42,
+      "end": 1764.33,
+      "label": "Huh? No, they paid you off! No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1764.33,
+      "end": 1765.5,
+      "label": "Of course, and now the money's spent,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1765.5,
+      "end": 1766.82,
+      "label": "like you say, you don't want to go there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1768.64,
+      "end": 1771.27,
+      "label": "No! No, to earn some more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1771.27,
+      "end": 1773.8,
+      "label": "No! No, he got a phone call, right, a voice mail",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1773.8,
+      "end": 1777.18,
+      "label": "and he didn't tell me at first. He thought the guy's voice sounded weird.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1777.18,
+      "end": 1777.22,
+      "label": "He didn't want to go",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1779.94,
+      "end": 1782.24,
+      "label": "but I made him! What, a complete stranger?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1782.24,
+      "end": 1785.8,
+      "label": "Yeah, he just says, \"Market Corner, ten tonight, 100 quid.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1785.8,
+      "end": 1787.21,
+      "label": "Did Jason advertise his number? Is that how he does business?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1787.21,
+      "end": 1791.61,
+      "label": "No, he just works the streets. Someone must have give the number to this guy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1791.61,
+      "end": 1793.77,
+      "label": "And is the guy Mr West? Shut up! I didn't set him up, all right?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1793.77,
+      "end": 1796.44,
+      "label": "This isn't my fault! No-one told me he was gonna get killed!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1796.44,
+      "end": 1798.36,
+      "label": "What's going on? No, it's fine, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1798.36,
+      "end": 1801.04,
+      "label": "No, he's dead! He's dead and no-one cares.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1801.04,
+      "end": 1802.11,
+      "label": "I care about what...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1802.11,
+      "end": 1803.24,
+      "label": "About me?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1803.24,
+      "end": 1805.12,
+      "label": "No-one cares about me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1805.12,
+      "end": 1806.85,
+      "label": "He was the only one!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1808.87,
+      "end": 1810.79,
+      "label": "You wanna give us a minute?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1814.54,
+      "end": 1815.57,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1820.91,
+      "end": 1823.63,
+      "label": "HE SOBS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1823.63,
+      "end": 1826.77,
+      "label": "If we get on a programme, do the methadone...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1826.77,
+      "end": 1830.29,
+      "label": "It doesn't work! I've tried it. I haven't. It might...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1830.29,
+      "end": 1831.659,
+      "label": "It doesn't! I'm telling you, I've tried it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1831.659,
+      "end": 1833.059,
+      "label": "You could try again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1834.229,
+      "end": 1836.059,
+      "label": "Try harder. Try harder?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1837.659,
+      "end": 1841.869,
+      "label": "YOU TRY HARDER! GO ON, YOU TRY HARDER, SEE IF IT WORKS!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1841.869,
+      "end": 1843.939,
+      "label": "Is there something I can get you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1843.939,
+      "end": 1846.089,
+      "label": "Yeah, I... I just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1846.089,
+      "end": 1848.199,
+      "label": "I just need a...a little bit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1848.199,
+      "end": 1850.589,
+      "label": "Just so I can sleep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1850.589,
+      "end": 1853.269,
+      "label": "I... I close my eyes and I see his face and then...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1853.269,
+      "end": 1856.499,
+      "label": "I get these cramps and it's just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1856.499,
+      "end": 1858.089,
+      "label": "HE GRUNTS OK, it's OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1858.089,
+      "end": 1861.279,
+      "label": "Please, Rosa, please, there must be something here, something powerful",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1861.279,
+      "end": 1863.059,
+      "label": "like morphine or something. Look, it's not a hospital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1863.059,
+      "end": 1865.739,
+      "label": "I've got this number, just a tenner... I can't do that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1865.739,
+      "end": 1867.939,
+      "label": "I'll pay you back, I swear! It's not money, I'll give you the money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1867.939,
+      "end": 1869.719,
+      "label": "You can take this pain away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1871.739,
+      "end": 1879.989,
+      "label": "Have... Have you got a pen? It's... It's 0779...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1881.999,
+      "end": 1883.169,
+      "label": "SHE YELLS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1884.819,
+      "end": 1886.029,
+      "label": "Don't!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1887.579,
+      "end": 1889.639,
+      "label": "You remind me of my brother,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1889.639,
+      "end": 1895.599,
+      "label": "which is good and bad.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1897.139,
+      "end": 1899.349,
+      "label": "Yeah, you were listening in? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1899.349,
+      "end": 1900.849,
+      "label": "It wouldn't help him, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1900.849,
+      "end": 1902.719,
+      "label": "I know, Eve! I'm not a child, I get it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1902.719,
+      "end": 1904.929,
+      "label": "He thinks his one true love is lying there in the morgue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1904.929,
+      "end": 1906.519,
+      "label": "He's kidding himself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1906.519,
+      "end": 1908.999,
+      "label": "His one true love is heroin. So, yeah,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1908.999,
+      "end": 1912.519,
+      "label": "yeah, yeah, maybe you should get him some, cos YOU can't save him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1912.519,
+      "end": 1915.149,
+      "label": "Nobody can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1921.569,
+      "end": 1923.299,
+      "label": "YOU TRY HARDER!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1923.299,
+      "end": 1925.929,
+      "label": "You try harder! If you loved me, you'd go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1925.929,
+      "end": 1929.439,
+      "label": "I just...need you to do this for me. All right, I will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1929.439,
+      "end": 1931.789,
+      "label": "You'll be back in no time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1931.789,
+      "end": 1933.619,
+      "label": "He sounds like a sicko though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1933.619,
+      "end": 1934.979,
+      "label": "I love you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1937.739,
+      "end": 1939.759,
+      "label": "See you later.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1939.759,
+      "end": 1941.959,
+      "label": "I won't ask again, I swear!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1953.589,
+      "end": 1955.739,
+      "label": "Eve, look at this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1962.449,
+      "end": 1964.839,
+      "label": "Penton has hep B.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1966.569,
+      "end": 1968.019,
+      "label": "Sam, wakey-wakey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.379,
+      "end": 1971.729,
+      "label": "Here you are, look. Five sugars.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1974.169,
+      "end": 1976.929,
+      "label": "Did you and Jason used to go to the drop-in centre together?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1976.929,
+      "end": 1979.369,
+      "label": "Not for months, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1979.369,
+      "end": 1981.239,
+      "label": "I... I don't want to run into West.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1981.239,
+      "end": 1984.899,
+      "label": "Sorry?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1984.899,
+      "end": 1987.849,
+      "label": "I met him there at the centre and...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1987.849,
+      "end": 1989.449,
+      "label": "I started talking to Penton",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1989.449,
+      "end": 1991.459,
+      "label": "and he offered me the job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1991.459,
+      "end": 1994.839,
+      "label": "What, Penton was there? At the centre?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1994.839,
+      "end": 1998.449,
+      "label": "Yeah, he visits now and again, doesn't say who he is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1998.449,
+      "end": 1999.759,
+      "label": "He's allowed to just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1999.759,
+      "end": 2002.199,
+      "label": "Drop in? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2002.199,
+      "end": 2004.309,
+      "label": "He funds the place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2009.369,
+      "end": 2011.999,
+      "label": "Hale, Penton's sicker than we thought.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2011.999,
+      "end": 2012.039,
+      "label": "Yeah, that's what I was gonna say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2013.309,
+      "end": 2014.809,
+      "label": "No, with hepatitis B.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2014.809,
+      "end": 2017.809,
+      "label": "Is it sexually transmitted? Not exclusively.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2017.809,
+      "end": 2021.369,
+      "label": "Eve, come on, Jason had it, Penton's got it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2021.369,
+      "end": 2023.859,
+      "label": "his doctor fails to mention it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2023.859,
+      "end": 2025.359,
+      "label": "Oh, and the phobia - bullshit!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2027.139,
+      "end": 2030.699,
+      "label": "You wanna know where he met Penton? Go and ask Sam.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2041.619,
+      "end": 2045.049,
+      "label": "We know how you recruit them, or should I say \"groom\"?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2045.049,
+      "end": 2048.369,
+      "label": "Nice move. Fund the drop-in centre,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2048.369,
+      "end": 2050.999,
+      "label": "collect the vulnerable, the kids that nobody's gonna miss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2050.999,
+      "end": 2052.499,
+      "label": "What are you talking about?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2054.279,
+      "end": 2057.229,
+      "label": "He's afraid of human contact? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2057.229,
+      "end": 2061.309,
+      "label": "Hm, unless, of course, they're junkies, the homeless, boys...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2061.309,
+      "end": 2063.609,
+      "label": "He makes an exception for the centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2063.609,
+      "end": 2065.059,
+      "label": "What, so he can get to choose 'em?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2065.059,
+      "end": 2067.359,
+      "label": "This... This is in your mind!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2067.359,
+      "end": 2070.829,
+      "label": "Those visits are innocent, they're completely innocent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2070.829,
+      "end": 2074.949,
+      "label": "He's OK. He's eccentric, yes, but he's not like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2074.949,
+      "end": 2079.029,
+      "label": "He's like a lot of rich men - he wants to give something back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2079.029,
+      "end": 2080.949,
+      "label": "Move amongst the poor?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2080.949,
+      "end": 2083.529,
+      "label": "Yeah, it makes him feel... Good? Good!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2083.529,
+      "end": 2085.449,
+      "label": "Yeah? Well, let's go and discuss it with him, shall we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2085.449,
+      "end": 2087.099,
+      "label": "Stop!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2087.099,
+      "end": 2091.689,
+      "label": "I've got enough to charge you both. This is not the way it seems, I swear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2091.689,
+      "end": 2094.029,
+      "label": "Mr Penton never touched him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2094.029,
+      "end": 2095.489,
+      "label": "He never even saw the body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2095.489,
+      "end": 2096.519,
+      "label": "I found him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2096.519,
+      "end": 2100.219,
+      "label": "You found it? Yes, buried,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2100.219,
+      "end": 2102.239,
+      "label": "out by the rhododendrons.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2102.239,
+      "end": 2104.209,
+      "label": "I could see a foot sticking out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2104.209,
+      "end": 2107.349,
+      "label": "I did the decent thing - I buried him properly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2107.349,
+      "end": 2108.379,
+      "label": "Hm, the decent thing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2108.379,
+      "end": 2111.609,
+      "label": "The innocent thing, my friend, is to report it to the police.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2111.609,
+      "end": 2114.139,
+      "label": "I had to protect Mr Penton's privacy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2115.879,
+      "end": 2116.909,
+      "label": "So who killed him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2117.939,
+      "end": 2119.349,
+      "label": "I would like to know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2119.349,
+      "end": 2123.899,
+      "label": "Somebody has driven in here in order to get rid of the body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2123.899,
+      "end": 2127.359,
+      "label": "The only crime I'm guilty of is failing to report it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2127.359,
+      "end": 2128.579,
+      "label": "You wish(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2128.579,
+      "end": 2130.879,
+      "label": "Don't you go anywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2136.969,
+      "end": 2142.219,
+      "label": "Nice try, confessing to a lesser crime to appear honest. Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2142.219,
+      "end": 2143.959,
+      "label": "So you're not going to give up Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2143.959,
+      "end": 2145.829,
+      "label": "The doctor might.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2152.019,
+      "end": 2155.299,
+      "label": "Protecting Penton might be very good for your bank balance, but come on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2155.299,
+      "end": 2156.939,
+      "label": "You're a family man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2156.939,
+      "end": 2159.519,
+      "label": "It's sick what they're doing, using the centre as...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2159.519,
+      "end": 2161.439,
+      "label": "I wish I could help you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2161.439,
+      "end": 2165.239,
+      "label": "Who's going to be next? Could you live with that on your conscience?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2165.239,
+      "end": 2167.449,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2168.949,
+      "end": 2173.119,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2173.119,
+      "end": 2176.069,
+      "label": "And you think that's all the tree, what you can see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2177.379,
+      "end": 2180.619,
+      "label": "But there's roots. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2181.979,
+      "end": 2183.809,
+      "label": "Are you all right? Are you cold? Want to go back in?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2187.459,
+      "end": 2188.959,
+      "label": "I thought...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2188.959,
+      "end": 2190.699,
+      "label": "maybe he's all right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2190.699,
+      "end": 2193.229,
+      "label": "Maybe someone's took him home who, like, liked him",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2193.229,
+      "end": 2195.619,
+      "label": "and that's why... that's why he never came back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2195.619,
+      "end": 2199.419,
+      "label": "But he wouldn't have done that, though, would he, just left you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2199.419,
+      "end": 2201.389,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2202.599,
+      "end": 2204.479,
+      "label": "That's what I'd have done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2206.589,
+      "end": 2210.529,
+      "label": "Jesus, he wasn't well! He really didn't want to go, but I made him!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2210.529,
+      "end": 2213.569,
+      "label": "He wanted to give up the gear, wanted us both to, but I wouldn't do that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2213.569,
+      "end": 2213.619,
+      "label": "I wouldn't even try!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2213.619,
+      "end": 2216.849,
+      "label": "I wouldn't even try!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2216.849,
+      "end": 2218.679,
+      "label": "So do it for him now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2218.679,
+      "end": 2223.229,
+      "label": "He was so ill. I wish he'd have seen the doctor at the centre, but he wouldn't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2223.229,
+      "end": 2225.949,
+      "label": "He said he had like...like a whatsit. A phobia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2225.949,
+      "end": 2228.059,
+      "label": "Yeah. I mean, he's OK., though.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2228.059,
+      "end": 2231.249,
+      "label": "He must be a good doctor, too, because he treats Mr Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2231.249,
+      "end": 2232.749,
+      "label": "Dr Grove?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2235.279,
+      "end": 2238.089,
+      "label": "So...they didn't know each other, he and Jason?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2239.869,
+      "end": 2241.559,
+      "label": "But he might have seen him there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2241.559,
+      "end": 2244.089,
+      "label": "Not seen, seen like a doctor.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2244.089,
+      "end": 2245.969,
+      "label": "Just laid eyes on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2248.829,
+      "end": 2249.859,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2249.859,
+      "end": 2252.059,
+      "label": "Hey, one minute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2253.559,
+      "end": 2256.189,
+      "label": "This must be very hard for you... PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2256.189,
+      "end": 2257.729,
+      "label": "Oh, sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2257.729,
+      "end": 2262.509,
+      "label": "Because he's so alone, afraid to trust anyone but he does trust you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2262.509,
+      "end": 2263.829,
+      "label": "We're not blood brothers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2263.829,
+      "end": 2266.449,
+      "label": "It's a professional relationship, a transaction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2266.449,
+      "end": 2268.089,
+      "label": "Without affection?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2268.089,
+      "end": 2270.109,
+      "label": "Affection's overrated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2271.189,
+      "end": 2276.579,
+      "label": "In his view, Penton has sought and found other satisfactions -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2276.579,
+      "end": 2280.559,
+      "label": "making money, building power, using it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2280.559,
+      "end": 2281.879,
+      "label": "Maybe that's enough. PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2281.879,
+      "end": 2283.469,
+      "label": "Hale.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2283.469,
+      "end": 2285.949,
+      "label": "Got to take this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2285.949,
+      "end": 2290.829,
+      "label": "Your colleague's...very driven, fighting the good fight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2290.829,
+      "end": 2293.309,
+      "label": "Yeah, fighting something! HE CHUCKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2294.999,
+      "end": 2297.669,
+      "label": "Maybe Penton doesn't need what we mere mortals need.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2299.449,
+      "end": 2301.609,
+      "label": "Doesn't crave the human touch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2301.609,
+      "end": 2305.029,
+      "label": "But sometimes the thing we...deny,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2305.029,
+      "end": 2305.079,
+      "label": "the thing we claim to abhor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2305.079,
+      "end": 2308.919,
+      "label": "the thing we claim to abhor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2308.919,
+      "end": 2310.896,
+      "label": "which we try to suppress or conceal?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2312.626,
+      "end": 2316.706,
+      "label": "Sex with a drug-addicted, disease-ridden boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2318.586,
+      "end": 2319.846,
+      "label": "Fear and desire,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2319.846,
+      "end": 2324.486,
+      "label": "a compulsion to do the forbidden, which can prove irresistible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2325.986,
+      "end": 2330.206,
+      "label": "You're his doctor, not his priest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2330.206,
+      "end": 2331.896,
+      "label": "To betray him, yes, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2333.446,
+      "end": 2335.886,
+      "label": "But I do not have that knowledge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2335.886,
+      "end": 2337.426,
+      "label": "Doctor?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2339.256,
+      "end": 2342.306,
+      "label": "Got a young man back at the facility needs medical attention.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2342.306,
+      "end": 2345.726,
+      "label": "I wonder, do you mind coming with us to take a look at him? Won't take long.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2345.726,
+      "end": 2347.696,
+      "label": "Um, sure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2347.696,
+      "end": 2350.416,
+      "label": "No problem. It'll be interesting to see the place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2350.416,
+      "end": 2351.446,
+      "label": "Hm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2354.446,
+      "end": 2356.036,
+      "label": "So...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2356.036,
+      "end": 2357.826,
+      "label": "Grove...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2359.326,
+      "end": 2362.416,
+      "label": "..sees Jason at the drop-in centre,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2362.416,
+      "end": 2365.786,
+      "label": "gets his number off Margot's sheet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2365.786,
+      "end": 2368.696,
+      "label": "and then calls him,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2368.696,
+      "end": 2370.336,
+      "label": "picks him up... Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2370.336,
+      "end": 2372.446,
+      "label": "..and then delivers him to Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2372.446,
+      "end": 2373.856,
+      "label": "Maybe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2385.156,
+      "end": 2390.076,
+      "label": "I'll...call Mike,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2390.076,
+      "end": 2391.716,
+      "label": "HE MOUTHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2397.946,
+      "end": 2399.446,
+      "label": "So it really is a farm!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2399.446,
+      "end": 2401.136,
+      "label": "Yeah, it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2401.136,
+      "end": 2404.656,
+      "label": "Dr Grove, could I take your mobile phone and your car keys, please?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2406.016,
+      "end": 2407.276,
+      "label": "Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2407.276,
+      "end": 2411.826,
+      "label": "Well, we can't have you, um, stealing the worms, can we, driving off?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2411.826,
+      "end": 2414.546,
+      "label": "No, I'm joking. It's Home Office rules, I'm afraid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2414.546,
+      "end": 2415.856,
+      "label": "Just while you're here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2417.916,
+      "end": 2419.046,
+      "label": "Lab's this way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2431.606,
+      "end": 2433.766,
+      "label": "CAR LOCKING BEEPS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2434.886,
+      "end": 2439.856,
+      "label": "What do you think?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2439.856,
+      "end": 2441.776,
+      "label": "It's humble, but we think of it as home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2441.776,
+      "end": 2443.566,
+      "label": "Don't look at this - very messy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2446.236,
+      "end": 2447.776,
+      "label": "Our latest victim.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2456.496,
+      "end": 2459.926,
+      "label": "So what was the cause of death? We don't know yet, we're working on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2459.926,
+      "end": 2465.596,
+      "label": "Possible suffocation. Poor kid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2465.596,
+      "end": 2467.096,
+      "label": "Strange, what we become.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2468.266,
+      "end": 2470.846,
+      "label": "How inhuman. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2476.896,
+      "end": 2479.466,
+      "label": "DR GROVE: '..at the moment, please call back later.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2489.646,
+      "end": 2492.316,
+      "label": "'I'm sorry, I can't take your call at the moment...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2497.986,
+      "end": 2499.156,
+      "label": "That's five.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2499.156,
+      "end": 2501.506,
+      "label": "Five different hairs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2508.296,
+      "end": 2509.986,
+      "label": "Sam?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2509.986,
+      "end": 2512.516,
+      "label": "Sam, the doctor's here to see you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2512.516,
+      "end": 2514.156,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2520.066,
+      "end": 2522.976,
+      "label": "So...how are you today?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2522.976,
+      "end": 2525.876,
+      "label": "I met you before.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2525.876,
+      "end": 2527.336,
+      "label": "At the centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2527.336,
+      "end": 2529.486,
+      "label": "Oh, right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2532.066,
+      "end": 2533.946,
+      "label": "Could you just...lift up your shirt?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2545.196,
+      "end": 2547.206,
+      "label": "Take a deep breath.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2549.456,
+      "end": 2550.776,
+      "label": "And again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2550.776,
+      "end": 2553.206,
+      "label": "HE BREATHES DEEPLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2553.206,
+      "end": 2557.896,
+      "label": "Well, it, er, looks like a chest infection.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2557.896,
+      "end": 2560.896,
+      "label": "Yeah, all that hanging about in the cold at Market Corner.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2560.896,
+      "end": 2563.896,
+      "label": "Do you know Market Corner? Market Corner?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2563.896,
+      "end": 2565.866,
+      "label": "Er, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2567.136,
+      "end": 2568.356,
+      "label": "Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2568.356,
+      "end": 2573.836,
+      "label": "They don't wear decent coats. No. No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2573.836,
+      "end": 2576.226,
+      "label": "Who don't?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2576.226,
+      "end": 2578.526,
+      "label": "Oh, the boys, the girls. Well, all young kids, really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2579.696,
+      "end": 2580.826,
+      "label": "Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2580.826,
+      "end": 2584.616,
+      "label": "I can give you a prescription for antibiotics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2584.616,
+      "end": 2586.776,
+      "label": "Are you allergic to penicillin?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2593.006,
+      "end": 2594.506,
+      "label": "Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2595.726,
+      "end": 2597.086,
+      "label": "OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2597.086,
+      "end": 2599.106,
+      "label": "Yes. I'll show you round outside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2603.276,
+      "end": 2604.966,
+      "label": "Biospheres.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2609.836,
+      "end": 2611.576,
+      "label": "He sounded like the voice mail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2611.576,
+      "end": 2613.586,
+      "label": "Thank you, Sam.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2618.836,
+      "end": 2618.876,
+      "label": "OK...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2618.876,
+      "end": 2620.016,
+      "label": "OK...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2621.276,
+      "end": 2623.336,
+      "label": "This is our last hair sample.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2623.336,
+      "end": 2627.466,
+      "label": "How are we doing with number four?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2627.466,
+      "end": 2631.266,
+      "label": "Anything? Yeah, maybe... just maybe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2632.716,
+      "end": 2635.996,
+      "label": "COMPUTER BEEPS You were in his car.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2635.996,
+      "end": 2640.636,
+      "label": "Brilliant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2640.636,
+      "end": 2642.886,
+      "label": "You're lucky to have a place like this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2644.766,
+      "end": 2648.796,
+      "label": "And a career that's a kind of cause...to consume you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2648.796,
+      "end": 2650.526,
+      "label": "Don't you have that, as a doctor?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2650.526,
+      "end": 2652.356,
+      "label": "In theory.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2652.356,
+      "end": 2654.096,
+      "label": "But your heart's not in it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2654.096,
+      "end": 2656.576,
+      "label": "Who knows where your heart is?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2658.216,
+      "end": 2659.246,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2662.856,
+      "end": 2665.066,
+      "label": "PHONE BEEPS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2665.066,
+      "end": 2668.016,
+      "label": "Do you like working at the drop-in centre?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2669.286,
+      "end": 2673.736,
+      "label": "Oh, what? So you're going to say that I was concealing that from you, as well?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2673.736,
+      "end": 2675.236,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2676.786,
+      "end": 2680.676,
+      "label": "Right, so I should reveal every place I've ever worked,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2680.676,
+      "end": 2683.486,
+      "label": "every patient I've ever treated,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2683.486,
+      "end": 2686.716,
+      "label": "every thought I've ever had?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2686.716,
+      "end": 2688.406,
+      "label": "He was in your car.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2689.956,
+      "end": 2691.876,
+      "label": "You picked him up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2691.876,
+      "end": 2693.376,
+      "label": "We know you did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2697.506,
+      "end": 2699.616,
+      "label": "You cleaned the car, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2700.786,
+      "end": 2703.126,
+      "label": "You missed a hair.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2705.146,
+      "end": 2707.536,
+      "label": "YOU took him to Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2708.846,
+      "end": 2709.926,
+      "label": "What happened next?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2711.706,
+      "end": 2713.066,
+      "label": "Did Penton kill him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2713.066,
+      "end": 2715.506,
+      "label": "I'm afraid you're wrong.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2717.006,
+      "end": 2718.506,
+      "label": "He was never in my car.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2721.316,
+      "end": 2722.626,
+      "label": "As you so rightly say,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2722.626,
+      "end": 2726.196,
+      "label": "I work at the drop-in centre one day a week.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2727.456,
+      "end": 2729.656,
+      "label": "That's where the boy's hair must have come from.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2729.656,
+      "end": 2735.616,
+      "label": "Caught on my jacket, which I then put in my car.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2745.036,
+      "end": 2749.626,
+      "label": "I do need to get home. Think we could go and get my things?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2752.066,
+      "end": 2753.286,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2761.816,
+      "end": 2763.596,
+      "label": "You got this off the side of his freezer?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2763.596,
+      "end": 2766.646,
+      "label": "Yeah, looked like raspberry ripple, but was in fact bloody mucus.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2766.646,
+      "end": 2767.726,
+      "label": "Why, have you got it here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2767.726,
+      "end": 2771.286,
+      "label": "You can see how miscarriages of justice happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2771.286,
+      "end": 2774.286,
+      "label": "You've got a match. One piece of evidence, misinterpreted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2781.606,
+      "end": 2782.636,
+      "label": "Hello?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2785.396,
+      "end": 2786.566,
+      "label": "You killed him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2787.696,
+      "end": 2788.916,
+      "label": "NO, I DIDN'T!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2790.786,
+      "end": 2792.616,
+      "label": "His blood's in your freezer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2799.276,
+      "end": 2801.386,
+      "label": "You don't know how it got there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2801.386,
+      "end": 2804.286,
+      "label": "You called him, you picked him up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2809.446,
+      "end": 2812.726,
+      "label": "I didn't rape him, OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2812.726,
+      "end": 2814.416,
+      "label": "It was consensual.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2814.416,
+      "end": 2815.496,
+      "label": "Consensual?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2815.496,
+      "end": 2819.576,
+      "label": "OK, er, a transaction. And killing him?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2819.576,
+      "end": 2822.006,
+      "label": "Was that consensual too? It was an accident.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2823.836,
+      "end": 2825.526,
+      "label": "I didn't mean to do it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2830.026,
+      "end": 2834.205,
+      "label": "I just...wanted him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2834.205,
+      "end": 2836.685,
+      "label": "I got his number from Margot's office.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2839.365,
+      "end": 2841.425,
+      "label": "\"Will he come? Will he come?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2846.065,
+      "end": 2850.335,
+      "label": "I could see how frail he looked, desperate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2850.335,
+      "end": 2852.205,
+      "label": "Don't look at me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2852.205,
+      "end": 2854.225,
+      "label": "You're the boss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2854.225,
+      "end": 2856.005,
+      "label": "Get in the back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2858.445,
+      "end": 2863.085,
+      "label": "I know. As a fellow human being, as a doctor...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2863.085,
+      "end": 2865.945,
+      "label": "I should have tried to help him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2865.945,
+      "end": 2867.815,
+      "label": "I should have taken him to hospital.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2867.815,
+      "end": 2871.285,
+      "label": "I should have just given him money, money for nothing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2872.695,
+      "end": 2874.705,
+      "label": "But I was desperate too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2876.025,
+      "end": 2877.525,
+      "label": "I... I couldn't help...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2877.525,
+      "end": 2880.525,
+      "label": "(I couldn't help myself. )",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2896.135,
+      "end": 2897.535,
+      "label": "Wake up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2897.535,
+      "end": 2899.365,
+      "label": "You... You wanna make some money?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2904.055,
+      "end": 2905.035,
+      "label": "Undo your jeans.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2906.395,
+      "end": 2910.005,
+      "label": "Face down. HE COUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2910.005,
+      "end": 2913.335,
+      "label": "I don't know what I did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2915.635,
+      "end": 2917.135,
+      "label": "I must have, um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2918.395,
+      "end": 2920.465,
+      "label": "..pressed his face into the seat...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2921.725,
+      "end": 2923.645,
+      "label": "..and, er, suffocated him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2925.435,
+      "end": 2927.825,
+      "label": "I was going to lose everything -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2927.825,
+      "end": 2931.335,
+      "label": "my job, my house, m-m-my children.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2931.335,
+      "end": 2933.395,
+      "label": "I was...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2933.395,
+      "end": 2935.795,
+      "label": "I was going to ruin their lives. Nightmare(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2943.295,
+      "end": 2944.465,
+      "label": "I had to get rid of the body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2946.245,
+      "end": 2950.325,
+      "label": "I couldn't dump it there - too many cameras, someone might see me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2952.715,
+      "end": 2954.165,
+      "label": "Didn't know what to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2970.575,
+      "end": 2973.485,
+      "label": "We don't, er, use that freezer much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2980.095,
+      "end": 2982.055,
+      "label": "Told my wife I'd mislaid the key.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2983.465,
+      "end": 2985.435,
+      "label": "Gave me time to think.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2989.885,
+      "end": 2994.955,
+      "label": "And it, um... It struck me the next day when I was at Penton's.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2997.435,
+      "end": 2999.025,
+      "label": "It was an ideal place to bury it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2999.025,
+      "end": 3004.935,
+      "label": "No dog walkers and no-one was ever going to dig it up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3004.935,
+      "end": 3009.205,
+      "label": "I dealt with Penton and...as I drove out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3009.205,
+      "end": 3013.325,
+      "label": "I stopped by the rhododendron plantation to bury it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3020.965,
+      "end": 3022.795,
+      "label": "I didn't do a very good job.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3022.795,
+      "end": 3025.425,
+      "label": "But, um...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3025.425,
+      "end": 3030.855,
+      "label": "But I-I-I just hoped, you know, that... that it would be all right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3030.855,
+      "end": 3032.785,
+      "label": "And then you drove away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3035.645,
+      "end": 3036.765,
+      "label": "How did you feel?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3038.035,
+      "end": 3039.955,
+      "label": "SOBBING: Terrible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3039.955,
+      "end": 3043.145,
+      "label": "Terrible. Guilty.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3043.145,
+      "end": 3045.205,
+      "label": "And relieved.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3048.675,
+      "end": 3052.515,
+      "label": "Then West found the body, made it disappear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3054.295,
+      "end": 3057.295,
+      "label": "That... That's what I guessed, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3057.295,
+      "end": 3057.345,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3057.345,
+      "end": 3058.795,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3058.795,
+      "end": 3060.585,
+      "label": "Hello?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3060.585,
+      "end": 3062.785,
+      "label": "'Eve, you need to come down now.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3062.785,
+      "end": 3064.375,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3064.375,
+      "end": 3066.815,
+      "label": "What is it? Take a look at this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3068.175,
+      "end": 3070.845,
+      "label": "I've been culturing the blood and mucus samples from the freezer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3070.845,
+      "end": 3072.205,
+      "label": "Look at the bacteria.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3076.945,
+      "end": 3079.005,
+      "label": "It's streptococcus pneumoniae.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3079.005,
+      "end": 3080.595,
+      "label": "He had pneumonia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3080.595,
+      "end": 3081.765,
+      "label": "He was critical.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3081.765,
+      "end": 3084.585,
+      "label": "Goes suddenly from the cold night air into the hot car,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3084.585,
+      "end": 3086.645,
+      "label": "accelerating the process. Lungs fill with fluid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3086.645,
+      "end": 3087.865,
+      "label": "And that's what killed him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3087.865,
+      "end": 3090.865,
+      "label": "No. No, No, no, no. Grove killed him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3090.865,
+      "end": 3094.525,
+      "label": "No. No, Grove thinks he killed him, but he didn't. Nobody did - he died.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3094.525,
+      "end": 3095.785,
+      "label": "Listen...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3095.785,
+      "end": 3099.165,
+      "label": "Listen, we have got the guy's confession.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3099.165,
+      "end": 3101.225,
+      "label": "Come on, a jury's gonna convict him!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3101.225,
+      "end": 3104.035,
+      "label": "Yeah, but the evidence... Maybe murder, at least manslaughter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3104.035,
+      "end": 3106.525,
+      "label": "Yeah, but the evidence... SHUT UP...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3106.525,
+      "end": 3107.595,
+      "label": "(about the evidence. )",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3110.785,
+      "end": 3112.665,
+      "label": "Why did you have to find it? Was it you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3120.025,
+      "end": 3121.105,
+      "label": "SHE SIGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3122.835,
+      "end": 3124.755,
+      "label": "All right, I'm sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3126.215,
+      "end": 3127.715,
+      "label": "Good work. Very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3133.335,
+      "end": 3135.725,
+      "label": "That's amazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3135.725,
+      "end": 3137.835,
+      "label": "He was dying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3138.865,
+      "end": 3147.585,
+      "label": "You should have taken him to hospital. You could have saved his life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3147.585,
+      "end": 3150.305,
+      "label": "Is that your expert medical opinion?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3151.295,
+      "end": 3153.255,
+      "label": "Look, I'm not proud of what I did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3154.665,
+      "end": 3156.405,
+      "label": "What it does show, I think,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3156.405,
+      "end": 3160.385,
+      "label": "is that I was experiencing some kind of mental breakdown.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3160.385,
+      "end": 3162.825,
+      "label": "Due to stress and overwork.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3162.825,
+      "end": 3165.825,
+      "label": "Oh, I see(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3165.825,
+      "end": 3167.885,
+      "label": "So you're the innocent victim in all of this(?)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3169.525,
+      "end": 3169.575,
+      "label": "It was a moment of madness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3171.025,
+      "end": 3173.045,
+      "label": "Do you think your wife will buy that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3173.045,
+      "end": 3175.105,
+      "label": "You know what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3175.105,
+      "end": 3178.105,
+      "label": "She buys a lot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3178.105,
+      "end": 3180.445,
+      "label": "She's very good at buying.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3182.465,
+      "end": 3183.825,
+      "label": "So what exactly are you charging me with?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3186.125,
+      "end": 3193.055,
+      "label": "Failure to report a death in accordance with the law.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3193.055,
+      "end": 3195.265,
+      "label": "I can go home? Mm-hm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3195.265,
+      "end": 3197.135,
+      "label": "Today?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3197.135,
+      "end": 3198.305,
+      "label": "Excellent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3201.025,
+      "end": 3202.665,
+      "label": "No harm done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3212.745,
+      "end": 3216.965,
+      "label": "So your evil Mr Penton's innocent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3216.965,
+      "end": 3220.245,
+      "label": "Yeah, apart from the sexual assault Sam invented to get a payoff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3220.245,
+      "end": 3223.105,
+      "label": "Yeah, took a while to get that out of him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3223.105,
+      "end": 3225.125,
+      "label": "Yeah, who'd have thought, a junkie lying(?)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3225.125,
+      "end": 3226.385,
+      "label": "Amazing(!)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3226.385,
+      "end": 3228.035,
+      "label": "Poor old Mr Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3228.035,
+      "end": 3232.295,
+      "label": "Well, I wouldn't quite go that far. Look, this, um...this now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3232.295,
+      "end": 3234.405,
+      "label": "Your hands are tied? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3234.405,
+      "end": 3236.285,
+      "label": "The CPS were very clear with me -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3236.285,
+      "end": 3240.455,
+      "label": "I'm here as expert witness to verify the mechanism of death, the pneumonia,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3240.455,
+      "end": 3242.895,
+      "label": "not to go into the circumstances.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3242.895,
+      "end": 3245.755,
+      "label": "Both sides have agreed to keep that out of the public domain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3245.755,
+      "end": 3247.535,
+      "label": "So he doesn't get exposed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3247.535,
+      "end": 3249.455,
+      "label": "probably get a fine. Great.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3249.455,
+      "end": 3252.175,
+      "label": "He didn't kill him, that's a fact.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3252.175,
+      "end": 3255.175,
+      "label": "That's a scientific truth. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3255.175,
+      "end": 3256.815,
+      "label": "Not the only kind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3258.175,
+      "end": 3262.115,
+      "label": "Untreated pneumonia in its later stages causes organ failure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3262.115,
+      "end": 3268.815,
+      "label": "This, combined with the shock of the change in temperature",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3268.815,
+      "end": 3273.735,
+      "label": "caused fluid to collect in the boy's lungs, preventing him from breathing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3273.735,
+      "end": 3277.905,
+      "label": "and precipitating his death. When you say \"the boy\", you mean...?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3277.905,
+      "end": 3279.175,
+      "label": "Jason Quinn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3279.175,
+      "end": 3282.035,
+      "label": "He was 18, I believe we've established, Your Honour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3282.035,
+      "end": 3284.475,
+      "label": "so technically a man, yes? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3284.475,
+      "end": 3286.815,
+      "label": "Who died from natural causes? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3286.815,
+      "end": 3289.205,
+      "label": "Thank you. I have no further questions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3289.205,
+      "end": 3290.515,
+      "label": "MAN COUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3291.835,
+      "end": 3293.755,
+      "label": "Thank you, you may go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3304.865,
+      "end": 3306.555,
+      "label": "DOOR OPENS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3322.255,
+      "end": 3325.675,
+      "label": "Your Honour, before I go, I thought that the court should know,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3325.675,
+      "end": 3329.055,
+      "label": "that the public should know, that those who knew Jason Quinn should know",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3329.055,
+      "end": 3330.645,
+      "label": "the circumstances of his d... No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3330.645,
+      "end": 3333.275,
+      "label": "We've agreed... Er, excuse me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3333.275,
+      "end": 3336.975,
+      "label": "I do beg your pardon, Your Honour, but both myself",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3336.975,
+      "end": 3339.745,
+      "label": "and my opposite have agreed not to, er...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3339.745,
+      "end": 3342.315,
+      "label": "expose... Expose what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3342.315,
+      "end": 3344.005,
+      "label": "The truth. The truth is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3344.005,
+      "end": 3348.085,
+      "label": "that Dr Thomas Grove took Jason Quinn into his car for one purpose only -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3348.085,
+      "end": 3351.465,
+      "label": "his own sexual gratification.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3351.465,
+      "end": 3354.085,
+      "label": "He saw that he was seriously ill and he didn't care.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3354.085,
+      "end": 3357.135,
+      "label": "Even in that state, he exploited him,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3357.135,
+      "end": 3360.275,
+      "label": "and that's how Jason Quinn died,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3360.275,
+      "end": 3363.935,
+      "label": "in that man's hands. This was the opposite of charity,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3363.935,
+      "end": 3368.295,
+      "label": "the opposite of compassion and the opposite of what is right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3369.365,
+      "end": 3370.495,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3375.935,
+      "end": 3378.045,
+      "label": "HE CLEARS THROAT Thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3380.995,
+      "end": 3383.105,
+      "label": "Mr Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3383.105,
+      "end": 3386.015,
+      "label": "Always knew I'd see you in court.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3386.015,
+      "end": 3387.185,
+      "label": "Well done, you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3387.185,
+      "end": 3392.622,
+      "label": "When I think I was sending him to work with the children at the charity...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3392.622,
+      "end": 3395.252,
+      "label": "Inviting the fox into your henhouse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3395.252,
+      "end": 3396.792,
+      "label": "Exactly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3396.792,
+      "end": 3399.142,
+      "label": "A narrow escape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3400.172,
+      "end": 3400.222,
+      "label": "A stranger to himself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3400.222,
+      "end": 3402.702,
+      "label": "A stranger to himself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3402.702,
+      "end": 3404.862,
+      "label": "You should thank me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3404.862,
+      "end": 3408.332,
+      "label": "Failure to report a dead body. I could have charged you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3408.332,
+      "end": 3410.062,
+      "label": "Thanks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3410.062,
+      "end": 3411.422,
+      "label": "No problem.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3412.922,
+      "end": 3414.512,
+      "label": "Mr Penton.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3416.722,
+      "end": 3419.162,
+      "label": "I'm...sorry for what I did.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3422.582,
+      "end": 3424.972,
+      "label": "I'm so sorry for your loss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3428.722,
+      "end": 3431.632,
+      "label": "There we go. Come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3431.632,
+      "end": 3434.482,
+      "label": "Wasn't so bad, was it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3437.812,
+      "end": 3439.312,
+      "label": "DOOR SLAMS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3450.802,
+      "end": 3453.852,
+      "label": "If, in the end, all we are given is release,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3453.852,
+      "end": 3458.722,
+      "label": "to be no longer consumed by what we lack,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3458.722,
+      "end": 3460.692,
+      "label": "then that must be our consolation...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3462.382,
+      "end": 3464.962,
+      "label": "..and a kind of mercy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3467.352,
+      "end": 3469.322,
+      "label": "Connor Ryan, recovered dead from the water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3469.322,
+      "end": 3472.642,
+      "label": "Turns out it was skippered by a Patsy Fay, who's banned",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3472.642,
+      "end": 3474.242,
+      "label": "because of a previous for drug smuggling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3474.242,
+      "end": 3475.972,
+      "label": "What the hell happened out there? Is she not on the boat?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3475.972,
+      "end": 3477.382,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3477.382,
+      "end": 3480.002,
+      "label": "Mermaids, yeah? Selkies, Irish mermaids. Ah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3480.002,
+      "end": 3482.162,
+      "label": "He's terrified his mum is going to go back to prison",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3482.162,
+      "end": 3484.362,
+      "label": "and now it seems we're going to connect her to a crime.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3484.362,
+      "end": 3486.432,
+      "label": "Mum! Feels like we're tearing him to shreds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3486.432,
+      "end": 3489.432,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3489.432,
+      "end": 3493.412,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5656836571828385181"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5656836571828385181.vtt",
+    "converted_at": "2026-01-28T11:56:03.893560+00:00Z"
+  }
+}

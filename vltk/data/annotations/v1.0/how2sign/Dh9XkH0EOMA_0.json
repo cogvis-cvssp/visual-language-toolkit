@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dh9XkH0EOMA_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dh9XkH0EOMA-8-rgb_front.mp4",
+  "duration_sec": 4.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.06,
+      "end": 4.72,
+      "label": "This is John and in this clip we will be identifying our problems.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is John and in this clip we will be identifying our problems.",
+  "metadata": {
+    "video_id": "Dh9XkH0EOMA",
+    "sentence_id": "Dh9XkH0EOMA_0",
+    "video_name": "Dh9XkH0EOMA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.844519+00:00Z"
+  }
+}

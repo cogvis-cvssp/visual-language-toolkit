@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dhKAQ8Yh0kM_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dhKAQ8Yh0kM-5-rgb_front.mp4",
+  "duration_sec": 79.8,
+  "split": "train",
+  "segments": [
+    {
+      "start": 73.93,
+      "end": 79.8,
+      "label": "So you can try either A and try both A's.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So you can try either A and try both A's.",
+  "metadata": {
+    "video_id": "dhKAQ8Yh0kM",
+    "sentence_id": "dhKAQ8Yh0kM_8",
+    "video_name": "dhKAQ8Yh0kM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.273416+00:00Z"
+  }
+}

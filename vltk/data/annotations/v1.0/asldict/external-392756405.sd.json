@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392756405.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392756405.sd.mp4?s=0440a637818f35757173abeceb13e7f7b4660367&profile_id=164",
+  "glosses": [
+    "traffic jam"
+  ],
+  "metadata": {
+    "word": "traffic jam",
+    "entry_word": "Traffic Jam",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392756405.sd.mp4?s=0440a637818f35757173abeceb13e7f7b4660367&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/traffic-jam"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.834314+00:00Z"
+  }
+}

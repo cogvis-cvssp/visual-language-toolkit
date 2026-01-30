@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0-4j8fghNOE_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0-4j8fghNOE-5-rgb_front.mp4",
+  "duration_sec": 50.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.38,
+      "end": 50.78,
+      "label": "Just take your butchers knife and just give it a good from the point down slam it like so give it a good punch like that.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just take your butchers knife and just give it a good from the point down slam it like so give it a good punch like that.",
+  "metadata": {
+    "video_id": "0-4j8fghNOE",
+    "sentence_id": "0-4j8fghNOE_3",
+    "video_name": "0-4j8fghNOE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.466645+00:00Z"
+  }
+}

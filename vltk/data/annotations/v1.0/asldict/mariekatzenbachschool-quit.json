@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-quit",
+  "dataset": "asldict",
+  "video_relative_path": "videos/quit.mp4",
+  "glosses": [
+    "throw in the towel"
+  ],
+  "metadata": {
+    "word": "throw in the towel",
+    "entry_word": "quit",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/quit.mp4",
+    "word_page_link": "https://www.signasl.org/sign/throw-in-the-towel"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.550356+00:00Z"
+  }
+}

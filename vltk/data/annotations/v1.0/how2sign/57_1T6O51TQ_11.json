@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "57_1T6O51TQ_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/57_1T6O51TQ-8-rgb_front.mp4",
+  "duration_sec": 61.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.64,
+      "end": 61.94,
+      "label": "Because, we have an epidemic of diabetes in this country and it's very much related to the epidemic of obesity.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Because, we have an epidemic of diabetes in this country and it's very much related to the epidemic of obesity.",
+  "metadata": {
+    "video_id": "57_1T6O51TQ",
+    "sentence_id": "57_1T6O51TQ_11",
+    "video_name": "57_1T6O51TQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.027205+00:00Z"
+  }
+}

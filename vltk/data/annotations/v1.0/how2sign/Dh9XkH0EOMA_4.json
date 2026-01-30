@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dh9XkH0EOMA_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dh9XkH0EOMA-8-rgb_front.mp4",
+  "duration_sec": 25.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.25,
+      "end": 25.7,
+      "label": "Additionally, the home owner wants a white storm door with the nickel colored hardware.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Additionally, the home owner wants a white storm door with the nickel colored hardware.",
+  "metadata": {
+    "video_id": "Dh9XkH0EOMA",
+    "sentence_id": "Dh9XkH0EOMA_4",
+    "video_name": "Dh9XkH0EOMA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.845877+00:00Z"
+  }
+}

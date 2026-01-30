@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ktb3pOWN6FQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ktb3pOWN6FQ.mp4",
+  "glosses": [
+    "scandal"
+  ],
+  "metadata": {
+    "word": "scandal",
+    "entry_word": "scandal",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ktb3pOWN6FQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/scandal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.326772+00:00Z"
+  }
+}

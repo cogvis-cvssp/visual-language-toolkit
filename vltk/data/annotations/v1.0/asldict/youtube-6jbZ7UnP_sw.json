@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6jbZ7UnP_sw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6jbZ7UnP_sw.mp4",
+  "glosses": [
+    "denier"
+  ],
+  "metadata": {
+    "word": "denier",
+    "entry_word": "denier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6jbZ7UnP_sw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/denier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.181366+00:00Z"
+  }
+}

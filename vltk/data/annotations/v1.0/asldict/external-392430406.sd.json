@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392430406.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392430406.sd.mp4?s=827ab6aeda6dca17df32cd4cb8c2da4ae18a5c06&profile_id=164",
+  "glosses": [
+    "retell"
+  ],
+  "metadata": {
+    "word": "retell",
+    "entry_word": "Reiterate",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392430406.sd.mp4?s=827ab6aeda6dca17df32cd4cb8c2da4ae18a5c06&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/retell"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.919229+00:00Z"
+  }
+}

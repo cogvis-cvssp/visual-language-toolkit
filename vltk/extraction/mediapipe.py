@@ -5,6 +5,11 @@ MediaPipe provides 33 body keypoints, 21 hand keypoints per hand,
 and 468 face landmarks. This wrapper provides a unified interface
 for extracting these poses from videos.
 
+Performance optimizations:
+- Uses VIDEO running mode for temporal tracking (more efficient)
+- Enables tracking by default for better consistency across frames
+- Processes frames with timestamps for optimal VIDEO mode performance
+
 Usage:
     from vltk.extraction.mediapipe import MediaPipeExtractor
 
@@ -18,7 +23,7 @@ Usage:
 
 import hashlib
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -135,6 +140,7 @@ def download_with_verification(
             temp_path.unlink()
         raise
 
+
 from vltk.data.core import PoseSequence
 from vltk.extraction.base import (
     ExtractionConfig,
@@ -161,8 +167,11 @@ class MediaPipeConfig(ExtractionConfig):
     min_detection_confidence: float = 0.5
     min_tracking_confidence: float = 0.5
 
-    # Static image mode (disable tracking)
+    # Static image mode (disable tracking) - False enables temporal tracking
     static_image_mode: bool = False
+
+    # Use VIDEO running mode for new API (better performance with tracking)
+    use_video_mode: bool = True
 
 
 class MediaPipeExtractor(PoseExtractor):
@@ -171,6 +180,11 @@ class MediaPipeExtractor(PoseExtractor):
 
     Extracts body pose (33 keypoints), hand landmarks (21 per hand),
     and optionally face landmarks (468 points).
+
+    Performance improvements:
+    - Uses VIDEO running mode for the new task-based API
+    - Enables temporal tracking for consistent detections across frames
+    - Processes frames with timestamps for optimal tracking
     """
 
     def __init__(self, config: MediaPipeConfig | None = None):
@@ -180,6 +194,8 @@ class MediaPipeExtractor(PoseExtractor):
         self._hands = None
         self._pose = None
         self._use_legacy_api = True  # Will be set in load_model
+        self._mp = None
+        self._vision = None  # Store vision module reference
 
     @property
     def name(self) -> str:
@@ -201,6 +217,7 @@ class MediaPipeExtractor(PoseExtractor):
 
         if self._use_legacy_api:
             # Legacy API (MediaPipe < 0.10)
+            # Use static_image_mode=False for tracking (better performance)
             if self.config.enable_body and self.config.enable_hands:
                 self._holistic = mp.solutions.holistic.Holistic(
                     static_image_mode=self.config.static_image_mode,
@@ -225,17 +242,25 @@ class MediaPipeExtractor(PoseExtractor):
                 )
         else:
             # New task-based API (MediaPipe >= 0.10)
-
             from mediapipe.tasks import python
             from mediapipe.tasks.python import vision
+
+            self._vision = vision
 
             model_dir = Path.home() / ".cache" / "mediapipe"
             model_dir.mkdir(parents=True, exist_ok=True)
 
+            # Determine running mode - VIDEO for sequential processing with tracking
+            running_mode = (
+                vision.RunningMode.VIDEO
+                if self.config.use_video_mode
+                else vision.RunningMode.IMAGE
+            )
+
             if self.config.enable_body:
                 pose_model_path = model_dir / "pose_landmarker_heavy.task"
                 if not pose_model_path.exists():
-                    print("Downloading pose landmarker model...")
+                    logger.info("Downloading pose landmarker model...")
                     download_with_verification(
                         "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/latest/pose_landmarker_heavy.task",
                         pose_model_path,
@@ -245,7 +270,7 @@ class MediaPipeExtractor(PoseExtractor):
                 base_options = python.BaseOptions(model_asset_path=str(pose_model_path))
                 options = vision.PoseLandmarkerOptions(
                     base_options=base_options,
-                    running_mode=vision.RunningMode.IMAGE,
+                    running_mode=running_mode,
                     min_pose_detection_confidence=self.config.min_detection_confidence,
                     min_tracking_confidence=self.config.min_tracking_confidence,
                 )
@@ -254,7 +279,7 @@ class MediaPipeExtractor(PoseExtractor):
             if self.config.enable_hands:
                 hand_model_path = model_dir / "hand_landmarker.task"
                 if not hand_model_path.exists():
-                    print("Downloading hand landmarker model...")
+                    logger.info("Downloading hand landmarker model...")
                     download_with_verification(
                         "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task",
                         hand_model_path,
@@ -264,7 +289,7 @@ class MediaPipeExtractor(PoseExtractor):
                 base_options = python.BaseOptions(model_asset_path=str(hand_model_path))
                 options = vision.HandLandmarkerOptions(
                     base_options=base_options,
-                    running_mode=vision.RunningMode.IMAGE,
+                    running_mode=running_mode,
                     num_hands=2,
                     min_hand_detection_confidence=self.config.min_detection_confidence,
                     min_tracking_confidence=self.config.min_tracking_confidence,
@@ -273,8 +298,8 @@ class MediaPipeExtractor(PoseExtractor):
 
         self._initialized = True
 
-    def _process_frame(self, frame: np.ndarray) -> dict[str, Any]:
-        """Process a single frame."""
+    def _process_frame_legacy(self, frame: np.ndarray) -> dict[str, Any]:
+        """Process a single frame using legacy API."""
         result = {
             "body": None,
             "left_hand": None,
@@ -282,70 +307,120 @@ class MediaPipeExtractor(PoseExtractor):
             "face": None,
         }
 
-        if self._use_legacy_api:
-            # Legacy API processing
-            if self._holistic is not None:
-                detection = self._holistic.process(frame)
+        if self._holistic is not None:
+            detection = self._holistic.process(frame)
 
-                if detection.pose_landmarks:
-                    result["body"] = self._landmarks_to_array(detection.pose_landmarks.landmark, 33)
+            if detection.pose_landmarks:
+                result["body"] = self._landmarks_to_array(detection.pose_landmarks.landmark, 33)
 
-                if detection.left_hand_landmarks:
-                    result["left_hand"] = self._landmarks_to_array(
-                        detection.left_hand_landmarks.landmark, 21
-                    )
+            if detection.left_hand_landmarks:
+                result["left_hand"] = self._landmarks_to_array(
+                    detection.left_hand_landmarks.landmark, 21
+                )
 
-                if detection.right_hand_landmarks:
-                    result["right_hand"] = self._landmarks_to_array(
-                        detection.right_hand_landmarks.landmark, 21
-                    )
+            if detection.right_hand_landmarks:
+                result["right_hand"] = self._landmarks_to_array(
+                    detection.right_hand_landmarks.landmark, 21
+                )
 
-                if self.config.enable_face and detection.face_landmarks:
-                    result["face"] = self._landmarks_to_array(
-                        detection.face_landmarks.landmark, 468
-                    )
+            if self.config.enable_face and detection.face_landmarks:
+                result["face"] = self._landmarks_to_array(
+                    detection.face_landmarks.landmark, 468
+                )
 
-            elif self._pose is not None:
-                detection = self._pose.process(frame)
-                if detection.pose_landmarks:
-                    result["body"] = self._landmarks_to_array(detection.pose_landmarks.landmark, 33)
+        elif self._pose is not None:
+            detection = self._pose.process(frame)
+            if detection.pose_landmarks:
+                result["body"] = self._landmarks_to_array(detection.pose_landmarks.landmark, 33)
 
-            elif self._hands is not None:
-                detection = self._hands.process(frame)
-                if detection.multi_hand_landmarks:
-                    for hand_landmarks, handedness in zip(
-                        detection.multi_hand_landmarks, detection.multi_handedness
-                    ):
-                        hand_type = handedness.classification[0].label.lower()
-                        key = f"{hand_type}_hand"
-                        result[key] = self._landmarks_to_array(hand_landmarks.landmark, 21)
-        else:
-            # New task-based API processing (MediaPipe >= 0.10)
-            import mediapipe as mp
-
-            # Convert frame to MediaPipe Image
-            mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame)
-
-            if self._pose is not None:
-                detection = self._pose.detect(mp_image)
-                if detection.pose_landmarks and len(detection.pose_landmarks) > 0:
-                    result["body"] = self._landmarks_to_array_new_api(
-                        detection.pose_landmarks[0], 33
-                    )
-
-            if self._hands is not None:
-                detection = self._hands.detect(mp_image)
-                if detection.hand_landmarks:
-                    for i, hand_landmarks in enumerate(detection.hand_landmarks):
-                        # Determine handedness
-                        if detection.handedness and i < len(detection.handedness):
-                            hand_type = detection.handedness[i][0].category_name.lower()
-                        else:
-                            hand_type = "right" if i == 0 else "left"
-                        key = f"{hand_type}_hand"
-                        result[key] = self._landmarks_to_array_new_api(hand_landmarks, 21)
+        elif self._hands is not None:
+            detection = self._hands.process(frame)
+            if detection.multi_hand_landmarks:
+                for hand_landmarks, handedness in zip(
+                    detection.multi_hand_landmarks, detection.multi_handedness
+                ):
+                    hand_type = handedness.classification[0].label.lower()
+                    key = f"{hand_type}_hand"
+                    result[key] = self._landmarks_to_array(hand_landmarks.landmark, 21)
 
         return result
+
+    def _process_frame_video_mode(
+        self, frame: np.ndarray, timestamp_ms: int
+    ) -> dict[str, Any]:
+        """Process a single frame using new task API with VIDEO mode."""
+        result = {
+            "body": None,
+            "left_hand": None,
+            "right_hand": None,
+            "face": None,
+        }
+
+        # Convert frame to MediaPipe Image
+        mp_image = self._mp.Image(image_format=self._mp.ImageFormat.SRGB, data=frame)
+
+        if self._pose is not None:
+            detection = self._pose.detect_for_video(mp_image, timestamp_ms)
+            if detection.pose_landmarks and len(detection.pose_landmarks) > 0:
+                result["body"] = self._landmarks_to_array_new_api(
+                    detection.pose_landmarks[0], 33
+                )
+
+        if self._hands is not None:
+            detection = self._hands.detect_for_video(mp_image, timestamp_ms)
+            if detection.hand_landmarks:
+                for i, hand_landmarks in enumerate(detection.hand_landmarks):
+                    # Determine handedness
+                    if detection.handedness and i < len(detection.handedness):
+                        hand_type = detection.handedness[i][0].category_name.lower()
+                    else:
+                        hand_type = "right" if i == 0 else "left"
+                    key = f"{hand_type}_hand"
+                    result[key] = self._landmarks_to_array_new_api(hand_landmarks, 21)
+
+        return result
+
+    def _process_frame_image_mode(self, frame: np.ndarray) -> dict[str, Any]:
+        """Process a single frame using new task API with IMAGE mode."""
+        result = {
+            "body": None,
+            "left_hand": None,
+            "right_hand": None,
+            "face": None,
+        }
+
+        # Convert frame to MediaPipe Image
+        mp_image = self._mp.Image(image_format=self._mp.ImageFormat.SRGB, data=frame)
+
+        if self._pose is not None:
+            detection = self._pose.detect(mp_image)
+            if detection.pose_landmarks and len(detection.pose_landmarks) > 0:
+                result["body"] = self._landmarks_to_array_new_api(
+                    detection.pose_landmarks[0], 33
+                )
+
+        if self._hands is not None:
+            detection = self._hands.detect(mp_image)
+            if detection.hand_landmarks:
+                for i, hand_landmarks in enumerate(detection.hand_landmarks):
+                    # Determine handedness
+                    if detection.handedness and i < len(detection.handedness):
+                        hand_type = detection.handedness[i][0].category_name.lower()
+                    else:
+                        hand_type = "right" if i == 0 else "left"
+                    key = f"{hand_type}_hand"
+                    result[key] = self._landmarks_to_array_new_api(hand_landmarks, 21)
+
+        return result
+
+    def _process_frame(self, frame: np.ndarray, timestamp_ms: int = 0) -> dict[str, Any]:
+        """Process a single frame."""
+        if self._use_legacy_api:
+            return self._process_frame_legacy(frame)
+        elif self.config.use_video_mode:
+            return self._process_frame_video_mode(frame, timestamp_ms)
+        else:
+            return self._process_frame_image_mode(frame)
 
     def _landmarks_to_array(self, landmarks, num_landmarks: int) -> np.ndarray:
         """Convert MediaPipe landmarks to numpy array (legacy API)."""
@@ -385,7 +460,6 @@ class MediaPipeExtractor(PoseExtractor):
         video_path = Path(video_path)
         info = get_video_info(video_path)
         fps = info["fps"]
-        info["num_frames"]
 
         # Read and process frames
         frames = read_video_frames(video_path)
@@ -404,7 +478,12 @@ class MediaPipeExtractor(PoseExtractor):
         frames: np.ndarray,
         fps: float = 25.0,
     ) -> ExtractionResult:
-        """Extract poses from numpy frames."""
+        """
+        Extract poses from numpy frames.
+
+        Uses VIDEO mode with timestamps for optimal performance when tracking
+        is enabled (default).
+        """
         if not self._initialized:
             self.load_model()
 
@@ -418,11 +497,16 @@ class MediaPipeExtractor(PoseExtractor):
         left_hand_conf = []
         right_hand_conf = []
 
+        # Calculate frame duration in milliseconds for timestamp computation
+        frame_duration_ms = 1000.0 / fps
+
         for i, frame in enumerate(frames):
             if self.config.verbose and i % 100 == 0:
-                print(f"  Frame {i}/{num_frames}")
+                logger.info(f"  Frame {i}/{num_frames}")
 
-            detection = self._process_frame(frame)
+            # Compute timestamp for VIDEO mode
+            timestamp_ms = int(i * frame_duration_ms)
+            detection = self._process_frame(frame, timestamp_ms)
 
             # Body
             if detection["body"] is not None:
@@ -470,6 +554,7 @@ class MediaPipeExtractor(PoseExtractor):
                 "num_hand_keypoints": 21,
                 "keypoint_order": ["body", "left_hand", "right_hand"],
                 "extractor": self.name,
+                "video_mode": self.config.use_video_mode and not self._use_legacy_api,
             },
         )
 

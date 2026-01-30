@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-0RsgHoDzglc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/0RsgHoDzglc.mp4",
+  "glosses": [
+    "vomit up"
+  ],
+  "metadata": {
+    "word": "vomit up",
+    "entry_word": "chuck",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/0RsgHoDzglc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vomit-up"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.842677+00:00Z"
+  }
+}

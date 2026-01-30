@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bo3G_k9XSPY_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bo3G_k9XSPY-8-rgb_front.mp4",
+  "duration_sec": 7.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.37,
+      "end": 7.25,
+      "label": "Not too big.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Not too big.",
+  "metadata": {
+    "video_id": "bo3G_k9XSPY",
+    "sentence_id": "bo3G_k9XSPY_2",
+    "video_name": "bo3G_k9XSPY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.844349+00:00Z"
+  }
+}

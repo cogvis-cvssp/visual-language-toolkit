@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-cost%20(fee)",
+  "dataset": "asldict",
+  "video_relative_path": "videos/cost%20(fee).mp4",
+  "glosses": [
+    "cost fee"
+  ],
+  "metadata": {
+    "word": "cost fee",
+    "entry_word": "cost (fee)",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/cost%20(fee).mp4",
+    "word_page_link": "https://www.signasl.org/sign/cost-fee"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.352396+00:00Z"
+  }
+}

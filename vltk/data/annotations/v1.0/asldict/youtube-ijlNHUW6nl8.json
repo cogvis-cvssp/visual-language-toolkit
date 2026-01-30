@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ijlNHUW6nl8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ijlNHUW6nl8.mp4",
+  "glosses": [
+    "carried"
+  ],
+  "metadata": {
+    "word": "carried",
+    "entry_word": "carried",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ijlNHUW6nl8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/carried"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.109871+00:00Z"
+  }
+}

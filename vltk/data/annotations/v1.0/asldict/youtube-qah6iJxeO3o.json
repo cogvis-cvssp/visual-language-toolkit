@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-qah6iJxeO3o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/qah6iJxeO3o.mp4",
+  "glosses": [
+    "center football"
+  ],
+  "metadata": {
+    "word": "center football",
+    "entry_word": "center-football",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/qah6iJxeO3o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/center-football"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.258151+00:00Z"
+  }
+}

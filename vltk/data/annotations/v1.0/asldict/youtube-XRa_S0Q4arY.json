@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-XRa_S0Q4arY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/XRa_S0Q4arY.mp4",
+  "glosses": [
+    "Promptings"
+  ],
+  "metadata": {
+    "word": "Promptings",
+    "entry_word": "prompt",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/XRa_S0Q4arY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/promptings"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.044919+00:00Z"
+  }
+}

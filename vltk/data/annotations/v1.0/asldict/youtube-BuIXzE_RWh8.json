@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BuIXzE_RWh8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BuIXzE_RWh8.mp4",
+  "glosses": [
+    "shutdown"
+  ],
+  "metadata": {
+    "word": "shutdown",
+    "entry_word": "closure",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BuIXzE_RWh8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shutdown"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.808197+00:00Z"
+  }
+}

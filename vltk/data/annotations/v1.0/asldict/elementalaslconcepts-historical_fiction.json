@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-historical_fiction",
+  "dataset": "asldict",
+  "video_relative_path": "videos/historical_fiction.mp4",
+  "glosses": [
+    "historical fiction"
+  ],
+  "metadata": {
+    "word": "historical fiction",
+    "entry_word": "historical fiction",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/historical_fiction.mp4",
+    "word_page_link": "https://www.signasl.org/sign/historical-fiction"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.057891+00:00Z"
+  }
+}

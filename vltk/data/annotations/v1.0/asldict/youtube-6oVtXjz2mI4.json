@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6oVtXjz2mI4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6oVtXjz2mI4.mp4",
+  "glosses": [
+    "blow your nose"
+  ],
+  "metadata": {
+    "word": "blow your nose",
+    "entry_word": "blow your nose",
+    "entry_source": "VL2 Parent Toolkit",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6oVtXjz2mI4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/blow-your-nose"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.167831+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-74iG28z157o",
+  "dataset": "asldict",
+  "video_relative_path": "videos/74iG28z157o.mp4",
+  "glosses": [
+    "adjourn"
+  ],
+  "metadata": {
+    "word": "adjourn",
+    "entry_word": "adjourn",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/74iG28z157o.mp4",
+    "word_page_link": "https://www.signasl.org/sign/adjourn"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.321658+00:00Z"
+  }
+}

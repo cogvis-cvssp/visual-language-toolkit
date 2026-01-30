@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3IN4lL2Emjg_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3IN4lL2Emjg-5-rgb_front.mp4",
+  "duration_sec": 126.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 118.77,
+      "end": 126.45,
+      "label": "The more successive prints that you make, the less amount of ink that you will need to use.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The more successive prints that you make, the less amount of ink that you will need to use.",
+  "metadata": {
+    "video_id": "3IN4lL2Emjg",
+    "sentence_id": "3IN4lL2Emjg_12",
+    "video_name": "3IN4lL2Emjg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.617139+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0v9VjQEbbl8_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0v9VjQEbbl8-8-rgb_front.mp4",
+  "duration_sec": 46.5,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.7,
+      "end": 46.5,
+      "label": "Or belly dancing can be done just for yourself personally; in your own home, in your living room, at the dance studio.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Or belly dancing can be done just for yourself personally; in your own home, in your living room, at the dance studio.",
+  "metadata": {
+    "video_id": "0v9VjQEbbl8",
+    "sentence_id": "0v9VjQEbbl8_12",
+    "video_name": "0v9VjQEbbl8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.147949+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2-zlrJXlOGA_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2-zlrJXlOGA-8-rgb_front.mp4",
+  "duration_sec": 79.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 66.35,
+      "end": 79.1,
+      "label": "I do not want anyone to be aware of this at work, it's nobody's business but yours and mine, and so if you feel the same way and you'd like to see me, then I would like to see you but I do not want anyone at the office to be aware of this.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I do not want anyone to be aware of this at work, it's nobody's business but yours and mine, and so if you feel the same way and you'd like to see me, then I would like to see you but I do not want anyone at the office to be aware of this.",
+  "metadata": {
+    "video_id": "2-zlrJXlOGA",
+    "sentence_id": "2-zlrJXlOGA_10",
+    "video_name": "2-zlrJXlOGA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.140181+00:00Z"
+  }
+}

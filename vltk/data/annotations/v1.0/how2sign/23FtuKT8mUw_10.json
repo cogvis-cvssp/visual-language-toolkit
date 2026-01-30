@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "23FtuKT8mUw_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/23FtuKT8mUw-5-rgb_front.mp4",
+  "duration_sec": 131.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 103.52,
+      "end": 131.26,
+      "label": "If you want to, you can get a heat resistant work surface at like--I guess you can go to a hardware store or lumberyard and get like a concrete fiber board, something like that, or you could go to a--lot of craft stores will sell like a metal heat-resistant work surface that's used for like working with lamp work, with glass and that kind of thing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you want to, you can get a heat resistant work surface at like--I guess you can go to a hardware store or lumberyard and get like a concrete fiber board, something like that, or you could go to a--lot of craft stores will sell like a metal heat-resistant work surface that's used for like working with lamp work, with glass and that kind of thing.",
+  "metadata": {
+    "video_id": "23FtuKT8mUw",
+    "sentence_id": "23FtuKT8mUw_10",
+    "video_name": "23FtuKT8mUw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.212830+00:00Z"
+  }
+}

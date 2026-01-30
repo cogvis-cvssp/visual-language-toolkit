@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tpiaH5VcTnk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tpiaH5VcTnk.mp4",
+  "glosses": [
+    "son in law"
+  ],
+  "metadata": {
+    "word": "son in law",
+    "entry_word": "son-in-law",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tpiaH5VcTnk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/son-in-law"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.218022+00:00Z"
+  }
+}

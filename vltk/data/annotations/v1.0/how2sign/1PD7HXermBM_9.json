@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1PD7HXermBM_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1PD7HXermBM-8-rgb_front.mp4",
+  "duration_sec": 73.61,
+  "split": "train",
+  "segments": [
+    {
+      "start": 63.44,
+      "end": 73.61,
+      "label": "All the while try to remain nice and tall through your spine as you work and keep refirming contractions through your abdominals as you close your legs.",
+      "tier": "translation"
+    }
+  ],
+  "text": "All the while try to remain nice and tall through your spine as you work and keep refirming contractions through your abdominals as you close your legs.",
+  "metadata": {
+    "video_id": "1PD7HXermBM",
+    "sentence_id": "1PD7HXermBM_9",
+    "video_name": "1PD7HXermBM-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.001809+00:00Z"
+  }
+}

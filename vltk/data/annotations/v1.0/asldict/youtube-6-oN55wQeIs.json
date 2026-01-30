@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-6-oN55wQeIs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/6-oN55wQeIs.mp4",
+  "glosses": [
+    "dress up nice"
+  ],
+  "metadata": {
+    "word": "dress up nice",
+    "entry_word": "dress up nice",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/6-oN55wQeIs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/dress-up-nice"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.880943+00:00Z"
+  }
+}

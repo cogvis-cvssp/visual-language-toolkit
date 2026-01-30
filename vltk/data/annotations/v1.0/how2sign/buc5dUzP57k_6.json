@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "buc5dUzP57k_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/buc5dUzP57k-3-rgb_front.mp4",
+  "duration_sec": 28.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 22.91,
+      "end": 28.99,
+      "label": "It can mean, when you get off work at 5 you go to the classroom and you might be sitting there from 6 - 9 or 10.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It can mean, when you get off work at 5 you go to the classroom and you might be sitting there from 6 - 9 or 10.",
+  "metadata": {
+    "video_id": "buc5dUzP57k",
+    "sentence_id": "buc5dUzP57k_6",
+    "video_name": "buc5dUzP57k-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.878261+00:00Z"
+  }
+}

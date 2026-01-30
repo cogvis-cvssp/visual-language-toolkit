@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dg2DjTVCGww_19",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dg2DjTVCGww-4-rgb_front.mp4",
+  "duration_sec": 98.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 92.7,
+      "end": 98.92,
+      "label": "So this is three, now again this is an inside turn so it follows the same patterns as the other inside turns.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So this is three, now again this is an inside turn so it follows the same patterns as the other inside turns.",
+  "metadata": {
+    "video_id": "Dg2DjTVCGww",
+    "sentence_id": "Dg2DjTVCGww_19",
+    "video_name": "Dg2DjTVCGww-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.841048+00:00Z"
+  }
+}

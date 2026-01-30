@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sat-Ibig34_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sat-Ibig34-11-rgb_front.mp4",
+  "duration_sec": 68.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.35,
+      "end": 68.85,
+      "label": "You will also see these boxes in between these clips that represent a cut in each of these boxes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You will also see these boxes in between these clips that represent a cut in each of these boxes.",
+  "metadata": {
+    "video_id": "0sat-Ibig34",
+    "sentence_id": "0sat-Ibig34_5",
+    "video_name": "0sat-Ibig34-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.082735+00:00Z"
+  }
+}

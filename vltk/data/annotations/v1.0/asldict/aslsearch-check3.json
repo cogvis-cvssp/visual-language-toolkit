@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-check3",
+  "dataset": "asldict",
+  "video_relative_path": "videos/check3.mp4",
+  "glosses": [
+    "payroll check"
+  ],
+  "metadata": {
+    "word": "payroll check",
+    "entry_word": "paycheck",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/check3.mp4",
+    "word_page_link": "https://www.signasl.org/sign/payroll-check"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.121500+00:00Z"
+  }
+}

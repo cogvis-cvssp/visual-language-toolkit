@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-PYhj25B1TO4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/PYhj25B1TO4.mp4",
+  "glosses": [
+    "concert dance"
+  ],
+  "metadata": {
+    "word": "concert dance",
+    "entry_word": "ballet",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/PYhj25B1TO4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/concert-dance"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.055283+00:00Z"
+  }
+}

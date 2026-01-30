@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5T4P9SM0_ck_7_8_9_10_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5T4P9SM0_ck-5-rgb_front.mp4",
+  "duration_sec": 40.35,
+  "split": "train",
+  "segments": [
+    {
+      "start": 27.0,
+      "end": 40.35,
+      "label": "So it's step together, lift drop. Step together, lift drop. Step together, lift drop. Step together, lift drop. Backwards, same thing.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So it's step together, lift drop. Step together, lift drop. Step together, lift drop. Step together, lift drop. Backwards, same thing.",
+  "metadata": {
+    "video_id": "5T4P9SM0_ck",
+    "sentence_id": "5T4P9SM0_ck_7_8_9_10_11",
+    "video_name": "5T4P9SM0_ck-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.087308+00:00Z"
+  }
+}

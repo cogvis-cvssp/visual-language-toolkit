@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BpYDl3AO4B8_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BpYDl3AO4B8-1-rgb_front.mp4",
+  "duration_sec": 8.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.36,
+      "end": 8.93,
+      "label": "so we're throwing a corked bottle today and the first step of throwing a corked bottle, here's our cork here.",
+      "tier": "translation"
+    }
+  ],
+  "text": "so we're throwing a corked bottle today and the first step of throwing a corked bottle, here's our cork here.",
+  "metadata": {
+    "video_id": "BpYDl3AO4B8",
+    "sentence_id": "BpYDl3AO4B8_1",
+    "video_name": "BpYDl3AO4B8-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.370861+00:00Z"
+  }
+}

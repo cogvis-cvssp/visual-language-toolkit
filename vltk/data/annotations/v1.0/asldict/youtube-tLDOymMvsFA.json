@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tLDOymMvsFA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tLDOymMvsFA.mp4",
+  "glosses": [
+    "spay"
+  ],
+  "metadata": {
+    "word": "spay",
+    "entry_word": "spay",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tLDOymMvsFA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/spay"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.295926+00:00Z"
+  }
+}

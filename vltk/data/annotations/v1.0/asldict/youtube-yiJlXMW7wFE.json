@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yiJlXMW7wFE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yiJlXMW7wFE.mp4",
+  "glosses": [
+    "refreshment"
+  ],
+  "metadata": {
+    "word": "refreshment",
+    "entry_word": "refreshment",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yiJlXMW7wFE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/refreshment"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.624348+00:00Z"
+  }
+}

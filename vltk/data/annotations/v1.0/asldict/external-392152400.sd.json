@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392152400.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392152400.sd.mp4?s=4cb6f1351fb65c30a93c7f1b0ad3ed45c61ba8c4&profile_id=164",
+  "glosses": [
+    "grandpa"
+  ],
+  "metadata": {
+    "word": "grandpa",
+    "entry_word": "Grandfather",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392152400.sd.mp4?s=4cb6f1351fb65c30a93c7f1b0ad3ed45c61ba8c4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/grandpa"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.361299+00:00Z"
+  }
+}

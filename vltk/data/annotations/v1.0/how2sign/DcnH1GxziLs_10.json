@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DcnH1GxziLs_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DcnH1GxziLs-8-rgb_front.mp4",
+  "duration_sec": 90.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 76.72,
+      "end": 90.47,
+      "label": "In this case you probably would not want to use a dark spot color like a blue or brown for instance since much of the logo's detail will blend into the background rendering the design ineffective.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In this case you probably would not want to use a dark spot color like a blue or brown for instance since much of the logo's detail will blend into the background rendering the design ineffective.",
+  "metadata": {
+    "video_id": "DcnH1GxziLs",
+    "sentence_id": "DcnH1GxziLs_10",
+    "video_name": "DcnH1GxziLs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.823844+00:00Z"
+  }
+}

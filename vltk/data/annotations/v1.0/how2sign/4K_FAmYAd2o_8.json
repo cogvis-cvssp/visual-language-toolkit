@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4K_FAmYAd2o_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4K_FAmYAd2o-8-rgb_front.mp4",
+  "duration_sec": 65.95,
+  "split": "train",
+  "segments": [
+    {
+      "start": 62.01,
+      "end": 65.95,
+      "label": "You're going to want to go with ceramic.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You're going to want to go with ceramic.",
+  "metadata": {
+    "video_id": "4K_FAmYAd2o",
+    "sentence_id": "4K_FAmYAd2o_8",
+    "video_name": "4K_FAmYAd2o-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.959527+00:00Z"
+  }
+}

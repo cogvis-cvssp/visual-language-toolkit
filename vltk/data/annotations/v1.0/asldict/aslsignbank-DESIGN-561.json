@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-DESIGN-561",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DESIGN-561.mp4",
+  "glosses": [
+    "designing"
+  ],
+  "metadata": {
+    "word": "designing",
+    "entry_word": "design",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/DESIGN-561.mp4",
+    "word_page_link": "https://www.signasl.org/sign/designing"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.268387+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4C6UadTF65I_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4C6UadTF65I-8-rgb_front.mp4",
+  "duration_sec": 80.76,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.85,
+      "end": 80.76,
+      "label": "But what's kind of cool about it is usually, your glaze is going to have kind of a halo edge around every place where it stops.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But what's kind of cool about it is usually, your glaze is going to have kind of a halo edge around every place where it stops.",
+  "metadata": {
+    "video_id": "4C6UadTF65I",
+    "sentence_id": "4C6UadTF65I_8",
+    "video_name": "4C6UadTF65I-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.928976+00:00Z"
+  }
+}

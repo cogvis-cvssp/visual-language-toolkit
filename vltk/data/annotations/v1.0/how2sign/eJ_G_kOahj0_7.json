@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eJ_G_kOahj0_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eJ_G_kOahj0-3-rgb_front.mp4",
+  "duration_sec": 117.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 111.16,
+      "end": 117.36,
+      "label": "It also can be used just as a rescue bag when it's not clipped to you you can throw it to the person in the water.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It also can be used just as a rescue bag when it's not clipped to you you can throw it to the person in the water.",
+  "metadata": {
+    "video_id": "eJ_G_kOahj0",
+    "sentence_id": "eJ_G_kOahj0_7",
+    "video_name": "eJ_G_kOahj0-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.411513+00:00Z"
+  }
+}

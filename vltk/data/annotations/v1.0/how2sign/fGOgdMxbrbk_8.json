@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fGOgdMxbrbk_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fGOgdMxbrbk-3-rgb_front.mp4",
+  "duration_sec": 77.9,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.64,
+      "end": 77.9,
+      "label": "Now, I show you just to give you a brief example, I show you the two diamonds just to know the difference between the colors.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, I show you just to give you a brief example, I show you the two diamonds just to know the difference between the colors.",
+  "metadata": {
+    "video_id": "fGOgdMxbrbk",
+    "sentence_id": "fGOgdMxbrbk_8",
+    "video_name": "fGOgdMxbrbk-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.601792+00:00Z"
+  }
+}

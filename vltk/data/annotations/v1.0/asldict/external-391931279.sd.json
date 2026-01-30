@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391931279.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391931279.sd.mp4?s=994a67a9329339c4d5229e01863048393b673123&profile_id=164",
+  "glosses": [
+    "pleased"
+  ],
+  "metadata": {
+    "word": "pleased",
+    "entry_word": "happy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391931279.sd.mp4?s=994a67a9329339c4d5229e01863048393b673123&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/pleased"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.545789+00:00Z"
+  }
+}

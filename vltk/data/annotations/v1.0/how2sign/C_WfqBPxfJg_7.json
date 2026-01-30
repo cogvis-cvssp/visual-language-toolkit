@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "C_WfqBPxfJg_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/C_WfqBPxfJg-5-rgb_front.mp4",
+  "duration_sec": 96.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 88.06,
+      "end": 96.68,
+      "label": "And with your inhalation you can lift back up and release your arms by your sides.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And with your inhalation you can lift back up and release your arms by your sides.",
+  "metadata": {
+    "video_id": "C_WfqBPxfJg",
+    "sentence_id": "C_WfqBPxfJg_7",
+    "video_name": "C_WfqBPxfJg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.530854+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ugDFQphXJ6A",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ugDFQphXJ6A.mp4",
+  "glosses": [
+    "know it like the back of your hand"
+  ],
+  "metadata": {
+    "word": "know it like the back of your hand",
+    "entry_word": "know it like the back of your hand",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ugDFQphXJ6A.mp4",
+    "word_page_link": "https://www.signasl.org/sign/know-it-like-the-back-of-your-hand"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.389857+00:00Z"
+  }
+}

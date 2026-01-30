@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0IEzAXxCjO4_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0IEzAXxCjO4-5-rgb_front.mp4",
+  "duration_sec": 75.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 71.35,
+      "end": 75.08,
+      "label": "A lot of people use them as sleep aides, but they work very well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A lot of people use them as sleep aides, but they work very well.",
+  "metadata": {
+    "video_id": "0IEzAXxCjO4",
+    "sentence_id": "0IEzAXxCjO4_17",
+    "video_name": "0IEzAXxCjO4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.963526+00:00Z"
+  }
+}

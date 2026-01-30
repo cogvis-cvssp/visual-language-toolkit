@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TL1Kssr05Vg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TL1Kssr05Vg.mp4",
+  "glosses": [
+    "briny"
+  ],
+  "metadata": {
+    "word": "briny",
+    "entry_word": "brackish",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TL1Kssr05Vg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/briny"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.594760+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "D_w6T4nO-KA_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/D_w6T4nO-KA-8-rgb_front.mp4",
+  "duration_sec": 93.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 91.6,
+      "end": 93.31,
+      "label": "You pretty much just tilt it back.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You pretty much just tilt it back.",
+  "metadata": {
+    "video_id": "D_w6T4nO-KA",
+    "sentence_id": "D_w6T4nO-KA_13",
+    "video_name": "D_w6T4nO-KA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.810767+00:00Z"
+  }
+}

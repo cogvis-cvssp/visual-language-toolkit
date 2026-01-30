@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "02M-Xcs3X30_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/02M-Xcs3X30-3-rgb_front.mp4",
+  "duration_sec": 14.99,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.38,
+      "end": 14.99,
+      "label": "The reason I became a security officer was to use it as a stepping stone to get into law enforcement.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The reason I became a security officer was to use it as a stepping stone to get into law enforcement.",
+  "metadata": {
+    "video_id": "02M-Xcs3X30",
+    "sentence_id": "02M-Xcs3X30_1",
+    "video_name": "02M-Xcs3X30-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.566030+00:00Z"
+  }
+}

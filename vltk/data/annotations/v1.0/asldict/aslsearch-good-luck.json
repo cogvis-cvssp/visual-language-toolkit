@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-good-luck",
+  "dataset": "asldict",
+  "video_relative_path": "videos/good-luck.mp4",
+  "glosses": [
+    "good luck"
+  ],
+  "metadata": {
+    "word": "good luck",
+    "entry_word": "good luck",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/good-luck.mp4",
+    "word_page_link": "https://www.signasl.org/sign/good-luck"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.247278+00:00Z"
+  }
+}

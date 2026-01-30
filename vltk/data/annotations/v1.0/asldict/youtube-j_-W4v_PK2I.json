@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-j_-W4v_PK2I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/j_-W4v_PK2I.mp4",
+  "glosses": [
+    "stoop"
+  ],
+  "metadata": {
+    "word": "stoop",
+    "entry_word": "stoop",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/j_-W4v_PK2I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stoop"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.757232+00:00Z"
+  }
+}

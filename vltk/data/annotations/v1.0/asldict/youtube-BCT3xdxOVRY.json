@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-BCT3xdxOVRY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/BCT3xdxOVRY.mp4",
+  "glosses": [
+    "knit"
+  ],
+  "metadata": {
+    "word": "knit",
+    "entry_word": "knit",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/BCT3xdxOVRY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/knit"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.377751+00:00Z"
+  }
+}

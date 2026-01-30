@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392167533.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392167533.sd.mp4?s=05e5f460be3ae8da0d85807ab5b901584ac1c4ba&profile_id=164",
+  "glosses": [
+    "he"
+  ],
+  "metadata": {
+    "word": "he",
+    "entry_word": "He",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392167533.sd.mp4?s=05e5f460be3ae8da0d85807ab5b901584ac1c4ba&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/he"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.800947+00:00Z"
+  }
+}

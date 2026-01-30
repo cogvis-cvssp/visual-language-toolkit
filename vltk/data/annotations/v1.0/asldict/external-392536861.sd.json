@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392536861.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392536861.sd.mp4?s=5f65921cd70237b12972ab1d0d9f52d0246d09dc&profile_id=164",
+  "glosses": [
+    "twelve oclock"
+  ],
+  "metadata": {
+    "word": "twelve oclock",
+    "entry_word": "Twelve Oclock",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392536861.sd.mp4?s=5f65921cd70237b12972ab1d0d9f52d0246d09dc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/twelve-oclock"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.106276+00:00Z"
+  }
+}

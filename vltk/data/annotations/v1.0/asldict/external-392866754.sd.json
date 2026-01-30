@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392866754.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392866754.sd.mp4?s=9852a83bc09b0275cc535f67751ed59342d69517&profile_id=164",
+  "glosses": [
+    "join"
+  ],
+  "metadata": {
+    "word": "join",
+    "entry_word": "Join",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392866754.sd.mp4?s=9852a83bc09b0275cc535f67751ed59342d69517&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/join"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.204840+00:00Z"
+  }
+}

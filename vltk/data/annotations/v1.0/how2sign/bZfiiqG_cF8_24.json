@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bZfiiqG_cF8_24",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bZfiiqG_cF8-5-rgb_front.mp4",
+  "duration_sec": 223.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 196.52,
+      "end": 223.85,
+      "label": "And once you get the tension on the string you can take your clipper; cut the excess off, and then just repeat that procedure all the way down the guitar till' you've done it six times, and then you've restrung your guitar.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And once you get the tension on the string you can take your clipper; cut the excess off, and then just repeat that procedure all the way down the guitar till' you've done it six times, and then you've restrung your guitar.",
+  "metadata": {
+    "video_id": "bZfiiqG_cF8",
+    "sentence_id": "bZfiiqG_cF8_24",
+    "video_name": "bZfiiqG_cF8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.765549+00:00Z"
+  }
+}

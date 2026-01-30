@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xxAuMJn6GjE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xxAuMJn6GjE.mp4",
+  "glosses": [
+    "popsicle"
+  ],
+  "metadata": {
+    "word": "popsicle",
+    "entry_word": "popsicle",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xxAuMJn6GjE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/popsicle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.680255+00:00Z"
+  }
+}

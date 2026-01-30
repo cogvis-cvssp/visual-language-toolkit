@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DwB2ujCHykM_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DwB2ujCHykM-5-rgb_front.mp4",
+  "duration_sec": 102.75,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.19,
+      "end": 102.75,
+      "label": "so, most of it is going to be from here to here, same as we measured our shoulder seam; but I'll show it to you on paper, so you can kind of tell the difference and decide what you are because maybe you might be living with a long neck and you just don't realize that you have a long neck.",
+      "tier": "translation"
+    }
+  ],
+  "text": "so, most of it is going to be from here to here, same as we measured our shoulder seam; but I'll show it to you on paper, so you can kind of tell the difference and decide what you are because maybe you might be living with a long neck and you just don't realize that you have a long neck.",
+  "metadata": {
+    "video_id": "DwB2ujCHykM",
+    "sentence_id": "DwB2ujCHykM_5",
+    "video_name": "DwB2ujCHykM-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.899904+00:00Z"
+  }
+}

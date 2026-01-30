@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xsqWCf5d1VE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xsqWCf5d1VE.mp4",
+  "glosses": [
+    "incendiary"
+  ],
+  "metadata": {
+    "word": "incendiary",
+    "entry_word": "arsonist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xsqWCf5d1VE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/incendiary"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.629275+00:00Z"
+  }
+}

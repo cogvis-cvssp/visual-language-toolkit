@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-once-a-week",
+  "dataset": "asldict",
+  "video_relative_path": "videos/once-a-week.mp4",
+  "glosses": [
+    "once a week"
+  ],
+  "metadata": {
+    "word": "once a week",
+    "entry_word": "once a week",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/once-a-week.mp4",
+    "word_page_link": "https://www.signasl.org/sign/once-a-week"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.653118+00:00Z"
+  }
+}

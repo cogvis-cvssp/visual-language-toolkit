@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "15bYoBr7BWs_32",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/15bYoBr7BWs-8-rgb_front.mp4",
+  "duration_sec": 100.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 100.31,
+      "end": 100.87,
+      "label": "Now, when we're working, we're hoping we're not going to find many rough areas.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, when we're working, we're hoping we're not going to find many rough areas.",
+  "metadata": {
+    "video_id": "15bYoBr7BWs",
+    "sentence_id": "15bYoBr7BWs_32",
+    "video_name": "15bYoBr7BWs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.512833+00:00Z"
+  }
+}

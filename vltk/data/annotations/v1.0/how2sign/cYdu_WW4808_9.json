@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cYdu_WW4808_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cYdu_WW4808-5-rgb_front.mp4",
+  "duration_sec": 97.91,
+  "split": "train",
+  "segments": [
+    {
+      "start": 72.24,
+      "end": 97.91,
+      "label": "You take a band of fabric of given measurement, typically whatever is going to fit around that person's arm, and you bring the bottom of your puff, all the fabric that creates the bottom of the puff, gathered together and sewn into the band, and then that creates the bottom of the puff.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You take a band of fabric of given measurement, typically whatever is going to fit around that person's arm, and you bring the bottom of your puff, all the fabric that creates the bottom of the puff, gathered together and sewn into the band, and then that creates the bottom of the puff.",
+  "metadata": {
+    "video_id": "cYdu_WW4808",
+    "sentence_id": "cYdu_WW4808_9",
+    "video_name": "cYdu_WW4808-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.050843+00:00Z"
+  }
+}

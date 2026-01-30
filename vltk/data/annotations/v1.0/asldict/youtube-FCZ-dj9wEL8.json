@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FCZ-dj9wEL8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FCZ-dj9wEL8.mp4",
+  "glosses": [
+    "triplicate"
+  ],
+  "metadata": {
+    "word": "triplicate",
+    "entry_word": "triplicate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FCZ-dj9wEL8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/triplicate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.974652+00:00Z"
+  }
+}

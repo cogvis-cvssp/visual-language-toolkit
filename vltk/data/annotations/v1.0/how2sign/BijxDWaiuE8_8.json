@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BijxDWaiuE8_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BijxDWaiuE8-8-rgb_front.mp4",
+  "duration_sec": 66.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.31,
+      "end": 66.18,
+      "label": "Once I have clicked on what I do want and don't want, I click show my page.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once I have clicked on what I do want and don't want, I click show my page.",
+  "metadata": {
+    "video_id": "BijxDWaiuE8",
+    "sentence_id": "BijxDWaiuE8_8",
+    "video_name": "BijxDWaiuE8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.347632+00:00Z"
+  }
+}

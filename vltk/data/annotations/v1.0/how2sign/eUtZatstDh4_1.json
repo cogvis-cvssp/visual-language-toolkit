@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eUtZatstDh4_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eUtZatstDh4-5-rgb_front.mp4",
+  "duration_sec": 30.48,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.14,
+      "end": 30.48,
+      "label": "A little bit later we'll be talking about how to appropriately treat high blood pressure with diet and exercise, but first we want to talk about why you actually want to change your blood pressure; who really cares?",
+      "tier": "translation"
+    }
+  ],
+  "text": "A little bit later we'll be talking about how to appropriately treat high blood pressure with diet and exercise, but first we want to talk about why you actually want to change your blood pressure; who really cares?",
+  "metadata": {
+    "video_id": "eUtZatstDh4",
+    "sentence_id": "eUtZatstDh4_1",
+    "video_name": "eUtZatstDh4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.462775+00:00Z"
+  }
+}

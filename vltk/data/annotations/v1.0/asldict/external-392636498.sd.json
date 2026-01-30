@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392636498.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392636498.sd.mp4?s=bac1dc6a19ac7ab572e04928197c4f94be391f57&profile_id=164",
+  "glosses": [
+    "wroclaw poland"
+  ],
+  "metadata": {
+    "word": "wroclaw poland",
+    "entry_word": "Wroclaw Poland",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392636498.sd.mp4?s=bac1dc6a19ac7ab572e04928197c4f94be391f57&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wroclaw-poland"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.336874+00:00Z"
+  }
+}

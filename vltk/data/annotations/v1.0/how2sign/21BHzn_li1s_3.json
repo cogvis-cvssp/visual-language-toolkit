@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "21BHzn_li1s_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/21BHzn_li1s-5-rgb_front.mp4",
+  "duration_sec": 17.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.71,
+      "end": 17.84,
+      "label": "A dresser is used to put your whites, your t-shirts, your pants.",
+      "tier": "translation"
+    }
+  ],
+  "text": "A dresser is used to put your whites, your t-shirts, your pants.",
+  "metadata": {
+    "video_id": "21BHzn_li1s",
+    "sentence_id": "21BHzn_li1s_3",
+    "video_name": "21BHzn_li1s-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.171576+00:00Z"
+  }
+}

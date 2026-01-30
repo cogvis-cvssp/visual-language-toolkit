@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BXa-8t_3mHs_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BXa-8t_3mHs-8-rgb_front.mp4",
+  "duration_sec": 120.92,
+  "split": "train",
+  "segments": [
+    {
+      "start": 116.59,
+      "end": 120.92,
+      "label": "And you want to make nice, long, even strokes when you do this.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you want to make nice, long, even strokes when you do this.",
+  "metadata": {
+    "video_id": "BXa-8t_3mHs",
+    "sentence_id": "BXa-8t_3mHs_17",
+    "video_name": "BXa-8t_3mHs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.300646+00:00Z"
+  }
+}

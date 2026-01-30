@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ok4T92IKeYs",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ok4T92IKeYs.mp4",
+  "glosses": [
+    "rainwater"
+  ],
+  "metadata": {
+    "word": "rainwater",
+    "entry_word": "rainwater",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ok4T92IKeYs.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rainwater"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.375972+00:00Z"
+  }
+}

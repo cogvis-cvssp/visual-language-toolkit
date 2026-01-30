@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DFS78Sd76ek_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DFS78Sd76ek-4-rgb_front.mp4",
+  "duration_sec": 49.14,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.24,
+      "end": 49.14,
+      "label": "He's not limp, he's not falling easily out of his shell, his legs don't move around easily, if I push on them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "He's not limp, he's not falling easily out of his shell, his legs don't move around easily, if I push on them.",
+  "metadata": {
+    "video_id": "DFS78Sd76ek",
+    "sentence_id": "DFS78Sd76ek_11",
+    "video_name": "DFS78Sd76ek-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.699596+00:00Z"
+  }
+}

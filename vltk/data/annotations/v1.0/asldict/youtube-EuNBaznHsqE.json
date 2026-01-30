@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EuNBaznHsqE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EuNBaznHsqE.mp4",
+  "glosses": [
+    "stat"
+  ],
+  "metadata": {
+    "word": "stat",
+    "entry_word": "stat",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EuNBaznHsqE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/stat"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.558237+00:00Z"
+  }
+}

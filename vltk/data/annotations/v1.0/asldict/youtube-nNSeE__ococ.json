@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-nNSeE__ococ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nNSeE__ococ.mp4",
+  "glosses": [
+    "straggle"
+  ],
+  "metadata": {
+    "word": "straggle",
+    "entry_word": "straggle",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/nNSeE__ococ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/straggle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.782338+00:00Z"
+  }
+}

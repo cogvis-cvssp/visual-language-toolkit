@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CanYlZX_uyE_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CanYlZX_uyE-5-rgb_front.mp4",
+  "duration_sec": 100.4,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.09,
+      "end": 100.4,
+      "label": "But today I'm going to take the powder, and I'm going to use a little bit of elbow grease and just scrub.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But today I'm going to take the powder, and I'm going to use a little bit of elbow grease and just scrub.",
+  "metadata": {
+    "video_id": "CanYlZX_uyE",
+    "sentence_id": "CanYlZX_uyE_5",
+    "video_name": "CanYlZX_uyE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.532407+00:00Z"
+  }
+}

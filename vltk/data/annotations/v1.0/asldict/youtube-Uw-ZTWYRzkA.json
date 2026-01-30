@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Uw-ZTWYRzkA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Uw-ZTWYRzkA.mp4",
+  "glosses": [
+    "deposition"
+  ],
+  "metadata": {
+    "word": "deposition",
+    "entry_word": "deposition",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Uw-ZTWYRzkA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/deposition"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.227039+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1dpRaxOTfZs_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1dpRaxOTfZs-8-rgb_front.mp4",
+  "duration_sec": 41.84,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.43,
+      "end": 41.84,
+      "label": "Another important thing to have put into your contract with your videographer is an estimated completion date of when your video is going to be finished.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Another important thing to have put into your contract with your videographer is an estimated completion date of when your video is going to be finished.",
+  "metadata": {
+    "video_id": "1dpRaxOTfZs",
+    "sentence_id": "1dpRaxOTfZs_8",
+    "video_name": "1dpRaxOTfZs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.545318+00:00Z"
+  }
+}

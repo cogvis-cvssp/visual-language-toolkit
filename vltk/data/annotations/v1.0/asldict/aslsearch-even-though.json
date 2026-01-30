@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-even-though",
+  "dataset": "asldict",
+  "video_relative_path": "videos/even-though.mp4",
+  "glosses": [
+    "though"
+  ],
+  "metadata": {
+    "word": "though",
+    "entry_word": "even though",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/even-though.mp4",
+    "word_page_link": "https://www.signasl.org/sign/though"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.501957+00:00Z"
+  }
+}

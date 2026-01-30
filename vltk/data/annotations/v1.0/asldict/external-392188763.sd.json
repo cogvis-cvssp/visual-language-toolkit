@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392188763.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392188763.sd.mp4?s=f901f0c3b81ec03cd0a9107f66ae979e096a0ed1&profile_id=164",
+  "glosses": [
+    "still"
+  ],
+  "metadata": {
+    "word": "still",
+    "entry_word": "hush",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392188763.sd.mp4?s=f901f0c3b81ec03cd0a9107f66ae979e096a0ed1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/still"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.718511+00:00Z"
+  }
+}

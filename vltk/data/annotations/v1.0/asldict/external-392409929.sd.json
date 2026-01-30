@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392409929.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392409929.sd.mp4?s=72ed09d384c9f9243b2b20a6add888a9c8cd57e9&profile_id=164",
+  "glosses": [
+    "picket fence"
+  ],
+  "metadata": {
+    "word": "picket fence",
+    "entry_word": "Picket Fence",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392409929.sd.mp4?s=72ed09d384c9f9243b2b20a6add888a9c8cd57e9&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/picket-fence"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.347714+00:00Z"
+  }
+}

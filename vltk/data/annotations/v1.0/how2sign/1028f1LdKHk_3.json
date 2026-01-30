@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1028f1LdKHk_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1028f1LdKHk-5-rgb_front.mp4",
+  "duration_sec": 111.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 85.72,
+      "end": 111.59,
+      "label": "And when you put it all together it looks a little something like this, but don't get frustrated when you are trying to do this trick because even I have trouble with the regular ones, it just takes a little time and practice.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And when you put it all together it looks a little something like this, but don't get frustrated when you are trying to do this trick because even I have trouble with the regular ones, it just takes a little time and practice.",
+  "metadata": {
+    "video_id": "1028f1LdKHk",
+    "sentence_id": "1028f1LdKHk_3",
+    "video_name": "1028f1LdKHk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.299043+00:00Z"
+  }
+}

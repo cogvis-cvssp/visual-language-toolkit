@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "mariekatzenbachschool-swing%20racket",
+  "dataset": "asldict",
+  "video_relative_path": "videos/swing%20racket.mp4",
+  "glosses": [
+    "swing racket"
+  ],
+  "metadata": {
+    "word": "swing racket",
+    "entry_word": "swing racket",
+    "entry_source": "Marie Katzenbach School for the Deaf",
+    "video_link": "https://media.signbsl.com/videos/asl/mariekatzenbachschool/mp4/swing%20racket.mp4",
+    "word_page_link": "https://www.signasl.org/sign/swing-racket"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.114511+00:00Z"
+  }
+}

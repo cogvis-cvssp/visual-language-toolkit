@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aKsbJ8peDKQ_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aKsbJ8peDKQ-8-rgb_front.mp4",
+  "duration_sec": 36.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 26.36,
+      "end": 36.25,
+      "label": "What you got to do for this is find a shoe lace find a tall, a branch or something that's low lying on the ground and find it near some animal tracks.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What you got to do for this is find a shoe lace find a tall, a branch or something that's low lying on the ground and find it near some animal tracks.",
+  "metadata": {
+    "video_id": "aKsbJ8peDKQ",
+    "sentence_id": "aKsbJ8peDKQ_3",
+    "video_name": "aKsbJ8peDKQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.470525+00:00Z"
+  }
+}

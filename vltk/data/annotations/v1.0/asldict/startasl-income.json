@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-income",
+  "dataset": "asldict",
+  "video_relative_path": "videos/income.mp4",
+  "glosses": [
+    "income"
+  ],
+  "metadata": {
+    "word": "income",
+    "entry_word": "income",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/income.mp4",
+    "word_page_link": "https://www.signasl.org/sign/income"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.647072+00:00Z"
+  }
+}

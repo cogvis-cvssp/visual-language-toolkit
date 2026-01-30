@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "13_6CMOhVvo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/13_6CMOhVvo-3-rgb_front.mp4",
+  "duration_sec": 24.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 6.76,
+      "end": 24.53,
+      "label": "Now the tools you'll need for this project are a flat head screwdriver for removing the latch bolt, strike plate, and spindle, and you want to make sure it's really thin so that it doesn't damage the side of your door, for those of you who are particular about it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now the tools you'll need for this project are a flat head screwdriver for removing the latch bolt, strike plate, and spindle, and you want to make sure it's really thin so that it doesn't damage the side of your door, for those of you who are particular about it.",
+  "metadata": {
+    "video_id": "13_6CMOhVvo",
+    "sentence_id": "13_6CMOhVvo_1",
+    "video_name": "13_6CMOhVvo-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.414785+00:00Z"
+  }
+}

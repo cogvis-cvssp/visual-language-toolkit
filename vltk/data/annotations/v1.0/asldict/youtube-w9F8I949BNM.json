@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-w9F8I949BNM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/w9F8I949BNM.mp4",
+  "glosses": [
+    "craggier"
+  ],
+  "metadata": {
+    "word": "craggier",
+    "entry_word": "craggier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/w9F8I949BNM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/craggier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.479207+00:00Z"
+  }
+}

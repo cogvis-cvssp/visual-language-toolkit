@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "48DncKS_yN0_27",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/48DncKS_yN0-8-rgb_front.mp4",
+  "duration_sec": 126.37,
+  "split": "train",
+  "segments": [
+    {
+      "start": 120.7,
+      "end": 126.37,
+      "label": "So then I'll step back some more, this here is the lengthy chest pass.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So then I'll step back some more, this here is the lengthy chest pass.",
+  "metadata": {
+    "video_id": "48DncKS_yN0",
+    "sentence_id": "48DncKS_yN0_27",
+    "video_name": "48DncKS_yN0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.895999+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Dy0raZ2UbmU_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Dy0raZ2UbmU-8-rgb_front.mp4",
+  "duration_sec": 27.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 24.09,
+      "end": 27.27,
+      "label": "Notice the right hip is keeping time, alright.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Notice the right hip is keeping time, alright.",
+  "metadata": {
+    "video_id": "Dy0raZ2UbmU",
+    "sentence_id": "Dy0raZ2UbmU_8",
+    "video_name": "Dy0raZ2UbmU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.920902+00:00Z"
+  }
+}

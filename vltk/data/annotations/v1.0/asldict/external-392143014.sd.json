@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392143014.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392143014.sd.mp4?s=a2c40e92bdad7da0ddc667ad06adaa8b1d14c786&profile_id=164",
+  "glosses": [
+    "man"
+  ],
+  "metadata": {
+    "word": "man",
+    "entry_word": "gentleman",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392143014.sd.mp4?s=a2c40e92bdad7da0ddc667ad06adaa8b1d14c786&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/man"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.160391+00:00Z"
+  }
+}

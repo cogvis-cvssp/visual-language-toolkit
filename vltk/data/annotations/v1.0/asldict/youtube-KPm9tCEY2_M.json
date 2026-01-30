@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-KPm9tCEY2_M",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KPm9tCEY2_M.mp4",
+  "glosses": [
+    "Maker"
+  ],
+  "metadata": {
+    "word": "Maker",
+    "entry_word": "creator",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/KPm9tCEY2_M.mp4",
+    "word_page_link": "https://www.signasl.org/sign/maker"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.126586+00:00Z"
+  }
+}

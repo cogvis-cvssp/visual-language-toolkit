@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TsJB58ySXN8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TsJB58ySXN8.mp4",
+  "glosses": [
+    "shaft of light"
+  ],
+  "metadata": {
+    "word": "shaft of light",
+    "entry_word": "ray",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TsJB58ySXN8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shaft-of-light"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.663952+00:00Z"
+  }
+}

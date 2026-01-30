@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392520764.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392520764.sd.mp4?s=c862736240305ba96b9ce5bf7e7dc90d0eea3065&profile_id=164",
+  "glosses": [
+    "tingle"
+  ],
+  "metadata": {
+    "word": "tingle",
+    "entry_word": "Tingle",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392520764.sd.mp4?s=c862736240305ba96b9ce5bf7e7dc90d0eea3065&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/tingle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.640034+00:00Z"
+  }
+}

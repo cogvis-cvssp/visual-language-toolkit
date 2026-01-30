@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "a4MsS36gmRE_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/a4MsS36gmRE-3-rgb_front.mp4",
+  "duration_sec": 53.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.22,
+      "end": 53.33,
+      "label": "You can't never sew the straps too many times.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can't never sew the straps too many times.",
+  "metadata": {
+    "video_id": "a4MsS36gmRE",
+    "sentence_id": "a4MsS36gmRE_11",
+    "video_name": "a4MsS36gmRE-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.384523+00:00Z"
+  }
+}

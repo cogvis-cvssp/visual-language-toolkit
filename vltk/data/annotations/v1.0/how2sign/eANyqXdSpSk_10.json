@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eANyqXdSpSk_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eANyqXdSpSk-5-rgb_front.mp4",
+  "duration_sec": 69.34,
+  "split": "train",
+  "segments": [
+    {
+      "start": 59.69,
+      "end": 69.34,
+      "label": "I can do it with all 4 fingers, but in a little more gentler of a motion going towards the crown.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I can do it with all 4 fingers, but in a little more gentler of a motion going towards the crown.",
+  "metadata": {
+    "video_id": "eANyqXdSpSk",
+    "sentence_id": "eANyqXdSpSk_10",
+    "video_name": "eANyqXdSpSk-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.350950+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "deaftec-math-27D-1",
+  "dataset": "asldict",
+  "video_relative_path": "videos/27D-1.mp4",
+  "glosses": [
+    "fraction"
+  ],
+  "metadata": {
+    "word": "fraction",
+    "entry_word": "Fraction",
+    "entry_source": "DeafTec Math",
+    "video_link": "https://media.signbsl.com/videos/asl/deaftec-math/mp4/27D-1.mp4",
+    "word_page_link": "https://www.signasl.org/sign/fraction"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.512977+00:00Z"
+  }
+}

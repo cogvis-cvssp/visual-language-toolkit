@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "07EGkSiMsL0_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/07EGkSiMsL0-5-rgb_front.mp4",
+  "duration_sec": 122.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 103.01,
+      "end": 122.87,
+      "label": "But it's the numbers on that treatment is somewhere in the forty percentile,fifty percentile,with high frequency vs. up to eighty nine or ninety per cent kill ratio, when you use the blend.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But it's the numbers on that treatment is somewhere in the forty percentile,fifty percentile,with high frequency vs. up to eighty nine or ninety per cent kill ratio, when you use the blend.",
+  "metadata": {
+    "video_id": "07EGkSiMsL0",
+    "sentence_id": "07EGkSiMsL0_18",
+    "video_name": "07EGkSiMsL0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.701736+00:00Z"
+  }
+}

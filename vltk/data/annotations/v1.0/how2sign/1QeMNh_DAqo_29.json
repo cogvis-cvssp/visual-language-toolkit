@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1QeMNh_DAqo_29",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1QeMNh_DAqo-5-rgb_front.mp4",
+  "duration_sec": 186.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 177.7,
+      "end": 186.54,
+      "label": "And when he passed away, I decided I was going to do a war memorial piece.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And when he passed away, I decided I was going to do a war memorial piece.",
+  "metadata": {
+    "video_id": "1QeMNh_DAqo",
+    "sentence_id": "1QeMNh_DAqo_29",
+    "video_name": "1QeMNh_DAqo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.061868+00:00Z"
+  }
+}

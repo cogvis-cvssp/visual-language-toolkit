@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-ATTITUDE-1972",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ATTITUDE-1972.mp4",
+  "glosses": [
+    "mental attitude"
+  ],
+  "metadata": {
+    "word": "mental attitude",
+    "entry_word": "attitude",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/ATTITUDE-1972.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mental-attitude"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.397425+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1ey34szkYsQ_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1ey34szkYsQ-8-rgb_front.mp4",
+  "duration_sec": 7.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.39,
+      "end": 7.21,
+      "label": "The next pose in our upper body strengthening and toning asana sequence is side plank.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The next pose in our upper body strengthening and toning asana sequence is side plank.",
+  "metadata": {
+    "video_id": "1ey34szkYsQ",
+    "sentence_id": "1ey34szkYsQ_0",
+    "video_name": "1ey34szkYsQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.571679+00:00Z"
+  }
+}

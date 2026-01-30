@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "12Q2z61azPg_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/12Q2z61azPg-8-rgb_front.mp4",
+  "duration_sec": 94.83,
+  "split": "train",
+  "segments": [
+    {
+      "start": 83.74,
+      "end": 94.83,
+      "label": "So once you've got it rolled out to about the thickness that you want you want to take some kind of drywall knife and smooth the surface.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So once you've got it rolled out to about the thickness that you want you want to take some kind of drywall knife and smooth the surface.",
+  "metadata": {
+    "video_id": "12Q2z61azPg",
+    "sentence_id": "12Q2z61azPg_9",
+    "video_name": "12Q2z61azPg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.392882+00:00Z"
+  }
+}

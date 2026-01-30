@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DC6gcj9Qykw_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DC6gcj9Qykw-8-rgb_front.mp4",
+  "duration_sec": 76.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 67.79,
+      "end": 76.43,
+      "label": "This will work for any new rule as we go into larger words with blends and silent e's and different vowel combinations.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This will work for any new rule as we go into larger words with blends and silent e's and different vowel combinations.",
+  "metadata": {
+    "video_id": "DC6gcj9Qykw",
+    "sentence_id": "DC6gcj9Qykw_6",
+    "video_name": "DC6gcj9Qykw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.684649+00:00Z"
+  }
+}

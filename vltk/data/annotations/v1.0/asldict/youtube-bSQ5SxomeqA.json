@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bSQ5SxomeqA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bSQ5SxomeqA.mp4",
+  "glosses": [
+    "tetragon"
+  ],
+  "metadata": {
+    "word": "tetragon",
+    "entry_word": "quadrilateral",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bSQ5SxomeqA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tetragon"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.401477+00:00Z"
+  }
+}

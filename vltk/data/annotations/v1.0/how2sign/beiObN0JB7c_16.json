@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "beiObN0JB7c_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/beiObN0JB7c-5-rgb_front.mp4",
+  "duration_sec": 73.06,
+  "split": "train",
+  "segments": [
+    {
+      "start": 69.54,
+      "end": 73.06,
+      "label": "And you need an idea for a centerpiece.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you need an idea for a centerpiece.",
+  "metadata": {
+    "video_id": "beiObN0JB7c",
+    "sentence_id": "beiObN0JB7c_16",
+    "video_name": "beiObN0JB7c-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.799813+00:00Z"
+  }
+}

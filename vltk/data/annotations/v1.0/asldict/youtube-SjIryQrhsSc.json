@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-SjIryQrhsSc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SjIryQrhsSc.mp4",
+  "glosses": [
+    "triggerman"
+  ],
+  "metadata": {
+    "word": "triggerman",
+    "entry_word": "gunman",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/SjIryQrhsSc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/triggerman"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.957161+00:00Z"
+  }
+}

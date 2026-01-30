@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lusSC5nS0NM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lusSC5nS0NM.mp4",
+  "glosses": [
+    "mealiness"
+  ],
+  "metadata": {
+    "word": "mealiness",
+    "entry_word": "mealiness",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lusSC5nS0NM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/mealiness"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.313193+00:00Z"
+  }
+}

@@ -1,0 +1,2855 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5808016414199548946",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5808016414199548946.mp4",
+  "duration_sec": 1693.703,
+  "segments": [
+    {
+      "start": 7.8100000000000005,
+      "end": 9.69,
+      "label": "PHONE RINGS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 11.61,
+      "end": 14.75,
+      "label": "Here at the Ministry of Curious Stuff,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 14.75,
+      "end": 17.89,
+      "label": "we seek to answer any question you may ask.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 17.89,
+      "end": 20.33,
+      "label": "No question is too ridiculous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 20.33,
+      "end": 24.27,
+      "label": "On call are our highly curious researchers - Lovett,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 24.27,
+      "end": 27.74,
+      "label": "Wannamaker, Frazernagle, Teaparty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.74,
+      "end": 30.55,
+      "label": "and of course, Captain Length-Width.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 30.55,
+      "end": 36.69,
+      "label": "The Ministry is a thinking facility that helps us to find you an answer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 36.69,
+      "end": 40.4,
+      "label": "TANNOY: The working day will commence in ten seconds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.46,
+      "end": 44.43,
+      "label": "Don't be late.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 51.18,
+      "end": 55.54,
+      "label": "Attention. Mr Reeves is entering the building.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 55.54,
+      "end": 60.55,
+      "label": "Welcome to The Ministry of Curious Stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.55,
+      "end": 65.1,
+      "label": "Morning, everybody! Good morning, Mr Reeves. Good morning, Mr Reeves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 65.1,
+      "end": 69.74,
+      "label": "Good morning, Mr Reeves. Good morning! How are we today? Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 69.74,
+      "end": 71.94,
+      "label": "Length Width, what are you doing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 71.94,
+      "end": 77.34,
+      "label": "Yes, I'm just sorting this dust out. Filing it into light and dark.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 77.34,
+      "end": 82.02,
+      "label": "I've been here all night doing it, and I think I've nearly finished.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 82.02,
+      "end": 85.4,
+      "label": "Yeah? Very good. Oh, sorry. Thank you. Look at these hands!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 85.4,
+      "end": 88.68,
+      "label": "They're filthy! Yes, I know, I've been sorting out the dust.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.68,
+      "end": 92.9,
+      "label": "You can't work at the Ministry of Curious Stuff with filthy hands!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 92.9,
+      "end": 95.24,
+      "label": "Come with me to wash them. Follow me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 95.24,
+      "end": 98.67,
+      "label": "There's a washing machine over here. It's in one of these drawers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 98.67,
+      "end": 102.09,
+      "label": "This one here, I think. OK. Now get your hands in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 102.09,
+      "end": 105.37,
+      "label": "Put it on an medium cycle. All right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 108.32,
+      "end": 112.17,
+      "label": "How's it going? Pretty good. Done? I'm done. Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 112.17,
+      "end": 114.23,
+      "label": "Right. All clean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.23,
+      "end": 115.59,
+      "label": "Er, well, yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 117.37,
+      "end": 119.1,
+      "label": "Oh, dear. Show me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 121.03,
+      "end": 124.35,
+      "label": "THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.82,
+      "end": 130.07,
+      "label": "Will they go back? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 130.07,
+      "end": 132.46,
+      "label": "THEY LAUGH",
+      "tier": "subtitle"
+    },
+    {
+      "start": 132.46,
+      "end": 135.98,
+      "label": "They won't go back! You had them on the hot cycle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 135.98,
+      "end": 139.68,
+      "label": "Yes, I seem to have put them on a bit too warm. Yes. Very well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 139.68,
+      "end": 142.26,
+      "label": "Monkey's hands! Yes. Captain Length Width.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 142.26,
+      "end": 146.11,
+      "label": "You've had a wonderful time at the Ministry of Curious Stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 146.11,
+      "end": 149.474,
+      "label": "Tell me what you've learnt. I've had the time of my life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 149.474,
+      "end": 154.024,
+      "label": "But some of the things I've learned include this. A...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 154.024,
+      "end": 160.624,
+      "label": "No, it's an extraordinary thing. I've learnt... Yes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 160.624,
+      "end": 162.974,
+      "label": "You can't remember, can you? I can't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 162.974,
+      "end": 165.554,
+      "label": "You can't remember. No. Do you know why? Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 165.554,
+      "end": 168.644,
+      "label": "The hot cycle. It's washed away all your thoughts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 168.644,
+      "end": 171.594,
+      "label": "I see! I didn't know that. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 171.594,
+      "end": 175.024,
+      "label": "Let me remind you. No. Look at this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.614,
+      "end": 178.634,
+      "label": "I'm incredible!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 178.634,
+      "end": 180.694,
+      "label": "You're amazing, Mr Reeves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 189.174,
+      "end": 190.634,
+      "label": "There.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 192.464,
+      "end": 196.584,
+      "label": "Here at the Ministry, we answer all of your burning questions,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 196.584,
+      "end": 201.034,
+      "label": "no matter how bizarre or ridiculous. And a visit always unearths",
+      "tier": "subtitle"
+    },
+    {
+      "start": 201.034,
+      "end": 205.394,
+      "label": "some of the most extraordinarily curious facts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 205.394,
+      "end": 209.384,
+      "label": "Sometimes, they're disgusting and curious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.384,
+      "end": 211.634,
+      "label": "What?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 211.634,
+      "end": 216.034,
+      "label": "Like the fact that baby elephants eat their mum's poo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.034,
+      "end": 219.974,
+      "label": "Hope you're hungry. I've been slaving over a hot toilet all day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 219.974,
+      "end": 225.414,
+      "label": "Finished! That was a wonderful poo, Mum. Well done. Ten out of ten.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 225.414,
+      "end": 229.824,
+      "label": "My compliments to the chef's bum. Would you like a second helping?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 229.824,
+      "end": 234.044,
+      "label": "I wouldn't say no. Eat it all, and you can have dessert.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.044,
+      "end": 238.774,
+      "label": "What's for dessert? Have a guess. And get your ears around this fact.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.774,
+      "end": 243.184,
+      "label": "On average, humans spend a whopping three years sat on the loo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.184,
+      "end": 246.184,
+      "label": "Get off! And did you know about this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.184,
+      "end": 249.514,
+      "label": "There's a note so low and deep it's thought it could",
+      "tier": "subtitle"
+    },
+    {
+      "start": 249.514,
+      "end": 252.134,
+      "label": "make you mess your pants if you hear it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 252.134,
+      "end": 254.154,
+      "label": "It's called the brown noise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.154,
+      "end": 256.634,
+      "label": "But if you want a tommy-squeaker of a fact,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.634,
+      "end": 260.764,
+      "label": "look no further than this man - Le Petomane.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 260.764,
+      "end": 263.764,
+      "label": "He was a French performer in the 19th century,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.764,
+      "end": 267.044,
+      "label": "who became famous for entertaining people with his trumps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.044,
+      "end": 270.184,
+      "label": "Even the Prince of Wales loved to hear him let one go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.184,
+      "end": 273.234,
+      "label": "I love that trumping Frenchman, I really do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.234,
+      "end": 277.824,
+      "label": "But who would win in a pop-off - Le Petomane, that famous trumper,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 277.824,
+      "end": 279.604,
+      "label": "or me, Mr Vic Reeves?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.044,
+      "end": 287.484,
+      "label": "Ready? Ready.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.314,
+      "end": 290.434,
+      "label": "HE FARTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 299.574,
+      "end": 302.244,
+      "label": "HE FARTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 302.244,
+      "end": 304.354,
+      "label": "HE FARTS MORE LOUDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 309.844,
+      "end": 311.904,
+      "label": "HE FARTS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 313.964,
+      "end": 320.674,
+      "label": "LONG BUBBLY FART",
+      "tier": "subtitle"
+    },
+    {
+      "start": 322.544,
+      "end": 324.604,
+      "label": "HE LAUGHS Yes!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 324.604,
+      "end": 327.044,
+      "label": "Get in there, my son!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 331.404,
+      "end": 336.324,
+      "label": "I take it all back, monsieur. You are a brilliant trumper. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.324,
+      "end": 339.844,
+      "label": "I am in awe. I could kiss your pert little bum-bum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.154,
+      "end": 344.724,
+      "label": "Oi, oi, oi! Whoa! Maybe later on, OK? Au revoir,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 344.724,
+      "end": 347.064,
+      "label": "my grunting brother. Au revoir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 347.064,
+      "end": 350.294,
+      "label": "And if you think that stinks, what about Stinkytown?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 350.294,
+      "end": 352.364,
+      "label": "A town in the South of France",
+      "tier": "subtitle"
+    },
+    {
+      "start": 352.364,
+      "end": 356.344,
+      "label": "that produces rancid-smelling stinky cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 357.044,
+      "end": 360.804,
+      "label": "# Stinkytown is a place in the South of France",
+      "tier": "subtitle"
+    },
+    {
+      "start": 364.784,
+      "end": 368.534,
+      "label": "# Stinkytown smells of rancid old underpants",
+      "tier": "subtitle"
+    },
+    {
+      "start": 372.334,
+      "end": 374.254,
+      "label": "# I'll take you there Where?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 374.254,
+      "end": 377.624,
+      "label": "# I just told you - Stinkytown",
+      "tier": "subtitle"
+    },
+    {
+      "start": 377.624,
+      "end": 380.064,
+      "label": "# Stinkytown, Stinkytown",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.064,
+      "end": 386.814,
+      "label": "The smell of cheese is always on the air, yeah",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.084,
+      "end": 394.974,
+      "label": "# I smell like a bag of unwashed sportswear",
+      "tier": "subtitle"
+    },
+    {
+      "start": 394.974,
+      "end": 400.554,
+      "label": "# I'll take you there Where? Stinkytown, Stinkytown",
+      "tier": "subtitle"
+    },
+    {
+      "start": 400.554,
+      "end": 403.134,
+      "label": "# You love it there Where? Stinkytown, Stinkytown",
+      "tier": "subtitle"
+    },
+    {
+      "start": 403.134,
+      "end": 406.884,
+      "label": "# Stinkytown Yeah! Stinkytown, Stinkytown",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.884,
+      "end": 409.084,
+      "label": "# Stinkytown Where?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 409.084,
+      "end": 411.144,
+      "label": "# Stinkytown. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 412.274,
+      "end": 416.304,
+      "label": "The Ministry isn't just home to curious facts, no!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 416.304,
+      "end": 419.304,
+      "label": "You can find out about some very curious characters.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.304,
+      "end": 421.364,
+      "label": "Like Wang, the Human Unicorn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 421.364,
+      "end": 424.224,
+      "label": "There really was a man from China called Wang,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 424.224,
+      "end": 427.834,
+      "label": "and he had a 14-inch horn growing out of his head.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.834,
+      "end": 433.834,
+      "label": "Wow! I had no idea that my horn had so many uses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 433.834,
+      "end": 438.244,
+      "label": "And have you ever heard of a lady with a beard? Well, hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 438.244,
+      "end": 443.494,
+      "label": "Are you who I think you are? Well, of course I'm who you think I am.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 443.494,
+      "end": 448.044,
+      "label": "Annie Jones, America's favourite bearded lady. You're beautiful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 448.044,
+      "end": 449.444,
+      "label": "Mr Reeves!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 449.444,
+      "end": 452.864,
+      "label": "It's interesting that you should think she's beautiful,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.864,
+      "end": 457.884,
+      "label": "because there is an Italian phrase, \"Donna barbuta, sempre piaciuta,\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 457.884,
+      "end": 461.114,
+      "label": "which means, \"everyone loves a woman with a beard.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 461.114,
+      "end": 466.744,
+      "label": "What a coincidence! That's the title of my new hit single.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 472.974,
+      "end": 477.194,
+      "label": "# Oh pretty baby My bearded lady",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.194,
+      "end": 479.734,
+      "label": "# The hairs on your chin drive me crazy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.734,
+      "end": 484.234,
+      "label": "# For me nothing can replace That lovely bush on your face",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.234,
+      "end": 489.154,
+      "label": "# And it's growing longer each day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 489.154,
+      "end": 493.184,
+      "label": "# Pretty baby My bearded lady",
+      "tier": "subtitle"
+    },
+    {
+      "start": 493.184,
+      "end": 496.044,
+      "label": "# Your whiskers are covered in gravy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.044,
+      "end": 499.984,
+      "label": "# Porridge, ice cream and bits of margarine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.984,
+      "end": 505.324,
+      "label": "# And I love you more each day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 505.324,
+      "end": 508.414,
+      "label": "# Bearded lady",
+      "tier": "subtitle"
+    },
+    {
+      "start": 508.414,
+      "end": 510.954,
+      "label": "# My bearded lady",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.164,
+      "end": 516.674,
+      "label": "# My bearded lady. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 520.884,
+      "end": 522.674,
+      "label": "SMOOCHES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 524.594,
+      "end": 528.344,
+      "label": "You're a man. Pardon me? What was that? I was distracted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 528.344,
+      "end": 531.994,
+      "label": "Yeah. I said, you're a man. Yeah, I'm a man. What of it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 531.994,
+      "end": 534.434,
+      "label": "Yeah. I knew you was a man!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.434,
+      "end": 537.014,
+      "label": "Oh, did you now? What gave it away, the whiskers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 537.014,
+      "end": 539.734,
+      "label": "Something like that. Where's the real Annie Jones?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 539.734,
+      "end": 541.794,
+      "label": "She couldn't make it. Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 541.794,
+      "end": 544.044,
+      "label": "Had to go hospital. What for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.044,
+      "end": 545.504,
+      "label": "She cut herself. How?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 545.504,
+      "end": 548.454,
+      "label": "Shaving. I was sure looking forward to meeting her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 548.454,
+      "end": 552.154,
+      "label": "Get out of here. My pleasure. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.154,
+      "end": 555.904,
+      "label": "Get out of here, Mr Whoever-you-are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 555.904,
+      "end": 558.434,
+      "label": "'Not a lot of people know this, but hobbits are real -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 558.434,
+      "end": 560.784,
+      "label": "'yes, like the Lord of the Rings creatures.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 560.784,
+      "end": 565.094,
+      "label": "'They were an ancient species of humans called Homo floresiensis.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.094,
+      "end": 568.984,
+      "label": "A hobbit! 'Who lived over 20,000 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.984,
+      "end": 573.204,
+      "label": "'They were tiny, with tiny heads, and tiny brains.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.204,
+      "end": 576.014,
+      "label": "So, what do I call you? The hobbit?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 576.014,
+      "end": 579.444,
+      "label": "Wee Bobby Hobnob? The Hobster? My name's Mike.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 579.444,
+      "end": 582.444,
+      "label": "OK, Mike, what's Gandalf really like?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 582.444,
+      "end": 585.014,
+      "label": "There's no such person as Gandalf.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 585.014,
+      "end": 590.554,
+      "label": "Lord of the Rings was just a film. I'm a Homo floresiensis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 590.554,
+      "end": 592.654,
+      "label": "What does Gandalf smell of?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.654,
+      "end": 595.704,
+      "label": "I imagine it's probably a combination of mint imperials,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.704,
+      "end": 599.504,
+      "label": "talcum powder and cabbage! I wouldn't know what he smells like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 599.504,
+      "end": 602.124,
+      "label": "I'm not in Lord of the Rings!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 602.124,
+      "end": 604.144,
+      "label": "I'm from the year 20,000 BC!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 604.144,
+      "end": 607.334,
+      "label": "Do you know what? I don't believe you're a hobbit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 607.334,
+      "end": 611.504,
+      "label": "I believe that you are a cheeky little impostor!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 611.504,
+      "end": 616.054,
+      "label": "How dare you! I've never been so insulted in my tiny little life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 616.054,
+      "end": 619.754,
+      "label": "I come in here, you bang on about Lord Of The Rings,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 619.754,
+      "end": 622.804,
+      "label": "then you call me a liar. It's cos I'm little, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.804,
+      "end": 626.274,
+      "label": "Well, I'm not taking this any longer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.274,
+      "end": 630.344,
+      "label": "Thank you very much, ladies and gentlemen, Mike the Hobbit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 630.344,
+      "end": 632.694,
+      "label": "Shut up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 634.564,
+      "end": 637.424,
+      "label": "I think you wasted that opportunity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 637.424,
+      "end": 640.704,
+      "label": "You think? He was from 20,000 BC",
+      "tier": "subtitle"
+    },
+    {
+      "start": 640.704,
+      "end": 643.664,
+      "label": "and you asked if his name was Hobnob. You might have a point.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 643.664,
+      "end": 648.634,
+      "label": "Deeper into the Ministry, there's even more curious stuff to find out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 648.634,
+      "end": 650.274,
+      "label": "Like a creature with only one eye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.274,
+      "end": 652.754,
+      "label": "It's called a Cyclops and it's a monster.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 652.754,
+      "end": 654.304,
+      "label": "But mythical and not real.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 654.304,
+      "end": 658.894,
+      "label": "But there's an insect with 1,600 eyes - a fruit fly!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.894,
+      "end": 661.614,
+      "label": "They really do exist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 661.614,
+      "end": 665.184,
+      "label": "You got one eye, I got loads, you are going down, my friend!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 665.184,
+      "end": 666.534,
+      "label": "SPLAT!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 666.534,
+      "end": 669.214,
+      "label": "Did you know this curious fact?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 669.214,
+      "end": 672.544,
+      "label": "When astronauts visited the moon they played golf on it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 672.544,
+      "end": 675.544,
+      "label": "and there are still golf balls hidden there in the craters.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 675.544,
+      "end": 678.214,
+      "label": "Ooooh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 678.214,
+      "end": 680.554,
+      "label": "Here's an interesting titbit - Victorians thought",
+      "tier": "subtitle"
+    },
+    {
+      "start": 680.554,
+      "end": 685.194,
+      "label": "having a unibrow was a sign that you were a vicious criminal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 685.194,
+      "end": 687.354,
+      "label": "Aaaah, don't hurt me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.354,
+      "end": 689.884,
+      "label": "It's me, look!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 689.884,
+      "end": 691.244,
+      "label": "Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.934,
+      "end": 697.474,
+      "label": "So, as you can see, the ministry is packed with curious facts but it's",
+      "tier": "subtitle"
+    },
+    {
+      "start": 697.474,
+      "end": 701.604,
+      "label": "not all fun and games - not when there's serious work to be done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.974,
+      "end": 707.274,
+      "label": "How's that report coming on, Length-Width?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 707.274,
+      "end": 711.404,
+      "label": "Yes, five more minutes and I should have it completed. Nearly done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 711.404,
+      "end": 712.904,
+      "label": "Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 714.164,
+      "end": 716.134,
+      "label": "SIZZLING Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.134,
+      "end": 718.524,
+      "label": "Phew.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 720.684,
+      "end": 722.514,
+      "label": "SIZZLING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 722.514,
+      "end": 724.294,
+      "label": "Ohhhhh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 727.524,
+      "end": 730.384,
+      "label": "FIZZING Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.384,
+      "end": 732.734,
+      "label": "Is that you? Nothing to do with me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 732.734,
+      "end": 734.704,
+      "label": "What's going on here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 739.484,
+      "end": 742.764,
+      "label": "SIZZLING OHHHH! That was you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 742.764,
+      "end": 744.964,
+      "label": "Right, that's enough. Stop it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.964,
+      "end": 748.064,
+      "label": "Nothing to do with me. I'm trying to finish this report",
+      "tier": "subtitle"
+    },
+    {
+      "start": 748.064,
+      "end": 750.784,
+      "label": "you asked me to do. Carry on! I'm going to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 750.784,
+      "end": 754.714,
+      "label": "PROLONGED ZAPPING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 759.074,
+      "end": 760.904,
+      "label": "FARTING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 760.904,
+      "end": 763.534,
+      "label": "Yes! Right, watch this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 764.984,
+      "end": 769.294,
+      "label": "It's curiously true that the Ministry of Curious Stuff is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 769.294,
+      "end": 772.204,
+      "label": "full of curious creature facts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 772.204,
+      "end": 773.984,
+      "label": "Like Turritopsis Nutricula.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 773.984,
+      "end": 777.404,
+      "label": "A type of jellyfish which can regenerate like Dr Who",
+      "tier": "subtitle"
+    },
+    {
+      "start": 777.404,
+      "end": 778.574,
+      "label": "and live forever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 778.574,
+      "end": 781.814,
+      "label": "And the female preying mantis.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 781.814,
+      "end": 783.404,
+      "label": "An insect who actually bites her boyfriend's head",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.404,
+      "end": 785.094,
+      "label": "clean off after mating.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 785.094,
+      "end": 787.254,
+      "label": "Where's the head?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.254,
+      "end": 788.654,
+      "label": "How about dugongs?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 788.654,
+      "end": 792.264,
+      "label": "Dugongs are big ugly sea cows who were often mistaken for mermaids",
+      "tier": "subtitle"
+    },
+    {
+      "start": 792.264,
+      "end": 793.724,
+      "label": "by old sea mariners.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 793.724,
+      "end": 797.374,
+      "label": "She's gorgeous!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 797.374,
+      "end": 802.064,
+      "label": "Did you know that some birds are incredibly attractive creatures?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 802.064,
+      "end": 806.004,
+      "label": "\"The male peacock is much more attractive than the female.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 806.004,
+      "end": 808.764,
+      "label": "\"This is because the males have to compete for a female",
+      "tier": "subtitle"
+    },
+    {
+      "start": 808.764,
+      "end": 811.484,
+      "label": "\"and the girl will often choose the best looking.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.484,
+      "end": 814.114,
+      "label": "Imagine if it worked the same way for humans.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 814.114,
+      "end": 815.704,
+      "label": "# Boys boys boys...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.194,
+      "end": 821.654,
+      "label": "# Boys boys boys...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.654,
+      "end": 823.624,
+      "label": "# Boys boys boys...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.624,
+      "end": 827.704,
+      "label": "# Boys, sometimes a girl just needs one, yeah",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.704,
+      "end": 830.844,
+      "label": "# I need you, boys, to love her and to hold",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.844,
+      "end": 833.844,
+      "label": "# I just want you to touch me, boys",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.844,
+      "end": 837.124,
+      "label": "# When a girl is with one...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 837.124,
+      "end": 839.984,
+      "label": "# Boys, then she is in control...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 839.984,
+      "end": 843.274,
+      "label": "# ..So macho! He's gotta be...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 843.274,
+      "end": 844.774,
+      "label": "# so macho",
+      "tier": "subtitle"
+    },
+    {
+      "start": 844.774,
+      "end": 847.864,
+      "label": "# He's gotta be big and strong",
+      "tier": "subtitle"
+    },
+    {
+      "start": 847.864,
+      "end": 849.884,
+      "label": "# Enough to turn...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 849.884,
+      "end": 851.804,
+      "label": "MUSIC SCREECHES TO A HALT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.064,
+      "end": 865.164,
+      "label": "Dolphins have the amazing ability to let one half of their brain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.164,
+      "end": 868.304,
+      "label": "sleep whilst the other half is wide awake.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 868.304,
+      "end": 871.494,
+      "label": "I wonder what he's dreaming about?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.494,
+      "end": 874.254,
+      "label": "I'm dreaming you'll keep the flaming noise down, mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 874.254,
+      "end": 876.274,
+      "label": "It's the middle of the night!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.274,
+      "end": 879.694,
+      "label": "They can also sing higher than any other animal -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 879.694,
+      "end": 882.464,
+      "label": "even higher than Mariah Carey! SCREECHING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 882.464,
+      "end": 887.754,
+      "label": "And cats have been considered clever enough to become spies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.754,
+      "end": 892.453,
+      "label": "Declassified documents have revealed that during the 1960s,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 892.453,
+      "end": 897.463,
+      "label": "the CIA were hand-picking cats for a Top Secret experiment.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 897.463,
+      "end": 901.263,
+      "label": "Miaow!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 901.263,
+      "end": 906.043,
+      "label": "America's Cold War with Russia was a busy time for Top Secret spies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.043,
+      "end": 908.623,
+      "label": "America's CIA were surgically altering cats to become",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.623,
+      "end": 912.893,
+      "label": "sophisticated bugging devices.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 912.893,
+      "end": 916.033,
+      "label": "They put batteries in the cat and wired him up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 916.033,
+      "end": 920.203,
+      "label": "Once released, this unique bugging device would send back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 920.203,
+      "end": 924.423,
+      "label": "Top Secret information to American agents.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 924.423,
+      "end": 926.293,
+      "label": "But Kitty would get hungry!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 926.293,
+      "end": 931.363,
+      "label": "So they put another mechanism in the cat to override",
+      "tier": "subtitle"
+    },
+    {
+      "start": 931.363,
+      "end": 936.423,
+      "label": "the feeling of hunger. After several operations, 5 years' training",
+      "tier": "subtitle"
+    },
+    {
+      "start": 936.423,
+      "end": 940.973,
+      "label": "and £15 million spent, the bionic cat was ready.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 940.973,
+      "end": 944.623,
+      "label": "The CIA drove the cat to a test area and released him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 944.623,
+      "end": 948.373,
+      "label": "The cat was struck by a taxi and died!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 948.373,
+      "end": 951.983,
+      "label": "Did you know that cockroaches are one of the toughest",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.983,
+      "end": 953.393,
+      "label": "insects in the world?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 953.393,
+      "end": 955.693,
+      "label": "They can survive for four weeks without a head.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 955.693,
+      "end": 961.173,
+      "label": "Take my wallet, it's got nearly £7 in it, just don't hit my face!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 961.173,
+      "end": 963.943,
+      "label": "Cockroaches aren't the only amazing insect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.943,
+      "end": 967.593,
+      "label": "There's a type of wasp in Costa Rica who can control",
+      "tier": "subtitle"
+    },
+    {
+      "start": 967.593,
+      "end": 970.503,
+      "label": "the minds of spiders. Imagine that! An hypnotic wasp!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 970.503,
+      "end": 974.253,
+      "label": "Hello, little fellow, what's it like being a mind-control wasp?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.253,
+      "end": 976.133,
+      "label": "Look into my eyes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.133,
+      "end": 978.843,
+      "label": "I'd rather not. I just want to ask the question.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 978.843,
+      "end": 981.663,
+      "label": "I said look into my eyes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 981.663,
+      "end": 984.093,
+      "label": "All right then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 984.093,
+      "end": 985.693,
+      "label": "You are feeling sleepy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.693,
+      "end": 989.813,
+      "label": "I am the master and you are completely under my control. Say it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 989.813,
+      "end": 994.133,
+      "label": "I am the master and you are completely under my control. No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.133,
+      "end": 998.023,
+      "label": "You're under MY control. All right, what you said.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 998.023,
+      "end": 1001.303,
+      "label": "You will do everything I say. When you hear this piece of music...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1001.303,
+      "end": 1002.853,
+      "label": "LATIN MUSIC PLAYS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.853,
+      "end": 1005.853,
+      "label": "You will do a mystical little dance.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1010.023,
+      "end": 1013.023,
+      "label": "Yes. And when I click my fingers",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1013.023,
+      "end": 1016.683,
+      "label": "you will completely forget this conversation took place. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1016.683,
+      "end": 1020.663,
+      "label": "Good. So what's it like being a mind-control wasp?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1020.663,
+      "end": 1022.863,
+      "label": "LAUGHS MADLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1024.933,
+      "end": 1028.443,
+      "label": "Wait till you hear about the brilliance of the humble ant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1028.443,
+      "end": 1031.543,
+      "label": "An ant can lift twenty times its own body weight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.543,
+      "end": 1035.573,
+      "label": "That's the same as you being able to lift a car with five people in it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1035.573,
+      "end": 1037.863,
+      "label": "Yeah, looks like a problem with your exhaust, mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1037.863,
+      "end": 1040.583,
+      "label": "It'll take a week to get the parts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.583,
+      "end": 1044.333,
+      "label": "If the same size as a man, it could run as fast as a race horse.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1044.333,
+      "end": 1046.073,
+      "label": "Good afternoon, lovely day for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1046.073,
+      "end": 1049.823,
+      "label": "And the ant has the biggest brain of all insects, in fact",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.823,
+      "end": 1055.163,
+      "label": "a colony of ants has collectively the same size brain as a human.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.623,
+      "end": 1060.083,
+      "label": "Here in the Ministry there's lots of monkeying around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1060.083,
+      "end": 1063.273,
+      "label": "Did you know that in India there's a monkey prison?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1063.273,
+      "end": 1068.343,
+      "label": "It was set up in 1996 for primates who are pests.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.343,
+      "end": 1070.403,
+      "label": "Flippin' 'eck, we've been rumbled.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1070.403,
+      "end": 1074.193,
+      "label": "Would you believe it? A chimp's even been into space.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.193,
+      "end": 1076.823,
+      "label": "Ham the chimp flew into space in 1961.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1076.823,
+      "end": 1079.303,
+      "label": "He even learnt how to work the levers in the space",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1079.303,
+      "end": 1082.453,
+      "label": "rocket in return for banana treats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1082.453,
+      "end": 1084.373,
+      "label": "# Space ape, space ape",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1086.523,
+      "end": 1089.383,
+      "label": "# Guardian of the future",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1089.383,
+      "end": 1093.793,
+      "label": "# Astral primate, primate primate",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1093.793,
+      "end": 1096.093,
+      "label": "# Monkey style space cruiser",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1097.453,
+      "end": 1101.203,
+      "label": "# Flying so high that your air supply",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1101.203,
+      "end": 1104.103,
+      "label": "# Into manana with a bag of bananas",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.103,
+      "end": 1106.543,
+      "label": "# Space ape, space ape, space ape",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1108.183,
+      "end": 1111.323,
+      "label": "# Guardian of the future",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1111.323,
+      "end": 1115.313,
+      "label": "# Astral primate, primate primate",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1115.313,
+      "end": 1117.603,
+      "label": "# Monkey style space cruiser",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1119.343,
+      "end": 1122.763,
+      "label": "# Flying so high with your air supply",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1122.763,
+      "end": 1125.533,
+      "label": "# Into manana with a bag of bananas",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1125.533,
+      "end": 1127.963,
+      "label": "# Space ape, space ape, space ape...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.003,
+      "end": 1132.373,
+      "label": "# Don't let us down",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1132.373,
+      "end": 1136.173,
+      "label": "# Humanity depends...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1136.173,
+      "end": 1138.143,
+      "label": "# on you, on you. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.763,
+      "end": 1142.033,
+      "label": "SHOUTING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1142.033,
+      "end": 1144.933,
+      "label": "Wonderful animal facts, all brought to you by our super brainy",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.933,
+      "end": 1147.143,
+      "label": "and highly-paid researchers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.933,
+      "end": 1154.263,
+      "label": "Now, Mr Reeves, I need a word with you, d'you understand me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.263,
+      "end": 1156.003,
+      "label": "Now, look here! D'you understand me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.003,
+      "end": 1158.583,
+      "label": "I've been working here at the Ministry for I don't kn...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.583,
+      "end": 1160.083,
+      "label": "Now, look here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1160.083,
+      "end": 1163.033,
+      "label": "Now, you look here! No, you look here! Look here! Look here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1163.033,
+      "end": 1165.563,
+      "label": "I've been working at the Ministry for three months now",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1165.563,
+      "end": 1168.093,
+      "label": "and I have not been paid for three months! Look here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1168.093,
+      "end": 1171.283,
+      "label": "Look here! I need to buy food, I need to buy petrol,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1171.283,
+      "end": 1172.503,
+      "label": "I need to pay my rent.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1172.503,
+      "end": 1175.593,
+      "label": "Now, look here, I want you to sort this problem out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1175.593,
+      "end": 1179.163,
+      "label": "Look here! I have been sorting this out. I've had a word with Accounts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1179.163,
+      "end": 1182.623,
+      "label": "Look here. When you get paid, you give me a ring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1182.623,
+      "end": 1187.503,
+      "label": "I'd like a nice gold one with a ruby stone in it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1187.503,
+      "end": 1190.503,
+      "label": "After all you've done for me that's the least I could do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1190.503,
+      "end": 1192.003,
+      "label": "Look here! You look here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1192.003,
+      "end": 1195.193,
+      "label": "And you! Look here! Look at this!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.193,
+      "end": 1198.093,
+      "label": "You lot, out there! Look here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1199.553,
+      "end": 1201.613,
+      "label": "Here in the Ministry,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1201.613,
+      "end": 1205.173,
+      "label": "we're very brainy, so it goes without saying,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1205.173,
+      "end": 1207.993,
+      "label": "we know loads about science and stuff like that,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1207.993,
+      "end": 1211.973,
+      "label": "like the fact that scientists in America have created a frozen zoo",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1211.973,
+      "end": 1214.743,
+      "label": "so they can freeze the DNA of endangered animals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1214.743,
+      "end": 1218.113,
+      "label": "and they can clone them and bring them back to life in the future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1218.113,
+      "end": 1222.383,
+      "label": "You've defrosted my rare and extinct bumfluff owl!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1222.383,
+      "end": 1224.813,
+      "label": "'Scientists have even invented a robot",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1224.813,
+      "end": 1226.973,
+      "label": "'to help you look after your home.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1226.973,
+      "end": 1229.033,
+      "label": "'Do you need help around the home?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1229.033,
+      "end": 1232.033,
+      "label": "'Then what you need is the Home Assistant Robot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.033,
+      "end": 1235.323,
+      "label": "'Made to Japanese design specifications,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1235.323,
+      "end": 1238.033,
+      "label": "'it will deal with all your chores.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1238.033,
+      "end": 1242.393,
+      "label": "'Using five cameras, six lasers and three fingers on each hand,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.393,
+      "end": 1245.773,
+      "label": "'it can do your laundry, wash your dishes and put them away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1245.773,
+      "end": 1248.683,
+      "label": "'It can open and close doors and mop the floors.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.683,
+      "end": 1251.113,
+      "label": "'It really can do everything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.113,
+      "end": 1254.963,
+      "label": "'Oh, yeah - batteries not included.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1254.963,
+      "end": 1256.083,
+      "label": "Hark unto this -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1256.083,
+      "end": 1259.603,
+      "label": "top physicists think that time travel might be possible",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1259.603,
+      "end": 1262.563,
+      "label": "if you can find something called a wormhole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.563,
+      "end": 1263.963,
+      "label": "Hop in, you Muppet!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1263.963,
+      "end": 1266.213,
+      "label": "We're going back in time!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.213,
+      "end": 1269.923,
+      "label": "Right, hold on - what is that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1269.923,
+      "end": 1272.503,
+      "label": "That's my wormhole! Come on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1272.503,
+      "end": 1274.843,
+      "label": "I'm not getting in there! No way!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1274.843,
+      "end": 1277.333,
+      "label": "Of course, as well as a wormhole,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.333,
+      "end": 1278.783,
+      "label": "you'd need a time machine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1285.953,
+      "end": 1290.123,
+      "label": "# We wish we had a time machine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1290.123,
+      "end": 1293.543,
+      "label": "# But we don't know where to begin",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1293.543,
+      "end": 1298.093,
+      "label": "# Maybe make it out of shoe boxes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1298.093,
+      "end": 1302.503,
+      "label": "# Sellotape and some pigskin",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.503,
+      "end": 1306.303,
+      "label": "# A coat hanger for an aerial",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1306.303,
+      "end": 1309.813,
+      "label": "# And a Transit steering wheel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1309.813,
+      "end": 1312.203,
+      "label": "# Some egg boxes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.203,
+      "end": 1314.223,
+      "label": "# A peacock's feather",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1314.223,
+      "end": 1318.913,
+      "label": "# And a bag of orange peel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1319.983,
+      "end": 1323.973,
+      "label": "# We get into our time machine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1323.973,
+      "end": 1328.053,
+      "label": "# And we travel to the past",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.053,
+      "end": 1332.083,
+      "label": "# I'd harness the power of dinosaurs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.083,
+      "end": 1336.023,
+      "label": "# I'd make friends with some cowboys",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1336.023,
+      "end": 1339.953,
+      "label": "# I'd marry Queen Victoria",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1339.953,
+      "end": 1344.083,
+      "label": "# I'd turn the pyramids whoop-side down",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1344.083,
+      "end": 1348.023,
+      "label": "# We wish we had a time machine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1348.023,
+      "end": 1351.583,
+      "label": "# But we don't know where to begin",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1351.583,
+      "end": 1353.503,
+      "label": "# No way. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.503,
+      "end": 1357.393,
+      "label": "But there is a way you can kind of time travel without a time machine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1357.393,
+      "end": 1361.193,
+      "label": "When one side of the world is in daytime, the other is in night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.193,
+      "end": 1364.473,
+      "label": "This creates different time zones around the world,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.473,
+      "end": 1368.133,
+      "label": "so all you need to travel through time is one of these!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1368.133,
+      "end": 1371.933,
+      "label": "Oooh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1371.933,
+      "end": 1374.743,
+      "label": "So, if you've celebrated your birthday in Australia...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1374.743,
+      "end": 1376.573,
+      "label": "AUSTRALIAN VOICE: Happy birthday!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.573,
+      "end": 1378.773,
+      "label": "..then got on a plane and flew to Hawaii,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1378.773,
+      "end": 1381.543,
+      "label": "it would be your birthday all over again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1381.543,
+      "end": 1384.403,
+      "label": "as Hawaii's time zone is a day behind Australia.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1384.403,
+      "end": 1385.903,
+      "label": "Happy birthday...again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1385.903,
+      "end": 1389.933,
+      "label": "We also know a thing or two about spooky-dooky mind stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1389.933,
+      "end": 1393.723,
+      "label": "Like the fact that certain people think they can predict the future",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1393.723,
+      "end": 1395.883,
+      "label": "by looking at sheep poo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1395.883,
+      "end": 1397.613,
+      "label": "Hurry up, mate, it stinks!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1397.613,
+      "end": 1400.613,
+      "label": "And have you ever heard of uromancy? No?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1400.613,
+      "end": 1404.183,
+      "label": "Well, it's a way to predict someone's future by looking at",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1404.183,
+      "end": 1406.053,
+      "label": "the bubbles in their wee.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.053,
+      "end": 1409.333,
+      "label": "GUSHING Lovely! Oh, yes, that's the ticket!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1409.333,
+      "end": 1411.493,
+      "label": "Bang on! Right there, right there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1411.493,
+      "end": 1413.833,
+      "label": "GUSHING STOPS Lovely. Finished?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1413.833,
+      "end": 1417.303,
+      "label": "GUSHING Hang on. Hold your horses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.333,
+      "end": 1421.293,
+      "label": "'Some people believe you can predict the future",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.293,
+      "end": 1424.803,
+      "label": "'listening to tummy rumbles and I am an expert in it.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1426.963,
+      "end": 1428.843,
+      "label": "# In the middle of the night",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.843,
+      "end": 1431.323,
+      "label": "# When your guts they are a-rumbling",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1431.323,
+      "end": 1435.593,
+      "label": "# I can predict your future by your belly's g-g-grumbling",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1435.593,
+      "end": 1438.733,
+      "label": "# Just lay down on this gurney with your belly to the sky",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1438.733,
+      "end": 1441.163,
+      "label": "# And I'll listen with me trumpet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1441.163,
+      "end": 1443.463,
+      "label": "# Oh, my gosh! You're gonna die! #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1443.463,
+      "end": 1444.773,
+      "label": "What?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.773,
+      "end": 1448.673,
+      "label": "Just a joke. Well, that's not funny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1448.673,
+      "end": 1451.713,
+      "label": "# Sorry, my friend Let me listen once again... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1451.713,
+      "end": 1453.633,
+      "label": "RUMBLING, SQUELCHING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1459.683,
+      "end": 1463.673,
+      "label": "# I heard a double thundrel and a partial chuntra too",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1463.673,
+      "end": 1466.203,
+      "label": "# And my prediction Captain Length-Width",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.203,
+      "end": 1468.173,
+      "label": "# Is that you will visit the loo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.173,
+      "end": 1472.483,
+      "label": "# That ain't no prediction, I could have told you just what that is",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1472.483,
+      "end": 1476.653,
+      "label": "# For lunch this afternoon I had a dozen Jamaican patties... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1476.653,
+      "end": 1479.003,
+      "label": "RUMBLING, SQUELCHING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1479.003,
+      "end": 1482.143,
+      "label": "PFFFRRRRRRT!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.983,
+      "end": 1487.483,
+      "label": "VIC SNIFFS Spicy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.483,
+      "end": 1490.293,
+      "label": "But delicious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1491.983,
+      "end": 1494.043,
+      "label": "Captain Length-Width, we've had a lot of fun",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1494.043,
+      "end": 1496.203,
+      "label": "at the Ministry of Curious Stuff, haven't we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1496.203,
+      "end": 1499.153,
+      "label": "It's just been fun, fun, fun, Mr Reeves. In fact...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.153,
+      "end": 1502.253,
+      "label": "# We've had a laugh We've had some fun",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1502.253,
+      "end": 1503.703,
+      "label": "# I've sung some songs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1503.703,
+      "end": 1505.113,
+      "label": "# I've chewed some gum",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.113,
+      "end": 1506.613,
+      "label": "# I ate a cake",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1506.613,
+      "end": 1508.253,
+      "label": "# A lemon puff",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1508.253,
+      "end": 1512.703,
+      "label": "# Here at the Ministry of Curious Stuff. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1512.703,
+      "end": 1516.313,
+      "label": "ATONAL FANFARE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1517.673,
+      "end": 1519.503,
+      "label": "HE BLOWS A RASPBERRY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1519.503,
+      "end": 1521.053,
+      "label": "I can't breathe!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1521.053,
+      "end": 1523.153,
+      "label": "I can't half dance well. Look that that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1525.783,
+      "end": 1527.143,
+      "label": "Aarrrgh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1527.143,
+      "end": 1530.983,
+      "label": "Get out of my canteen!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1530.983,
+      "end": 1533.283,
+      "label": "CAT YOWLS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1535.163,
+      "end": 1540.453,
+      "label": "I shall now attempt to saw through Captain Length-Width. There we are!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1540.453,
+      "end": 1543.503,
+      "label": "THEY LAUGH EVILLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1543.503,
+      "end": 1546.033,
+      "label": "Oh, lovely!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1548.283,
+      "end": 1550.163,
+      "label": "BANG! Ha-ha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1550.163,
+      "end": 1553.393,
+      "label": "Anyway, moving on... Whoa, whoa, whoa! What about my legs?!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1553.393,
+      "end": 1555.133,
+      "label": "I don't think they'll grow back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.133,
+      "end": 1558.083,
+      "label": "SCREAMING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1558.083,
+      "end": 1561.273,
+      "label": "I'm really sorry, I didn't really mean it. That's OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1561.273,
+      "end": 1564.083,
+      "label": "Mr Reeves!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1564.083,
+      "end": 1567.643,
+      "label": "It's horrible! Oh, look!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1567.643,
+      "end": 1570.503,
+      "label": "It's my wife, Constance Length-Width! VIC LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1570.503,
+      "end": 1575.053,
+      "label": "You look different, Mr Reeves. Have you done something to your hair?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1575.053,
+      "end": 1576.883,
+      "label": "Shut up! Shut up, you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1576.883,
+      "end": 1579.463,
+      "label": "LOUD FANFARE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1579.463,
+      "end": 1582.273,
+      "label": "You look here! Look here! Look here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1582.273,
+      "end": 1584.523,
+      "label": "You're right, she's AWFUL!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1585.783,
+      "end": 1587.333,
+      "label": "HE BLOWS A RASPBERRY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1591.083,
+      "end": 1593.853,
+      "label": "We can work through this. I know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1593.853,
+      "end": 1597.413,
+      "label": "You will let me know when my legs grow back, won't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1597.413,
+      "end": 1600.643,
+      "label": "I promise you, you'll be the first to know. Thanks, Vic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.643,
+      "end": 1602.713,
+      "label": "You're a real friend.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1606.793,
+      "end": 1610.353,
+      "label": "Good times, good ti... D'you remember the good times?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1610.353,
+      "end": 1611.613,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1611.613,
+      "end": 1613.773,
+      "label": "D'you remember the good times, boys?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1613.773,
+      "end": 1616.353,
+      "label": "BOTH: Nope. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1616.353,
+      "end": 1619.303,
+      "label": "Remember the good times, Miss Teaparty?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1619.303,
+      "end": 1621.273,
+      "label": "No, not really.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1621.273,
+      "end": 1623.153,
+      "label": "You remember the good times?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1623.153,
+      "end": 1625.163,
+      "label": "No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1625.163,
+      "end": 1630.793,
+      "label": "Well, anyway...Length-Width, Miss Teaparty,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1630.793,
+      "end": 1632.433,
+      "label": "Ministry,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1632.433,
+      "end": 1634.633,
+      "label": "as well as being my employees,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1634.633,
+      "end": 1638.383,
+      "label": "you've all become my very good friends and there's something",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1638.383,
+      "end": 1642.743,
+      "label": "that I've got to tell you now and I don't quite know how to say it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1642.743,
+      "end": 1645.983,
+      "label": "but I'm just going to come out and say it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1645.983,
+      "end": 1648.553,
+      "label": "I'm going home for me tea. Good night.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.553,
+      "end": 1651.693,
+      "label": "'Transportation ready for Mr Reeves.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1651.693,
+      "end": 1654.693,
+      "label": "Goodbye, Mr Reeves! Goodbye, Mr Reeves!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1654.693,
+      "end": 1657.843,
+      "label": "Goodbye, Mr Reeves! Goodbye, Mr Reeves!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1657.843,
+      "end": 1659.713,
+      "label": "Goodbye, everyone!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1661.733,
+      "end": 1664.873,
+      "label": "From the Ministry of Curious Stuff!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1690.043,
+      "end": 1693.703,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5808016414199548946"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5808016414199548946.vtt",
+    "converted_at": "2026-01-28T11:14:05.333470+00:00Z"
+  }
+}

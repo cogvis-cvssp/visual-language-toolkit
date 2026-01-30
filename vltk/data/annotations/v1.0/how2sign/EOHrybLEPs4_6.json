@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EOHrybLEPs4_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EOHrybLEPs4-11-rgb_front.mp4",
+  "duration_sec": 42.17,
+  "split": "train",
+  "segments": [
+    {
+      "start": 35.75,
+      "end": 42.17,
+      "label": "Your thumb will go on the little part that's indented and your fingers just wrap around the crochet hook.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Your thumb will go on the little part that's indented and your fingers just wrap around the crochet hook.",
+  "metadata": {
+    "video_id": "EOHrybLEPs4",
+    "sentence_id": "EOHrybLEPs4_6",
+    "video_name": "EOHrybLEPs4-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.017881+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_i_rOKa2Un4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_i_rOKa2Un4.mp4",
+  "glosses": [
+    "excited state"
+  ],
+  "metadata": {
+    "word": "excited state",
+    "entry_word": "Excited State",
+    "entry_source": "Quantum ASL (Physics)",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_i_rOKa2Un4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/excited-state"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.604631+00:00Z"
+  }
+}

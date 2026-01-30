@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "dnHhd661caQ_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/dnHhd661caQ-8-rgb_front.mp4",
+  "duration_sec": 9.73,
+  "split": "train",
+  "segments": [
+    {
+      "start": 1.78,
+      "end": 9.73,
+      "label": "One of our last finishing touches for our underwater mural are bubbles and for bubbles we're going to use more of our foam brushes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "One of our last finishing touches for our underwater mural are bubbles and for bubbles we're going to use more of our foam brushes.",
+  "metadata": {
+    "video_id": "dnHhd661caQ",
+    "sentence_id": "dnHhd661caQ_0",
+    "video_name": "dnHhd661caQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.282468+00:00Z"
+  }
+}

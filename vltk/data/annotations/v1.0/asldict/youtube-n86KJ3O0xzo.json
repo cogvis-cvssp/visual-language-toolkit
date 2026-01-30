@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-n86KJ3O0xzo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/n86KJ3O0xzo.mp4",
+  "glosses": [
+    "prised"
+  ],
+  "metadata": {
+    "word": "prised",
+    "entry_word": "prised",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/n86KJ3O0xzo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/prised"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.949117+00:00Z"
+  }
+}

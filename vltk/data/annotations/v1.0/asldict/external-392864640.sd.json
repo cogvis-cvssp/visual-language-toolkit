@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392864640.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392864640.sd.mp4?s=07a209c63f73b94c4c6da4051ec952a14078eb9e&profile_id=164",
+  "glosses": [
+    "roast"
+  ],
+  "metadata": {
+    "word": "roast",
+    "entry_word": "Guy",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392864640.sd.mp4?s=07a209c63f73b94c4c6da4051ec952a14078eb9e&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/roast"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.047607+00:00Z"
+  }
+}

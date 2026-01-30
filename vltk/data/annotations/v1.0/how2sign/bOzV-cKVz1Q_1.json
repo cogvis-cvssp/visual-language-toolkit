@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bOzV-cKVz1Q_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bOzV-cKVz1Q-8-rgb_front.mp4",
+  "duration_sec": 17.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.52,
+      "end": 17.05,
+      "label": "Like I said, there's a couple of uses for the false cast but most of the time you want to try to get that fly back in the water as quickly as you can.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Like I said, there's a couple of uses for the false cast but most of the time you want to try to get that fly back in the water as quickly as you can.",
+  "metadata": {
+    "video_id": "bOzV-cKVz1Q",
+    "sentence_id": "bOzV-cKVz1Q_1",
+    "video_name": "bOzV-cKVz1Q-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.721604+00:00Z"
+  }
+}

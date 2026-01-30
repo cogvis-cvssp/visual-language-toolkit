@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zT1R0bQqObo",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zT1R0bQqObo.mp4",
+  "glosses": [
+    "unsung"
+  ],
+  "metadata": {
+    "word": "unsung",
+    "entry_word": "unsung",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zT1R0bQqObo.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unsung"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.533153+00:00Z"
+  }
+}

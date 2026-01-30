@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-xhFnBRkKf5c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/xhFnBRkKf5c.mp4",
+  "glosses": [
+    "great niece"
+  ],
+  "metadata": {
+    "word": "great niece",
+    "entry_word": "grandniece",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/xhFnBRkKf5c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/great-niece"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.431844+00:00Z"
+  }
+}

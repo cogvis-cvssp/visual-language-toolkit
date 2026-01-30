@@ -1,0 +1,2561 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5530112273302925140",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5530112273302925140.mp4",
+  "duration_sec": 1664.762,
+  "segments": [
+    {
+      "start": 9.038,
+      "end": 11.858,
+      "label": "13 Bannerman Road is where Sarah Jane Smith lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 11.858,
+      "end": 14.338,
+      "label": "It's home to things way beyond your imagination.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 14.338,
+      "end": 17.338,
+      "label": "There's an extra-terrestrial super computer in the wall.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 17.338,
+      "end": 21.088,
+      "label": "Her son, a genetically engineered boy genius.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 21.088,
+      "end": 23.948,
+      "label": "A schoolgirl investigator across the road.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 23.948,
+      "end": 27.698,
+      "label": "And a whole universe of adventure right here on the doorstep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 34.308,
+      "end": 36.978,
+      "label": "Ready? Always.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.718,
+      "end": 41.248,
+      "label": "The world's going to end and it's my fault.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 41.248,
+      "end": 43.728,
+      "label": "Four A^s. I'm going to Oxford!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 43.728,
+      "end": 46.448,
+      "label": "I had a nightmare. What? I thought you couldn't dream.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 46.448,
+      "end": 50.768,
+      "label": "What do you want? Your nightmares are giving me such power.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 50.768,
+      "end": 54.708,
+      "label": "One more little nightmare from you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 54.708,
+      "end": 58.788,
+      "label": "and I will be in your world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 58.788,
+      "end": 60.618,
+      "label": "He's the Nightmare Man",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.618,
+      "end": 62.448,
+      "label": "and I can't stop him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 63.238,
+      "end": 65.728,
+      "label": "I'm real.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 65.728,
+      "end": 67.458,
+      "label": "I'm here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 68.628,
+      "end": 69.948,
+      "label": "Mum!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 69.948,
+      "end": 72.098,
+      "label": "Where am I?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 72.098,
+      "end": 73.698,
+      "label": "Please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.288,
+      "end": 99.338,
+      "label": "Sleep tight, Lukey-boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 99.338,
+      "end": 102.848,
+      "label": "HE CACKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 103.888,
+      "end": 105.708,
+      "label": "Mum!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 146.308,
+      "end": 150.008,
+      "label": "Eeney-meeney, miny-mo, catch a tiger by the toe,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 150.008,
+      "end": 151.798,
+      "label": "if he squeals let him go,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 151.798,
+      "end": 153.578,
+      "label": "eeney-meeney, miny...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 153.578,
+      "end": 155.308,
+      "label": "Mo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 155.308,
+      "end": 158.028,
+      "label": "Oh, what sweet dreams!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 158.028,
+      "end": 159.528,
+      "label": "Soon change that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.268,
+      "end": 172.138,
+      "label": "He's such a lightweight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.138,
+      "end": 173.588,
+      "label": "Oh, Clyde!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 178.558,
+      "end": 181.518,
+      "label": "Our world has always been full of nightmares,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.518,
+      "end": 184.378,
+      "label": "creatures and aliens who want to destroy us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 195.198,
+      "end": 199.418,
+      "label": "'You're watching the BBC News and I'm Louise Marlowe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 199.418,
+      "end": 202.658,
+      "label": "'Later, we'll be looking at how the continuing rise in house prices",
+      "tier": "subtitle"
+    },
+    {
+      "start": 202.658,
+      "end": 205.188,
+      "label": "'has increased the number of families",
+      "tier": "subtitle"
+    },
+    {
+      "start": 205.188,
+      "end": 208.608,
+      "label": "'choosing to live in rented accommodation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 208.608,
+      "end": 212.128,
+      "label": "'But first, questions were asked in Parliament today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 212.128,
+      "end": 213.858,
+      "label": "'Oh, that's nice.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.858,
+      "end": 217.098,
+      "label": "'No, no, no. Go ahead. Switch me off.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.428,
+      "end": 225.388,
+      "label": "'I'm talking to you, Rani.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 230.688,
+      "end": 234.818,
+      "label": "Didn't your mother ever tell you not to sit so close to the screen?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.818,
+      "end": 236.598,
+      "label": "How are you doing that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 239.318,
+      "end": 241.048,
+      "label": "No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 241.898,
+      "end": 243.678,
+      "label": "Agh! No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 253.098,
+      "end": 254.878,
+      "label": "But I need more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.878,
+      "end": 257.878,
+      "label": "I need so much more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 259.328,
+      "end": 260.368,
+      "label": "SNORING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 260.368,
+      "end": 262.478,
+      "label": "Hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 262.478,
+      "end": 264.258,
+      "label": "Stop snoring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 268.988,
+      "end": 271.148,
+      "label": "RINGING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.848,
+      "end": 283.848,
+      "label": "It's the Nightmare Man and I can't stop him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.848,
+      "end": 286.568,
+      "label": "Mum, I'm sorry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 286.568,
+      "end": 290.228,
+      "label": "That's why I tried so hard to stay awake.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 292.708,
+      "end": 295.708,
+      "label": "No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 296.738,
+      "end": 297.958,
+      "label": "Please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 308.368,
+      "end": 309.678,
+      "label": "No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 309.678,
+      "end": 312.308,
+      "label": "Luke. Come on, Luke, wake up. It's Mum, please!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 312.308,
+      "end": 314.038,
+      "label": "Come on, please! Wake up, please.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 314.038,
+      "end": 317.978,
+      "label": "Mr Smith, I need you! Come on, please! WAKE UP!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 317.978,
+      "end": 320.368,
+      "label": "K9! K9, where are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.368,
+      "end": 322.008,
+      "label": "Approaching, mistress!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 328.428,
+      "end": 330.638,
+      "label": "LAUGHTER",
+      "tier": "subtitle"
+    },
+    {
+      "start": 338.648,
+      "end": 341.847,
+      "label": "My sensors indicate Master Luke is asleep, mistress.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 341.847,
+      "end": 343.767,
+      "label": "I know that, K9.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 343.767,
+      "end": 346.857,
+      "label": "I'm scanning the alien's face, Luke's Nightmare Man",
+      "tier": "subtitle"
+    },
+    {
+      "start": 346.857,
+      "end": 349.577,
+      "label": "is a Vishclar from the Saretti dimension.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.577,
+      "end": 353.427,
+      "label": "That creature stopped Luke telling us about him but Luke's clever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.427,
+      "end": 355.907,
+      "label": "He didn't record that video because he was scared",
+      "tier": "subtitle"
+    },
+    {
+      "start": 355.907,
+      "end": 358.857,
+      "label": "but because he knew we'd find it, and he knew we'd save him!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 361.857,
+      "end": 364.537,
+      "label": "You still serving burgers?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 364.537,
+      "end": 367.817,
+      "label": "I always knew you were a stupid boy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 367.817,
+      "end": 370.957,
+      "label": "Sarah Jane?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.957,
+      "end": 373.537,
+      "label": "We've got to find a way to talk to him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 376.817,
+      "end": 380.287,
+      "label": "Remember that sentient concrete disguised as the Chiswick flyover?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 380.287,
+      "end": 383.147,
+      "label": "She was using this to control people. If we can...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.147,
+      "end": 385.727,
+      "label": "What is it, Mistress?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 385.727,
+      "end": 390.227,
+      "label": "Clyde and Rani. Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 391.487,
+      "end": 393.407,
+      "label": "Clyde! Rani!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 396.367,
+      "end": 398.287,
+      "label": "Clyde? Rani?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 398.287,
+      "end": 400.017,
+      "label": "Rani? Rani!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 401.047,
+      "end": 402.927,
+      "label": "Clyde, come on, please!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 404.097,
+      "end": 406.587,
+      "label": "Clyde!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.587,
+      "end": 407.847,
+      "label": "Rani!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 419.897,
+      "end": 423.597,
+      "label": "What are you? Breaking news, Rani.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 423.597,
+      "end": 425.567,
+      "label": "I need you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 425.567,
+      "end": 429.317,
+      "label": "Er, what do you mean?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 431.427,
+      "end": 434.527,
+      "label": "I shouldn't be here! I don't know what I'm doing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 434.527,
+      "end": 437.567,
+      "label": "You are a journalist, aren't you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 437.567,
+      "end": 440.427,
+      "label": "Go easy on the sauce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 444.037,
+      "end": 446.197,
+      "label": "I don't get it, where's Luke?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 446.197,
+      "end": 449.527,
+      "label": "Oh, he's such a clever boy. He's working for the Government now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 449.527,
+      "end": 451.357,
+      "label": "Says he's going to be an astronaut.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 453.367,
+      "end": 455.287,
+      "label": "I went to space once.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 455.287,
+      "end": 459.607,
+      "label": "Yeah, with the Doctor. Oh, I told you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 460.917,
+      "end": 462.607,
+      "label": "I get confused.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 462.607,
+      "end": 465.607,
+      "label": "The social reckon I'm losing it. They want to put me in a home!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 465.607,
+      "end": 467.287,
+      "label": "I said, I've got a home, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.387,
+      "end": 473.287,
+      "label": "What am I meant to say? Um... !",
+      "tier": "subtitle"
+    },
+    {
+      "start": 474.837,
+      "end": 476.857,
+      "label": "Her name is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 478.357,
+      "end": 480.937,
+      "label": "Sarah Jane?! You and me, Rani.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.937,
+      "end": 483.137,
+      "label": "We're going to tell everyone who she is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 483.137,
+      "end": 486.697,
+      "label": "We're going to destroy Sarah Jane Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 489.047,
+      "end": 491.107,
+      "label": "I can't wake them up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 491.107,
+      "end": 494.757,
+      "label": "The sentient concrete, we must wake Luke first.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 494.757,
+      "end": 497.337,
+      "label": "Correct, Mr Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 497.337,
+      "end": 499.447,
+      "label": "Could you use this, K9, to talk to Luke?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.447,
+      "end": 501.137,
+      "label": "Affirmative.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 501.137,
+      "end": 502.777,
+      "label": "Working.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 504.657,
+      "end": 508.357,
+      "label": "Master Luke, can you hear me? Master Luke?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 508.357,
+      "end": 512.717,
+      "label": "I regret I have insufficient power. Perhaps I can help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.717,
+      "end": 515.767,
+      "label": "If I were to connect to K9, I could boost his energy levels.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 515.767,
+      "end": 517.877,
+      "label": "Oh, what do you need, Mr Smith?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 517.877,
+      "end": 520.307,
+      "label": "I've stuff from planets across the universe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 520.307,
+      "end": 523.597,
+      "label": "Mind control devices, alien plants. Just tell me what you need.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 523.597,
+      "end": 526.127,
+      "label": "I need a USB lead, Sarah Jane.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 527.387,
+      "end": 533.627,
+      "label": "ECHOEY, MANIACAL LAUGHTER",
+      "tier": "subtitle"
+    },
+    {
+      "start": 534.707,
+      "end": 536.997,
+      "label": "It isn't real. It isn't real.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.997,
+      "end": 539.297,
+      "label": "This is just a stupid dream!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 546.937,
+      "end": 548.247,
+      "label": "Nightmare Man!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 548.247,
+      "end": 553.357,
+      "label": "HE LAUGHS EVILLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 553.357,
+      "end": 556.077,
+      "label": "Nightmare Man! Can you hear me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 557.437,
+      "end": 561.747,
+      "label": "Your mind is so strong, Luke,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 561.747,
+      "end": 565.037,
+      "label": "echoing across the dimensions.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 565.037,
+      "end": 568.127,
+      "label": "Come back and face me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.127,
+      "end": 570.097,
+      "label": "Mmm....no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 570.097,
+      "end": 573.187,
+      "label": "What's the matter? Are you scared?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 573.187,
+      "end": 576.427,
+      "label": "I'm just happy. You've taken my place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 576.427,
+      "end": 579.097,
+      "label": "I've taken yours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 579.097,
+      "end": 583.827,
+      "label": "You've made the monster real, Lukey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 587.577,
+      "end": 589.367,
+      "label": "Come back! NIGHTMARE MAN CACKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.737,
+      "end": 597.327,
+      "label": "Ready?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 597.327,
+      "end": 599.907,
+      "label": "Maximum energy to K9.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 599.907,
+      "end": 603.147,
+      "label": "Engaging.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.147,
+      "end": 606.987,
+      "label": "Approaching full energy transfer mode.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 608.017,
+      "end": 611.587,
+      "label": "I can't stop him. I can't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 613.227,
+      "end": 614.767,
+      "label": "It's just me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 614.767,
+      "end": 617.017,
+      "label": "WHIRRING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.017,
+      "end": 620.447,
+      "label": "Negative, Master Luke. It is never just you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 620.447,
+      "end": 621.757,
+      "label": "How did you get here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.757,
+      "end": 624.097,
+      "label": "Did Mum send you? Affirmative.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 624.097,
+      "end": 626.587,
+      "label": "She wanted me to tell you that this is a dream",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.587,
+      "end": 628.367,
+      "label": "and that you need to wake up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.367,
+      "end": 632.067,
+      "label": "I know, K9. I've tried, but I can't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.067,
+      "end": 634.177,
+      "label": "MUFFLED BEEPING AND WHIRRING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 634.177,
+      "end": 637.737,
+      "label": "Mr Smith? The dog is communicating with Luke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 641.207,
+      "end": 644.587,
+      "label": "BEEPING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 646.227,
+      "end": 648.007,
+      "label": "I wish Clyde and Rani were here, K9.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 649.557,
+      "end": 651.427,
+      "label": "They always know what to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 651.427,
+      "end": 656.587,
+      "label": "Master Clyde and Mistress Rani are asleep. Your mother cannot wake them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 656.587,
+      "end": 658.837,
+      "label": "So he's got them?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.837,
+      "end": 660.997,
+      "label": "On air in 60 seconds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 660.997,
+      "end": 664.277,
+      "label": "Why do you want to destroy Sarah Jane? Why do you think?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 664.277,
+      "end": 666.287,
+      "label": "The woman's a menace to society.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 666.287,
+      "end": 669.997,
+      "label": "What are you on about? She saves the world! At what cost, Rani?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 669.997,
+      "end": 673.787,
+      "label": "You, Clyde, her own son. How many times has she put you at risk?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 673.787,
+      "end": 676.887,
+      "label": "It's not like that. Answer! How many times have you nearly died",
+      "tier": "subtitle"
+    },
+    {
+      "start": 676.887,
+      "end": 677.917,
+      "label": "because of her?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 677.917,
+      "end": 681.427,
+      "label": "I don't know. You're just a child, Rani. It's not your fault.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 681.427,
+      "end": 683.827,
+      "label": "If we don't expose her, she'll get you killed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 683.827,
+      "end": 687.897,
+      "label": "She has given me a better life. She's my friend. Oh, grow up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.897,
+      "end": 691.137,
+      "label": "If you're going to be a journalist you'll need to stop worrying",
+      "tier": "subtitle"
+    },
+    {
+      "start": 691.137,
+      "end": 694.187,
+      "label": "about peoples' feelings. Don't you want to be a journalist?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 694.187,
+      "end": 698.027,
+      "label": "Yes. Then there's nothing wrong with us telling the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 698.027,
+      "end": 700.187,
+      "label": "The public have a right to know, Rani.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 700.187,
+      "end": 704.077,
+      "label": "And it's your responsibility as a journalist to tell them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.077,
+      "end": 707.077,
+      "label": "And on air in five, four...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.837,
+      "end": 712.837,
+      "label": "I don't want this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 712.837,
+      "end": 715.047,
+      "label": "I was doing my art. I was good at it, wasn't I?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.077,
+      "end": 718.657,
+      "label": "Oh, you are sweet. Stupid, but sweet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 718.657,
+      "end": 720.717,
+      "label": "I'm not stupid.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 720.717,
+      "end": 724.467,
+      "label": "You were never as good as my Luke. That's why you ended up here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 725.497,
+      "end": 728.587,
+      "label": "You'd never say that. What do you mean, dear?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 728.587,
+      "end": 731.877,
+      "label": "This isn't a burger bar. These aren't real burgers, and you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 731.877,
+      "end": 733.467,
+      "label": "you're not the real Sarah Jane.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 735.907,
+      "end": 740.357,
+      "label": "Oh, Clyde. There's no way out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 758.547,
+      "end": 761.637,
+      "label": "HE LAUGHS EVILLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 770.316,
+      "end": 772.006,
+      "label": "Oh, the nightmares!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 772.006,
+      "end": 778.706,
+      "label": "So many nightmares for me to feast on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 779.746,
+      "end": 781.526,
+      "label": "I'm Louise Marlowe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 781.526,
+      "end": 783.636,
+      "label": "And I'm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 785.646,
+      "end": 786.956,
+      "label": "..Rani Chandra.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 788.366,
+      "end": 791.506,
+      "label": "Please don't make me do this. A woman,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 791.506,
+      "end": 794.556,
+      "label": "Living on a typical suburban street in London.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 794.556,
+      "end": 795.776,
+      "label": "Her name...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 797.606,
+      "end": 799.566,
+      "label": "Sa... Sa...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 799.566,
+      "end": 801.256,
+      "label": "Her name, Rani? What's her name?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 801.256,
+      "end": 803.326,
+      "label": "Sar...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 803.326,
+      "end": 804.966,
+      "label": "Sarah Jane Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 806.786,
+      "end": 811.286,
+      "label": "Nightmares, so many nightmares!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.696,
+      "end": 815.226,
+      "label": "I'm having the nightmare and I'm here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.226,
+      "end": 819.686,
+      "label": "Maybe they are as well? Clyde!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 820.756,
+      "end": 823.756,
+      "label": "Can you hear me? Rani?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.756,
+      "end": 827.886,
+      "label": "Rani. Luke? Is that you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 827.886,
+      "end": 830.226,
+      "label": "It's not real. It's just a nightmare.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.226,
+      "end": 832.436,
+      "label": "Stay with me, Rani. I can't wake up!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 832.436,
+      "end": 834.776,
+      "label": "I can't stop it! Just read the news!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 834.776,
+      "end": 837.076,
+      "label": "Luke! How do I get out of here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 837.076,
+      "end": 838.856,
+      "label": "She needs a door, Master Luke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 838.856,
+      "end": 840.546,
+      "label": "That's it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 840.546,
+      "end": 843.126,
+      "label": "Clyde! Clyde, can you hear me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 843.126,
+      "end": 844.576,
+      "label": "Clyde?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 846.966,
+      "end": 851.516,
+      "label": "Luke? Oh, thank God! Where are you? I'm going to get you out of there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 851.516,
+      "end": 854.136,
+      "label": "Hold on. Both of you listen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 854.136,
+      "end": 859.526,
+      "label": "I'm in a corridor, and there's loads of doors. I need you to concentrate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.416,
+      "end": 861.826,
+      "label": "Imagine there's a door.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 861.826,
+      "end": 864.166,
+      "label": "And I'm on the other side of it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 864.166,
+      "end": 866.096,
+      "label": "Where are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 866.096,
+      "end": 868.956,
+      "label": "Rani? Clyde?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 868.956,
+      "end": 872.656,
+      "label": "We're in different nightmares, but we're talking to each other?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 872.656,
+      "end": 874.056,
+      "label": "Think of a classroom door!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 874.056,
+      "end": 876.686,
+      "label": "Like the ones at school. You've got to imagine it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 876.686,
+      "end": 880.906,
+      "label": "Do you understand? A red door, imagine a red door, come on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 884.186,
+      "end": 886.436,
+      "label": "You can do it, I know you can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.406,
+      "end": 892.626,
+      "label": "Focus. Keep focusing on the door.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 896.326,
+      "end": 900.266,
+      "label": "Focus!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 900.266,
+      "end": 901.716,
+      "label": "It's working!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 905.986,
+      "end": 907.016,
+      "label": "I've done it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.016,
+      "end": 910.346,
+      "label": "Breaking news, Rani. Luke's leaving you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 910.346,
+      "end": 912.646,
+      "label": "He's got his A-levels and he's going to uni.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 912.646,
+      "end": 915.966,
+      "label": "He's leaving you behind. I know!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 915.966,
+      "end": 918.076,
+      "label": "Then why do you do what he tells you to?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.076,
+      "end": 920.286,
+      "label": "Stay with me, Rani, be a journalist.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 920.286,
+      "end": 922.396,
+      "label": "I'll give you everything you ever wanted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 922.396,
+      "end": 925.396,
+      "label": "Stay here. You made a door appear!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.396,
+      "end": 929.706,
+      "label": "You could make money, gold, everything you've ever wanted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 931.066,
+      "end": 935.096,
+      "label": "Clyde? Rani?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 935.096,
+      "end": 939.036,
+      "label": "Please! I need you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 940.536,
+      "end": 943.396,
+      "label": "Breaking news. I'm out of here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 948.366,
+      "end": 950.046,
+      "label": "Clyde? Come on!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 953.006,
+      "end": 954.456,
+      "label": "I quit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.926,
+      "end": 965.516,
+      "label": "We did it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 969.696,
+      "end": 970.866,
+      "label": "What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 970.866,
+      "end": 973.956,
+      "label": "No. No, that isn't possible!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.256,
+      "end": 978.036,
+      "label": "Ah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 979.446,
+      "end": 981.736,
+      "label": "They're together!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 985.676,
+      "end": 988.956,
+      "label": "Are we... Are we all having the same dream?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 988.956,
+      "end": 992.246,
+      "label": "That's impossible. That's amazing!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 992.246,
+      "end": 994.026,
+      "label": "I guess we're just that good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 995.246,
+      "end": 997.586,
+      "label": "But...where are we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 997.586,
+      "end": 1000.956,
+      "label": "Mr Smith told K9 about this different dimension.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1000.956,
+      "end": 1003.026,
+      "label": "It's where our minds go when we dream.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1003.026,
+      "end": 1006.356,
+      "label": "Reminder, we need to defeat the Nightmare Man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.356,
+      "end": 1007.386,
+      "label": "The what?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1012.306,
+      "end": 1015.166,
+      "label": "Bad dog!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1018.026,
+      "end": 1019.526,
+      "label": "K9!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1031.996,
+      "end": 1036.586,
+      "label": "No help for you, Sarah Jane Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1036.586,
+      "end": 1039.866,
+      "label": "You must be alone,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1039.866,
+      "end": 1045.166,
+      "label": "with a little hint of moonlight on your face.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.166,
+      "end": 1047.186,
+      "label": "Here, boy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1048.776,
+      "end": 1051.866,
+      "label": "Something must have happened to the real K9.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.866,
+      "end": 1054.586,
+      "label": "Mum. Hey, she'll be OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1054.586,
+      "end": 1056.366,
+      "label": "She's brilliant, your mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.366,
+      "end": 1058.156,
+      "label": "You haven't seen him, Rani.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1058.156,
+      "end": 1059.746,
+      "label": "You don't know what he's like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.046,
+      "end": 1066.356,
+      "label": "Good to meet you at last.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1066.356,
+      "end": 1068.656,
+      "label": "You know me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1068.656,
+      "end": 1072.026,
+      "label": "I feed on every nightmare",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1072.026,
+      "end": 1076.996,
+      "label": "that every man, woman and child has ever had.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1076.996,
+      "end": 1078.636,
+      "label": "And you have had so many.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.636,
+      "end": 1081.826,
+      "label": "Oh, the things you have seen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1081.826,
+      "end": 1084.496,
+      "label": "And Luke, your fear about what might happen to him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.496,
+      "end": 1088.906,
+      "label": "And the dreams about the Doctor, when he never came back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1088.906,
+      "end": 1090.356,
+      "label": "and you thought he was dead.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1090.356,
+      "end": 1093.876,
+      "label": "Oh, they were good!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1095.416,
+      "end": 1096.966,
+      "label": "I'm not scared of you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1098.046,
+      "end": 1101.566,
+      "label": "What's wrong? Not used to someone arguing back?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1101.566,
+      "end": 1104.276,
+      "label": "What's the matter? If you're so strong,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.276,
+      "end": 1105.736,
+      "label": "send me to sleep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1105.736,
+      "end": 1108.926,
+      "label": "You want to have nightmares?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1108.926,
+      "end": 1112.296,
+      "label": "You've already taken my son. My friends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1112.296,
+      "end": 1116.236,
+      "label": "This is already a nightmare! What else have I got live for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1117.636,
+      "end": 1119.466,
+      "label": "Oh, come on, do it!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1121.766,
+      "end": 1125.846,
+      "label": "You think if I send you to sleep, you'll be able to join Luke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1125.846,
+      "end": 1131.466,
+      "label": "Oh, and I almost fell for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.466,
+      "end": 1133.536,
+      "label": "So, what do we do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1133.536,
+      "end": 1135.076,
+      "label": "I-I don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1135.076,
+      "end": 1137.936,
+      "label": "It's OK, we're here. HER VOICE ECHOES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.716,
+      "end": 1144.076,
+      "label": "Why am I wasting my time with you, old woman?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.076,
+      "end": 1145.906,
+      "label": "They're still together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1145.906,
+      "end": 1150.456,
+      "label": "I can feel them. They're still together, even in their dreams.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.456,
+      "end": 1152.286,
+      "label": "And that's what's hurting you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1152.286,
+      "end": 1158.186,
+      "label": "To be scared, he needs to be alone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.186,
+      "end": 1159.926,
+      "label": "And he will be alone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1159.926,
+      "end": 1161.896,
+      "label": "Forever!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1161.896,
+      "end": 1163.956,
+      "label": "No! No, no, no, no, no, come back!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1163.956,
+      "end": 1167.236,
+      "label": "NO! Come back! Come back!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1167.236,
+      "end": 1169.296,
+      "label": "NIGHTMARE MAN CACKLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1169.296,
+      "end": 1171.036,
+      "label": "What the hell are you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1171.036,
+      "end": 1174.456,
+      "label": "I am the Nightmare Man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1174.456,
+      "end": 1176.986,
+      "label": "And you two are going to suffer!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1176.986,
+      "end": 1180.976,
+      "label": "You're just an alien. We can stop you. You're nothing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1180.976,
+      "end": 1185.006,
+      "label": "You're pathetic children, scared of the dark.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1185.006,
+      "end": 1188.236,
+      "label": "Scared of me. Luke... !",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1188.236,
+      "end": 1189.976,
+      "label": "Do something!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1192.126,
+      "end": 1195.276,
+      "label": "You're going back into your nightmares.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.276,
+      "end": 1196.726,
+      "label": "Get away from us!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1200.196,
+      "end": 1205.396,
+      "label": "And you're going to be locked in them forever.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1208.676,
+      "end": 1212.286,
+      "label": "Trapped for all eternity!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.286,
+      "end": 1216.136,
+      "label": "EVIL NEWS READER: Breaking news, Rani. You're coming back to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1216.136,
+      "end": 1218.616,
+      "label": "EVIL SARAH JANE: Oh, Clyde, you're so stupid!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1218.616,
+      "end": 1221.386,
+      "label": "Night, night, children.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1222.316,
+      "end": 1223.356,
+      "label": "No!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1224.526,
+      "end": 1228.836,
+      "label": "Oh, your nightmares haven't even begun!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1228.836,
+      "end": 1231.416,
+      "label": "Just listen to me. Why?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1231.416,
+      "end": 1233.996,
+      "label": "You keep telling me about you and what you want.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1233.996,
+      "end": 1236.246,
+      "label": "You've never asked about me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1236.246,
+      "end": 1239.336,
+      "label": "What are you talking about?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.336,
+      "end": 1242.386,
+      "label": "But you're just an alien. Well, I'm called Luke Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1242.386,
+      "end": 1244.536,
+      "label": "I was made by aliens to destroy the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1244.536,
+      "end": 1248.056,
+      "label": "But this brilliant woman, Sarah Jane Smith, she found me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.056,
+      "end": 1250.446,
+      "label": "And she made me good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1250.446,
+      "end": 1254.246,
+      "label": "And she found others. A boy called Clyde. And a girl called Rani.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1254.246,
+      "end": 1256.356,
+      "label": "This world has faced so many nightmares",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1256.356,
+      "end": 1260.106,
+      "label": "but there's always been someone there to stop them. Us!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1260.106,
+      "end": 1262.256,
+      "label": "I was so scared because I thought my mates",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.256,
+      "end": 1264.976,
+      "label": "my mates wouldn't be there for me. Never mind Oxford,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.976,
+      "end": 1266.996,
+      "label": "they followed me into my nightmares!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1266.996,
+      "end": 1270.086,
+      "label": "Three kids breaking down the walls of dreams to be together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1270.086,
+      "end": 1273.836,
+      "label": "Something no-one's ever done. Because together, we're unbeatable!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.836,
+      "end": 1276.226,
+      "label": "Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.266,
+      "end": 1281.246,
+      "label": "Very good. But do you really think words",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1281.246,
+      "end": 1284.336,
+      "label": "can stop a creature like me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1284.336,
+      "end": 1287.386,
+      "label": "I wasn't talking to you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1289.686,
+      "end": 1291.276,
+      "label": "He's right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1294.562,
+      "end": 1298.082,
+      "label": "Because together, we stop the monsters. We stop the nightmares.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1298.082,
+      "end": 1300.422,
+      "label": "Because when we're together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1300.422,
+      "end": 1303.372,
+      "label": "we're not scared. You've got no hold over us now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1303.372,
+      "end": 1306.192,
+      "label": "Cos we're brilliant when we're together.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1307.312,
+      "end": 1308.442,
+      "label": "Get away from me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1308.442,
+      "end": 1310.082,
+      "label": "So, there we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1310.082,
+      "end": 1312.372,
+      "label": "The boy made by aliens to destroy the world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.372,
+      "end": 1313.832,
+      "label": "saves the world yet again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.612,
+      "end": 1321.332,
+      "label": "Arrghhh... !",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1324.612,
+      "end": 1326.392,
+      "label": "Oh, hello, love.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.662,
+      "end": 1334.452,
+      "label": "No! I can't be trapped here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.452,
+      "end": 1336.422,
+      "label": "This can't happen to me!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1340.552,
+      "end": 1342.242,
+      "label": "Let me out!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1343.222,
+      "end": 1344.862,
+      "label": "Children of Earth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1344.862,
+      "end": 1350.302,
+      "label": "I demand you sleep, and you dream, and you fear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1351.332,
+      "end": 1353.582,
+      "label": "YOU WILL FEAR ME!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.582,
+      "end": 1355.502,
+      "label": "Come on, come and sit down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1355.502,
+      "end": 1359.072,
+      "label": "And I'll tell you all about my brilliant son.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1359.072,
+      "end": 1364.882,
+      "label": "No. His name's Luke Smith. And he's going to live happily ever after.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1364.882,
+      "end": 1368.252,
+      "label": "Nooooooooo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1368.252,
+      "end": 1369.992,
+      "label": "You did it. No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.992,
+      "end": 1372.052,
+      "label": "We did it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1372.332,
+      "end": 1375.052,
+      "label": "Now, let's get out of here. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1375.052,
+      "end": 1378.052,
+      "label": "Time to wake up. How?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1379.082,
+      "end": 1382.652,
+      "label": "Ow! K9? Can you hear me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1384.902,
+      "end": 1387.662,
+      "label": "Sarah Jane, how is the...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1387.662,
+      "end": 1388.692,
+      "label": "How is he?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1390.942,
+      "end": 1393.432,
+      "label": "Please, K9.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1393.432,
+      "end": 1396.242,
+      "label": "K9, can you hear me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1396.242,
+      "end": 1398.962,
+      "label": "WHIRRING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1402.522,
+      "end": 1404.542,
+      "label": "Mistress?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1404.542,
+      "end": 1406.372,
+      "label": "Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1408.052,
+      "end": 1409.602,
+      "label": "You're going to be OK!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1410.822,
+      "end": 1414.342,
+      "label": "Mum? Oh, thank God.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1414.342,
+      "end": 1417.292,
+      "label": "Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1425.302,
+      "end": 1427.882,
+      "label": "Clyde?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.962,
+      "end": 1431.822,
+      "label": "Oh, I thought I'd lost you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1431.822,
+      "end": 1433.842,
+      "label": "You're never, ever going to lose me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.842,
+      "end": 1436.842,
+      "label": "Luke! I'm going to go check on the others.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1439.182,
+      "end": 1440.592,
+      "label": "Oh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1443.122,
+      "end": 1444.762,
+      "label": "I'm going to miss you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.762,
+      "end": 1447.202,
+      "label": "Master Luke will be back at Christmas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1449.542,
+      "end": 1451.602,
+      "label": "I meant you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1451.602,
+      "end": 1453.672,
+      "label": "Mistress?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1453.672,
+      "end": 1456.342,
+      "label": "For years, you were pretty much all I had.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1456.342,
+      "end": 1458.732,
+      "label": "A metal dog looking after me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1458.732,
+      "end": 1460.792,
+      "label": "But you see, he's my son.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1460.792,
+      "end": 1463.422,
+      "label": "And he's going off on a big new adventure.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1464.492,
+      "end": 1466.002,
+      "label": "So are you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1466.002,
+      "end": 1468.902,
+      "label": "I will look after him.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1468.902,
+      "end": 1470.872,
+      "label": "Good dog.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1471.902,
+      "end": 1474.012,
+      "label": "You all set then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1474.012,
+      "end": 1475.752,
+      "label": "Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1475.752,
+      "end": 1477.482,
+      "label": "Rani... Yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1477.482,
+      "end": 1479.822,
+      "label": "In my nightmares you were...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1481.422,
+      "end": 1483.762,
+      "label": "I think you were jealous of me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1483.762,
+      "end": 1485.822,
+      "label": "I am. What?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1485.822,
+      "end": 1487.372,
+      "label": "Of course I'm jealous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.372,
+      "end": 1489.482,
+      "label": "You're doing everything I want to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1490.932,
+      "end": 1493.982,
+      "label": "But don't for one minute think I'm not pleased for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1493.982,
+      "end": 1496.982,
+      "label": "I couldn't be happier. Come here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1505.142,
+      "end": 1506.872,
+      "label": "Are you ready, K9?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1506.872,
+      "end": 1508.652,
+      "label": "Affirmative, Mistress.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1510.152,
+      "end": 1511.282,
+      "label": "Well, come on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1518.122,
+      "end": 1519.622,
+      "label": "Goodbye, Mr Smith.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1519.622,
+      "end": 1522.252,
+      "label": "Goodbye, K9.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1522.252,
+      "end": 1524.172,
+      "label": "You were adequate company.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1527.692,
+      "end": 1530.922,
+      "label": "You could always contact me, if you need to.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1530.922,
+      "end": 1532.192,
+      "label": "I knew you would miss me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1532.192,
+      "end": 1534.582,
+      "label": "Goodbye, K9.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1545.502,
+      "end": 1548.642,
+      "label": "You'll call me, yeah? When you get there? 'Course I will.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1548.642,
+      "end": 1552.492,
+      "label": "And drive safely, OK? And...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.492,
+      "end": 1553.892,
+      "label": "I'm going to be fine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.302,
+      "end": 1556.332,
+      "label": "Just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1557.362,
+      "end": 1558.952,
+      "label": "..don't forget me, will you?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1559.992,
+      "end": 1562.052,
+      "label": "Whatever you go and do...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1562.052,
+      "end": 1564.582,
+      "label": "don't forget me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1565.942,
+      "end": 1567.492,
+      "label": "I'm your best mate. Always.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1567.492,
+      "end": 1569.922,
+      "label": "Super alien brain, remember.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1569.922,
+      "end": 1571.522,
+      "label": "I don't forget anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1578.602,
+      "end": 1582.162,
+      "label": "This is it, then. Start of a brand new life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1582.162,
+      "end": 1584.362,
+      "label": "Lots of new adventures. New friends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1584.362,
+      "end": 1588.252,
+      "label": "New everything. Oh, I love you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1589.292,
+      "end": 1590.692,
+      "label": "Bye, Mum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1592.852,
+      "end": 1595.522,
+      "label": "See ya.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1597.582,
+      "end": 1599.082,
+      "label": "You drive safely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1599.082,
+      "end": 1600.722,
+      "label": "Of course.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.722,
+      "end": 1602.692,
+      "label": "See you at Christmas, Mistress.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1602.692,
+      "end": 1604.762,
+      "label": "Bye, K9.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1618.682,
+      "end": 1620.832,
+      "label": "Ready, K9? Affirmative, Master.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1622.992,
+      "end": 1625.522,
+      "label": "Let's see what's out there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1637.192,
+      "end": 1638.702,
+      "label": "I need your help.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1638.702,
+      "end": 1641.932,
+      "label": "Did Androvax, the Destroyer of Worlds, just ask us for help?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1641.932,
+      "end": 1644.882,
+      "label": "Why would aliens keep newspaper clippings about UFOs?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1644.882,
+      "end": 1647.742,
+      "label": "My name is Dread.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1647.742,
+      "end": 1650.562,
+      "label": "Mr Dread. They're androids. Get back!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1650.562,
+      "end": 1655.432,
+      "label": "Argh! Prepare to be incinerated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1657.172,
+      "end": 1660.172,
+      "label": "Subtitles by Red Bee Media",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1660.172,
+      "end": 1664.762,
+      "label": "Email subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5530112273302925140"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5530112273302925140.vtt",
+    "converted_at": "2026-01-28T11:19:24.633498+00:00Z"
+  }
+}

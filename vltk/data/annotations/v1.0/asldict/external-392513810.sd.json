@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392513810.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392513810.sd.mp4?s=41733f23b377a4e210cdaf92a4a33e8818b7a806&profile_id=164",
+  "glosses": [
+    "thrilled"
+  ],
+  "metadata": {
+    "word": "thrilled",
+    "entry_word": "Thrilled",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392513810.sd.mp4?s=41733f23b377a4e210cdaf92a4a33e8818b7a806&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/thrilled"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.534153+00:00Z"
+  }
+}

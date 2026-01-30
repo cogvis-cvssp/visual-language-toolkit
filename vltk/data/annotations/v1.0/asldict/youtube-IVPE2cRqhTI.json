@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-IVPE2cRqhTI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/IVPE2cRqhTI.mp4",
+  "glosses": [
+    "introversion"
+  ],
+  "metadata": {
+    "word": "introversion",
+    "entry_word": "introversion",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/IVPE2cRqhTI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/introversion"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.990497+00:00Z"
+  }
+}

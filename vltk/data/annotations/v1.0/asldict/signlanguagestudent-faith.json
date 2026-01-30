@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-faith",
+  "dataset": "asldict",
+  "video_relative_path": "videos/faith.mp4",
+  "glosses": [
+    "religious belief"
+  ],
+  "metadata": {
+    "word": "religious belief",
+    "entry_word": "faith",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/faith.mp4",
+    "word_page_link": "https://www.signasl.org/sign/religious-belief"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.708906+00:00Z"
+  }
+}

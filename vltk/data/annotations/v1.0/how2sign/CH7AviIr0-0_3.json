@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CH7AviIr0-0_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CH7AviIr0-0-8-rgb_front.mp4",
+  "duration_sec": 18.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.32,
+      "end": 18.6,
+      "label": "The supplies that we're going to need for this is actually 2 disposable mascara wands, and we're also going to need our professional mascara.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The supplies that we're going to need for this is actually 2 disposable mascara wands, and we're also going to need our professional mascara.",
+  "metadata": {
+    "video_id": "CH7AviIr0-0",
+    "sentence_id": "CH7AviIr0-0_3",
+    "video_name": "CH7AviIr0-0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.452501+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-DUE-1282",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DUE-1282.mp4",
+  "glosses": [
+    "owe"
+  ],
+  "metadata": {
+    "word": "owe",
+    "entry_word": "owe",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/DUE-1282.mp4",
+    "word_page_link": "https://www.signasl.org/sign/owe"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.897319+00:00Z"
+  }
+}

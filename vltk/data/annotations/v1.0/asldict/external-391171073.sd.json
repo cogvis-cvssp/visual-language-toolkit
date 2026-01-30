@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391171073.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391171073.sd.mp4?s=76c05e470d65b017aec8c609b25abb4b36599a95&profile_id=164",
+  "glosses": [
+    "asparagus"
+  ],
+  "metadata": {
+    "word": "asparagus",
+    "entry_word": "asparagus",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391171073.sd.mp4?s=76c05e470d65b017aec8c609b25abb4b36599a95&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/asparagus"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.153200+00:00Z"
+  }
+}

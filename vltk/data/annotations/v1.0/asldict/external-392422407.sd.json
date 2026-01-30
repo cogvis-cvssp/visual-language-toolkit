@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392422407.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392422407.sd.mp4?s=630ede58528ed93961b37d466970410793b92c5f&profile_id=164",
+  "glosses": [
+    "secure"
+  ],
+  "metadata": {
+    "word": "secure",
+    "entry_word": "Procure",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392422407.sd.mp4?s=630ede58528ed93961b37d466970410793b92c5f&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/secure"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.473633+00:00Z"
+  }
+}

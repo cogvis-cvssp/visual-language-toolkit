@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392026401.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392026401.sd.mp4?s=7ee1d7baf4031f5b8c75c6f88e5b57a9b30e62dc&profile_id=164",
+  "glosses": [
+    "takeout"
+  ],
+  "metadata": {
+    "word": "takeout",
+    "entry_word": "exclude",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392026401.sd.mp4?s=7ee1d7baf4031f5b8c75c6f88e5b57a9b30e62dc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/takeout"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.218566+00:00Z"
+  }
+}

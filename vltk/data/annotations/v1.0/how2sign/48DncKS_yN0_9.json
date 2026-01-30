@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "48DncKS_yN0_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/48DncKS_yN0-8-rgb_front.mp4",
+  "duration_sec": 56.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 50.92,
+      "end": 56.16,
+      "label": "Start up close and the important thing is as you do the chest pass, you want to pass it thumbs down.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Start up close and the important thing is as you do the chest pass, you want to pass it thumbs down.",
+  "metadata": {
+    "video_id": "48DncKS_yN0",
+    "sentence_id": "48DncKS_yN0_9",
+    "video_name": "48DncKS_yN0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.898918+00:00Z"
+  }
+}

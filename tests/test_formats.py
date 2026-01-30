@@ -8,11 +8,9 @@ import pytest
 
 from vltk.data.core import PoseSequence
 from vltk.data.formats import (
+    list_formats,
     load_poses,
     save_poses,
-    list_formats,
-    WiLoRFormat,
-    SMPLXFormat,
 )
 
 
@@ -159,15 +157,25 @@ class TestH5FormatLoading:
                 detection_idx += num_dets
 
             f.create_dataset("frame_idx", data=frame_idx)
-            f.create_dataset("kpts_2d", data=np.random.randn(num_detections, 21, 2).astype(np.float16))
-            f.create_dataset("kpts_3d", data=np.random.randn(num_detections, 21, 3).astype(np.float16))
+            f.create_dataset(
+                "kpts_2d", data=np.random.randn(num_detections, 21, 2).astype(np.float16)
+            )
+            f.create_dataset(
+                "kpts_3d", data=np.random.randn(num_detections, 21, 3).astype(np.float16)
+            )
             f.create_dataset("right", data=np.random.randint(0, 2, num_detections).astype(bool))
 
             # MANO group
             mano = f.create_group("mano")
-            mano.create_dataset("global_orient", data=np.random.randn(num_detections, 1, 3, 3).astype(np.float16))
-            mano.create_dataset("hand_pose", data=np.random.randn(num_detections, 15, 3, 3).astype(np.float16))
-            mano.create_dataset("betas", data=np.random.randn(num_detections, 10).astype(np.float16))
+            mano.create_dataset(
+                "global_orient", data=np.random.randn(num_detections, 1, 3, 3).astype(np.float16)
+            )
+            mano.create_dataset(
+                "hand_pose", data=np.random.randn(num_detections, 15, 3, 3).astype(np.float16)
+            )
+            mano.create_dataset(
+                "betas", data=np.random.randn(num_detections, 10).astype(np.float16)
+            )
 
             # Metadata
             f.attrs["video_name"] = "test_video"

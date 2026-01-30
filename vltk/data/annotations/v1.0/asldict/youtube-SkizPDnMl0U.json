@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-SkizPDnMl0U",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SkizPDnMl0U.mp4",
+  "glosses": [
+    "rumble"
+  ],
+  "metadata": {
+    "word": "rumble",
+    "entry_word": "rumble",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/SkizPDnMl0U.mp4",
+    "word_page_link": "https://www.signasl.org/sign/rumble"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.155153+00:00Z"
+  }
+}

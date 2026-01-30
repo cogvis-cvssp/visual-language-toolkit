@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eYwnPtrnsWw_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eYwnPtrnsWw-8-rgb_front.mp4",
+  "duration_sec": 147.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 136.89,
+      "end": 147.47,
+      "label": "She has kind of wavy hair so I went in and drew some individual parallel lines in the areas where there is shadows on her hair.",
+      "tier": "translation"
+    }
+  ],
+  "text": "She has kind of wavy hair so I went in and drew some individual parallel lines in the areas where there is shadows on her hair.",
+  "metadata": {
+    "video_id": "eYwnPtrnsWw",
+    "sentence_id": "eYwnPtrnsWw_14",
+    "video_name": "eYwnPtrnsWw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.474521+00:00Z"
+  }
+}

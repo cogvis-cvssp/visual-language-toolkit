@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392544589.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392544589.sd.mp4?s=01b2cb0fac0bd0ec81bfb64781d5e356fd992750&profile_id=164",
+  "glosses": [
+    "under construction"
+  ],
+  "metadata": {
+    "word": "under construction",
+    "entry_word": "Under Construction",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392544589.sd.mp4?s=01b2cb0fac0bd0ec81bfb64781d5e356fd992750&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/under-construction"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.285648+00:00Z"
+  }
+}

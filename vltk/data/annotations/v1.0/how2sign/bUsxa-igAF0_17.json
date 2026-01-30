@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bUsxa-igAF0_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bUsxa-igAF0-8-rgb_front.mp4",
+  "duration_sec": 96.54,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.06,
+      "end": 96.54,
+      "label": "And, in fact, if I wanted to, I could put this back in the blender again, do the same process all over again.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And, in fact, if I wanted to, I could put this back in the blender again, do the same process all over again.",
+  "metadata": {
+    "video_id": "bUsxa-igAF0",
+    "sentence_id": "bUsxa-igAF0_17",
+    "video_name": "bUsxa-igAF0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.742503+00:00Z"
+  }
+}

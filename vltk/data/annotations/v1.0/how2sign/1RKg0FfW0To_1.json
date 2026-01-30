@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1RKg0FfW0To_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1RKg0FfW0To-5-rgb_front.mp4",
+  "duration_sec": 21.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 8.04,
+      "end": 21.94,
+      "label": "The shot put is a very popular olympic event which requires a lot of power and force to overcome the weight and gravity of an object such as the shot put itself.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The shot put is a very popular olympic event which requires a lot of power and force to overcome the weight and gravity of an object such as the shot put itself.",
+  "metadata": {
+    "video_id": "1RKg0FfW0To",
+    "sentence_id": "1RKg0FfW0To_1",
+    "video_name": "1RKg0FfW0To-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.076689+00:00Z"
+  }
+}

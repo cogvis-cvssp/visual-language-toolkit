@@ -1,0 +1,5393 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5742535342775657754",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5742535342775657754.mp4",
+  "duration_sec": 3552.07,
+  "segments": [
+    {
+      "start": 6.276,
+      "end": 9.926,
+      "label": "'British food is about more than what we put on our plates.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 9.926,
+      "end": 16.776,
+      "label": "'Our landscape, our climate and our history define what we grow and where we grow it.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 16.776,
+      "end": 21.466,
+      "label": "Ah! This is the mustard that built empires!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 21.466,
+      "end": 26.386,
+      "label": "'Each place, each region, each food has its own story to tell.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 26.386,
+      "end": 27.416,
+      "label": "Hoy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 28.726,
+      "end": 33.56,
+      "label": "It's the most dangerous kind of farming. I would rather fish for shark!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 33.56,
+      "end": 39.42,
+      "label": "'I'm exploring Britain to discover how our soils and seas have shaped our tastes and traditions",
+      "tier": "subtitle"
+    },
+    {
+      "start": 39.42,
+      "end": 43.12,
+      "label": "'because our food is who we are.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 43.12,
+      "end": 48.56,
+      "label": "Those were the shoes that were put on the cattle, so they would fit... They really shoe cattle. They have.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 48.56,
+      "end": 53.76,
+      "label": "'Alongside me on this journey, a horticulturalist, Alys Fowler,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 53.76,
+      "end": 55.82,
+      "label": "'botanist James Wong...'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 55.82,
+      "end": 58.87,
+      "label": "It's like a flavour trip, like I can see it's a mushroom,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 58.87,
+      "end": 62.48,
+      "label": "but my tongue's telling me it's something else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 62.48,
+      "end": 65.39,
+      "label": "'..archaeologist Alex Langlands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 65.39,
+      "end": 67.5,
+      "label": "'and historian Lucy Worsley.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 67.5,
+      "end": 72.89,
+      "label": "That is soft cheese. It makes itself! You just leave old milk lying around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 76.5,
+      "end": 78.75,
+      "label": "'This is the story of our food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 91.08,
+      "end": 96.14,
+      "label": "'This time, we're in the west of Scotland, a wild landscape",
+      "tier": "subtitle"
+    },
+    {
+      "start": 96.14,
+      "end": 100.22,
+      "label": "'where food tells a story of history, as well as of soil and climate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 100.22,
+      "end": 104.2,
+      "label": "'This is a place where food was once all about survival.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 104.2,
+      "end": 108.37,
+      "label": "'A place revolutionised by the coming of the railways.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 108.37,
+      "end": 112.97,
+      "label": "That's basically the most exciting thing I've ever done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 112.97,
+      "end": 113.01,
+      "label": "'I'm going to be travelling by all manner of trains, right through",
+      "tier": "subtitle"
+    },
+    {
+      "start": 113.01,
+      "end": 119.02,
+      "label": "the heart of the Western Highlands,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 119.02,
+      "end": 124.08,
+      "label": "'to see how a story of subsistence became a story of supply.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 124.08,
+      "end": 127.31,
+      "label": "'But my journey begins in the far north.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 130.5,
+      "end": 134.02,
+      "label": "'I'm starting here, where the land fights you at every turn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 134.02,
+      "end": 139.22,
+      "label": "'This is no place for big commercial agriculture. The soil is too thin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 139.22,
+      "end": 144.1,
+      "label": "'The slopes too steep. The earliest foods here were wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.17,
+      "end": 151.92,
+      "label": "'The red deer is Britain's largest and oldest native mammal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 151.92,
+      "end": 157.64,
+      "label": "'We've been killing and eating them since the end of the last Ice Age, around 10,000 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 160.69,
+      "end": 166.18,
+      "label": "'As people settled and began to farm, deer were pushed back into the wilderness of the Highlands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.18,
+      "end": 168.71,
+      "label": "'It's their last true stronghold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 171.66,
+      "end": 176.11,
+      "label": "'This is Attadale, 30,000 acres of Highland estate in Wester Ross.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 179.21,
+      "end": 182.82,
+      "label": "Tom Watson, pleased to meet you. Welcome to Attadale.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 182.82,
+      "end": 185.4,
+      "label": "'Tom Watson is Attadale's gamekeeper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 185.4,
+      "end": 190.04,
+      "label": "'He's a professional deerstalker, responsible for managing the deer on the estate.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 190.04,
+      "end": 194.82,
+      "label": "How many deer have you got altogether? On the two...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.82,
+      "end": 200.82,
+      "label": "The hinds, we've got probably about 650 to 700, you can never say exactly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 200.82,
+      "end": 203.72,
+      "label": "But that's pretty close to what we have.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.72,
+      "end": 206.96,
+      "label": "We probably have in the region of about 300 stags.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 206.96,
+      "end": 209.96,
+      "label": "That's a nice ratio for the boys. Yes, quite good. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.96,
+      "end": 213.01,
+      "label": "'Deer hunting is a tradition that reaches back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 213.01,
+      "end": 216.1,
+      "label": "'to before estates like this existed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 216.1,
+      "end": 220.84,
+      "label": "'Part of the deep-rooted belief that every Highlander had a right to a deer from the hill",
+      "tier": "subtitle"
+    },
+    {
+      "start": 220.84,
+      "end": 223.98,
+      "label": "'and a salmon from the river.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.98,
+      "end": 226.79,
+      "label": "How far have we got to go up the hill?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 226.79,
+      "end": 230.4,
+      "label": "It's eight miles from the bottom lodge up to the one at the top.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 230.4,
+      "end": 234.76,
+      "label": "'Since the demise of their last major predator, the wolf,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.76,
+      "end": 238.09,
+      "label": "'deer numbers have been steadily on the rise.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 238.09,
+      "end": 241.42,
+      "label": "'Nowadays, they're controlled, in order to limit their effect",
+      "tier": "subtitle"
+    },
+    {
+      "start": 241.42,
+      "end": 245.4,
+      "label": "'on the landscape and to prevent the deer from running out of food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 245.4,
+      "end": 249.99,
+      "label": "'Left to themselves, they'll overgraze and weaker animals will starve.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 249.99,
+      "end": 256.65,
+      "label": "It's necessary, is it? It has to be done because red deer have no natural enemies, apart from man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 256.65,
+      "end": 261.81,
+      "label": "A few get taken as calves by golden eagles and foxes, but as a rule,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.81,
+      "end": 267.76,
+      "label": "once they get into mature animals, there's nothing can do them any harm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.76,
+      "end": 270.85,
+      "label": "We have to control the numbers for their own benefit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.85,
+      "end": 274.32,
+      "label": "Traditionally, years ago, it used to be done as a sport,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.32,
+      "end": 276.81,
+      "label": "but now it's more of an industry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 276.81,
+      "end": 281.96,
+      "label": "What's the difference between doing it as a sport and doing it as an industry?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 281.96,
+      "end": 285.11,
+      "label": "Years ago, it was done by wealthy landowners",
+      "tier": "subtitle"
+    },
+    {
+      "start": 285.11,
+      "end": 288.29,
+      "label": "and the venison had no real value.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 288.29,
+      "end": 294.11,
+      "label": "Nowadays, venison is very much sought after. It's a healthy meat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 295.56,
+      "end": 298.75,
+      "label": "'For centuries, hunting was about the basic need to eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 298.75,
+      "end": 302.64,
+      "label": "'But shifts in land ownership transformed this ancient custom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 304.19,
+      "end": 304.23,
+      "label": "'After Queen Victoria adopted Balmoral as",
+      "tier": "subtitle"
+    },
+    {
+      "start": 304.23,
+      "end": 308.5,
+      "label": "her Scottish retreat in 1848,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 308.5,
+      "end": 312.48,
+      "label": "'all things Highland suddenly became fashionable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 313.94,
+      "end": 316.7,
+      "label": "'Stag hunting got the royal seal of approval",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.74,
+      "end": 320.17,
+      "label": "'and venison became a trophy rather than a subsistence staple.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 321.34,
+      "end": 325.33,
+      "label": "'Until recently, 95% of Scottish venison had to be exported,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 325.33,
+      "end": 329.41,
+      "label": "'but its popularity in Britain has grown rapidly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 329.41,
+      "end": 331.66,
+      "label": "'and demand now outstrips supply.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 333.62,
+      "end": 337.94,
+      "label": "'Before the stalk begins, Tom checks the rifle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 337.94,
+      "end": 342.11,
+      "label": "'and the ability of the shooter with some target practice.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 342.11,
+      "end": 345.11,
+      "label": "The rifle we're using today is a 308 Winchester.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.38,
+      "end": 350.78,
+      "label": "GUNSHOT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 352.42,
+      "end": 357.16,
+      "label": "'The idea is to hit a 10cm target at a distance of 100 metres.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 357.16,
+      "end": 361.24,
+      "label": "Would you like to take a shot, just to know what you're experiencing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 361.24,
+      "end": 364.47,
+      "label": "OK. I've never fired a gun, not even an airgun. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 364.51,
+      "end": 367.28,
+      "label": "This is empty, there's nothing in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 367.28,
+      "end": 373.05,
+      "label": "Put this hand back here and prop that up into your shoulder. Can't we go back to the pub and tell stories?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 373.05,
+      "end": 378.3,
+      "label": "Pull your bolt back, push it forward and down. Don't touch your trigger till you're ready for it to shoot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 378.3,
+      "end": 383.78,
+      "label": "Get your eye into there. Your man's a long way away, is he? Don't worry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.78,
+      "end": 388.75,
+      "label": "OK. I've only lost six ghillies so far this year. Another one won't make any difference.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 388.75,
+      "end": 392.74,
+      "label": "I'm going to have trouble with just hitting that mountain. You won't.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 392.74,
+      "end": 398.13,
+      "label": "Keep a good hold of it, keep a tight grip of it and get it onto your shoulder. Yeah. OK?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 401.55,
+      "end": 403.29,
+      "label": "GUNSHOT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.47,
+      "end": 408.54,
+      "label": "Is he alive, the geezer? Just about.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.54,
+      "end": 412.52,
+      "label": "'That's just outside, about half an inch, 11 o'clock.' That's all right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 412.52,
+      "end": 415.43,
+      "label": "Half an inch out of the dead centre at 11 o'clock.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 415.43,
+      "end": 420.07,
+      "label": "What are we saying, if that had been the deer? Dead, absolutely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 420.07,
+      "end": 425.32,
+      "label": "That's your first shot you've ever fired. I wouldn't be embarrassed about that. You should be happy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 429.21,
+      "end": 433.01,
+      "label": "'To find the herd, we have to head even higher into the hills.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 433.01,
+      "end": 437.04,
+      "label": "'There are no fences. The deer are free to wander anywhere.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 437.04,
+      "end": 440.13,
+      "label": "'They're wild animals and they're naturally wary.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 447.07,
+      "end": 450.63,
+      "label": "There's a group up in at the start of these cliffs up here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 450.63,
+      "end": 454.2,
+      "label": "The lowest of the cliffs, just on the left-hand edge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 454.2,
+      "end": 457.62,
+      "label": "There's a bunch of deer there. Where's this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 457.62,
+      "end": 459.82,
+      "label": "See the lowest of the cliffs here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 459.82,
+      "end": 463.9,
+      "label": "If you come to the left-hand edge, underneath,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 463.9,
+      "end": 467.88,
+      "label": "there's a bunch of deer standing in there. Gosh, there he is!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 467.88,
+      "end": 471.73,
+      "label": "How did you manage to do that? Those are big antlers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 471.73,
+      "end": 477.17,
+      "label": "He's not an enormous stag, but he's a shootable stag.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 477.17,
+      "end": 480.82,
+      "label": "He is looking right at us. Yes. He's looking at us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.82,
+      "end": 480.86,
+      "label": "In view of the fact that they're",
+      "tier": "subtitle"
+    },
+    {
+      "start": 480.86,
+      "end": 485.89,
+      "label": "there, what we'll do here, rather than have them spot us,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 485.89,
+      "end": 490.99,
+      "label": "we'll move on down to the end of the lake and we'll angle up and we'll come along,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 490.99,
+      "end": 493.29,
+      "label": "see if we can get up above him, OK? Brilliant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 499.39,
+      "end": 503.46,
+      "label": "'The weapon might be modern, but the basic skills of the stalk are ancient.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 503.46,
+      "end": 509.42,
+      "label": "'Like the first hunter gatherers and the clansmen who followed them, Tom uses the lie of the land as cover",
+      "tier": "subtitle"
+    },
+    {
+      "start": 509.42,
+      "end": 511.48,
+      "label": "'and keeps us downwind of the deer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 514.95,
+      "end": 519.68,
+      "label": "'The idea is to kill the animal without disturbing the rest of the herd.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 524.37,
+      "end": 527.7,
+      "label": "Sometimes, I've seen us crawling on our stomachs down a stream",
+      "tier": "subtitle"
+    },
+    {
+      "start": 527.7,
+      "end": 533.09,
+      "label": "probably for up to half a mile, just trying to keep out of sight",
+      "tier": "subtitle"
+    },
+    {
+      "start": 533.09,
+      "end": 536.84,
+      "label": "and then eventually the last little bit, you're on your stomach,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.84,
+      "end": 541.39,
+      "label": "you could be crawling through pools of water, over rocks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 541.39,
+      "end": 546.26,
+      "label": "You can't let them see or hear you, and certainly not let them smell you, or they're gone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 549.87,
+      "end": 551.75,
+      "label": "Do this, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 555.64,
+      "end": 558.64,
+      "label": "'The last few metres, we have to be extremely cautious.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 562.44,
+      "end": 564.27,
+      "label": "(Can you see him?)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 564.27,
+      "end": 568.81,
+      "label": "'James, who is shooting today, will aim for the animal's heart and lungs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.81,
+      "end": 573.5,
+      "label": "'The telescopic sight ensures absolute accuracy and a quick, clean kill.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 576.59,
+      "end": 579.5,
+      "label": "Just where is it, James? OK, shoot him now, James.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 579.5,
+      "end": 581.75,
+      "label": "GUNSHOT Well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.75,
+      "end": 583.49,
+      "label": "He's down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 583.49,
+      "end": 585.13,
+      "label": "He's dead.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 588.83,
+      "end": 593.66,
+      "label": "It's the first thing I've seen shot. It was kind of beautiful and terrible at the same time,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 593.66,
+      "end": 597.97,
+      "label": "which death ought to be, and made comprehensible to me because I had context.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 597.97,
+      "end": 603.734,
+      "label": "But to crawl up next to him and be there as he shoots it and suddenly Tom is the boss.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.734,
+      "end": 610.254,
+      "label": "He says, \"Kill it now.\" Falls over. That is what eating meat is about.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 610.254,
+      "end": 613.774,
+      "label": "What happened here on the mountain is the way it ought to be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 613.774,
+      "end": 617.144,
+      "label": "'All the meat from these deer will get eaten.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.144,
+      "end": 621.504,
+      "label": "'And so in this way, a sport for the rich and an essential task of land management",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.504,
+      "end": 624.504,
+      "label": "'provides food that is accessible to everyone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.634,
+      "end": 632.334,
+      "label": "'At times, the Highlands seemed an almost empty wilderness.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 632.334,
+      "end": 635.854,
+      "label": "'It is an unforgiving land where it's hard to grow anything.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 635.854,
+      "end": 639.414,
+      "label": "'What you planted here meant the difference between life and death.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 643.164,
+      "end": 647.574,
+      "label": "'To the south, in Argyll, mountains loom over the landscape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 647.574,
+      "end": 650.944,
+      "label": "'where horticulturalist Alys Fowler is digging up the truth",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.944,
+      "end": 654.784,
+      "label": "'behind a food that's deeply rooted in Highland history, the potato.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 657.834,
+      "end": 662.334,
+      "label": "This is Auchindrain. It's one of the last remaining townships in Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 662.334,
+      "end": 666.694,
+      "label": "Once upon a time, there were thousands of these all across the landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 666.694,
+      "end": 671.244,
+      "label": "They're small communal spaces where people paid rent to live",
+      "tier": "subtitle"
+    },
+    {
+      "start": 671.244,
+      "end": 673.494,
+      "label": "and work as a community on the land.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 677.054,
+      "end": 680.614,
+      "label": "'The key to survival here was getting the most out of the soil",
+      "tier": "subtitle"
+    },
+    {
+      "start": 680.614,
+      "end": 684.744,
+      "label": "'and nothing provided greater reward than the humble potato.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 684.744,
+      "end": 689.054,
+      "label": "'Packed with energy, they were excellent fuel for the working man or woman.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 692.014,
+      "end": 697.214,
+      "label": "Well, I'm here to do some potato digging. Traditionally, this was called tattie howking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 699.414,
+      "end": 703.774,
+      "label": "It's really quite hard work. So I'm going to find myself a few helpers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 704.944,
+      "end": 708.794,
+      "label": "CHILDREN SCREAM EXCITEDLY",
+      "tier": "subtitle"
+    },
+    {
+      "start": 710.764,
+      "end": 714.464,
+      "label": "How many of you guys have grown potatoes before?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 714.464,
+      "end": 718.544,
+      "label": "Do you grow potatoes at school? Yeah. So you know how to dig up a potato?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 718.544,
+      "end": 720.514,
+      "label": "ALL: Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 720.514,
+      "end": 727.074,
+      "label": "'The potato is now so much a British staple that it's easy to forget its South American roots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 727.074,
+      "end": 729.414,
+      "label": "'It arrived here in the 16th century",
+      "tier": "subtitle"
+    },
+    {
+      "start": 729.414,
+      "end": 734.624,
+      "label": "'and there can be few who know more about it than potato expert Alan Romans.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 734.624,
+      "end": 739.174,
+      "label": "Potatoes are the only crop that you can live on almost 100%.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 739.174,
+      "end": 742.214,
+      "label": "It lacks a couple of vitamins and that's all.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 742.214,
+      "end": 747.134,
+      "label": "I live on a lot of potatoes. You tend if you live on a lot of potatoes to be a particular shape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 747.134,
+      "end": 750.514,
+      "label": "Any idea what that would be? Potato?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 750.514,
+      "end": 753.514,
+      "label": "Bulgy. Yes! Yes, indeed!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 753.514,
+      "end": 757.214,
+      "label": "Stocky. A little bit high on the carbohydrate,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 757.214,
+      "end": 760.034,
+      "label": "but there's just enough protein there to get by.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 761.954,
+      "end": 765.794,
+      "label": "'In townships like Auchindrain, fertile land was in short supply.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 765.794,
+      "end": 770.624,
+      "label": "'Oats had long been the carbohydrate of choice and the Scots were initially suspicious",
+      "tier": "subtitle"
+    },
+    {
+      "start": 770.624,
+      "end": 777.044,
+      "label": "'of the new arrivals from the Americas, but potatoes had grown in the Andes and they could be grown",
+      "tier": "subtitle"
+    },
+    {
+      "start": 777.044,
+      "end": 780.984,
+      "label": "'in the unforgiving mountains of the Highlands if given a chance.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.984,
+      "end": 783.614,
+      "label": "So what did the Scottish think of potatoes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.614,
+      "end": 787.784,
+      "label": "when they first started appearing? Not a lot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 787.784,
+      "end": 791.204,
+      "label": "Potatoes became important on the European scale in Ireland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 791.204,
+      "end": 796.694,
+      "label": "first of all and by 1690, 90% of the population of Ireland were dependent on potatoes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.694,
+      "end": 799.874,
+      "label": "There wasn't a single potato grown in Scotland at that time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 799.874,
+      "end": 803.114,
+      "label": "It wasn't until a few generations later in the 18th century",
+      "tier": "subtitle"
+    },
+    {
+      "start": 803.114,
+      "end": 807.424,
+      "label": "that potatoes became anything like important in Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 807.424,
+      "end": 810.844,
+      "label": "But slowly they became accepted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 810.844,
+      "end": 814.264,
+      "label": "Very quickly, once society changed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 814.264,
+      "end": 818.114,
+      "label": "Potatoes are really the crop of change, of revolution.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 818.114,
+      "end": 821.864,
+      "label": "When people were put off the land into smaller bits of land,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 821.864,
+      "end": 824.914,
+      "label": "they could only survive on potatoes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 824.914,
+      "end": 830.164,
+      "label": "'The Western Highlands were once filled with thriving communities,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 830.164,
+      "end": 834.384,
+      "label": "'communities that all but vanished in the Highland Clearances.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 836.954,
+      "end": 842.674,
+      "label": "'Less than 30 miles from Auchindrain is Arichonan, a township cleared by force.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 842.674,
+      "end": 846.194,
+      "label": "'The clan system had begun to break down and landowners realised",
+      "tier": "subtitle"
+    },
+    {
+      "start": 846.194,
+      "end": 849.424,
+      "label": "'that sheep were far more profitable than tenants.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 849.424,
+      "end": 854.354,
+      "label": "'From the late 1700s, people began to be cleared from the land.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 854.354,
+      "end": 860.774,
+      "label": "'People were driven to the edges, to smallholdings known as crofts. But they still had potatoes.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 860.774,
+      "end": 865.784,
+      "label": "So all this land went over to sheep and all the people just had to move. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.784,
+      "end": 871.464,
+      "label": "The weird thing is, thanks to the fact they grew potatoes, the population went up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 871.464,
+      "end": 875.534,
+      "label": "People did move away to America and Canada,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.534,
+      "end": 878.444,
+      "label": "but the vast majority stayed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 878.444,
+      "end": 884.024,
+      "label": "They were indentured labourers... And that was just because they could survive off potatoes? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 884.064,
+      "end": 888.994,
+      "label": "And they lived potatoes. How much was potatoes part of their diet?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 888.994,
+      "end": 893.164,
+      "label": "One estimate is that three-quarters of the population",
+      "tier": "subtitle"
+    },
+    {
+      "start": 893.164,
+      "end": 898.084,
+      "label": "lived for three-quarters to 90% of the time on potatoes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.084,
+      "end": 902.354,
+      "label": "'Potatoes helped the Highlanders keep their heads above water,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 902.354,
+      "end": 904.794,
+      "label": "'as the world around them was changing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.834,
+      "end": 907.604,
+      "label": "'But nature had a cruel trick in store.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 907.604,
+      "end": 911.214,
+      "label": "'Ireland was hit by a devastating potato blight in the 1840s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 911.214,
+      "end": 913.374,
+      "label": "'And Scotland wasn't far behind.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 913.374,
+      "end": 919.654,
+      "label": "That's when the population in the Highlands really started to disintegrate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 919.654,
+      "end": 924.524,
+      "label": "The mass migration started from about 1849 on.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 924.524,
+      "end": 928.134,
+      "label": "It coincides exactly with blight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 928.134,
+      "end": 930.664,
+      "label": "That's the same as the Irish potato famine?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 930.664,
+      "end": 935.634,
+      "label": "Absolutely the same time, same disease. There were sporadic outbreaks of it before,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 935.634,
+      "end": 938.774,
+      "label": "but 1845 is the first year it was really serious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 938.774,
+      "end": 941.214,
+      "label": "1846, nothing grew.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 943.844,
+      "end": 947.964,
+      "label": "'The Clearances and the blight changed life in the Highlands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 947.964,
+      "end": 951.104,
+      "label": "'But Scotland didn't give up on the potato.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 951.104,
+      "end": 954.994,
+      "label": "'The crop's failure added impetus to a new movement in breeding,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 954.994,
+      "end": 959.634,
+      "label": "'a movement in which Scotland was to become a world leader.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 959.634,
+      "end": 963.714,
+      "label": "'The cooler climate here is excellent for breeding a disease-free crop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 963.714,
+      "end": 967.984,
+      "label": "'Breeders across the country started to compete to come up with varieties",
+      "tier": "subtitle"
+    },
+    {
+      "start": 967.984,
+      "end": 972.294,
+      "label": "'that could make their name and they still do.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.294,
+      "end": 975.434,
+      "label": "OK, you've got potatoes? More buckets for potatoes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 975.434,
+      "end": 975.474,
+      "label": "You guys did better than I thought.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 975.474,
+      "end": 981.534,
+      "label": "I thought you hadn't got many, but you've got lots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 981.534,
+      "end": 987.204,
+      "label": "'These days, nearly 77,000 acres of potatoes are being grown in Scotland.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.204,
+      "end": 989.784,
+      "label": "You got muddy!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 989.784,
+      "end": 993.674,
+      "label": "'A crop worth £186 million a year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 996.954,
+      "end": 1001.364,
+      "label": "'The potato had a slow start in Scotland, but it's earned its place here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1001.364,
+      "end": 1004.784,
+      "label": "'especially in the crofts and townships of the west.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1004.784,
+      "end": 1007.684,
+      "label": "'A food of survival and a food of progress.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1010.174,
+      "end": 1012.424,
+      "label": "'Head further west to the coast,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1012.424,
+      "end": 1016.314,
+      "label": "'and the mountains finally fall away into the Atlantic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1020.014,
+      "end": 1022.644,
+      "label": "'Highlanders driven from the land came here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1022.644,
+      "end": 1026.484,
+      "label": "'in search of sheltered harbours and the rich harvests of the sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1026.484,
+      "end": 1030.004,
+      "label": "'Archaeologist Alex Langlands is discovering how fish",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1030.004,
+      "end": 1032.864,
+      "label": "'landed in Mallaig was more than just a food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1032.864,
+      "end": 1035.014,
+      "label": "'It was a way of life.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1036.054,
+      "end": 1040.174,
+      "label": "The weather's not been brilliant for fishing recently here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1040.174,
+      "end": 1045.094,
+      "label": "We've got a number of boats in the harbour and they fish today for things like scallops,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1045.094,
+      "end": 1049.124,
+      "label": "sprats and prawns as well, but at one time, this harbour would have been",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1049.124,
+      "end": 1053.394,
+      "label": "teeming with boats for one thing in particular, and that was herring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1053.394,
+      "end": 1059.204,
+      "label": "'Clearances and the potato blight forced Highlanders to the coast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1059.204,
+      "end": 1062.444,
+      "label": "'By 1890, three-quarters of crofters in the west of Scotland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1062.444,
+      "end": 1066.424,
+      "label": "'relied on fishing for their main income.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1066.424,
+      "end": 1071.914,
+      "label": "'Herring were known as silver darlings. The men fished for them and the women prepared them for sale.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.914,
+      "end": 1074.394,
+      "label": "They were called herring girls.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1076.834,
+      "end": 1083.114,
+      "label": "'George Lawrie's family have been in the herring business for four generations, and in Mallaig,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1083.114,
+      "end": 1086.674,
+      "label": "'there are reminders of the industry everywhere.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1086.674,
+      "end": 1089.024,
+      "label": "So this is one of the original factories?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1089.024,
+      "end": 1091.464,
+      "label": "Yeah, one of the old ones still left.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1091.464,
+      "end": 1093.664,
+      "label": "'Today, it's a joiner's workshop.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1095.114,
+      "end": 1100.644,
+      "label": "This is where the bench was. You're cutting, bang a glass, in would come the herring on the bench.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1100.644,
+      "end": 1102.004,
+      "label": "And they all kept going.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1102.004,
+      "end": 1107.534,
+      "label": "You'd have a whole row of women here, and your mother was one of them. She worked here for a while, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1107.534,
+      "end": 1110.304,
+      "label": "'George's mother gutted herring here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1110.304,
+      "end": 1113.774,
+      "label": "'and his father worked in the chimney upstairs.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1113.774,
+      "end": 1120.004,
+      "label": "You had all of your kippers up here. Yes. You can still see the smoke blackening there on all the timbers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.004,
+      "end": 1121.934,
+      "label": "Yeah. It's original.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1121.934,
+      "end": 1126.614,
+      "label": "On a busy day in this area, you couldn't see for smoke.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1126.614,
+      "end": 1131.444,
+      "label": "If there was no wind, the smoke hung down over the village.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.444,
+      "end": 1136.554,
+      "label": "A lot of the women would have their washing on the line. They'd run to take the washing in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1136.554,
+      "end": 1139.514,
+      "label": "If the wind shifted, the smoke would drift over there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1139.514,
+      "end": 1144.244,
+      "label": "All of this smoke would be pouring out of the top of these smokeries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.244,
+      "end": 1146.734,
+      "label": "Your father and mother worked here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1146.734,
+      "end": 1150.574,
+      "label": "My mother had a spell down below, cutting, and Dad was smoking here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.574,
+      "end": 1154.094,
+      "label": "What's it like to stand here in the footsteps of your father",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.094,
+      "end": 1156.574,
+      "label": "and see his place of work?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1156.574,
+      "end": 1161.594,
+      "label": "Aye, it's great. I'm so pleased it's still there, you know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1163.884,
+      "end": 1166.884,
+      "label": "'Herring are a migratory species,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1166.884,
+      "end": 1172.234,
+      "label": "'the shoals skirting round the coast of Scotland all the way down to Norfolk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1172.234,
+      "end": 1175.564,
+      "label": "'The herring girls followed the fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1175.564,
+      "end": 1178.324,
+      "label": "'Barely out of their teens, they gutted,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1178.324,
+      "end": 1182.173,
+      "label": "'salted and packed herring from dawn to dusk.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1182.173,
+      "end": 1186.813,
+      "label": "'Herring time is here and along the east coast, the air is charged with the excitement",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1186.813,
+      "end": 1190.843,
+      "label": "'that comes before the big push. Knives are sharp and the girls are ready.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1190.843,
+      "end": 1196.193,
+      "label": "'No modern machinery could work faster or slicker than the flashing fingers of the Scots lassies",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1196.193,
+      "end": 1199.193,
+      "label": "'who come south every year to this urgent bustling job.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1201.353,
+      "end": 1204.393,
+      "label": "'The peak of the industry came in the early 20th century.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1204.393,
+      "end": 1209.173,
+      "label": "'By the 1970s, herring stocks had all but collapsed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1209.173,
+      "end": 1212.783,
+      "label": "'There are no longer any herring landed in Mallaig.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.783,
+      "end": 1217.103,
+      "label": "'The last traditional smoke house here is a family one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1217.103,
+      "end": 1222.963,
+      "label": "'Jaffy's is named after George's dad and now run by his son, Jeffrey.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1222.963,
+      "end": 1227.743,
+      "label": "This is where the herring girl really makes her money.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1227.743,
+      "end": 1232.663,
+      "label": "Jeffrey's going to show me how to gut a herring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.663,
+      "end": 1239.603,
+      "label": "'Herring were salted and packed for export or smoked into kippers. Either way, they had to be gutted.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.603,
+      "end": 1244.193,
+      "label": "What you're hoping to do is put the blade in there, twist and pull out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1247.473,
+      "end": 1253.573,
+      "label": "And take that long gut out. That's what you're looking... Simple. Simple.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1253.573,
+      "end": 1254.933,
+      "label": "Yeah, go for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1256.243,
+      "end": 1258.493,
+      "label": "It's not happening, Jeff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1261.023,
+      "end": 1264.723,
+      "label": "When you're pulling through, use the knife...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1264.723,
+      "end": 1266.973,
+      "label": "Twist the knife to cut as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1268.663,
+      "end": 1271.103,
+      "label": "I just pulled its face off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.103,
+      "end": 1273.583,
+      "label": "That's good. You're getting it out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.583,
+      "end": 1278.983,
+      "label": "If you hold the head, nick it off and then you need to take the bottom part out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1278.983,
+      "end": 1281.323,
+      "label": "That? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1281.323,
+      "end": 1286.343,
+      "label": "I'm worried it's going to snap. That's good. That's what you're looking for, yeah. Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1286.343,
+      "end": 1289.483,
+      "label": "How quickly would I be expected to do that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1289.483,
+      "end": 1293.133,
+      "label": "60 a minute. 60 a minute? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1293.133,
+      "end": 1295.153,
+      "label": "That's amazing. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1295.153,
+      "end": 1297.353,
+      "label": "That's one a second. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1297.353,
+      "end": 1300.593,
+      "label": "One, two, three, four, five...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1300.593,
+      "end": 1306.123,
+      "label": "That is amazing. I can't do it as fast as that. But that's what the girls would have done. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1307.673,
+      "end": 1310.903,
+      "label": "'The girls worked in teams of three. Two gutters and a packer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.403,
+      "end": 1316.903,
+      "label": "'Between them, they'd earn just one shilling per barrel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.123,
+      "end": 1324.123,
+      "label": "'These days, the herring are prepared by machine. But they're still smoked in the traditional way.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1324.123,
+      "end": 1326.513,
+      "label": "It would be a shame to lose him now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1328.103,
+      "end": 1330.683,
+      "label": "These were my grandfather's hooks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.683,
+      "end": 1333.503,
+      "label": "So you can understand how old they are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1334.813,
+      "end": 1337.293,
+      "label": "'The fish are hung in the brick kiln.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1338.843,
+      "end": 1343.713,
+      "label": "It goes 11 high, so you can imagine, we can put over a ton of kippers in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1343.713,
+      "end": 1347.283,
+      "label": "There's a lot of fish here. Keep them coming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1347.283,
+      "end": 1350.843,
+      "label": "This is a pretty risky job. Is this what you did as a lad?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1350.843,
+      "end": 1355.433,
+      "label": "Yes. There's one there, a swinger there. There's a swinger?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1355.433,
+      "end": 1359.283,
+      "label": "Is that what you call it when it's falling off? That's a swinger, aye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1360.733,
+      "end": 1366.033,
+      "label": "'Oak chips from old whisky barrels are lit to provide the smoke.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1366.033,
+      "end": 1369.363,
+      "label": "So you've got a fantastic...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.363,
+      "end": 1373.343,
+      "label": "an absolutely fantastic aroma there of...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1373.343,
+      "end": 1377.473,
+      "label": "That gives a good flavour. Definitely whisky in that. Lovely!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1377.473,
+      "end": 1380.943,
+      "label": "And does that find its way into the fish? It does, yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.943,
+      "end": 1384.123,
+      "label": "OK? Are we done? I've got to get out of here now!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1385.153,
+      "end": 1388.203,
+      "label": "Whoa!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1388.203,
+      "end": 1390.363,
+      "label": "Oh! Blimey!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1390.363,
+      "end": 1395.093,
+      "label": "Oh! That was... Your eye's going a bit! Gives me a good flavour!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1395.093,
+      "end": 1398.893,
+      "label": "Good taste. Good bit of whisky oak barrelled smoke there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1398.893,
+      "end": 1403.163,
+      "label": "The wind's kicking back. There's no electricity used there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.163,
+      "end": 1406.723,
+      "label": "It's all done by draught and oak shavings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1406.723,
+      "end": 1413.523,
+      "label": "The smoker in the war time, it's an important job, it was a reserved occupation. Really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1413.523,
+      "end": 1418.723,
+      "label": "That's an indication of how important this industry was then to Scotland, to Great Britain,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.723,
+      "end": 1421.533,
+      "label": "that the smoker himself was a reserved occupation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1421.533,
+      "end": 1424.913,
+      "label": "Didn't have to go and fight. He had more important work to do here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1426.273,
+      "end": 1428.283,
+      "label": "'The kippers are smoked overnight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.283,
+      "end": 1433.723,
+      "label": "'The Lawries like theirs jugged, steeping them in freshly boiled water for six minutes.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.723,
+      "end": 1438.883,
+      "label": "Fantastic aroma. There you go. There's yours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1438.923,
+      "end": 1442.443,
+      "label": "You pull the bone down, lift it off the bone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1446.753,
+      "end": 1448.443,
+      "label": "Mmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1448.443,
+      "end": 1450.363,
+      "label": "That's delicious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1451.633,
+      "end": 1458.053,
+      "label": "That really fills... Fills your mouth. It's a meaty fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1458.053,
+      "end": 1463.353,
+      "label": "That's the way to eat them, with your fingers. That's what you were given those for.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1463.353,
+      "end": 1466.543,
+      "label": "Taste of Mallaig. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1471.973,
+      "end": 1475.353,
+      "label": "'Scottish food used to be all about living off the land,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1475.353,
+      "end": 1478.963,
+      "label": "'catching, farming or growing what you could eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1478.963,
+      "end": 1482.243,
+      "label": "'Transport is the key to the story of the west of Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1482.243,
+      "end": 1484.913,
+      "label": "'This is a remote and wild landscape,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1484.913,
+      "end": 1489.043,
+      "label": "'revolutionised by the coming of the railways in the Victorian era.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1489.043,
+      "end": 1492.183,
+      "label": "'Rail meant food could travel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1492.183,
+      "end": 1495.653,
+      "label": "'Starting in Mallaig, I'm heading south to Glasgow and beyond.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1499.583,
+      "end": 1503.523,
+      "label": "This lovely old thing is the Jacobite, a steam service",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1503.523,
+      "end": 1507.413,
+      "label": "that runs regularly on the Mallaig extension of the West Highland Line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1507.413,
+      "end": 1507.453,
+      "label": "Once upon a time, it took livestock, herring,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1507.453,
+      "end": 1512.013,
+      "label": "kippers down south.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1512.013,
+      "end": 1517.683,
+      "label": "These days, as these people testify, it's more famous for its role in the Harry Potter films.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1521.103,
+      "end": 1525.703,
+      "label": "Abracadabra! You've turned me into a...not very good TV presenter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1525.703,
+      "end": 1528.743,
+      "label": "How did you manage that? That's an incredible spell!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1528.743,
+      "end": 1534.323,
+      "label": "'Mallaig was built on herring and fresh fish needed to get to market quickly.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1534.323,
+      "end": 1539.993,
+      "label": "The line here opened in 1901 and connected Mallaig to the rest of the world.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1548.993,
+      "end": 1552.233,
+      "label": "That's basically the most exciting thing I've ever done!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.233,
+      "end": 1555.233,
+      "label": "How many of these do you need? As much as I can get.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.233,
+      "end": 1555.273,
+      "label": "Three to four tonnes you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.273,
+      "end": 1558.043,
+      "label": "burn in this whole journey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1558.043,
+      "end": 1561.043,
+      "label": "So I can do some more. Keep on going. This is serious!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1566.903,
+      "end": 1571.213,
+      "label": "'Within a single generation, the railways expanded across Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1571.213,
+      "end": 1575.573,
+      "label": "'They allowed the wealthy to journey to their Highland estates in style,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1575.573,
+      "end": 1580.873,
+      "label": "'but these were also working trains that delivered some of Scotland's best produce to market.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1586.263,
+      "end": 1590.393,
+      "label": "I'm not drunk. It's just the way that I walk. Hello. Neil. Pleased to meet you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1590.393,
+      "end": 1594.983,
+      "label": "'Neil MacLeod has lived and worked along this line for 25 years.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1597.983,
+      "end": 1601.173,
+      "label": "Until the trains came along, they were pretty cut off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1601.173,
+      "end": 1604.403,
+      "label": "The train opened up Mallaig. there was nothing in Mallaig.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1604.403,
+      "end": 1609.563,
+      "label": "There was a road that went as far as Arisaig up to 1815,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1609.563,
+      "end": 1612.843,
+      "label": "but there a path but no set road to Mallaig itself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1612.843,
+      "end": 1617.763,
+      "label": "When it was first built when the railway line went straight along to the pier itself...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1617.763,
+      "end": 1624.283,
+      "label": "Literally... Onto the pier itself. The trains would come alongside, the ladies would gut the herring",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1624.283,
+      "end": 1628.923,
+      "label": "and they would pack it into the large barrels and they'd be picked up and put on the trains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1628.923,
+      "end": 1631.973,
+      "label": "The trains, sometimes in the height of the season,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1631.973,
+      "end": 1637.133,
+      "label": "there would be three or four night trains leaving every night. Livestock as well. Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1637.133,
+      "end": 1640.928,
+      "label": "There was a mart in Fort William and there they would have sheep,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1640.928,
+      "end": 1644.158,
+      "label": "about 5,000 sheep a year would be coming in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1644.158,
+      "end": 1647.158,
+      "label": "And also the lairds as well, living down in London,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1647.158,
+      "end": 1651.848,
+      "label": "they wanted to go up onto their estates and doing a bit of fishing and shooting as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1651.848,
+      "end": 1655.508,
+      "label": "The arrival of the trains broadened the possibilities for Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1655.508,
+      "end": 1659.958,
+      "label": "It opened up. Anywhere that the trains went, everybody could see the potential",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1659.958,
+      "end": 1664.878,
+      "label": "and immediately industry started building up on either side of it. It was a huge development.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1671.818,
+      "end": 1675.428,
+      "label": "'I'm continuing through the Highlands towards the cities",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1675.428,
+      "end": 1677.638,
+      "label": "'and markets of the south.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1681.428,
+      "end": 1683.208,
+      "label": "'Here, the mountains pull back",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1683.208,
+      "end": 1686.308,
+      "label": "'to reveal the lush grassland of Ayrshire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1687.428,
+      "end": 1690.058,
+      "label": "'This is dairy country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1693.148,
+      "end": 1697.558,
+      "label": "'Historian Lucy Worsley is discovering how a 17th-century recipe",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1697.558,
+      "end": 1700.558,
+      "label": "'changed cheesemaking here for ever.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1701.818,
+      "end": 1705.718,
+      "label": "It's really hard to find out about the lives of farmers in history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1705.718,
+      "end": 1710.308,
+      "label": "They don't leave many records. But this farm is just outside Dunlop in Ayrshire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1710.308,
+      "end": 1715.178,
+      "label": "These are Ayrshire cows and here we have got a written account from the 1790s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1715.178,
+      "end": 1715.218,
+      "label": "This gentleman says in the Statistical Account of Scotland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1715.218,
+      "end": 1721.608,
+      "label": "that Dunlop is all about cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1721.608,
+      "end": 1727.088,
+      "label": "He says that cheese is the great and almost the only business of this village, Dunlop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1727.088,
+      "end": 1730.558,
+      "label": "'Ann Dorward is a local cheese maker",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1730.558,
+      "end": 1733.938,
+      "label": "'and she still produces cheese from her Ayrshire herd.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1733.938,
+      "end": 1736.278,
+      "label": "So, what's the plan, boss?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1736.278,
+      "end": 1741.858,
+      "label": "We're going to get them milked this afternoon, so you can get them into the byre, tie them up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1741.858,
+      "end": 1744.808,
+      "label": "chain them up and then we'll start milking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1747.808,
+      "end": 1752.168,
+      "label": "'Ayrshire cattle turn Ayrshire grass into high quality milk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1752.168,
+      "end": 1756.158,
+      "label": "'They're a native, local breed closely linked to the land.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1757.698,
+      "end": 1763.328,
+      "label": "'For subsistence farmers in the west of Scotland, meat was a luxury.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1763.328,
+      "end": 1767.638,
+      "label": "'Instead, they kept their cows for milk, butter and cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1767.638,
+      "end": 1772.518,
+      "label": "'This was usually a job for the women. They skimmed milk to make butter and the rest was left",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1772.518,
+      "end": 1779.598,
+      "label": "'to warm, go sour and thicken. It was put into a cloth bag to separate the curds from the whey.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1779.598,
+      "end": 1785.028,
+      "label": "This one's been draining overnight. That's right. There's some good squidgy stuff in here!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1785.028,
+      "end": 1790.608,
+      "label": "That's curd. That's a curd. Aye. Mmm. It feels nice. Oh, there's some more dripping out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1790.608,
+      "end": 1794.408,
+      "label": "But that's essentially it. That is soft cheese. That's soft cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1794.408,
+      "end": 1799.608,
+      "label": "It makes itself. You just leave old milk lying around. Sometimes this happens in my fridge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1799.608,
+      "end": 1806.218,
+      "label": "That looks delicious. Crowdie. Crowdie. Is it called that throughout Scotland?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1806.218,
+      "end": 1810.298,
+      "label": "Yeah. It was traditionally a cheese of the Highlands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1810.298,
+      "end": 1817.328,
+      "label": "It would be made daily and eaten quite quickly. And do you eat it every day? Not every day, no.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1819.398,
+      "end": 1822.208,
+      "label": "'Crowdie was fresh and didn't keep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1822.208,
+      "end": 1828.158,
+      "label": "'Harder, longer lasting cheeses were tricky to make and recipes highly sought after.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1828.158,
+      "end": 1831.858,
+      "label": "'In the 1680s, a native of Dunlop called Barbara Gilmour",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1831.858,
+      "end": 1836.038,
+      "label": "'returned to her homeland after spending more than a decade in Ireland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1836.038,
+      "end": 1839.268,
+      "label": "'She'd fled to escape religious turbulence in Scotland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1839.268,
+      "end": 1843.868,
+      "label": "'and she came back with a recipe for full fat hard cheese.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1843.868,
+      "end": 1849.068,
+      "label": "There aren't any portraits of Barbara that survived or contemporary written records,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1849.068,
+      "end": 1854.508,
+      "label": "but there is something. Here we've got the stone that marks her burial spot. 1732.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1854.548,
+      "end": 1859.378,
+      "label": "Here's her name, Barbara Gilmour, and we've still got her cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1863.228,
+      "end": 1865.618,
+      "label": "'Barbara's was a groundbreaking cheese.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1865.618,
+      "end": 1870.628,
+      "label": "'Her method spread right across Scotland by the end of the 18th century.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1870.628,
+      "end": 1873.678,
+      "label": "'Dunlop became the Scottish equivalent of Cheddar.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1873.678,
+      "end": 1879.018,
+      "label": "'It's a name that isn't so familiar today, and that's because it fell from favour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1879.018,
+      "end": 1882.208,
+      "label": "'as milk production became centralised.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1884.038,
+      "end": 1889.198,
+      "label": "'When Ann started cheesemaking in the 1980s, she resurrected Barbara's recipe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1890.508,
+      "end": 1895.568,
+      "label": "'She uses starter culture and rennet to get the process going.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1895.568,
+      "end": 1900.588,
+      "label": "The big difference is that here we're using the whole milk, not just the skimmed milk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1900.588,
+      "end": 1903.398,
+      "label": "That's right, aye. It's whole milk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1903.398,
+      "end": 1906.028,
+      "label": "That was unique in Barbara Gilmour's days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1906.028,
+      "end": 1910.198,
+      "label": "She was the first person make this cheese with whole milk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1910.198,
+      "end": 1914.418,
+      "label": "And it made such a difference to the cheese. It's a whole new ball game.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1914.418,
+      "end": 1917.838,
+      "label": "You can make a long-lasting cheese, you can store it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1917.838,
+      "end": 1921.678,
+      "label": "you can transport it long distances. That's right, aye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1921.678,
+      "end": 1926.648,
+      "label": "It would make life easier being able to sell it further afield and keep it longer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1926.648,
+      "end": 1930.168,
+      "label": "So, it's a massive transformation from cheesemaking?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1930.168,
+      "end": 1934.008,
+      "label": "It goes from being a daily job in the farmhouse for the family,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1934.008,
+      "end": 1935.888,
+      "label": "it becomes a business.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1935.888,
+      "end": 1938.558,
+      "label": "A product that can be marketed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1938.558,
+      "end": 1940.718,
+      "label": "It's big business in Dunlop, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1940.718,
+      "end": 1944.278,
+      "label": "This milk, you want to dive into it cos it looks so creamy and delicious,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1944.278,
+      "end": 1947.648,
+      "label": "but I think you'd be cross if I were to do that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1949.438,
+      "end": 1953.558,
+      "label": "Once the milk is set, it cut up and then heated gently",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1953.558,
+      "end": 1957.688,
+      "label": "to speed up the separation of the curds and the whey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1961.198,
+      "end": 1965.088,
+      "label": "Oh, it's quite warm this, 27 degrees, it's warm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1965.088,
+      "end": 1966.498,
+      "label": "It'd be delicious in there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1966.498,
+      "end": 1968.418,
+      "label": "Aye, it would be nice and cosy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1968.418,
+      "end": 1972.448,
+      "label": "'The curds are then drained and packed into moulds.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1972.448,
+      "end": 1973.948,
+      "label": "Oh, it's really heavy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1976.338,
+      "end": 1980.138,
+      "label": "I thought that milkmaids just faffed around in their dairies,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1980.138,
+      "end": 1981.498,
+      "label": "sort of mixing things,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1981.498,
+      "end": 1984.028,
+      "label": "I didn't think they had to do heavy lifting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1984.028,
+      "end": 1989.238,
+      "label": "'The soil, the climate and the lush Ayrshire grass",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1989.238,
+      "end": 1992.278,
+      "label": "'all help to give the cheese its characteristic flavour.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1996.828,
+      "end": 1999.688,
+      "label": "'As does several months in the maturing room.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2001.988,
+      "end": 2005.738,
+      "label": "'This is a cheese that can keep and be sold somewhere else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2005.738,
+      "end": 2010.188,
+      "label": "'it's a long way from the short shelf-life of crowdie.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2010.188,
+      "end": 2012.158,
+      "label": "We have to check the cheeses, don't we?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2012.158,
+      "end": 2015.908,
+      "label": "Aye, we need to turn them, brush them to keep the mould under control,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2015.908,
+      "end": 2018.578,
+      "label": "and turn them all the time when they're ripening.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2018.578,
+      "end": 2021.068,
+      "label": "So, how often do you have to turn them over?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2021.068,
+      "end": 2023.318,
+      "label": "Well, to start with every two or three days,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2023.318,
+      "end": 2025.888,
+      "label": "when they first come in here. Every two or three days?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2025.888,
+      "end": 2029.318,
+      "label": "Aye, and then after they've developed a rind you can do it a wee bit less.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2029.318,
+      "end": 2033.018,
+      "label": "They need a lot of looking after. Aye, it's a lot of work looking after these.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2035.688,
+      "end": 2037.798,
+      "label": "Oh. And then you get a wee plug out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2041.458,
+      "end": 2043.608,
+      "label": "That's really nice, let's have some more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2043.608,
+      "end": 2043.648,
+      "label": "It's quite a nice, mild,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2043.648,
+      "end": 2046.048,
+      "label": "nutty flavour,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2046.048,
+      "end": 2049.048,
+      "label": "the Dunlop cheese tends to get a much sharper aftertaste",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2049.048,
+      "end": 2050.688,
+      "label": "once it's very mature.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2050.688,
+      "end": 2053.128,
+      "label": "Is that what people want, strong-tasting cheese?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2053.128,
+      "end": 2056.368,
+      "label": "Yeah, looking for something a wee bit more special.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2056.368,
+      "end": 2058.518,
+      "label": "Extreme cheese experiences.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2060.438,
+      "end": 2063.118,
+      "label": "So, your milk has been turned into gold.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2063.118,
+      "end": 2066.818,
+      "label": "Well, a little bit of gold, maybe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2075.728,
+      "end": 2079.238,
+      "label": "I'm heading south by steam, next stop, Fort William.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2081.058,
+      "end": 2085.478,
+      "label": "The fish wagons that brought herring from Mallaig are long since gone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2085.478,
+      "end": 2087.588,
+      "label": "Freight still travels on this line,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2087.588,
+      "end": 2089.878,
+      "label": "and these days it has its own trains.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2089.878,
+      "end": 2093.778,
+      "label": "I'm hitching a ride on one of the regular freight services.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2093.778,
+      "end": 2096.308,
+      "label": "Good morning, how you doing, John?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2096.308,
+      "end": 2098.468,
+      "label": "Step aboard, sir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2100.908,
+      "end": 2103.478,
+      "label": "John Thompson is going to be my guide.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2103.478,
+      "end": 2105.078,
+      "label": "Make yourself at home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2105.078,
+      "end": 2110.838,
+      "label": "I could get used to having my own, my own train pick me up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2112.718,
+      "end": 2114.078,
+      "label": "Thanks for stopping.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2114.078,
+      "end": 2115.108,
+      "label": "No worries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2116.658,
+      "end": 2117.828,
+      "label": "See you, John.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2122.328,
+      "end": 2126.078,
+      "label": "Freight nowadays tends to be more industrial than edible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2126.078,
+      "end": 2129.268,
+      "label": "These trains regularly haul bauxite for the aluminium industry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2134.328,
+      "end": 2138.358,
+      "label": "From Fort William, the line runs across Rannoch Moor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2138.358,
+      "end": 2141.408,
+      "label": "one of Britain's last great wildernesses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2143.048,
+      "end": 2145.908,
+      "label": "The line here took five years to build.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2145.908,
+      "end": 2150.968,
+      "label": "It literally floats across the bog on layers of turf and brushwood.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2156.828,
+      "end": 2159.878,
+      "label": "Much of the line is single track.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2164.568,
+      "end": 2168.128,
+      "label": "So, why have we stopped here? What are we waiting for?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2168.128,
+      "end": 2171.548,
+      "label": "It's a single track, and the train, the passenger train from Glasgow",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2171.548,
+      "end": 2173.468,
+      "label": "is coming up the line from Tyndrum Upper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2173.468,
+      "end": 2175.208,
+      "label": "And that bit where it spurs off,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2175.208,
+      "end": 2177.408,
+      "label": "we're just hoping they set the points right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2177.408,
+      "end": 2179.658,
+      "label": "I can guarantee they're set correctly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2179.658,
+      "end": 2181.348,
+      "label": "I can see them from here, so...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2181.348,
+      "end": 2184.208,
+      "label": "Well, OK, but if they weren't, and it comes straight for us,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2184.208,
+      "end": 2186.508,
+      "label": "what is the procedure? Follow me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2186.508,
+      "end": 2189.878,
+      "label": "OK, out of the train. Out of the train.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2189.878,
+      "end": 2193.208,
+      "label": "In the early days of the railways,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2193.208,
+      "end": 2193.248,
+      "label": "the signalman would hand out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2193.248,
+      "end": 2196.208,
+      "label": "an actual brass token,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2196.208,
+      "end": 2198.458,
+      "label": "giving you permission to use the line,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2198.458,
+      "end": 2200.288,
+      "label": "you would have to grab the token",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2200.288,
+      "end": 2203.428,
+      "label": "as he passed through each section of the track.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2205.438,
+      "end": 2207.978,
+      "label": "Now, it's all done electronically.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2215.518,
+      "end": 2218.708,
+      "label": "2010, have the Bridge of Orchy, Upper Tyndrum on display, over.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2222.928,
+      "end": 2224.618,
+      "label": "When the line gets too slippery,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2224.618,
+      "end": 2228.928,
+      "label": "sand is blasted under the leading wheels to add traction.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2228.928,
+      "end": 2231.878,
+      "label": "That's not the only safety feature.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2231.878,
+      "end": 2234.978,
+      "label": "This is your genuine dead man's pedal?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2234.978,
+      "end": 2236.568,
+      "label": "That is the dead man's pedal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2236.568,
+      "end": 2238.918,
+      "label": "This is for when you're being attacked by Indians",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2238.958,
+      "end": 2241.028,
+      "label": "and you get hit by an arrow? That's it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2241.068,
+      "end": 2244.588,
+      "label": "So, as long as you got your foot on it, you keep going forwards.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2244.588,
+      "end": 2247.538,
+      "label": "I keep control of the brake, yes. If I take my foot off,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2247.538,
+      "end": 2251.198,
+      "label": "and I keep it off for about six or seven seconds, the emergency brakes come in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2251.198,
+      "end": 2254.198,
+      "label": "But what if you die and slump forward?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2254.198,
+      "end": 2256.498,
+      "label": "Aha, I knew you were going to ask that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2256.498,
+      "end": 2258.698,
+      "label": "You have to reset it every minute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2258.698,
+      "end": 2260.198,
+      "label": "So, how do you do that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2260.198,
+      "end": 2262.918,
+      "label": "Take your foot up and down.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2262.918,
+      "end": 2265.638,
+      "label": "I'm travelling on towards Glasgow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2267.138,
+      "end": 2270.038,
+      "label": "The West of Scotland is a patchwork of landscapes,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2270.038,
+      "end": 2273.608,
+      "label": "all bathed in the warmth of the North Atlantic drift,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2273.608,
+      "end": 2275.718,
+      "label": "and the plentiful rain that it brings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2280.778,
+      "end": 2284.618,
+      "label": "To the west, in Argyll, in the cool, moist months of autumn,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2284.618,
+      "end": 2287.478,
+      "label": "Highland forests and plantations come to life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2293.898,
+      "end": 2298.258,
+      "label": "Botanist James Wong is searching for a gourmet food for free,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2298.258,
+      "end": 2300.508,
+      "label": "a food that has often been overlooked.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2302.058,
+      "end": 2304.778,
+      "label": "The Italians are crazy about porcini,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2304.778,
+      "end": 2308.528,
+      "label": "and the French made chanterelle into a national institution,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2308.528,
+      "end": 2310.778,
+      "label": "but to us British, well, shall we say,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2310.778,
+      "end": 2314.108,
+      "label": "we're a little bit more reticent about eating wild mushrooms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2314.108,
+      "end": 2315.658,
+      "label": "But it is such a shame,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2315.658,
+      "end": 2317.338,
+      "label": "in a beautiful forest like this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2317.338,
+      "end": 2321.188,
+      "label": "it's probably one of the best places in Europe to find edible wild mushrooms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2322.588,
+      "end": 2324.938,
+      "label": "We are unfamiliar with mushrooms,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2324.938,
+      "end": 2327.228,
+      "label": "because we've never really needed them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2327.228,
+      "end": 2330.938,
+      "label": "On the continent, hunger forced people to eat what they could.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2330.938,
+      "end": 2332.388,
+      "label": "As an island nation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2332.388,
+      "end": 2336.798,
+      "label": "there's always been something else for us to catch or grow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2336.798,
+      "end": 2339.088,
+      "label": "Fungi are neither plant nor animal.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2339.088,
+      "end": 2342.558,
+      "label": "They're a form of life based on decay -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2342.558,
+      "end": 2345.098,
+      "label": "they're nature's recyclers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2346.548,
+      "end": 2349.308,
+      "label": "Here on the shores of Loch Awe",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2349.308,
+      "end": 2354.468,
+      "label": "is a mosaic of natural forest, parklands, and plantation.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2354.468,
+      "end": 2356.348,
+      "label": "Perfect, if you're a mushroom,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2356.348,
+      "end": 2359.908,
+      "label": "or a mushroom hunter, like Dick Peebles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2359.908,
+      "end": 2363.238,
+      "label": "How did you get in to fungi? Did you start with plants or with fungi?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2363.238,
+      "end": 2366.048,
+      "label": "Started with everything, with butterflies and birds,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2366.048,
+      "end": 2368.488,
+      "label": "but try making money out of that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2368.488,
+      "end": 2370.928,
+      "label": "You've got a fantastically moist climate here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2370.928,
+      "end": 2372.658,
+      "label": "you can see from all these mosses,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2372.658,
+      "end": 2374.908,
+      "label": "this is, technically, temperate rainforest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2374.908,
+      "end": 2377.158,
+      "label": "like you get in New Zealand and north Japan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2377.158,
+      "end": 2380.488,
+      "label": "Exactly, it's called the North Atlantic temperate rainforest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2380.488,
+      "end": 2382.688,
+      "label": "We're joining head chef, Gary Goldie,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2382.688,
+      "end": 2385.638,
+      "label": "who spends each morning foraging for wild mushrooms",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2385.638,
+      "end": 2388.358,
+      "label": "to put on his restaurant menu.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2388.358,
+      "end": 2391.788,
+      "label": "Most of them are with in five minutes' walk of his kitchen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2391.788,
+      "end": 2395.628,
+      "label": "Do you know that one? I think I've had this in a risotto - do the French cook it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2395.628,
+      "end": 2398.438,
+      "label": "Yes, it's often called the chanterelle. In France they call it the girolle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2398.438,
+      "end": 2401.818,
+      "label": "If you ask for chanterelles over there, here's what you get.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2401.818,
+      "end": 2403.828,
+      "label": "I thought you had to be in the south of France,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2403.828,
+      "end": 2405.518,
+      "label": "in like a Provencal woodland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2405.518,
+      "end": 2407.908,
+      "label": "Scotland is the best place to get...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2407.908,
+      "end": 2408.898,
+      "label": "Why doesn't anyone pick them here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2408.898,
+      "end": 2412.788,
+      "label": "Well, we do. We do. Everybody does.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2412.788,
+      "end": 2414.938,
+      "label": "Most of the ones you get in London would have come from Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2414.938,
+      "end": 2415.828,
+      "label": "I had no idea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2415.828,
+      "end": 2417.898,
+      "label": "Scottish girolles are on the menu all over the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2417.898,
+      "end": 2420.328,
+      "label": "You're going to tell me you can get caviar out here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2420.328,
+      "end": 2424.268,
+      "label": "They need constant water, which they don't get on the continent, that's the secret.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2424.268,
+      "end": 2427.408,
+      "label": "They love acid soils, which we've got plenty of here in Scotland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2427.408,
+      "end": 2429.288,
+      "label": "and a constant supply of water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2429.288,
+      "end": 2432.898,
+      "label": "From a little primordium the size of a match head, to a pickable size,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2432.898,
+      "end": 2436.088,
+      "label": "that's about three weeks, it's a really slow, slow grower.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2436.088,
+      "end": 2438.948,
+      "label": "And it will become like a piece of cork if it dries out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2438.948,
+      "end": 2441.288,
+      "label": "Therefore, a continental summer's no use for it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2441.288,
+      "end": 2443.068,
+      "label": "but a Scottish summer is perfect.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2443.068,
+      "end": 2447.428,
+      "label": "Before the advent of mushroom farming in the late 18th century,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2447.428,
+      "end": 2450.058,
+      "label": "all our mushrooms came from the wild.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2450.058,
+      "end": 2453.898,
+      "label": "There are thousands of varieties, but only a fraction are edible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2453.898,
+      "end": 2457.458,
+      "label": "If you know what you're looking for, some are quite extraordinary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2457.458,
+      "end": 2461.068,
+      "label": "Tell me this is edible, because it doesn't look all that appetising.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2461.068,
+      "end": 2462.988,
+      "label": "Only when it's cooked.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2462.988,
+      "end": 2466.838,
+      "label": "This one's known as Scarletina bolete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2466.838,
+      "end": 2469.088,
+      "label": "There's a fascinating aspect to this particular fungus,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2469.088,
+      "end": 2472.278,
+      "label": "which is an impressive colour change in the flesh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2472.278,
+      "end": 2479.538,
+      "label": "The flesh will change colour quite dramatically from yellow to blue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2479.538,
+      "end": 2482.208,
+      "label": "That's amazing! Is that the, the kind of chemicals",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2482.208,
+      "end": 2484.178,
+      "label": "in the mushrooms reacting to air? Oxidation?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2484.218,
+      "end": 2486.478,
+      "label": "Oxidation seems to me a likely bet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2486.478,
+      "end": 2488.538,
+      "label": "And when you cook with this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2488.538,
+      "end": 2490.698,
+      "label": "That will go back to yellow, won't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2490.698,
+      "end": 2492.428,
+      "label": "Yes, it turns back to yellow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2492.428,
+      "end": 2496.278,
+      "label": "You can rewind the reaction? That is brilliant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2496.278,
+      "end": 2502.838,
+      "label": "Fungi can be highly toxic, from the indigestible to the deadly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2502.838,
+      "end": 2504.808,
+      "label": "Identification is key.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2504.808,
+      "end": 2507.998,
+      "label": "Dick regards the Millers Milk Cap as an unsung delicacy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2507.998,
+      "end": 2509.968,
+      "label": "It's a shame you haven't got more of these,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2509.968,
+      "end": 2512.688,
+      "label": "because it's got characteristics that develop when it's an adult,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2512.688,
+      "end": 2515.498,
+      "label": "that help you identify it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2515.498,
+      "end": 2518.358,
+      "label": "But have a smell of that, see what you think it smells like.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2520.888,
+      "end": 2523.138,
+      "label": "I can see why it's called Millers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2523.138,
+      "end": 2526.648,
+      "label": "You've worked that out for yourself!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2526.648,
+      "end": 2530.118,
+      "label": "I was going to say, it smells just like cake batter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2530.118,
+      "end": 2534.758,
+      "label": "'But there are poisonous mushrooms that look just like the Millers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2534.758,
+      "end": 2537.758,
+      "label": "'so you need an expert to identify it.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2537.758,
+      "end": 2538.938,
+      "label": "When it's more like this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2538.938,
+      "end": 2541.798,
+      "label": "it's especially important to know what it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2541.798,
+      "end": 2544.698,
+      "label": "If you feel the top of it, this one is slightly dry,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2544.698,
+      "end": 2546.198,
+      "label": "but it should feel like chamois leather,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2546.198,
+      "end": 2550.468,
+      "label": "like kid glove leather. That makes sense. You've already identified the smell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2550.468,
+      "end": 2552.908,
+      "label": "So it's not only the morphology, how it looks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2552.908,
+      "end": 2555.858,
+      "label": "it's the texture as well that you are using, because we don't",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2555.858,
+      "end": 2558.338,
+      "label": "do that in botany, it's how it looks and occasionally how it smells.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2558.338,
+      "end": 2562.988,
+      "label": "The texture, the smell, taste, and the habit as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2562.988,
+      "end": 2565.418,
+      "label": "Is the taste not a great one if it's toxic?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2565.418,
+      "end": 2567.058,
+      "label": "You find out once you poisoned yourself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2567.058,
+      "end": 2570.668,
+      "label": "I've identified that mushroom the last couple of years by smell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2570.668,
+      "end": 2574.748,
+      "label": "Mushrooms are the fruiting bodies of an underground rootlike system,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.748,
+      "end": 2576.528,
+      "label": "known as mycelium.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2576.528,
+      "end": 2579.998,
+      "label": "You only know about this hidden world when mushrooms pop up",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2579.998,
+      "end": 2581.358,
+      "label": "to release their spores.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2581.358,
+      "end": 2584.268,
+      "label": "Go round there, they start round here, they go down here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2584.268,
+      "end": 2588.488,
+      "label": "and then right round the back, they go all the way round there as well. This is a ring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2588.488,
+      "end": 2592.468,
+      "label": "So this is a sign that there is a route under the ground that these are following,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2592.468,
+      "end": 2596.358,
+      "label": "and just sending up, almost like a submarine sends up a periscope.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2596.358,
+      "end": 2598.278,
+      "label": "Sending up a fruiting body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2598.278,
+      "end": 2600.018,
+      "label": "So, what's this we've got here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2600.018,
+      "end": 2603.858,
+      "label": "This is hedgehog fungus, and you'll see in a second why",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2603.858,
+      "end": 2606.628,
+      "label": "it's called hedgehog fungus, but it's absolutely lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2606.628,
+      "end": 2612.998,
+      "label": "This is a Grade A mushroom - this is like a top drawer ingredient right outside my back door.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2612.998,
+      "end": 2615.958,
+      "label": "It's like flaky cream.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2615.958,
+      "end": 2617.408,
+      "label": "Flaky texture, but cream.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2617.408,
+      "end": 2619.658,
+      "label": "It's also got a beautiful mushroom flavour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2619.658,
+      "end": 2621.578,
+      "label": "Yeah, that's lovely. A fresh flavour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2622.898,
+      "end": 2625.148,
+      "label": "In just a couple of hours,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2625.148,
+      "end": 2628.848,
+      "label": "we have found more than 20 varieties of edible mushroom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2628.848,
+      "end": 2632.828,
+      "label": "It takes skill and experience to identify them all,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2632.828,
+      "end": 2635.648,
+      "label": "and you have to be sure they're safe to eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2636.678,
+      "end": 2639.488,
+      "label": "First, I'm sampling the Miller on its own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2639.488,
+      "end": 2642.018,
+      "label": "I know it looks sort of pathetic on its own.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2642.018,
+      "end": 2644.408,
+      "label": "I feel very guilty that there's so many people,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2644.408,
+      "end": 2646.798,
+      "label": "but I'm the only one who is allowed to eat it, but that's my perk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2646.798,
+      "end": 2648.018,
+      "label": "Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2648.018,
+      "end": 2651.628,
+      "label": "Don't tell me what it tastes like - I'm going to have a guess myself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2651.628,
+      "end": 2653.088,
+      "label": "Go on then.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2657.208,
+      "end": 2658.988,
+      "label": "I just...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2658.988,
+      "end": 2663.118,
+      "label": "eggs, kind of like eggs, kind of like steak?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2663.118,
+      "end": 2666.538,
+      "label": "Then Gary prepares the Scarletina bolete.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2666.538,
+      "end": 2670.568,
+      "label": "It turns blue when cut, but changes again in the frying pan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2670.568,
+      "end": 2672.208,
+      "label": "The blue has gone now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2672.208,
+      "end": 2675.628,
+      "label": "Yes, it's really yellow as well, almost a saffrony yellow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2680.178,
+      "end": 2682.008,
+      "label": "Lemon flavoured mushroom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2684.868,
+      "end": 2687.118,
+      "label": "Gary designs dishes to match every mushroom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2688.338,
+      "end": 2690.958,
+      "label": "These are angel wings served with skate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2690.958,
+      "end": 2692.318,
+      "label": "Right, there you go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2692.318,
+      "end": 2694.288,
+      "label": "Why, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2694.288,
+      "end": 2696.028,
+      "label": "You're not going to get rid of me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2696.028,
+      "end": 2697.058,
+      "label": "They're delicious, Gary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2698.648,
+      "end": 2700.998,
+      "label": "That does taste like crispy pork.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2700.998,
+      "end": 2702.868,
+      "label": "Mm-hm, that's crispy pork.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2703.998,
+      "end": 2707.928,
+      "label": "It's like a flavour trip, like, I can see it's a mushroom,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2707.928,
+      "end": 2710.088,
+      "label": "but my tongue is telling me it's something else.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2710.088,
+      "end": 2711.168,
+      "label": "That's fantastic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2711.168,
+      "end": 2715.998,
+      "label": "I'm amazed that each one has a totally distinct flavour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2715.998,
+      "end": 2720.258,
+      "label": "This is crisp, and fresh, and meaty. It's just delicious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2722.138,
+      "end": 2725.888,
+      "label": "This is so weird. It's barbecue sauce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2728.558,
+      "end": 2729.638,
+      "label": "Curry?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2729.638,
+      "end": 2731.418,
+      "label": "That's messed up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2731.418,
+      "end": 2732.968,
+      "label": "That's curry leaves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2737.368,
+      "end": 2741.828,
+      "label": "Before today, I thought I loved wild mushrooms,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2741.828,
+      "end": 2745.008,
+      "label": "because I had no idea what they really were compared to now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2745.008,
+      "end": 2747.968,
+      "label": "I didn't know that so many things came in a mushroom-shaped package,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2747.968,
+      "end": 2752.753,
+      "label": "but taste of coconut, of curry, of aniseed, of everything but mushroom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2752.753,
+      "end": 2758.233,
+      "label": "I mean, this is serious gourmet food that's growing out there in the car park, and no-one has a clue.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2758.233,
+      "end": 2762.823,
+      "label": "I'm travelling through the West of Scotland by rail,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2762.823,
+      "end": 2765.973,
+      "label": "but my freight train can only take me so far.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2773.613,
+      "end": 2775.903,
+      "label": "This is Mossend in Glasgow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2775.903,
+      "end": 2779.233,
+      "label": "one of the main rail freight centres for Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2779.233,
+      "end": 2781.533,
+      "label": "Thanks. All the best.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2781.533,
+      "end": 2783.643,
+      "label": "'I'm changing trains to make the short journey",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2783.643,
+      "end": 2788.653,
+      "label": "'to the coast in search of a seaside treat with a continental flavour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2790.013,
+      "end": 2793.303,
+      "label": "'Scotland has always been open to outside influences.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2793.303,
+      "end": 2799.533,
+      "label": "It was the northernmost outpost of Norman Empire, and from the 13th to the 16th centuries,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2799.533,
+      "end": 2802.913,
+      "label": "the Auld Alliance forged a strong bond with France.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2802.913,
+      "end": 2804.873,
+      "label": "But if there's one culture that left its mark on Scottish food,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2804.873,
+      "end": 2806.613,
+      "label": "it's the Italians.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2807.873,
+      "end": 2813.313,
+      "label": "In the 1890s, thousands of families fled the poverty of central and southern Italy for Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2813.313,
+      "end": 2817.163,
+      "label": "They didn't travel in lovely, comfy trains like this - a lot of them walked.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2817.163,
+      "end": 2820.773,
+      "label": "Most of them would have been looking for a passage to America,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2820.773,
+      "end": 2820.813,
+      "label": "and some of them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2820.813,
+      "end": 2822.553,
+      "label": "found a reason to stay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2824.383,
+      "end": 2827.753,
+      "label": "Glasgow was one of the first ports of call, and Italians found",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2827.753,
+      "end": 2832.583,
+      "label": "a living to be made selling ice cream and fish and chips,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2832.583,
+      "end": 2835.533,
+      "label": "a tradition now etched so deeply into the food culture",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2835.533,
+      "end": 2839.143,
+      "label": "that it's hard to imagine Scotland without it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2839.143,
+      "end": 2843.413,
+      "label": "The train's brought me to the coast, and this is the ferry to Millport,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2843.413,
+      "end": 2846.883,
+      "label": "favoured destination of Glasgow daytrippers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2848.753,
+      "end": 2851.573,
+      "label": "The Ritz Cafe is a Millport institution,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2851.573,
+      "end": 2855.973,
+      "label": "a little piece of Italy that's been here for over 100 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2857.803,
+      "end": 2860.753,
+      "label": "The current owner, known as Fast Scoop Luigi,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2860.753,
+      "end": 2864.783,
+      "label": "is continuing the family tradition of making ice cream on the premises.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2866.053,
+      "end": 2869.433,
+      "label": "So, this is a bucket of cream, fresh from the cow, is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2869.433,
+      "end": 2872.573,
+      "label": "It looks like it. Absolutely, absolutely. What have you got in there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2872.573,
+      "end": 2877.163,
+      "label": "It's ice cream mix, made to our recipe, for generations and generations.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2877.163,
+      "end": 2878.243,
+      "label": "Is it a secret recipe?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2878.243,
+      "end": 2880.443,
+      "label": "It is, you buy the cafe, you get the secret.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2885.263,
+      "end": 2888.363,
+      "label": "How long is it going to take? 15 to 20 minutes. How will you know when it's done?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2888.363,
+      "end": 2890.903,
+      "label": "Cos it'll look like ice cream. It'll look like ice cream!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2890.903,
+      "end": 2894.323,
+      "label": "Are there any special savoury things you do?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2894.323,
+      "end": 2898.213,
+      "label": "The hot peas. Hot peas, right, I've heard of those, and what are those,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2898.213,
+      "end": 2901.123,
+      "label": "apart from just being hot peas?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2901.123,
+      "end": 2905.333,
+      "label": "It's a typical seaside tradition, on the West Coast, it's hot peas,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2905.333,
+      "end": 2910.403,
+      "label": "which have been steeped overnight, and we add our magic ingredient into it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2910.403,
+      "end": 2912.743,
+      "label": "More secrets? Is it the same stuff as the ice cream?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2912.743,
+      "end": 2915.373,
+      "label": "More or less, yes. Have you got any of those knocking around here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2915.373,
+      "end": 2920.763,
+      "label": "Yes, I can make you a batch at. Can we have some of those while we're waiting the ice cream? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2920.763,
+      "end": 2921.883,
+      "label": "Marrowfat peas.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2923.663,
+      "end": 2927.233,
+      "label": "You could live off those. You certainly could. That and ice cream.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2927.233,
+      "end": 2930.183,
+      "label": "You haven't thought of making that into an ice cream?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2930.183,
+      "end": 2932.853,
+      "label": "Somehow, I don't think that would go. Probably not.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2932.853,
+      "end": 2937.453,
+      "label": "'By 1905, there were well over 300 Italian cafes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2937.453,
+      "end": 2939.883,
+      "label": "'and takeaways in Glasgow alone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2939.883,
+      "end": 2942.133,
+      "label": "'They were family businesses and still are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2944.343,
+      "end": 2947.243,
+      "label": "'Maria Righetti's grandfather set up The Ritz.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2947.243,
+      "end": 2950.673,
+      "label": "Making ice cream probably wasn't as simple then as it is now. No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2950.673,
+      "end": 2953.153,
+      "label": "When I was young, I had a paddle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2953.153,
+      "end": 2956.383,
+      "label": "and you had to stir it all the time like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2956.383,
+      "end": 2959.243,
+      "label": "You had to keep stirring it. Here you go, guys.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2959.243,
+      "end": 2962.103,
+      "label": "'Her son-in-law, Luigi, now runs it.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2963.893,
+      "end": 2967.353,
+      "label": "When did your family first come here then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2967.353,
+      "end": 2971.153,
+      "label": "I believe my grandfather found this sceptred isle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2971.153,
+      "end": 2974.393,
+      "label": "about 100 years ago, perhaps more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2974.393,
+      "end": 2977.153,
+      "label": "That's my grandfather.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2977.153,
+      "end": 2981.793,
+      "label": "And my father Toni Coia. He was the youngest of 11 or 12 children.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2981.793,
+      "end": 2985.313,
+      "label": "They came over, walking... All the way from Italy?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2985.313,
+      "end": 2989.063,
+      "label": "It took two years, stopping at various places, including London.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2989.063,
+      "end": 2992.113,
+      "label": "But could he read and write? No. He couldn't? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2992.113,
+      "end": 2994.313,
+      "label": "And he didn't speak English.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2995.953,
+      "end": 2999.373,
+      "label": "The shop was handed down through the generations. So it started...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2999.373,
+      "end": 3001.863,
+      "label": "There's always been a Coia in the shop.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3001.863,
+      "end": 3004.953,
+      "label": "And the first one was your grandfather and he was called...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3004.953,
+      "end": 3007.203,
+      "label": "Luigi Coia. Then my uncle, Michael.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3007.203,
+      "end": 3009.593,
+      "label": "His wife was a Coia and he was Michael Valente.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3009.593,
+      "end": 3011.333,
+      "label": "And then after that? My father.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3011.333,
+      "end": 3015.783,
+      "label": "And then after that? My husband and I. And then now?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3015.783,
+      "end": 3019.253,
+      "label": "Now, it's Luigi and Angela. And Angela is your daughter? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3019.253,
+      "end": 3022.013,
+      "label": "Come on, that's ready now, Luigi. Right, here we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3023.193,
+      "end": 3025.533,
+      "label": "You perfectionists, I don't know!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3027.643,
+      "end": 3029.943,
+      "label": "When you think how long it would have taken",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3029.943,
+      "end": 3033.453,
+      "label": "old Signor Coia in the early 20th Century or late 19th Century...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3033.453,
+      "end": 3038.233,
+      "label": "A long time. Right, are you ready for your cone? Absolutely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3038.233,
+      "end": 3041.703,
+      "label": "Would you like raspberry sauce on? Whatever you say.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3041.703,
+      "end": 3044.143,
+      "label": "Do you think I should have raspberry sauce on it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3044.143,
+      "end": 3046.633,
+      "label": "Yes, I think should have raspberry on it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3048.593,
+      "end": 3052.253,
+      "label": "There you go. Not one flake, but two flakes. One flake, two flakes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3052.253,
+      "end": 3055.953,
+      "label": "There you go. It looks like a rabbit that's been hit by a car!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3055.953,
+      "end": 3058.813,
+      "label": "That's home-made raspberry sauce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3060.033,
+      "end": 3061.813,
+      "label": "That's nice. That's good stuff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3066.503,
+      "end": 3068.893,
+      "label": "It's delicious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3068.893,
+      "end": 3070.583,
+      "label": "Ice cream at the Scottish seaside",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3070.583,
+      "end": 3073.493,
+      "label": "is a mark of the resilient spirit that dominates the West.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3073.493,
+      "end": 3077.243,
+      "label": "People have made a life here and they've also made a future.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3082.913,
+      "end": 3087.083,
+      "label": "To the north, the coastline fractures and brakes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3087.083,
+      "end": 3089.753,
+      "label": "Deep sea lochs slice inland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3089.753,
+      "end": 3093.043,
+      "label": "Islands reach out into the Atlantic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3094.913,
+      "end": 3097.963,
+      "label": "This is my last stop and it's the one place",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3097.963,
+      "end": 3101.103,
+      "label": "that the great Victorian railways never reached.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3102.273,
+      "end": 3105.133,
+      "label": "Remote is one word for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3106.773,
+      "end": 3110.243,
+      "label": "This is South Uist. It's in the Outer Hebrides.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3110.243,
+      "end": 3114.083,
+      "label": "It's as far from anything as anywhere in Britain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3114.083,
+      "end": 3116.473,
+      "label": "It's so windy, even trees don't grow here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3116.473,
+      "end": 3118.493,
+      "label": "So it's pretty hard to imagine",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3118.493,
+      "end": 3120.743,
+      "label": "how you could eke out a living off the land.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3124.073,
+      "end": 3127.213,
+      "label": "After the Clearances, crofting was the traditional way of life",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3127.213,
+      "end": 3129.183,
+      "label": "in the Western Highlands and islands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3129.183,
+      "end": 3133.023,
+      "label": "Keeping a few sheep and cattle and fishing on the side.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3134.903,
+      "end": 3137.333,
+      "label": "I've learned the landscape of the West of Scotland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3137.333,
+      "end": 3140.243,
+      "label": "isn't a place for large-scale crops or livestock",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3140.243,
+      "end": 3142.543,
+      "label": "but it is rich in natural resources -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3142.543,
+      "end": 3146.343,
+      "label": "sheltered sea lochs with clean water and strong currents.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3146.343,
+      "end": 3151.213,
+      "label": "40 years ago, a new industry was pioneered in these lochs,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3151.213,
+      "end": 3153.133,
+      "label": "an industry that now produces",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3153.133,
+      "end": 3155.763,
+      "label": "Scotland's biggest food export - salmon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3158.203,
+      "end": 3161.903,
+      "label": "It's a parachute I need really, rather than a lifejacket!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3161.903,
+      "end": 3164.993,
+      "label": "It's quite a long way down. Be careful. Be safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3164.993,
+      "end": 3167.103,
+      "label": "Nick Joy is a salmon farmer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3167.103,
+      "end": 3170.713,
+      "label": "This is just one of the sites his company manages",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3170.713,
+      "end": 3173.293,
+      "label": "in the north-west of Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3175.353,
+      "end": 3178.123,
+      "label": "It must get rougher than this, though. It does.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3178.123,
+      "end": 3180.843,
+      "label": "But you don't get much more than a metre wave here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3180.843,
+      "end": 3182.763,
+      "label": "That's about as big as it gets.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3184.823,
+      "end": 3187.173,
+      "label": "Wild salmon cluster in the rivers of the East,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3187.173,
+      "end": 3190.963,
+      "label": "but farmed salmon is a story of the West.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3190.963,
+      "end": 3195.753,
+      "label": "The deep sea lochs can support what has become a £1 billion industry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3197.533,
+      "end": 3200.813,
+      "label": "So how did you arrive at this spot? What's good about this spot?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3200.813,
+      "end": 3204.42,
+      "label": "Its depth, its current. You're basically trying to get good water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3204.42,
+      "end": 3207.52,
+      "label": "It's simple. Good water and shelter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3207.52,
+      "end": 3209.63,
+      "label": "Shelter from the surrounding island?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3209.63,
+      "end": 3212.68,
+      "label": "Yes, but shelter from big wind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3214.03,
+      "end": 3217.18,
+      "label": "Scotland's waters aren't exactly the calmest in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3217.18,
+      "end": 3220.22,
+      "label": "If you imagine, we're in a big loch here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3220.22,
+      "end": 3224.11,
+      "label": "and all the water is going to leave and it's going to come back in again,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3224.11,
+      "end": 3227.11,
+      "label": "so what we gain from that is that the water's moving.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3227.11,
+      "end": 3229.93,
+      "label": "So we get lots of oxygenated water moving through our pens",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3229.93,
+      "end": 3232.79,
+      "label": "and we get a strong current and that's good for fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3232.79,
+      "end": 3236.21,
+      "label": "Currents that change and move means that the fish have to adjust",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3236.21,
+      "end": 3239.16,
+      "label": "and that's good for muscles. It's just the same as us.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3239.16,
+      "end": 3241.51,
+      "label": "And that's why your modern farmed salmon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3241.51,
+      "end": 3244.69,
+      "label": "is a more muscular thing than it used to be. It should be.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3244.69,
+      "end": 3244.73,
+      "label": "There was a time when you could",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3244.73,
+      "end": 3248.07,
+      "label": "tell a piece of farmed salmon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3248.07,
+      "end": 3250.41,
+      "label": "just from the thick veins of fat going through it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3250.41,
+      "end": 3252.57,
+      "label": "These fellows aren't going to have that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3252.57,
+      "end": 3255.57,
+      "label": "They'll have good fat lines. Again, it's like a lot of things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3255.57,
+      "end": 3257.44,
+      "label": "It's where the fat is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3257.44,
+      "end": 3259.83,
+      "label": "You want the right fat in the right places.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3259.83,
+      "end": 3263.77,
+      "label": "The easiest test is the taste. It's just a different flavour.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3263.77,
+      "end": 3269.49,
+      "label": "This young industry has flourished in the wildest and most remote corners of this part of Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3269.49,
+      "end": 3272.3,
+      "label": "Come and see them closer up because this net is now lifted",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3272.3,
+      "end": 3276.15,
+      "label": "and the fish are going to be swum from that pen there to this one.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3276.15,
+      "end": 3279.95,
+      "label": "This one has no fish in it and it's clean. That's a dirty net.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3279.95,
+      "end": 3283.93,
+      "label": "So what we're doing is trying to make sure that the nets are always clean",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3283.93,
+      "end": 3288.2,
+      "label": "because the way they get their oxygen is from the water around the pens.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3288.2,
+      "end": 3292.23,
+      "label": "How deep is it? When it's down fully, it's 10 metres deep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3292.23,
+      "end": 3296.31,
+      "label": "Some farms use chemicals to clean their nets but here,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3296.31,
+      "end": 3299.82,
+      "label": "they raise them and allow them to clean and dry in the famous Uist winds.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3299.82,
+      "end": 3303.71,
+      "label": "The salmon just swim through into the new pen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3303.71,
+      "end": 3306.29,
+      "label": "Just like sheep. Once one goes... Huge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3306.29,
+      "end": 3309.85,
+      "label": "That's probably around four kilos.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3309.85,
+      "end": 3314.59,
+      "label": "The big fish in here will be around nine or 10 kilos.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3315.95,
+      "end": 3320.54,
+      "label": "When salmon farming started, it wasn't quite so sophisticated.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3320.54,
+      "end": 3325.42,
+      "label": "The Victorians had built inland hatcheries, but salmon need time at sea to mature.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3327.62,
+      "end": 3333.01,
+      "label": "And it wasn't until 1968 that a research team near Fort William",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3333.01,
+      "end": 3335.03,
+      "label": "successfully raised fish in a sea loch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3338.82,
+      "end": 3341.36,
+      "label": "The early years were like a gold rush.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3341.36,
+      "end": 3344.22,
+      "label": "Everybody wanted to be a salmon farmer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3345.2,
+      "end": 3347.4,
+      "label": "Alan Anderson now manages this site",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3347.4,
+      "end": 3350.54,
+      "label": "and he remembers when things were a lot more basic.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3350.54,
+      "end": 3353.78,
+      "label": "The enclosures, the pens the fish are kept in,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3353.78,
+      "end": 3356.5,
+      "label": "you were looking at equipment that was made of wood.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3356.5,
+      "end": 3358.61,
+      "label": "It was 12 feet by 12 feet.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3358.61,
+      "end": 3362.08,
+      "label": "And here we are sitting on a steel structure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3362.08,
+      "end": 3365.55,
+      "label": "and each individual pen is 24 metres by 24 metres.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3365.55,
+      "end": 3368.83,
+      "label": "So they literally had wooden boxes at sea. More or less.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3368.83,
+      "end": 3372.39,
+      "label": "And they would take young salmon, chuck them in, wait for them to grow?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3372.39,
+      "end": 3374.59,
+      "label": "That's almost how it was.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3374.59,
+      "end": 3379.23,
+      "label": "There was quite a sizeable start to the industry here in the Hebrides",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3379.23,
+      "end": 3382.75,
+      "label": "because the water is good and clean and it's a good environment to work in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3382.75,
+      "end": 3384.72,
+      "label": "There's almost a ready workforce.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3384.72,
+      "end": 3386.59,
+      "label": "What happened was, you had crofters",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3386.59,
+      "end": 3389.78,
+      "label": "who were struggling to make a living and they saw an opportunity.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3389.78,
+      "end": 3392.13,
+      "label": "\"Oh, this fish farming looks interesting.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3392.13,
+      "end": 3396.58,
+      "label": "They would have a couple of pens at the end of the croft in the sea just out from the site.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3396.58,
+      "end": 3398.78,
+      "label": "Put a net in there, put some fish in there,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3398.78,
+      "end": 3401.78,
+      "label": "feed it and they made a reasonable living.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3401.78,
+      "end": 3404.78,
+      "label": "But then, as the industry grew, they were too small",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3404.82,
+      "end": 3408.3,
+      "label": "and they couldn't supply the markets and keep up with the demand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3408.3,
+      "end": 3410.03,
+      "label": "So bigger companies came in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3411.91,
+      "end": 3413.88,
+      "label": "So how many fish have you got?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3413.88,
+      "end": 3416.46,
+      "label": "Between 500,000 and 600,000 in a year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3419.55,
+      "end": 3422.13,
+      "label": "The first harvest of farmed salmon near Fort William",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3422.13,
+      "end": 3425.22,
+      "label": "netted 14 tonnes of fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3425.22,
+      "end": 3428.55,
+      "label": "Now, producers grow more than 140,000 tonnes a year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3430.0,
+      "end": 3432.44,
+      "label": "A fish caught in a river is subsistence food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3432.44,
+      "end": 3436.19,
+      "label": "A fish farmed and smoked can be sold worldwide.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3437.36,
+      "end": 3440.08,
+      "label": "At this farm, the smokehouse is on-site",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3440.08,
+      "end": 3440.12,
+      "label": "and it's Iain MacRury's job",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3440.12,
+      "end": 3443.36,
+      "label": "to produce salmon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3443.36,
+      "end": 3446.55,
+      "label": "that will be sold as far afield as America and Japan.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3446.55,
+      "end": 3450.77,
+      "label": "So, some kit. We'll give you some hats. That's a hat?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3452.55,
+      "end": 3452.59,
+      "label": "And boots as well? yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3452.59,
+      "end": 3454.94,
+      "label": "I'll get you some boots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3454.94,
+      "end": 3457.47,
+      "label": "Some of the fish is cold smoked",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3457.47,
+      "end": 3460.24,
+      "label": "but the rest is hot smoked to a secret recipe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3461.51,
+      "end": 3465.21,
+      "label": "This is a very rare opportunity you are getting. Really?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3465.21,
+      "end": 3467.65,
+      "label": "Not many people taste this coming out of the oven.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3470.79,
+      "end": 3472.62,
+      "label": "And again, each fish varies.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3474.21,
+      "end": 3476.04,
+      "label": "Texture and taste.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3480.21,
+      "end": 3482.69,
+      "label": "It's very addictive. That's pretty amazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3483.96,
+      "end": 3486.12,
+      "label": "A unique taste. That's so buttery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3487.57,
+      "end": 3491.55,
+      "label": "It's got a kind of woody... A very oaky taste.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3491.55,
+      "end": 3494.13,
+      "label": "The outside is all woody and oaky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3494.17,
+      "end": 3498.54,
+      "label": "It's like a steak on the outside and then just so fresh inside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3498.54,
+      "end": 3500.6,
+      "label": "One of the best tastes in the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3503.55,
+      "end": 3505.81,
+      "label": "This salmon farm as part of the modern story",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3505.81,
+      "end": 3507.59,
+      "label": "of the West of Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3507.59,
+      "end": 3510.59,
+      "label": "Food here was once all about survival.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3510.59,
+      "end": 3515.51,
+      "label": "Now, it's about fantastic produce delivered to a world market.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3515.51,
+      "end": 3520.06,
+      "label": "Food that has been shaped by history as much as by the wild landscape.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3550.06,
+      "end": 3552.07,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5742535342775657754"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5742535342775657754.vtt",
+    "converted_at": "2026-01-28T11:32:42.145680+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1inaLz6I4pE_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1inaLz6I4pE-11-rgb_front.mp4",
+  "duration_sec": 31.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.94,
+      "end": 31.98,
+      "label": "So right now as I said we are using this garage light and it's very easy for me to control it, I just point it away from my model if I want.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So right now as I said we are using this garage light and it's very easy for me to control it, I just point it away from my model if I want.",
+  "metadata": {
+    "video_id": "1inaLz6I4pE",
+    "sentence_id": "1inaLz6I4pE_1",
+    "video_name": "1inaLz6I4pE-11-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.719440+00:00Z"
+  }
+}

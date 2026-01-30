@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1cDoGd8wPfw_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1cDoGd8wPfw-5-rgb_front.mp4",
+  "duration_sec": 26.68,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.45,
+      "end": 26.68,
+      "label": "So just keeping in your head two and four.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So just keeping in your head two and four.",
+  "metadata": {
+    "video_id": "1cDoGd8wPfw",
+    "sentence_id": "1cDoGd8wPfw_7",
+    "video_name": "1cDoGd8wPfw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.481745+00:00Z"
+  }
+}

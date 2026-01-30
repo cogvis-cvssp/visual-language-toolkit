@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392141950.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392141950.sd.mp4?s=44e13b63f5a57867a345a218532689752cd29768&profile_id=164",
+  "glosses": [
+    "gap toothed"
+  ],
+  "metadata": {
+    "word": "gap toothed",
+    "entry_word": "Gap Toothed",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392141950.sd.mp4?s=44e13b63f5a57867a345a218532689752cd29768&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/gap-toothed"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.740749+00:00Z"
+  }
+}

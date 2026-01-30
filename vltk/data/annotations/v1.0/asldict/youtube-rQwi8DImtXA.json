@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-rQwi8DImtXA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/rQwi8DImtXA.mp4",
+  "glosses": [
+    "waistcoat"
+  ],
+  "metadata": {
+    "word": "waistcoat",
+    "entry_word": "vest",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/rQwi8DImtXA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/waistcoat"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.866718+00:00Z"
+  }
+}

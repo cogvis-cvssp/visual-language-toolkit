@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1D29htgrRv4_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1D29htgrRv4-5-rgb_front.mp4",
+  "duration_sec": 30.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 20.92,
+      "end": 30.24,
+      "label": "Maybe it holds maybe a gallon, so it may be half the size of some of the bigger watering cans that you have used outside.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Maybe it holds maybe a gallon, so it may be half the size of some of the bigger watering cans that you have used outside.",
+  "metadata": {
+    "video_id": "1D29htgrRv4",
+    "sentence_id": "1D29htgrRv4_3",
+    "video_name": "1D29htgrRv4-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.707489+00:00Z"
+  }
+}

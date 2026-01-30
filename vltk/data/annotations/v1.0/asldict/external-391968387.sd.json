@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391968387.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391968387.sd.mp4?s=5a49cd72579fc0e7b8058704b8465baee1211031&profile_id=164",
+  "glosses": [
+    "die cutting"
+  ],
+  "metadata": {
+    "word": "die cutting",
+    "entry_word": "Die Cutting",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391968387.sd.mp4?s=5a49cd72579fc0e7b8058704b8465baee1211031&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/die-cutting"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.359035+00:00Z"
+  }
+}

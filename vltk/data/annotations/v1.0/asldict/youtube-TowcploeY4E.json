@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TowcploeY4E",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TowcploeY4E.mp4",
+  "glosses": [
+    "underground"
+  ],
+  "metadata": {
+    "word": "underground",
+    "entry_word": "tube",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TowcploeY4E.mp4",
+    "word_page_link": "https://www.signasl.org/sign/underground"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.292303+00:00Z"
+  }
+}

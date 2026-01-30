@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "byClH8sN7Wg_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/byClH8sN7Wg-8-rgb_front.mp4",
+  "duration_sec": 26.55,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.07,
+      "end": 26.55,
+      "label": "If they're really cranky, you know, it could be too hot for them, it could be too buggy, it could be too cold, it could be too anything.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If they're really cranky, you know, it could be too hot for them, it could be too buggy, it could be too cold, it could be too anything.",
+  "metadata": {
+    "video_id": "byClH8sN7Wg",
+    "sentence_id": "byClH8sN7Wg_3",
+    "video_name": "byClH8sN7Wg-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.913010+00:00Z"
+  }
+}

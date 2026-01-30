@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "CqO5C__vK7s_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/CqO5C__vK7s-1-rgb_front.mp4",
+  "duration_sec": 50.12,
+  "split": "train",
+  "segments": [
+    {
+      "start": 47.26,
+      "end": 50.12,
+      "label": "This is larger still and fills more of the ear canal.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This is larger still and fills more of the ear canal.",
+  "metadata": {
+    "video_id": "CqO5C__vK7s",
+    "sentence_id": "CqO5C__vK7s_9",
+    "video_name": "CqO5C__vK7s-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.594258+00:00Z"
+  }
+}

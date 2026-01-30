@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-HAD-ENOUGH-1849",
+  "dataset": "asldict",
+  "video_relative_path": "videos/HAD-ENOUGH-1849.mp4",
+  "glosses": [
+    "through with"
+  ],
+  "metadata": {
+    "word": "through with",
+    "entry_word": "done",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/HAD-ENOUGH-1849.mp4",
+    "word_page_link": "https://www.signasl.org/sign/through-with"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.541707+00:00Z"
+  }
+}

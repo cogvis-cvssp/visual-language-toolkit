@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "03VktV6bl7c_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/03VktV6bl7c-8-rgb_front.mp4",
+  "duration_sec": 29.1,
+  "split": "train",
+  "segments": [
+    {
+      "start": 18.82,
+      "end": 29.1,
+      "label": "The topic that you choose and the level of intimacy in which you present it, will vary dramatically, for twelve or twenty people versus five hundred people.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The topic that you choose and the level of intimacy in which you present it, will vary dramatically, for twelve or twenty people versus five hundred people.",
+  "metadata": {
+    "video_id": "03VktV6bl7c",
+    "sentence_id": "03VktV6bl7c_5",
+    "video_name": "03VktV6bl7c-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.605925+00:00Z"
+  }
+}

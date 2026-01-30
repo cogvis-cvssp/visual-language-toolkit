@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-yDs2J6F5sV8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/yDs2J6F5sV8.mp4",
+  "glosses": [
+    "eviscerate"
+  ],
+  "metadata": {
+    "word": "eviscerate",
+    "entry_word": "eviscerate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/yDs2J6F5sV8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/eviscerate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.564318+00:00Z"
+  }
+}

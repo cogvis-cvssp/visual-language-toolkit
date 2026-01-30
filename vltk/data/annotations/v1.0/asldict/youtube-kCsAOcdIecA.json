@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-kCsAOcdIecA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kCsAOcdIecA.mp4",
+  "glosses": [
+    "plaudits"
+  ],
+  "metadata": {
+    "word": "plaudits",
+    "entry_word": "eclat-approval,praise",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/kCsAOcdIecA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/plaudits"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.514970+00:00Z"
+  }
+}

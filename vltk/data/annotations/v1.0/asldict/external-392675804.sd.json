@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392675804.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392675804.sd.mp4?s=3afbdf6524d511c92a9ff7458b5e3f0e23d63152&profile_id=164",
+  "glosses": [
+    "terrible"
+  ],
+  "metadata": {
+    "word": "terrible",
+    "entry_word": "Fearful",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392675804.sd.mp4?s=3afbdf6524d511c92a9ff7458b5e3f0e23d63152&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/terrible"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.382034+00:00Z"
+  }
+}

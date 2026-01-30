@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Du41T4cbdds_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Du41T4cbdds-5-rgb_front.mp4",
+  "duration_sec": 158.44,
+  "split": "train",
+  "segments": [
+    {
+      "start": 148.12,
+      "end": 158.44,
+      "label": "That sums up brake fluid, checking the brake fluid and what types of brake fluid, that you should use in your vehicle.",
+      "tier": "translation"
+    }
+  ],
+  "text": "That sums up brake fluid, checking the brake fluid and what types of brake fluid, that you should use in your vehicle.",
+  "metadata": {
+    "video_id": "Du41T4cbdds",
+    "sentence_id": "Du41T4cbdds_16",
+    "video_name": "Du41T4cbdds-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.885072+00:00Z"
+  }
+}

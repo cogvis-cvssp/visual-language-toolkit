@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-TkweHJqX7_w",
+  "dataset": "asldict",
+  "video_relative_path": "videos/TkweHJqX7_w.mp4",
+  "glosses": [
+    "make work"
+  ],
+  "metadata": {
+    "word": "make work",
+    "entry_word": "busywork",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/TkweHJqX7_w.mp4",
+    "word_page_link": "https://www.signasl.org/sign/make-work"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.132344+00:00Z"
+  }
+}

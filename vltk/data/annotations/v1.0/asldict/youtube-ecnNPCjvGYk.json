@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-ecnNPCjvGYk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/ecnNPCjvGYk.mp4",
+  "glosses": [
+    "handful"
+  ],
+  "metadata": {
+    "word": "handful",
+    "entry_word": "handful",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/ecnNPCjvGYk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/handful"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.666556+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392031155.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392031155.sd.mp4?s=bb21d42607ed71ea5fec69d9b6e83154406ebcbe&profile_id=164",
+  "glosses": [
+    "expressed breastmilk"
+  ],
+  "metadata": {
+    "word": "expressed breastmilk",
+    "entry_word": "Expressed Breastmilk",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392031155.sd.mp4?s=bb21d42607ed71ea5fec69d9b6e83154406ebcbe&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/expressed-breastmilk"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.707246+00:00Z"
+  }
+}

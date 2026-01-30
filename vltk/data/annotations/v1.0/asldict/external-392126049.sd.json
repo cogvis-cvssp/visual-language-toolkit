@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392126049.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392126049.sd.mp4?s=f45a96cbba65dddbed92962f857c1eb6c725b9c0&profile_id=164",
+  "glosses": [
+    "file folder"
+  ],
+  "metadata": {
+    "word": "file folder",
+    "entry_word": "File (Folder)",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392126049.sd.mp4?s=f45a96cbba65dddbed92962f857c1eb6c725b9c0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/file-folder"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.067656+00:00Z"
+  }
+}

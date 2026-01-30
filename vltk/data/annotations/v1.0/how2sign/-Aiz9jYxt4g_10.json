@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-Aiz9jYxt4g_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-Aiz9jYxt4g-8-rgb_front.mp4",
+  "duration_sec": 72.01,
+  "split": "train",
+  "segments": [
+    {
+      "start": 70.44,
+      "end": 72.01,
+      "label": "So this is my favorite choice of sponges.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So this is my favorite choice of sponges.",
+  "metadata": {
+    "video_id": "-Aiz9jYxt4g",
+    "sentence_id": "-Aiz9jYxt4g_10",
+    "video_name": "-Aiz9jYxt4g-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.197273+00:00Z"
+  }
+}

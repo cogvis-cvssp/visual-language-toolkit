@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-h9AF4AKzPSc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/h9AF4AKzPSc.mp4",
+  "glosses": [
+    "disadvantage"
+  ],
+  "metadata": {
+    "word": "disadvantage",
+    "entry_word": "disadvantage",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/h9AF4AKzPSc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/disadvantage"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.451864+00:00Z"
+  }
+}

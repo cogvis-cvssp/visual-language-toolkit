@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-vocabulary",
+  "dataset": "asldict",
+  "video_relative_path": "videos/vocabulary.mp4",
+  "glosses": [
+    "vocabulary"
+  ],
+  "metadata": {
+    "word": "vocabulary",
+    "entry_word": "vocabulary",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/vocabulary.mp4",
+    "word_page_link": "https://www.signasl.org/sign/vocabulary"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.820087+00:00Z"
+  }
+}

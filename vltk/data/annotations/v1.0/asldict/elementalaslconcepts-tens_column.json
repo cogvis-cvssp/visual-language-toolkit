@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-tens_column",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tens_column.mp4",
+  "glosses": [
+    "tens"
+  ],
+  "metadata": {
+    "word": "tens",
+    "entry_word": "tens",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/tens_column.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tens"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.358840+00:00Z"
+  }
+}

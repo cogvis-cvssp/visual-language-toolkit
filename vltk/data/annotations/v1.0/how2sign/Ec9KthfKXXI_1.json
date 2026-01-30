@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Ec9KthfKXXI_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Ec9KthfKXXI-8-rgb_front.mp4",
+  "duration_sec": 2.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.54,
+      "end": 2.94,
+      "label": "This Lindsay Colbus from Lindsay Colbus Accessories.",
+      "tier": "translation"
+    }
+  ],
+  "text": "This Lindsay Colbus from Lindsay Colbus Accessories.",
+  "metadata": {
+    "video_id": "Ec9KthfKXXI",
+    "sentence_id": "Ec9KthfKXXI_1",
+    "video_name": "Ec9KthfKXXI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.085326+00:00Z"
+  }
+}

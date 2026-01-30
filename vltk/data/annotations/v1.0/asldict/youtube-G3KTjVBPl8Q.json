@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-G3KTjVBPl8Q",
+  "dataset": "asldict",
+  "video_relative_path": "videos/G3KTjVBPl8Q.mp4",
+  "glosses": [
+    "transparency"
+  ],
+  "metadata": {
+    "word": "transparency",
+    "entry_word": "foil",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/G3KTjVBPl8Q.mp4",
+    "word_page_link": "https://www.signasl.org/sign/transparency"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.887493+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-product",
+  "dataset": "asldict",
+  "video_relative_path": "videos/product.mp4",
+  "glosses": [
+    "wares"
+  ],
+  "metadata": {
+    "word": "wares",
+    "entry_word": "product",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/product.mp4",
+    "word_page_link": "https://www.signasl.org/sign/wares"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.908277+00:00Z"
+  }
+}

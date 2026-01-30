@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lVheZ6wTYXI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lVheZ6wTYXI.mp4",
+  "glosses": [
+    "quintette"
+  ],
+  "metadata": {
+    "word": "quintette",
+    "entry_word": "quintet",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lVheZ6wTYXI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/quintette"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.310008+00:00Z"
+  }
+}

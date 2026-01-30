@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392029883.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392029883.sd.mp4?s=cd53762955f0b10772aab62bcbd7f2860318644a&profile_id=164",
+  "glosses": [
+    "survive"
+  ],
+  "metadata": {
+    "word": "survive",
+    "entry_word": "Exist",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392029883.sd.mp4?s=cd53762955f0b10772aab62bcbd7f2860318644a&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/survive"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.057316+00:00Z"
+  }
+}

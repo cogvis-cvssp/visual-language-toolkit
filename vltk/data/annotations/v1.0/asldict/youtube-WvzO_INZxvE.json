@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WvzO_INZxvE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WvzO_INZxvE.mp4",
+  "glosses": [
+    "screw on"
+  ],
+  "metadata": {
+    "word": "screw on",
+    "entry_word": "screw on",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WvzO_INZxvE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/screw-on"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.405312+00:00Z"
+  }
+}

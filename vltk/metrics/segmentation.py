@@ -2,17 +2,16 @@
 Segmentation metrics for evaluating temporal boundaries.
 """
 
-from typing import List, Dict, Optional
 import numpy as np
 
-from vltk.data.core import Segment, SegmentList
+from vltk.data.core import SegmentList
 
 
 def segmentation_metrics(
     predictions: SegmentList,
     references: SegmentList,
     tolerance_sec: float = 0.1,
-) -> Dict[str, float]:
+) -> dict[str, float]:
     """
     Compute segmentation quality metrics.
 
@@ -37,9 +36,13 @@ def segmentation_metrics(
     pred_boundaries = _get_boundaries(predictions)
     ref_boundaries = _get_boundaries(references)
 
-    # Boundary metrics
-    b_precision = _boundary_precision(pred_boundaries, ref_boundaries, tolerance_sec)
-    b_recall = _boundary_precision(ref_boundaries, pred_boundaries, tolerance_sec)
+    # Boundary metrics with proper tracking to avoid double-counting
+    b_precision, matched_refs = _boundary_precision_with_tracking(
+        pred_boundaries, ref_boundaries, tolerance_sec
+    )
+    b_recall, matched_preds = _boundary_precision_with_tracking(
+        ref_boundaries, pred_boundaries, tolerance_sec
+    )
     b_f1 = _f1(b_precision, b_recall)
 
     # Segment IoU
@@ -72,8 +75,9 @@ def boundary_f1(
     pred_boundaries = _get_boundaries(predictions)
     ref_boundaries = _get_boundaries(references)
 
-    precision = _boundary_precision(pred_boundaries, ref_boundaries, tolerance_sec)
-    recall = _boundary_precision(ref_boundaries, pred_boundaries, tolerance_sec)
+    # Use tracking version to properly compute precision and recall
+    precision, _ = _boundary_precision_with_tracking(pred_boundaries, ref_boundaries, tolerance_sec)
+    recall, _ = _boundary_precision_with_tracking(ref_boundaries, pred_boundaries, tolerance_sec)
 
     return _f1(precision, recall)
 
@@ -170,17 +174,55 @@ def _boundary_precision(
     tolerance: float,
 ) -> float:
     """Fraction of predicted boundaries within tolerance of a reference."""
+    precision, _ = _boundary_precision_with_tracking(predicted, reference, tolerance)
+    return precision
+
+
+def _boundary_precision_with_tracking(
+    predicted: np.ndarray,
+    reference: np.ndarray,
+    tolerance: float,
+) -> tuple[float, set[int]]:
+    """
+    Compute precision with tracking of matched references.
+
+    Each reference boundary can only be matched once to avoid double-counting.
+    Uses greedy matching to pair predictions with nearest unmatched reference.
+
+    Args:
+        predicted: Array of predicted boundary times
+        reference: Array of reference boundary times
+        tolerance: Maximum time difference for a match
+
+    Returns:
+        Tuple of (precision score, set of matched reference indices)
+    """
     if len(predicted) == 0:
-        return 0.0
+        return 0.0, set()
     if len(reference) == 0:
-        return 0.0
+        return 0.0, set()
 
     correct = 0
-    for p in predicted:
-        if np.any(np.abs(reference - p) <= tolerance):
-            correct += 1
+    matched_refs = set()
 
-    return correct / len(predicted)
+    for p in predicted:
+        # Find distances to all reference boundaries
+        distances = np.abs(reference - p)
+
+        # Find the closest unmatched reference within tolerance
+        best_ref_idx = None
+        best_distance = float("inf")
+
+        for i, dist in enumerate(distances):
+            if i not in matched_refs and dist <= tolerance and dist < best_distance:
+                best_ref_idx = i
+                best_distance = dist
+
+        if best_ref_idx is not None:
+            correct += 1
+            matched_refs.add(best_ref_idx)
+
+    return correct / len(predicted), matched_refs
 
 
 def _f1(precision: float, recall: float) -> float:

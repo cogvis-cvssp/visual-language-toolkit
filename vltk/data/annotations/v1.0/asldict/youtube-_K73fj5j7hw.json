@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_K73fj5j7hw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_K73fj5j7hw.mp4",
+  "glosses": [
+    "roomette"
+  ],
+  "metadata": {
+    "word": "roomette",
+    "entry_word": "roomette",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_K73fj5j7hw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/roomette"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.083030+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3ntc51P5qjI_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3ntc51P5qjI-8-rgb_front.mp4",
+  "duration_sec": 97.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.29,
+      "end": 97.21,
+      "label": "In a line of dialog, you can reference how they say it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In a line of dialog, you can reference how they say it.",
+  "metadata": {
+    "video_id": "3ntc51P5qjI",
+    "sentence_id": "3ntc51P5qjI_14",
+    "video_name": "3ntc51P5qjI-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.759989+00:00Z"
+  }
+}

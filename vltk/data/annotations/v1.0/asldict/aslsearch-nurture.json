@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-nurture",
+  "dataset": "asldict",
+  "video_relative_path": "videos/nurture.mp4",
+  "glosses": [
+    "nurture"
+  ],
+  "metadata": {
+    "word": "nurture",
+    "entry_word": "nurture",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/nurture.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nurture"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.502832+00:00Z"
+  }
+}

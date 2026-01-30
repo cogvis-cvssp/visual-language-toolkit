@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1th1WRwLP30_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1th1WRwLP30-8-rgb_front.mp4",
+  "duration_sec": 89.78,
+  "split": "train",
+  "segments": [
+    {
+      "start": 75.21,
+      "end": 89.78,
+      "label": "You can also have in a student's cum folder other pieces of record keeping such as test results or any other studies about a child's learning style or things that are relative to understanding how the child learns and the things that face them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "You can also have in a student's cum folder other pieces of record keeping such as test results or any other studies about a child's learning style or things that are relative to understanding how the child learns and the things that face them.",
+  "metadata": {
+    "video_id": "1th1WRwLP30",
+    "sentence_id": "1th1WRwLP30_12",
+    "video_name": "1th1WRwLP30-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.045393+00:00Z"
+  }
+}

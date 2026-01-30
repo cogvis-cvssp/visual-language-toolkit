@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3dCgOOUXZBY_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3dCgOOUXZBY-8-rgb_front.mp4",
+  "duration_sec": 24.7,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.66,
+      "end": 24.7,
+      "label": "What you really want to do is find the ideal point, probably pretty close to the end that knock back and forth and spins the stick just around the center point, around this middle point of the stick right there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What you really want to do is find the ideal point, probably pretty close to the end that knock back and forth and spins the stick just around the center point, around this middle point of the stick right there.",
+  "metadata": {
+    "video_id": "3dCgOOUXZBY",
+    "sentence_id": "3dCgOOUXZBY_1",
+    "video_name": "3dCgOOUXZBY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.718544+00:00Z"
+  }
+}

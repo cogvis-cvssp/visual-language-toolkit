@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bFaFfad7uCs_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bFaFfad7uCs-8-rgb_front.mp4",
+  "duration_sec": 31.18,
+  "split": "train",
+  "segments": [
+    {
+      "start": 19.67,
+      "end": 31.18,
+      "label": "If I get walking with him and he wants to get a head of me, I got to pull him a little bit more.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If I get walking with him and he wants to get a head of me, I got to pull him a little bit more.",
+  "metadata": {
+    "video_id": "bFaFfad7uCs",
+    "sentence_id": "bFaFfad7uCs_3",
+    "video_name": "bFaFfad7uCs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.684982+00:00Z"
+  }
+}

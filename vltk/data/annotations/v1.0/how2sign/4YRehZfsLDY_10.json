@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "4YRehZfsLDY_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/4YRehZfsLDY-5-rgb_front.mp4",
+  "duration_sec": 97.57,
+  "split": "train",
+  "segments": [
+    {
+      "start": 95.08,
+      "end": 97.57,
+      "label": "Talk to your detail specialist.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Talk to your detail specialist.",
+  "metadata": {
+    "video_id": "4YRehZfsLDY",
+    "sentence_id": "4YRehZfsLDY_10",
+    "video_name": "4YRehZfsLDY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.004450+00:00Z"
+  }
+}

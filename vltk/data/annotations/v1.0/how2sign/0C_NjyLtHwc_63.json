@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0C_NjyLtHwc_63",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0C_NjyLtHwc-8-rgb_front.mp4",
+  "duration_sec": 206.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 201.51,
+      "end": 206.07,
+      "label": "And you can pull the thread that has the needle and just keep pulling it and pulling it.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And you can pull the thread that has the needle and just keep pulling it and pulling it.",
+  "metadata": {
+    "video_id": "0C_NjyLtHwc",
+    "sentence_id": "0C_NjyLtHwc_63",
+    "video_name": "0C_NjyLtHwc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.810493+00:00Z"
+  }
+}

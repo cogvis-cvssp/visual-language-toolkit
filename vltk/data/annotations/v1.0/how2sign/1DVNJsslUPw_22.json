@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1DVNJsslUPw_22",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1DVNJsslUPw-5-rgb_front.mp4",
+  "duration_sec": 219.13,
+  "split": "train",
+  "segments": [
+    {
+      "start": 211.23,
+      "end": 219.13,
+      "label": "It's actually seeing what's happened, what's...you know, is there inflammation that's being caused?",
+      "tier": "translation"
+    }
+  ],
+  "text": "It's actually seeing what's happened, what's...you know, is there inflammation that's being caused?",
+  "metadata": {
+    "video_id": "1DVNJsslUPw",
+    "sentence_id": "1DVNJsslUPw_22",
+    "video_name": "1DVNJsslUPw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.738446+00:00Z"
+  }
+}

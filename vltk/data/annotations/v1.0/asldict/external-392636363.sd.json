@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392636363.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392636363.sd.mp4?s=378ec1c1c328aeb934b33030c9ad25495f5a7df4&profile_id=164",
+  "glosses": [
+    "wrench"
+  ],
+  "metadata": {
+    "word": "wrench",
+    "entry_word": "wrench",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392636363.sd.mp4?s=378ec1c1c328aeb934b33030c9ad25495f5a7df4&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/wrench"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.315467+00:00Z"
+  }
+}

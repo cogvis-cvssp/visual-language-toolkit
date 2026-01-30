@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bsmkMFaHWaQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bsmkMFaHWaQ.mp4",
+  "glosses": [
+    "whittle"
+  ],
+  "metadata": {
+    "word": "whittle",
+    "entry_word": "whittle",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bsmkMFaHWaQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/whittle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.109847+00:00Z"
+  }
+}

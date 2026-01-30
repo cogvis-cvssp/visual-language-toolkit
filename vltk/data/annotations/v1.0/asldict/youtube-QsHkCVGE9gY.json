@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-QsHkCVGE9gY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/QsHkCVGE9gY.mp4",
+  "glosses": [
+    "cockier"
+  ],
+  "metadata": {
+    "word": "cockier",
+    "entry_word": "cockier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/QsHkCVGE9gY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/cockier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.789650+00:00Z"
+  }
+}

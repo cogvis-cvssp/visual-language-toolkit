@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cH27PiYX6gI_2_3_4_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cH27PiYX6gI-9-rgb_front.mp4",
+  "duration_sec": 24.88,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.07,
+      "end": 24.88,
+      "label": "We have a great girl. She's going to demonstrate for us, on how to brush your teeth. It's pretty simple. First of all, you need the set of teeth, and you need a toothbrush, and a toothpaste.You want to place a small amount of toothpaste on to your toothbrush.",
+      "tier": "translation"
+    }
+  ],
+  "text": "We have a great girl. She's going to demonstrate for us, on how to brush your teeth. It's pretty simple. First of all, you need the set of teeth, and you need a toothbrush, and a toothpaste.You want to place a small amount of toothpaste on to your toothbrush.",
+  "metadata": {
+    "video_id": "cH27PiYX6gI",
+    "sentence_id": "cH27PiYX6gI_2_3_4_5",
+    "video_name": "cH27PiYX6gI-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.984753+00:00Z"
+  }
+}

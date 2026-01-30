@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "2uM9Vdo_uLQ_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/2uM9Vdo_uLQ-8-rgb_front.mp4",
+  "duration_sec": 38.27,
+  "split": "train",
+  "segments": [
+    {
+      "start": 36.23,
+      "end": 38.27,
+      "label": "As you notice it's pretty easy for me to turn around with Daniel, because he's on my hips.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you notice it's pretty easy for me to turn around with Daniel, because he's on my hips.",
+  "metadata": {
+    "video_id": "2uM9Vdo_uLQ",
+    "sentence_id": "2uM9Vdo_uLQ_9",
+    "video_name": "2uM9Vdo_uLQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.513396+00:00Z"
+  }
+}

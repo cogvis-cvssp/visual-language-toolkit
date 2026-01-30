@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-61h4QhGUOCM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/61h4QhGUOCM.mp4",
+  "glosses": [
+    "trial"
+  ],
+  "metadata": {
+    "word": "trial",
+    "entry_word": "trial",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/61h4QhGUOCM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/trial"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.938960+00:00Z"
+  }
+}

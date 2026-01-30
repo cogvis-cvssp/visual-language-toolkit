@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-CONCERN-1122",
+  "dataset": "asldict",
+  "video_relative_path": "videos/CONCERN-1122.mp4",
+  "glosses": [
+    "concern"
+  ],
+  "metadata": {
+    "word": "concern",
+    "entry_word": "concern",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/CONCERN-1122.mp4",
+    "word_page_link": "https://www.signasl.org/sign/concern"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.053854+00:00Z"
+  }
+}

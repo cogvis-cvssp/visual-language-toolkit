@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cP4ZkVUIKGE_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cP4ZkVUIKGE-9-rgb_front.mp4",
+  "duration_sec": 13.24,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.41,
+      "end": 13.24,
+      "label": "It looks like a long tongue.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It looks like a long tongue.",
+  "metadata": {
+    "video_id": "cP4ZkVUIKGE",
+    "sentence_id": "cP4ZkVUIKGE_3",
+    "video_name": "cP4ZkVUIKGE-9-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.007428+00:00Z"
+  }
+}

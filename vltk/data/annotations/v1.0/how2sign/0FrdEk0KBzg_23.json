@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0FrdEk0KBzg_23",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0FrdEk0KBzg-1-rgb_front.mp4",
+  "duration_sec": 162.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 150.65,
+      "end": 162.93,
+      "label": "Once the package is complete, now your representative is ready to show your business to buyers, so as a business broker, I would advertise your business on a bunch of websites, that I know.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once the package is complete, now your representative is ready to show your business to buyers, so as a business broker, I would advertise your business on a bunch of websites, that I know.",
+  "metadata": {
+    "video_id": "0FrdEk0KBzg",
+    "sentence_id": "0FrdEk0KBzg_23",
+    "video_name": "0FrdEk0KBzg-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.886820+00:00Z"
+  }
+}

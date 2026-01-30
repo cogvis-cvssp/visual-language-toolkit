@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-FEtuh0vPOAk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/FEtuh0vPOAk.mp4",
+  "glosses": [
+    "crews and tango"
+  ],
+  "metadata": {
+    "word": "crews and tango",
+    "entry_word": "crews and tango",
+    "entry_source": "Deaf Spectrum",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/FEtuh0vPOAk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/crews-and-tango"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.543488+00:00Z"
+  }
+}

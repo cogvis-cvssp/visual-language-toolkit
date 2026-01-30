@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-2WxbQm8zHgc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/2WxbQm8zHgc.mp4",
+  "glosses": [
+    "negative"
+  ],
+  "metadata": {
+    "word": "negative",
+    "entry_word": "negative",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/2WxbQm8zHgc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/negative"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.159062+00:00Z"
+  }
+}

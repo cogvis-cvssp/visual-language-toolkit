@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aD7Kmdiuigo_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/aD7Kmdiuigo-5-rgb_front.mp4",
+  "duration_sec": 121.82,
+  "split": "train",
+  "segments": [
+    {
+      "start": 118.31,
+      "end": 121.82,
+      "label": "But give them just enough that they want to keep watching.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But give them just enough that they want to keep watching.",
+  "metadata": {
+    "video_id": "aD7Kmdiuigo",
+    "sentence_id": "aD7Kmdiuigo_21",
+    "video_name": "aD7Kmdiuigo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.434924+00:00Z"
+  }
+}

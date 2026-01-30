@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392633620.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392633620.sd.mp4?s=96a20472a5ab8ac0abeb9d41ba60110f243f2fbc&profile_id=164",
+  "glosses": [
+    "workforce"
+  ],
+  "metadata": {
+    "word": "workforce",
+    "entry_word": "Workforce",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392633620.sd.mp4?s=96a20472a5ab8ac0abeb9d41ba60110f243f2fbc&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/workforce"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.269927+00:00Z"
+  }
+}

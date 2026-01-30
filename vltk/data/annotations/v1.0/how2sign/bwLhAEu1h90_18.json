@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bwLhAEu1h90_18",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bwLhAEu1h90-5-rgb_front.mp4",
+  "duration_sec": 130.02,
+  "split": "train",
+  "segments": [
+    {
+      "start": 125.4,
+      "end": 130.02,
+      "label": "It'll be different from a touring kayak with a smaller cockpit.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It'll be different from a touring kayak with a smaller cockpit.",
+  "metadata": {
+    "video_id": "bwLhAEu1h90",
+    "sentence_id": "bwLhAEu1h90_18",
+    "video_name": "bwLhAEu1h90-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.886914+00:00Z"
+  }
+}

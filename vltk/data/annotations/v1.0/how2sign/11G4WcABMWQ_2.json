@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "11G4WcABMWQ_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/11G4WcABMWQ-8-rgb_front.mp4",
+  "duration_sec": 21.0,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.85,
+      "end": 21.0,
+      "label": "The capelet part of it is because it's going to be set on top and go down the shoulders like a capelet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The capelet part of it is because it's going to be set on top and go down the shoulders like a capelet.",
+  "metadata": {
+    "video_id": "11G4WcABMWQ",
+    "sentence_id": "11G4WcABMWQ_2",
+    "video_name": "11G4WcABMWQ-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.332157+00:00Z"
+  }
+}

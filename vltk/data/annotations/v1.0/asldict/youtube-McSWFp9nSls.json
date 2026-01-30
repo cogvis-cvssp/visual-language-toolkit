@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-McSWFp9nSls",
+  "dataset": "asldict",
+  "video_relative_path": "videos/McSWFp9nSls.mp4",
+  "glosses": [
+    "pinion"
+  ],
+  "metadata": {
+    "word": "pinion",
+    "entry_word": "pennon",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/McSWFp9nSls.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pinion"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.414788+00:00Z"
+  }
+}

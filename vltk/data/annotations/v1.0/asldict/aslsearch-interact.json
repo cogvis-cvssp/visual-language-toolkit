@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-interact",
+  "dataset": "asldict",
+  "video_relative_path": "videos/interact.mp4",
+  "glosses": [
+    "interact"
+  ],
+  "metadata": {
+    "word": "interact",
+    "entry_word": "interact",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/interact.mp4",
+    "word_page_link": "https://www.signasl.org/sign/interact"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.916725+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bz-afk_q_1w_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bz-afk_q_1w-5-rgb_front.mp4",
+  "duration_sec": 63.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 49.98,
+      "end": 63.93,
+      "label": "And if you have, like this is a velvet piece, I don't want to iron it on that side, but I can iron it on the back as long as I have it set low enough.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And if you have, like this is a velvet piece, I don't want to iron it on that side, but I can iron it on the back as long as I have it set low enough.",
+  "metadata": {
+    "video_id": "bz-afk_q_1w",
+    "sentence_id": "bz-afk_q_1w_4",
+    "video_name": "bz-afk_q_1w-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.920234+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "14_GpqYx36s_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/14_GpqYx36s-8-rgb_front.mp4",
+  "duration_sec": 12.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.41,
+      "end": 12.05,
+      "label": "And then after you've prepared your tape grid the next step you want to do is add some greenery to cover up your mechanics and add prepare a foundation for your arrangement.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And then after you've prepared your tape grid the next step you want to do is add some greenery to cover up your mechanics and add prepare a foundation for your arrangement.",
+  "metadata": {
+    "video_id": "14_GpqYx36s",
+    "sentence_id": "14_GpqYx36s_0",
+    "video_name": "14_GpqYx36s-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.451095+00:00Z"
+  }
+}

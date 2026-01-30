@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-kickoff",
+  "dataset": "asldict",
+  "video_relative_path": "videos/kickoff.mp4",
+  "glosses": [
+    "kick"
+  ],
+  "metadata": {
+    "word": "kick",
+    "entry_word": "kick",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/kickoff.mp4",
+    "word_page_link": "https://www.signasl.org/sign/kick"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.308658+00:00Z"
+  }
+}

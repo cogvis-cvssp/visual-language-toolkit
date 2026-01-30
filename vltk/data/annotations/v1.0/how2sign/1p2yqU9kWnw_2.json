@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1p2yqU9kWnw_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1p2yqU9kWnw-8-rgb_front.mp4",
+  "duration_sec": 16.11,
+  "split": "train",
+  "segments": [
+    {
+      "start": 13.15,
+      "end": 16.11,
+      "label": "And basically you can get them in various processes.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And basically you can get them in various processes.",
+  "metadata": {
+    "video_id": "1p2yqU9kWnw",
+    "sentence_id": "1p2yqU9kWnw_2",
+    "video_name": "1p2yqU9kWnw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.908992+00:00Z"
+  }
+}

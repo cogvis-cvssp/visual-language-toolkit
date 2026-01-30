@@ -1,0 +1,4421 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5590023201578350783",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5590023201578350783.mp4",
+  "duration_sec": 3306.72,
+  "segments": [
+    {
+      "start": 23.223,
+      "end": 26.883,
+      "label": "Today, I'm in Border country, making a journey along the River Tweed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 26.883,
+      "end": 29.603,
+      "label": "one of the greatest salmon rivers in the world,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 29.603,
+      "end": 33.123,
+      "label": "and I'm starting at the mouth of the river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 33.123,
+      "end": 36.773,
+      "label": "My journey will follow the salmon's path upriver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.833,
+      "end": 44.883,
+      "label": "I begin at the most northern town in England, Berwick-upon-Tweed, tagging these wonderful fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 46.943,
+      "end": 50.373,
+      "label": "Right, this is a male. This is not a fresh fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 50.373,
+      "end": 52.523,
+      "label": "Look at the colour. That's beautiful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 52.523,
+      "end": 57.493,
+      "label": "Across the border in Kelso, I'll try my hand at an artistic form of fly-fishing...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 60.543,
+      "end": 64.063,
+      "label": "..then leave the river to tell the story of one of Britain's oldest trees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 66.733,
+      "end": 69.923,
+      "label": "I get into the tributary of the Tweed at Selkirk, to find out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 69.923,
+      "end": 74.183,
+      "label": "what lurks below, then get to watch one of nature's most beautiful spectacles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 74.183,
+      "end": 79.433,
+      "label": "My journey ends recounting one of the pivotal battles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 79.433,
+      "end": 83.883,
+      "label": "in the English Civil War, played out here on a tributary of the Tweed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 84.633,
+      "end": 89.603,
+      "label": "After flowing for 95 miles, the River Tweed empties into the North Sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 89.603,
+      "end": 95.753,
+      "label": "It's regarded as a Scottish river, but for the last 23 miles, it runs along the English-Scottish border.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 97.483,
+      "end": 101.933,
+      "label": "The Tweed has a deserved reputation as one of the great salmon-fishing rivers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 101.933,
+      "end": 107.933,
+      "label": "It means that anglers flock to it, catching around 12,500 salmon every year.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.113,
+      "end": 114.223,
+      "label": "I'm a keen fisherman, so I can't wait to see some of the specimen salmon that come out of this river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 114.223,
+      "end": 118.673,
+      "label": "I'm hoping that, later in the programme, I'll have the chance to catch a few myself.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.673,
+      "end": 122.653,
+      "label": "After all, Tweed salmon are legendary.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 122.653,
+      "end": 126.643,
+      "label": "But the life of a salmon is difficult and dangerous.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 126.643,
+      "end": 130.153,
+      "label": "It's estimated that for every 5,000 eggs laid,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 130.153,
+      "end": 135.543,
+      "label": "only five adult salmon survive to return to the place of their birth to spawn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 140.333,
+      "end": 143.943,
+      "label": "Young salmon spend up to four years in the freshwater river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 143.943,
+      "end": 149.093,
+      "label": "It's only then that they turn a distinctive silver colour and head out to sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 149.093,
+      "end": 152.093,
+      "label": "They travel great distances in the ocean",
+      "tier": "subtitle"
+    },
+    {
+      "start": 152.093,
+      "end": 156.413,
+      "label": "to cold northerly waters, feeding on sand eels, krill, and herring.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 156.413,
+      "end": 162.833,
+      "label": "They can be out at sea for up to four years before making the great journey back to their birthplace.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 168.833,
+      "end": 172.023,
+      "label": "It's important to help the fish in their struggle to survive",
+      "tier": "subtitle"
+    },
+    {
+      "start": 172.023,
+      "end": 176.193,
+      "label": "by monitoring, not only the health of the river, but also the fish stocks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 176.193,
+      "end": 181.303,
+      "label": "If you're going to effectively maintain the fish stocks, you need to know how many fish there are,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.303,
+      "end": 184.773,
+      "label": "where they are, what they're doing, what problems they're facing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 184.773,
+      "end": 186.453,
+      "label": "and what can be done to help them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 186.453,
+      "end": 190.023,
+      "label": "One way of doing all of that is catching the fish and tagging them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 194.193,
+      "end": 198.133,
+      "label": "I'm heading to a netting station just outside Berwick-on-Tweed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 198.133,
+      "end": 202.213,
+      "label": "for my first encounter with the River Tweed salmon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.753,
+      "end": 205.633,
+      "label": "A catch is already in progress,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 205.633,
+      "end": 210.133,
+      "label": "with everyone working hard to get the fish into the holding tanks to be tagged.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 211.253,
+      "end": 212.613,
+      "label": "Fish, Ronald!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 212.613,
+      "end": 214.963,
+      "label": "To keep stress on the fish to a minimum,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 214.963,
+      "end": 220.113,
+      "label": "they must be put back in the river as quickly as possible.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 223.443,
+      "end": 226.543,
+      "label": "Absolutely incredible. There's a massive haul of salmon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 226.543,
+      "end": 228.323,
+      "label": "Look at the size of that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 228.323,
+      "end": 231.743,
+      "label": "There was a gigantic one just came out of the net. It's brilliant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 249.983,
+      "end": 254.853,
+      "label": "George Purvis is a fisherman who's worked the Tweed for many years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 254.853,
+      "end": 257.993,
+      "label": "George, I saw you a minute ago. You were looking up the river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 257.993,
+      "end": 259.873,
+      "label": "What were you surveying?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 259.873,
+      "end": 261.653,
+      "label": "I was looking for the fish coming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 261.653,
+      "end": 264.133,
+      "label": "Can you actually see them coming up the river?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 264.133,
+      "end": 267.793,
+      "label": "No, what we do see is we see a wake just under the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 267.793,
+      "end": 270.983,
+      "label": "They're coming over probably two foot or three foot of water,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 270.983,
+      "end": 273.233,
+      "label": "so they cast a wake on the top of the water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 273.233,
+      "end": 274.823,
+      "label": "This is what we call a sweep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 274.823,
+      "end": 278.813,
+      "label": "The net is rowed out from the tow... Well, it's a tow-lady today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 278.813,
+      "end": 282.793,
+      "label": "She pulls this end down. It's travelling down, you see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 282.793,
+      "end": 284.853,
+      "label": "This is Brian in the boat here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 284.853,
+      "end": 289.173,
+      "label": "He'll go almost to us, opposite us, and then he'll come ashore and winch it in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 289.173,
+      "end": 291.653,
+      "label": "I'll get its head in the water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 291.653,
+      "end": 293.533,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 293.533,
+      "end": 297.983,
+      "label": "Dr Ronald Campbell is a biologist working with the Tweed Foundation",
+      "tier": "subtitle"
+    },
+    {
+      "start": 297.983,
+      "end": 300.283,
+      "label": "who help to protect and manage the river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 303.983,
+      "end": 305.713,
+      "label": "Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 305.713,
+      "end": 307.683,
+      "label": "This is a...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 307.683,
+      "end": 311.393,
+      "label": "female. And the sea lice on the tail show she's quite fresh from the sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 311.393,
+      "end": 314.343,
+      "label": "She's not more than a few days in from the sea.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 314.343,
+      "end": 316.263,
+      "label": "Where do you tag? 580...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.263,
+      "end": 320.903,
+      "label": "I'm just going to tag just slightly forward of the middle of the dorsal fin.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 320.903,
+      "end": 327.753,
+      "label": "The blue tags are dated, enabling fish sellers and buyers to trace exactly the origin of the fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 327.753,
+      "end": 329.723,
+      "label": "00401.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.113,
+      "end": 336.563,
+      "label": "And you've anaesthetised it, so they wouldn't feel too much pain with that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.563,
+      "end": 339.003,
+      "label": "I've anaesthetised it so they're lying flat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 339.003,
+      "end": 343.403,
+      "label": "Obviously, if you're going to work with fish, you can't have them flapping around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 343.403,
+      "end": 345.513,
+      "label": "This is a male now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.513,
+      "end": 347.953,
+      "label": "This is not a fresh fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 347.953,
+      "end": 350.253,
+      "label": "Look at the colour! That's beautiful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 350.253,
+      "end": 353.623,
+      "label": "This is a \"dropper down\". This has been in the river for some time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.623,
+      "end": 357.753,
+      "label": "And it's started to feed in the river? No, no. It's...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 357.753,
+      "end": 359.393,
+      "label": "I have to put it back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 359.393,
+      "end": 361.973,
+      "label": "It's been up in the river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 361.973,
+      "end": 365.773,
+      "label": "Obviously when they come in from the sea, perfectly silver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.773,
+      "end": 370.873,
+      "label": "You can see from the brown and the red that he's been up in fresh water for a while. Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.873,
+      "end": 373.693,
+      "label": "Why he should have decided to come down, I don't know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 373.693,
+      "end": 377.583,
+      "label": "It's quite possible he has decided he's in the wrong river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 377.583,
+      "end": 382.273,
+      "label": "Really? There's a chance he might even try and come back in a different river?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.273,
+      "end": 385.133,
+      "label": "That's a fascinating detail that comes from tagging.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 385.133,
+      "end": 390.753,
+      "label": "I'm going to check on it, because I'm going to put an acoustic tag in him, that's the little pingers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 390.753,
+      "end": 393.563,
+      "label": "We'll be able to follow him. Where does that tag go?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 393.563,
+      "end": 395.913,
+      "label": "That goes into the stomach. The stomach?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 395.913,
+      "end": 398.303,
+      "label": "Adult salmon don't feed in fresh water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 398.303,
+      "end": 402.423,
+      "label": "In fact, the stomach lining disintegrates, so they can't physically digest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 405.103,
+      "end": 408.333,
+      "label": "An acoustic, or gastric, tag emits a sonar signal, or ping,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 408.333,
+      "end": 412.743,
+      "label": "which can be picked up by the locators to track the fish's movements.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 417.893,
+      "end": 420.893,
+      "label": "What we're really try to find out, the basic thing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 420.893,
+      "end": 424.833,
+      "label": "is what proportion of the fish that come into the river",
+      "tier": "subtitle"
+    },
+    {
+      "start": 424.833,
+      "end": 427.087,
+      "label": "get caught by anglers. Right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.087,
+      "end": 431.867,
+      "label": "Obviously if anglers are catching 50% of what comes into the river,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 431.867,
+      "end": 437.447,
+      "label": "you're in a very different situation from if what they're catching is 5% of what's coming into the river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 437.447,
+      "end": 439.557,
+      "label": "For the fish being able to spawn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.557,
+      "end": 443.867,
+      "label": "If they're catching 50% of what's coming in, that's probably too much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 443.867,
+      "end": 447.807,
+      "label": "If they're catching 5% of what's coming in, it doesn't really matter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 447.807,
+      "end": 451.607,
+      "label": "So this relies on also anglers going the extra mile and being honest...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 451.607,
+      "end": 453.997,
+      "label": "We have very honest anglers on the Tweed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 453.997,
+      "end": 456.057,
+      "label": "Can I help at all?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 456.057,
+      "end": 459.437,
+      "label": "Gastric tagging is limited to adult salmon only,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 459.437,
+      "end": 464.307,
+      "label": "because they don't feed when they return to fresh water, so the tag remains in their stomach.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 464.307,
+      "end": 465.577,
+      "label": "There we go, that's good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 468.437,
+      "end": 470.637,
+      "label": "Ouch!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 470.637,
+      "end": 475.557,
+      "label": "As the fish are sedated, this seemingly invasive procedure doesn't hurt them in any way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 475.557,
+      "end": 479.357,
+      "label": "OK, that's it. Brilliant, thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.357,
+      "end": 484.697,
+      "label": "While we can find out how many get caught by anglers, what we're trying to do with the acoustic tagging",
+      "tier": "subtitle"
+    },
+    {
+      "start": 484.697,
+      "end": 489.247,
+      "label": "is find out how many, if you like, die or disappear for other reasons. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 489.247,
+      "end": 491.777,
+      "label": "That will give us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 491.777,
+      "end": 496.657,
+      "label": "a better idea of what the actual angling capture rate is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 496.657,
+      "end": 501.057,
+      "label": "Do you have any sense of how many numbers in total are coming up the river every year?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 501.057,
+      "end": 506.637,
+      "label": "I have a sort of guesstimate, but it's probably between 100,000 and 120,000.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 506.637,
+      "end": 508.277,
+      "label": "That's a lot of fish, isn't it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 508.277,
+      "end": 512.687,
+      "label": "As I always say, if the fish got out of the sea at Berwick and walked up the Tweed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 512.687,
+      "end": 516.667,
+      "label": "it would be like the wildebeest migrations in East Africa.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 516.667,
+      "end": 519.717,
+      "label": "But because it happens under the water, nobody sees it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 519.717,
+      "end": 523.607,
+      "label": "But it is actually one of the great wildlife migrations of the world.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 524.637,
+      "end": 529.707,
+      "label": "And with that, it's time to return the fish to the river to continue its journey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 531.717,
+      "end": 533.547,
+      "label": "He just slinks away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 533.547,
+      "end": 536.967,
+      "label": "There he is. He's going to be a bit confused to begin with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 542.597,
+      "end": 545.687,
+      "label": "I'm heading inland now, following the fish upriver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 545.687,
+      "end": 551.547,
+      "label": "When Nick Crane visited the coastal town of Berwick-upon-Tweed, he took a walk back into its past.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.817,
+      "end": 556.147,
+      "label": "Berwick is now the northernmost town in England",
+      "tier": "subtitle"
+    },
+    {
+      "start": 556.147,
+      "end": 563.457,
+      "label": "and, in many ways, it's overshadowed by its nearest neighbour, Edinburgh, just 50 miles away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.457,
+      "end": 566.177,
+      "label": "Today, it's a pretty market town.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 566.177,
+      "end": 570.717,
+      "label": "But don't be fooled by its unassuming charm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 570.717,
+      "end": 574.517,
+      "label": "The picture-book serenity of Berwick-upon-Tweed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 574.517,
+      "end": 576.717,
+      "label": "belies its violent past.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 577.847,
+      "end": 580.847,
+      "label": "And key to that past is its location.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 580.847,
+      "end": 586.287,
+      "label": "The River Tweed is a natural border between two countries - England and Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 587.597,
+      "end": 592.007,
+      "label": "And Berwick has this incredibly strategic location right at the mouth of the Tweed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 592.007,
+      "end": 595.337,
+      "label": "It was being constantly fought over by the two countries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.337,
+      "end": 600.207,
+      "label": "In 300 years, it changed hands 13 times, and for very good reason.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 603.487,
+      "end": 607.377,
+      "label": "Before Edward I captured it for England in 1296,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 607.377,
+      "end": 610.757,
+      "label": "Berwick was the richest and most important port in Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 613.007,
+      "end": 617.457,
+      "label": "Facing east, it was ideally placed to be at the heart of Scotland's trade",
+      "tier": "subtitle"
+    },
+    {
+      "start": 617.457,
+      "end": 622.287,
+      "label": "with northern Europe, exporting wool, grain and salmon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 622.287,
+      "end": 626.037,
+      "label": "In return, the traders from Germany, Flanders and the Baltic states",
+      "tier": "subtitle"
+    },
+    {
+      "start": 626.037,
+      "end": 629.927,
+      "label": "made Berwick a thriving cosmopolitan centre.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 633.677,
+      "end": 637.427,
+      "label": "And that prosperity made it a hugely desirable prize.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 639.677,
+      "end": 643.287,
+      "label": "Caught in a vicious battle between Englishman and Scot,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 643.287,
+      "end": 647.137,
+      "label": "there were times when blood and ash fell here more frequently than rain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 649.567,
+      "end": 653.507,
+      "label": "Even after the so-called Perpetual Peace in 1502,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 653.507,
+      "end": 658.057,
+      "label": "which found Berwick back in English hands, the Scots still eyed it jealously.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 662.787,
+      "end": 667.897,
+      "label": "To secure Berwick once and for all for England, Elizabeth I built these massive ramparts.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 667.897,
+      "end": 674.367,
+      "label": "They were the single most expensive project of her reign and they cost a whopping �128,000.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 674.367,
+      "end": 679.197,
+      "label": "More money was spent here than on defending the realm against the Spanish Armada.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 682.617,
+      "end": 687.587,
+      "label": "Berwick had to be impregnable, and Elizabeth hired the finest military engineers from Italy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.587,
+      "end": 693.587,
+      "label": "Behind these stone-clad walls is compacted earth, intended to absorb the impact of cannon fire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 693.587,
+      "end": 697.767,
+      "label": "The complicated three-dimensional geometry of the ramparts",
+      "tier": "subtitle"
+    },
+    {
+      "start": 697.767,
+      "end": 702.167,
+      "label": "is a result of cutting-edge Renaissance mathematics.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 705.687,
+      "end": 710.697,
+      "label": "These defences serve as a reminder of just how important Berwick once was.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 713.087,
+      "end": 716.377,
+      "label": "The Queen was prepared to spend fortunes on defending a town",
+      "tier": "subtitle"
+    },
+    {
+      "start": 716.377,
+      "end": 720.027,
+      "label": "whose strategic significance has now been forgotten.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 721.337,
+      "end": 727.297,
+      "label": "Nicholas Crane taking a look at the turbulent history of Berwick-upon-Tweed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 727.297,
+      "end": 730.577,
+      "label": "Leaving Berwick behind, and after a short drive, I'm now",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.577,
+      "end": 735.547,
+      "label": "crossing the border into Scotland to meet the River Tweed again at Kelso.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 737.417,
+      "end": 740.657,
+      "label": "Thankfully, my journey along the Tweed has given me a chance",
+      "tier": "subtitle"
+    },
+    {
+      "start": 740.657,
+      "end": 744.457,
+      "label": "to get my hands dirty and indulge in one of my favourite pastimes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 744.457,
+      "end": 751.907,
+      "label": "I do a bit of coarse fishing, dabble for trout, but I've never tried that - speycasting for salmon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 751.907,
+      "end": 753.737,
+      "label": "And doesn't it look glorious!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 766.157,
+      "end": 772.067,
+      "label": "This is speycasting, and Eoin Fairgrieve is one of the world's best at it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 775.767,
+      "end": 778.577,
+      "label": "Eoin, hello, I'm Joe. Morning, Joe. How are you? Good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 778.577,
+      "end": 780.647,
+      "label": "Nice to meet you. Nice to see you too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 780.647,
+      "end": 783.547,
+      "label": "So, speycasting. What is speycasting exactly?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 783.547,
+      "end": 789.507,
+      "label": "Speycasting is an old form of fly casting that allows the angler to fish",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.507,
+      "end": 794.287,
+      "label": "with close proximity to the banking or, indeed, to be able to safely cover the water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 794.287,
+      "end": 796.297,
+      "label": "What happened is, on the River Spey -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 796.297,
+      "end": 799.587,
+      "label": "which is much more valleyfied and treed -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 799.587,
+      "end": 804.457,
+      "label": "to get close to the water often meant close to the banking.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 804.457,
+      "end": 809.007,
+      "label": "As a result of that, the old technique of overhead casting would get caught in the trees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 809.007,
+      "end": 812.337,
+      "label": "Ah! It's a method of presenting the fly that in actual fact",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.337,
+      "end": 816.317,
+      "label": "is a series of loops and trapped energy, to allow that length downriver.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 816.317,
+      "end": 817.907,
+      "label": "It's a practical thing to do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 817.907,
+      "end": 820.307,
+      "label": "Absolutely. Getting round the obstacles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 820.307,
+      "end": 823.587,
+      "label": "Our hats and glasses aren't just for show.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 823.587,
+      "end": 829.917,
+      "label": "They protect our eyes and heads from the extremely sharp hook at the end of the line.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 829.917,
+      "end": 832.957,
+      "label": "The most important thing is that this is a two-handed rod",
+      "tier": "subtitle"
+    },
+    {
+      "start": 832.957,
+      "end": 835.587,
+      "label": "and as a result of that, you must use two hands",
+      "tier": "subtitle"
+    },
+    {
+      "start": 835.587,
+      "end": 838.447,
+      "label": "to push and pull to get that line to work.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 838.447,
+      "end": 841.487,
+      "label": "The first cast we'll do is what we call a single spey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 841.487,
+      "end": 844.637,
+      "label": "A single spey is an extremely good presentation cast",
+      "tier": "subtitle"
+    },
+    {
+      "start": 844.637,
+      "end": 850.027,
+      "label": "because what that allows the angler to do is to lift the line upstream in position,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 850.027,
+      "end": 852.367,
+      "label": "place here, and then propel the line out,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 852.367,
+      "end": 857.667,
+      "label": "which means that none of this area here, Joe, is affected and splashed, for the fishing point of view.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 857.667,
+      "end": 862.307,
+      "label": "We don't scare off the fish. Exactly. We start with the rod tip touching the water. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.307,
+      "end": 863.997,
+      "label": "We come up in a 45-degree angle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 863.997,
+      "end": 867.507,
+      "label": "We touch the water, and then we flick forward there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 867.507,
+      "end": 872.717,
+      "label": "Now, you can see that that was a relatively easy way to propel the line out maybe 20, 25 yards.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 872.717,
+      "end": 875.197,
+      "label": "Yeah, OK. You make it look very easy anyway!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.197,
+      "end": 879.467,
+      "label": "It's using just the bend of the rod, just a simple flick? That's exactly right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 879.467,
+      "end": 885.187,
+      "label": "Very good form, just reduce the amount of power, lift, touching the water, flicking the forward delivery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 885.187,
+      "end": 887.197,
+      "label": "Ah, so more flick? Exactly right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.197,
+      "end": 890.337,
+      "label": "Another very good way of learning about speycasting,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 890.337,
+      "end": 895.077,
+      "label": "and it's one of the oldest ways to get the timing correct, is a three, four waltz.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 895.077,
+      "end": 898.867,
+      "label": "It's lift, two, three, forward, two, three.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 898.867,
+      "end": 901.357,
+      "label": "What it does is, it stabilises your timing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 901.357,
+      "end": 906.087,
+      "label": "If I lift here with you and I go lift, two, three, forward.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 906.087,
+      "end": 908.717,
+      "label": "You can see that the result is very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.717,
+      "end": 910.867,
+      "label": "We've seen a couple of fish this morning.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 910.867,
+      "end": 914.387,
+      "label": "This is a very likely-looking run and, by all means, it's a high-flyer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 914.387,
+      "end": 917.997,
+      "label": "For safety, we've been using a piece of cotton at the end of our line",
+      "tier": "subtitle"
+    },
+    {
+      "start": 917.997,
+      "end": 922.497,
+      "label": "but after a few a practice runs, it's time to tie on the real thing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 922.497,
+      "end": 927.607,
+      "label": "We've got a selection of flies here just now. The size of pattern is very important.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 927.607,
+      "end": 930.047,
+      "label": "The colour is very important.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 930.047,
+      "end": 933.557,
+      "label": "I think it's more important to the angler than to the fish! Yeah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 933.557,
+      "end": 936.847,
+      "label": "What we're going to put on is, we're going to put on this fly here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 936.847,
+      "end": 940.447,
+      "label": "which is a very famous Tweed fly, which is called a Gledswood Shrimp.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 940.447,
+      "end": 943.737,
+      "label": "I'm going to do a very simple knot here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 943.737,
+      "end": 947.487,
+      "label": "Eoin's using a blood knot to tie on the fly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 949.877,
+      "end": 952.597,
+      "label": "Let's give it a cast, see if we can catch a fish. OK!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 952.597,
+      "end": 955.967,
+      "label": "I'll hand the rod to you and you're all set to go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 955.967,
+      "end": 958.637,
+      "label": "Thank you very much. Right, here we go.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 961.177,
+      "end": 962.857,
+      "label": "Very good cast, well done.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 962.857,
+      "end": 964.687,
+      "label": "Why is it the salmon are biting?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 964.687,
+      "end": 967.077,
+      "label": "What makes them go after this fly?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 967.077,
+      "end": 971.297,
+      "label": "Well, the most important thing to know about salmon fishing is exactly that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 971.297,
+      "end": 974.487,
+      "label": "As they're coming in from the salt water, from the sea,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 974.487,
+      "end": 977.397,
+      "label": "into fresh water, they actually stop feeding.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 977.397,
+      "end": 980.957,
+      "label": "As a result of that, when we put in a fly,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 980.957,
+      "end": 986.677,
+      "label": "it is not to give that fish what is food, like a trout would take a fly because it thinks it's food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 986.677,
+      "end": 988.407,
+      "label": "I think it's a territorial,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 988.407,
+      "end": 994.927,
+      "label": "an aggressive response to a fly being in its window, if you like, in its area.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.927,
+      "end": 999.237,
+      "label": "Today, we've got a bright orange line on because that helps with filming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 999.237,
+      "end": 1002.377,
+      "label": "We have the camera crew close to where we're filming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.377,
+      "end": 1004.627,
+      "label": "What are the chances of us getting a fish?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1004.627,
+      "end": 1006.785,
+      "label": "There's never not a chance!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1006.785,
+      "end": 1008.945,
+      "label": "I've seen the strangest things happen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1008.945,
+      "end": 1013.355,
+      "label": "I've been lucky that I've been involved in salmon fishing for over 20 years now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1013.355,
+      "end": 1018.185,
+      "label": "I have seen fish caught under more extreme conditions than we are in just now. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1018.185,
+      "end": 1023.195,
+      "label": "But today, it looks like I'll only have tales of the one that got away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1042.465,
+      "end": 1046.405,
+      "label": "My River Tweed journey has already seen me crisscrossing the border",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1046.405,
+      "end": 1051.885,
+      "label": "as people in this part of the world have done for centuries in search of food, shelter and security.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1051.885,
+      "end": 1056.195,
+      "label": "Alice Roberts came to the Northumbrian town of Howick,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1056.195,
+      "end": 1061.305,
+      "label": "very near here, to join a project attempting to recreate Britain's very first house.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.025,
+      "end": 1067.595,
+      "label": "This project is something really special to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1067.595,
+      "end": 1071.065,
+      "label": "The chance to recreate a Stone Age structure on its original site",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.065,
+      "end": 1073.405,
+      "label": "from 10,000 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1073.405,
+      "end": 1077.485,
+      "label": "Discovering how to rebuild the house should give us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1077.485,
+      "end": 1082.405,
+      "label": "an insight into an ancient world which is otherwise pretty hard to imagine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1087.285,
+      "end": 1090.135,
+      "label": "After more than two years of research,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1090.135,
+      "end": 1092.715,
+      "label": "Dr Clive Waddington believes that this house will change",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1092.715,
+      "end": 1097.785,
+      "label": "our understanding of how Stone Age hunter-gatherers lived.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1097.785,
+      "end": 1103.125,
+      "label": "This is actually the earliest evidence we have so far of a dwelling structure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.125,
+      "end": 1104.535,
+      "label": "in this part of Britain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1104.535,
+      "end": 1106.925,
+      "label": "It's the earliest evidence we have for human beings here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1106.925,
+      "end": 1108.845,
+      "label": "Why are you recreating it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1108.845,
+      "end": 1112.785,
+      "label": "It's experimental, it's allowing us an opportunity to try and understand",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1112.785,
+      "end": 1116.765,
+      "label": "what we excavated out of the ground and put that into practice,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1116.765,
+      "end": 1120.515,
+      "label": "to see what it looks like as a built structure and whether it works.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.515,
+      "end": 1124.645,
+      "label": "What we're really doing is testing our interpretation of the excavated evidence.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1127.175,
+      "end": 1129.005,
+      "label": "That looks better.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1129.005,
+      "end": 1130.505,
+      "label": "Yes, a lot better.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1134.205,
+      "end": 1137.065,
+      "label": "Clive, how do you know the structure was like this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1137.065,
+      "end": 1140.345,
+      "label": "When we were excavating, we found charred circles in the ground",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.345,
+      "end": 1144.425,
+      "label": "which were basically where the post had stood and, on the outside of the hut,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.425,
+      "end": 1150.425,
+      "label": "just around the edge, we found these stake holes that were angled in towards the apex of the roof.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1150.425,
+      "end": 1154.505,
+      "label": "We can measure out from the angles of those stake holes and work out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1154.505,
+      "end": 1157.595,
+      "label": "what the pitch was, and they were around 65 degrees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1157.595,
+      "end": 1164.255,
+      "label": "There is this idea about Stone Age people being pretty backward, living in caves, Flintstones.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1164.255,
+      "end": 1169.085,
+      "label": "Yes, at the end of the day, they're people and they are no less intelligent than we are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1169.085,
+      "end": 1171.565,
+      "label": "They had different technology available to them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1171.565,
+      "end": 1175.175,
+      "label": "Yes. They might have been more ingenious because they were living more on the edge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1175.175,
+      "end": 1179.775,
+      "label": "There's all these skills we've lost, because we're not doing it any more. Making the string. Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1179.775,
+      "end": 1183.615,
+      "label": "'This is a really robust construction",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1183.615,
+      "end": 1188.725,
+      "label": "'and stands in stark contrast to the traditional idea of Mesolithic people",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1188.725,
+      "end": 1193.975,
+      "label": "'building only temporary and relatively flimsy shelters,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1193.975,
+      "end": 1196.835,
+      "label": "'like the one found at Goatscrag, ten miles inland.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1198.565,
+      "end": 1202.605,
+      "label": "Archaeological excavations have shown, in the Mesolithic,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1202.605,
+      "end": 1205.975,
+      "label": "people were using this rock shelter as a temporary camp,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1205.975,
+      "end": 1209.635,
+      "label": "but the thing which brings me closest to these people is the art.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1209.635,
+      "end": 1211.695,
+      "label": "There are some images of animals.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1211.695,
+      "end": 1214.365,
+      "label": "They're pretty crude, I'll give you,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1214.365,
+      "end": 1217.365,
+      "label": "but it does, for me, just strip away that 10,000 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1217.365,
+      "end": 1219.855,
+      "label": "That is wonderful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.745,
+      "end": 1236.775,
+      "label": "Despite the worsening weather, the house is really coming together,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1236.775,
+      "end": 1241.225,
+      "label": "and although the archaeological evidence isn't clear on what the roof was made of,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1241.225,
+      "end": 1243.575,
+      "label": "this spider's web of birch twigs and hazel",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1243.575,
+      "end": 1248.635,
+      "label": "is so strong that it's likely it was designed to support something heavy, like turf.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1252.805,
+      "end": 1258.625,
+      "label": "Finally, the weather turned against us, but we'd come so far, there was no stopping us now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1262.325,
+      "end": 1264.945,
+      "label": "THUNDER RUMBLES",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1267.625,
+      "end": 1271.275,
+      "label": "With the build complete, Clive has one more piece of evidence",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1271.275,
+      "end": 1277.095,
+      "label": "that points to this being a permanent dwelling for Stone Age hunter-gatherers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1277.095,
+      "end": 1281.405,
+      "label": "We found a series of hearths in the centre of the building.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1281.405,
+      "end": 1285.995,
+      "label": "There was a succession of them, with the latest at the top and the earliest at the bottom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1285.995,
+      "end": 1289.655,
+      "label": "We found hazelnuts in each hearths. The great thing about hazelnuts is,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1289.655,
+      "end": 1291.855,
+      "label": "they only live for one year, of course.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1291.855,
+      "end": 1294.205,
+      "label": "We did all our carbon dates on hazelnuts,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1294.205,
+      "end": 1297.855,
+      "label": "and they've allowed us to date the different phases of occupation,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1297.855,
+      "end": 1302.265,
+      "label": "and for how long the hut was occupied for. So how long do you think it was occupied?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1302.265,
+      "end": 1307.895,
+      "label": "The hut was occupied for somewhere in the region of 200 years. Several generations. Many lifetimes, in fact.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1309.065,
+      "end": 1313.095,
+      "label": "And it's that that makes this house so special.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1313.095,
+      "end": 1316.045,
+      "label": "The proof that it was occupied for over 200 years",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1316.045,
+      "end": 1318.435,
+      "label": "has forced people to revise their theories",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1318.435,
+      "end": 1322.515,
+      "label": "about our Stone Age ancestors 10,000 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1322.515,
+      "end": 1325.375,
+      "label": "Rather than being nomadic, as was previously believed,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1325.375,
+      "end": 1329.265,
+      "label": "Mesolithic people were building complex houses like this one,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1329.265,
+      "end": 1330.765,
+      "label": "and calling them home.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1332.505,
+      "end": 1336.345,
+      "label": "Alice Roberts recreating Britain's oldest house.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1338.975,
+      "end": 1342.115,
+      "label": "My journey continues to the border town of Jedburgh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1346.515,
+      "end": 1351.725,
+      "label": "Just ten miles from the border with England, Jedburgh is steeped in history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1358.615,
+      "end": 1361.985,
+      "label": "The town is dominated by in the majestic abbey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.985,
+      "end": 1365.505,
+      "label": "Founded in 1138 by King David I of Scotland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1365.505,
+      "end": 1368.975,
+      "label": "it was a statement of territorial power,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1368.975,
+      "end": 1372.015,
+      "label": "built on the fringes of his kingdom.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1373.565,
+      "end": 1376.895,
+      "label": "Bonnie Prince Charlie, Sir Walter Scott, Robert Burns",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1376.895,
+      "end": 1380.315,
+      "label": "and William Wordsworth have all walked these ancient streets,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.315,
+      "end": 1385.005,
+      "label": "but perhaps the most famous visitor was Mary, Queen of Scots in October 1566.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1385.005,
+      "end": 1388.425,
+      "label": "It's thought she stayed at this house for four weeks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1388.425,
+      "end": 1392.645,
+      "label": "but actually, she spent most of that time recovering from a strenuous ride",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1392.645,
+      "end": 1397.755,
+      "label": "to see her lover-to-be, the Earl of Bothwell, at Hermitage Castle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.525,
+      "end": 1407.835,
+      "label": "She was so exhausted by the journey, she developed a fever and very nearly died.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1407.835,
+      "end": 1413.225,
+      "label": "In fact, later while held captive by Elizabeth I, she said, \"Would that I had died in Jedburgh.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1420.255,
+      "end": 1423.395,
+      "label": "And just outside Jedburgh, there is even more history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1423.395,
+      "end": 1428.785,
+      "label": "The Capon Tree is an ancient hollow oak, the oldest surviving tree of the Jedforest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1428.785,
+      "end": 1433.895,
+      "label": "which once covered the land here before being plundered for shipbuilding in Napoleonic times.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1433.895,
+      "end": 1437.695,
+      "label": "No-one really knows how long it's stood here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1442.005,
+      "end": 1444.585,
+      "label": "I think the tree is 700 years old.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1444.585,
+      "end": 1447.825,
+      "label": "580 years old. It's over 800 years old.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1447.825,
+      "end": 1450.165,
+      "label": "The tree is heading up for 1,000 years old now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1450.165,
+      "end": 1452.415,
+      "label": "What we do know is that",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1452.415,
+      "end": 1455.045,
+      "label": "it's at least as old as the nearby Jedburgh Abbey,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1455.045,
+      "end": 1458.795,
+      "label": "completed in 1147, in the time of the Normans.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1458.795,
+      "end": 1464.045,
+      "label": "So it's outlasted the Black Death, the Wars of the Roses, the English Civil War,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1464.045,
+      "end": 1469.195,
+      "label": "the Industrial Revolution and the British Empire.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1469.195,
+      "end": 1474.355,
+      "label": "Whatever its exact age, the tree is so old that it's become hollowed out",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1474.355,
+      "end": 1476.835,
+      "label": "and lost a lot of its crown and bulk.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1476.835,
+      "end": 1480.875,
+      "label": "It's being saved from total collapse by some heavy wooden props.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1483.355,
+      "end": 1486.595,
+      "label": "Donald Roger is an expert on ancient trees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1486.595,
+      "end": 1487.995,
+      "label": "Nobody really knows",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1487.995,
+      "end": 1490.625,
+      "label": "quite how old this wonderful old oak tree is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1490.625,
+      "end": 1492.265,
+      "label": "Estimates vary quite widely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1492.265,
+      "end": 1497.415,
+      "label": "It's a mystery why this particular tree was spared the woodman's axe all the centuries ago,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1497.415,
+      "end": 1502.205,
+      "label": "when most of the surrounding forest and woodland was cut down for the Napoleonic war effort.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1502.205,
+      "end": 1506.275,
+      "label": "One particular reason might be that this tree is a rather poor shape and form,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1506.275,
+      "end": 1510.875,
+      "label": "and perhaps its timber value wasn't so great, it wasn't any use to the timber merchants.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1510.875,
+      "end": 1513.355,
+      "label": "Perhaps that's the reason why this tree was spared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1513.355,
+      "end": 1516.173,
+      "label": "The props appear to be playing a valuable role at the moment,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1516.173,
+      "end": 1522.883,
+      "label": "but I think, as usual, these things will need regular maintenance and renewal and upgrading.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1522.883,
+      "end": 1527.243,
+      "label": "They're timber props so they won't last for ever. They will start to rot and decay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1527.243,
+      "end": 1531.603,
+      "label": "An ongoing programme of gradually replacing the decaying props with newer ones",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1531.603,
+      "end": 1533.523,
+      "label": "would be of benefit to the tree.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1533.523,
+      "end": 1539.473,
+      "label": "At some point, there's been an attempt to preserve the tree by filling it with concrete and bricks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1539.473,
+      "end": 1544.443,
+      "label": "Well-meaning, but hardly seen as textbook tree maintenance these days.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1544.443,
+      "end": 1547.393,
+      "label": "Oak trees are incredibly important for their wildlife value.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1547.393,
+      "end": 1552.783,
+      "label": "The decaying timber, in particular, presents a unique habitat for a whole range of species -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1552.783,
+      "end": 1555.463,
+      "label": "animal species, fungi, bats, etc.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1555.463,
+      "end": 1560.433,
+      "label": "I think this tree is home to a whole wealth of different animal species.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1560.433,
+      "end": 1564.553,
+      "label": "I think that's what makes these trees so important. Not just oak trees,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1564.553,
+      "end": 1570.833,
+      "label": "but any ancient tree has got this unique combination of habitats, etc, that make it so important,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1570.833,
+      "end": 1575.103,
+      "label": "not just in a Scottish context but in a European context as well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1575.103,
+      "end": 1579.133,
+      "label": "The tree is not only loved by wildlife but by the locals,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1579.133,
+      "end": 1582.553,
+      "label": "for whom it's been a part of folklore for centuries.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1582.553,
+      "end": 1587.573,
+      "label": "It could have been a local hanging tree where cattle thieves would have met with rough justice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1587.573,
+      "end": 1592.963,
+      "label": "It could be one of three gathering places - the Capon Tree, Jedburgh Abbey, Mary, Queen of Scots' House -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1592.963,
+      "end": 1596.243,
+      "label": "where locals would come, gather and discuss their business.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1596.243,
+      "end": 1600.883,
+      "label": "Folklore has it that this was an ancient resting place for the monks from the abbey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1600.883,
+      "end": 1605.523,
+      "label": "They'd come out with baskets of fruit and rest beneath the leaves of the tree.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1605.523,
+      "end": 1609.273,
+      "label": "If any criminals were convicted of crimes in the town,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1609.273,
+      "end": 1611.953,
+      "label": "they were allowed to run for their lives,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1611.953,
+      "end": 1615.373,
+      "label": "and once they passed the Capon Tree, they were free.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1615.373,
+      "end": 1618.273,
+      "label": "And it was some sprint from Jedburgh, I'll tell you!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1619.313,
+      "end": 1623.573,
+      "label": "The tree is at the centre of Jedburgh's Jethart Callant's Festival.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1623.573,
+      "end": 1627.793,
+      "label": "George Miller has been involved for many years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1630.603,
+      "end": 1633.883,
+      "label": "Well, these days I am the ceremonial convener.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1633.883,
+      "end": 1637.173,
+      "label": "Being a golden oldie and seen so many festivals,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1637.173,
+      "end": 1639.843,
+      "label": "they made me their ceremonial convenor,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1639.843,
+      "end": 1643.783,
+      "label": "so I go through all the ceremonies with the callant prior to him taking off.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1643.783,
+      "end": 1648.283,
+      "label": "The name \"callant\" is derived in history,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1648.283,
+      "end": 1653.853,
+      "label": "that Mary, Queen of Scots was leaving to Jedburgh to go and visit her lover, Bothwell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1653.853,
+      "end": 1658.363,
+      "label": "And coming up the canongate, she dropped her riding crop,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1658.363,
+      "end": 1664.363,
+      "label": "and a young boy ran out into the road, picked the crop up and handed it back to the Queen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1664.363,
+      "end": 1670.683,
+      "label": "Now, the Queen was obviously French spoken and she said, \"Merci, mon gallant,\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1670.683,
+      "end": 1675.893,
+      "label": "and when he went back to the pavement, everybody said, \"What did the Queen say to you?\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1675.893,
+      "end": 1679.403,
+      "label": "And he says, \"Eh, merci, ma callant.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1679.403,
+      "end": 1682.733,
+      "label": "That's where the name \"callant\" is supposed to have come from.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1682.733,
+      "end": 1688.783,
+      "label": "Every year, a young man is elected in the town to carry the burgh flag,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1688.783,
+      "end": 1692.673,
+      "label": "and this is a re-enactment of the burgesses of the town,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1692.673,
+      "end": 1695.483,
+      "label": "when they rode round our common land",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1695.483,
+      "end": 1701.063,
+      "label": "to make sure there had been no transgression or fences down, or anything like that.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1701.063,
+      "end": 1704.813,
+      "label": "The president of the Callant's Club meets the callant at the Capon Tree",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1704.813,
+      "end": 1707.913,
+      "label": "and welcomes him into the vicinity of the tree,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1707.913,
+      "end": 1711.333,
+      "label": "where he pins a leaf on the callant's lapel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1711.333,
+      "end": 1712.553,
+      "label": "Have a pleasant day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1712.553,
+      "end": 1716.953,
+      "label": "This symbolises that he has been round, and everything is OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1720.093,
+      "end": 1722.813,
+      "label": "From little acorns great oaks grow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1722.813,
+      "end": 1726.093,
+      "label": "In 1996, a new oak tree was planted.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1726.093,
+      "end": 1729.803,
+      "label": "It came from an acorn from Jedburgh's Capon Tree.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1733.313,
+      "end": 1737.583,
+      "label": "In the next county, Peeblesshire, there are more examples of ancient trees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1737.583,
+      "end": 1743.303,
+      "label": "Chris Beardshaw visited Dawyck Arboretum to see the splendour of their colour in autumn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1746.163,
+      "end": 1749.863,
+      "label": "The arboretum at Dawyck has its roots in the 18th century.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1749.863,
+      "end": 1755.253,
+      "label": "Since then, plant-hunters and gardeners have collected and sourced plants from around the globe,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1755.253,
+      "end": 1759.803,
+      "label": "and the garden now boasts over 1,500 different species.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1759.803,
+      "end": 1766.973,
+      "label": "It's particularly renowned for its autumn colour, which is enhanced by a dramatic landscape of conifers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1766.973,
+      "end": 1771.433,
+      "label": "Autumn is the time of year when the plants in our gardens and landscapes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1771.433,
+      "end": 1775.413,
+      "label": "are literally shutting down in preparation for the harshness of winter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1775.413,
+      "end": 1778.883,
+      "label": "And that shutting down process is prompted by two things.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1778.883,
+      "end": 1784.223,
+      "label": "Firstly, a reduction in day length, and secondly, a reduction in temperature.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1784.223,
+      "end": 1787.413,
+      "label": "Now, there are two survival tactics that plants employ.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1787.413,
+      "end": 1790.143,
+      "label": "The first is used by the conifers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1790.143,
+      "end": 1793.793,
+      "label": "They have reduced foliage, which means that it can blow in the wind.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1793.793,
+      "end": 1798.723,
+      "label": "It's not going to get damaged by any winter gales. The second is waxy cuticles.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1798.723,
+      "end": 1802.333,
+      "label": "That waxy coating means that moisture lost during winter months",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1802.333,
+      "end": 1805.473,
+      "label": "when the ground is frozen is massively reduced.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1805.473,
+      "end": 1809.593,
+      "label": "And then they've got the soft, billowy stems and branches",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1809.593,
+      "end": 1813.013,
+      "label": "which literally just bend and shed snow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1813.013,
+      "end": 1818.123,
+      "label": "It's all those survival tactics that means the evergreens just simply tough out winter.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1827.923,
+      "end": 1833.693,
+      "label": "The second survival tactic is employed by the broadleaves, plants like Acer palmatum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1833.693,
+      "end": 1838.703,
+      "label": "The foliage is tissue-paper-soft and would clearly gets shredded by the first gales of autumn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1838.703,
+      "end": 1844.053,
+      "label": "So the broadleaves decide that the best policy of survival is to jettison the foliage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1844.053,
+      "end": 1848.273,
+      "label": "But before they do that, they will break down the compounds",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1848.273,
+      "end": 1852.633,
+      "label": "and withdraw elements that they can recycle next season.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1852.633,
+      "end": 1855.063,
+      "label": "What's left is not just a skeleton of the leaf",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1855.063,
+      "end": 1858.203,
+      "label": "but also basic compounds that the plant can't recycle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1858.203,
+      "end": 1863.413,
+      "label": "And it's those compounds that give us the rich reds, oranges and yellows of autumn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1882.353,
+      "end": 1888.823,
+      "label": "With a name as glamorous as Euonymus hamiltonianus maackii, you really expect something special,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1888.823,
+      "end": 1890.603,
+      "label": "and this plant doesn't disappoint.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1890.603,
+      "end": 1893.363,
+      "label": "It's very closely related to the British native spindle",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1893.363,
+      "end": 1897.253,
+      "label": "that grows commonly in hedgerows throughout the country,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1897.253,
+      "end": 1900.253,
+      "label": "although this one's from Korea. The most amazing thing about it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1900.253,
+      "end": 1903.863,
+      "label": "is that it's been in cultivation in Britain since the 1880s.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1903.863,
+      "end": 1908.083,
+      "label": "It regularly produces such dramatic autumn displays as this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1908.083,
+      "end": 1911.413,
+      "label": "It's as tough as old boots, and yet no-one seems to grow it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1911.413,
+      "end": 1915.403,
+      "label": "Some plants almost seem to predict autumn,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1915.403,
+      "end": 1920.553,
+      "label": "none more so than this - Euonymus sanguineus from central China.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1920.553,
+      "end": 1923.233,
+      "label": "It's the most exquisite small shrub and, to be honest,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1923.233,
+      "end": 1925.433,
+      "label": "for most of the year, gardeners walk past it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1925.433,
+      "end": 1928.663,
+      "label": "because of its dull-green foliage and unremarkable flowers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1928.663,
+      "end": 1931.383,
+      "label": "But for my money, with a display like this,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1931.383,
+      "end": 1933.353,
+      "label": "it's certainly worth growing it",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1933.353,
+      "end": 1936.353,
+      "label": "for the three weeks of the year when it just lights up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1936.353,
+      "end": 1942.073,
+      "label": "And the most impressive thing about it is that it will perform just like this on acid or alkaline soils.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1946.623,
+      "end": 1950.983,
+      "label": "Chris Beardshaw, enjoying the autumn colour of Dawyck Arboretum.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1954.773,
+      "end": 1959.653,
+      "label": "I'm on a journey along the River Tweed, following the course of the returning salmon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1959.653,
+      "end": 1964.623,
+      "label": "I've come to a branching tributary of the Tweed called the Ettrick,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1964.623,
+      "end": 1969.543,
+      "label": "where I'm hoping to get acquainted with the other life forms that lurk beneath the surface.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1969.543,
+      "end": 1974.043,
+      "label": "The river is well known for its salmon and sea trout,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1974.043,
+      "end": 1978.643,
+      "label": "but in order for the fish to survive, the river needs to be as healthy as possible,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1978.643,
+      "end": 1983.003,
+      "label": "and one way to monitor that is by a method called kick-sampling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1983.003,
+      "end": 1986.983,
+      "label": "To find out more, I'm meeting biologist Kenny Galt.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1989.143,
+      "end": 1990.683,
+      "label": "Hi, Kenny.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1990.683,
+      "end": 1996.313,
+      "label": "Good afternoon. How are you doing? I've seen some kit on the bank, you've got a net in your hand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1996.313,
+      "end": 2000.863,
+      "label": "What are you doing out here? I'm actually collecting freshwater invertebrates.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2000.863,
+      "end": 2005.173,
+      "label": "We're going to look at them to look at how healthy the river is at this point.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2005.173,
+      "end": 2009.623,
+      "label": "All you have to do is put the net on the bottom of a shallow, fast-flowing bit of river",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2009.623,
+      "end": 2011.543,
+      "label": "and use your foot to disturb the stones.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2011.543,
+      "end": 2013.893,
+      "label": "All the invertebrates are under the stones.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2013.893,
+      "end": 2018.813,
+      "label": "It dislodges them, they get washed into the net. It's an effective way of catching them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2018.813,
+      "end": 2022.613,
+      "label": "It doesn't sound the most scientific method, but is this commonly used?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2022.613,
+      "end": 2024.903,
+      "label": "It is very commonly used. It's widely used.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2024.903,
+      "end": 2027.903,
+      "label": "Simply, these invertebrates are very easy to deal with.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2027.903,
+      "end": 2031.053,
+      "label": "They're very easy to collect. I'll just give you the net. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2031.053,
+      "end": 2035.783,
+      "label": "You put it against the riverbed and, using the best of your balance, all you have to do",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2035.783,
+      "end": 2040.003,
+      "label": "is use your foot to disturb the stones immediately upstream. So about here? Yep.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2040.003,
+      "end": 2043.003,
+      "label": "And get your heel into it, or your toe. So scrape around?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2043.003,
+      "end": 2046.983,
+      "label": "You're disturbing the stones and the invertebrates get washed into the net.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2046.983,
+      "end": 2049.563,
+      "label": "There's a standard procedure for this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2049.563,
+      "end": 2054.023,
+      "label": "It involves a three-minute kick-sample, followed by one minute of stone-washing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2054.023,
+      "end": 2057.393,
+      "label": "Stone-washing is simply putting the net down, kneeling down,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2057.393,
+      "end": 2060.203,
+      "label": "using your hands to wash the stones in front of the net.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2060.203,
+      "end": 2064.803,
+      "label": "Some invertebrates can climb onto the stones better than others, so that covers them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2064.803,
+      "end": 2070.613,
+      "label": "So, normally, three minutes of kick-sampling and one minute of stone-washing is a standard sample.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2079.243,
+      "end": 2080.923,
+      "label": "It's covered in things already.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2080.923,
+      "end": 2083.223,
+      "label": "There's a lot of algae, a lot of plant life.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2085.753,
+      "end": 2090.303,
+      "label": "So, what kind of mini beasts live beneath the surface of the river?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2091.613,
+      "end": 2097.003,
+      "label": "On there, it's a caseless caddis. It's a caddis fly - a type of insect, a group of insects.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2097.003,
+      "end": 2100.473,
+      "label": "They're very common in fresh water. Is the caddis fly a good sign?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2100.473,
+      "end": 2103.193,
+      "label": "The caddis fly IS a good sign. It's not the best sign.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2103.193,
+      "end": 2106.753,
+      "label": "He needs quite good water quality, quite a healthy river to live in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2106.753,
+      "end": 2111.253,
+      "label": "But there are some in here that require even cleaner water than the caddis fly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2111.253,
+      "end": 2116.743,
+      "label": "What are some of the most sensitive invertebrates? What shows us the river's doing well?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2116.743,
+      "end": 2122.083,
+      "label": "One of the ones we have down here is the stonefly, which is another group of freshwater invertebrates.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2122.083,
+      "end": 2125.933,
+      "label": "One way to distinguish stoneflies is that they have two tails.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2125.933,
+      "end": 2129.723,
+      "label": "It's a good way to tell them apart. And those require very clean water.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2129.723,
+      "end": 2132.963,
+      "label": "They can't really survive in water that's been polluted,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2132.963,
+      "end": 2135.873,
+      "label": "particularly with organic pollution such as sewage,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2135.873,
+      "end": 2138.633,
+      "label": "which will reduce the amount of oxygen in the river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2138.633,
+      "end": 2143.743,
+      "label": "They require high amounts of oxygen. These are mayflies, a particular type of mayfly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2143.743,
+      "end": 2148.433,
+      "label": "Mayflies is another group of freshwater invertebrates. And these ones are flattened,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2148.433,
+      "end": 2151.953,
+      "label": "almost like a Formula One race car. That's so that they can live",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2151.953,
+      "end": 2155.463,
+      "label": "in the really fast bits of the river. I guess they're hydrodynamic -",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2155.463,
+      "end": 2160.293,
+      "label": "the water just flows over the top of them. They're streamlined! That's the whole point.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2160.293,
+      "end": 2164.183,
+      "label": "This is another group that requires very good water quality.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2164.183,
+      "end": 2167.703,
+      "label": "It's another excellent indicator of a very clean, healthy river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2167.703,
+      "end": 2172.153,
+      "label": "It's been amazing to see this, but what happens now? Is this a catch-release policy?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2172.153,
+      "end": 2177.353,
+      "label": "Now we've seen what's there, all we've got to do is put them back in the river. Right, let's do it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2179.563,
+      "end": 2185.743,
+      "label": "'Finding sensitive invertebrates in the water means the river is currently in good health,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2185.743,
+      "end": 2188.563,
+      "label": "'creating a perfect environment for the salmon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2190.953,
+      "end": 2196.903,
+      "label": "And just a little way upstream is one of the most amazing sights you'll see on any river.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2206.323,
+      "end": 2211.483,
+      "label": "The salmon leaping here are simply trying to return to the waters of their birth in order to spawn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2211.483,
+      "end": 2216.833,
+      "label": "They'll have spent up to four years out at sea and have come inland for this reason alone.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2216.833,
+      "end": 2219.833,
+      "label": "It's a wonderful thing to see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2221.423,
+      "end": 2226.533,
+      "label": "Sir Michael Strang Steel owns the Philiphaugh Estate, through which the Ettrick flows.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2230.653,
+      "end": 2232.583,
+      "label": "Michael, nice to meet you. Hello.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2232.583,
+      "end": 2235.903,
+      "label": "Nice to meet you. I've got to say, this takes my breath away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2235.903,
+      "end": 2237.733,
+      "label": "This is an incredible spectacle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2237.733,
+      "end": 2241.763,
+      "label": "This is obviously the time of year to see it, isn't it? It is amazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2241.763,
+      "end": 2246.123,
+      "label": "From about September onwards we get continuous fish jumping all the time.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2246.123,
+      "end": 2249.033,
+      "label": "And it's a wonderful cycle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2249.033,
+      "end": 2254.143,
+      "label": "So many. Just every few seconds, there are fish trying to make it up. Why is it so busy here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2254.143,
+      "end": 2259.163,
+      "label": "Well, 90% of the spring salmon come up the River Ettrick and Yarrow,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2259.163,
+      "end": 2264.363,
+      "label": "and about this time, they get this tremendous urge to spawn",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2264.363,
+      "end": 2266.383,
+      "label": "and so they arrive here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2266.383,
+      "end": 2269.003,
+      "label": "They get held up by this cauld,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2269.003,
+      "end": 2270.553,
+      "label": "which is like a weir.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2270.553,
+      "end": 2273.173,
+      "label": "It was built in about 1850.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2273.173,
+      "end": 2277.533,
+      "label": "It's a man-made obstacle, but the salmon seem to be negotiating it quite well.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2277.533,
+      "end": 2280.633,
+      "label": "Well, that's right. Salmon can jump to amazing heights.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2280.633,
+      "end": 2287.753,
+      "label": "I suspect when this was first built that there was no fish pass and they just leapt onto it and swam over,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2287.753,
+      "end": 2291.033,
+      "label": "but could only get over at certain river heights.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2291.033,
+      "end": 2296.943,
+      "label": "But now there is a pass in the middle, which is like a ladder, a series of pools.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2296.943,
+      "end": 2300.553,
+      "label": "They swim into each pool and each one is a bit higher than the next.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2300.553,
+      "end": 2307.353,
+      "label": "OK. I see it starts further back. so it's a more gradual climb, is it, for the salmon?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2307.353,
+      "end": 2312.793,
+      "label": "That right. It's a more gradual climb and the Tweed Foundation scientists find it very useful.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2312.793,
+      "end": 2315.883,
+      "label": "They have a counter and a camera at the top of the pass,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2315.883,
+      "end": 2318.553,
+      "label": "so as they swim out, they're counted,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2318.553,
+      "end": 2325.023,
+      "label": "and also, each fish can be viewed on a laptop back at base, as it were,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2325.023,
+      "end": 2328.863,
+      "label": "and they can check whether it's a salmon, a sea trout, a brown trout.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2328.863,
+      "end": 2334.023,
+      "label": "In the last four weeks, over 1,000 fish have passed through here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2334.023,
+      "end": 2338.623,
+      "label": "And over the whole year, around 6,000 travel up just this one tributary of the Tweed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2341.473,
+      "end": 2348.743,
+      "label": "One salmon a few Septembers ago that was chipped in Berwick-on-Tweed, arrived here within three days,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2348.743,
+      "end": 2353.483,
+      "label": "which is, as the fish swims, must be hundreds of miles, over 100 miles, I would think.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2353.483,
+      "end": 2355.873,
+      "label": "That's incredible. In three days?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2355.873,
+      "end": 2358.443,
+      "label": "Terrific power they have, terrific.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2358.443,
+      "end": 2363.513,
+      "label": "Why is it these fish can navigate their way back to an obscure pool somewhere?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2363.513,
+      "end": 2366.933,
+      "label": "Well, I don't think anybody really knows the full answer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2366.933,
+      "end": 2370.263,
+      "label": "but I believe it's to do with the chemicals in the water,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2370.263,
+      "end": 2375.422,
+      "label": "and they can smell when they are at the place where they were bred.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2375.422,
+      "end": 2379.552,
+      "label": "Also, Atlantic salmon have a tiny bit of iron in their brain,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2379.552,
+      "end": 2383.912,
+      "label": "and so they think that they use the earth's magnetic field to navigate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2383.912,
+      "end": 2389.912,
+      "label": "But it is amazing when you think that they're coming from the middle of the Atlantic, through the North Sea,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2389.912,
+      "end": 2393.662,
+      "label": "in at Berwick-on-Tweed, up the Tweed, through Kelso, Galashiels,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2393.662,
+      "end": 2399.752,
+      "label": "and then another 30-odd miles from where we're standing to a tiny little burn or stream,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2399.752,
+      "end": 2404.962,
+      "label": "which you and I could stand across, walk across, and they spawn there, which is where they were born.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2407.632,
+      "end": 2411.802,
+      "label": "They're leaping just in front of us here, so I'd love to be able to get a good shot of this.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2411.802,
+      "end": 2413.912,
+      "label": "Let's see what we can do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2434.212,
+      "end": 2439.082,
+      "label": "Fishing and its associated economy dominates the area around the Tweed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2439.082,
+      "end": 2444.102,
+      "label": "Back on the coast, sea fishing was traditionally a tough job performed by tough men.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2444.102,
+      "end": 2449.442,
+      "label": "But in one village, it's the women who are celebrated, as Neil Oliver discovered.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2450.992,
+      "end": 2454.132,
+      "label": "I've got a copy of a painting here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2454.132,
+      "end": 2458.402,
+      "label": "What it shows is a group of villagers hauling a lifeboat along a beach.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2458.402,
+      "end": 2463.042,
+      "label": "But when you look at it, almost the first thing you notice is that it's mostly women.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2463.042,
+      "end": 2466.132,
+      "label": "In fact, the painting is called The Women.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2466.132,
+      "end": 2472.842,
+      "label": "And there's an inscription on the frame that reads, \"On New Year's Day 1861, the fisherwomen of Cullercoats",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2472.842,
+      "end": 2478.372,
+      "label": "\"dragged the village lifeboat three miles along the coast in a blinding storm of snow and sleet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2478.372,
+      "end": 2484.412,
+      "label": "\"to the rescue of the crew of a wrecked ship, the Lovely Nellie, and saved all the crew but one boy.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2484.412,
+      "end": 2487.462,
+      "label": "Now, these must have been some tough women.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2487.462,
+      "end": 2490.042,
+      "label": "But who were they?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2491.592,
+      "end": 2495.572,
+      "label": "The women of Cullercoats were renowned for their strength and stamina.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2495.572,
+      "end": 2500.022,
+      "label": "They carried fish to sell around neighbouring villages, ran the household and,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2500.022,
+      "end": 2505.132,
+      "label": "according to some tales, even lifted their husbands out to the boats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2505.132,
+      "end": 2511.132,
+      "label": "And to cap it all, my painting has them dragging a heavy lifeboat overland to rescue a stricken ship.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2511.132,
+      "end": 2515.452,
+      "label": "To get an insight into these hardy women,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2515.452,
+      "end": 2519.902,
+      "label": "I'm calling on the granddaughter of one of Cullercoats' fisher wives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2519.902,
+      "end": 2521.402,
+      "label": "Come in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2524.312,
+      "end": 2528.102,
+      "label": "Were women like your grandmother famous locally?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2528.102,
+      "end": 2530.262,
+      "label": "It was only years after",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2530.262,
+      "end": 2535.512,
+      "label": "that people realised what a unique, elite group they were.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2535.512,
+      "end": 2536.962,
+      "label": "I just loved her.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2536.962,
+      "end": 2541.752,
+      "label": "She was a lovely round little woman, very kind and worked hard.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2541.752,
+      "end": 2546.112,
+      "label": "You know, she had to walk miles and miles every day to sell her fish.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2546.112,
+      "end": 2548.452,
+      "label": "She did that for 50 years.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2548.452,
+      "end": 2550.752,
+      "label": "They were tough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2552.252,
+      "end": 2555.342,
+      "label": "This painting intrigues me more and more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2555.342,
+      "end": 2560.832,
+      "label": "It has the Cullercoats women pulling a lifeboat along a headland through a blinding storm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2560.832,
+      "end": 2566.732,
+      "label": "And Joan tells me those fisher wives of yesteryear really were that tough.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2566.732,
+      "end": 2572.172,
+      "label": "What I want to know is - are the modern women of Cullercoats as hardy as their greatgrannies?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2572.172,
+      "end": 2574.282,
+      "label": "There's only one way to find out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2574.282,
+      "end": 2577.422,
+      "label": "We're going to recreate the painting.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2577.422,
+      "end": 2580.282,
+      "label": "The first volunteers have turned up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2580.282,
+      "end": 2582.912,
+      "label": "Women of Cullercoats. ALL: Hooray!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2582.912,
+      "end": 2586.472,
+      "label": "Legend has it that, about 140 years ago, the women of Cullercoats",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2586.472,
+      "end": 2591.532,
+      "label": "pulled a lifeboat through the teeth of a howling gale for three miles along the coast.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2591.532,
+      "end": 2593.452,
+      "label": "That was then, this is now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2593.452,
+      "end": 2595.612,
+      "label": "Can you achieve the same feat?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2595.612,
+      "end": 2598.002,
+      "label": "ALL: Yes!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2598.002,
+      "end": 2600.442,
+      "label": "Well, the women seem to be game.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2600.442,
+      "end": 2602.082,
+      "label": "All we need now is a lifeboat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2602.082,
+      "end": 2609.112,
+      "label": "'Luckily, Whitby Historic Lifeboat Trust have brought along a beautifully preserved specimen.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2609.112,
+      "end": 2614.742,
+      "label": "Is this more or less the kind of lifeboat that would have been used in that mid-19th century rescue?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2614.742,
+      "end": 2616.662,
+      "label": "It's the same type of boat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2616.662,
+      "end": 2619.472,
+      "label": "You'd find that, actually, if anything,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2619.472,
+      "end": 2622.562,
+      "label": "she's one of the smaller ones, and she's only 2.25 tonnes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2622.562,
+      "end": 2625.472,
+      "label": "Now, you're saying this is one of the small ones.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2625.472,
+      "end": 2631.852,
+      "label": "When I'm thinking about man hauling it, or woman hauling it, it looks pretty big and heavy to me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2631.852,
+      "end": 2635.832,
+      "label": "Do you think that women alone could have moved a lifeboat like that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2635.832,
+      "end": 2637.712,
+      "label": "Yes. They did. You would say that!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2637.712,
+      "end": 2643.332,
+      "label": "I would say that, but it is possible. The question is, do they still make women like they used to?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2643.332,
+      "end": 2645.252,
+      "label": "That's going to be some effort.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2645.252,
+      "end": 2649.752,
+      "label": "While the Cullercoats ladies are limbering up for the challenge,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2649.752,
+      "end": 2656.792,
+      "label": "I'm intrigued to know why the women of old had to drag a boat weighing tonnes along this windswept headland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2660.352,
+      "end": 2665.182,
+      "label": "Robert Oliver is a sixth generation Cullercoats lifeboat man.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2665.182,
+      "end": 2666.822,
+      "label": "Perhaps he'll know.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2666.822,
+      "end": 2672.262,
+      "label": "In the painting, the boat's being dragged. Where's it being dragged to?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2672.262,
+      "end": 2676.052,
+      "label": "From Cullercoats here, along the cliff top, along to Brier Dean,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2676.052,
+      "end": 2679.482,
+      "label": "which is about two, two-and-a-half miles north of our station.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2679.482,
+      "end": 2680.832,
+      "label": "But it's a boat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2680.832,
+      "end": 2683.372,
+      "label": "Why didn't they just put it in the water and go by sea?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2683.372,
+      "end": 2687.072,
+      "label": "On the day it was very, very severe weather, too bad to launch here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2687.072,
+      "end": 2689.932,
+      "label": "So what do they do next? Some of the villagers went away",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2689.932,
+      "end": 2696.452,
+      "label": "and got the horses, and connected the horses up to the boat to pull the lifeboat across the cliff top.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2696.452,
+      "end": 2699.312,
+      "label": "Horses? Yeah. It's women in the picture.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2699.312,
+      "end": 2702.402,
+      "label": "The RNLI statement says that there was horses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2702.402,
+      "end": 2704.092,
+      "label": "They shouldn't be there! Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2706.202,
+      "end": 2708.822,
+      "label": "'Horses? That's really thrown me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2708.822,
+      "end": 2713.042,
+      "label": "'So, was it horses or women who did the pulling that night,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2713.042,
+      "end": 2718.202,
+      "label": "'over 140 years ago, when a lifeboat was dragged along this coast?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2718.202,
+      "end": 2721.852,
+      "label": "'I've got to dig deeper to discover the truth.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2721.852,
+      "end": 2723.782,
+      "label": "Robert was right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2723.782,
+      "end": 2729.352,
+      "label": "The Times, 3rd January 1861, says of the lifeboat, \"It was dragged along the coast",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2729.352,
+      "end": 2734.842,
+      "label": "\"by six horses and launched from the sands amid great excitement.\"",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2734.842,
+      "end": 2739.482,
+      "label": "So, the Times says there were horses, the painting shows women.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2739.482,
+      "end": 2743.282,
+      "label": "To make sure our lifeboat gets dragged along the headland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2743.282,
+      "end": 2747.782,
+      "label": "maybe the women of Cullercoats will need some help on standby?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2749.322,
+      "end": 2753.262,
+      "label": "These dray horses are powerful beasts and they're at the ready if needed",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2753.262,
+      "end": 2756.782,
+      "label": "for a recreation of the Cullercoats lifeboat drag.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2756.782,
+      "end": 2760.392,
+      "label": "But the legend of the lifeboat drag persists.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2760.392,
+      "end": 2763.582,
+      "label": "It's an heroic story I still want to believe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2763.582,
+      "end": 2765.782,
+      "label": "Could the women really have done it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2765.782,
+      "end": 2767.372,
+      "label": "Time to find out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2767.372,
+      "end": 2772.152,
+      "label": "Right, then. You said you could do this, do you still believe you can move it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2772.152,
+      "end": 2776.562,
+      "label": "ALL: Yes! Three, two, one, go!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2790.582,
+      "end": 2792.832,
+      "label": "I didn't expect this for a minute!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2797.842,
+      "end": 2801.132,
+      "label": "Now the thing is, this is quite good fun in a way,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2801.132,
+      "end": 2807.362,
+      "label": "but you have to remember that on New Year's Day 1861, the crew of a stricken ship,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2807.362,
+      "end": 2811.112,
+      "label": "the Lovely Nellie, was somewhere out there in a dreadful storm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2811.112,
+      "end": 2814.582,
+      "label": "So this wasn't about fun that day, it was life and death.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2817.342,
+      "end": 2820.582,
+      "label": "On that the flat, the women are getting a real momentum going.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2820.582,
+      "end": 2827.052,
+      "label": "But on the upward slopes, it gets tougher and tougher, and don't forget on the night of the rescue,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2827.052,
+      "end": 2831.972,
+      "label": "the boat was being pulled on a heavy wooden carriage.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2831.972,
+      "end": 2834.502,
+      "label": "Right, that's it! Enough's enough!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2834.502,
+      "end": 2841.582,
+      "label": "You've done far more than I expected, honestly, but I'm going to bring in the horses. So, down ropes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2841.582,
+      "end": 2844.682,
+      "label": "Fantastic. Well done. CHEERING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2846.552,
+      "end": 2852.642,
+      "label": "Just as on the night of the rescue, what was needed to cope with the terrain",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2852.642,
+      "end": 2855.082,
+      "label": "was the addition of some genuine horsepower.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2865.682,
+      "end": 2867.552,
+      "label": "Oh, no bother!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2867.552,
+      "end": 2870.272,
+      "label": "'I've spent a long time piecing together the facts",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2870.272,
+      "end": 2875.292,
+      "label": "'of the night of the wreck of the Lovely Nellie over 140 years ago.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2875.292,
+      "end": 2878.942,
+      "label": "'What I've discovered is that the whole community and their horses",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2878.942,
+      "end": 2882.972,
+      "label": "'came to the rescue of the crew, saving all the lives bar one.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2887.052,
+      "end": 2890.572,
+      "label": "Neil Oliver and the women of Cullercoats.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2890.572,
+      "end": 2894.932,
+      "label": "My River Tweed journey has brought me to Selkirk on the Scottish side of the border,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2894.932,
+      "end": 2897.89,
+      "label": "on a tributary of the Tweed called the Ettrick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2897.89,
+      "end": 2901.26,
+      "label": "This place has had its fair share of history.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2903.37,
+      "end": 2908.25,
+      "label": "More than 350 years ago, one of the English Civil War's most bloody",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2908.25,
+      "end": 2912.66,
+      "label": "and decisive battles was fought right here in Philiphaugh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2912.66,
+      "end": 2917.53,
+      "label": "It effectively ended the hopes and chances of Charles I here in Scotland",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2917.53,
+      "end": 2923.44,
+      "label": "and tilted the balance of the Civil War in favour of Oliver Cromwell's parliamentarians.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2927.33,
+      "end": 2933.84,
+      "label": "On 13th September 1645, 6,000 Presbyterian Covenanters,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2933.84,
+      "end": 2938.49,
+      "label": "led by General David Leslie, crept up on the royalist forces",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2938.49,
+      "end": 2943.13,
+      "label": "led by the Marquis of Montrose, who were camped out on the banks of the River Ettrick.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2943.13,
+      "end": 2949.31,
+      "label": "In a matter of hours, they had defeated the King's troops and forced Montrose to retreat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2952.78,
+      "end": 2956.91,
+      "label": "This is Selkirk Cricket Club on the Philiphaugh Estate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2956.91,
+      "end": 2958.64,
+      "label": "It's a tranquil, peaceful place.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2958.64,
+      "end": 2962.82,
+      "label": "Choose the right day, you might well get a cucumber sandwich just over there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2962.82,
+      "end": 2967.03,
+      "label": "But on 13th September 1645, it was very different.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2967.03,
+      "end": 2972.05,
+      "label": "Guns and cannons fired, horses charged, men screamed in terror",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2972.05,
+      "end": 2975.29,
+      "label": "as the chaos of war was in full swing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2975.29,
+      "end": 2980.68,
+      "label": "Covenanters clashed with the King's troops right here on this spot.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2980.68,
+      "end": 2986.21,
+      "label": "Olivier Hofer is a former Swiss soldier with a passion for this battle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2986.21,
+      "end": 2991.6,
+      "label": "The soldiers in 1645 would be equipped by the local laird,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2991.6,
+      "end": 2994.55,
+      "label": "raised from the local workforce of an estate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2994.55,
+      "end": 2998.58,
+      "label": "He would get a matchlock if he was a musketeer, or a pike if he was a pikeman.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 2998.58,
+      "end": 3000.74,
+      "label": "If he was lucky, he would have footwear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3000.74,
+      "end": 3003.13,
+      "label": "Quite often they would go barefoot into battle.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3003.13,
+      "end": 3007.3,
+      "label": "It was one of the bloodiest battles Scotland has seen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3007.3,
+      "end": 3011.94,
+      "label": "Over 1,000 men, women and children were killed on that grim day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3012.83,
+      "end": 3015.88,
+      "label": "It was to be a decisive chapter in the Civil War.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3015.88,
+      "end": 3021.37,
+      "label": "I'm determined to find out more, so I've arranged to meet historian Walter Elliott.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3021.37,
+      "end": 3025.68,
+      "label": "In the English Civil War, the parliamentarians and the royalists",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3025.68,
+      "end": 3029.24,
+      "label": "were more or less equal until the Scots Covenanters",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3029.24,
+      "end": 3032.57,
+      "label": "sent an army of about 20,000 into the North of England.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3032.57,
+      "end": 3039.42,
+      "label": "Now, this put the balance it into the side of the Covenanters, of course, and the parliamentary side.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3039.42,
+      "end": 3042.32,
+      "label": "Charles I thought for a wee while, now he thought,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3042.32,
+      "end": 3046.35,
+      "label": "if we could get somebody to go up, raise the royalists in Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3046.35,
+      "end": 3049.59,
+      "label": "So what he did, was he sent the Marquis of Montrose",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3049.59,
+      "end": 3054.79,
+      "label": "and he raised an army, usually of Highlanders and Irish, actually.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3054.79,
+      "end": 3059.95,
+      "label": "At the same time, Leslie, the Covenanter general,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3059.95,
+      "end": 3064.21,
+      "label": "was bringing 5,000 or 6,000 cavalry troops pursuing them up the Tweed.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3064.21,
+      "end": 3068.15,
+      "label": "The Covenanter soldiers had quite a stressful march...well, riding,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3068.15,
+      "end": 3071.81,
+      "label": "because it was a cavalry action here, coming up from the south.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3071.81,
+      "end": 3077.15,
+      "label": "They were actually determined to put a finish to Montrose's action in Scotland.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3077.15,
+      "end": 3082.45,
+      "label": "Montrose stationed his troops in the cold, wet surrounding of what's today a cricket club.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3082.45,
+      "end": 3088.73,
+      "label": "However, he went off to find a warm bed in Selkirk - a big mistake, as it turned out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3088.73,
+      "end": 3092.39,
+      "label": "The next morning, it was very misty and the mist hung around",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3092.39,
+      "end": 3096.33,
+      "label": "until about 10 o'clock, which is unusual here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3096.33,
+      "end": 3100.97,
+      "label": "Leslie thought, now I will get in an attack, get them unprepared.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3100.97,
+      "end": 3106.08,
+      "label": "So, he sent about 300 of his cavalry coming up across that way.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3106.08,
+      "end": 3110.3,
+      "label": "Unfortunately, by the first attack, he discovered that in here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3110.3,
+      "end": 3115.55,
+      "label": "there was mounds, the medieval plough ridges, and there was hedges in-between,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3115.55,
+      "end": 3118.36,
+      "label": "which is very difficult to charge through.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3118.36,
+      "end": 3121.31,
+      "label": "So, the first attack was beaten back.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3121.31,
+      "end": 3123.05,
+      "label": "Montrose was in his bed in Selkirk,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3123.05,
+      "end": 3127.73,
+      "label": "hears the noise of the battle, so he grabs the first horse, belted down to join his troops.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3129.52,
+      "end": 3132.66,
+      "label": "Leslie was determined to cut off Montrose's troops,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3132.66,
+      "end": 3137.58,
+      "label": "so he sent 2,000 infantry around the back of the hill in a pincer movement.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3137.58,
+      "end": 3141.61,
+      "label": "This created havoc amongst the royalists, who didn't see them coming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3141.61,
+      "end": 3144.47,
+      "label": "Montrose retreated and his troops were split up,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3144.47,
+      "end": 3149.81,
+      "label": "the Highlanders and the Irish fleeing onto a hill, where they were surrounded and vulnerable.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3149.81,
+      "end": 3156.61,
+      "label": "Montrose was a perfect gentleman and a poet and everything, and he was determined to die in command.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3156.61,
+      "end": 3159.1,
+      "label": "And he was going to charge yet again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3159.1,
+      "end": 3164.53,
+      "label": "But his officers said, look, you're far better living for the King's service than dying for it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3164.53,
+      "end": 3170.91,
+      "label": "So, they more or less hijacked him and took him away up and over the Yarrow Valley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3170.91,
+      "end": 3177.66,
+      "label": "The commander of the Irish and Highlanders said, well, we will surrender if we get our lives.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3177.66,
+      "end": 3180.75,
+      "label": "So, if you pardon us, we'll surrender? More or less.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3180.75,
+      "end": 3185.77,
+      "label": "But when they laid down their arms, the Presbyterian ministers,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3185.77,
+      "end": 3188.58,
+      "label": "who had set up anything you care to mention...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3188.58,
+      "end": 3192.9,
+      "label": "said, right, kill, kill them! Kill them!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3192.9,
+      "end": 3198.9,
+      "label": "They were determined to take revenge for all that Covenanting armies which have been beaten up here beforehand.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3198.9,
+      "end": 3201.29,
+      "label": "So on the actual day, they were just out for the kill.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3201.29,
+      "end": 3207.1,
+      "label": "They killed the women in the baggage trains and the children,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3207.1,
+      "end": 3208.88,
+      "label": "and the boys who held the horses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3208.88,
+      "end": 3212.26,
+      "label": "So this turned into a particularly brutal massacre at the end,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3212.26,
+      "end": 3216.43,
+      "label": "particularly it becomes very religious, with the Irish Catholics?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3216.43,
+      "end": 3217.88,
+      "label": "Most religious.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3217.88,
+      "end": 3222.66,
+      "label": "'The rout of the royalists effectively ended their cause in Scotland,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3222.66,
+      "end": 3225.71,
+      "label": "'leaving the parliamentarians in charge.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3225.71,
+      "end": 3231.57,
+      "label": "'Montrose was eventually hanged in Edinburgh in 1650, with his head displayed on a pike.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3231.57,
+      "end": 3236.91,
+      "label": "'Leslie switched sides and fought for the royalists before being taken prisoner by Cromwell",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3236.91,
+      "end": 3240.57,
+      "label": "'at the Battle of Worcester, which ended the Civil War in 1651,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3240.57,
+      "end": 3246.24,
+      "label": "'allowing Cromwell to become Lord Protector of England.'",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3251.54,
+      "end": 3256.27,
+      "label": "The River Tweed has formed a border between England and Scotland for centuries,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3256.27,
+      "end": 3259.18,
+      "label": "so its history has often been fraught.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3259.18,
+      "end": 3263.4,
+      "label": "But my journey, following its salmon, has been free flowing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3270.15,
+      "end": 3275.82,
+      "label": "As someone who likes fishing and marine life, it has been one of the perfect Country Tracks for me.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3275.82,
+      "end": 3280.65,
+      "label": "It has been fascinating, learning more, actually getting to grips with the Tweed salmon.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3280.65,
+      "end": 3283.84,
+      "label": "And then to finish it here, getting historical context",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3283.84,
+      "end": 3287.31,
+      "label": "on how important the river is, and everything that's gone on,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3287.31,
+      "end": 3289.89,
+      "label": "probably the perfect end into my journey.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3300.67,
+      "end": 3303.67,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 3303.67,
+      "end": 3306.72,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5590023201578350783"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5590023201578350783.vtt",
+    "converted_at": "2026-01-28T11:44:48.453640+00:00Z"
+  }
+}

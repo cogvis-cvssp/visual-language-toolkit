@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsearch-strainer",
+  "dataset": "asldict",
+  "video_relative_path": "videos/strainer.mp4",
+  "glosses": [
+    "strainer"
+  ],
+  "metadata": {
+    "word": "strainer",
+    "entry_word": "strainer",
+    "entry_source": "ASL Search",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsearch/mp4/strainer.mp4",
+    "word_page_link": "https://www.signasl.org/sign/strainer"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.791915+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-385994098.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/385994098.sd.mp4?s=783fa6e873a06a9101d4d5fc85b420a648374ff8&profile_id=164&oauth2_token_id=1269733722",
+  "glosses": [
+    "stepson"
+  ],
+  "metadata": {
+    "word": "stepson",
+    "entry_word": "Step Son",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/385994098.sd.mp4?s=783fa6e873a06a9101d4d5fc85b420a648374ff8&profile_id=164&oauth2_token_id=1269733722",
+    "word_page_link": "https://www.signasl.org/sign/stepson"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.611597+00:00Z"
+  }
+}

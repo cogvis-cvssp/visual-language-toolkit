@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392185395.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392185395.sd.mp4?s=9ae6598da9da1c73c93773463efee583d1ae6c0b&profile_id=164",
+  "glosses": [
+    "horse"
+  ],
+  "metadata": {
+    "word": "horse",
+    "entry_word": "Horse",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392185395.sd.mp4?s=9ae6598da9da1c73c93773463efee583d1ae6c0b&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/horse"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:20.229910+00:00Z"
+  }
+}

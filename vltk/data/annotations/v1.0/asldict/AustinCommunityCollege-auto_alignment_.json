@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "AustinCommunityCollege-auto_alignment_",
+  "dataset": "asldict",
+  "video_relative_path": "videos/auto_alignment_.mp4",
+  "glosses": [
+    "alignment"
+  ],
+  "metadata": {
+    "word": "alignment",
+    "entry_word": "Alignment",
+    "entry_source": "Austin Community College (Automotive)",
+    "video_link": "https://media.signbsl.com/videos/asl/AustinCommunityCollege/mp4/auto_alignment_.mp4",
+    "word_page_link": "https://www.signasl.org/sign/alignment"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.549978+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5YMC8pMGeTA_11",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5YMC8pMGeTA-8-rgb_front.mp4",
+  "duration_sec": 40.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 38.46,
+      "end": 40.56,
+      "label": "And we're going to accent front and back.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And we're going to accent front and back.",
+  "metadata": {
+    "video_id": "5YMC8pMGeTA",
+    "sentence_id": "5YMC8pMGeTA_11",
+    "video_name": "5YMC8pMGeTA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.108406+00:00Z"
+  }
+}

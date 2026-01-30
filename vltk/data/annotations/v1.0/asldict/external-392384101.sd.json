@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392384101.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392384101.sd.mp4?s=3023496575266b3d2574b361410d472a95e005c7&profile_id=164",
+  "glosses": [
+    "open minded"
+  ],
+  "metadata": {
+    "word": "open minded",
+    "entry_word": "Open Minded",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392384101.sd.mp4?s=3023496575266b3d2574b361410d472a95e005c7&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/open-minded"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.705064+00:00Z"
+  }
+}

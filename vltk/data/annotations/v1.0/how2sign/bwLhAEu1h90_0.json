@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bwLhAEu1h90_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bwLhAEu1h90-5-rgb_front.mp4",
+  "duration_sec": 7.05,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.19,
+      "end": 7.05,
+      "label": "The first kayak that we're going to look at is the sit-on-top kayak.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The first kayak that we're going to look at is the sit-on-top kayak.",
+  "metadata": {
+    "video_id": "bwLhAEu1h90",
+    "sentence_id": "bwLhAEu1h90_0",
+    "video_name": "bwLhAEu1h90-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.884886+00:00Z"
+  }
+}

@@ -41,7 +41,11 @@ PHASE1_DATASETS: Dict[str, Dict[str, Any]] = {
     },
     "bobsl": {
         "source_format": "bobsl",
-        "source_subdir": "bobsl-v0-not-released/bobsl-dev-main",
+        "source_subdir": "bobsl-v1-release",
+        # Additional annotation sources for BOBSL
+        "subtitles_subdir": "subtitles/audio-aligned",
+        "mouthings_path": "spottings/mouthings.json",
+        "dict_spottings_path": "spottings/dict_spottings.json",
     },
     "how2sign": {
         "source_format": "how2sign_csv",
@@ -146,11 +150,40 @@ def convert_all(
         # Run conversion
         start_time = time.time()
         try:
+            # Build additional kwargs for specific datasets
+            extra_kwargs = {}
+
+            # BOBSL needs extra annotation paths
+            if dataset_name == "bobsl":
+                # Subtitles subdirectory
+                subtitles_subdir = dataset_config.get("subtitles_subdir")
+                if subtitles_subdir:
+                    extra_kwargs["subtitles_dir"] = source_dir / subtitles_subdir
+
+                # Mouthings JSON
+                mouthings_rel = dataset_config.get("mouthings_path")
+                if mouthings_rel:
+                    mouthings_path = source_dir / mouthings_rel
+                    if mouthings_path.exists():
+                        extra_kwargs["mouthings_path"] = mouthings_path
+                        if verbose:
+                            print(f"  Mouthings: {mouthings_path}")
+
+                # Dict spottings JSON
+                dict_spottings_rel = dataset_config.get("dict_spottings_path")
+                if dict_spottings_rel:
+                    dict_spottings_path = source_dir / dict_spottings_rel
+                    if dict_spottings_path.exists():
+                        extra_kwargs["dict_spottings_path"] = dict_spottings_path
+                        if verbose:
+                            print(f"  Dict spottings: {dict_spottings_path}")
+
             result = convert_dataset(
                 dataset=dataset_name,
                 source_dir=source_dir,
                 output_dir=output_dir,
                 source_format=dataset_config["source_format"],
+                **extra_kwargs,
             )
             results[dataset_name] = result
 

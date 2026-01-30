@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DfnfG8p46xc_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DfnfG8p46xc-2-rgb_front.mp4",
+  "duration_sec": 100.09,
+  "split": "train",
+  "segments": [
+    {
+      "start": 93.31,
+      "end": 100.09,
+      "label": "Really organize it, make it very clean because you have your clean clothes in there.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Really organize it, make it very clean because you have your clean clothes in there.",
+  "metadata": {
+    "video_id": "DfnfG8p46xc",
+    "sentence_id": "DfnfG8p46xc_12",
+    "video_name": "DfnfG8p46xc-2-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.836377+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-EWcgko-3P2g",
+  "dataset": "asldict",
+  "video_relative_path": "videos/EWcgko-3P2g.mp4",
+  "glosses": [
+    "paramour"
+  ],
+  "metadata": {
+    "word": "paramour",
+    "entry_word": "concubine",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/EWcgko-3P2g.mp4",
+    "word_page_link": "https://www.signasl.org/sign/paramour"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.008099+00:00Z"
+  }
+}

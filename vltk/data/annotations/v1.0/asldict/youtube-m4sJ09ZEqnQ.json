@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-m4sJ09ZEqnQ",
+  "dataset": "asldict",
+  "video_relative_path": "videos/m4sJ09ZEqnQ.mp4",
+  "glosses": [
+    "statute law"
+  ],
+  "metadata": {
+    "word": "statute law",
+    "entry_word": "legislation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/m4sJ09ZEqnQ.mp4",
+    "word_page_link": "https://www.signasl.org/sign/statute-law"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.577135+00:00Z"
+  }
+}

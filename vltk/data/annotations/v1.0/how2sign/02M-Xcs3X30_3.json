@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "02M-Xcs3X30_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/02M-Xcs3X30-3-rgb_front.mp4",
+  "duration_sec": 36.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 23.46,
+      "end": 36.21,
+      "label": "And security is a good stepping stone, it gets them out onto the street, it gets them some experience, dealing with the public, and seeing the type of crimes that happens, and helps them with their career path moving towards law enforcement.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And security is a good stepping stone, it gets them out onto the street, it gets them some experience, dealing with the public, and seeing the type of crimes that happens, and helps them with their career path moving towards law enforcement.",
+  "metadata": {
+    "video_id": "02M-Xcs3X30",
+    "sentence_id": "02M-Xcs3X30_3",
+    "video_name": "02M-Xcs3X30-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.566413+00:00Z"
+  }
+}

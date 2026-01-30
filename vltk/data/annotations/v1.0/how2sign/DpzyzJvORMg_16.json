@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "DpzyzJvORMg_16",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/DpzyzJvORMg-3-rgb_front.mp4",
+  "duration_sec": 76.49,
+  "split": "train",
+  "segments": [
+    {
+      "start": 74.21,
+      "end": 76.49,
+      "label": "Nobody wants to live with pimples.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Nobody wants to live with pimples.",
+  "metadata": {
+    "video_id": "DpzyzJvORMg",
+    "sentence_id": "DpzyzJvORMg_16",
+    "video_name": "DpzyzJvORMg-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.872770+00:00Z"
+  }
+}

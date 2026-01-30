@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-lg_-D5zva7s",
+  "dataset": "asldict",
+  "video_relative_path": "videos/lg_-D5zva7s.mp4",
+  "glosses": [
+    "unifier"
+  ],
+  "metadata": {
+    "word": "unifier",
+    "entry_word": "unifier",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/lg_-D5zva7s.mp4",
+    "word_page_link": "https://www.signasl.org/sign/unifier"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.390148+00:00Z"
+  }
+}

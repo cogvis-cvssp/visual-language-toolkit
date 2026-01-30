@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-D0UOtQF_ozE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/D0UOtQF_ozE.mp4",
+  "glosses": [
+    "USA"
+  ],
+  "metadata": {
+    "word": "USA",
+    "entry_word": "United States of America",
+    "entry_source": "ASL Resource Country Name-Signs",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/D0UOtQF_ozE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/usa"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.618586+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tjHf7pvix7I",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tjHf7pvix7I.mp4",
+  "glosses": [
+    "glace"
+  ],
+  "metadata": {
+    "word": "glace",
+    "entry_word": "glace",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tjHf7pvix7I.mp4",
+    "word_page_link": "https://www.signasl.org/sign/glace"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:19.069805+00:00Z"
+  }
+}

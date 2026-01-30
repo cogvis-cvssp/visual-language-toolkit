@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392382945.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392382945.sd.mp4?s=b1294604fbb4a0c0b49484ae0ec603ce07f1f7ae&profile_id=164",
+  "glosses": [
+    "ninth place"
+  ],
+  "metadata": {
+    "word": "ninth place",
+    "entry_word": "Ninth Place",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392382945.sd.mp4?s=b1294604fbb4a0c0b49484ae0ec603ce07f1f7ae&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/ninth-place"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.304632+00:00Z"
+  }
+}

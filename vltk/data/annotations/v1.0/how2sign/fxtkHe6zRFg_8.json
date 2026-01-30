@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "fxtkHe6zRFg_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/fxtkHe6zRFg-5-rgb_front.mp4",
+  "duration_sec": 47.81,
+  "split": "train",
+  "segments": [
+    {
+      "start": 37.31,
+      "end": 47.81,
+      "label": "Once both legs are through, pull the harness up so it's in line with your waist.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Once both legs are through, pull the harness up so it's in line with your waist.",
+  "metadata": {
+    "video_id": "fxtkHe6zRFg",
+    "sentence_id": "fxtkHe6zRFg_8",
+    "video_name": "fxtkHe6zRFg-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.642976+00:00Z"
+  }
+}

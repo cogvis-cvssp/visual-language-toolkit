@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "13SBIjnC5qA_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/13SBIjnC5qA-8-rgb_front.mp4",
+  "duration_sec": 77.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 40.53,
+      "end": 77.51,
+      "label": "The whole drawing is created with these lines, and he's managed to give a feeling because he's using all these very straight lines with rulers, he's giving you the sense of a universe that is very controlled and very predictable, at the same time that he's challenging you by making these people go in, staircases that are going down into nowhere and up into nowhere and the whole space is basically undogmatic.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The whole drawing is created with these lines, and he's managed to give a feeling because he's using all these very straight lines with rulers, he's giving you the sense of a universe that is very controlled and very predictable, at the same time that he's challenging you by making these people go in, staircases that are going down into nowhere and up into nowhere and the whole space is basically undogmatic.",
+  "metadata": {
+    "video_id": "13SBIjnC5qA",
+    "sentence_id": "13SBIjnC5qA_5",
+    "video_name": "13SBIjnC5qA-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.409036+00:00Z"
+  }
+}

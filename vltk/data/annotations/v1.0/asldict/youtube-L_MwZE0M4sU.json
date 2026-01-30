@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-L_MwZE0M4sU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/L_MwZE0M4sU.mp4",
+  "glosses": [
+    "enervate"
+  ],
+  "metadata": {
+    "word": "enervate",
+    "entry_word": "enervate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/L_MwZE0M4sU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/enervate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.341983+00:00Z"
+  }
+}

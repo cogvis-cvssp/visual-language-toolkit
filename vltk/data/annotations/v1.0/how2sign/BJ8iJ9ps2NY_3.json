@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "BJ8iJ9ps2NY_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/BJ8iJ9ps2NY-8-rgb_front.mp4",
+  "duration_sec": 36.53,
+  "split": "train",
+  "segments": [
+    {
+      "start": 32.94,
+      "end": 36.53,
+      "label": "Now there is a difference and let me explain what that difference is.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now there is a difference and let me explain what that difference is.",
+  "metadata": {
+    "video_id": "BJ8iJ9ps2NY",
+    "sentence_id": "BJ8iJ9ps2NY_3",
+    "video_name": "BJ8iJ9ps2NY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.234920+00:00Z"
+  }
+}

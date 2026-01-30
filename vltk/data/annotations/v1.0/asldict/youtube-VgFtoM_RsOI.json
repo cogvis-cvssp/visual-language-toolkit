@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-VgFtoM_RsOI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/VgFtoM_RsOI.mp4",
+  "glosses": [
+    "nutrient"
+  ],
+  "metadata": {
+    "word": "nutrient",
+    "entry_word": "nutrient",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/VgFtoM_RsOI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/nutrient"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.507173+00:00Z"
+  }
+}

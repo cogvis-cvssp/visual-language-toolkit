@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "EahG_9V_nEc_4",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/EahG_9V_nEc-8-rgb_front.mp4",
+  "duration_sec": 73.97,
+  "split": "train",
+  "segments": [
+    {
+      "start": 21.01,
+      "end": 73.97,
+      "label": "Sometimes it can be very susceptible to picking up oil from your fingers or anything like that, so you have to take some care when you're working with paper as well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Sometimes it can be very susceptible to picking up oil from your fingers or anything like that, so you have to take some care when you're working with paper as well.",
+  "metadata": {
+    "video_id": "EahG_9V_nEc",
+    "sentence_id": "EahG_9V_nEc_4",
+    "video_name": "EahG_9V_nEc-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.080459+00:00Z"
+  }
+}

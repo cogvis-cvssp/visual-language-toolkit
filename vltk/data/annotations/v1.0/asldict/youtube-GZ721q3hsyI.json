@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GZ721q3hsyI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GZ721q3hsyI.mp4",
+  "glosses": [
+    "alongside"
+  ],
+  "metadata": {
+    "word": "alongside",
+    "entry_word": "alongside",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GZ721q3hsyI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/alongside"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.612999+00:00Z"
+  }
+}

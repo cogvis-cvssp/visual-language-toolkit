@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-important",
+  "dataset": "asldict",
+  "video_relative_path": "videos/important.mp4",
+  "glosses": [
+    "of import"
+  ],
+  "metadata": {
+    "word": "of import",
+    "entry_word": "important",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/important.mp4",
+    "word_page_link": "https://www.signasl.org/sign/of-import"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.594592+00:00Z"
+  }
+}

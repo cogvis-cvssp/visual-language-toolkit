@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "06tA1xvaSt8_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/06tA1xvaSt8-5-rgb_front.mp4",
+  "duration_sec": 16.98,
+  "split": "train",
+  "segments": [
+    {
+      "start": 12.23,
+      "end": 16.98,
+      "label": "First off, some of the rugged, harder edged effects, that is part of the transfer.",
+      "tier": "translation"
+    }
+  ],
+  "text": "First off, some of the rugged, harder edged effects, that is part of the transfer.",
+  "metadata": {
+    "video_id": "06tA1xvaSt8",
+    "sentence_id": "06tA1xvaSt8_1",
+    "video_name": "06tA1xvaSt8-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.680383+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "c8qCeBSlaOw_17",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/c8qCeBSlaOw-8-rgb_front.mp4",
+  "duration_sec": 118.31,
+  "split": "train",
+  "segments": [
+    {
+      "start": 108.69,
+      "end": 118.31,
+      "label": "Hooping at the waist, dipping the hand in, turning, spiraling all the way up into lasso with the second hand.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hooping at the waist, dipping the hand in, turning, spiraling all the way up into lasso with the second hand.",
+  "metadata": {
+    "video_id": "c8qCeBSlaOw",
+    "sentence_id": "c8qCeBSlaOw_17",
+    "video_name": "c8qCeBSlaOw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.963834+00:00Z"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-R2PljvE93yA",
+  "dataset": "asldict",
+  "video_relative_path": "videos/R2PljvE93yA.mp4",
+  "glosses": [
+    "accordionist"
+  ],
+  "metadata": {
+    "word": "accordionist",
+    "entry_word": "accordionist",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/R2PljvE93yA.mp4",
+    "word_page_link": "https://www.signasl.org/sign/accordionist"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.209376+00:00Z"
+  }
+}

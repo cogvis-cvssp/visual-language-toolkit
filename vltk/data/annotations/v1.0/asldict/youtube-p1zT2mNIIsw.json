@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-p1zT2mNIIsw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/p1zT2mNIIsw.mp4",
+  "glosses": [
+    "look after the pennies and the dollars will look after themselves"
+  ],
+  "metadata": {
+    "word": "look after the pennies and the dollars will look after themselves",
+    "entry_word": "look after the pennies and the dollars will look after themselves",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/p1zT2mNIIsw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/look-after-the-pennies-and-the-dollars-will-look-after-themselves"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.908219+00:00Z"
+  }
+}

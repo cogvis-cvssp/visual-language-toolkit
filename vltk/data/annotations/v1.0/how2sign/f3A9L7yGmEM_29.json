@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "f3A9L7yGmEM_29",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/f3A9L7yGmEM-3-rgb_front.mp4",
+  "duration_sec": 140.21,
+  "split": "train",
+  "segments": [
+    {
+      "start": 135.56,
+      "end": 140.21,
+      "label": "How about your 4 buddies hoping you miss it so they donât lose all their money.",
+      "tier": "translation"
+    }
+  ],
+  "text": "How about your 4 buddies hoping you miss it so they donât lose all their money.",
+  "metadata": {
+    "video_id": "f3A9L7yGmEM",
+    "sentence_id": "f3A9L7yGmEM_29",
+    "video_name": "f3A9L7yGmEM-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.544501+00:00Z"
+  }
+}

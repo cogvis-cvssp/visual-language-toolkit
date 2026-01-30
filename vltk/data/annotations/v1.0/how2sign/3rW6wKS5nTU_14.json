@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3rW6wKS5nTU_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3rW6wKS5nTU-5-rgb_front.mp4",
+  "duration_sec": 136.23,
+  "split": "train",
+  "segments": [
+    {
+      "start": 116.28,
+      "end": 136.23,
+      "label": "The chromium that's in the steel, part of it is absorbed into the iron molecule itself, the other part of the chromium is floating around in, basically in solution and that's what causes a steel to become stainless.",
+      "tier": "translation"
+    }
+  ],
+  "text": "The chromium that's in the steel, part of it is absorbed into the iron molecule itself, the other part of the chromium is floating around in, basically in solution and that's what causes a steel to become stainless.",
+  "metadata": {
+    "video_id": "3rW6wKS5nTU",
+    "sentence_id": "3rW6wKS5nTU_14",
+    "video_name": "3rW6wKS5nTU-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.780312+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Sd2KRf-Fvo_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Sd2KRf-Fvo-5-rgb_front.mp4",
+  "duration_sec": 129.29,
+  "split": "train",
+  "segments": [
+    {
+      "start": 115.37,
+      "end": 129.29,
+      "label": "And so that's why for fingerpicking style, I like to kind of dedicate my thumb to all three of those strings, because the root could, depending on the chord, could kind of be in any one of them.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And so that's why for fingerpicking style, I like to kind of dedicate my thumb to all three of those strings, because the root could, depending on the chord, could kind of be in any one of them.",
+  "metadata": {
+    "video_id": "3Sd2KRf-Fvo",
+    "sentence_id": "3Sd2KRf-Fvo_12",
+    "video_name": "3Sd2KRf-Fvo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.676125+00:00Z"
+  }
+}

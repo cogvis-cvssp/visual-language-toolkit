@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7rmesHdOEcg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7rmesHdOEcg.mp4",
+  "glosses": [
+    "shocking"
+  ],
+  "metadata": {
+    "word": "shocking",
+    "entry_word": "lurid",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7rmesHdOEcg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/shocking"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.732020+00:00Z"
+  }
+}

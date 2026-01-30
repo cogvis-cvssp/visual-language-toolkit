@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5wj8qq7-SSs_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5wj8qq7-SSs-8-rgb_front.mp4",
+  "duration_sec": 16.36,
+  "split": "train",
+  "segments": [
+    {
+      "start": 9.92,
+      "end": 16.36,
+      "label": "In the last session we just looked at the colors and we called these little packages of goodies books.",
+      "tier": "translation"
+    }
+  ],
+  "text": "In the last session we just looked at the colors and we called these little packages of goodies books.",
+  "metadata": {
+    "video_id": "5wj8qq7-SSs",
+    "sentence_id": "5wj8qq7-SSs_2",
+    "video_name": "5wj8qq7-SSs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.207274+00:00Z"
+  }
+}

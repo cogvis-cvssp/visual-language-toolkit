@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "20qFsdFD3io_34",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/20qFsdFD3io-8-rgb_front.mp4",
+  "duration_sec": 152.72,
+  "split": "train",
+  "segments": [
+    {
+      "start": 147.24,
+      "end": 152.72,
+      "label": "They're weighted, there's pins in them, and you can see, this is where you hold them, they're weighted, okay.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They're weighted, there's pins in them, and you can see, this is where you hold them, they're weighted, okay.",
+  "metadata": {
+    "video_id": "20qFsdFD3io",
+    "sentence_id": "20qFsdFD3io_34",
+    "video_name": "20qFsdFD3io-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.158320+00:00Z"
+  }
+}

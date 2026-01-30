@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5dodEz2r56M_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5dodEz2r56M-8-rgb_front.mp4",
+  "duration_sec": 10.59,
+  "split": "train",
+  "segments": [
+    {
+      "start": 5.84,
+      "end": 10.59,
+      "label": "If you have an Apple lap top this is what you need to do to find wireless internet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you have an Apple lap top this is what you need to do to find wireless internet.",
+  "metadata": {
+    "video_id": "5dodEz2r56M",
+    "sentence_id": "5dodEz2r56M_2",
+    "video_name": "5dodEz2r56M-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.136394+00:00Z"
+  }
+}

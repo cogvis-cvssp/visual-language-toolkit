@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "F5aaCX9R5K0_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/F5aaCX9R5K0-5-rgb_front.mp4",
+  "duration_sec": 131.85,
+  "split": "train",
+  "segments": [
+    {
+      "start": 113.1,
+      "end": 131.85,
+      "label": "But just make sure you go over this area a couple with two or three different pieces of toilet paper, kitchen paper and then put it in your plastic bag cause that's not, it's harmful to flush that down the toilet.",
+      "tier": "translation"
+    }
+  ],
+  "text": "But just make sure you go over this area a couple with two or three different pieces of toilet paper, kitchen paper and then put it in your plastic bag cause that's not, it's harmful to flush that down the toilet.",
+  "metadata": {
+    "video_id": "F5aaCX9R5K0",
+    "sentence_id": "F5aaCX9R5K0_21",
+    "video_name": "F5aaCX9R5K0-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.198310+00:00Z"
+  }
+}

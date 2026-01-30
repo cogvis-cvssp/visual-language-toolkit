@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "476vh2-HlV0_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/476vh2-HlV0-8-rgb_front.mp4",
+  "duration_sec": 14.16,
+  "split": "train",
+  "segments": [
+    {
+      "start": 10.07,
+      "end": 14.16,
+      "label": "Our next step is going to be cleaning the microwave oven rack.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Our next step is going to be cleaning the microwave oven rack.",
+  "metadata": {
+    "video_id": "476vh2-HlV0",
+    "sentence_id": "476vh2-HlV0_2",
+    "video_name": "476vh2-HlV0-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.868465+00:00Z"
+  }
+}

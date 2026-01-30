@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "db_8cpiP0T4_2",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/db_8cpiP0T4-1-rgb_front.mp4",
+  "duration_sec": 26.46,
+  "split": "train",
+  "segments": [
+    {
+      "start": 11.75,
+      "end": 26.46,
+      "label": "And one thing you can have very valuable with our post players, whether it be power forward or a center, is if they are good passers, your offense is really going to move well.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And one thing you can have very valuable with our post players, whether it be power forward or a center, is if they are good passers, your offense is really going to move well.",
+  "metadata": {
+    "video_id": "db_8cpiP0T4",
+    "sentence_id": "db_8cpiP0T4_2",
+    "video_name": "db_8cpiP0T4-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.248122+00:00Z"
+  }
+}

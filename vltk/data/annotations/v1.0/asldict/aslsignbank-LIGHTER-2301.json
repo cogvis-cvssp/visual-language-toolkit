@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-LIGHTER-2301",
+  "dataset": "asldict",
+  "video_relative_path": "videos/LIGHTER-2301.mp4",
+  "glosses": [
+    "pocket lighter"
+  ],
+  "metadata": {
+    "word": "pocket lighter",
+    "entry_word": "cigarette lighter",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/LIGHTER-2301.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pocket-lighter"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.593968+00:00Z"
+  }
+}

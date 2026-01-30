@@ -1,0 +1,2249 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5783223285990854850",
+  "dataset": "bobsl",
+  "video_relative_path": "videos/5783223285990854850.mp4",
+  "duration_sec": 1432.513,
+  "segments": [
+    {
+      "start": 2.01,
+      "end": 4.59,
+      "label": "# Gather round one and all",
+      "tier": "subtitle"
+    },
+    {
+      "start": 5.77,
+      "end": 8.77,
+      "label": "# You've gotta answer the call",
+      "tier": "subtitle"
+    },
+    {
+      "start": 8.77,
+      "end": 12.14,
+      "label": "# Listen now, look around you",
+      "tier": "subtitle"
+    },
+    {
+      "start": 12.14,
+      "end": 14.34,
+      "label": "# There's a magical world",
+      "tier": "subtitle"
+    },
+    {
+      "start": 14.34,
+      "end": 16.45,
+      "label": "# To explore",
+      "tier": "subtitle"
+    },
+    {
+      "start": 22.31,
+      "end": 27.42,
+      "label": "# There's a nature adventure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 27.42,
+      "end": 31.17,
+      "label": "# Coming your way soon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 31.17,
+      "end": 35.49,
+      "label": "# So come and join us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 35.49,
+      "end": 38.67,
+      "label": "# In this green balloon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 38.67,
+      "end": 42.52,
+      "label": "# And when we fly",
+      "tier": "subtitle"
+    },
+    {
+      "start": 42.52,
+      "end": 46.31,
+      "label": "# We're higher than the moon... # Moo!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 46.31,
+      "end": 49.31,
+      "label": "# ..So join us",
+      "tier": "subtitle"
+    },
+    {
+      "start": 49.31,
+      "end": 53.58,
+      "label": "# A-a-a-all",
+      "tier": "subtitle"
+    },
+    {
+      "start": 53.58,
+      "end": 59.02,
+      "label": "# In our green balloo-oo-oon. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 62.49,
+      "end": 64.83,
+      "label": "I spy a Green Balloon Club member.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 64.83,
+      "end": 67.03,
+      "label": "Hello! Come on in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 67.03,
+      "end": 69.8,
+      "label": "ALL: Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 69.8,
+      "end": 72.19,
+      "label": "Welcome to the Green Balloon Club.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 72.19,
+      "end": 75.61,
+      "label": "You're probably wondering why we're dressed up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 75.61,
+      "end": 78.52,
+      "label": "Today is senses day on the Green Balloon Club.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 78.52,
+      "end": 80.63,
+      "label": "Do you know what our senses are?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 80.63,
+      "end": 84.75,
+      "label": "It's how we experience the world - through seeing, hearing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 84.75,
+      "end": 88.27,
+      "label": "tasting, smelling, and touching.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 88.27,
+      "end": 91.97,
+      "label": "The Green Team are all dressed as a different sense.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 91.97,
+      "end": 94.6,
+      "label": "Can you guess which is which?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 94.6,
+      "end": 95.86,
+      "label": "Is everyone here?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 95.86,
+      "end": 99.33,
+      "label": "Lily-Rose? I can smell that I'm here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 99.33,
+      "end": 102.1,
+      "label": "Ah! I see. Lily-Rose is smelling,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 102.1,
+      "end": 105.43,
+      "label": "using her big beautiful nose.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 105.43,
+      "end": 106.98,
+      "label": "And how about Ant?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 106.98,
+      "end": 109.6,
+      "label": "I can feel that I'm here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 109.6,
+      "end": 115.23,
+      "label": "Oh, good. So, Ant is feeling, using his big, ginormous hands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 115.23,
+      "end": 118.27,
+      "label": "And what about Cat? I can see that I'm here",
+      "tier": "subtitle"
+    },
+    {
+      "start": 118.27,
+      "end": 121.69,
+      "label": "Cat's seeing. Did you guess that? And Skipper?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 121.69,
+      "end": 123.99,
+      "label": "Skipper can hear that she's here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 123.99,
+      "end": 127.04,
+      "label": "Oh, Skipper's hearing. Well done, Skipper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 127.04,
+      "end": 128.63,
+      "label": "And how about Jay?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 128.63,
+      "end": 131.26,
+      "label": "I can taste that I'm here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 131.26,
+      "end": 133.7,
+      "label": "TOOT! TOOT! Ha-ha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 133.7,
+      "end": 138.15,
+      "label": "I think that's enough tasting, thanks, Jay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 138.15,
+      "end": 141.43,
+      "label": "How about YOU? Which sense would you choose to be?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 141.43,
+      "end": 142.88,
+      "label": "Smelling...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 142.88,
+      "end": 144.2,
+      "label": "touching...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 144.2,
+      "end": 145.79,
+      "label": "seeing...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 145.79,
+      "end": 148.98,
+      "label": "hearing...or tasting?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 148.98,
+      "end": 153.06,
+      "label": "TOOT! TOOT! Hee-hee!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 153.06,
+      "end": 157.085,
+      "label": "I think it's time we did the Green Balloon Club chant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 157.085,
+      "end": 158.825,
+      "label": "ALL: Yeah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 158.825,
+      "end": 161.595,
+      "label": "DRUMS BEAT",
+      "tier": "subtitle"
+    },
+    {
+      "start": 163.555,
+      "end": 166.235,
+      "label": "# We love animals, plants and birds",
+      "tier": "subtitle"
+    },
+    {
+      "start": 166.235,
+      "end": 168.485,
+      "label": "# We love snails and slugs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 168.485,
+      "end": 170.635,
+      "label": "# Large and small, we love them all",
+      "tier": "subtitle"
+    },
+    {
+      "start": 170.635,
+      "end": 173.355,
+      "label": "# And we never ever step on bugs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 173.355,
+      "end": 177.155,
+      "label": "# Cos we are the Green Balloon Club. #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 177.155,
+      "end": 181.325,
+      "label": "Let's get our senses on alert and see what we can find out.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 181.325,
+      "end": 186.385,
+      "label": "Skipper can hear something down below. Perhaps I should go and see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 186.385,
+      "end": 192.065,
+      "label": "Or perhaps I should go and taste. TOOT! TOOT!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 192.065,
+      "end": 195.525,
+      "label": "No, this one's definitely for Cat's eyes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 195.525,
+      "end": 197.355,
+      "label": "Thank you very much, Jay.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 198.435,
+      "end": 199.845,
+      "label": "Skipper was right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 199.845,
+      "end": 203.075,
+      "label": "I spy some Green Balloon Club members. Who is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 203.075,
+      "end": 206.075,
+      "label": "It's Toby, Molly and Oliver. Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 206.075,
+      "end": 207.485,
+      "label": "Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 208.185,
+      "end": 209.825,
+      "label": "Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 209.825,
+      "end": 212.595,
+      "label": "Welcome to our very special garden.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 214.325,
+      "end": 215.825,
+      "label": "You can see it...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 215.825,
+      "end": 217.425,
+      "label": "hear it...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 217.425,
+      "end": 219.205,
+      "label": "sniff it...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 219.205,
+      "end": 221.405,
+      "label": "eat it... and touch it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 221.405,
+      "end": 226.185,
+      "label": "It's called the senses garden because seeing, eating, hearing,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 226.185,
+      "end": 229.325,
+      "label": "smelling and touching are all our senses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 229.325,
+      "end": 232.325,
+      "label": "We helped design and build it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 232.325,
+      "end": 234.955,
+      "label": "It's in the shape of a flower.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 234.955,
+      "end": 237.905,
+      "label": "Each petal of the flower has plants in it,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 237.905,
+      "end": 240.955,
+      "label": "which you can use a different sense to enjoy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 243.205,
+      "end": 246.765,
+      "label": "This one has lots of colourful flowers for us to see.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 246.765,
+      "end": 249.955,
+      "label": "I really like this yellow sunflower.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 251.975,
+      "end": 255.345,
+      "label": "The next petal has plants for us to listen to. Ssh!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 255.345,
+      "end": 257.925,
+      "label": "Can you hear the grass rustling?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 257.925,
+      "end": 261.865,
+      "label": "It sounds like, shhwoo-shhwoo.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 263.365,
+      "end": 266.595,
+      "label": "I like this petal in our garden best.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 266.595,
+      "end": 269.595,
+      "label": "You can taste all the special plants here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 271.985,
+      "end": 276.115,
+      "label": "We've planted mint... I don't like it. I do.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 276.115,
+      "end": 280.005,
+      "label": "..chives...and parsley.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 280.005,
+      "end": 283.055,
+      "label": "Remember, you shouldn't eat garden plants",
+      "tier": "subtitle"
+    },
+    {
+      "start": 283.055,
+      "end": 286.235,
+      "label": "unless a grown-up says it's safe.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 287.275,
+      "end": 290.555,
+      "label": "Mm! Something smells lovely.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 290.555,
+      "end": 295.425,
+      "label": "That's a petal with lots of sweet-smelling flowers in it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 297.445,
+      "end": 301.245,
+      "label": "Mm. This is the lemongrass, my favourite.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 301.245,
+      "end": 304.245,
+      "label": "We need our hands for this part of the garden.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 304.245,
+      "end": 306.635,
+      "label": "Here, there are lots of plants",
+      "tier": "subtitle"
+    },
+    {
+      "start": 306.635,
+      "end": 309.255,
+      "label": "that feel interesting to touch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 309.915,
+      "end": 311.785,
+      "label": "This is a conifer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 311.785,
+      "end": 313.285,
+      "label": "These are lamb's ears.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 313.285,
+      "end": 316.055,
+      "label": "They feel really fluffy.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 316.055,
+      "end": 318.915,
+      "label": "Thanks for visiting our senses garden.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 318.915,
+      "end": 320.225,
+      "label": "Bye!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 327.075,
+      "end": 332.415,
+      "label": "I love that garden. I always love flowers because they smell so nice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 332.415,
+      "end": 336.445,
+      "label": "But it was also great because it had all the senses in.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 336.445,
+      "end": 340.615,
+      "label": "Ant, what's this you've got here? It's a senses game.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 340.615,
+      "end": 345.685,
+      "label": "You spread out all the pictures and pick a card that matches your sense.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 345.685,
+      "end": 349.715,
+      "label": "So, I get all the ones with smelling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 349.715,
+      "end": 353.695,
+      "label": "Skipper gets all the ones with hearing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 353.695,
+      "end": 356.975,
+      "label": "And I have to have all the ones that you can feel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 356.975,
+      "end": 358.805,
+      "label": "I get it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 358.805,
+      "end": 361.335,
+      "label": "Can I go first? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 361.335,
+      "end": 363.495,
+      "label": "I can smell one that's mine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 363.495,
+      "end": 365.695,
+      "label": "It's a rose.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 365.695,
+      "end": 367.055,
+      "label": "Mmm!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 368.225,
+      "end": 370.475,
+      "label": "I'm gonna choose the hedgehog.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 370.475,
+      "end": 375.025,
+      "label": "Can you give me a hand, Lily-Rose? There you go. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 377.275,
+      "end": 379.765,
+      "label": "I could feel it's spiky.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 382.335,
+      "end": 383.835,
+      "label": "Your turn, Skipper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 383.835,
+      "end": 388.855,
+      "label": "I think he might like the rabbit. You can't listen to a rabbit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 390.355,
+      "end": 393.265,
+      "label": "You're so clever - that's right! The bell.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 394.015,
+      "end": 397.385,
+      "label": "That one's yours. Your turn, Lily-Rose.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 397.385,
+      "end": 401.555,
+      "label": "I can smell another one that's mine.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 402.495,
+      "end": 406.155,
+      "label": "There. An onion.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 406.525,
+      "end": 412.015,
+      "label": "Now, I'm gonna choose the rabbit, because it feels soft and furry.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 412.015,
+      "end": 415.015,
+      "label": "With its little bobby tail.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 415.015,
+      "end": 416.795,
+      "label": "Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 416.795,
+      "end": 418.905,
+      "label": "Your turn, Skipper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 418.905,
+      "end": 423.355,
+      "label": "Skipper might like the robin because he can hear the robin singing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 423.355,
+      "end": 427.105,
+      "label": "Yes. There you are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 427.105,
+      "end": 428.465,
+      "label": "Now, what's this?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 429.925,
+      "end": 432.735,
+      "label": "It's...popcorn. Popcorn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 434.325,
+      "end": 435.965,
+      "label": "You can smell popcorn...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 435.965,
+      "end": 439.105,
+      "label": "BOTH: ..you can hear popcorn",
+      "tier": "subtitle"
+    },
+    {
+      "start": 439.105,
+      "end": 443.145,
+      "label": "and you can feel popcorn. Hmm...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 443.145,
+      "end": 447.965,
+      "label": "I definitely think that the best sense for enjoying popcorn is...",
+      "tier": "subtitle"
+    },
+    {
+      "start": 449.605,
+      "end": 452.045,
+      "label": "..tasting. Jay!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 452.045,
+      "end": 453.365,
+      "label": "Oi!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 456.735,
+      "end": 460.905,
+      "label": "Did you know that snakes use their tongues to taste the air?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 460.905,
+      "end": 463.725,
+      "label": "Snakes smell things with their tongues,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 463.725,
+      "end": 467.515,
+      "label": "so when they sense something is near or there is danger,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 467.515,
+      "end": 472.015,
+      "label": "they put their tongues in and out to find out what's around.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 475.015,
+      "end": 479.285,
+      "label": "I never knew snakes tasted the air with their tongues. Amazing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 479.285,
+      "end": 481.905,
+      "label": "TOOT! Here we go again.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 481.905,
+      "end": 485.615,
+      "label": "Well, I am the sense of taste. I'm the sense of sight.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 485.615,
+      "end": 487.625,
+      "label": "I'm going to go looking. Ha!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 487.625,
+      "end": 493.255,
+      "label": "With those glasses, you look like an owl. Do owls have good eyesight?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 493.255,
+      "end": 494.235,
+      "label": "Brilliant.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 498.415,
+      "end": 500.805,
+      "label": "Is it a jay? No.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 503.285,
+      "end": 506.095,
+      "label": "I'm a little owl and this is my mate.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 507.085,
+      "end": 510.555,
+      "label": "We are the smallest owls of all the owls in Britain.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 510.555,
+      "end": 513.875,
+      "label": "We're found all over the country.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 513.875,
+      "end": 515.665,
+      "label": "I might be small,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 515.665,
+      "end": 519.135,
+      "label": "but just look at my big, round eyes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 519.135,
+      "end": 522.695,
+      "label": "I use my big eyes for hunting in the dark,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 522.695,
+      "end": 526.255,
+      "label": "although we often come out during the day.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 528.555,
+      "end": 533.845,
+      "label": "It's spring time and the fruit orchard is bustling with wildlife.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 533.845,
+      "end": 535.535,
+      "label": "The birds are singing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 536.475,
+      "end": 539.475,
+      "label": "The bees are buzzing from flower to flower",
+      "tier": "subtitle"
+    },
+    {
+      "start": 539.475,
+      "end": 542.335,
+      "label": "and the fruit blossoms are blooming.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 542.335,
+      "end": 544.965,
+      "label": "It's a fantastic place to live.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 544.965,
+      "end": 549.315,
+      "label": "For almost four weeks, my mate has been sitting",
+      "tier": "subtitle"
+    },
+    {
+      "start": 549.315,
+      "end": 552.365,
+      "label": "on this year's clutch of little owl eggs.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 552.365,
+      "end": 555.885,
+      "label": "You see, soon we're going to be proud parents.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 555.885,
+      "end": 559.965,
+      "label": "My mate keeps her eggs nice and warm",
+      "tier": "subtitle"
+    },
+    {
+      "start": 559.965,
+      "end": 563.475,
+      "label": "until a tiny white body peeps from under her wing.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 563.475,
+      "end": 566.525,
+      "label": "The first owl chick has hatched at last",
+      "tier": "subtitle"
+    },
+    {
+      "start": 566.525,
+      "end": 568.255,
+      "label": "and soon the rest hatch.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 568.255,
+      "end": 571.965,
+      "label": "Whilst Mum keeps guard, I hunt night and day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 571.965,
+      "end": 575.575,
+      "label": "and bring back tasty snacks for our chicks to eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 575.575,
+      "end": 577.825,
+      "label": "Chicks love their tasty worms,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 577.825,
+      "end": 581.575,
+      "label": "beetles and even snaffle up small mice.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 581.575,
+      "end": 584.295,
+      "label": "What a beak full of grub!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 584.295,
+      "end": 586.115,
+      "label": "In just a couple of weeks,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 586.115,
+      "end": 589.445,
+      "label": "our chicks have become grey bundles of fluff.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 591.975,
+      "end": 595.215,
+      "label": "Altogether, there are five healthy chicks.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 595.215,
+      "end": 598.165,
+      "label": "They look like scruffy little pom-poms.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 600.185,
+      "end": 602.295,
+      "label": "By the end of the summer,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 602.295,
+      "end": 605.475,
+      "label": "the fruit trees are brimming with juicy pears",
+      "tier": "subtitle"
+    },
+    {
+      "start": 605.475,
+      "end": 608.945,
+      "label": "and the chicks are old enough to leave the nest.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 608.945,
+      "end": 612.885,
+      "label": "But soon they'll have to learn to fend for themselves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 621.135,
+      "end": 625.025,
+      "label": "Special report! Special report! That's Jelly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 625.025,
+      "end": 628.965,
+      "label": "Come to think of it, Jelly's got eyes like an owl, too.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 628.965,
+      "end": 633.555,
+      "label": "She must be pretty good at seeing. I wonder what she's seeing today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 636.705,
+      "end": 638.155,
+      "label": "Yoo-hoo! I'm up here.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 638.155,
+      "end": 642.095,
+      "label": "This is special reporter Jelly, for Green Balloon Club,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 642.095,
+      "end": 645.275,
+      "label": "in a lighthouse in Plymouth.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 645.275,
+      "end": 648.745,
+      "label": "I'm going to do some gardening with my friends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 648.745,
+      "end": 650.955,
+      "label": "I've got my watering can.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 650.955,
+      "end": 653.855,
+      "label": "Hm, so I'm going to go and join them",
+      "tier": "subtitle"
+    },
+    {
+      "start": 653.855,
+      "end": 656.385,
+      "label": "all the way down the steps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 657.185,
+      "end": 658.545,
+      "label": "One steps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 658.545,
+      "end": 659.575,
+      "label": "Two steps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 659.575,
+      "end": 662.065,
+      "label": "Three steps. More steps.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 662.065,
+      "end": 665.295,
+      "label": "Lots and lots of steps!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 670.175,
+      "end": 671.905,
+      "label": "Here's all my friends.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 671.905,
+      "end": 675.325,
+      "label": "Hello, Amy-Rose. Hello, Josh. Hello, Mrs Jones.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 675.325,
+      "end": 677.155,
+      "label": "Hello. Hello, Jelly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 677.715,
+      "end": 680.955,
+      "label": "I've got my watering can. What are we planting?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 680.955,
+      "end": 684.045,
+      "label": "Grass. It's green just like you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 684.045,
+      "end": 687.705,
+      "label": "Yes, green like me. But it doesn't look like the grass",
+      "tier": "subtitle"
+    },
+    {
+      "start": 687.705,
+      "end": 690.895,
+      "label": "in your school field. It's long and feathery.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 690.895,
+      "end": 693.005,
+      "label": "It feels all tickly.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 693.005,
+      "end": 699.005,
+      "label": "Ha-ha! Tickly! Is it time to do the watering now? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 699.005,
+      "end": 704.205,
+      "label": "You could carry on with the watering and we'll finish the planting. OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 709.265,
+      "end": 712.265,
+      "label": "Are you ready to do some planting? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 712.265,
+      "end": 715.975,
+      "label": "Josh, would you like to take your trowel up there?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 715.975,
+      "end": 718.595,
+      "label": "I'll come and help you in a minute.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 718.595,
+      "end": 721.555,
+      "label": "Can you dig a hole and put these plants in?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 721.555,
+      "end": 724.505,
+      "label": "I'll help you get them out of the pots.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 724.505,
+      "end": 728.115,
+      "label": "Keep digging, there. I'll go and help Josh, yeah?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 730.085,
+      "end": 733.415,
+      "label": "I'm going to put it in the soil.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 739.505,
+      "end": 741.475,
+      "label": "We cover it around it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 746.815,
+      "end": 749.485,
+      "label": "It feels lovely and soft.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 754.225,
+      "end": 756.895,
+      "label": "How are we doing, Josh? OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 756.895,
+      "end": 759.895,
+      "label": "Brilliant, that's a fantastic hole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 759.895,
+      "end": 763.175,
+      "label": "Are we ready to plant this one? I think we are.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 763.175,
+      "end": 765.855,
+      "label": "OK, Josh. Can you help me? Pull it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 765.855,
+      "end": 768.615,
+      "label": "It's quite hard to get out. It's big.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 773.725,
+      "end": 776.535,
+      "label": "Are you gonna help me plant it, then?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 779.815,
+      "end": 784.785,
+      "label": "We need to put the earth back now. Push it in gently with our hands.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 789.855,
+      "end": 794.305,
+      "label": "The garden is nearly ready. Jelly will love it when she sees it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 794.305,
+      "end": 798.715,
+      "label": "Oh! Have we done all the gardening now? Yes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 798.715,
+      "end": 804.195,
+      "label": "If you look really carefully, the garden is also a picture.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 804.195,
+      "end": 807.105,
+      "label": "A picture? Oh.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 807.105,
+      "end": 810.055,
+      "label": "A picture of someone special.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 811.185,
+      "end": 812.445,
+      "label": "I wonder who it is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 812.445,
+      "end": 815.355,
+      "label": "It would have to be someone who was green.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 815.355,
+      "end": 819.015,
+      "label": "Who is it? It's Jelly!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 819.015,
+      "end": 820.085,
+      "label": "Me?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 820.085,
+      "end": 822.295,
+      "label": "Oh, wow, yes, look!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 822.295,
+      "end": 825.015,
+      "label": "It really is a Jelly garden!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 825.015,
+      "end": 828.525,
+      "label": "I love it. Thank you so much.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 828.525,
+      "end": 833.305,
+      "label": "It's been so much fun, but I have to report back to the Green Ballon Club.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 833.305,
+      "end": 837.625,
+      "label": "I'm sure they'll have a great view of my garden from up there.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 837.625,
+      "end": 839.125,
+      "label": "Bye-bye for now.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 839.125,
+      "end": 840.665,
+      "label": "Bye. Bye. Thank you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 842.174,
+      "end": 846.344,
+      "label": "Special reporter Jelly reporting for Green Balloon Club",
+      "tier": "subtitle"
+    },
+    {
+      "start": 846.344,
+      "end": 852.014,
+      "label": "from the Jelly garden. Back to you in the green balloon. Up, up and away!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 859.514,
+      "end": 862.424,
+      "label": "What a great garden. If you visit Plymouth,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 862.424,
+      "end": 865.984,
+      "label": "why not go along and see how Jelly's garden growing?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 865.984,
+      "end": 870.624,
+      "label": "It's time we saw what this week's secret picture password is.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 870.624,
+      "end": 875.274,
+      "label": "This week, we have a choice between the grass snake or the little owl.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 875.784,
+      "end": 879.254,
+      "label": "Shall I give you a clue to help you guess? OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 879.254,
+      "end": 883.474,
+      "label": "Oo-o-o-o-oh! SHE LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 883.474,
+      "end": 887.454,
+      "label": "That was a little howl, which sounds like little owl.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 887.454,
+      "end": 890.694,
+      "label": "That's this week's secret picture password.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 890.694,
+      "end": 893.924,
+      "label": "Let's click on the little owl. Yes!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 893.924,
+      "end": 896.174,
+      "label": "That takes us inside the balloon",
+      "tier": "subtitle"
+    },
+    {
+      "start": 896.174,
+      "end": 899.274,
+      "label": "so we can join in with the club's activities.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 899.274,
+      "end": 901.804,
+      "label": "Hey, Sky. Why did the owl 'owl?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 901.804,
+      "end": 904.424,
+      "label": "I don't know. Why did the owl 'owl?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 904.424,
+      "end": 908.084,
+      "label": "Because the woodpecker would peck her!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 908.084,
+      "end": 910.384,
+      "label": "TOOT! Very good.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 910.384,
+      "end": 913.384,
+      "label": "Because the woodpecker would peck her!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 914.644,
+      "end": 918.494,
+      "label": "Woodpeckers peck at wood to look for tasty grubs to eat",
+      "tier": "subtitle"
+    },
+    {
+      "start": 918.494,
+      "end": 920.694,
+      "label": "or to build a nest in a tree hole.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 920.694,
+      "end": 925.804,
+      "label": "Woodpeckers have super-strong beaks and bones in their head",
+      "tier": "subtitle"
+    },
+    {
+      "start": 925.804,
+      "end": 928.054,
+      "label": "to help them cushion each peck.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 959.744,
+      "end": 964.104,
+      "label": "Let's see how good you are at listening, Skipper. Sit.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 964.104,
+      "end": 966.304,
+      "label": "Up.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 968.744,
+      "end": 972.404,
+      "label": "Stand. Bow. Good girl, Skipper.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 972.774,
+      "end": 976.764,
+      "label": "I spy some Green Balloon Club members.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 976.764,
+      "end": 979.994,
+      "label": "Let's give a big hand for the Spot of the Week.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 979.994,
+      "end": 981.634,
+      "label": "Hello!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 981.634,
+      "end": 984.404,
+      "label": "This week we're spotting grasshoppers.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 984.404,
+      "end": 987.684,
+      "label": "Here are some clues to help you spot some.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 987.684,
+      "end": 991.294,
+      "label": "Grasshoppers are insects with big eyes.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 994.014,
+      "end": 996.734,
+      "label": "They have six legs and four wings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1002.214,
+      "end": 1007.184,
+      "label": "Grasshoppers use their legs like a catapult to push themselves away.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1007.184,
+      "end": 1012.344,
+      "label": "They can leap 20 times the length of their own body.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1014.544,
+      "end": 1019.604,
+      "label": "Grasshoppers are usually found in fields and meadows",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1019.604,
+      "end": 1022.844,
+      "label": "where there's lots of food for them to eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1022.844,
+      "end": 1026.174,
+      "label": "Their favourite food is grass and leaves.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1026.174,
+      "end": 1029.174,
+      "label": "Grasshoppers like to sing in summer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1029.174,
+      "end": 1032.924,
+      "label": "They sing by rubbing their back legs",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1032.924,
+      "end": 1035.684,
+      "label": "against their front wings.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1039.204,
+      "end": 1040.844,
+      "label": "So, remember the clues.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1041.734,
+      "end": 1044.124,
+      "label": "Grasshoppers leap very far.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1044.784,
+      "end": 1047.314,
+      "label": "They're found in fields and meadows",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1047.314,
+      "end": 1050.314,
+      "label": "where there's lots of food for them to eat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1050.314,
+      "end": 1054.204,
+      "label": "Grasshoppers love to sing during the summer.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1055.374,
+      "end": 1057.954,
+      "label": "Now YOU spot some. Bye. Bye.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1064.844,
+      "end": 1069.294,
+      "label": "OK, Green Team, here's a senses challenge for you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1069.294,
+      "end": 1071.034,
+      "label": "What's in the boxes?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1071.034,
+      "end": 1074.174,
+      "label": "But you have to guess what's inside the boxes",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1074.174,
+      "end": 1078.114,
+      "label": "by using your other senses. You're not allowed to look.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1078.114,
+      "end": 1080.734,
+      "label": "OK. Who's going to go first? Ant?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1080.734,
+      "end": 1084.764,
+      "label": "OK, now you've got to try and have a feel inside your box,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1084.764,
+      "end": 1087.064,
+      "label": "and guess what it is by feeling.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1087.064,
+      "end": 1091.664,
+      "label": "You're going to have to take your hands off first!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1093.024,
+      "end": 1094.054,
+      "label": "OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1096.864,
+      "end": 1098.834,
+      "label": "What does it feel like? Ow.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1098.834,
+      "end": 1100.844,
+      "label": "Ooh! Is it prickly?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1101.454,
+      "end": 1103.754,
+      "label": "It's quite big.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1103.754,
+      "end": 1107.504,
+      "label": "It's quite big. And it's quite light.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1107.504,
+      "end": 1109.894,
+      "label": "Do you know what it might be?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1109.894,
+      "end": 1114.444,
+      "label": "I think it might be a pine cone. A pine cone?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1116.784,
+      "end": 1120.064,
+      "label": "Take it out, let's have a look. Yay!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1120.064,
+      "end": 1124.244,
+      "label": "He was right. It's massive, isn't it? OK.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1124.244,
+      "end": 1127.614,
+      "label": "Now, here is the listening box.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1127.614,
+      "end": 1131.274,
+      "label": "It's Skipper's turn. Can you help her, Cat? Yeah.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1131.274,
+      "end": 1135.394,
+      "label": "Have a feel inside. Let's see if we can all listen.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1138.024,
+      "end": 1140.694,
+      "label": "CHIRRUPING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1140.694,
+      "end": 1142.244,
+      "label": "What's that?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1142.244,
+      "end": 1144.254,
+      "label": "CHIRRUPING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1144.254,
+      "end": 1146.414,
+      "label": "What do you think it is?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1146.414,
+      "end": 1151.574,
+      "label": "I think it's a bird off the shelf, because it's not there any more.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1151.574,
+      "end": 1153.024,
+      "label": "SKY LAUGHS",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1153.024,
+      "end": 1156.494,
+      "label": "Shall we see if she's right? Have a look inside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1158.604,
+      "end": 1161.694,
+      "label": "Yeah! Well done, Cat.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1161.694,
+      "end": 1165.914,
+      "label": "OK, Lily-Rose, would you be able to guess yours by smelling?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1169.244,
+      "end": 1172.714,
+      "label": "What does it smell like? Smells like food.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1172.714,
+      "end": 1178.334,
+      "label": "It smells like food. What type of food? Food for bees.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1178.334,
+      "end": 1179.744,
+      "label": "Food for bees?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1179.744,
+      "end": 1181.524,
+      "label": "What do you think, guys?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1181.524,
+      "end": 1185.934,
+      "label": "I think it might be lavender. You think it might be lavender?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1185.934,
+      "end": 1190.624,
+      "label": "Wow, shall we have a look inside to see if you're right? What is it?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1191.984,
+      "end": 1195.824,
+      "label": "It IS lavender! Mmm.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1195.824,
+      "end": 1199.334,
+      "label": "You're absolutely right, it is lavender.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1199.334,
+      "end": 1203.134,
+      "label": "Oh! And last, but no means least,",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1203.134,
+      "end": 1206.884,
+      "label": "it's Jay's turn. Now, you've got to taste yours.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1207.914,
+      "end": 1210.734,
+      "label": "THEY GIGGLE",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1212.184,
+      "end": 1216.164,
+      "label": "Can you taste it? What does it taste like? I can't taste it.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1216.164,
+      "end": 1220.524,
+      "label": "OK. How about using your other senses? You might want to feel.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1220.524,
+      "end": 1223.014,
+      "label": "It feels... Or hear.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1223.863,
+      "end": 1226.443,
+      "label": "Can you hear it? RUSTLING",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1226.443,
+      "end": 1229.303,
+      "label": "(What's that? Can you hear that?)",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1229.303,
+      "end": 1232.163,
+      "label": "It feels quite crispy. It feels crispy?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1232.163,
+      "end": 1234.923,
+      "label": "What does it smell like?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1234.923,
+      "end": 1239.053,
+      "label": "It smells like the cinema. The cinema!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1239.053,
+      "end": 1243.693,
+      "label": "And they're quite small. I think there's lots of them.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1243.693,
+      "end": 1248.703,
+      "label": "Lots of them. Would you like to have a guess? I think it's popcorn.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1248.703,
+      "end": 1251.103,
+      "label": "Popcorn? OK, have a look inside.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1251.103,
+      "end": 1252.133,
+      "label": "Yeah!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1252.133,
+      "end": 1253.633,
+      "label": "Yay! You were right.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1253.633,
+      "end": 1258.133,
+      "label": "OK. Brilliant! Can we eat it? Yeah. I made it for all of you.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1258.133,
+      "end": 1262.723,
+      "label": "But you'll have to eat up quickly because we're coming in to land!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1273.503,
+      "end": 1278.893,
+      "label": "And wherever we land, it's... ALL: Time for a song!",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1292.913,
+      "end": 1296.903,
+      "label": "# On the breeze a seagull flying",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1296.903,
+      "end": 1300.793,
+      "label": "# In the sea the children splashing",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1300.793,
+      "end": 1304.403,
+      "label": "# On my feet my flip-flops flopping",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1304.403,
+      "end": 1308.053,
+      "label": "# Oh what a lovely sunny day today",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1309.043,
+      "end": 1312.373,
+      "label": "# Ice-cream melting in the heat Pebbles crunch beneath your feet",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1312.373,
+      "end": 1316.683,
+      "label": "# Shells are washed up by the tide Just behind the donkey ride",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1316.683,
+      "end": 1319.023,
+      "label": "# It feels good to get away",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1319.023,
+      "end": 1324.983,
+      "label": "# On our summer holiday-ay-ay",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1324.983,
+      "end": 1327.373,
+      "label": "# We'll say ooh, ay-oh",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1327.373,
+      "end": 1330.133,
+      "label": "# A-ha, so put out your hands",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1330.133,
+      "end": 1333.843,
+      "label": "# And stretch as high as you can reach",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1333.843,
+      "end": 1335.663,
+      "label": "# We'll say ooh, ay-oh",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1335.663,
+      "end": 1339.133,
+      "label": "# A-ha, so play in the sand all day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1339.133,
+      "end": 1342.133,
+      "label": "# Having fun out on the beach",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1345.653,
+      "end": 1349.453,
+      "label": "# Beanie hats and red sunglasses",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1349.453,
+      "end": 1353.293,
+      "label": "# Hide-and-seek and big sandcastles",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1353.293,
+      "end": 1357.323,
+      "label": "# In the rock pool We've found treasure",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1357.323,
+      "end": 1359.673,
+      "label": "# Is it a fossil or a shell?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1359.673,
+      "end": 1360.793,
+      "label": "# Who can tell?",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1361.873,
+      "end": 1365.433,
+      "label": "# Toes that wiggle in the sand Fall down when you try to stand",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1365.433,
+      "end": 1369.283,
+      "label": "# Laughing as the waves roll in Tomorrow do it all again",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1369.283,
+      "end": 1371.903,
+      "label": "# I'm so glad we came away",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1371.903,
+      "end": 1377.813,
+      "label": "# On our summer holiday-ay-ay-ay",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1377.813,
+      "end": 1380.153,
+      "label": "# We'll say ooh, ay-oh",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1380.153,
+      "end": 1382.783,
+      "label": "# A-ha, so put out your hands",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1382.783,
+      "end": 1386.103,
+      "label": "# And stretch as high as you can reach",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1386.103,
+      "end": 1388.263,
+      "label": "# We'll say ooh, ay-oh",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1388.263,
+      "end": 1391.963,
+      "label": "# A-ha, we'll play in the sand all day",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1391.963,
+      "end": 1394.453,
+      "label": "# Having fun and we'll say, ooh",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1394.453,
+      "end": 1398.903,
+      "label": "# Ay-oh, a-ha, so put out your hands",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1398.903,
+      "end": 1401.573,
+      "label": "# And stretch as high as you can reach",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1401.573,
+      "end": 1403.363,
+      "label": "# We'll say ooh, ay-oh",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1403.363,
+      "end": 1405.893,
+      "label": "# A-ha, we'll play in the sand",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1405.893,
+      "end": 1407.533,
+      "label": "# All day... #",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1409.313,
+      "end": 1412.363,
+      "label": "Subtitles by Red Bee Media Ltd",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1412.363,
+      "end": 1415.363,
+      "label": "E-mail subtitling@bbc.co.uk",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1418.923,
+      "end": 1422.533,
+      "label": "Bye! Thanks for flying with us today.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1422.533,
+      "end": 1427.363,
+      "label": "Keep on spotting wildlife. Don't forget to use all of your senses.",
+      "tier": "subtitle"
+    },
+    {
+      "start": 1427.363,
+      "end": 1432.513,
+      "label": "TOOT! See you next week! Bye!",
+      "tier": "subtitle"
+    }
+  ],
+  "metadata": {
+    "video_id": "5783223285990854850"
+  },
+  "source": {
+    "format": "bobsl",
+    "path": "/vol/research/datasets/mixedmode/BOBSL/bobsl-v0-not-released/bobsl-dev-main/subtitles/raw/5783223285990854850.vtt",
+    "converted_at": "2026-01-28T11:09:14.769509+00:00Z"
+  }
+}

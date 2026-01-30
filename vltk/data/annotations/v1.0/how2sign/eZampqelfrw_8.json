@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "eZampqelfrw_8",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/eZampqelfrw-4-rgb_front.mp4",
+  "duration_sec": 71.89,
+  "split": "train",
+  "segments": [
+    {
+      "start": 63.06,
+      "end": 71.89,
+      "label": "And these are just like the pores that you see in our skin, the little holes that are in your skin that let it breathe, just like us cows and all the other animals you might make leather out of have pores in their skin.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And these are just like the pores that you see in our skin, the little holes that are in your skin that let it breathe, just like us cows and all the other animals you might make leather out of have pores in their skin.",
+  "metadata": {
+    "video_id": "eZampqelfrw",
+    "sentence_id": "eZampqelfrw_8",
+    "video_name": "eZampqelfrw-4-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.481644+00:00Z"
+  }
+}

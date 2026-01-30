@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391170383.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391170383.sd.mp4?s=b70678e79cae57ae3e3d99cff3a104c8413b0393&profile_id=164",
+  "glosses": [
+    "unreal"
+  ],
+  "metadata": {
+    "word": "unreal",
+    "entry_word": "Artificial",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391170383.sd.mp4?s=b70678e79cae57ae3e3d99cff3a104c8413b0393&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/unreal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.482713+00:00Z"
+  }
+}

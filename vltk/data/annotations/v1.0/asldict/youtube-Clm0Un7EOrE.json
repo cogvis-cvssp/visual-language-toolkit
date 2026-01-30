@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-Clm0Un7EOrE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/Clm0Un7EOrE.mp4",
+  "glosses": [
+    "male child"
+  ],
+  "metadata": {
+    "word": "male child",
+    "entry_word": "boy",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/Clm0Un7EOrE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/male-child"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.139387+00:00Z"
+  }
+}

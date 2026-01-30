@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "03SgrpiJkSw_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/03SgrpiJkSw-8-rgb_front.mp4",
+  "duration_sec": 19.66,
+  "split": "train",
+  "segments": [
+    {
+      "start": 16.11,
+      "end": 19.66,
+      "label": "So there we are, stay away, turn the light, bright light.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So there we are, stay away, turn the light, bright light.",
+  "metadata": {
+    "video_id": "03SgrpiJkSw",
+    "sentence_id": "03SgrpiJkSw_5",
+    "video_name": "03SgrpiJkSw-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.604049+00:00Z"
+  }
+}

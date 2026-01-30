@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-1YnUL4iwyZM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/1YnUL4iwyZM.mp4",
+  "glosses": [
+    "daisy chain"
+  ],
+  "metadata": {
+    "word": "daisy chain",
+    "entry_word": "daisy chain",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/1YnUL4iwyZM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/daisy-chain"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.860175+00:00Z"
+  }
+}

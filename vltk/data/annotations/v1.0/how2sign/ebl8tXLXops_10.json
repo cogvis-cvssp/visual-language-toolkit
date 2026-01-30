@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "ebl8tXLXops_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/ebl8tXLXops-8-rgb_front.mp4",
+  "duration_sec": 70.62,
+  "split": "train",
+  "segments": [
+    {
+      "start": 65.97,
+      "end": 70.62,
+      "label": "As you get better with that One Wake Jump, you're going to want to add more and more edge.",
+      "tier": "translation"
+    }
+  ],
+  "text": "As you get better with that One Wake Jump, you're going to want to add more and more edge.",
+  "metadata": {
+    "video_id": "ebl8tXLXops",
+    "sentence_id": "ebl8tXLXops_10",
+    "video_name": "ebl8tXLXops-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.485454+00:00Z"
+  }
+}

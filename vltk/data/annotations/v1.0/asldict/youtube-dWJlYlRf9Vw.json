@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-dWJlYlRf9Vw",
+  "dataset": "asldict",
+  "video_relative_path": "videos/dWJlYlRf9Vw.mp4",
+  "glosses": [
+    "ready to hand"
+  ],
+  "metadata": {
+    "word": "ready to hand",
+    "entry_word": "handy",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/dWJlYlRf9Vw.mp4",
+    "word_page_link": "https://www.signasl.org/sign/ready-to-hand"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.455617+00:00Z"
+  }
+}

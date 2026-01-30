@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392375641.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392375641.sd.mp4?s=353237da84ea040f6664c3d126c177a4129ad5c8&profile_id=164",
+  "glosses": [
+    "mashed potato"
+  ],
+  "metadata": {
+    "word": "mashed potato",
+    "entry_word": "Mashed Potato",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392375641.sd.mp4?s=353237da84ea040f6664c3d126c177a4129ad5c8&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/mashed-potato"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.260530+00:00Z"
+  }
+}

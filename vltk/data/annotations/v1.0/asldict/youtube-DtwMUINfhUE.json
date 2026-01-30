@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-DtwMUINfhUE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DtwMUINfhUE.mp4",
+  "glosses": [
+    "commentate"
+  ],
+  "metadata": {
+    "word": "commentate",
+    "entry_word": "commentate",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/DtwMUINfhUE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/commentate"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.926220+00:00Z"
+  }
+}

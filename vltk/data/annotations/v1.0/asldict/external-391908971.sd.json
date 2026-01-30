@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391908971.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391908971.sd.mp4?s=03132b563c67380c62711d54989389bfc021c8f5&profile_id=164",
+  "glosses": [
+    "copy and paste"
+  ],
+  "metadata": {
+    "word": "copy and paste",
+    "entry_word": "Copy And Paste",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391908971.sd.mp4?s=03132b563c67380c62711d54989389bfc021c8f5&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/copy-and-paste"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:15.293782+00:00Z"
+  }
+}

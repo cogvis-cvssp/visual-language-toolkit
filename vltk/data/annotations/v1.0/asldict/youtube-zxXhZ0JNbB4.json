@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-zxXhZ0JNbB4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/zxXhZ0JNbB4.mp4",
+  "glosses": [
+    "tittle tattle"
+  ],
+  "metadata": {
+    "word": "tittle tattle",
+    "entry_word": "gab",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/zxXhZ0JNbB4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tittle-tattle"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.669501+00:00Z"
+  }
+}

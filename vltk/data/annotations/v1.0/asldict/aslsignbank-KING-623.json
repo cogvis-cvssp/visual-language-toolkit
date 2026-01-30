@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-KING-623",
+  "dataset": "asldict",
+  "video_relative_path": "videos/KING-623.mp4",
+  "glosses": [
+    "male monarch"
+  ],
+  "metadata": {
+    "word": "male monarch",
+    "entry_word": "king",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/KING-623.mp4",
+    "word_page_link": "https://www.signasl.org/sign/male-monarch"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.142282+00:00Z"
+  }
+}

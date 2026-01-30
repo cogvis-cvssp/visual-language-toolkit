@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-EAXGeHv9U4_12",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-EAXGeHv9U4-8-rgb_front.mp4",
+  "duration_sec": 115.67,
+  "split": "train",
+  "segments": [
+    {
+      "start": 106.41,
+      "end": 115.67,
+      "label": "Again, make sure none of the fusing is actually sticking out, because if it gets on your iron board, it's really sticky and it gets on your iron and it's impossible to get out.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Again, make sure none of the fusing is actually sticking out, because if it gets on your iron board, it's really sticky and it gets on your iron and it's impossible to get out.",
+  "metadata": {
+    "video_id": "-EAXGeHv9U4",
+    "sentence_id": "-EAXGeHv9U4_12",
+    "video_name": "-EAXGeHv9U4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.266588+00:00Z"
+  }
+}

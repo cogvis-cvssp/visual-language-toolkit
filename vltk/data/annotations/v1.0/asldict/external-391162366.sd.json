@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391162366.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391162366.sd.mp4?s=a7bb9f2f85c734367034a821acb6fd3dacb7f810&profile_id=164",
+  "glosses": [
+    "study"
+  ],
+  "metadata": {
+    "word": "study",
+    "entry_word": "Analyze",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391162366.sd.mp4?s=a7bb9f2f85c734367034a821acb6fd3dacb7f810&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/study"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.853251+00:00Z"
+  }
+}

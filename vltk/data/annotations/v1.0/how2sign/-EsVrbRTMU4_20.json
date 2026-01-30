@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-EsVrbRTMU4_20",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-EsVrbRTMU4-8-rgb_front.mp4",
+  "duration_sec": 86.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 79.85,
+      "end": 86.33,
+      "label": "It has a larger pocket so that the first baseman can stretch and pull the ball in more easily.",
+      "tier": "translation"
+    }
+  ],
+  "text": "It has a larger pocket so that the first baseman can stretch and pull the ball in more easily.",
+  "metadata": {
+    "video_id": "-EsVrbRTMU4",
+    "sentence_id": "-EsVrbRTMU4_20",
+    "video_name": "-EsVrbRTMU4-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.278951+00:00Z"
+  }
+}

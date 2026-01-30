@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392000574.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392000574.sd.mp4?s=88c7a76b4592f687c4f7034d0914958bec8b1dd0&profile_id=164",
+  "glosses": [
+    "Republic of Ecuador"
+  ],
+  "metadata": {
+    "word": "Republic of Ecuador",
+    "entry_word": "Ecuador",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392000574.sd.mp4?s=88c7a76b4592f687c4f7034d0914958bec8b1dd0&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/republic-of-ecuador"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.809251+00:00Z"
+  }
+}

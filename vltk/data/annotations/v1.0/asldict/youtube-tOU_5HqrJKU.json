@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-tOU_5HqrJKU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/tOU_5HqrJKU.mp4",
+  "glosses": [
+    "canonization"
+  ],
+  "metadata": {
+    "word": "canonization",
+    "entry_word": "canonisation",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/tOU_5HqrJKU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/canonization"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.997941+00:00Z"
+  }
+}

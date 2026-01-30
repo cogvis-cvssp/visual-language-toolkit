@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-b_LxG5wTDZY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/b_LxG5wTDZY.mp4",
+  "glosses": [
+    "motion"
+  ],
+  "metadata": {
+    "word": "motion",
+    "entry_word": "gesture",
+    "entry_source": "SignSchool",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/b_LxG5wTDZY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/motion"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.780341+00:00Z"
+  }
+}

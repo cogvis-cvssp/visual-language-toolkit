@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3Pl9EFPWXwI_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3Pl9EFPWXwI-3-rgb_front.mp4",
+  "duration_sec": 53.51,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.67,
+      "end": 53.51,
+      "label": "So washing them by hand is what I recommend but for displaying them you can it's pretty much a subjective thing you can display all your iron stone in one.",
+      "tier": "translation"
+    }
+  ],
+  "text": "So washing them by hand is what I recommend but for displaying them you can it's pretty much a subjective thing you can display all your iron stone in one.",
+  "metadata": {
+    "video_id": "3Pl9EFPWXwI",
+    "sentence_id": "3Pl9EFPWXwI_3",
+    "video_name": "3Pl9EFPWXwI-3-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.658867+00:00Z"
+  }
+}

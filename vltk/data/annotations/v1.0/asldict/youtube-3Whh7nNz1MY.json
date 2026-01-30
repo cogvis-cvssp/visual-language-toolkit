@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-3Whh7nNz1MY",
+  "dataset": "asldict",
+  "video_relative_path": "videos/3Whh7nNz1MY.mp4",
+  "glosses": [
+    "yelling"
+  ],
+  "metadata": {
+    "word": "yelling",
+    "entry_word": "Crying",
+    "entry_source": "ASL Kids",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/3Whh7nNz1MY.mp4",
+    "word_page_link": "https://www.signasl.org/sign/yelling"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.372131+00:00Z"
+  }
+}

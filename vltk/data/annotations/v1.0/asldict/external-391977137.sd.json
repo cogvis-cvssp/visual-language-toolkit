@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391977137.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391977137.sd.mp4?s=932c9ffb301040b045353f4ae29a286e301ba581&profile_id=164",
+  "glosses": [
+    "vanish"
+  ],
+  "metadata": {
+    "word": "vanish",
+    "entry_word": "disappear",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391977137.sd.mp4?s=932c9ffb301040b045353f4ae29a286e301ba581&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/vanish"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:29.664404+00:00Z"
+  }
+}

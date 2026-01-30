@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-buRUaIOoMa8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/buRUaIOoMa8.mp4",
+  "glosses": [
+    "pheasant"
+  ],
+  "metadata": {
+    "word": "pheasant",
+    "entry_word": "pheasant",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/buRUaIOoMa8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/pheasant"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:24.294242+00:00Z"
+  }
+}

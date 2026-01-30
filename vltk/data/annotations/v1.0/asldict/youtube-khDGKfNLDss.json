@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-khDGKfNLDss",
+  "dataset": "asldict",
+  "video_relative_path": "videos/khDGKfNLDss.mp4",
+  "glosses": [
+    "respond"
+  ],
+  "metadata": {
+    "word": "respond",
+    "entry_word": "answer",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/khDGKfNLDss.mp4",
+    "word_page_link": "https://www.signasl.org/sign/respond"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:25.886974+00:00Z"
+  }
+}

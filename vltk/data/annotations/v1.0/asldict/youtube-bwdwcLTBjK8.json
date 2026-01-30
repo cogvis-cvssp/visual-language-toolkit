@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-bwdwcLTBjK8",
+  "dataset": "asldict",
+  "video_relative_path": "videos/bwdwcLTBjK8.mp4",
+  "glosses": [
+    "maniacal"
+  ],
+  "metadata": {
+    "word": "maniacal",
+    "entry_word": "maniacal",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/bwdwcLTBjK8.mp4",
+    "word_page_link": "https://www.signasl.org/sign/maniacal"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:22.175632+00:00Z"
+  }
+}

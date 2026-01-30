@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1k_zOkhoyJE_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1k_zOkhoyJE-8-rgb_front.mp4",
+  "duration_sec": 39.32,
+  "split": "train",
+  "segments": [
+    {
+      "start": 31.67,
+      "end": 39.32,
+      "label": "What you're going to do is start to turn your body but keep your head still and your eyes focused on that one point.",
+      "tier": "translation"
+    }
+  ],
+  "text": "What you're going to do is start to turn your body but keep your head still and your eyes focused on that one point.",
+  "metadata": {
+    "video_id": "1k_zOkhoyJE",
+    "sentence_id": "1k_zOkhoyJE_5",
+    "video_name": "1k_zOkhoyJE-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.771130+00:00Z"
+  }
+}

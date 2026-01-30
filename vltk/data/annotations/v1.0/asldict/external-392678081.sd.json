@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-392678081.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/392678081.sd.mp4?s=257f64ebdedb93d24ffc4e650d597dec80d378a1&profile_id=164",
+  "glosses": [
+    "front windshield"
+  ],
+  "metadata": {
+    "word": "front windshield",
+    "entry_word": "Front Windshield",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/392678081.sd.mp4?s=257f64ebdedb93d24ffc4e650d597dec80d378a1&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/front-windshield"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.619711+00:00Z"
+  }
+}

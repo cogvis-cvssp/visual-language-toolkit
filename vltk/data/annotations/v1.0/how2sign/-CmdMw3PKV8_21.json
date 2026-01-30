@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-CmdMw3PKV8_21",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-CmdMw3PKV8-8-rgb_front.mp4",
+  "duration_sec": 129.33,
+  "split": "train",
+  "segments": [
+    {
+      "start": 125.08,
+      "end": 129.33,
+      "label": "Just these ones are modern and it's great because you're going to find your size.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just these ones are modern and it's great because you're going to find your size.",
+  "metadata": {
+    "video_id": "-CmdMw3PKV8",
+    "sentence_id": "-CmdMw3PKV8_21",
+    "video_name": "-CmdMw3PKV8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.252485+00:00Z"
+  }
+}

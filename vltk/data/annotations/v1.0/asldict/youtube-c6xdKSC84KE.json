@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-c6xdKSC84KE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/c6xdKSC84KE.mp4",
+  "glosses": [
+    "amateur"
+  ],
+  "metadata": {
+    "word": "amateur",
+    "entry_word": "amateur",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/c6xdKSC84KE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/amateur"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:11.660242+00:00Z"
+  }
+}

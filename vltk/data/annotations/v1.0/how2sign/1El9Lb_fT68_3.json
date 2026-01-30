@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1El9Lb_fT68_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1El9Lb_fT68-5-rgb_front.mp4",
+  "duration_sec": 63.45,
+  "split": "train",
+  "segments": [
+    {
+      "start": 33.81,
+      "end": 63.45,
+      "label": "Make sure that if you're not sure of what to do or if your back bothers you a little bit, make sure somebody watches your form because sometimes people tend to do this and you see how my shoulders are behind my hips.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Make sure that if you're not sure of what to do or if your back bothers you a little bit, make sure somebody watches your form because sometimes people tend to do this and you see how my shoulders are behind my hips.",
+  "metadata": {
+    "video_id": "1El9Lb_fT68",
+    "sentence_id": "1El9Lb_fT68_3",
+    "video_name": "1El9Lb_fT68-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.803765+00:00Z"
+  }
+}

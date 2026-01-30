@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391209170.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391209170.sd.mp4?s=2110fe5b0577ef3e5920496466c9682dd3607378&profile_id=164",
+  "glosses": [
+    "windfall"
+  ],
+  "metadata": {
+    "word": "windfall",
+    "entry_word": "Boom",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391209170.sd.mp4?s=2110fe5b0577ef3e5920496466c9682dd3607378&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/windfall"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.173306+00:00Z"
+  }
+}

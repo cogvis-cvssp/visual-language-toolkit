@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "startasl-building",
+  "dataset": "asldict",
+  "video_relative_path": "videos/building.mp4",
+  "glosses": [
+    "edifice"
+  ],
+  "metadata": {
+    "word": "edifice",
+    "entry_word": "building",
+    "entry_source": "StartASL",
+    "video_link": "https://media.signbsl.com/videos/asl/startasl/mp4/building.mp4",
+    "word_page_link": "https://www.signasl.org/sign/edifice"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.117758+00:00Z"
+  }
+}

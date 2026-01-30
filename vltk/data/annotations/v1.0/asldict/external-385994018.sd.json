@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-385994018.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/385994018.sd.mp4?s=da31013fc205885525156841b9b2998258ebf20d&profile_id=164&oauth2_token_id=1269733722",
+  "glosses": [
+    "stepmother"
+  ],
+  "metadata": {
+    "word": "stepmother",
+    "entry_word": "Step Mother",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/385994018.sd.mp4?s=da31013fc205885525156841b9b2998258ebf20d&profile_id=164&oauth2_token_id=1269733722",
+    "word_page_link": "https://www.signasl.org/sign/stepmother"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:27.607315+00:00Z"
+  }
+}

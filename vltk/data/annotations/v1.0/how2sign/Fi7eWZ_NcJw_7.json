@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "Fi7eWZ_NcJw_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/Fi7eWZ_NcJw-5-rgb_front.mp4",
+  "duration_sec": 56.6,
+  "split": "train",
+  "segments": [
+    {
+      "start": 52.55,
+      "end": 56.6,
+      "label": "Take your shirt, get cheap shirts too.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Take your shirt, get cheap shirts too.",
+  "metadata": {
+    "video_id": "Fi7eWZ_NcJw",
+    "sentence_id": "Fi7eWZ_NcJw_7",
+    "video_name": "Fi7eWZ_NcJw-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.285046+00:00Z"
+  }
+}

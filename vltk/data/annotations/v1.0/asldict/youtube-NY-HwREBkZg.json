@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-NY-HwREBkZg",
+  "dataset": "asldict",
+  "video_relative_path": "videos/NY-HwREBkZg.mp4",
+  "glosses": [
+    "difference math"
+  ],
+  "metadata": {
+    "word": "difference math",
+    "entry_word": "Difference (Math)",
+    "entry_source": "Quantum ASL (Physics)",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/NY-HwREBkZg.mp4",
+    "word_page_link": "https://www.signasl.org/sign/difference-math"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:16.365598+00:00Z"
+  }
+}

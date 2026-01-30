@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-wWky8fA3hpU",
+  "dataset": "asldict",
+  "video_relative_path": "videos/wWky8fA3hpU.mp4",
+  "glosses": [
+    "errand"
+  ],
+  "metadata": {
+    "word": "errand",
+    "entry_word": "errand",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/wWky8fA3hpU.mp4",
+    "word_page_link": "https://www.signasl.org/sign/errand"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.458021+00:00Z"
+  }
+}

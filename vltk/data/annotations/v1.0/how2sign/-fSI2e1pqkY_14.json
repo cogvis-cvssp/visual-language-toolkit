@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-fSI2e1pqkY_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-fSI2e1pqkY-5-rgb_front.mp4",
+  "duration_sec": 67.03,
+  "split": "train",
+  "segments": [
+    {
+      "start": 58.62,
+      "end": 67.03,
+      "label": "Take your towel, basically very simply wipe the paint away.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Take your towel, basically very simply wipe the paint away.",
+  "metadata": {
+    "video_id": "-fSI2e1pqkY",
+    "sentence_id": "-fSI2e1pqkY_14",
+    "video_name": "-fSI2e1pqkY-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.453820+00:00Z"
+  }
+}

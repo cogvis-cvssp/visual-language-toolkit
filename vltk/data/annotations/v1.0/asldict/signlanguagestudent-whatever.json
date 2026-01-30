@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "signlanguagestudent-whatever",
+  "dataset": "asldict",
+  "video_relative_path": "videos/whatever.mp4",
+  "glosses": [
+    "whatsoever"
+  ],
+  "metadata": {
+    "word": "whatsoever",
+    "entry_word": "whatever",
+    "entry_source": "SignLanguageStudent",
+    "video_link": "https://media.signbsl.com/videos/asl/signlanguagestudent/mp4/whatever.mp4",
+    "word_page_link": "https://www.signasl.org/sign/whatsoever"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.064964+00:00Z"
+  }
+}

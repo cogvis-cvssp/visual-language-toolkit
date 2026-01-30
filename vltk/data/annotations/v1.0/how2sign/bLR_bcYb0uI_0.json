@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "bLR_bcYb0uI_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/bLR_bcYb0uI-5-rgb_front.mp4",
+  "duration_sec": 2.56,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.65,
+      "end": 2.56,
+      "label": "I'm Dr. Joe Neely.",
+      "tier": "translation"
+    }
+  ],
+  "text": "I'm Dr. Joe Neely.",
+  "metadata": {
+    "video_id": "bLR_bcYb0uI",
+    "sentence_id": "bLR_bcYb0uI_0",
+    "video_name": "bLR_bcYb0uI-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.715180+00:00Z"
+  }
+}

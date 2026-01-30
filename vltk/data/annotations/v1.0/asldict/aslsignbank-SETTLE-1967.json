@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "aslsignbank-SETTLE-1967",
+  "dataset": "asldict",
+  "video_relative_path": "videos/SETTLE-1967.mp4",
+  "glosses": [
+    "tranquil"
+  ],
+  "metadata": {
+    "word": "tranquil",
+    "entry_word": "calm",
+    "entry_source": "ASL Signbank",
+    "video_link": "https://media.signbsl.com/videos/asl/aslsignbank/mp4/SETTLE-1967.mp4",
+    "word_page_link": "https://www.signasl.org/sign/tranquil"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:28.858082+00:00Z"
+  }
+}

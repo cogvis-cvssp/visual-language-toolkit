@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0sal9F4RXeY_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0sal9F4RXeY-8-rgb_front.mp4",
+  "duration_sec": 10.07,
+  "split": "train",
+  "segments": [
+    {
+      "start": 0.6,
+      "end": 10.07,
+      "label": "Today we're at Deluxe Clothing Store where we sell resale clothing and local designers fashions and we also do alterations.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Today we're at Deluxe Clothing Store where we sell resale clothing and local designers fashions and we also do alterations.",
+  "metadata": {
+    "video_id": "0sal9F4RXeY",
+    "sentence_id": "0sal9F4RXeY_0",
+    "video_name": "0sal9F4RXeY-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.073090+00:00Z"
+  }
+}

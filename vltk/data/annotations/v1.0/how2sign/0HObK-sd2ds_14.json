@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0HObK-sd2ds_14",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0HObK-sd2ds-5-rgb_front.mp4",
+  "duration_sec": 162.93,
+  "split": "train",
+  "segments": [
+    {
+      "start": 159.35,
+      "end": 162.93,
+      "label": "Then also fun rug.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Then also fun rug.",
+  "metadata": {
+    "video_id": "0HObK-sd2ds",
+    "sentence_id": "0HObK-sd2ds_14",
+    "video_name": "0HObK-sd2ds-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.928394+00:00Z"
+  }
+}

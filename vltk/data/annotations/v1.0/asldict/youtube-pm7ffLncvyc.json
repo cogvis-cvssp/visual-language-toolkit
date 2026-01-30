@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-pm7ffLncvyc",
+  "dataset": "asldict",
+  "video_relative_path": "videos/pm7ffLncvyc.mp4",
+  "glosses": [
+    "well done"
+  ],
+  "metadata": {
+    "word": "well done",
+    "entry_word": "well-done",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/pm7ffLncvyc.mp4",
+    "word_page_link": "https://www.signasl.org/sign/well-done"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:30.026340+00:00Z"
+  }
+}

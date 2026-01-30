@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391918705.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391918705.sd.mp4?s=874899e4dc2e057b430f6cad3f3a45bb9c6ef03c&profile_id=164",
+  "glosses": [
+    "ornaments"
+  ],
+  "metadata": {
+    "word": "ornaments",
+    "entry_word": "Decorate",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391918705.sd.mp4?s=874899e4dc2e057b430f6cad3f3a45bb9c6ef03c&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/ornaments"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.782606+00:00Z"
+  }
+}

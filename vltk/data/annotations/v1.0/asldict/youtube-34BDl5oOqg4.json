@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-34BDl5oOqg4",
+  "dataset": "asldict",
+  "video_relative_path": "videos/34BDl5oOqg4.mp4",
+  "glosses": [
+    "folk"
+  ],
+  "metadata": {
+    "word": "folk",
+    "entry_word": "folk",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/34BDl5oOqg4.mp4",
+    "word_page_link": "https://www.signasl.org/sign/folk"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:18.339313+00:00Z"
+  }
+}

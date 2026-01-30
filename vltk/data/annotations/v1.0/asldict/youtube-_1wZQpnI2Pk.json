@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-_1wZQpnI2Pk",
+  "dataset": "asldict",
+  "video_relative_path": "videos/_1wZQpnI2Pk.mp4",
+  "glosses": [
+    "challenge"
+  ],
+  "metadata": {
+    "word": "challenge",
+    "entry_word": "go against",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/_1wZQpnI2Pk.mp4",
+    "word_page_link": "https://www.signasl.org/sign/challenge"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.313583+00:00Z"
+  }
+}

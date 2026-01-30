@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391207876.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391207876.sd.mp4?s=034572d39615d883da3260788f47537f0893f989&profile_id=164",
+  "glosses": [
+    "bolo tie"
+  ],
+  "metadata": {
+    "word": "bolo tie",
+    "entry_word": "Bolo Tie",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391207876.sd.mp4?s=034572d39615d883da3260788f47537f0893f989&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/bolo-tie"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:13.291072+00:00Z"
+  }
+}

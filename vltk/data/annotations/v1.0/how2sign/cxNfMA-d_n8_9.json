@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "cxNfMA-d_n8_9",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/cxNfMA-d_n8-1-rgb_front.mp4",
+  "duration_sec": 62.26,
+  "split": "train",
+  "segments": [
+    {
+      "start": 52.0,
+      "end": 62.26,
+      "label": "Now hopefully what you did before you came out here was set your tent at home so that you know for sure how it sets up and that you have all the pieces that you need.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now hopefully what you did before you came out here was set your tent at home so that you know for sure how it sets up and that you have all the pieces that you need.",
+  "metadata": {
+    "video_id": "cxNfMA-d_n8",
+    "sentence_id": "cxNfMA-d_n8_9",
+    "video_name": "cxNfMA-d_n8-1-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.149730+00:00Z"
+  }
+}

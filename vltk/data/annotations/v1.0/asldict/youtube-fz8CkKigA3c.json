@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-fz8CkKigA3c",
+  "dataset": "asldict",
+  "video_relative_path": "videos/fz8CkKigA3c.mp4",
+  "glosses": [
+    "orthopedical"
+  ],
+  "metadata": {
+    "word": "orthopedical",
+    "entry_word": "orthopaedic",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/fz8CkKigA3c.mp4",
+    "word_page_link": "https://www.signasl.org/sign/orthopedical"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.788960+00:00Z"
+  }
+}

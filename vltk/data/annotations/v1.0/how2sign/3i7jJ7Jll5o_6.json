@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "3i7jJ7Jll5o_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/3i7jJ7Jll5o-5-rgb_front.mp4",
+  "duration_sec": 44.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 39.91,
+      "end": 44.47,
+      "label": "Just try to pry it a little at a time with the razor blade.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Just try to pry it a little at a time with the razor blade.",
+  "metadata": {
+    "video_id": "3i7jJ7Jll5o",
+    "sentence_id": "3i7jJ7Jll5o_6",
+    "video_name": "3i7jJ7Jll5o-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:24.744710+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "0-I67scsfIE_5",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/0-I67scsfIE-5-rgb_front.mp4",
+  "duration_sec": 48.08,
+  "split": "train",
+  "segments": [
+    {
+      "start": 41.68,
+      "end": 48.08,
+      "label": "After we're done with that, I'm just going to put in a little bit of shadows on the bottom.",
+      "tier": "translation"
+    }
+  ],
+  "text": "After we're done with that, I'm just going to put in a little bit of shadows on the bottom.",
+  "metadata": {
+    "video_id": "0-I67scsfIE",
+    "sentence_id": "0-I67scsfIE_5",
+    "video_name": "0-I67scsfIE-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.470638+00:00Z"
+  }
+}

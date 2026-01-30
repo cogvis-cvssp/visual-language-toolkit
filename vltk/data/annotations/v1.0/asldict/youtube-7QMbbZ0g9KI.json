@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-7QMbbZ0g9KI",
+  "dataset": "asldict",
+  "video_relative_path": "videos/7QMbbZ0g9KI.mp4",
+  "glosses": [
+    "salacious"
+  ],
+  "metadata": {
+    "word": "salacious",
+    "entry_word": "lewd",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/7QMbbZ0g9KI.mp4",
+    "word_page_link": "https://www.signasl.org/sign/salacious"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:26.228217+00:00Z"
+  }
+}

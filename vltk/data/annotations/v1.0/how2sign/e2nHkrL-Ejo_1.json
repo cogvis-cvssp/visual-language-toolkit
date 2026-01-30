@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "e2nHkrL-Ejo_1",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/e2nHkrL-Ejo-5-rgb_front.mp4",
+  "duration_sec": 17.19,
+  "split": "train",
+  "segments": [
+    {
+      "start": 2.5,
+      "end": 17.19,
+      "label": "And now we're going to talk about Clockwork Vorrac.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And now we're going to talk about Clockwork Vorrac.",
+  "metadata": {
+    "video_id": "e2nHkrL-Ejo",
+    "sentence_id": "e2nHkrL-Ejo_1",
+    "video_name": "e2nHkrL-Ejo-5-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:27.333271+00:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "5Oq-F-EC_pU_6",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/5Oq-F-EC_pU-8-rgb_front.mp4",
+  "duration_sec": 62.47,
+  "split": "train",
+  "segments": [
+    {
+      "start": 61.41,
+      "end": 62.47,
+      "label": "There are also different colors.",
+      "tier": "translation"
+    }
+  ],
+  "text": "There are also different colors.",
+  "metadata": {
+    "video_id": "5Oq-F-EC_pU",
+    "sentence_id": "5Oq-F-EC_pU_6",
+    "video_name": "5Oq-F-EC_pU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:25.069196+00:00Z"
+  }
+}

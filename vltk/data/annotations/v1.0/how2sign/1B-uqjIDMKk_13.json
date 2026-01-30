@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1B-uqjIDMKk_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1B-uqjIDMKk-8-rgb_front.mp4",
+  "duration_sec": 60.25,
+  "split": "train",
+  "segments": [
+    {
+      "start": 54.6,
+      "end": 60.25,
+      "label": "And maybe you know, your second language is just pretty good but with a little work it can be really good.",
+      "tier": "translation"
+    }
+  ],
+  "text": "And maybe you know, your second language is just pretty good but with a little work it can be really good.",
+  "metadata": {
+    "video_id": "1B-uqjIDMKk",
+    "sentence_id": "1B-uqjIDMKk_13",
+    "video_name": "1B-uqjIDMKk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:22.672340+00:00Z"
+  }
+}

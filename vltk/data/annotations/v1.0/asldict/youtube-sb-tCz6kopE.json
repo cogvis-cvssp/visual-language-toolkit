@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-sb-tCz6kopE",
+  "dataset": "asldict",
+  "video_relative_path": "videos/sb-tCz6kopE.mp4",
+  "glosses": [
+    "been to"
+  ],
+  "metadata": {
+    "word": "been to",
+    "entry_word": "been to",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/sb-tCz6kopE.mp4",
+    "word_page_link": "https://www.signasl.org/sign/been-to"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:12.791039+00:00Z"
+  }
+}

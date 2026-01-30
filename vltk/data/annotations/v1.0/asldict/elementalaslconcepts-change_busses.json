@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "elementalaslconcepts-change_busses",
+  "dataset": "asldict",
+  "video_relative_path": "videos/change_busses.mp4",
+  "glosses": [
+    "changing buses"
+  ],
+  "metadata": {
+    "word": "changing buses",
+    "entry_word": "changing buses",
+    "entry_source": "Elemental ASL Concepts",
+    "video_link": "https://media.signbsl.com/videos/asl/elementalaslconcepts/mp4/change_busses.mp4",
+    "word_page_link": "https://www.signasl.org/sign/changing-buses"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.340769+00:00Z"
+  }
+}

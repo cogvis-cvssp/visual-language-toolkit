@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "external-391392719.sd",
+  "dataset": "asldict",
+  "video_relative_path": "videos/391392719.sd.mp4?s=83f74a0a770f4b0af417a4164723ca3b1ac66340&profile_id=164",
+  "glosses": [
+    "comma"
+  ],
+  "metadata": {
+    "word": "comma",
+    "entry_word": "Comma",
+    "entry_source": "ASL Study",
+    "video_link": "https://player.vimeo.com/external/391392719.sd.mp4?s=83f74a0a770f4b0af417a4164723ca3b1ac66340&profile_id=164",
+    "word_page_link": "https://www.signasl.org/sign/comma"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:14.915097+00:00Z"
+  }
+}

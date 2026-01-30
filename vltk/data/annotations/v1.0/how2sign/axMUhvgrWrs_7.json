@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "axMUhvgrWrs_7",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/axMUhvgrWrs-8-rgb_front.mp4",
+  "duration_sec": 44.43,
+  "split": "train",
+  "segments": [
+    {
+      "start": 34.16,
+      "end": 44.43,
+      "label": "Now, if you're using any kind of field mask make sure when you first check your mask out that it's fit and adjusted properly for your face.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Now, if you're using any kind of field mask make sure when you first check your mask out that it's fit and adjusted properly for your face.",
+  "metadata": {
+    "video_id": "axMUhvgrWrs",
+    "sentence_id": "axMUhvgrWrs_7",
+    "video_name": "axMUhvgrWrs-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.596429+00:00Z"
+  }
+}

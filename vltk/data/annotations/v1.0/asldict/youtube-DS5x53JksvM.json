@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-DS5x53JksvM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/DS5x53JksvM.mp4",
+  "glosses": [
+    "laugh"
+  ],
+  "metadata": {
+    "word": "laugh",
+    "entry_word": "laugh",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/DS5x53JksvM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/laugh"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:21.516337+00:00Z"
+  }
+}

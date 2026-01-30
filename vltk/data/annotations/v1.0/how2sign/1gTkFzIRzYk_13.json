@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "1gTkFzIRzYk_13",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/1gTkFzIRzYk-8-rgb_front.mp4",
+  "duration_sec": 84.64,
+  "split": "train",
+  "segments": [
+    {
+      "start": 80.0,
+      "end": 84.64,
+      "label": "Everything else needs to be a little bit more subtle so that the eye doesn't have conflicting interest.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Everything else needs to be a little bit more subtle so that the eye doesn't have conflicting interest.",
+  "metadata": {
+    "video_id": "1gTkFzIRzYk",
+    "sentence_id": "1gTkFzIRzYk_13",
+    "video_name": "1gTkFzIRzYk-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:23.625817+00:00Z"
+  }
+}

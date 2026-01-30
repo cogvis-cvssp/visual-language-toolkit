@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-GViF7tWu7qM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/GViF7tWu7qM.mp4",
+  "glosses": [
+    "oblivion"
+  ],
+  "metadata": {
+    "word": "oblivion",
+    "entry_word": "limbo",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/GViF7tWu7qM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/oblivion"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:23.530470+00:00Z"
+  }
+}

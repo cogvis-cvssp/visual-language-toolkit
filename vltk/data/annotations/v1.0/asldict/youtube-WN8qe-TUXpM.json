@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "youtube-WN8qe-TUXpM",
+  "dataset": "asldict",
+  "video_relative_path": "videos/WN8qe-TUXpM.mp4",
+  "glosses": [
+    "early on the very beginning of a task"
+  ],
+  "metadata": {
+    "word": "early on the very beginning of a task",
+    "entry_word": "early on-the very beginning of a task",
+    "entry_source": "SMARTSign Dictionary",
+    "video_link": "https://media.signbsl.com/videos/asl/youtube/mp4/WN8qe-TUXpM.mp4",
+    "word_page_link": "https://www.signasl.org/sign/early-on-the-very-beginning-of-a-task"
+  },
+  "source": {
+    "format": "asldict_json",
+    "path": "/vol/research/datasets/singlevideo/asldict/metadata.json",
+    "converted_at": "2026-01-28T12:01:17.052303+00:00Z"
+  }
+}

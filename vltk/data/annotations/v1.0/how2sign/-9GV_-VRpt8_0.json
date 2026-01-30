@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-9GV_-VRpt8_0",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-9GV_-VRpt8-8-rgb_front.mp4",
+  "duration_sec": 22.94,
+  "split": "train",
+  "segments": [
+    {
+      "start": 14.5,
+      "end": 22.94,
+      "label": "Hi, this is Sean Hobson and what we're talking about right now is using the proper mechanics to become not only a good shooter, but a good shooter from the free throw line.",
+      "tier": "translation"
+    }
+  ],
+  "text": "Hi, this is Sean Hobson and what we're talking about right now is using the proper mechanics to become not only a good shooter, but a good shooter from the free throw line.",
+  "metadata": {
+    "video_id": "-9GV_-VRpt8",
+    "sentence_id": "-9GV_-VRpt8_0",
+    "video_name": "-9GV_-VRpt8-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.151762+00:00Z"
+  }
+}

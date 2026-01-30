@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "-8XxBfXAzyo_3",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/-8XxBfXAzyo-8-rgb_front.mp4",
+  "duration_sec": 29.87,
+  "split": "train",
+  "segments": [
+    {
+      "start": 17.86,
+      "end": 29.87,
+      "label": "They do change colors with their environment to blend in such as browns for climbing on the trees, the greens for matching the leaves and they also turn colors when--according to their mood.",
+      "tier": "translation"
+    }
+  ],
+  "text": "They do change colors with their environment to blend in such as browns for climbing on the trees, the greens for matching the leaves and they also turn colors when--according to their mood.",
+  "metadata": {
+    "video_id": "-8XxBfXAzyo",
+    "sentence_id": "-8XxBfXAzyo_3",
+    "video_name": "-8XxBfXAzyo-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:21.125687+00:00Z"
+  }
+}

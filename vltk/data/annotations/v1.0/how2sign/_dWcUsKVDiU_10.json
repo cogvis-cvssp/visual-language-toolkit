@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "sample_id": "_dWcUsKVDiU_10",
+  "dataset": "how2sign",
+  "video_relative_path": "videos/_dWcUsKVDiU-8-rgb_front.mp4",
+  "duration_sec": 66.52,
+  "split": "train",
+  "segments": [
+    {
+      "start": 64.25,
+      "end": 66.52,
+      "label": "If you were at a restaurant for example.",
+      "tier": "translation"
+    }
+  ],
+  "text": "If you were at a restaurant for example.",
+  "metadata": {
+    "video_id": "_dWcUsKVDiU",
+    "sentence_id": "_dWcUsKVDiU_10",
+    "video_name": "_dWcUsKVDiU-8-rgb_front"
+  },
+  "source": {
+    "format": "how2sign_csv",
+    "path": "/vol/research/datasets/singlevideo/how2sign/metadata/how2sign_realigned_train.csv",
+    "converted_at": "2026-01-28T12:00:26.371561+00:00Z"
+  }
+}
