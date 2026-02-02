@@ -26,6 +26,7 @@ import {
   Square,
   X,
   Info,
+  Scissors,
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -115,6 +116,7 @@ export function Viewer() {
     pendingNavigation,
     setPendingNavigation,
     addRecentItem,
+    loadInSegmenter,
   } = useAppStore()
 
   const [duration, setDuration] = useState(0)
@@ -402,6 +404,19 @@ export function Viewer() {
     setTimelineZoom(1)
   }, [setTimelineZoom])
 
+  // Open current video in Segmenter
+  const handleOpenInSegmenter = useCallback(() => {
+    if (currentVideoPath) {
+      loadInSegmenter(
+        currentVideoPath,
+        currentSegmentsPath, // Use as ELAN path if available
+        undefined, // angles - will be auto-detected
+        undefined  // hamer - will be auto-detected
+      )
+      navigate('/segmenter')
+    }
+  }, [currentVideoPath, currentSegmentsPath, loadInSegmenter, navigate])
+
   // If no data source but has a video path directly set, still show the viewer
   const hasDirectVideoPath = !!currentVideoPath
 
@@ -580,6 +595,22 @@ export function Viewer() {
               )
             })}
           </div>
+
+          <div className="h-4 w-px bg-border mx-2" />
+
+          {/* Open in Segmenter */}
+          <Tooltip content="Open in Segmenter tool">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleOpenInSegmenter}
+              disabled={!currentVideoPath}
+              className="font-mono text-xs"
+            >
+              <Scissors className="w-3 h-3 mr-1" />
+              SEGMENT
+            </Button>
+          </Tooltip>
 
           <div className="flex-1" />
 

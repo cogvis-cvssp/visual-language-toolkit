@@ -40,6 +40,8 @@ import {
   ServerOff,
   Users,
   Hand,
+  Wrench,
+  Scissors,
   type LucideIcon,
 } from 'lucide-react'
 import { useAppStore } from '@/stores/appStore'
@@ -108,6 +110,16 @@ const navSections: NavSection[] = [
     ],
   },
   {
+    id: 'tools',
+    label: 'Tools',
+    icon: Wrench,
+    defaultOpen: true,
+    items: [
+      { to: '/tools', icon: Wrench, label: 'All Tools' },
+      { to: '/segmenter', icon: Scissors, label: 'Segmenter', shortcut: 'T' },
+    ],
+  },
+  {
     id: 'analysis',
     label: 'Analysis',
     icon: BarChart3,
@@ -149,6 +161,8 @@ const pathLabels: Record<string, string> = {
   'extract': 'Extract',
   'jobs': 'Jobs',
   'viewer': 'Viewer',
+  'tools': 'Tools',
+  'segmenter': 'Segmenter',
   'analysis': 'Analysis',
   'vocabulary': 'Vocabulary',
   'concordance': 'Concordance',
@@ -520,7 +534,7 @@ function NavSectionComponent({
                   to={item.to}
                   className={({ isActive }) =>
                     cn(
-                      'flex items-center gap-2 px-3 py-1.5 ml-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+                      'flex items-center gap-2 px-3 py-2 ml-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
                       'border-l-2',
                       isActive
                         ? 'border-primary bg-primary/10 text-foreground'
@@ -722,7 +736,7 @@ export function Layout() {
       <aside
         className={cn(
           'flex flex-col bg-card border-r border-border transition-all duration-200',
-          sidebarCollapsed ? 'w-14' : 'w-60'
+          sidebarCollapsed ? 'w-16' : 'w-64'
         )}
         role="complementary"
         aria-label="Sidebar navigation"
@@ -893,7 +907,7 @@ export function Layout() {
       {/* Main content area */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
-        <header className="h-12 border-b border-border bg-card flex items-center justify-between px-4">
+        <header className="h-14 border-b border-border bg-card flex items-center justify-between px-6">
           <div className="flex items-center gap-4">
             <WorkspaceContextIndicator />
             <div className="w-px h-6 bg-border" />

@@ -190,7 +190,7 @@ export function Dashboard() {
     <ErrorBoundary>
       <div className="p-4 max-w-[1600px] mx-auto space-y-4">
         {/* Header */}
-        <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center justify-between mb-6 pb-4 border-b border-border">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">VLT Dashboard</h1>
             <p className="text-sm text-muted-foreground">
@@ -221,7 +221,7 @@ export function Dashboard() {
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0">
-            <div className="grid grid-cols-4 divide-x">
+            <div className="grid grid-cols-2 md:grid-cols-4 divide-x">
               <StatusItem
                 icon={apiError ? WifiOff : Wifi}
                 label="API Connection"
@@ -256,10 +256,10 @@ export function Dashboard() {
 
         {/* Quick Actions Grid */}
         <div>
-          <h2 className="text-sm font-semibold text-muted-foreground mb-2 tracking-wide">
+          <h2 className="text-sm font-semibold text-muted-foreground mb-3 tracking-wide">
             QUICK ACTIONS
           </h2>
-          <div className="grid grid-cols-6 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
             <QuickAction
               icon={Upload}
               label="Start Extraction"
@@ -393,7 +393,7 @@ export function Dashboard() {
         )}
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Active Jobs Panel */}
           <Card className="col-span-2 rounded-none border-2">
             <CardHeader className="py-3 px-4 border-b flex flex-row items-center justify-between">
@@ -654,7 +654,7 @@ function StatusItem({
   }
 
   return (
-    <div className="px-4 py-3 flex items-center gap-3">
+    <div className="px-5 py-4 flex items-center gap-3">
       <Icon className={`w-5 h-5 ${statusColors[status]}`} />
       <div className="flex-1 min-w-0">
         <p className="text-xs text-muted-foreground uppercase tracking-wide">
@@ -695,8 +695,8 @@ function QuickAction({
       className="rounded-none border cursor-pointer hover:bg-muted/50 hover:border-primary/50 transition-colors"
       onClick={onClick}
     >
-      <CardContent className="p-3">
-        <div className="flex items-start justify-between mb-2">
+      <CardContent className="p-4">
+        <div className="flex items-start justify-between mb-3">
           <Icon className="w-5 h-5 text-primary" />
           {badge !== undefined && badge > 0 && (
             <span className="px-1.5 py-0.5 text-[10px] font-mono bg-blue-500/20 text-blue-400 border border-blue-500/30">

@@ -21,6 +21,8 @@ import {
   Command,
   ArrowRight,
   X,
+  Wrench,
+  Scissors,
 } from 'lucide-react'
 import { useAppStore } from '@/stores/appStore'
 import { cn } from '@/lib/utils'
@@ -277,6 +279,26 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         shortcut: 'G S',
         keywords: ['config', 'preferences', 'options'],
         action: () => navigate('/settings'),
+      },
+      {
+        id: 'nav-tools',
+        label: 'Go to Tools',
+        description: 'Browse available tools',
+        category: 'navigate',
+        icon: Wrench,
+        shortcut: 'G T',
+        keywords: ['tools', 'utilities'],
+        action: () => navigate('/tools'),
+      },
+      {
+        id: 'nav-segmenter',
+        label: 'Go to Segmenter',
+        description: 'Segment videos and compare predictions',
+        category: 'navigate',
+        icon: Scissors,
+        shortcut: 'T',
+        keywords: ['segment', 'segmentation', 'boundaries', 'elan', 'annotation'],
+        action: () => navigate('/segmenter'),
       },
 
       // Actions

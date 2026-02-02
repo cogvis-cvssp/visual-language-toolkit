@@ -22,6 +22,8 @@ import {
   Settings2,
   Info,
   Keyboard,
+  FolderOpen,
+  FileText,
 } from 'lucide-react'
 import { cn, formatTime } from '@/lib/utils'
 import { Button } from '@/components/ui/Button'
@@ -32,6 +34,7 @@ import { VideoPlayer } from '@/components/VideoPlayer'
 import {
   DualTimeline,
   ExportDialog,
+  WorkspaceVideoSelector,
   type DualTimelineHandle,
   type DualTimelineSegment,
 } from '@/components/segmenter'
@@ -211,6 +214,9 @@ function SegmentProperties({ segment, onSeekToSegment }: SegmentPropertiesProps)
 // Main Segmenter Page Component
 // ============================================================================
 
+// Input mode type
+type InputMode = 'manual' | 'workspace'
+
 export function Segmenter() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -221,20 +227,49 @@ export function Segmenter() {
   // Local UI state
   const [videoPath, setVideoPath] = useState<string>(searchParams.get('video') || '')
   const [elanPath, setElanPath] = useState<string>(searchParams.get('elan') || '')
-  const [anglesPath, setAnglesPath] = useState<string>('')
-  const [hamerPath, setHamerPath] = useState<string>('')
+  const [anglesPath, setAnglesPath] = useState<string>(searchParams.get('angles') || '')
+  const [hamerPath, setHamerPath] = useState<string>(searchParams.get('hamer') || '')
   const [showExportDialog, setShowExportDialog] = useState(false)
   const [selectedSegment, setSelectedSegment] = useState<DualTimelineSegment | null>(null)
   const [evaluationMetrics, setEvaluationMetrics] = useState<SegmentationMetrics | null>(null)
   const [showShortcuts, setShowShortcuts] = useState(false)
+  const [inputMode, setInputMode] = useState<InputMode>('workspace')
 
   // Video playback state
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
 
-  // Notifications
-  const { addNotification } = useAppStore()
+  // Store state
+  const {
+    addNotification,
+    pendingNavigation,
+    setPendingNavigation,
+    outputPath,
+  } = useAppStore()
+
+  // Handle pending navigation from other pages (e.g., from Data.tsx or Viewer.tsx)
+  useEffect(() => {
+    if (pendingNavigation && pendingNavigation.target === '/segmenter') {
+      const { params } = pendingNavigation
+      if (params.video && params.video !== videoPath) {
+        setVideoPath(params.video)
+      }
+      if (params.elan && params.elan !== elanPath) {
+        setElanPath(params.elan)
+      }
+      if (params.angles && params.angles !== anglesPath) {
+        setAnglesPath(params.angles)
+      }
+      if (params.hamer && params.hamer !== hamerPath) {
+        setHamerPath(params.hamer)
+      }
+      // Clear pending navigation
+      setPendingNavigation(null)
+      // Switch to manual mode since we have paths
+      setInputMode('manual')
+    }
+  }, [pendingNavigation])
 
   // Store state
   const groundTruthSegments = useGroundTruthSegments()
@@ -558,56 +593,113 @@ export function Segmenter() {
       <div className="flex-1 flex overflow-hidden">
         {/* Left side: Video and Timeline */}
         <div className="flex-1 flex flex-col min-w-0">
-          {/* Path inputs */}
+          {/* Input mode toggle and path inputs */}
           <div className="p-4 border-b space-y-3">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground w-16">Video:</span>
-                <Input
-                  value={videoPath}
-                  onChange={(e) => setVideoPath(e.target.value)}
-                  placeholder="/path/to/video.mp4"
-                  mono
-                  inputSize="sm"
-                  className="flex-1"
-                />
+            {/* Mode toggle */}
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-muted-foreground font-medium">Input Mode:</span>
+              <div className="flex items-center gap-1 bg-muted p-0.5 rounded">
+                <button
+                  className={cn(
+                    'flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded transition-colors',
+                    inputMode === 'workspace'
+                      ? 'bg-background text-foreground shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                  onClick={() => setInputMode('workspace')}
+                >
+                  <FolderOpen className="w-3 h-3" />
+                  From Workspace
+                </button>
+                <button
+                  className={cn(
+                    'flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded transition-colors',
+                    inputMode === 'manual'
+                      ? 'bg-background text-foreground shadow-sm'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                  onClick={() => setInputMode('manual')}
+                >
+                  <FileText className="w-3 h-3" />
+                  Manual Paths
+                </button>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground w-16">ELAN:</span>
-                <Input
-                  value={elanPath}
-                  onChange={(e) => setElanPath(e.target.value)}
-                  placeholder="/path/to/annotations.eaf"
-                  mono
-                  inputSize="sm"
-                  className="flex-1"
-                />
-              </div>
+              {videoPath && (
+                <span className="ml-auto text-xs text-muted-foreground font-mono truncate max-w-xs">
+                  {videoPath.split('/').pop()}
+                </span>
+              )}
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground w-16">Angles:</span>
-                <Input
-                  value={anglesPath}
-                  onChange={(e) => setAnglesPath(e.target.value)}
-                  placeholder="/path/to/angles.h5"
-                  mono
-                  inputSize="sm"
-                  className="flex-1"
+
+            {/* Workspace selector */}
+            {inputMode === 'workspace' && (
+              <div className="border rounded-lg overflow-hidden">
+                <WorkspaceVideoSelector
+                  selectedVideoPath={videoPath}
+                  featureScanPath={outputPath}
+                  onSelect={(video) => {
+                    setVideoPath(video.videoPath)
+                    if (video.elanPath) setElanPath(video.elanPath)
+                    if (video.anglesPath) setAnglesPath(video.anglesPath)
+                    if (video.hamerPath) setHamerPath(video.hamerPath)
+                  }}
                 />
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-foreground w-16">HaMeR:</span>
-                <Input
-                  value={hamerPath}
-                  onChange={(e) => setHamerPath(e.target.value)}
-                  placeholder="/path/to/hamer.h5"
-                  mono
-                  inputSize="sm"
-                  className="flex-1"
-                />
-              </div>
-            </div>
+            )}
+
+            {/* Manual path inputs */}
+            {inputMode === 'manual' && (
+              <>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-muted-foreground w-16">Video:</span>
+                    <Input
+                      value={videoPath}
+                      onChange={(e) => setVideoPath(e.target.value)}
+                      placeholder="/path/to/video.mp4"
+                      mono
+                      inputSize="sm"
+                      className="flex-1"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-muted-foreground w-16">ELAN:</span>
+                    <Input
+                      value={elanPath}
+                      onChange={(e) => setElanPath(e.target.value)}
+                      placeholder="/path/to/annotations.eaf"
+                      mono
+                      inputSize="sm"
+                      className="flex-1"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-muted-foreground w-16">Angles:</span>
+                    <Input
+                      value={anglesPath}
+                      onChange={(e) => setAnglesPath(e.target.value)}
+                      placeholder="/path/to/angles.h5"
+                      mono
+                      inputSize="sm"
+                      className="flex-1"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-muted-foreground w-16">HaMeR:</span>
+                    <Input
+                      value={hamerPath}
+                      onChange={(e) => setHamerPath(e.target.value)}
+                      placeholder="/path/to/hamer.h5"
+                      mono
+                      inputSize="sm"
+                      className="flex-1"
+                    />
+                  </div>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Video Player */}

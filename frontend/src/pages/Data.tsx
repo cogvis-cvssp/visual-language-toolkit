@@ -25,6 +25,7 @@ import {
   Settings,
   User,
   Zap,
+  Scissors,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -147,6 +148,7 @@ export function Data() {
     setCurrentSegmentsPath,
     addExtractedFeatures,
     addNotification,
+    loadInSegmenter,
   } = useAppStore()
 
   // Local state
@@ -362,6 +364,23 @@ export function Data() {
       navigate('/extract')
     }
   }, [navigate])
+
+  const handleLoadInSegmenter = useCallback((entry: VideoFeatureEntry) => {
+    if (!entry.videoPath) return
+
+    // Find segment/elan file, angles, and hamer features
+    const segmentFeature = entry.features.find(f => f.type === 'segments')
+    const anglesFeature = entry.features.find(f => f.type === 'angles')
+    const hamerFeature = entry.features.find(f => f.type === 'hamer')
+
+    loadInSegmenter(
+      entry.videoPath,
+      segmentFeature?.path,
+      anglesFeature?.path,
+      hamerFeature?.path
+    )
+    navigate('/segmenter')
+  }, [loadInSegmenter, navigate])
 
   const toggleFeatureTypeFilter = useCallback((type: FeatureType) => {
     setSelectedFeatureTypes(prev => {
@@ -704,6 +723,7 @@ export function Data() {
                 <FeatureDetailPanel
                   entry={selectedVideo}
                   onLoadInViewer={() => handleLoadInViewer(selectedVideo)}
+                  onLoadInSegmenter={() => handleLoadInSegmenter(selectedVideo)}
                   onExtract={() => handleExtract(selectedVideo)}
                   onClose={() => setSelectedVideo(null)}
                 />
@@ -844,11 +864,13 @@ function VideoFeatureRow({
 function FeatureDetailPanel({
   entry,
   onLoadInViewer,
+  onLoadInSegmenter,
   onExtract,
   onClose,
 }: {
   entry: VideoFeatureEntry
   onLoadInViewer: () => void
+  onLoadInSegmenter: () => void
   onExtract: () => void
   onClose: () => void
 }) {
@@ -946,6 +968,10 @@ function FeatureDetailPanel({
             <Button onClick={onLoadInViewer}>
               <Eye className="w-4 h-4 mr-2" />
               Load in Viewer
+            </Button>
+            <Button variant="outline" onClick={onLoadInSegmenter}>
+              <Scissors className="w-4 h-4 mr-2" />
+              Open in Segmenter
             </Button>
             <Button variant="outline" onClick={onExtract}>
               <Zap className="w-4 h-4 mr-2" />

@@ -12,6 +12,11 @@ export {
 
 export { ExportDialog, type ExportDialogProps } from './ExportDialog'
 
+export {
+  WorkspaceVideoSelector,
+  type WorkspaceVideoSelectorProps,
+} from './WorkspaceVideoSelector'
+
 // Segment Editing Components
 export { EditableSegment } from './EditableSegment'
 export { SegmentEditor } from './SegmentEditor'

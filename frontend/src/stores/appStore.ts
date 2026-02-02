@@ -236,6 +236,9 @@ interface AppState {
 
   // Load sample/video in viewer helper
   loadInViewer: (videoPath: string, posePath?: string, segmentsPath?: string) => void
+
+  // Load video in segmenter helper
+  loadInSegmenter: (videoPath: string, elanPath?: string, anglesPath?: string, hamerPath?: string) => void
 }
 
 const defaultDataSource: DataSource = {
@@ -504,6 +507,28 @@ export const useAppStore = create<AppState>()(
               video: videoPath,
               ...(posePath ? { poses: posePath } : {}),
               ...(segmentsPath ? { segments: segmentsPath } : {}),
+            },
+          },
+        })
+        // Track recent video
+        get().addRecentItem({
+          type: 'video',
+          path: videoPath,
+          name: videoPath.split('/').pop() || videoPath,
+        })
+      },
+
+      // Helper to load content in segmenter
+      loadInSegmenter: (videoPath, elanPath, anglesPath, hamerPath) => {
+        set({
+          currentVideoPath: videoPath,
+          pendingNavigation: {
+            target: '/segmenter',
+            params: {
+              video: videoPath,
+              ...(elanPath ? { elan: elanPath } : {}),
+              ...(anglesPath ? { angles: anglesPath } : {}),
+              ...(hamerPath ? { hamer: hamerPath } : {}),
             },
           },
         })
