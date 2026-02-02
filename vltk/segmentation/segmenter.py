@@ -213,6 +213,7 @@ class SignSegmenter:
         hamer_features: np.ndarray,
         fps: float = 25.0,
         min_segment_duration: float = 0.1,
+        compute_confidence: bool = True,
     ) -> SegmentList:
         """
         Segment a video given extracted features.
@@ -222,9 +223,10 @@ class SignSegmenter:
             hamer_features: HaMeR hand features (T, 288)
             fps: Video frame rate
             min_segment_duration: Minimum segment duration in seconds
+            compute_confidence: If True, compute per-segment confidence scores
 
         Returns:
-            SegmentList with detected sign boundaries
+            SegmentList with detected sign boundaries and confidence scores
         """
         if self.model is None:
             raise ConfigurationError("Model not loaded. Call load_model() first.")
@@ -246,15 +248,26 @@ class SignSegmenter:
 
         # Run inference
         with torch.no_grad():
-            predictions = self.model.inference_hamer(
-                angles, hamer, window_size=window_size, subsample=subsample
-            )
+            if compute_confidence:
+                predictions, logits = self.model.inference_hamer(
+                    angles, hamer, window_size=window_size, subsample=subsample,
+                    return_logits=True
+                )
+                # Convert logits to probabilities
+                probs = torch.nn.functional.softmax(logits, dim=-1).cpu().numpy()
+            else:
+                predictions = self.model.inference_hamer(
+                    angles, hamer, window_size=window_size, subsample=subsample
+                )
+                probs = None
 
         # Convert predictions to numpy
         pred_array = predictions.cpu().numpy()
 
-        # Convert frame predictions to segments
-        return self._predictions_to_segments(pred_array, fps, min_segment_duration)
+        # Convert frame predictions to segments with confidence
+        return self._predictions_to_segments(
+            pred_array, fps, min_segment_duration, frame_probs=probs
+        )
 
     def segment_from_files(
         self,
@@ -280,8 +293,10 @@ class SignSegmenter:
         import torch
 
         # Load angle features
-        # SECURITY: Use weights_only=True to prevent arbitrary code execution
-        angle_data = torch.load(angle_path, weights_only=True)
+        # NOTE: Using weights_only=False because angle features are saved as numpy arrays
+        # (from vltk.processing.features.save_features), which require numpy reconstruction.
+        # These are generated internally by the pipeline from trusted pose data.
+        angle_data = torch.load(angle_path, weights_only=False)
         if isinstance(angle_data, dict):
             # Concatenate body, right, and left angles
             angles = np.concatenate(
@@ -304,19 +319,309 @@ class SignSegmenter:
 
         return self.segment(angles, hamer, fps, min_segment_duration)
 
+    def segment_with_details(
+        self,
+        angle_features: np.ndarray,
+        hamer_features: np.ndarray,
+        fps: float = 25.0,
+        min_segment_duration: float = 0.1,
+        confidence_threshold: float = 0.5,
+    ) -> dict:
+        """
+        Segment a video and return detailed per-frame information.
+
+        Args:
+            angle_features: Body angle features (T, 104)
+            hamer_features: HaMeR hand features (T, 288)
+            fps: Video frame rate
+            min_segment_duration: Minimum segment duration in seconds
+            confidence_threshold: Threshold for active class probability
+
+        Returns:
+            Dictionary with:
+            - segments: SegmentList with detected segments
+            - frame_predictions: Per-frame class predictions (T,)
+            - frame_confidences: Per-frame confidence scores (T,)
+            - frame_probabilities: Per-frame class probabilities (T, 3)
+            - boundary_uncertainties: Uncertainty estimates at segment boundaries
+        """
+        if self.model is None:
+            raise ConfigurationError("Model not loaded. Call load_model() first.")
+
+        import torch
+
+        # Align feature lengths
+        min_len = min(len(angle_features), len(hamer_features))
+        angle_features = angle_features[:min_len]
+        hamer_features = hamer_features[:min_len]
+
+        # Convert to tensors
+        angles = torch.from_numpy(angle_features).float()
+        hamer = torch.from_numpy(hamer_features).float()
+
+        # Get config values
+        window_size = self.config.get("data", {}).get("window_size", 50)
+        subsample = self.config.get("data", {}).get("subsample_pose", 2)
+
+        # Run inference with logits
+        with torch.no_grad():
+            predictions, logits = self.model.inference_hamer(
+                angles, hamer, window_size=window_size, subsample=subsample,
+                return_logits=True
+            )
+            # Convert logits to probabilities
+            probs = torch.nn.functional.softmax(logits, dim=-1).cpu().numpy()
+
+        pred_array = predictions.cpu().numpy()
+
+        # Upsample if needed
+        if subsample > 1:
+            pred_array_upsampled = np.repeat(pred_array, subsample)
+            probs_upsampled = np.repeat(probs, subsample, axis=0)
+        else:
+            pred_array_upsampled = pred_array
+            probs_upsampled = probs
+
+        # Per-frame confidence: max probability of predicted class
+        frame_confidences = np.max(probs_upsampled, axis=-1)
+
+        # Active class probability (sum of IN_SIGN and BEGIN)
+        active_probs = probs_upsampled[:, IN_SIGN_TOKEN] + probs_upsampled[:, BEGIN_TOKEN]
+
+        # Get segments
+        segments = self._predictions_to_segments(
+            pred_array, fps, min_segment_duration, frame_probs=probs
+        )
+
+        # Compute boundary uncertainties
+        boundary_uncertainties = self._compute_boundary_uncertainties(
+            segments, probs_upsampled, fps
+        )
+
+        return {
+            "segments": segments,
+            "frame_predictions": pred_array_upsampled,
+            "frame_confidences": frame_confidences,
+            "frame_probabilities": probs_upsampled,
+            "active_probabilities": active_probs,
+            "boundary_uncertainties": boundary_uncertainties,
+        }
+
+    def segment_multi_threshold(
+        self,
+        angle_features: np.ndarray,
+        hamer_features: np.ndarray,
+        fps: float = 25.0,
+        min_segment_duration: float = 0.1,
+        thresholds: list[float] | None = None,
+    ) -> dict[float, SegmentList]:
+        """
+        Segment with multiple probability thresholds.
+
+        Instead of using argmax, this method uses probability thresholds
+        to determine active regions. Lower thresholds yield more/longer
+        segments; higher thresholds yield fewer/shorter segments.
+
+        Args:
+            angle_features: Body angle features (T, 104)
+            hamer_features: HaMeR hand features (T, 288)
+            fps: Video frame rate
+            min_segment_duration: Minimum segment duration in seconds
+            thresholds: List of probability thresholds (default: [0.3, 0.5, 0.7])
+
+        Returns:
+            Dictionary mapping threshold -> SegmentList
+        """
+        if self.model is None:
+            raise ConfigurationError("Model not loaded. Call load_model() first.")
+
+        if thresholds is None:
+            thresholds = [0.3, 0.5, 0.7]
+
+        import torch
+
+        # Align feature lengths
+        min_len = min(len(angle_features), len(hamer_features))
+        angle_features = angle_features[:min_len]
+        hamer_features = hamer_features[:min_len]
+
+        # Convert to tensors
+        angles = torch.from_numpy(angle_features).float()
+        hamer = torch.from_numpy(hamer_features).float()
+
+        # Get config values
+        window_size = self.config.get("data", {}).get("window_size", 50)
+        subsample = self.config.get("data", {}).get("subsample_pose", 2)
+
+        # Run inference with logits
+        with torch.no_grad():
+            predictions, logits = self.model.inference_hamer(
+                angles, hamer, window_size=window_size, subsample=subsample,
+                return_logits=True
+            )
+            probs = torch.nn.functional.softmax(logits, dim=-1).cpu().numpy()
+
+        # Upsample if needed
+        if subsample > 1:
+            probs = np.repeat(probs, subsample, axis=0)
+
+        # Active probability (IN_SIGN + BEGIN)
+        active_probs = probs[:, IN_SIGN_TOKEN] + probs[:, BEGIN_TOKEN]
+
+        results = {}
+        for threshold in thresholds:
+            # Create segments based on threshold
+            segments = self._probs_to_segments(
+                active_probs, threshold, fps, min_segment_duration, probs
+            )
+            results[threshold] = segments
+
+        return results
+
+    def _probs_to_segments(
+        self,
+        active_probs: np.ndarray,
+        threshold: float,
+        fps: float,
+        min_duration: float,
+        all_probs: np.ndarray | None = None,
+    ) -> SegmentList:
+        """
+        Convert probability array to segments using threshold.
+
+        Args:
+            active_probs: Per-frame active class probability (T,)
+            threshold: Probability threshold for active regions
+            fps: Video frame rate
+            min_duration: Minimum segment duration
+            all_probs: Full probability array for confidence computation
+
+        Returns:
+            SegmentList with segments
+        """
+        segments = []
+        active_mask = active_probs >= threshold
+
+        if len(active_mask) == 0:
+            return SegmentList([])
+
+        # Find boundaries
+        changes = np.diff(active_mask.astype(int))
+        starts = np.where(changes == 1)[0] + 1
+        ends = np.where(changes == -1)[0] + 1
+
+        # Handle edge cases
+        if active_mask[0]:
+            starts = np.concatenate([[0], starts])
+        if active_mask[-1]:
+            ends = np.concatenate([ends, [len(active_mask)]])
+
+        for start_frame, end_frame in zip(starts, ends):
+            start_sec = start_frame / fps
+            end_sec = end_frame / fps
+
+            if end_sec - start_sec >= min_duration:
+                # Compute confidence as mean active probability in segment
+                confidence = float(np.mean(active_probs[start_frame:end_frame]))
+
+                segments.append(
+                    Segment(
+                        start=start_sec,
+                        end=end_sec,
+                        label=None,
+                        tier="Sign",
+                        confidence=confidence,
+                    )
+                )
+
+        return SegmentList(segments)
+
+    def _compute_boundary_uncertainties(
+        self,
+        segments: SegmentList,
+        frame_probs: np.ndarray,
+        fps: float,
+        window_frames: int = 5,
+    ) -> list[dict]:
+        """
+        Compute uncertainty estimates at segment boundaries.
+
+        Args:
+            segments: Detected segments
+            frame_probs: Per-frame class probabilities (T, num_classes)
+            fps: Video frame rate
+            window_frames: Number of frames around boundary to analyze
+
+        Returns:
+            List of dicts with boundary uncertainty info for each segment
+        """
+        uncertainties = []
+        total_frames = len(frame_probs)
+
+        for seg in segments:
+            start_frame = int(seg.start * fps)
+            end_frame = int(seg.end * fps)
+
+            # Analyze start boundary
+            start_window_begin = max(0, start_frame - window_frames)
+            start_window_end = min(total_frames, start_frame + window_frames)
+            start_probs = frame_probs[start_window_begin:start_window_end]
+
+            # Boundary uncertainty: variance of active probability around boundary
+            if len(start_probs) > 0:
+                start_active = start_probs[:, IN_SIGN_TOKEN] + start_probs[:, BEGIN_TOKEN]
+                start_uncertainty = float(np.std(start_active))
+            else:
+                start_uncertainty = 0.0
+
+            # Analyze end boundary
+            end_window_begin = max(0, end_frame - window_frames)
+            end_window_end = min(total_frames, end_frame + window_frames)
+            end_probs = frame_probs[end_window_begin:end_window_end]
+
+            if len(end_probs) > 0:
+                end_active = end_probs[:, IN_SIGN_TOKEN] + end_probs[:, BEGIN_TOKEN]
+                end_uncertainty = float(np.std(end_active))
+            else:
+                end_uncertainty = 0.0
+
+            uncertainties.append({
+                "segment_start": seg.start,
+                "segment_end": seg.end,
+                "start_uncertainty": start_uncertainty,
+                "end_uncertainty": end_uncertainty,
+                "mean_uncertainty": (start_uncertainty + end_uncertainty) / 2,
+            })
+
+        return uncertainties
+
     def _predictions_to_segments(
         self,
         predictions: np.ndarray,
         fps: float,
         min_duration: float,
+        frame_probs: np.ndarray | None = None,
     ) -> SegmentList:
-        """Convert frame-wise predictions to segment list."""
+        """
+        Convert frame-wise predictions to segment list.
+
+        Args:
+            predictions: Frame-level class predictions (T,)
+            fps: Video frame rate
+            min_duration: Minimum segment duration in seconds
+            frame_probs: Optional frame-level class probabilities (T, num_classes)
+
+        Returns:
+            SegmentList with detected segments and confidence scores
+        """
         segments = []
         subsample = self.config.get("data", {}).get("subsample_pose", 2) if self.config else 2
 
         # Upsample predictions if subsampled
         if subsample > 1:
             predictions = np.repeat(predictions, subsample)
+            if frame_probs is not None:
+                frame_probs = np.repeat(frame_probs, subsample, axis=0)
 
         # Find contiguous active regions (class 1 or 2)
         active_mask = (predictions == IN_SIGN_TOKEN) | (predictions == BEGIN_TOKEN)
@@ -336,20 +641,29 @@ class SignSegmenter:
         if active_mask[-1]:
             ends = np.concatenate([ends, [len(active_mask)]])
 
-        # Create segments
+        # Create segments with confidence scores
         for start_frame, end_frame in zip(starts, ends):
             start_sec = start_frame / fps
             end_sec = end_frame / fps
 
             # Filter by minimum duration
             if end_sec - start_sec >= min_duration:
+                # Compute segment confidence from frame probabilities
+                confidence = None
+                if frame_probs is not None:
+                    # Get active class probabilities (IN_SIGN + BEGIN)
+                    segment_probs = frame_probs[start_frame:end_frame]
+                    # Mean of (P(IN_SIGN) + P(BEGIN)) for each frame in segment
+                    active_probs = segment_probs[:, IN_SIGN_TOKEN] + segment_probs[:, BEGIN_TOKEN]
+                    confidence = float(np.mean(active_probs))
+
                 segments.append(
                     Segment(
                         start=start_sec,
                         end=end_sec,
                         label=None,
                         tier="Sign",
-                        confidence=None,
+                        confidence=confidence,
                     )
                 )
 

@@ -294,6 +294,63 @@ export async function exportSegments(
   })
 }
 
+// ELAN Export with Tier Support
+export interface ExportToElanOptions {
+  segments: Segment[]
+  outputPath: string
+  sourceElanPath?: string
+  tierName?: string
+  videoPath?: string
+}
+
+export interface ExportToElanResponse {
+  status: string
+  path: string
+  tier_name: string
+  mode: 'new_file' | 'add_tier'
+  source_tiers: string[]
+  segments_added: number
+}
+
+export interface ElanFileInfo {
+  path: string
+  tiers: string[]
+  author: string | null
+  date: string | null
+  media_files: Array<{
+    url: string | null
+    mime_type: string | null
+    relative_url: string | null
+  }>
+}
+
+/**
+ * Export segments to ELAN format with optional tier-adding to existing file.
+ *
+ * If sourceElanPath is provided, segments are added as a new tier to a copy
+ * of that file. The original file is never modified.
+ */
+export async function exportToElan(options: ExportToElanOptions): Promise<ExportToElanResponse> {
+  return fetchAPI('/segments/export-with-tier', {
+    method: 'POST',
+    body: JSON.stringify({
+      segments: options.segments,
+      output_path: options.outputPath,
+      source_elan_path: options.sourceElanPath,
+      tier_name: options.tierName ?? 'AI_Segmentation',
+      video_path: options.videoPath,
+    }),
+  })
+}
+
+/**
+ * Get metadata and tier information from an existing ELAN file.
+ * Useful for previewing before adding a new tier.
+ */
+export async function getElanInfo(path: string): Promise<ElanFileInfo> {
+  return fetchAPI(`/segments/elan-info?path=${encodeURIComponent(path)}`)
+}
+
 // Datasets
 export async function listDatasets(): Promise<DatasetInfo[]> {
   return fetchAPI('/datasets/list')

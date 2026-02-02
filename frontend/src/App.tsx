@@ -15,6 +15,8 @@ import {
   Data,
   Jobs,
   AnnotationBrowser,
+  Segmenter,
+  Tools,
 } from '@/pages'
 import {
   AnalysisLayout,
@@ -448,6 +450,31 @@ export default function App() {
           />
           {/* Redirect export to extract page */}
           <Route path="export" element={<Extract />} />
+          {/* Tools hub and specific tools */}
+          <Route
+            path="tools"
+            element={
+              <WithRouteErrorBoundary routeName="Tools" fallbackPath="/">
+                <Tools />
+              </WithRouteErrorBoundary>
+            }
+          />
+          <Route
+            path="tools/segmenter"
+            element={
+              <WithRouteErrorBoundary routeName="Segmenter" fallbackPath="/tools">
+                <Segmenter />
+              </WithRouteErrorBoundary>
+            }
+          />
+          <Route
+            path="segmenter"
+            element={
+              <WithRouteErrorBoundary routeName="Segmenter" fallbackPath="/tools">
+                <Segmenter />
+              </WithRouteErrorBoundary>
+            }
+          />
           {/* Catch-all for unmatched routes */}
           <Route path="*" element={<NotFound />} />
         </Route>

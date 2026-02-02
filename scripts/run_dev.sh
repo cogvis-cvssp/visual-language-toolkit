@@ -33,8 +33,9 @@ export TORCH_LOGS="-all"
 export TORCHDYNAMO_VERBOSE=0
 export TORCHINDUCTOR_AUTOTUNE_VERBOSE=0
 
-# Run uvicorn with reduced access log verbosity (only errors/warnings, not every request)
-python -m uvicorn vltk.api.main:app --host 0.0.0.0 --port 8000 --reload --log-level warning &
+# Run uvicorn without hot-reload to avoid inotify watch limit issues
+# To enable hot-reload, add: --reload --reload-dir vltk --reload-exclude '.venv/*'
+python -m uvicorn vltk.api.main:app --host 0.0.0.0 --port 8000 --log-level warning &
 BACKEND_PID=$!
 
 # Wait for backend to start

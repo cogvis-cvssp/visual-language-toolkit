@@ -229,14 +229,16 @@ class WiLoRFormat:
             kpts = f[kpts_key][:]
             right_flags = f["right"][:] if "right" in f else None
 
-            # Get metadata
+            # Get metadata with numpy type conversion
+            from vltk.io.h5 import numpy_to_python
+
             metadata = {
                 "source_path": str(path),
-                "num_detections": kpts.shape[0],
+                "num_detections": int(kpts.shape[0]),
             }
             for attr in ["video_name", "fps", "resolution"]:
                 if attr in f.attrs:
-                    metadata[attr] = f.attrs[attr]
+                    metadata[attr] = numpy_to_python(f.attrs[attr])
 
         # Reconstruct frame-aligned data
         # Use frame_idx to map detections back to frames
@@ -348,13 +350,16 @@ class SMPLXFormat:
             if "joint_uncertainties" in f:
                 uncertainties = f["joint_uncertainties"][:]
 
+            # Get metadata with numpy type conversion
+            from vltk.io.h5 import numpy_to_python
+
             metadata = {
                 "source_path": str(path),
-                "num_detections": joints.shape[0],
+                "num_detections": int(joints.shape[0]),
             }
             for attr in ["video_name", "fps", "resolution", "fov"]:
                 if attr in f.attrs:
-                    metadata[attr] = f.attrs[attr]
+                    metadata[attr] = numpy_to_python(f.attrs[attr])
 
         # Reconstruct frame-aligned data
         num_keypoints = joints.shape[1]

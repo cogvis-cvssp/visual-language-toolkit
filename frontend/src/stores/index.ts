@@ -7,6 +7,7 @@
  * - useExtractionStore: extraction paths, output, jobs, extracted features
  * - useViewerStore: playback, paths, timeline, navigation
  * - useAnalysisStore: analysis dataset selection, API health
+ * - useSegmenterStore: segmentation tool state with undo/redo support
  *
  * The original useAppStore is maintained for backward compatibility but
  * new code should prefer the domain-specific stores.
@@ -26,6 +27,29 @@ export { useViewerStore } from './useViewerStore'
 
 export { useAnalysisStore } from './useAnalysisStore'
 export type { ApiHealthStatus } from './useAnalysisStore'
+
+export {
+  useSegmenterStore,
+  useGroundTruthSegments,
+  usePredictedSegments,
+  useSegmenterViewState,
+  useSegmenterSelection,
+  useSegmenterEditState,
+  useSegmenterHistory,
+  useSegmenterPersistence,
+  useSegmenterUnsavedChangesWarning,
+  useSegmenterAutoSave,
+} from './useSegmenterStore'
+export type {
+  SegmenterSegment,
+  HistoryEntry,
+  HistoryActionType,
+  SegmenterEditMode,
+  EditTarget,
+  ViewState,
+  SelectionState,
+  ClipboardState,
+} from './useSegmenterStore'
 
 // Backward compatibility - re-export useAppStore
 export { useAppStore } from './appStore'

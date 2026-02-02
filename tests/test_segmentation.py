@@ -339,10 +339,17 @@ class TestSignSegmenter:
 
         segmenter = SignSegmenter(device="cpu")
 
-        # Create mock model
+        # Create mock model that returns (predictions, logits) when return_logits=True
         mock_model = MagicMock()
         mock_predictions = torch.ones(50, dtype=torch.long)
-        mock_model.inference_hamer.return_value = mock_predictions
+        mock_logits = torch.randn(50, 3)  # 3 classes: OUT_SIGN, IN_SIGN, BEGIN
+
+        def mock_inference(angles, hamer, window_size=50, subsample=2, return_logits=False):
+            if return_logits:
+                return mock_predictions, mock_logits
+            return mock_predictions
+
+        mock_model.inference_hamer.side_effect = mock_inference
 
         segmenter.model = mock_model
         segmenter.config = {"data": {"subsample_pose": 1}}
@@ -509,3 +516,196 @@ class TestSegmenterConstants:
         assert OUT_SIGN_TOKEN == 0
         assert IN_SIGN_TOKEN == 1
         assert BEGIN_TOKEN == 2
+
+
+class TestConfidenceScores:
+    """Tests for confidence score computation."""
+
+    def test_predictions_to_segments_with_confidence(self):
+        """Test that confidence scores are computed from probabilities."""
+        from vltk.segmentation.segmenter import SignSegmenter
+
+        segmenter = SignSegmenter()
+        segmenter.config = {"data": {"subsample_pose": 1}}
+
+        # Predictions with one active segment
+        predictions = np.zeros(100, dtype=np.int32)
+        predictions[25:50] = 1  # Active from frame 25-50
+
+        # Probabilities: high confidence for active frames
+        probs = np.zeros((100, 3), dtype=np.float32)
+        probs[:, 0] = 0.9  # Background class high by default
+        probs[25:50, 0] = 0.1  # Low background in active region
+        probs[25:50, 1] = 0.8  # High IN_SIGN probability
+        probs[25:50, 2] = 0.1  # Some BEGIN probability
+
+        result = segmenter._predictions_to_segments(
+            predictions, fps=25.0, min_duration=0.1, frame_probs=probs
+        )
+
+        assert len(result) == 1
+        assert result[0].confidence is not None
+        # Confidence should be mean of (P(IN_SIGN) + P(BEGIN)) = 0.8 + 0.1 = 0.9
+        assert abs(result[0].confidence - 0.9) < 0.01
+
+    def test_predictions_to_segments_without_probs(self):
+        """Test that confidence is None when no probabilities provided."""
+        from vltk.segmentation.segmenter import SignSegmenter
+
+        segmenter = SignSegmenter()
+        segmenter.config = {"data": {"subsample_pose": 1}}
+
+        predictions = np.ones(100, dtype=np.int32)
+
+        result = segmenter._predictions_to_segments(
+            predictions, fps=25.0, min_duration=0.1, frame_probs=None
+        )
+
+        assert len(result) == 1
+        assert result[0].confidence is None
+
+    def test_segment_with_compute_confidence_false(self):
+        """Test segment() with compute_confidence=False."""
+        pytest.importorskip("torch")
+        import torch
+
+        from vltk.segmentation.segmenter import SignSegmenter
+
+        segmenter = SignSegmenter(device="cpu")
+
+        # Mock model that only returns predictions (not logits)
+        mock_model = MagicMock()
+        mock_predictions = torch.ones(50, dtype=torch.long)
+
+        def mock_inference(angles, hamer, window_size=50, subsample=2, return_logits=False):
+            # Only return logits if explicitly requested
+            if return_logits:
+                return mock_predictions, torch.randn(50, 3)
+            return mock_predictions
+
+        mock_model.inference_hamer.side_effect = mock_inference
+
+        segmenter.model = mock_model
+        segmenter.config = {"data": {"subsample_pose": 1}}
+
+        angle_features = np.random.randn(50, 104).astype(np.float32)
+        hamer_features = np.random.randn(50, 288).astype(np.float32)
+
+        # With compute_confidence=False
+        result = segmenter.segment(
+            angle_features, hamer_features, compute_confidence=False
+        )
+
+        assert isinstance(result, SegmentList)
+        # Confidence should be None since we didn't compute it
+        if len(result) > 0:
+            assert result[0].confidence is None
+
+
+class TestBoundaryUncertainties:
+    """Tests for boundary uncertainty computation."""
+
+    def test_compute_boundary_uncertainties(self):
+        """Test boundary uncertainty calculation."""
+        from vltk.segmentation.segmenter import SignSegmenter, Segment, SegmentList
+
+        segmenter = SignSegmenter()
+        segmenter.config = {"data": {"subsample_pose": 1}}
+
+        # Create segments
+        segments = SegmentList([
+            Segment(start=1.0, end=2.0, tier="Sign"),
+            Segment(start=3.0, end=4.0, tier="Sign"),
+        ])
+
+        # Create frame probabilities with varying uncertainty
+        fps = 25.0
+        total_frames = int(5.0 * fps)  # 5 seconds
+        probs = np.zeros((total_frames, 3), dtype=np.float32)
+
+        # First segment: high certainty (low variance)
+        probs[25:50, 1] = 0.9  # Consistent high probability
+
+        # Second segment: low certainty (high variance)
+        probs[75:100, 1] = np.linspace(0.5, 0.95, 25)  # Variable probability
+
+        uncertainties = segmenter._compute_boundary_uncertainties(
+            segments, probs, fps, window_frames=5
+        )
+
+        assert len(uncertainties) == 2
+        assert "start_uncertainty" in uncertainties[0]
+        assert "end_uncertainty" in uncertainties[0]
+        assert "mean_uncertainty" in uncertainties[0]
+        # All uncertainty values should be non-negative
+        for u in uncertainties:
+            assert u["start_uncertainty"] >= 0
+            assert u["end_uncertainty"] >= 0
+            assert u["mean_uncertainty"] >= 0
+
+
+class TestMultiThresholdSegmentation:
+    """Tests for multi-threshold segmentation."""
+
+    def test_probs_to_segments_threshold(self):
+        """Test probability-based segmentation with different thresholds."""
+        from vltk.segmentation.segmenter import SignSegmenter
+
+        segmenter = SignSegmenter()
+        segmenter.config = {"data": {"subsample_pose": 1}}
+
+        # Create active probabilities with varying levels
+        active_probs = np.zeros(100, dtype=np.float32)
+        active_probs[20:40] = 0.8  # High confidence segment
+        active_probs[60:80] = 0.4  # Medium confidence segment
+
+        # With low threshold (0.3), both segments detected
+        result_low = segmenter._probs_to_segments(
+            active_probs, threshold=0.3, fps=25.0, min_duration=0.1
+        )
+        assert len(result_low) == 2
+
+        # With high threshold (0.6), only high confidence segment detected
+        result_high = segmenter._probs_to_segments(
+            active_probs, threshold=0.6, fps=25.0, min_duration=0.1
+        )
+        assert len(result_high) == 1
+
+    def test_segment_multi_threshold(self):
+        """Test segment_multi_threshold returns results for all thresholds."""
+        pytest.importorskip("torch")
+        import torch
+
+        from vltk.segmentation.segmenter import SignSegmenter
+
+        segmenter = SignSegmenter(device="cpu")
+
+        # Mock model with logits
+        mock_model = MagicMock()
+        mock_predictions = torch.ones(50, dtype=torch.long)
+        # Create logits that will produce varying probabilities
+        mock_logits = torch.randn(50, 3)
+
+        mock_model.inference_hamer.return_value = (mock_predictions, mock_logits)
+
+        segmenter.model = mock_model
+        segmenter.config = {"data": {"subsample_pose": 1}}
+
+        angle_features = np.random.randn(50, 104).astype(np.float32)
+        hamer_features = np.random.randn(50, 288).astype(np.float32)
+
+        thresholds = [0.3, 0.5, 0.7]
+        results = segmenter.segment_multi_threshold(
+            angle_features, hamer_features,
+            fps=25.0, min_segment_duration=0.1,
+            thresholds=thresholds
+        )
+
+        # Should return results for each threshold
+        assert len(results) == 3
+        assert 0.3 in results
+        assert 0.5 in results
+        assert 0.7 in results
+        # Each result should be a SegmentList
+        for threshold, segs in results.items():
+            assert isinstance(segs, SegmentList)

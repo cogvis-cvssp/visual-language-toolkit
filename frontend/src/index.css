@@ -68,6 +68,28 @@
     --chart-4: 320 75% 55%;
     --chart-5: 260 80% 60%;
     --chart-6: 180 70% 50%;
+
+    /* Segmentation colors - Light mode */
+    /* Ground truth: Teal/Cyan - verified human annotations */
+    --segment-gt: 180 65% 45%;
+    --segment-gt-hover: 180 65% 50%;
+    --segment-gt-selected: 180 70% 55%;
+    --segment-gt-muted: 180 30% 40%;
+    --segment-gt-foreground: 0 0% 100%;
+
+    /* Predictions: Orange/Amber - computed machine predictions */
+    --segment-pred: 35 85% 55%;
+    --segment-pred-hover: 35 85% 60%;
+    --segment-pred-selected: 35 90% 65%;
+    --segment-pred-muted: 35 40% 45%;
+    --segment-pred-foreground: 0 0% 0%;
+
+    /* User-created: Purple/Violet - user-edited annotations */
+    --segment-user: 260 60% 55%;
+    --segment-user-hover: 260 60% 60%;
+    --segment-user-selected: 260 65% 65%;
+    --segment-user-muted: 260 30% 45%;
+    --segment-user-foreground: 0 0% 100%;
   }
 
   /* Dark mode (primary/default) */
@@ -124,6 +146,28 @@
     --chart-4: 320 80% 60%;
     --chart-5: 260 85% 65%;
     --chart-6: 180 75% 55%;
+
+    /* Segmentation colors - Dark mode (slightly brighter) */
+    /* Ground truth: Teal/Cyan - verified human annotations */
+    --segment-gt: 180 70% 50%;
+    --segment-gt-hover: 180 70% 55%;
+    --segment-gt-selected: 180 75% 60%;
+    --segment-gt-muted: 180 35% 35%;
+    --segment-gt-foreground: 0 0% 100%;
+
+    /* Predictions: Orange/Amber - computed machine predictions */
+    --segment-pred: 35 90% 58%;
+    --segment-pred-hover: 35 90% 62%;
+    --segment-pred-selected: 35 95% 68%;
+    --segment-pred-muted: 35 45% 40%;
+    --segment-pred-foreground: 0 0% 0%;
+
+    /* User-created: Purple/Violet - user-edited annotations */
+    --segment-user: 260 65% 60%;
+    --segment-user-hover: 260 65% 65%;
+    --segment-user-selected: 260 70% 70%;
+    --segment-user-muted: 260 35% 40%;
+    --segment-user-foreground: 0 0% 100%;
   }
 
   /* Apply dark mode by default */
@@ -650,4 +694,210 @@
 
 .animate-slide-down {
   animation: slideDown 150ms ease-out;
+}
+
+/* ============================================
+   Segmentation Tool Styles
+   ============================================ */
+
+/* Segment base styles */
+.segment {
+  @apply absolute h-full flex items-center px-1 overflow-hidden;
+  @apply transition-all duration-100;
+}
+
+/* Ground truth segments */
+.segment-gt {
+  background-color: hsl(var(--segment-gt));
+  @apply opacity-80 border-l-2;
+  border-left-color: hsl(var(--segment-gt-selected));
+}
+
+.segment-gt:hover {
+  background-color: hsl(var(--segment-gt-hover));
+  @apply opacity-100 ring-1 ring-white/30 cursor-pointer;
+}
+
+.segment-gt.selected {
+  background-color: hsl(var(--segment-gt-selected));
+  @apply opacity-100 ring-2 ring-primary ring-offset-1 ring-offset-background shadow-lg z-10;
+}
+
+.segment-gt.editing {
+  background-color: hsl(var(--segment-gt-selected));
+  @apply opacity-100 ring-2 ring-primary animate-pulse-slow cursor-ew-resize;
+}
+
+.segment-gt.disabled {
+  background-color: hsl(var(--segment-gt-muted));
+  @apply opacity-40 cursor-not-allowed grayscale;
+}
+
+/* Prediction segments */
+.segment-pred {
+  background-color: hsl(var(--segment-pred));
+  @apply opacity-70 border-l-2 border-dashed;
+  border-left-color: hsl(var(--segment-pred-selected));
+}
+
+.segment-pred:hover {
+  background-color: hsl(var(--segment-pred-hover));
+  @apply opacity-100 ring-1 ring-white/30 cursor-pointer;
+}
+
+.segment-pred.selected {
+  background-color: hsl(var(--segment-pred-selected));
+  @apply opacity-100 ring-2 ring-primary ring-offset-1 ring-offset-background shadow-lg z-10;
+}
+
+.segment-pred.editing {
+  background-color: hsl(var(--segment-pred-selected));
+  @apply opacity-100 ring-2 ring-primary animate-pulse-slow cursor-ew-resize;
+}
+
+.segment-pred.disabled {
+  background-color: hsl(var(--segment-pred-muted));
+  @apply opacity-40 cursor-not-allowed grayscale;
+}
+
+/* User-created segments */
+.segment-user {
+  background-color: hsl(var(--segment-user));
+  @apply opacity-75 border-l-2;
+  border-left-color: hsl(var(--segment-user-selected));
+}
+
+.segment-user:hover {
+  background-color: hsl(var(--segment-user-hover));
+  @apply opacity-100 ring-1 ring-white/30 cursor-pointer;
+}
+
+.segment-user.selected {
+  background-color: hsl(var(--segment-user-selected));
+  @apply opacity-100 ring-2 ring-primary ring-offset-1 ring-offset-background shadow-lg z-10;
+}
+
+.segment-user.editing {
+  background-color: hsl(var(--segment-user-selected));
+  @apply opacity-100 ring-2 ring-primary animate-pulse-slow cursor-ew-resize;
+}
+
+.segment-user.disabled {
+  background-color: hsl(var(--segment-user-muted));
+  @apply opacity-40 cursor-not-allowed grayscale;
+}
+
+/* Segment labels */
+.segment-label-light {
+  color: hsl(var(--segment-gt-foreground));
+  @apply text-xs font-medium truncate;
+}
+
+.segment-label-dark {
+  color: hsl(var(--segment-pred-foreground));
+  @apply text-xs font-medium truncate;
+}
+
+/* Confidence badge */
+.segment-confidence {
+  @apply absolute top-0 right-1 text-[9px] font-mono px-0.5;
+  @apply bg-black/40 text-white;
+}
+
+/* Confidence patterns for accessibility */
+.segment-confidence-high {
+  /* Solid fill - no pattern */
+}
+
+.segment-confidence-medium {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 4px,
+    rgba(0, 0, 0, 0.1) 4px,
+    rgba(0, 0, 0, 0.1) 8px
+  );
+}
+
+.segment-confidence-low {
+  background-image: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px
+  );
+  background-size: 4px 4px;
+}
+
+/* Drag ghost */
+.segment-drag-ghost {
+  @apply opacity-30 pointer-events-none border-2 border-dashed;
+}
+
+/* Merge preview */
+.segment-merge-preview {
+  @apply ring-2 ring-success animate-pulse;
+}
+
+.segment-merge-zone {
+  @apply absolute inset-0 bg-success/20 border-2 border-dashed border-success;
+}
+
+/* Resize handles */
+.segment-resize-handle {
+  @apply absolute top-0 bottom-0 w-1 bg-primary cursor-ew-resize;
+  @apply hover:bg-primary/80;
+}
+
+.segment-resize-handle-left {
+  @apply left-0;
+}
+
+.segment-resize-handle-right {
+  @apply right-0;
+}
+
+/* Tier indicator dots */
+.tier-indicator {
+  @apply w-2 h-2 rounded-full shrink-0;
+}
+
+.tier-indicator-gt {
+  background-color: hsl(var(--segment-gt));
+}
+
+.tier-indicator-pred {
+  background-color: hsl(var(--segment-pred));
+}
+
+.tier-indicator-user {
+  background-color: hsl(var(--segment-user));
+}
+
+/* Playhead with marker */
+.segmenter-playhead {
+  @apply absolute top-0 bottom-0 w-px bg-destructive pointer-events-none z-20;
+}
+
+.segmenter-playhead::before {
+  content: '';
+  @apply absolute top-0 left-1/2 -translate-x-1/2;
+  @apply w-0 h-0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid hsl(var(--destructive));
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .segment,
+  .segment-gt,
+  .segment-pred,
+  .segment-user {
+    transition: none;
+  }
+
+  .segment-merge-preview,
+  .segment.editing {
+    animation: none;
+  }
 }

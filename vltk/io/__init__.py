@@ -2,6 +2,25 @@
 I/O utilities for VLTK.
 """
 
+from vltk.io.safe_write import (
+    AtomicWriteError,
+    BackupError,
+    FileExistsError,
+    SafeWriteError,
+    atomic_write,
+    atomic_write_with_callback,
+    backup_before_modify,
+    backup_file,
+    cleanup_old_backups,
+    cleanup_old_versions,
+    file_lock,
+    generate_export_path,
+    safe_add_tier_to_eaf,
+    safe_write_eaf,
+    suggest_safe_path,
+    versioned_save,
+    versioned_save_with_callback,
+)
 from vltk.io.annotations import (
     SCHEMA_VERSION,
     TIER_CAPTION,
@@ -49,6 +68,24 @@ from vltk.io.h5 import (
 )
 
 __all__ = [
+    # Safe Write Operations
+    "SafeWriteError",
+    "FileExistsError",
+    "AtomicWriteError",
+    "BackupError",
+    "file_lock",
+    "atomic_write",
+    "atomic_write_with_callback",
+    "versioned_save",
+    "versioned_save_with_callback",
+    "backup_file",
+    "backup_before_modify",
+    "generate_export_path",
+    "suggest_safe_path",
+    "safe_write_eaf",
+    "safe_add_tier_to_eaf",
+    "cleanup_old_versions",
+    "cleanup_old_backups",
     # ELAN
     "read_eaf",
     "write_eaf",

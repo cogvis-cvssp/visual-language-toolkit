@@ -141,6 +141,10 @@ interface AppState {
   // Viewer State
   // ============================================================================
 
+  // NOTE: These viewer states handle file paths and basic playback for the video viewer.
+  // For the dedicated segmentation editing tool with undo/redo, history persistence,
+  // and advanced editing features, use useSegmenterStore instead.
+
   // Current project/session
   currentVideoPath?: string
   setCurrentVideoPath: (path?: string) => void
@@ -175,6 +179,11 @@ interface AppState {
   // ============================================================================
   // Selection State
   // ============================================================================
+
+  // NOTE: For full segmenter editing functionality (undo/redo, multi-select,
+  // segment manipulation, history, etc.), use useSegmenterStore instead.
+  // The selectedSegment here is ONLY for basic viewer highlighting,
+  // NOT for the full segmenter editing workflow.
 
   selectedSegment?: Segment
   setSelectedSegment: (segment?: Segment) => void

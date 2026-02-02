@@ -281,6 +281,191 @@ def get_eaf_metadata(path: str | Path) -> dict[str, Any]:
     return metadata
 
 
+def add_tier_to_eaf(
+    source_path: str | Path,
+    segments: SegmentList,
+    output_path: str | Path,
+    tier_name: str = "AI_Segmentation",
+    linguistic_type: str = "default-lt",
+) -> Path:
+    """
+    Add a new tier to an existing ELAN file.
+
+    This function reads an existing ELAN file, adds a new tier with the
+    provided segments, and writes to a new output file. The original file
+    is never modified.
+
+    Args:
+        source_path: Path to existing .eaf file
+        segments: SegmentList with annotations to add as new tier
+        output_path: Path for new .eaf file (must be different from source)
+        tier_name: Name for the new tier (default: "AI_Segmentation")
+        linguistic_type: Linguistic type reference for the tier
+
+    Returns:
+        Path to the created .eaf file
+
+    Raises:
+        VLTKFileNotFoundError: If source file doesn't exist
+        ValueError: If output_path is same as source_path
+
+    Example:
+        >>> ai_segments = SegmentList([
+        ...     Segment(0.5, 2.0, "SIGN_1", tier="AI_Segmentation"),
+        ...     Segment(2.5, 4.0, "SIGN_2", tier="AI_Segmentation"),
+        ... ])
+        >>> add_tier_to_eaf(
+        ...     "original.eaf",
+        ...     ai_segments,
+        ...     "original_with_ai.eaf",
+        ...     tier_name="AI_Segmentation_20240101"
+        ... )
+    """
+    source_path = Path(source_path)
+    output_path = Path(output_path)
+
+    if not source_path.exists():
+        raise VLTKFileNotFoundError(str(source_path))
+
+    # Prevent overwriting source file
+    if source_path.resolve() == output_path.resolve():
+        raise ValueError(
+            f"Output path cannot be the same as source path: {source_path}. "
+            "Please specify a different output file to preserve the original."
+        )
+
+    # Parse existing file
+    tree = ET.parse(source_path)
+    root = tree.getroot()
+
+    # Get existing time slots and find the highest slot number
+    time_order = root.find(".//TIME_ORDER")
+    if time_order is None:
+        raise ValueError("Invalid ELAN file: missing TIME_ORDER element")
+
+    existing_slots: dict[str, int] = {}  # slot_id -> time_ms
+    max_slot_num = 0
+    for ts in time_order.findall("TIME_SLOT"):
+        ts_id = ts.get("TIME_SLOT_ID", "")
+        ts_value = ts.get("TIME_VALUE")
+        if ts_id and ts_value:
+            existing_slots[ts_id] = int(ts_value)
+            # Extract number from slot id like "ts123"
+            if ts_id.startswith("ts"):
+                try:
+                    slot_num = int(ts_id[2:])
+                    max_slot_num = max(max_slot_num, slot_num)
+                except ValueError:
+                    pass
+
+    # Build reverse mapping: time_ms -> slot_id
+    time_to_slot: dict[int, str] = {v: k for k, v in existing_slots.items()}
+
+    # Find highest annotation ID
+    max_ann_num = 0
+    for ann in root.findall(".//ALIGNABLE_ANNOTATION"):
+        ann_id = ann.get("ANNOTATION_ID", "")
+        if ann_id.startswith("a"):
+            try:
+                ann_num = int(ann_id[1:])
+                max_ann_num = max(max_ann_num, ann_num)
+            except ValueError:
+                pass
+
+    # Collect new time slots needed and create them
+    slot_counter = max_slot_num + 1
+    new_time_slot_map: dict[int, str] = {}  # time_ms -> slot_id
+
+    for seg in segments:
+        start_ms = int(seg.start * 1000)
+        end_ms = int(seg.end * 1000)
+
+        for time_ms in [start_ms, end_ms]:
+            if time_ms not in time_to_slot and time_ms not in new_time_slot_map:
+                slot_id = f"ts{slot_counter}"
+                new_time_slot_map[time_ms] = slot_id
+
+                ts_elem = ET.SubElement(time_order, "TIME_SLOT")
+                ts_elem.set("TIME_SLOT_ID", slot_id)
+                ts_elem.set("TIME_VALUE", str(time_ms))
+
+                slot_counter += 1
+
+    # Merge the slot mappings
+    full_time_to_slot = {**time_to_slot, **new_time_slot_map}
+
+    # Check if the tier already exists
+    existing_tier_names = [t.get("TIER_ID") for t in root.findall(".//TIER")]
+    if tier_name in existing_tier_names:
+        # Generate unique name with timestamp
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        tier_name = f"{tier_name}_{timestamp}"
+
+    # Find the position to insert the new tier (after existing tiers, before LINGUISTIC_TYPE)
+    tiers = root.findall(".//TIER")
+    if tiers:
+        insert_index = list(root).index(tiers[-1]) + 1
+    else:
+        # Insert after TIME_ORDER
+        insert_index = list(root).index(time_order) + 1
+
+    # Create new tier element
+    tier_elem = ET.Element("TIER")
+    tier_elem.set("LINGUISTIC_TYPE_REF", linguistic_type)
+    tier_elem.set("TIER_ID", tier_name)
+
+    # Add annotations to the tier
+    annotation_counter = max_ann_num + 1
+    for seg in sorted(segments, key=lambda s: s.start):
+        start_ms = int(seg.start * 1000)
+        end_ms = int(seg.end * 1000)
+
+        ann_elem = ET.SubElement(tier_elem, "ANNOTATION")
+        align_ann = ET.SubElement(ann_elem, "ALIGNABLE_ANNOTATION")
+        align_ann.set("ANNOTATION_ID", f"a{annotation_counter}")
+        align_ann.set("TIME_SLOT_REF1", full_time_to_slot[start_ms])
+        align_ann.set("TIME_SLOT_REF2", full_time_to_slot[end_ms])
+
+        value_elem = ET.SubElement(align_ann, "ANNOTATION_VALUE")
+        value_elem.text = seg.label or ""
+
+        annotation_counter += 1
+
+    # Insert the tier at the correct position
+    root.insert(insert_index, tier_elem)
+
+    # Ensure the linguistic type exists
+    ling_types = [lt.get("LINGUISTIC_TYPE_ID") for lt in root.findall(".//LINGUISTIC_TYPE")]
+    if linguistic_type not in ling_types:
+        # Find position for LINGUISTIC_TYPE (at the end, before any CONSTRAINT elements)
+        constraints = root.findall(".//CONSTRAINT")
+        if constraints:
+            ling_insert_index = list(root).index(constraints[0])
+        else:
+            ling_insert_index = len(root)
+
+        ling_type_elem = ET.Element("LINGUISTIC_TYPE")
+        ling_type_elem.set("GRAPHIC_REFERENCES", "false")
+        ling_type_elem.set("LINGUISTIC_TYPE_ID", linguistic_type)
+        ling_type_elem.set("TIME_ALIGNABLE", "true")
+        root.insert(ling_insert_index, ling_type_elem)
+
+    # Write output file with pretty formatting
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    xml_str = ET.tostring(root, encoding="unicode")
+    pretty_xml = minidom.parseString(xml_str).toprettyxml(indent="    ")
+
+    # Remove extra blank lines from minidom output
+    lines = [line for line in pretty_xml.split("\n") if line.strip()]
+    pretty_xml = "\n".join(lines)
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(pretty_xml)
+
+    return output_path
+
+
 def _get_mime_type(path: Path) -> str:
     """Get MIME type from file extension."""
     suffix = path.suffix.lower()
@@ -294,3 +479,293 @@ def _get_mime_type(path: Path) -> str:
         ".mp3": "audio/mpeg",
     }
     return mime_types.get(suffix, "video/mp4")
+
+
+# Alias for naming consistency
+list_elan_tiers = get_eaf_tiers
+
+
+def _generate_safe_output_path(source_path: Path, suffix: str = "AI") -> Path:
+    """
+    Generate a safe output path that doesn't overwrite the original file.
+
+    Creates versioned filenames like: original_AI_v1.eaf, original_AI_v2.eaf, etc.
+
+    Args:
+        source_path: Original file path
+        suffix: Suffix to add before version number
+
+    Returns:
+        New path that doesn't exist yet
+
+    Raises:
+        RuntimeError: If too many versions already exist (safety limit)
+    """
+    import re
+
+    source_path = Path(source_path)
+    parent = source_path.parent
+    stem = source_path.stem
+
+    # Remove existing version suffix if present (e.g., "_AI_v1" -> stem without it)
+    version_pattern = rf"_{suffix}_v\d+$"
+    clean_stem = re.sub(version_pattern, "", stem)
+
+    version = 1
+    while True:
+        new_name = f"{clean_stem}_{suffix}_v{version}.eaf"
+        new_path = parent / new_name
+        if not new_path.exists():
+            return new_path
+        version += 1
+        # Safety limit to prevent infinite loops
+        if version > 10000:
+            raise RuntimeError(f"Too many versions exist for {source_path}")
+
+
+def _generate_default_tier_name() -> str:
+    """Generate default tier name with timestamp."""
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    return f"AI_Segmentation_{timestamp}"
+
+
+def _validate_eaf_xml(path: Path) -> bool:
+    """
+    Validate that an EAF file has valid XML structure.
+
+    Args:
+        path: Path to EAF file
+
+    Returns:
+        True if valid, False otherwise
+    """
+    try:
+        tree = ET.parse(path)
+        root = tree.getroot()
+        # Check for required ELAN elements
+        if root.tag != "ANNOTATION_DOCUMENT":
+            return False
+        if root.find(".//TIME_ORDER") is None:
+            return False
+        return True
+    except ET.ParseError:
+        return False
+    except Exception:
+        return False
+
+
+def merge_tiers(
+    source_eaf: str | Path,
+    new_segments: SegmentList | list[Segment],
+    tier_name: str | None = None,
+    output_path: str | Path | None = None,
+) -> Path:
+    """
+    Merge new segments into an ELAN file, creating a new tier.
+
+    This is a convenience wrapper around add_tier_to_eaf() that:
+    - Automatically generates a unique output path if not provided
+    - Generates a default tier name with timestamp if not provided
+    - Assigns all segments to the specified tier
+
+    SAFETY: This function NEVER overwrites the original file.
+
+    Args:
+        source_eaf: Path to existing .eaf file
+        new_segments: Segments to add (tier attribute will be set to tier_name)
+        tier_name: Name for the merged tier. If None, generates "AI_Segmentation_[timestamp]"
+        output_path: Optional explicit output path. If None, generates versioned name.
+
+    Returns:
+        Path to the newly created .eaf file
+
+    Raises:
+        FileNotFoundError: If source file doesn't exist
+        FileExistsError: If explicit output_path already exists
+
+    Example:
+        >>> ai_segments = SegmentList([
+        ...     Segment(0.0, 1.0, "HELLO"),
+        ...     Segment(1.2, 2.0, "WORLD"),
+        ... ])
+        >>> new_file = merge_tiers("video.eaf", ai_segments, "AI_Predictions")
+        >>> print(new_file)  # video_AI_v1.eaf
+    """
+    source_eaf = Path(source_eaf)
+
+    if not source_eaf.exists():
+        raise VLTKFileNotFoundError(str(source_eaf))
+
+    # Generate tier name if not provided
+    if tier_name is None:
+        tier_name = _generate_default_tier_name()
+
+    # Convert to SegmentList if needed
+    if isinstance(new_segments, list):
+        new_segments = SegmentList(new_segments)
+
+    # Create segments with the unified tier name
+    unified_segments = SegmentList(
+        [
+            Segment(
+                start=seg.start,
+                end=seg.end,
+                label=seg.label,
+                confidence=seg.confidence,
+                tier=tier_name,
+                metadata=seg.metadata.copy() if seg.metadata else {},
+            )
+            for seg in new_segments
+        ]
+    )
+
+    # Determine output path
+    if output_path is None:
+        output_path = _generate_safe_output_path(source_eaf)
+    else:
+        output_path = Path(output_path)
+        if output_path.exists():
+            raise FileExistsError(
+                f"Output path {output_path} already exists. "
+                "This function never overwrites files for safety."
+            )
+        # Also prevent overwriting source
+        if output_path.resolve() == source_eaf.resolve():
+            raise ValueError(
+                f"Output path cannot be the same as source path: {source_eaf}. "
+                "Please specify a different output file to preserve the original."
+            )
+
+    return add_tier_to_eaf(
+        source_path=source_eaf,
+        segments=unified_segments,
+        output_path=output_path,
+        tier_name=tier_name,
+    )
+
+
+def get_eaf_tier_info(path: str | Path) -> list[dict[str, Any]]:
+    """
+    Get detailed information about tiers in an ELAN file.
+
+    Args:
+        path: Path to .eaf file
+
+    Returns:
+        List of dicts with tier information:
+        - tier_id: Tier name
+        - linguistic_type: Linguistic type reference
+        - annotation_count: Number of annotations
+        - parent_ref: Parent tier reference (if any)
+        - participant: Participant attribute (if any)
+
+    Example:
+        >>> tier_info = get_eaf_tier_info("annotations.eaf")
+        >>> for tier in tier_info:
+        ...     print(f"{tier['tier_id']}: {tier['annotation_count']} annotations")
+    """
+    path = Path(path)
+
+    if not path.exists():
+        raise VLTKFileNotFoundError(str(path))
+
+    tree = ET.parse(path)
+    root = tree.getroot()
+
+    tier_info = []
+    for tier in root.findall(".//TIER"):
+        tier_id = tier.get("TIER_ID")
+        if tier_id:
+            info = {
+                "tier_id": tier_id,
+                "linguistic_type": tier.get("LINGUISTIC_TYPE_REF"),
+                "annotation_count": len(tier.findall(".//ALIGNABLE_ANNOTATION")),
+                "parent_ref": tier.get("PARENT_REF"),
+                "participant": tier.get("PARTICIPANT"),
+            }
+            tier_info.append(info)
+
+    return tier_info
+
+
+def safe_add_tier(
+    eaf_path: str | Path,
+    tier_name: str | None,
+    segments: SegmentList | list[Segment],
+    output_path: str | Path | None = None,
+) -> Path:
+    """
+    Safely add a new tier with segments to an existing ELAN file.
+
+    This is the recommended function for adding AI-generated segmentations.
+    It provides maximum safety by:
+    - NEVER overwriting the original file
+    - Generating versioned output filenames automatically
+    - Validating XML structure before and after modification
+    - Generating default tier names with timestamps
+
+    Args:
+        eaf_path: Path to existing .eaf file
+        tier_name: Name for the new tier. If None, generates "AI_Segmentation_[timestamp]"
+        segments: Segments to add to the new tier
+        output_path: Optional explicit output path. If None, generates versioned name.
+
+    Returns:
+        Path to the newly created .eaf file
+
+    Raises:
+        FileNotFoundError: If source file doesn't exist
+        FileExistsError: If explicit output_path already exists
+        RuntimeError: If XML validation fails
+
+    Example:
+        >>> new_segments = SegmentList([
+        ...     Segment(0.5, 1.2, "SIGN1"),
+        ...     Segment(1.5, 2.0, "SIGN2"),
+        ... ])
+        >>> new_path = safe_add_tier("annotations.eaf", "AI_Predictions", new_segments)
+        >>> print(new_path)  # annotations_AI_v1.eaf
+    """
+    eaf_path = Path(eaf_path)
+
+    if not eaf_path.exists():
+        raise VLTKFileNotFoundError(str(eaf_path))
+
+    # Validate source file first
+    if not _validate_eaf_xml(eaf_path):
+        raise RuntimeError(f"Source EAF file has invalid XML structure: {eaf_path}")
+
+    # Generate default tier name if not provided
+    if tier_name is None:
+        tier_name = _generate_default_tier_name()
+
+    # Convert to SegmentList if needed
+    if isinstance(segments, list):
+        segments = SegmentList(segments)
+
+    # Determine output path
+    if output_path is None:
+        output_path = _generate_safe_output_path(eaf_path)
+    else:
+        output_path = Path(output_path)
+        if output_path.exists():
+            raise FileExistsError(
+                f"Output path {output_path} already exists. "
+                "This function never overwrites files for safety."
+            )
+
+    # Use the core add_tier_to_eaf function
+    result_path = add_tier_to_eaf(
+        source_path=eaf_path,
+        segments=segments,
+        output_path=output_path,
+        tier_name=tier_name,
+    )
+
+    # Validate the output file
+    if not _validate_eaf_xml(result_path):
+        # Remove invalid file
+        result_path.unlink(missing_ok=True)
+        raise RuntimeError("Generated EAF file failed XML validation")
+
+    return result_path

@@ -1,458 +1,366 @@
 # VLTK Critic Report
 
-**Generated:** 2026-01-28
-**Reviewer:** Critic Agent
+**Generated:** 2026-02-02
+**Reviewer:** CRITIC-1 Agent
+**Scope:** Full codebase review + Segmentation Tool Feature Analysis
 
-This report identifies additional issues beyond the original 75 documented in CODEBASE_ISSUES.md, potential regression risks from fixes, and architectural concerns.
+This report combines the previous infrastructure review with a detailed analysis of the new Segmentation Tool feature being developed.
 
 ---
 
-## New Issues Found
+## Part 1: Segmentation Tool Feature Analysis
+
+### Executive Summary
+
+The Segmentation Tool implementation has made solid progress with well-structured frontend code. However, there are **3 Critical**, **7 Major**, and **12 Minor** issues identified that require attention before the feature can be considered production-ready.
+
+---
+
+### Critical Issues (P0 - Must Fix)
+
+#### CRIT-001: Missing Segment Persistence API Endpoints
+
+**Category:** Integration
+**Severity:** Critical
+**Location:** `/home/ef0036/Projects/VLT/vltk/api/routers/segments.py`
+
+**Description:**
+The backend API lacks endpoints for editing individual segments. The current API only supports:
+- `POST /api/segments/detect` - Create new segments
+- `GET /api/segments/load` - Load segments
+- `POST /api/segments/export` - Export segments
+
+**Missing endpoints as specified in `segmenter_feat.md`:**
+- `PATCH /api/segments/{segment_id}` - Update segment boundaries
+- `DELETE /api/segments/{segment_id}` - Delete segment
+- `POST /api/segments/merge` - Merge multiple segments
+- `POST /api/segments/split` - Split segment at timestamp
+
+**Impact:**
+Without these endpoints, the frontend's segment editing functionality (`useSegmentEditor.ts`) has no way to persist changes to the server. All edits would be lost on page refresh.
+
+**Recommendation:**
+Implement the missing CRUD endpoints with proper validation. Add a session-based segment storage mechanism to track in-progress edits before ELAN export.
+
+---
+
+#### CRIT-002: No Segment ID System in Backend Data Model
+
+**Category:** Technical
+**Severity:** Critical
+**Location:** `/home/ef0036/Projects/VLT/vltk/api/models.py` (line 191-199)
+
+**Description:**
+The `SegmentData` model lacks an `id` field:
+
+```python
+class SegmentData(BaseModel):
+    start: float
+    end: float
+    label: str | None = None
+    confidence: float | None = None
+    tier: str = "default"
+```
+
+The frontend's `EditableSegmentData` interface (in `types.ts`) adds an `id` field client-side, but there's no backend correlation. This creates a fundamental contract mismatch.
+
+**Impact:**
+- Cannot reliably identify segments for PATCH/DELETE operations
+- Segment references may break after re-ordering or modifications
+- Race conditions in concurrent editing scenarios
+
+**Recommendation:**
+Add `id: str = Field(default_factory=lambda: str(uuid.uuid4()))` to `SegmentData`. Ensure IDs persist through the edit session.
+
+---
+
+#### CRIT-003: Unsafe File Path Handling in Export
+
+**Category:** Security
+**Severity:** Critical
+**Location:** `/home/ef0036/Projects/VLT/vltk/api/routers/segments.py` (lines 110-137)
+
+**Description:**
+The `export_segments` endpoint accepts `output_path` directly without validation:
+
+```python
+@router.post("/export")
+async def export_segments(
+    segments: list[SegmentData],
+    output_path: str,  # NOT VALIDATED
+    video_path: str | None = None,
+):
+```
+
+While `export_segments_with_tier` uses `validate_path()`, the basic export does not.
+
+**Impact:**
+Path traversal attacks could write files to arbitrary locations on the filesystem.
+
+**Recommendation:**
+Apply `validate_path()` to all path parameters in export endpoints. Consider using a safe temporary directory approach for exports.
+
+---
+
+### Major Issues (P1 - Should Fix)
+
+#### MAJ-001: State Management Duplication
+
+**Category:** Technical
+**Severity:** Major
+**Location:** `/home/ef0036/Projects/VLT/frontend/src/stores/`
+
+**Description:**
+There are two parallel state management approaches:
+1. `appStore.ts` - Monolithic store (535 lines) with ALL application state
+2. Domain-specific stores (`useUIStore.ts`, `useViewerStore.ts`, etc.)
+
+Both are exported and both contain overlapping functionality (e.g., notifications, viewer state).
+
+**Impact:**
+- Confusion about which store to use
+- Risk of state desynchronization
+- Larger bundle size from redundant code
+
+**Recommendation:**
+Complete the migration to domain-specific stores. Create a `useSegmenterStore.ts` for segmentation-specific state rather than adding more to `appStore.ts`.
+
+---
+
+#### MAJ-002: Undo/Redo History Not Persisted
+
+**Category:** UX
+**Severity:** Major
+**Location:** `/home/ef0036/Projects/VLT/frontend/src/components/segmenter/useSegmentEditor.ts`
+
+**Description:**
+The edit history is stored in component state with a maximum of 50 entries and is lost on page refresh or navigation.
+
+**Impact:**
+Users performing extended annotation sessions could lose significant work if they accidentally navigate away.
+
+**Recommendation:**
+1. Persist edit history to localStorage or IndexedDB
+2. Add unsaved changes warning before navigation
+3. Consider auto-save functionality
+
+---
+
+#### MAJ-003: No Optimistic Updates in Frontend
+
+**Category:** UX
+**Severity:** Major
+**Location:** Frontend segment editing
+
+**Description:**
+The `useSegmentEditor` hook operates entirely on local state with no API integration or save status indication.
+
+**Impact:**
+- No indication of save status
+- Users may think changes are saved when they're only in memory
+
+**Recommendation:**
+Implement React Query mutations with optimistic updates that show sync status indicator.
+
+---
+
+#### MAJ-004: Performance Utilities Not Integrated
+
+**Category:** Technical
+**Severity:** Major
+**Location:** `/home/ef0036/Projects/VLT/frontend/src/components/segmenter/utils/performance.ts`
+
+**Description:**
+Excellent performance utilities exist (virtual scrolling, binary search visibility, canvas rendering, throttling) but they are not integrated into the existing Timeline components.
+
+Both `Timeline.tsx` and `MultiTierTimeline.tsx` render all segments without virtualization.
+
+**Impact:**
+With 5000+ segments (a realistic annotation density for BSLCP), the timeline will become unresponsive.
+
+**Recommendation:**
+Use `getVisibleSegments()` with binary search for viewport culling and implement canvas rendering fallback for extreme density.
+
+---
+
+#### MAJ-005: Keyboard Shortcuts Defined But Not Implemented
+
+**Category:** UX
+**Severity:** Major
+**Location:** `/home/ef0036/Projects/VLT/frontend/src/components/segmenter/types.ts` (lines 84-101)
+
+**Description:**
+`DEFAULT_SHORTCUTS` is defined but there's no event handler using it.
+
+**Impact:**
+Power users and linguists expect keyboard shortcuts. Their absence significantly reduces annotation speed.
+
+**Recommendation:**
+Create `useKeyboardShortcuts.ts` hook that registers global event listeners with proper modifier key handling.
+
+---
+
+#### MAJ-006: Merge Validation Too Strict with Silent Failure
+
+**Category:** UX
+**Severity:** Major
+**Location:** `/home/ef0036/Projects/VLT/frontend/src/components/segmenter/useSegmentEditor.ts` (lines 241-252)
+
+**Description:**
+The merge operation fails silently with `console.warn()`, providing no user feedback.
+
+**Impact:**
+Users don't understand why merge doesn't work. `console.warn` is invisible to end users.
+
+**Recommendation:**
+Show toast notification explaining why merge failed and visually highlight which segments break adjacency.
+
+---
+
+#### MAJ-007: No Segment Overlap Prevention
+
+**Category:** Technical
+**Severity:** Major
+**Location:** `/home/ef0036/Projects/VLT/frontend/src/components/segmenter/useSegmentEditor.ts`
+
+**Description:**
+When dragging segment boundaries, there's no prevention of overlap with adjacent segments within the same tier.
+
+**Impact:**
+Users can create overlapping annotations which may be invalid for ELAN export.
+
+**Recommendation:**
+Add neighbor-aware boundary constraints when validating boundary updates.
+
+---
+
+### Minor Issues (P2 - Nice to Fix)
+
+| ID | Issue | Location | Description |
+|----|-------|----------|-------------|
+| MIN-001 | Magic Numbers | Multiple files | Unexplained constants (0.05 tolerance, 0.01 min duration) |
+| MIN-002 | ID Generation Not Globally Unique | useSegmentEditor.ts | `Date.now()` has millisecond precision, collisions possible |
+| MIN-003 | Timeline Zoom Not Implemented | MultiTierTimeline.tsx | Zoom prop exists but is explicitly disabled |
+| MIN-004 | Inconsistent Error Handling | segments.py | Some endpoints distinguish 400 vs 500, others don't |
+| MIN-005 | No Loading States | Timeline components | No skeleton loading when segments are being fetched |
+| MIN-006 | Missing TypeScript Strict Issues | Multiple files | Potential null reference issues |
+| MIN-007 | No Tier Color Customization | MultiTierTimeline.tsx | Tier colors are hardcoded |
+| MIN-008 | Tooltip Performance | MultiTierTimeline.tsx | Each segment wrapped in Tooltip creates excessive DOM |
+| MIN-009 | No Confirmation for Destructive Actions | useSegmentEditor.ts | Deleting segments happens without confirmation |
+| MIN-010 | Missing ARIA Labels | Timeline components | No accessibility attributes for screen readers |
+| MIN-011 | Filter Menu Not Keyboard Accessible | MultiTierTimeline.tsx | No arrow key support, no escape to close |
+| MIN-012 | Console Warnings in Production | useSegmentEditor.ts | Using console.warn for user-facing errors |
+
+---
+
+### Frontend-Backend Contract Mismatches
+
+| Feature | Frontend Expects | Backend Provides | Status |
+|---------|-----------------|------------------|--------|
+| Segment ID | `id: string` | Not present | MISMATCH |
+| Edit segment | PATCH endpoint | Not implemented | MISSING |
+| Delete segment | DELETE endpoint | Not implemented | MISSING |
+| Merge segments | POST /merge | Not implemented | MISSING |
+| Split segment | POST /split | Not implemented | MISSING |
+| isDirty flag | Tracked in UI | No backend awareness | BY DESIGN |
+
+---
+
+### Accessibility Audit (WCAG 2.1 AA)
+
+| Criterion | Status | Issue |
+|-----------|--------|-------|
+| 1.4.3 Contrast | PARTIAL | Segment labels may have insufficient contrast |
+| 2.1.1 Keyboard | FAIL | Timeline segments not keyboard accessible |
+| 2.4.7 Focus Visible | FAIL | No visible focus indicator on segments |
+| 4.1.2 Name, Role, Value | FAIL | Missing ARIA attributes |
+
+---
+
+## Part 2: Infrastructure Issues (Previous Review)
+
+The following issues from the previous review remain relevant:
 
 ### Security Issues
 
-#### SEC-01: Insufficient Input Validation on API Endpoints
-**Severity:** High
-
-Several endpoints accept user-provided file paths without calling `validate_path()`:
-
-| Endpoint | File | Line |
-|----------|------|------|
-| `POST /api/videos/discover` | main.py | ~408 |
-| `POST /api/extraction/start` | main.py | ~520 |
-| `POST /api/features/detect` | main.py | ~2516 |
-| `GET /api/features/scan` | main.py | ~2578 |
-| `POST /api/batch/export` | main.py | ~2657 |
-| `POST /api/segments/export` | main.py | ~1309 |
-
-These endpoints allow users to specify arbitrary paths without checking against `ALLOWED_ROOTS`, potentially allowing read/write access to sensitive locations.
-
-#### SEC-02: CORS Configuration Too Permissive
-**Severity:** Medium
-**File:** `vltk/api/main.py:35-41`
-
-```python
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-```
-
-While origins are configurable, using `allow_credentials=True` with `allow_methods=["*"]` is overly permissive. If misconfigured (e.g., `VLTK_CORS_ORIGINS="*"`), this could enable CSRF attacks.
-
-#### SEC-03: Job/Log Storage Unbounded Growth
-**Severity:** Medium
-**File:** `vltk/api/main.py:96-99`
-
-```python
-jobs: dict[str, ExtractionJob] = {}
-job_logs: dict[str, list[str]] = {}
-```
-
-In-memory storage grows without bound. While logs are capped per-job (1000 entries), jobs themselves are never cleaned up. Long-running servers could exhaust memory. The comment acknowledges this: "use Redis/DB in production" but no cleanup mechanism exists.
-
-#### SEC-04: Model Download Without Verification
-**Severity:** Medium
-**File:** `vltk/extraction/mediapipe.py:129-132`
-
-```python
-urllib.request.urlretrieve(
-    "https://storage.googleapis.com/mediapipe-models/...",
-    pose_model_path,
-)
-```
-
-Model files are downloaded over HTTPS but without checksum verification. A MITM attack could serve malicious model files.
-
----
+| ID | Severity | Description | File |
+|----|----------|-------------|------|
+| SEC-01 | High | Insufficient path validation on some endpoints | Multiple routers |
+| SEC-02 | Medium | CORS configuration too permissive when misconfigured | main.py |
+| SEC-03 | Medium | Job/log storage unbounded growth | main.py |
+| SEC-04 | Medium | Model download without checksum verification | mediapipe.py |
 
 ### Performance Issues
 
-#### PERF-01: Blocking I/O in Async Endpoints
-**Severity:** High
-**File:** `vltk/api/main.py` (multiple endpoints)
-
-Many async endpoint handlers perform blocking operations:
-
-- File I/O: `open()`, `json.load()`, `Path.iterdir()`, `os.walk()`
-- Heavy computation: `load_poses_h5()`, `read_eaf()`, loading datasets
-- No use of `asyncio.to_thread()` or background workers
-
-This blocks the event loop on a single-worker setup, causing request queuing. Example:
-
-```python
-@app.get("/api/poses/load")
-async def load_poses(...):
-    # These are blocking!
-    poses = load_poses_h5(h5_path)  # reads file synchronously
-    return {"data": poses.data.tolist()}  # CPU-intensive conversion
-```
-
-#### PERF-02: Large Data Serialization
-**Severity:** High
-**File:** `vltk/api/main.py:1168`
-
-```python
-"data": poses.data.tolist(),  # Converts entire numpy array to nested Python lists
-```
-
-For a 1000-frame video with 75 keypoints and 3 coordinates, this creates 225,000 Python float objects. The JSON serialization is extremely slow and memory-intensive.
-
-#### PERF-03: No Connection Pooling for Database Operations
-**Severity:** Medium
-
-The manifest cache and settings file I/O are performed without connection pooling. Each request opens and closes files independently, creating unnecessary overhead.
-
-#### PERF-04: Redundant Dataset Loading
-**Severity:** Medium
-**File:** `vltk/api/main.py:1679-1683`
-
-```python
-dataset_cls = DATASETS[name]
-dataset = dataset_cls(split=split)  # Loads full index
-```
-
-Dataset initialization loads the full index on every request. For large datasets, this causes significant latency. No caching of initialized datasets.
-
-#### PERF-05: Video Streaming Reads Entire Chunks
-**Severity:** Low
-**File:** `vltk/api/main.py:2458-2468`
-
-The streaming implementation reads 1MB chunks which is reasonable, but doesn't use `sendfile()` system call or async file reads, limiting throughput.
-
----
+| ID | Severity | Description |
+|----|----------|-------------|
+| PERF-01 | High | Blocking I/O in async endpoints |
+| PERF-02 | High | Large data serialization (poses to JSON) |
+| PERF-03 | Medium | No connection pooling |
+| PERF-04 | Medium | Redundant dataset loading |
 
 ### Thread Safety & Race Conditions
 
-#### RACE-01: Global Mutable State Without Locks
-**Severity:** High
-**File:** `vltk/api/main.py`
+| ID | Severity | Description |
+|----|----------|-------------|
+| RACE-01 | High | Global mutable state without locks |
+| RACE-02 | High | Extraction job state updates unsynchronized |
+| RACE-03 | Low | Config singleton race condition |
 
-Multiple global mutable structures without thread safety:
+### Resource Management
 
-```python
-jobs: dict[str, ExtractionJob] = {}          # Line 96
-job_logs: dict[str, list[str]] = {}           # Line 99
-_manifest_cache: dict[str, tuple[...]] = {}   # Line 2873
-_server_logs = []                              # Line ~3838
-```
-
-With multiple workers (uvicorn workers > 1), these will be duplicated per-process and won't synchronize. Within a single process with multiple threads (backgroundtasks), concurrent modifications could corrupt data.
-
-#### RACE-02: Extraction Job State Updates
-**Severity:** High
-**File:** `vltk/api/main.py:640-759`
-
-The `run_extraction_pipeline` background task modifies job state while other coroutines/threads may read it:
-
-```python
-job.status = "running"  # Modified in background task
-job.processed_videos = i  # No synchronization
-```
-
-If FastAPI handles concurrent requests checking `job.status`, they could see inconsistent state (e.g., partial updates to `stage_statuses` dict).
-
-#### RACE-03: Config Singleton Race Condition
-**Severity:** Low
-**File:** `vltk/config.py:308-311`
-
-```python
-def get_config() -> VLTKConfig:
-    global _config
-    if _config is None:
-        _config = VLTKConfig()  # Race window: two threads could create two instances
-    return _config
-```
-
-Minor race condition in singleton initialization. Could result in duplicate config instances briefly.
+| ID | Severity | Description |
+|----|----------|-------------|
+| RES-01 | Medium | WiLoR extractor missing close() method |
+| RES-02 | Medium | NLF extractor missing close() method |
+| RES-03 | Low | OpenCV VideoCapture not guaranteed released |
+| RES-04 | Low | H5 file handle leaks on error |
 
 ---
 
-### Resource Management Issues
+## Recommendations Summary
 
-#### RES-01: WiLoR Extractor Missing close() Method
-**Severity:** Medium
-**File:** `vltk/extraction/wilor.py`
+### Immediate (Before Alpha)
+1. Fix CRIT-001: Add missing API endpoints for segment editing
+2. Fix CRIT-002: Add segment ID to backend model
+3. Fix CRIT-003: Validate all file paths in export endpoints
+4. Fix MAJ-003: Add save status indication to UI
 
-Unlike `MediaPipeExtractor` which has a `close()` method (line 372-385), `WiLoRExtractor` has no cleanup method. GPU resources and model memory may not be properly released.
+### Before Beta
+1. Fix MAJ-001: Complete store migration to domain-specific stores
+2. Fix MAJ-002: Persist undo history, add unsaved changes warning
+3. Fix MAJ-004: Integrate performance utilities for large datasets
+4. Fix MAJ-005: Implement keyboard shortcuts
 
-#### RES-02: NLF Extractor Missing close() Method
-**Severity:** Medium
-**File:** `vltk/extraction/nlf.py`
-
-Same issue as above. No explicit resource cleanup.
-
-#### RES-03: OpenCV VideoCapture Not Guaranteed Released
-**Severity:** Low
-**File:** `vltk/extraction/base.py:209-217`
-
-```python
-cap = cv2.VideoCapture(str(video_path))
-info = {...}
-cap.release()  # If an exception occurs above, release is never called
-```
-
-Should use try/finally or context manager pattern.
-
-#### RES-04: H5 File Handle Leaks on Error
-**Severity:** Low
-**File:** `vltk/io/h5.py`
-
-If an exception occurs while processing H5 file data (after opening), the file handle may not be properly closed. Uses `with` statement correctly but nested operations could still leak.
+### Before Release
+1. Fix all Minor issues
+2. Complete accessibility audit remediation
+3. Performance testing with 10,000 segments
+4. User testing with target audience (linguists)
 
 ---
 
-### Architecture Concerns
+## Open Questions Requiring Product Decision
 
-#### ARCH-01: Monolithic API File
-**Severity:** Medium
-**File:** `vltk/api/main.py` (~4000+ lines)
-
-The API file is extremely large and handles:
-- Video discovery
-- Extraction pipelines
-- Pose data access
-- Segmentation
-- Dataset management
-- Linguistic analysis
-- Research utilities
-- File uploads
-- Settings management
-- Server logging
-
-**Recommendation:** Split into router modules:
-- `routers/videos.py`
-- `routers/extraction.py`
-- `routers/poses.py`
-- `routers/datasets.py`
-- `routers/analysis.py`
-- `routers/system.py`
-
-#### ARCH-02: Missing Dependency Injection
-**Severity:** Medium
-
-Services are created inline in handlers:
-```python
-from vltk.extraction.mediapipe import MediaPipeExtractor
-extractor = MediaPipeExtractor(mp_config)
-```
-
-No dependency injection pattern means:
-- Difficult to mock for testing
-- No lifecycle management
-- Duplicate instantiation
-
-#### ARCH-03: Inconsistent Error Handling Strategy
-**Severity:** Medium
-
-Three different error handling patterns used:
-1. Raise HTTPException immediately
-2. Catch and re-raise with HTTPException
-3. Return error objects in response
-
-Example of inconsistency:
-```python
-# Pattern 1: Direct raise
-if not path.exists():
-    raise HTTPException(404, "Not found")
-
-# Pattern 2: Catch and wrap
-except Exception as e:
-    raise HTTPException(500, f"Failed: {e}")
-
-# Pattern 3: Return error object
-return VideoQualityMetrics(path=path, error=str(e))
-```
-
-#### ARCH-04: Circular Import Risks
-**Severity:** Low
-
-Heavy use of local imports to avoid circular imports:
-```python
-def validate_path(...):
-    from vltk.config import get_config  # Why local?
-```
-
-This suggests circular import issues that should be resolved through proper architecture.
-
-#### ARCH-05: No API Versioning
-**Severity:** Medium
-
-All endpoints are under `/api/` with no version prefix. Breaking changes have no migration path.
-
----
-
-### Frontend State Management Issues
-
-#### FE-01: Large Video Array Persisted Partially
-**Severity:** Low
-**File:** `frontend/src/stores/appStore.ts:509-516`
-
-```typescript
-partialize: (state) => ({
-  dataSource: state.dataSource.type !== 'none' ? {
-    ...
-    videos: [],  // Intentionally empty, but context is lost
-  } : state.dataSource,
-})
-```
-
-The comment says "Don't persist videos array - too large" but this loses context when resuming. User returns to see "0 videos" until re-scanned.
-
-#### FE-02: No Error State Reset
-**Severity:** Low
-
-When data source changes, error states from previous operations aren't cleared. Users may see stale error messages.
-
-#### FE-03: React Query Cache Not Invalidated on Source Change
-**Severity:** Low
-
-When switching datasets, cached query results for endpoints like `/datasets/{name}/vocabulary` aren't invalidated. Users may see stale data from previous dataset.
-
----
-
-### Missing Features & Inconsistencies
-
-#### MISS-01: No Request Rate Limiting
-**Severity:** Medium
-
-No rate limiting on any endpoints. Heavy users could DOS the server with rapid requests, especially to expensive endpoints like extraction.
-
-#### MISS-02: No Request Logging/Audit Trail
-**Severity:** Low
-
-No structured logging of API requests for debugging or audit purposes. Only extraction jobs have logging.
-
-#### MISS-03: Inconsistent Response Format
-**Severity:** Low
-
-Some endpoints return wrapped responses, others return raw data:
-```python
-# Wrapped
-return {"dataset": name, "videos": videos, "total": len(videos)}
-
-# Raw
-return stats.to_dict()
-```
-
----
-
-## Potential Regression Risks
-
-### If Path Validation is Added to All Endpoints
-
-**Risk:** Breaking legitimate use cases
-- Users with datasets outside `/vol/research` and `/home` will be blocked
-- Need migration path and documentation update
-- Consider environment variable for adding allowed paths
-
-### If Async Operations are Properly Awaited
-
-**Risk:** Performance regression under low load
-- `asyncio.to_thread()` has overhead for small operations
-- Need benchmarking to determine threshold for async vs sync
-
-### If Global State is Replaced with Proper Storage
-
-**Risk:** State loss during deployment
-- In-memory jobs won't persist across restarts
-- Need Redis/database migration strategy
-- Consider serialization format compatibility
-
-### If API File is Split into Routers
-
-**Risk:** Import path changes
-- Frontend may have hardcoded assumptions about import structure
-- Internal cross-module dependencies need careful handling
-
-### If Extractors Get close() Methods
-
-**Risk:** Existing code may not call cleanup
-- `extract_wilor()` convenience function doesn't call close
-- Need to ensure all call sites handle cleanup
-
----
-
-## Recommendations
-
-### Immediate Actions (Critical)
-
-1. **Add path validation to all file-access endpoints** (SEC-01)
-   - Create a decorator `@validate_file_path` for consistency
-   - Update allowed roots via environment variable
-
-2. **Add thread locks to global mutable state** (RACE-01, RACE-02)
-   - Use `threading.Lock()` for job updates
-   - Consider using `asyncio.Lock()` for async-safe operations
-
-3. **Move blocking I/O to thread pool** (PERF-01)
-   ```python
-   import asyncio
-   data = await asyncio.to_thread(load_poses_h5, path)
-   ```
-
-### Short-term Actions (High Priority)
-
-4. **Implement job cleanup mechanism**
-   - Add TTL for completed jobs (24 hours)
-   - Background task to prune old jobs
-
-5. **Add checksum verification for model downloads** (SEC-04)
-   - Maintain checksums in code or config
-   - Verify after download
-
-6. **Add close() to WiLoR and NLF extractors** (RES-01, RES-02)
-   - Follow MediaPipeExtractor pattern
-   - Update convenience functions to ensure cleanup
-
-### Medium-term Actions
-
-7. **Split API into router modules** (ARCH-01)
-   - One module per domain area
-   - Shared dependencies in separate module
-
-8. **Implement proper streaming for pose data** (PERF-02)
-   - Use chunked responses
-   - Consider binary format (msgpack, protobuf)
-
-9. **Add API versioning** (ARCH-05)
-   - Move to `/api/v1/` prefix
-   - Document deprecation policy
-
-10. **Add rate limiting** (MISS-01)
-    - Use `slowapi` or similar
-    - Per-endpoint limits based on cost
+1. **Concurrent Editing**: Should multiple users be able to edit the same annotation file?
+2. **Auto-save Frequency**: How often should changes be persisted?
+3. **Segment Overlap Policy**: Should overlapping segments be allowed within the same tier?
+4. **Maximum Annotation Density**: What's the target for maximum segments in a single session?
+5. **Offline Support**: Should the tool work offline with local-first sync?
 
 ---
 
 ## Summary Statistics
 
-| Category | Original Issues | New Issues | Total |
-|----------|-----------------|------------|-------|
-| Security | 3 | 4 | 7 |
-| Performance | 4 | 5 | 9 |
-| Thread Safety | 0 | 3 | 3 |
-| Resource Management | 0 | 4 | 4 |
-| Architecture | 0 | 5 | 5 |
-| Frontend | 0 | 3 | 3 |
-| Missing Features | 0 | 3 | 3 |
-| **Total New** | - | **27** | - |
-
-Combined with original 75+ issues, total known issues: **~102+**
+| Category | Count |
+|----------|-------|
+| Critical Issues (Segmenter) | 3 |
+| Major Issues (Segmenter) | 7 |
+| Minor Issues (Segmenter) | 12 |
+| Infrastructure Issues | 27 |
+| **Total Known Issues** | **49** |
 
 ---
 
-## Appendix: Files Most in Need of Refactoring
-
-1. **`vltk/api/main.py`** - 4000+ lines, multiple concerns, security issues
-2. **`vltk/extraction/wilor.py`** - Missing resource cleanup
-3. **`vltk/extraction/nlf.py`** - Missing resource cleanup
-4. **`vltk/data/datasets/base.py`** - O(n) lookups
-5. **`vltk/config.py`** - Race condition in singleton
-
----
-
-*End of Critic Report*
+*Report generated by CRITIC-1 Agent*
+*Review methodology: Static code analysis, architecture review, UX heuristic evaluation, WCAG accessibility audit*

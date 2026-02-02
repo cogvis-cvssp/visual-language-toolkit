@@ -115,6 +115,30 @@ export default {
           5: 'hsl(var(--chart-5))',
           6: 'hsl(var(--chart-6))',
         },
+        // Segmentation colors
+        segment: {
+          gt: {
+            DEFAULT: 'hsl(var(--segment-gt))',
+            hover: 'hsl(var(--segment-gt-hover))',
+            selected: 'hsl(var(--segment-gt-selected))',
+            muted: 'hsl(var(--segment-gt-muted))',
+            foreground: 'hsl(var(--segment-gt-foreground))',
+          },
+          pred: {
+            DEFAULT: 'hsl(var(--segment-pred))',
+            hover: 'hsl(var(--segment-pred-hover))',
+            selected: 'hsl(var(--segment-pred-selected))',
+            muted: 'hsl(var(--segment-pred-muted))',
+            foreground: 'hsl(var(--segment-pred-foreground))',
+          },
+          user: {
+            DEFAULT: 'hsl(var(--segment-user))',
+            hover: 'hsl(var(--segment-user-hover))',
+            selected: 'hsl(var(--segment-user-selected))',
+            muted: 'hsl(var(--segment-user-muted))',
+            foreground: 'hsl(var(--segment-user-foreground))',
+          },
+        },
       },
 
       // Sharp, minimal shadows

@@ -22,6 +22,32 @@ if TYPE_CHECKING:
     from vltk.data.core import PoseSequence
 
 
+def numpy_to_python(value: Any) -> Any:
+    """
+    Convert numpy types to Python native types for JSON serialization.
+
+    Handles numpy arrays, scalars (int, float, bool), and bytes.
+    Recursively converts dictionaries and lists.
+
+    Args:
+        value: Any value that may be a numpy type
+
+    Returns:
+        Python native type equivalent
+    """
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    elif isinstance(value, (np.integer, np.floating, np.bool_)):
+        return value.item()
+    elif isinstance(value, bytes):
+        return value.decode("utf-8")
+    elif isinstance(value, dict):
+        return {k: numpy_to_python(v) for k, v in value.items()}
+    elif isinstance(value, (list, tuple)):
+        return [numpy_to_python(v) for v in value]
+    return value
+
+
 def load_h5_features(
     path: str | Path,
     features: list[str] | None = None,
@@ -98,17 +124,9 @@ def get_h5_metadata(path: str | Path) -> dict[str, Any]:
     metadata = {}
 
     with h5py.File(path, "r") as f:
-        # Get file-level attributes
+        # Get file-level attributes with numpy type conversion
         for key in f.attrs.keys():
-            value = f.attrs[key]
-            # Convert numpy types to Python types
-            if isinstance(value, np.ndarray):
-                value = value.tolist()
-            elif isinstance(value, (np.integer, np.floating)):
-                value = value.item()
-            elif isinstance(value, bytes):
-                value = value.decode("utf-8")
-            metadata[key] = value
+            metadata[key] = numpy_to_python(f.attrs[key])
 
         # Add computed metadata
         if "frame_idx" in f:

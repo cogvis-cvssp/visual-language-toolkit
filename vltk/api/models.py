@@ -6,10 +6,13 @@ All request and response models are defined here for reuse across routers.
 
 from __future__ import annotations
 
+import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+import math
+
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 # ============================================================================
 # Video Models
@@ -178,6 +181,12 @@ class SegmentationRequest(BaseModel):
     fps: float = 25.0
     min_segment_duration: float = 0.1
     model_path: str | None = None
+    compute_confidence: bool = True
+    include_uncertainties: bool = False
+    thresholds: list[float] | None = Field(
+        default=None,
+        description="Optional list of probability thresholds for multi-threshold segmentation"
+    )
 
 
 class SegmentationEvalRequest(BaseModel):
@@ -186,16 +195,527 @@ class SegmentationEvalRequest(BaseModel):
     predictions_path: str
     references_path: str
     tolerance_sec: float = 0.1
+    detailed: bool = Field(
+        default=False,
+        description="If True, return comprehensive metrics including per-class breakdown",
+    )
+    iou_threshold: float = Field(
+        default=0.3,
+        ge=0.0,
+        le=1.0,
+        description="Minimum IoU for segment matching",
+    )
+    match_labels: bool = Field(
+        default=True,
+        description="If True, require label match for segment matching",
+    )
+
+
+class SegmentMatchData(BaseModel):
+    """Data about a matched segment pair."""
+
+    pred_idx: int
+    ref_idx: int
+    pred_start: float
+    pred_end: float
+    pred_label: str | None = None
+    ref_start: float
+    ref_end: float
+    ref_label: str | None = None
+    iou: float
+    label_match: bool
+    boundary_error_start: float
+    boundary_error_end: float
+
+
+class PerClassMetrics(BaseModel):
+    """Metrics for a single class/label."""
+
+    precision: float
+    recall: float
+    f1: float
+    iou: float
+    count: int
+
+
+class SegmentationEvalResponse(BaseModel):
+    """Response for segmentation evaluation with detailed metrics."""
+
+    # Basic counts
+    num_predictions: int = 0
+    num_references: int = 0
+    num_matched: int = 0
+
+    # Boundary metrics (default tolerance)
+    boundary_precision: float = 0.0
+    boundary_recall: float = 0.0
+    boundary_f1: float = 0.0
+
+    # Boundary metrics at multiple tolerances
+    boundary_f1_50ms: float = 0.0
+    boundary_f1_100ms: float = 0.0
+    boundary_f1_200ms: float = 0.0
+
+    # IoU metrics
+    mean_iou: float = 0.0
+    per_segment_iou: list[float] = Field(default_factory=list)
+
+    # Label accuracy
+    label_accuracy: float = 0.0
+    label_precision: float = 0.0
+    label_recall: float = 0.0
+    label_f1: float = 0.0
+
+    # Segmentation rates
+    over_segmentation_rate: float = 0.0
+    under_segmentation_rate: float = 0.0
+    fragmentation_rate: float = 0.0
+
+    # Per-class metrics (optional, only if detailed=True)
+    per_class_metrics: dict[str, PerClassMetrics] | None = None
+
+    # Confusion matrix (optional, only if detailed=True)
+    confusion_matrix: dict[str, dict[str, int]] | None = None
+
+    # Matched segments (optional, only if detailed=True)
+    matches: list[SegmentMatchData] | None = None
+
+    # Unmatched indices (optional, only if detailed=True)
+    unmatched_predictions: list[int] | None = None
+    unmatched_references: list[int] | None = None
 
 
 class SegmentData(BaseModel):
-    """Segment information."""
+    """
+    Segment information with validation.
 
-    start: float
-    end: float
-    label: str | None = None
-    confidence: float | None = None
-    tier: str = "default"
+    Attributes:
+        id: Unique identifier for the segment (auto-generated UUID if not provided)
+        start: Start time in seconds (must be >= 0)
+        end: End time in seconds (must be > start)
+        label: Optional label/gloss for the segment
+        confidence: Optional confidence score in [0, 1]
+        tier: ELAN tier name (default: "default")
+    """
+
+    id: str = Field(
+        default_factory=lambda: str(uuid.uuid4()),
+        description="Unique identifier for the segment",
+    )
+    start: float = Field(..., ge=0, description="Start time in seconds (must be >= 0)")
+    end: float = Field(..., description="End time in seconds (must be > start)")
+    label: str | None = Field(default=None, description="Optional segment label/gloss")
+    confidence: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="Optional confidence score in [0, 1]",
+    )
+    tier: str = Field(default="default", min_length=1, description="ELAN tier name")
+
+    @field_validator("start")
+    @classmethod
+    def validate_start(cls, v: float) -> float:
+        """Validate start time is finite and non-negative."""
+        if not math.isfinite(v):
+            raise ValueError("Start time must be a finite number")
+        return v
+
+    @field_validator("end")
+    @classmethod
+    def validate_end(cls, v: float) -> float:
+        """Validate end time is not NaN (can be inf for unknown duration)."""
+        if math.isnan(v):
+            raise ValueError("End time must not be NaN")
+        return v
+
+    @field_validator("label")
+    @classmethod
+    def validate_label(cls, v: str | None) -> str | None:
+        """Validate label is not empty or whitespace-only if provided."""
+        if v is not None and len(v.strip()) == 0:
+            raise ValueError("Label cannot be empty or whitespace-only")
+        return v
+
+    @model_validator(mode="after")
+    def validate_timing(self) -> "SegmentData":
+        """Validate that end > start."""
+        if self.end <= self.start:
+            raise ValueError(
+                f"End time ({self.end}) must be greater than start time ({self.start})"
+            )
+        return self
+
+    @property
+    def duration(self) -> float:
+        """Duration of the segment in seconds."""
+        return self.end - self.start
+
+
+class BoundaryUncertainty(BaseModel):
+    """Boundary uncertainty information for a segment."""
+
+    segment_start: float = Field(..., description="Start time of the segment in seconds")
+    segment_end: float = Field(..., description="End time of the segment in seconds")
+    start_uncertainty: float = Field(
+        ..., ge=0, description="Uncertainty (std dev) at segment start boundary"
+    )
+    end_uncertainty: float = Field(
+        ..., ge=0, description="Uncertainty (std dev) at segment end boundary"
+    )
+    mean_uncertainty: float = Field(
+        ..., ge=0, description="Mean of start and end uncertainties"
+    )
+
+
+class SegmentationDetailedResponse(BaseModel):
+    """Detailed segmentation response with confidence and uncertainty information."""
+
+    segments: list[SegmentData]
+    count: int
+    boundary_uncertainties: list[BoundaryUncertainty] | None = Field(
+        default=None,
+        description="Boundary uncertainty estimates for each segment"
+    )
+    multi_threshold_results: dict[str, list[SegmentData]] | None = Field(
+        default=None,
+        description="Segmentation results at different probability thresholds"
+    )
+
+
+class SegmentationJobRequest(BaseModel):
+    """Request to start a segmentation job."""
+
+    angle_features_path: str
+    hamer_features_path: str
+    fps: float = 25.0
+    min_segment_duration: float = 0.1
+    merge_threshold: float = 0.15
+    model_path: str | None = None
+    output_path: str | None = None  # Optional path to save ELAN file
+    video_path: str | None = None  # Optional video path for ELAN linking
+
+
+class SegmentationJobResponse(BaseModel):
+    """Response from segmentation job endpoints."""
+
+    job_id: str
+    status: Literal[
+        "pending", "queued", "running", "cancelling", "cancelled", "completed", "failed"
+    ]
+    created_at: str
+    started_at: str | None = None
+    completed_at: str | None = None
+    progress_percent: float = 0.0
+    current_step: str = ""
+    error: str | None = None
+    warnings: list[str] = Field(default_factory=list)
+
+    # Segmentation-specific fields
+    total_frames: int = 0
+    processed_frames: int = 0
+
+    # Results (only on completion)
+    segments: list[SegmentData] | None = None
+    segment_count: int = 0
+    output_path: str | None = None
+
+
+class SegmentationJobListResponse(BaseModel):
+    """Response for listing segmentation jobs."""
+
+    jobs: list[SegmentationJobResponse]
+    total: int
+
+
+class ExportToElanRequest(BaseModel):
+    """Request for exporting segments to ELAN format."""
+
+    segments: list[SegmentData]
+    output_path: str = Field(..., description="Path for the output .eaf file")
+    source_elan_path: str | None = Field(
+        default=None,
+        description="If provided, adds segments as new tier to copy of this file",
+    )
+    tier_name: str = Field(
+        default="AI_Segmentation",
+        description="Name for the tier containing exported segments",
+    )
+    video_path: str | None = Field(
+        default=None,
+        description="Video path to link in the ELAN file (for new files only)",
+    )
+
+
+class ExportToElanResponse(BaseModel):
+    """Response from ELAN export."""
+
+    status: str
+    path: str
+    tier_name: str
+    mode: Literal["new_file", "add_tier"]
+    source_tiers: list[str] = Field(default_factory=list)
+    segments_added: int
+
+
+class ElanFileInfo(BaseModel):
+    """Information about an ELAN file."""
+
+    path: str
+    tiers: list[str]
+    author: str | None = None
+    date: str | None = None
+    media_files: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class ElanTierInfo(BaseModel):
+    """Detailed information about a single ELAN tier."""
+
+    tier_id: str
+    linguistic_type: str | None = None
+    annotation_count: int = 0
+    parent_ref: str | None = None
+    participant: str | None = None
+
+
+class ElanTierListResponse(BaseModel):
+    """Response containing list of tiers with details."""
+
+    path: str
+    tiers: list[ElanTierInfo]
+    total_tiers: int
+    total_annotations: int
+
+
+class SafeAddTierRequest(BaseModel):
+    """Request for safely adding a new tier to an ELAN file.
+
+    This endpoint NEVER overwrites files - it always generates a new
+    versioned output file (e.g., original_AI_v1.eaf, original_AI_v2.eaf).
+    """
+
+    source_path: str = Field(..., description="Path to existing .eaf file")
+    segments: list[SegmentData] = Field(..., description="Segments to add to the new tier")
+    tier_name: str | None = Field(
+        default=None,
+        description="Name for the new tier. If None, generates 'AI_Segmentation_[timestamp]'",
+    )
+    output_path: str | None = Field(
+        default=None,
+        description="Explicit output path. If None, auto-generates versioned filename.",
+    )
+
+
+class SafeAddTierResponse(BaseModel):
+    """Response from safe tier addition."""
+
+    status: str
+    source_path: str
+    output_path: str
+    tier_name: str
+    segments_added: int
+    existing_tiers: list[str]
+    all_tiers: list[str]
+
+
+class MergeTiersRequest(BaseModel):
+    """Request for merging segments into an ELAN file as a new tier."""
+
+    source_path: str = Field(..., description="Path to existing .eaf file")
+    segments: list[SegmentData] = Field(..., description="Segments to merge")
+    tier_name: str | None = Field(
+        default=None,
+        description="Name for the merged tier. If None, generates default name.",
+    )
+    output_path: str | None = Field(
+        default=None,
+        description="Explicit output path. If None, auto-generates versioned filename.",
+    )
+
+
+class MergeTiersResponse(BaseModel):
+    """Response from tier merge operation."""
+
+    status: str
+    source_path: str
+    output_path: str
+    tier_name: str
+    segments_merged: int
+    existing_tiers: list[str]
+
+
+# ============================================================================
+# Segment Editing Models (Merge, Split, Validation)
+# ============================================================================
+
+
+class SegmentMergeRequest(BaseModel):
+    """
+    Request to merge multiple segments into one.
+
+    Segments should be adjacent (close in time) and typically on the same tier.
+    """
+
+    segments: list[SegmentData] = Field(
+        ...,
+        min_length=2,
+        description="List of segments to merge (at least 2 required)",
+    )
+    gap_threshold: float = Field(
+        default=0.5,
+        ge=0,
+        description="Maximum gap between segments in seconds",
+    )
+    merged_label: str | None = Field(
+        default=None,
+        description="Label for the merged segment (uses first segment's label if not provided)",
+    )
+    merged_tier: str | None = Field(
+        default=None,
+        description="Tier for the merged segment (uses first segment's tier if not provided)",
+    )
+
+
+class SegmentMergeResponse(BaseModel):
+    """Response from segment merge operation."""
+
+    success: bool
+    merged_segment: SegmentData | None = None
+    original_count: int
+    warnings: list[str] = Field(default_factory=list)
+    error: str | None = None
+
+
+class SegmentSplitRequest(BaseModel):
+    """
+    Request to split a segment at a specific time point.
+
+    The split_time must be within the segment bounds (start < split_time < end).
+    """
+
+    segment: SegmentData
+    split_time: float = Field(
+        ...,
+        ge=0,
+        description="Time at which to split the segment (must be within segment bounds)",
+    )
+    min_duration: float = Field(
+        default=0.01,
+        ge=0,
+        description="Minimum duration for resulting segments",
+    )
+
+    @model_validator(mode="after")
+    def validate_split_within_bounds(self) -> "SegmentSplitRequest":
+        """Validate that split_time is within segment bounds."""
+        if self.split_time <= self.segment.start:
+            raise ValueError(
+                f"Split time ({self.split_time}) must be greater than segment start ({self.segment.start})"
+            )
+        if self.split_time >= self.segment.end:
+            raise ValueError(
+                f"Split time ({self.split_time}) must be less than segment end ({self.segment.end})"
+            )
+        # Check minimum duration
+        left_duration = self.split_time - self.segment.start
+        right_duration = self.segment.end - self.split_time
+        if left_duration < self.min_duration:
+            raise ValueError(
+                f"Left segment would be too short ({left_duration:.3f}s < {self.min_duration}s)"
+            )
+        if right_duration < self.min_duration:
+            raise ValueError(
+                f"Right segment would be too short ({right_duration:.3f}s < {self.min_duration}s)"
+            )
+        return self
+
+
+class SegmentSplitResponse(BaseModel):
+    """Response from segment split operation."""
+
+    success: bool
+    left_segment: SegmentData | None = None
+    right_segment: SegmentData | None = None
+    original_duration: float
+    warnings: list[str] = Field(default_factory=list)
+    error: str | None = None
+
+
+class SegmentExportRequest(BaseModel):
+    """
+    Request to export segments to a file.
+
+    Validates the output path and segments before export.
+    """
+
+    segments: list[SegmentData] = Field(
+        ...,
+        min_length=1,
+        description="List of segments to export",
+    )
+    output_path: str = Field(
+        ...,
+        min_length=1,
+        description="Path for the output file",
+    )
+    video_path: str | None = Field(
+        default=None,
+        description="Optional video path to link in the output file",
+    )
+    format: str = Field(
+        default="eaf",
+        description="Output format (eaf, json, csv)",
+    )
+
+    @field_validator("format")
+    @classmethod
+    def validate_format(cls, v: str) -> str:
+        """Validate export format."""
+        allowed = {"eaf", "json", "csv"}
+        if v.lower() not in allowed:
+            raise ValueError(f"Format must be one of {allowed}")
+        return v.lower()
+
+
+class SegmentValidationRequest(BaseModel):
+    """Request to validate segments without performing an operation."""
+
+    segments: list[SegmentData] = Field(
+        ...,
+        min_length=1,
+        description="List of segments to validate",
+    )
+    check_overlaps: bool = Field(
+        default=False,
+        description="Check for overlapping segments on the same tier",
+    )
+    check_sorted: bool = Field(
+        default=False,
+        description="Check if segments are sorted by start time",
+    )
+    max_duration: float | None = Field(
+        default=None,
+        ge=0,
+        description="Maximum allowed segment duration",
+    )
+
+
+class ValidationErrorDetail(BaseModel):
+    """Details of a validation error."""
+
+    field: str
+    message: str
+    code: str
+
+
+class SegmentValidationResponse(BaseModel):
+    """Response from segment validation."""
+
+    valid: bool
+    errors: list[ValidationErrorDetail] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    segment_count: int
+    total_duration: float | None = None
 
 
 # ============================================================================
@@ -868,3 +1388,270 @@ class CrossDatasetInfo(BaseModel):
     tiers: list[str] = Field(default_factory=list)
     has_video: bool = False
     has_poses: bool = False
+
+
+# ============================================================================
+# Batch Operation Models
+# ============================================================================
+
+
+class BatchSegmentUpdateRequest(BaseModel):
+    """Request for batch segment update operation."""
+
+    segments: list[SegmentData] = Field(
+        ...,
+        description="List of segments to update",
+        max_length=10000,  # Limit to prevent memory issues
+    )
+    output_path: str = Field(..., description="Path for the output ELAN file")
+    video_path: str | None = Field(
+        default=None, description="Optional video path to link in ELAN file"
+    )
+    chunk_size: int = Field(
+        default=100,
+        ge=10,
+        le=1000,
+        description="Number of segments to process per chunk",
+    )
+
+
+class BatchSegmentUpdateResponse(BaseModel):
+    """Response from batch segment update."""
+
+    total: int
+    successful: int
+    failed: int
+    errors: list[dict[str, str]] = Field(default_factory=list)
+    duration_ms: float
+    output_path: str
+
+
+class SegmentFilePair(BaseModel):
+    """A pair of prediction and reference files for metric computation."""
+
+    predictions_path: str
+    references_path: str
+
+
+class BatchMetricsRequest(BaseModel):
+    """Request for batch metric computation."""
+
+    segment_pairs: list[SegmentFilePair] = Field(
+        ...,
+        description="List of prediction/reference file pairs",
+        max_length=500,  # Limit for performance
+    )
+    metric_type: str = Field(
+        default="segmentation",
+        description="Type of metric to compute: 'segmentation' or 'translation'",
+    )
+    tolerance_sec: float = Field(
+        default=0.1,
+        ge=0.0,
+        le=1.0,
+        description="Boundary tolerance in seconds (for segmentation metrics)",
+    )
+    use_cache: bool = Field(
+        default=True, description="Whether to use cached results when available"
+    )
+    max_workers: int = Field(
+        default=4,
+        ge=1,
+        le=16,
+        description="Maximum parallel workers for computation",
+    )
+
+
+class BatchMetricResultItem(BaseModel):
+    """Single result from batch metric computation."""
+
+    predictions: str
+    references: str
+    metrics: dict[str, float] = Field(default_factory=dict)
+    cached: bool = False
+    error: str | None = None
+
+
+class BatchMetricsResponse(BaseModel):
+    """Response from batch metric computation."""
+
+    total_pairs: int
+    successful: int
+    failed: int
+    cache_hits: int
+    results: list[BatchMetricResultItem] = Field(default_factory=list)
+    errors: list[dict[str, str]] = Field(default_factory=list)
+    duration_ms: float
+
+
+class CacheStatsResponse(BaseModel):
+    """Response with cache statistics."""
+
+    segment_predictions: dict[str, Any] | None = None
+    metrics: dict[str, Any] | None = None
+
+
+class CacheClearResponse(BaseModel):
+    """Response from cache clear operation."""
+
+    cleared: dict[str, int] = Field(default_factory=dict)
+    message: str = "Caches cleared successfully"
+
+
+# ============================================================================
+# Session-Based Segment Editing Models
+# ============================================================================
+
+
+class SegmentEditSession(BaseModel):
+    """
+    An editing session for in-progress segment modifications.
+
+    Sessions allow users to make multiple edits before committing to ELAN export.
+    """
+
+    session_id: str = Field(
+        default_factory=lambda: str(uuid.uuid4()),
+        description="Unique session identifier",
+    )
+    created_at: str = Field(
+        default_factory=lambda: datetime.now().isoformat(),
+        description="ISO timestamp of session creation",
+    )
+    modified_at: str = Field(
+        default_factory=lambda: datetime.now().isoformat(),
+        description="ISO timestamp of last modification",
+    )
+    segments: list[SegmentData] = Field(
+        default_factory=list,
+        description="List of segments in this session",
+    )
+    source_path: str | None = Field(
+        default=None,
+        description="Original ELAN file path if loaded from file",
+    )
+    video_path: str | None = Field(
+        default=None,
+        description="Associated video path for playback",
+    )
+    is_dirty: bool = Field(
+        default=False,
+        description="Whether the session has unsaved changes",
+    )
+
+
+class CreateSessionRequest(BaseModel):
+    """Request to create a new editing session."""
+
+    source_path: str | None = Field(
+        default=None,
+        description="Optional ELAN file to load initial segments from",
+    )
+    video_path: str | None = Field(
+        default=None,
+        description="Optional video path to associate with session",
+    )
+    segments: list[SegmentData] | None = Field(
+        default=None,
+        description="Optional initial segments (alternative to loading from file)",
+    )
+
+
+class CreateSessionResponse(BaseModel):
+    """Response from session creation."""
+
+    session_id: str
+    created_at: str
+    segment_count: int
+    source_path: str | None = None
+    video_path: str | None = None
+
+
+class SessionSegmentsResponse(BaseModel):
+    """Response containing all segments in a session."""
+
+    session_id: str
+    segments: list[SegmentData]
+    count: int
+    is_dirty: bool
+    modified_at: str
+
+
+class UpdateSegmentRequest(BaseModel):
+    """Request to update a single segment's properties."""
+
+    start: float | None = Field(default=None, ge=0, description="New start time")
+    end: float | None = Field(default=None, description="New end time")
+    label: str | None = Field(default=None, description="New label")
+    confidence: float | None = Field(default=None, ge=0, le=1, description="New confidence")
+    tier: str | None = Field(default=None, min_length=1, description="New tier name")
+
+    @model_validator(mode="after")
+    def validate_at_least_one_field(self) -> "UpdateSegmentRequest":
+        """Validate that at least one field is being updated."""
+        if all(
+            v is None
+            for v in [self.start, self.end, self.label, self.confidence, self.tier]
+        ):
+            raise ValueError("At least one field must be provided for update")
+        return self
+
+
+class UpdateSegmentResponse(BaseModel):
+    """Response from segment update."""
+
+    success: bool
+    segment: SegmentData | None = None
+    error: str | None = None
+
+
+class DeleteSegmentResponse(BaseModel):
+    """Response from segment deletion."""
+
+    success: bool
+    deleted_id: str | None = None
+    remaining_count: int
+    error: str | None = None
+
+
+class AddSegmentRequest(BaseModel):
+    """Request to add a new segment to a session."""
+
+    start: float = Field(..., ge=0, description="Start time in seconds")
+    end: float = Field(..., description="End time in seconds")
+    label: str | None = Field(default=None, description="Optional segment label")
+    confidence: float | None = Field(default=None, ge=0, le=1, description="Optional confidence")
+    tier: str = Field(default="default", min_length=1, description="Tier name")
+
+    @model_validator(mode="after")
+    def validate_timing(self) -> "AddSegmentRequest":
+        """Validate that end > start."""
+        if self.end <= self.start:
+            raise ValueError(
+                f"End time ({self.end}) must be greater than start time ({self.start})"
+            )
+        return self
+
+
+class AddSegmentResponse(BaseModel):
+    """Response from adding a segment."""
+
+    success: bool
+    segment: SegmentData | None = None
+    total_count: int
+    error: str | None = None
+
+
+class SessionListResponse(BaseModel):
+    """Response listing all active sessions."""
+
+    sessions: list[SegmentEditSession]
+    total: int
+
+
+class DeleteSessionResponse(BaseModel):
+    """Response from session deletion."""
+
+    success: bool
+    session_id: str
+    message: str

@@ -176,6 +176,28 @@ export function Viewer() {
   const hasDataSource = dataSource.type !== 'none'
   const videos = dataSource.videos || []
 
+  // Refresh videos from data source if needed (after page reload)
+  useEffect(() => {
+    const needsRefresh = dataSource._needsVideoRefresh && dataSource.rootPath && videos.length === 0
+    if (needsRefresh) {
+      // Fetch videos from the stored root path
+      api.discoverVideos(dataSource.rootPath!, true)
+        .then((result) => {
+          if (result.videos && result.videos.length > 0) {
+            // Update data source with discovered videos
+            useAppStore.getState().setDataSource({
+              ...dataSource,
+              videos: result.videos,
+              _needsVideoRefresh: false,
+            })
+          }
+        })
+        .catch((err) => {
+          console.error('Failed to refresh videos:', err)
+        })
+    }
+  }, [dataSource._needsVideoRefresh, dataSource.rootPath, videos.length])
+
   // Check if features are extracted for current video
   const currentFeatures = useMemo(() => {
     if (!currentVideoPath) return null

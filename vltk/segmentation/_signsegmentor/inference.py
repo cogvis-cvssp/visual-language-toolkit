@@ -6,6 +6,8 @@ This module provides a lightweight inference wrapper that doesn't require
 the full training infrastructure of the original Transformer_Encoder.
 """
 
+import pathlib
+
 import torch
 import torch.nn as nn
 import numpy as np
@@ -141,7 +143,8 @@ class SignSegmentorInference(nn.Module):
         hamer_features: torch.Tensor,
         window_size: int = 50,
         subsample: int = 2,
-    ) -> torch.Tensor:
+        return_logits: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         """
         Run inference on angle and HaMeR features.
 
@@ -150,9 +153,11 @@ class SignSegmentorInference(nn.Module):
             hamer_features: HaMeR features tensor (T, hamer_input_size)
             window_size: Processing window size
             subsample: Subsampling factor (not applied here, handled externally)
+            return_logits: If True, also return raw logits for confidence computation
 
         Returns:
-            Frame-level sign predictions (T,)
+            If return_logits=False: Frame-level sign predictions (T,)
+            If return_logits=True: Tuple of (predictions (T,), logits (T, num_classes))
         """
         device = next(self.parameters()).device
 
@@ -200,6 +205,8 @@ class SignSegmentorInference(nn.Module):
         # Get predictions
         _, sign_predictions = torch.max(sign_level, dim=-1)
 
+        if return_logits:
+            return sign_predictions, sign_level
         return sign_predictions
 
     @classmethod
@@ -244,8 +251,12 @@ class SignSegmentorInference(nn.Module):
         )
 
         # Load checkpoint
-        # SECURITY: Use weights_only=True to prevent arbitrary code execution
-        checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
+        # NOTE: Using weights_only=False because PyTorch Lightning checkpoints from
+        # SignSegmentor contain many numpy types (dtypes, arrays, scalars) that are
+        # not in PyTorch's default safe list. The checkpoint is from a trusted
+        # research project. If loading untrusted checkpoints, consider validating
+        # the source or using a restricted unpickler.
+        checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
 
         # Get state dict - handle different checkpoint formats
         if "state_dict" in checkpoint:

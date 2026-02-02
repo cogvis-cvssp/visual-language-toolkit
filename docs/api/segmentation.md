@@ -2,9 +2,18 @@
 
 Automatic sign boundary detection in continuous videos.
 
+> **See also:** [Segmentation Pipeline Documentation](segmentation-pipeline.md) for detailed information on confidence scores, boundary uncertainties, and multi-threshold segmentation.
+
 ## Overview
 
 The segmentation module provides transformer-based sign boundary detection for continuous sign language videos. It identifies where individual signs start and end within a video stream.
+
+### Key Features
+
+- **Confidence Scores**: Per-segment confidence based on softmax probabilities
+- **Boundary Uncertainty**: Estimates of boundary timing precision
+- **Multi-threshold Segmentation**: Analyze sensitivity with different detection thresholds
+- **Post-processing**: Merge adjacent segments and filter by confidence
 
 ## SignSegmenter
 
@@ -177,3 +186,70 @@ The segmenter expects two feature types:
 - MANO-based hand representation features
 
 Both feature arrays should have the same number of frames (T).
+
+---
+
+## Confidence and Uncertainty
+
+### Per-Segment Confidence
+
+Segments now include confidence scores (0-1) computed from model probabilities:
+
+```python
+segments = segmenter.segment(
+    angle_features, hamer_features,
+    compute_confidence=True,  # Default
+)
+
+for seg in segments:
+    print(f"{seg.start:.2f}s - {seg.end:.2f}s: conf={seg.confidence:.2f}")
+```
+
+### Boundary Uncertainty
+
+Get detailed uncertainty estimates at segment boundaries:
+
+```python
+result = segmenter.segment_with_details(
+    angle_features, hamer_features,
+    fps=25.0,
+)
+
+for seg, unc in zip(result["segments"], result["boundary_uncertainties"]):
+    print(f"Segment {seg.start:.2f}s - {seg.end:.2f}s")
+    print(f"  Start uncertainty: {unc['start_uncertainty']:.3f}")
+    print(f"  End uncertainty: {unc['end_uncertainty']:.3f}")
+```
+
+### Multi-Threshold Segmentation
+
+Compare segmentation at different sensitivity levels:
+
+```python
+results = segmenter.segment_multi_threshold(
+    angle_features, hamer_features,
+    thresholds=[0.3, 0.5, 0.7],
+)
+
+for threshold, segs in results.items():
+    print(f"Threshold {threshold}: {len(segs)} segments")
+```
+
+---
+
+## REST API
+
+The `/api/segments/detect` endpoint supports enhanced parameters:
+
+```json
+{
+    "angle_features_path": "/path/to/angles.pt",
+    "hamer_features_path": "/path/to/hamer.lzma",
+    "fps": 25.0,
+    "compute_confidence": true,
+    "include_uncertainties": true,
+    "thresholds": [0.3, 0.5, 0.7]
+}
+```
+
+See [Segmentation Pipeline](segmentation-pipeline.md) for full API documentation.
