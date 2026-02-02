@@ -21,6 +21,7 @@ import {
   Loader2,
   Settings2,
   Info,
+  Keyboard,
 } from 'lucide-react'
 import { cn, formatTime } from '@/lib/utils'
 import { Button } from '@/components/ui/Button'
@@ -35,10 +36,15 @@ import {
   type DualTimelineSegment,
 } from '@/components/segmenter'
 import {
+  useKeyboardShortcuts,
+  SHORTCUT_HELP,
+} from '@/components/segmenter/hooks'
+import {
   useSegmenterStore,
   useGroundTruthSegments,
   usePredictedSegments,
   useSegmenterViewState,
+  useAppStore,
 } from '@/stores'
 import {
   useGroundTruthSegments as useGroundTruthSegmentsApi,
@@ -220,11 +226,15 @@ export function Segmenter() {
   const [showExportDialog, setShowExportDialog] = useState(false)
   const [selectedSegment, setSelectedSegment] = useState<DualTimelineSegment | null>(null)
   const [evaluationMetrics, setEvaluationMetrics] = useState<SegmentationMetrics | null>(null)
+  const [showShortcuts, setShowShortcuts] = useState(false)
 
   // Video playback state
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
+
+  // Notifications
+  const { addNotification } = useAppStore()
 
   // Store state
   const groundTruthSegments = useGroundTruthSegments()
@@ -288,6 +298,60 @@ export function Segmenter() {
     confidence: s.confidence,
   }))
 
+  // All segments combined for navigation
+  const allSegments = [...gtSegments, ...predSegments].sort((a, b) => a.start - b.start)
+
+  // Keyboard shortcuts (MAJ-005)
+  useKeyboardShortcuts({
+    enabled: true,
+    actions: {
+      onPlayPause: useCallback(() => {
+        setIsPlaying(prev => !prev)
+      }, []),
+      onSeekBackward: useCallback(() => {
+        setCurrentTime(prev => Math.max(0, prev - 0.1))
+      }, []),
+      onSeekForward: useCallback(() => {
+        setCurrentTime(prev => Math.min(duration, prev + 0.1))
+      }, [duration]),
+      onSeekBackwardLarge: useCallback(() => {
+        setCurrentTime(prev => Math.max(0, prev - 5))
+      }, []),
+      onSeekForwardLarge: useCallback(() => {
+        setCurrentTime(prev => Math.min(duration, prev + 5))
+      }, [duration]),
+      onGoToStart: useCallback(() => {
+        setCurrentTime(0)
+        timelineRef.current?.scrollToTime(0)
+      }, []),
+      onGoToEnd: useCallback(() => {
+        setCurrentTime(duration)
+        timelineRef.current?.scrollToTime(duration)
+      }, [duration]),
+      onDeselect: useCallback(() => {
+        setSelectedSegment(null)
+      }, []),
+      onPrevSegment: useCallback(() => {
+        if (allSegments.length === 0) return
+        // Find the segment ending just before current time
+        const prev = [...allSegments].reverse().find(s => s.end < currentTime)
+        if (prev) {
+          setCurrentTime(prev.start)
+          setSelectedSegment({ ...prev, source: gtSegments.includes(prev) ? 'ground_truth' : 'prediction' })
+        }
+      }, [allSegments, currentTime, gtSegments]),
+      onNextSegment: useCallback(() => {
+        if (allSegments.length === 0) return
+        // Find the segment starting just after current time
+        const next = allSegments.find(s => s.start > currentTime)
+        if (next) {
+          setCurrentTime(next.start)
+          setSelectedSegment({ ...next, source: gtSegments.includes(next) ? 'ground_truth' : 'prediction' })
+        }
+      }, [allSegments, currentTime, gtSegments]),
+    },
+  })
+
   // Sync duration to store
   useEffect(() => {
     if (duration > 0) {
@@ -328,7 +392,9 @@ export function Segmenter() {
   // Run AI prediction
   const handleRunPrediction = useCallback(() => {
     if (!anglesPath && !hamerPath) {
-      console.warn('Please provide at least angles or hamer features path')
+      addNotification('warning', 'Please provide at least angles or HaMeR features path', {
+        title: 'Missing Input',
+      })
       return
     }
 
@@ -337,14 +403,16 @@ export function Segmenter() {
       hamerFeaturesPath: hamerPath,
       fps: 25, // Default FPS, should be configurable
     })
-  }, [anglesPath, hamerPath, runPrediction])
+  }, [anglesPath, hamerPath, runPrediction, addNotification])
 
   // Run evaluation
   // Note: The API requires file paths. For in-memory evaluation,
   // segments need to be exported first, or we compute metrics client-side.
   const handleEvaluate = useCallback(() => {
     if (groundTruthSegments.length === 0 || predictedSegments.length === 0) {
-      console.warn('Need both ground truth and predictions to evaluate')
+      addNotification('warning', 'Need both ground truth and predictions to evaluate', {
+        title: 'Cannot Evaluate',
+      })
       return
     }
 
@@ -386,7 +454,7 @@ export function Segmenter() {
       }
       computeQuickMetrics()
     }
-  }, [groundTruthSegments, predictedSegments, gtSegments, predSegments, elanPath, runEvaluation])
+  }, [groundTruthSegments, predictedSegments, gtSegments, predSegments, elanPath, runEvaluation, addNotification])
 
   // Get all segments for export (predictions)
   const segmentsForExport = predSegments
@@ -413,6 +481,17 @@ export function Segmenter() {
 
         {/* Toolbar buttons */}
         <div className="flex items-center gap-2">
+          <Tooltip content="Keyboard shortcuts">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setShowShortcuts(prev => !prev)}
+              className={cn(showShortcuts && 'bg-muted')}
+            >
+              <Keyboard className="w-4 h-4" />
+            </Button>
+          </Tooltip>
+
           <Tooltip content="Load ground truth from ELAN file">
             <Button
               variant="outline"
@@ -599,6 +678,30 @@ export function Segmenter() {
               />
             </CardContent>
           </Card>
+
+          {/* Keyboard Shortcuts Panel (MAJ-005) */}
+          {showShortcuts && (
+            <Card className="m-4 mt-0 border-0 shadow-none bg-transparent">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <Keyboard className="w-4 h-4" />
+                  Keyboard Shortcuts
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <div className="p-4 space-y-1.5 max-h-48 overflow-auto">
+                  {SHORTCUT_HELP.map((shortcut, idx) => (
+                    <div key={idx} className="flex justify-between text-xs">
+                      <span className="text-muted-foreground">{shortcut.action}</span>
+                      <span className="font-mono bg-muted px-1.5 py-0.5 rounded text-[10px]">
+                        {shortcut.keys}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Quick Actions */}
           <div className="p-4 border-t mt-auto">
