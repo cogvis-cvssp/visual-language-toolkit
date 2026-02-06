@@ -197,7 +197,7 @@ export function NgramsAnalysis() {
                   max="20"
                   value={minFrequency}
                   onChange={(e) => setMinFrequency(parseInt(e.target.value))}
-                  className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer"
+                  className="w-full h-2 bg-muted rounded-sm appearance-none cursor-pointer"
                 />
                 <div className="flex justify-between text-xs text-muted-foreground mt-1">
                   <span>1</span>
@@ -300,7 +300,7 @@ export function NgramsAnalysis() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="border rounded-lg overflow-hidden">
+                <div className="border rounded-sm overflow-hidden">
                   {/* Header */}
                   <div className="grid grid-cols-12 gap-4 p-3 bg-muted font-medium text-sm">
                     <div className="col-span-1">#</div>

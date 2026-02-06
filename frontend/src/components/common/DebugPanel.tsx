@@ -93,7 +93,7 @@ export function DebugPanel({ isOpen, onClose }: DebugPanelProps) {
       case 'info':
         return <Info className="w-4 h-4 text-blue-500" />
       case 'debug':
-        return <Code className="w-4 h-4 text-gray-500" />
+        return <Code className="w-4 h-4 text-muted-foreground" />
     }
   }
 
@@ -106,7 +106,7 @@ export function DebugPanel({ isOpen, onClose }: DebugPanelProps) {
       case 'info':
         return 'bg-blue-500/10 border-blue-500/20 text-blue-600'
       case 'debug':
-        return 'bg-gray-500/10 border-gray-500/20 text-gray-600'
+        return 'bg-muted border-border text-muted-foreground'
     }
   }
 
@@ -203,7 +203,7 @@ export function DebugPanel({ isOpen, onClose }: DebugPanelProps) {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="h-9 px-3 rounded-md border bg-background text-sm"
+              className="h-9 px-3 rounded-sm border bg-background text-sm"
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>
@@ -214,7 +214,7 @@ export function DebugPanel({ isOpen, onClose }: DebugPanelProps) {
           </div>
 
           {/* Log entries */}
-          <div className="flex-1 overflow-auto border rounded-lg bg-muted/30">
+          <div className="flex-1 overflow-auto border rounded-sm bg-muted/30">
             {filteredEntries.length === 0 ? (
               <div className="flex items-center justify-center h-32 text-muted-foreground">
                 No log entries

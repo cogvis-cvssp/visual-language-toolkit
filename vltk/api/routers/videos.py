@@ -14,7 +14,7 @@ from pathlib import Path
 from fastapi import APIRouter, Header, HTTPException, Query
 from fastapi.responses import FileResponse, StreamingResponse
 
-from vltk.api.dependencies import validate_path
+from vltk.api.dependencies import safe_error_detail, validate_path
 from vltk.api.models import (
     VideoDiscoveryRequest,
     VideoDiscoveryResponse,
@@ -142,7 +142,7 @@ async def get_video_info_endpoint(path: str):
             ),
         }
     except Exception as e:
-        raise HTTPException(500, f"Failed to get video info: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to get video info", e))
 
 
 @router.get("/video/stream")

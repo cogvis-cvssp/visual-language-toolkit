@@ -144,7 +144,7 @@ const DEFAULT_TIER_COLORS: Record<string, { bg: string; text: string }> = {
   'translation': { bg: 'bg-emerald-500', text: 'text-emerald-100' },
   'sign-boundary': { bg: 'bg-orange-500', text: 'text-orange-100' },
   'caption': { bg: 'bg-yellow-500', text: 'text-yellow-100' },
-  'default': { bg: 'bg-gray-500', text: 'text-gray-100' },
+  'default': { bg: 'bg-muted-foreground', text: 'text-foreground' },
 }
 
 /** Source-specific styling */
@@ -237,7 +237,7 @@ function TimeRuler({
 
   return (
     <div
-      className="relative h-6 bg-slate-900/50 border-b border-slate-700/50 select-none"
+      className="relative h-6 bg-background/50 border-b border-border/50 select-none"
       style={{ height: RULER_HEIGHT }}
     >
       {marks.map(({ time, label, major }) => {
@@ -251,11 +251,11 @@ function TimeRuler({
             <div
               className={cn(
                 'w-px',
-                major ? 'h-4 bg-slate-400' : 'h-2 bg-slate-600'
+                major ? 'h-4 bg-muted-foreground' : 'h-2 bg-border'
               )}
             />
             {major && (
-              <span className="text-[9px] text-slate-400 mt-0.5 font-mono">
+              <span className="text-[9px] text-muted-foreground mt-0.5 font-mono">
                 {label}
               </span>
             )}
@@ -319,12 +319,12 @@ function SegmentBlock({
   const tooltipContent = (
     <div className="space-y-1">
       <div className="font-medium">{segment.label || '(no label)'}</div>
-      <div className="text-[10px] text-slate-300">
+      <div className="text-[10px] text-foreground">
         {formatTime(segment.start)} - {formatTime(segment.end)}
       </div>
-      <div className="text-[10px] text-slate-400">Tier: {segment.tier}</div>
+      <div className="text-[10px] text-muted-foreground">Tier: {segment.tier}</div>
       {segment.confidence !== undefined && (
-        <div className="text-[10px] text-slate-400">
+        <div className="text-[10px] text-muted-foreground">
           Confidence: {Math.round(segment.confidence * 100)}%
         </div>
       )}
@@ -363,9 +363,9 @@ function SegmentBlock({
           'hover:brightness-110',
           // Focus styles for WCAG 2.4.7 - Focus Visible
           // High contrast focus ring visible in both light and dark modes
-          'outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900',
-          'focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-900',
-          isSelected && `ring-2 ${sourceStyle.segmentRing} ring-offset-1 ring-offset-slate-900`,
+          'outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+          'focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-background',
+          isSelected && `ring-2 ${sourceStyle.segmentRing} ring-offset-1 ring-offset-background`,
           isHovered && 'brightness-125 scale-y-110'
         )}
         style={{
@@ -510,7 +510,7 @@ function TimelineTrack({
       <div
         ref={trackRef}
         className={cn(
-          'relative rounded-lg border overflow-hidden',
+          'relative rounded-sm border overflow-hidden',
           sourceStyle.trackBg,
           sourceStyle.trackBorder
         )}
@@ -523,7 +523,7 @@ function TimelineTrack({
       >
         {tierNames.length === 0 ? (
           <div
-            className="flex items-center justify-center text-xs text-slate-500"
+            className="flex items-center justify-center text-xs text-muted-foreground"
             style={{ height: trackHeight }}
             role="status"
             aria-live="polite"
@@ -543,7 +543,7 @@ function TimelineTrack({
             return (
               <div
                 key={tier}
-                className="relative border-b border-slate-700/30 last:border-b-0"
+                className="relative border-b border-border/30 last:border-b-0"
                 style={{ height: trackHeight }}
                 role="group"
                 aria-label={`${tier} tier`}
@@ -553,7 +553,7 @@ function TimelineTrack({
                   <span
                     className={cn('w-2 h-2 rounded-sm', tierColor.bg)}
                   />
-                  <span className="text-[9px] text-slate-400 font-medium">
+                  <span className="text-[9px] text-muted-foreground font-medium">
                     {tier}
                   </span>
                 </div>
@@ -719,7 +719,7 @@ function Minimap({
   return (
     <div
       ref={containerRef}
-      className="relative bg-slate-900/70 rounded border border-slate-700/50 cursor-pointer"
+      className="relative bg-background/70 rounded border border-border/50 cursor-pointer"
       style={{ height: MINIMAP_HEIGHT }}
       onClick={handleClick}
     >
@@ -731,7 +731,7 @@ function Minimap({
 
       {/* Divider line */}
       <div
-        className="absolute left-0 right-0 h-px bg-slate-600"
+        className="absolute left-0 right-0 h-px bg-border"
         style={{ top: MINIMAP_HEIGHT / 2 }}
       />
 
@@ -1185,7 +1185,7 @@ export const DualTimeline = forwardRef<DualTimelineHandle, DualTimelineProps>(
         <div className="flex items-center justify-between px-2">
           <div className="flex items-center gap-2">
             {/* Zoom controls */}
-            <div className="flex items-center gap-1 bg-slate-800 rounded px-1">
+            <div className="flex items-center gap-1 bg-muted rounded px-1">
               <Button
                 variant="ghost"
                 size="icon"
@@ -1195,7 +1195,7 @@ export const DualTimeline = forwardRef<DualTimelineHandle, DualTimelineProps>(
               >
                 <ZoomOut className="w-3 h-3" />
               </Button>
-              <span className="text-[10px] font-mono text-slate-400 min-w-[40px] text-center">
+              <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] text-center">
                 {zoom.toFixed(1)}x
               </span>
               <Button
@@ -1227,7 +1227,7 @@ export const DualTimeline = forwardRef<DualTimelineHandle, DualTimelineProps>(
                 size="sm"
                 className={cn(
                   'h-6 px-2 text-[10px]',
-                  synchronized ? 'text-emerald-400' : 'text-slate-400'
+                  synchronized ? 'text-emerald-400' : 'text-muted-foreground'
                 )}
                 onClick={() => onSynchronizedChange(!synchronized)}
               >
@@ -1258,7 +1258,7 @@ export const DualTimeline = forwardRef<DualTimelineHandle, DualTimelineProps>(
             >
               <ChevronLeft className="w-4 h-4" />
             </Button>
-            <span className="text-[10px] font-mono text-slate-400 px-2">
+            <span className="text-[10px] font-mono text-muted-foreground px-2">
               {formatTime(visibleRange.start)} - {formatTime(visibleRange.end)}
             </span>
             <Button
@@ -1279,7 +1279,7 @@ export const DualTimeline = forwardRef<DualTimelineHandle, DualTimelineProps>(
           </div>
 
           {/* Stats - shows visible/total for performance insight */}
-          <div className="flex items-center gap-4 text-[10px] text-slate-400">
+          <div className="flex items-center gap-4 text-[10px] text-muted-foreground">
             <span>
               <span className={SOURCE_STYLES.ground_truth.labelColor}>GT:</span>{' '}
               {visibleGroundTruth.length}/{groundTruthSegments.length}

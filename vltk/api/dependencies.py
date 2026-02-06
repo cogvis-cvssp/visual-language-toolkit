@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import threading
 import time
 from collections.abc import Callable
@@ -19,7 +20,7 @@ from fastapi import HTTPException
 # Rate limiting support (optional)
 try:
     from slowapi import Limiter
-    from slowapi.util import get_remote_address
+    from slowapi.util import get_remote_address  # noqa: F401
 
     RATE_LIMITING_AVAILABLE = True
 except ImportError:
@@ -89,6 +90,46 @@ if _user_home not in ALLOWED_ROOTS:
     ALLOWED_ROOTS.append(_user_home)
 
 
+def _redact_internal_paths(message: str) -> str:
+    """
+    Strip internal filesystem paths from error messages to prevent information leakage.
+
+    Replaces paths like /vol/research/... or /home/user/... with generic placeholders.
+    Preserves filenames (last path component) when they appear useful to the user.
+    """
+
+    # Match absolute Unix paths (at least 2 levels deep to avoid false positives)
+    # Captures paths like /vol/research/SignFeaturePool/features2/bslcp/file.h5
+    def _replace_path(match: re.Match) -> str:
+        full = match.group(0)
+        # Keep just the filename for user context
+        parts = full.rstrip("/").rsplit("/", 1)
+        if len(parts) > 1 and "." in parts[-1]:
+            return f"<server-path>/{parts[-1]}"
+        return "<server-path>"
+
+    return re.sub(r"/(?:vol|home|tmp|mnt|usr|etc|var|opt)/\S+", _replace_path, message)
+
+
+def safe_error_detail(operation: str, exc: Exception) -> str:
+    """
+    Build an HTTP error detail string that does not leak internal paths.
+
+    Logs the full error server-side, returns a sanitized message to the client.
+
+    Args:
+        operation: Human-readable description of the failed operation.
+        exc: The caught exception.
+
+    Returns:
+        A safe detail string for HTTPException.
+    """
+    full_msg = str(exc)
+    logger.error(f"{operation}: {full_msg}")
+    safe_msg = _redact_internal_paths(full_msg)
+    return f"{operation}: {safe_msg}"
+
+
 def validate_path(path: str, must_exist: bool = True, allow_creation: bool = False) -> Path:
     """
     Validate that a path is within allowed directories and optionally exists.
@@ -131,7 +172,7 @@ def validate_path(path: str, must_exist: bool = True, allow_creation: bool = Fal
         resolved = path_obj.resolve(strict=False)
     except (OSError, ValueError) as e:
         logger.warning(f"Path validation failed to resolve: {path[:100]} - {e}")
-        raise HTTPException(400, f"Invalid path: {e}")
+        raise HTTPException(400, "Invalid path: could not resolve")
 
     # Security: Re-check for '..' AFTER resolution (catches symlink attacks)
     # Compare resolved path string to ensure no traversal via symlinks
@@ -150,7 +191,7 @@ def validate_path(path: str, must_exist: bool = True, allow_creation: bool = Fal
     if allow_creation and not resolved.exists():
         parent = resolved.parent
         if not parent.exists():
-            raise HTTPException(400, f"Parent directory does not exist: {parent}")
+            raise HTTPException(400, "Parent directory does not exist")
         # Ensure parent is also within allowed roots
         if ALLOWED_ROOTS:
             parent_allowed = any(
@@ -180,6 +221,7 @@ DATASET_CACHE_TTL = 3600  # 1 hour (datasets are static, no need to reload frequ
 MAX_DATASET_CACHE_SIZE = 20
 MAX_SEGMENTS_CACHE_SIZE = 50
 MAX_VOCABULARY_CACHE_SIZE = 50
+MAX_USER_DATASET_CACHE_SIZE = 50
 
 # User connection cache
 _user_dataset_cache: dict[tuple[str, str], tuple[Any, float]] = {}
@@ -213,7 +255,7 @@ def _get_user_connected_dataset(name: str, split: str = "all") -> Any:
 
     try:
         if not connections_file.exists():
-            raise HTTPException(404, f"No connections file found")
+            raise HTTPException(404, "No connections file found")
         with open(connections_file) as f:
             connections = json.load(f)
     except Exception as e:
@@ -299,9 +341,12 @@ def _get_user_connected_dataset(name: str, split: str = "all") -> Any:
 
     dataset = UserDataset(sample_ids, video_root, annotation_root, name)
 
-    # Cache it
+    # Cache it (with size limit to prevent unbounded memory growth)
     with _user_dataset_cache_lock:
         _user_dataset_cache[key] = (dataset, current_time)
+    _evict_oldest_cache_entry(
+        _user_dataset_cache, _user_dataset_cache_lock, MAX_USER_DATASET_CACHE_SIZE
+    )
 
     return dataset
 
@@ -375,11 +420,12 @@ def get_cached_dataset(name: str, split: str = "all") -> Any:
         # Dataset failed to initialize - likely because the default path doesn't exist
         # This means the dataset needs to be connected first
         from vltk.exceptions import DatasetNotFoundError
+
         if isinstance(e, DatasetNotFoundError):
             raise HTTPException(
                 400,
                 f"Dataset '{name}' is not connected. Please connect this dataset first by "
-                f"configuring the video, annotation, and feature paths on the Datasets page."
+                f"configuring the video, annotation, and feature paths on the Datasets page.",
             )
         # Re-raise other errors with more context
         raise HTTPException(500, f"Failed to load dataset '{name}': {e}")

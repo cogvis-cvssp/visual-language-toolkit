@@ -350,7 +350,7 @@ export function QualityAnalysis() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <div className="border rounded-lg overflow-hidden">
+                    <div className="border rounded-sm overflow-hidden">
                       {/* Header */}
                       <div className="grid grid-cols-12 gap-2 p-3 bg-muted font-medium text-sm">
                         <div className="col-span-1">Status</div>
@@ -417,13 +417,13 @@ export function QualityAnalysis() {
                     </CardHeader>
                     <CardContent>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                        <div className="p-4 bg-muted rounded-lg">
+                        <div className="p-4 bg-muted rounded-sm">
                           <p className="text-2xl font-bold">
                             {selectedVideo.total_frames.toLocaleString()}
                           </p>
                           <p className="text-xs text-muted-foreground">Total Frames</p>
                         </div>
-                        <div className="p-4 bg-muted rounded-lg">
+                        <div className="p-4 bg-muted rounded-sm">
                           <p
                             className={`text-2xl font-bold ${getStatusColor(
                               selectedVideo.hand_detection_rate
@@ -433,7 +433,7 @@ export function QualityAnalysis() {
                           </p>
                           <p className="text-xs text-muted-foreground">Hand Detection</p>
                         </div>
-                        <div className="p-4 bg-muted rounded-lg">
+                        <div className="p-4 bg-muted rounded-sm">
                           <p
                             className={`text-2xl font-bold ${getStatusColor(
                               selectedVideo.body_detection_rate
@@ -443,7 +443,7 @@ export function QualityAnalysis() {
                           </p>
                           <p className="text-xs text-muted-foreground">Body Detection</p>
                         </div>
-                        <div className="p-4 bg-muted rounded-lg">
+                        <div className="p-4 bg-muted rounded-sm">
                           <p className="text-2xl font-bold">
                             {selectedVideo.mean_hand_confidence.toFixed(1)}%
                           </p>
@@ -522,7 +522,7 @@ export function QualityAnalysis() {
                           .map((video) => (
                             <div
                               key={video.video_id}
-                              className="p-4 border rounded-lg"
+                              className="p-4 border rounded-sm"
                             >
                               <div className="flex items-center justify-between mb-2">
                                 <div className="flex items-center gap-2">

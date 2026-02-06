@@ -338,7 +338,7 @@ export function CrossDatasetAnalysis() {
                 max="10"
                 value={contextSize}
                 onChange={(e) => setContextSize(parseInt(e.target.value))}
-                className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer"
+                className="w-full h-2 bg-muted rounded-sm appearance-none cursor-pointer"
               />
             </div>
 
@@ -615,7 +615,7 @@ function MatchEntry({ entry, dataset, navigate }: MatchEntryProps) {
   const hasStartTime = entry.start_time !== undefined
 
   return (
-    <div className="flex items-center gap-2 p-3 bg-muted/50 hover:bg-muted rounded-lg transition-colors group">
+    <div className="flex items-center gap-2 p-3 bg-muted/50 hover:bg-muted rounded-sm transition-colors group">
       {/* Sample Info */}
       <div className="w-32 flex-shrink-0">
         <div className="text-xs font-mono text-muted-foreground truncate" title={entry.sample_id}>

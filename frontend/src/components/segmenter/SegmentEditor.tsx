@@ -622,7 +622,7 @@ export function SegmentEditor({
           onClick={() => setShowShortcutsModal(false)}
         >
           <div
-            className="bg-card border rounded-lg shadow-lg w-80 max-h-[80vh] overflow-hidden"
+            className="bg-card border rounded-sm shadow-lg w-80 max-h-[80vh] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between p-3 border-b">

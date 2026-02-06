@@ -25,3 +25,7 @@ export { ServerTerminal } from './ServerTerminal'
 
 // File upload
 export { FileUpload } from './FileUpload'
+
+// Tool card
+export { ToolCard } from './ToolCard'
+export type { ToolCardProps } from './ToolCard'

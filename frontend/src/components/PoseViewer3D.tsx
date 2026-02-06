@@ -140,7 +140,7 @@ export function PoseViewer3D({
     return (
       <div
         style={{ width, height }}
-        className="flex items-center justify-center bg-muted/50 rounded-lg"
+        className="flex items-center justify-center bg-muted/50 rounded-sm"
       >
         <div className="text-center text-muted-foreground">
           <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mx-auto mb-2" />
@@ -155,7 +155,7 @@ export function PoseViewer3D({
     return (
       <div
         style={{ width, height }}
-        className="flex items-center justify-center bg-muted/50 rounded-lg"
+        className="flex items-center justify-center bg-muted/50 rounded-sm"
       >
         <div className="text-center text-muted-foreground p-4">
           <AlertCircle className="w-8 h-8 mx-auto mb-2" />
@@ -174,7 +174,7 @@ export function PoseViewer3D({
     return (
       <div
         style={{ width, height }}
-        className="relative bg-gradient-to-br from-slate-900 to-slate-800 rounded-lg overflow-hidden"
+        className="relative bg-gradient-to-br from-background to-card rounded-sm overflow-hidden"
       >
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
@@ -200,18 +200,18 @@ export function PoseViewer3D({
               </svg>
             </div>
 
-            <div className="mt-4 text-xs text-slate-400">
+            <div className="mt-4 text-xs text-muted-foreground">
               <p className="font-mono">{mode === 'mesh' ? 'MESH_VIEW' : '3D_SKELETON'}</p>
               <p className="mt-1">Frame: {frame}</p>
               <p className="text-yellow-400 mt-2">No detection in this frame</p>
-              {wilorPath && <p className="text-slate-500 text-[10px] truncate max-w-[200px]">{wilorPath.split('/').pop()}</p>}
-              {nlfPath && <p className="text-slate-500 text-[10px] truncate max-w-[200px]">{nlfPath.split('/').pop()}</p>}
+              {wilorPath && <p className="text-muted-foreground text-[10px] truncate max-w-[200px]">{wilorPath.split('/').pop()}</p>}
+              {nlfPath && <p className="text-muted-foreground text-[10px] truncate max-w-[200px]">{nlfPath.split('/').pop()}</p>}
             </div>
           </div>
         </div>
 
         {/* Mode indicator */}
-        <div className="absolute top-2 right-2 px-2 py-1 bg-slate-800/80 rounded text-xs text-slate-300 font-mono">
+        <div className="absolute top-2 right-2 px-2 py-1 bg-card/80 rounded text-xs text-foreground font-mono">
           {mode === 'mesh' ? 'MESH' : '3D'}
         </div>
       </div>
@@ -227,7 +227,7 @@ export function PoseViewer3D({
       fallback={
         <div
           style={{ width, height }}
-          className="flex items-center justify-center bg-muted/50 rounded-lg"
+          className="flex items-center justify-center bg-muted/50 rounded-sm"
         >
           <div className="text-center text-muted-foreground">
             <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mx-auto mb-2" />

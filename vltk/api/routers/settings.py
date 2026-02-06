@@ -16,9 +16,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, File as FastAPIFile, HTTPException, Query, Request, UploadFile
+from fastapi import APIRouter, HTTPException, Query, Request, UploadFile
+from fastapi import File as FastAPIFile
 
-from vltk.api.dependencies import rate_limit
+from vltk.api.dependencies import rate_limit, safe_error_detail
 from vltk.api.models import UserSettings, WeightStatus
 
 router = APIRouter(tags=["settings"])
@@ -92,7 +93,7 @@ async def save_user_settings(settings: UserSettings) -> dict[str, str]:
         return {"status": "saved", "path": str(SETTINGS_FILE)}
     except Exception as e:
         add_server_log("ERROR", f"Failed to save settings: {e}", "settings")
-        raise HTTPException(500, f"Failed to save settings: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to save settings", e))
 
 
 # ============================================================================
@@ -158,7 +159,7 @@ async def upload_file(file: UploadFile = FastAPIFile(...)):
         }
     except Exception as e:
         add_server_log("ERROR", f"Upload failed: {e}", "upload")
-        raise HTTPException(500, f"Failed to save file: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to save file", e))
 
 
 @router.get("/api/uploads")
@@ -202,7 +203,7 @@ async def delete_upload(filename: str):
         add_server_log("INFO", f"File deleted: {filename}", "upload")
         return {"status": "deleted", "filename": filename}
     except Exception as e:
-        raise HTTPException(500, f"Failed to delete file: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to delete file", e))
 
 
 # ============================================================================
@@ -232,7 +233,6 @@ async def get_weights_status() -> dict[str, WeightStatus]:
 @rate_limit("1000/minute")
 async def health_check(request: Request):
     """Health check endpoint. Rate limited to 1000 requests per minute."""
-    add_server_log("DEBUG", "Health check", "health")
     return {"status": "healthy", "timestamp": datetime.now().isoformat()}
 
 

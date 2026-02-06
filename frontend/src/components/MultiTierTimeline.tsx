@@ -15,7 +15,7 @@ const TIER_COLORS: Record<string, { bg: string; text: string; label: string }> =
   'translation': { bg: 'bg-emerald-500', text: 'text-emerald-500', label: 'Translation' },
   'sign-boundary': { bg: 'bg-orange-500', text: 'text-orange-500', label: 'Boundaries' },
   'caption': { bg: 'bg-yellow-500', text: 'text-yellow-500', label: 'Caption' },
-  'default': { bg: 'bg-gray-500', text: 'text-gray-500', label: 'Other' },
+  'default': { bg: 'bg-muted-foreground', text: 'text-muted-foreground', label: 'Other' },
 }
 
 function getTierStyle(tier: string) {

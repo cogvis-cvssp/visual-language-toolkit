@@ -51,7 +51,7 @@ export function JobMonitorPanel({
     if (log.includes('SUCCESS') || log.includes('Completed') || log.includes('saved')) {
       return 'text-green-400'
     }
-    return 'text-gray-300'
+    return 'text-foreground'
   }
 
   return (
@@ -103,10 +103,10 @@ export function JobMonitorPanel({
         {activeJobId ? (
           <>
             <div className="shrink-0 flex items-center justify-between px-4 py-2 border-b bg-zinc-900">
-              <span className="font-mono text-xs text-gray-400">
+              <span className="font-mono text-xs text-muted-foreground">
                 {activeJobId.slice(0, 12)}...
               </span>
-              <label className="flex items-center gap-2 text-xs text-gray-400 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
                 <input
                   type="checkbox"
                   checked={autoScroll}
@@ -129,7 +129,7 @@ export function JobMonitorPanel({
                   ))}
                 </div>
               ) : (
-                <div className="text-gray-500">Waiting for output...</div>
+                <div className="text-muted-foreground">Waiting for output...</div>
               )}
             </div>
           </>

@@ -66,14 +66,14 @@ function Toast({ notification, onDismiss }: ToastProps) {
 
   const colorMap = {
     success: 'text-green-500 bg-green-500/10 border-green-500/30',
-    error: 'text-red-500 bg-red-500/10 border-red-500/30',
+    error: 'text-destructive bg-destructive/10 border-destructive/30',
     warning: 'text-yellow-500 bg-yellow-500/10 border-yellow-500/30',
     info: 'text-blue-500 bg-blue-500/10 border-blue-500/30',
   }
 
   const progressColorMap = {
     success: 'bg-green-500',
-    error: 'bg-red-500',
+    error: 'bg-destructive',
     warning: 'bg-yellow-500',
     info: 'bg-blue-500',
   }

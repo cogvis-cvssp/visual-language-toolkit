@@ -168,7 +168,7 @@ export function PoseViewer2D({
       ref={canvasRef}
       width={width}
       height={height}
-      className={cn('pose-canvas rounded-lg', className)}
+      className={cn('pose-canvas rounded-sm', className)}
     />
   )
 }

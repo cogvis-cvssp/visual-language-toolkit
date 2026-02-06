@@ -56,7 +56,7 @@ function NotificationItem({ notification }: NotificationItemProps) {
 
   const colorMap = {
     success: 'text-green-500',
-    error: 'text-red-500',
+    error: 'text-destructive',
     warning: 'text-yellow-500',
     info: 'text-blue-500',
   }
@@ -147,7 +147,7 @@ export function NotificationHistory() {
           <span
             className={cn(
               'absolute -top-0.5 -right-0.5 w-4 h-4 text-[9px] font-bold flex items-center justify-center',
-              errorCount > 0 ? 'bg-red-500 text-white' : 'bg-primary text-primary-foreground'
+              errorCount > 0 ? 'bg-destructive text-destructive-foreground' : 'bg-primary text-primary-foreground'
             )}
             aria-hidden="true"
           >

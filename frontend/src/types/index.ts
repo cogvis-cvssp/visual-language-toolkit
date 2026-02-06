@@ -190,12 +190,13 @@ export interface VocabularyStats {
   frequencies: Record<string, number>
 }
 
-// Metrics types
+// Metrics types — canonical definition, camelCase to match JS conventions.
+// The backend returns snake_case; API layers must transform before returning this type.
 export interface SegmentationMetrics {
-  boundary_precision: number
-  boundary_recall: number
-  boundary_f1: number
-  mean_iou: number
+  boundaryPrecision: number
+  boundaryRecall: number
+  boundaryF1: number
+  meanIou: number
 }
 
 // UI state types

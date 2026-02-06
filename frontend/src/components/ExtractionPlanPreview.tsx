@@ -84,7 +84,7 @@ export function ExtractionPlanPreview({
             <div
               className={cn(
                 'px-2 py-1 text-[10px] font-mono text-white',
-                FEATURE_COLORS[step.feature_type] || 'bg-gray-500'
+                FEATURE_COLORS[step.feature_type] || 'bg-muted'
               )}
             >
               {step.feature_type}
@@ -111,7 +111,7 @@ export function ExtractionPlanPreview({
             <div
               className={cn(
                 'w-6 h-6 flex items-center justify-center text-white text-xs font-mono',
-                FEATURE_COLORS[step.feature_type] || 'bg-gray-500'
+                FEATURE_COLORS[step.feature_type] || 'bg-muted'
               )}
             >
               {step.order}

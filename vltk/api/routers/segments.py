@@ -16,7 +16,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, WebSocket, WebSocketDisconnect
 
-from vltk.api.dependencies import validate_path
+from vltk.api.dependencies import safe_error_detail, validate_path
 from vltk.api.models import (
     AddSegmentRequest,
     AddSegmentResponse,
@@ -42,10 +42,10 @@ from vltk.api.models import (
     SegmentationDetailedResponse,
     SegmentationEvalRequest,
     SegmentationEvalResponse,
-    SegmentationRequest,
+    SegmentationJobListResponse,
     SegmentationJobRequest,
     SegmentationJobResponse,
-    SegmentationJobListResponse,
+    SegmentationRequest,
     SegmentData,
     SegmentEditSession,
     SegmentMatchData,
@@ -55,19 +55,18 @@ from vltk.api.models import (
     UpdateSegmentResponse,
 )
 from vltk.api.routers.jobs import (
-    JobType,
+    JobCancelledException,
     JobStatus,
-    get_job_registry,
+    JobType,
+    check_cancellation,
     create_gpu_job,
-    mark_job_started,
-    update_job_progress,
+    get_job_registry,
+    mark_job_cancelled,
     mark_job_completed,
     mark_job_failed,
-    mark_job_cancelled,
-    is_job_cancelled,
-    check_cancellation,
-    JobCancelledException,
+    mark_job_started,
     release_gpu_memory,
+    update_job_progress,
 )
 
 router = APIRouter(prefix="/api/segments", tags=["segments"])
@@ -202,7 +201,7 @@ async def create_editing_session(request: CreateSessionRequest | None = None):
                 for s in loaded_segments
             ]
         except Exception as e:
-            raise HTTPException(500, f"Failed to load segments from file: {e}")
+            raise HTTPException(500, safe_error_detail("Failed to load segments from file", e))
     elif request.segments:
         segments = request.segments
 
@@ -459,29 +458,11 @@ async def detect_segments(request: SegmentationRequest):
         )
 
         # Load features
-        import lzma
-        import numpy as np
-        import torch
+        from vltk.segmentation.segmenter import load_segmentation_features
 
-        # Load angle features
-        angle_data = torch.load(request.angle_features_path, weights_only=False)
-        if isinstance(angle_data, dict):
-            angles = np.concatenate(
-                [
-                    angle_data.get("body_angles", np.zeros((1, 22))),
-                    angle_data.get("right_angles", np.zeros((1, 41))),
-                    angle_data.get("left_angles", np.zeros((1, 41))),
-                ],
-                axis=-1,
-            )
-        else:
-            angles = angle_data.numpy() if hasattr(angle_data, "numpy") else angle_data
-
-        # Load HaMeR features using safe loader
-        from vltk.segmentation.segmenter import _safe_pickle_load
-        with lzma.open(request.hamer_features_path, "rb") as f:
-            hamer_data = _safe_pickle_load(f)
-        hamer = hamer_data.get("features", hamer_data)
+        angles, hamer = load_segmentation_features(
+            request.angle_features_path, request.hamer_features_path
+        )
 
         # Prepare response
         response_data = {
@@ -559,7 +540,7 @@ async def detect_segments(request: SegmentationRequest):
 
     except Exception as e:
         logger.exception("Segmentation failed")
-        raise HTTPException(500, f"Segmentation failed: {e}")
+        raise HTTPException(500, safe_error_detail("Segmentation failed", e))
 
 
 @router.post("/evaluate", response_model=SegmentationEvalResponse)
@@ -695,7 +676,7 @@ async def evaluate_segments(request: SegmentationEvalRequest):
 
     except Exception as e:
         logger.exception("Evaluation failed")
-        raise HTTPException(500, f"Evaluation failed: {e}")
+        raise HTTPException(500, safe_error_detail("Evaluation failed", e))
 
 
 @router.get("/load")
@@ -725,7 +706,7 @@ async def load_segments(path: str):
             "count": len(segments),
         }
     except Exception as e:
-        raise HTTPException(500, f"Failed to load segments: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to load segments", e))
 
 
 @router.post("/export")
@@ -765,7 +746,7 @@ async def export_segments(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(400, f"Invalid output path: {e}")
+        raise HTTPException(400, safe_error_detail("Invalid output path", e))
 
     # Validate video path if provided (security: prevent path traversal)
     validated_video_path: str | None = None
@@ -778,7 +759,7 @@ async def export_segments(
         except HTTPException:
             raise
         except Exception as e:
-            raise HTTPException(400, f"Invalid video path: {e}")
+            raise HTTPException(400, safe_error_detail("Invalid video path", e))
 
     try:
         segment_list = SegmentList(
@@ -818,7 +799,7 @@ async def export_segments(
         )
     except Exception as e:
         logger.exception(f"Export failed: {e}")
-        raise HTTPException(500, f"Export failed: {e}")
+        raise HTTPException(500, safe_error_detail("Export failed", e))
 
 
 @router.post("/export-with-tier")
@@ -855,7 +836,6 @@ async def export_segments_with_tier(
     Returns:
         Export result with status, paths, and preview info
     """
-    from pathlib import Path
 
     from vltk.data.core import Segment, SegmentList
     from vltk.io.safe_write import safe_add_tier_to_eaf, safe_write_eaf
@@ -870,7 +850,7 @@ async def export_segments_with_tier(
         except HTTPException:
             raise
         except Exception as e:
-            raise HTTPException(400, f"Invalid video path: {e}")
+            raise HTTPException(400, safe_error_detail("Invalid video path", e))
 
     try:
         # Convert API models to internal data structures
@@ -899,9 +879,7 @@ async def export_segments_with_tier(
             # Validate output path if provided
             output_path_obj = None
             if output_path:
-                output_path_obj = validate_path(
-                    output_path, must_exist=False, allow_creation=True
-                )
+                output_path_obj = validate_path(output_path, must_exist=False, allow_creation=True)
 
             # Use safe add tier operation
             result = safe_add_tier_to_eaf(
@@ -929,9 +907,7 @@ async def export_segments_with_tier(
                     "output_path is required when creating a new ELAN file",
                 )
 
-            validated_path = validate_path(
-                output_path, must_exist=False, allow_creation=True
-            )
+            validated_path = validate_path(output_path, must_exist=False, allow_creation=True)
 
             result_path = safe_write_eaf(
                 segment_list,
@@ -956,7 +932,7 @@ async def export_segments_with_tier(
         raise HTTPException(400, str(e))
     except Exception as e:
         logger.exception("Export with tier failed")
-        raise HTTPException(500, f"Export failed: {e}")
+        raise HTTPException(500, safe_error_detail("Export failed", e))
 
 
 @router.get("/elan-info")
@@ -980,7 +956,7 @@ async def get_elan_info(path: str):
             "media_files": metadata.get("media_files", []),
         }
     except Exception as e:
-        raise HTTPException(500, f"Failed to read ELAN file: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to read ELAN file", e))
 
 
 # ============================================================================
@@ -1031,7 +1007,7 @@ async def list_tiers(path: str):
         )
     except Exception as e:
         logger.exception("Failed to list tiers")
-        raise HTTPException(500, f"Failed to list tiers: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to list tiers", e))
 
 
 @router.post("/safe-add-tier", response_model=SafeAddTierResponse)
@@ -1114,7 +1090,7 @@ async def safe_add_tier_endpoint(request: SafeAddTierRequest):
         raise HTTPException(500, str(e))
     except Exception as e:
         logger.exception("Safe tier addition failed")
-        raise HTTPException(500, f"Failed to add tier: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to add tier", e))
 
 
 @router.post("/merge-tiers", response_model=MergeTiersResponse)
@@ -1191,7 +1167,7 @@ async def merge_tiers_endpoint(request: MergeTiersRequest):
         raise HTTPException(400, str(e))
     except Exception as e:
         logger.exception("Tier merge failed")
-        raise HTTPException(500, f"Failed to merge tiers: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to merge tiers", e))
 
 
 # ============================================================================
@@ -1222,12 +1198,14 @@ async def batch_update_segments_endpoint(request: BatchSegmentUpdateRequest):
     validated_video_path: str | None = None
     if request.video_path:
         try:
-            validated_video = validate_path(request.video_path, must_exist=False, allow_creation=False)
+            validated_video = validate_path(
+                request.video_path, must_exist=False, allow_creation=False
+            )
             validated_video_path = str(validated_video)
         except HTTPException:
             raise
         except Exception as e:
-            raise HTTPException(400, f"Invalid video path: {e}")
+            raise HTTPException(400, safe_error_detail("Invalid video path", e))
 
     # Convert SegmentData to dicts for the batch function
     segment_dicts = [
@@ -1259,7 +1237,7 @@ async def batch_update_segments_endpoint(request: BatchSegmentUpdateRequest):
         )
     except Exception as e:
         logger.exception("Batch segment update failed")
-        raise HTTPException(500, f"Batch update failed: {e}")
+        raise HTTPException(500, safe_error_detail("Batch update failed", e))
 
 
 @router.post("/batch/metrics", response_model=BatchMetricsResponse)
@@ -1288,10 +1266,7 @@ async def batch_compute_metrics_endpoint(request: BatchMetricsRequest):
 
     try:
         # Convert to tuple format expected by batch function
-        pairs = [
-            (pair.predictions_path, pair.references_path)
-            for pair in request.segment_pairs
-        ]
+        pairs = [(pair.predictions_path, pair.references_path) for pair in request.segment_pairs]
 
         result = batch_compute_metrics(
             segment_pairs=pairs,
@@ -1325,7 +1300,7 @@ async def batch_compute_metrics_endpoint(request: BatchMetricsRequest):
         )
     except Exception as e:
         logger.exception("Batch metrics computation failed")
-        raise HTTPException(500, f"Batch metrics failed: {e}")
+        raise HTTPException(500, safe_error_detail("Batch metrics failed", e))
 
 
 @router.post("/evaluate/cached")
@@ -1377,7 +1352,7 @@ async def evaluate_segments_cached(request: SegmentationEvalRequest):
 
         return {"metrics": metrics, "cached": False}
     except Exception as e:
-        raise HTTPException(500, f"Evaluation failed: {e}")
+        raise HTTPException(500, safe_error_detail("Evaluation failed", e))
 
 
 # ============================================================================
@@ -1458,9 +1433,7 @@ async def validate_segments_endpoint(
     total_duration = None
     if segments:
         total_duration = sum(
-            s.end - s.start
-            for s in segments
-            if s.start is not None and s.end is not None
+            s.end - s.start for s in segments if s.start is not None and s.end is not None
         )
 
     return SegmentValidationResponse(
@@ -1698,7 +1671,7 @@ async def export_segments_validated(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(400, f"Invalid output path: {e}")
+        raise HTTPException(400, safe_error_detail("Invalid output path", e))
 
     # Validate video path if provided (security: prevent path traversal)
     validated_video_path: str | None = None
@@ -1709,7 +1682,7 @@ async def export_segments_validated(
         except HTTPException:
             raise
         except Exception as e:
-            raise HTTPException(400, f"Invalid video path: {e}")
+            raise HTTPException(400, safe_error_detail("Invalid video path", e))
 
     # Convert to internal format
     segment_list = SegmentList(
@@ -1759,7 +1732,7 @@ async def export_segments_validated(
         }
     except Exception as e:
         logger.exception("Export failed")
-        raise HTTPException(500, f"Export failed: {e}")
+        raise HTTPException(500, safe_error_detail("Export failed", e))
 
 
 # ============================================================================
@@ -1873,9 +1846,7 @@ async def get_segmentation_job(job_id: str):
 
     # Include results if completed
     if job.status == JobStatus.COMPLETED and job.result:
-        response.segments = [
-            SegmentData(**seg) for seg in job.result.get("segments", [])
-        ]
+        response.segments = [SegmentData(**seg) for seg in job.result.get("segments", [])]
         response.segment_count = job.result.get("segment_count", 0)
         response.output_path = job.result.get("output_path")
 
@@ -2014,15 +1985,17 @@ async def segmentation_job_progress(websocket: WebSocket, job_id: str):
 
     try:
         # Send initial state
-        await websocket.send_json({
-            "type": "initial",
-            "job_id": job.job_id,
-            "status": job.status.value,
-            "progress_percent": job.progress_percent,
-            "current_step": job.current_step,
-            "processed_frames": job.processed_items,
-            "total_frames": job.metadata.get("total_frames", 0),
-        })
+        await websocket.send_json(
+            {
+                "type": "initial",
+                "job_id": job.job_id,
+                "status": job.status.value,
+                "progress_percent": job.progress_percent,
+                "current_step": job.current_step,
+                "processed_frames": job.processed_items,
+                "total_frames": job.metadata.get("total_frames", 0),
+            }
+        )
 
         # Poll and send updates
         while True:
@@ -2108,37 +2081,14 @@ async def run_segmentation_job(
         # Check for cancellation
         check_cancellation(job_id)
 
-        # Import required modules
-        import lzma
-        import numpy as np
-        import torch
+        # Load features
+        update_job_progress(job_id, 0, "Loading features", 10.0)
 
-        # Load angle features
-        update_job_progress(job_id, 0, "Loading angle features", 10.0)
+        from vltk.segmentation.segmenter import load_segmentation_features
 
-        angle_data = torch.load(angle_path, weights_only=False)
-        if isinstance(angle_data, dict):
-            angles = np.concatenate(
-                [
-                    angle_data.get("body_angles", np.zeros((1, 22))),
-                    angle_data.get("right_angles", np.zeros((1, 41))),
-                    angle_data.get("left_angles", np.zeros((1, 41))),
-                ],
-                axis=-1,
-            )
-        else:
-            angles = angle_data.numpy() if hasattr(angle_data, "numpy") else angle_data
+        angles, hamer = load_segmentation_features(angle_path, hamer_path)
 
         check_cancellation(job_id)
-
-        # Load HaMeR features
-        update_job_progress(job_id, 0, "Loading HaMeR features", 15.0)
-
-        from vltk.segmentation.segmenter import _safe_pickle_load
-
-        with lzma.open(hamer_path, "rb") as f:
-            hamer_data = _safe_pickle_load(f)
-        hamer = hamer_data.get("features", hamer_data)
 
         # Get frame count
         total_frames = min(len(angles), len(hamer))
@@ -2193,9 +2143,7 @@ async def run_segmentation_job(
                         continue
 
                 if not checkpoint_found:
-                    raise ValueError(
-                        "No model checkpoint found. Please specify model_path."
-                    )
+                    raise ValueError("No model checkpoint found. Please specify model_path.")
 
         check_cancellation(job_id)
 
@@ -2281,7 +2229,6 @@ async def _run_segmentation_with_progress(
     This is a wrapper that provides progress reporting during the
     segmentation inference phase.
     """
-    import numpy as np
     import torch
 
     # Check for cancellation before starting

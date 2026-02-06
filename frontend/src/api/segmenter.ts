@@ -393,19 +393,9 @@ export async function getExistingElanTiers(path: string): Promise<ElanFileInfo> 
 // Segment Evaluation
 // ============================================================================
 
-/**
- * Segmentation evaluation metrics
- */
-export interface SegmentationMetrics {
-  /** Boundary precision (0-1) */
-  boundaryPrecision: number
-  /** Boundary recall (0-1) */
-  boundaryRecall: number
-  /** Boundary F1 score (0-1) */
-  boundaryF1: number
-  /** Mean Intersection over Union */
-  meanIou: number
-}
+// Import canonical SegmentationMetrics from types (single source of truth)
+import type { SegmentationMetrics } from '@/types'
+export type { SegmentationMetrics }
 
 /**
  * Options for evaluating segmentation predictions

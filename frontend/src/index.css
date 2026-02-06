@@ -540,7 +540,7 @@
    Pose Viewer Styles
    ============================================ */
 .pose-canvas {
-  @apply bg-slate-950 border border-border;
+  @apply bg-background border border-border;
   border-radius: var(--radius-base);
 }
 

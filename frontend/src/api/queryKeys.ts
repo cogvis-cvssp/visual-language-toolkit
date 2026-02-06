@@ -29,16 +29,6 @@ export const queryKeys = {
   },
 
   // ============================================================================
-  // Connections
-  // ============================================================================
-  connections: {
-    all: ['dataset-connections'] as const,
-    list: () => [...queryKeys.connections.all, 'list'] as const,
-    validation: () => [...queryKeys.connections.all, 'validation'] as const,
-    videos: (name: string) => [...queryKeys.connections.all, 'videos', name] as const,
-  },
-
-  // ============================================================================
   // Health & Status
   // ============================================================================
   health: {
@@ -118,6 +108,15 @@ export const queryKeys = {
     all: ['settings'] as const,
     paths: () => [...queryKeys.settings.all, 'paths'] as const,
     logs: () => [...queryKeys.settings.all, 'logs'] as const,
+  },
+
+  // ============================================================================
+  // Workspace
+  // ============================================================================
+  workspace: {
+    all: ['workspace'] as const,
+    status: () => [...queryKeys.workspace.all, 'status'] as const,
+    scan: (path: string) => [...queryKeys.workspace.all, 'scan', path] as const,
   },
 } as const
 

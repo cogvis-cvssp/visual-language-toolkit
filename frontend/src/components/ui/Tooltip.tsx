@@ -74,7 +74,7 @@ export function Tooltip({
       {isVisible && (
         <div
           className={cn(
-            'absolute z-50 px-2 py-1 text-xs text-white bg-gray-900 dark:bg-gray-700 shadow-lg whitespace-nowrap pointer-events-none',
+            'absolute z-50 px-2 py-1 text-xs text-popover-foreground bg-popover shadow-lg whitespace-nowrap pointer-events-none',
             'animate-fade-in',
             positionClasses[side]
           )}

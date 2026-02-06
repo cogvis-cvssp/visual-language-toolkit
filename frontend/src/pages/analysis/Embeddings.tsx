@@ -215,7 +215,7 @@ export function EmbeddingsAnalysis() {
 
     const point = payload[0].payload
     return (
-      <div className="bg-background border border-border rounded-md shadow-lg p-3 text-sm">
+      <div className="bg-background border border-border rounded-sm shadow-lg p-3 text-sm">
         <p className="font-semibold text-foreground">{point.sample_id}</p>
         <div className="mt-1 space-y-0.5 text-muted-foreground">
           {point.gloss && <p>Gloss: <span className="text-foreground font-mono">{point.gloss}</span></p>}
@@ -269,7 +269,7 @@ export function EmbeddingsAnalysis() {
           </CardHeader>
           <CardContent className="space-y-6">
             {/* GPU Status (Compact) */}
-            <div className="bg-muted/50 border border-border rounded-lg p-3">
+            <div className="bg-muted/50 border border-border rounded-sm p-3">
               <div className="flex items-center gap-2 mb-2">
                 <Cpu className={`w-4 h-4 ${gpuBusy ? 'text-yellow-400' : 'text-green-400'}`} />
                 <span className="text-sm font-medium text-foreground">GPU Status</span>

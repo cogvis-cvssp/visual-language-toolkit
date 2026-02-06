@@ -5,15 +5,12 @@
  * Organized by category for easy discovery.
  */
 
-import { useNavigate } from 'react-router-dom'
 import {
   Scissors,
-  ArrowRight,
   FileCheck,
   Activity,
   Layers,
   Sparkles,
-  Construction,
   BookOpen,
   FileSearch,
   Hash,
@@ -24,86 +21,10 @@ import {
   Users,
   Eye,
   Hand,
-  type LucideIcon,
 } from 'lucide-react'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { cn } from '@/lib/utils'
+import { ToolCard } from '@/components/common/ToolCard'
 
-// ============================================================================
-// Tool Card Component
-// ============================================================================
-
-interface ToolCardProps {
-  icon: LucideIcon
-  title: string
-  description: string
-  href: string
-  status?: 'available' | 'coming-soon' | 'beta'
-  features?: string[]
-  color?: string
-}
-
-function ToolCard({ icon: Icon, title, description, href, status = 'available', features, color = 'text-primary' }: ToolCardProps) {
-  const navigate = useNavigate()
-  const isAvailable = status === 'available' || status === 'beta'
-
-  return (
-    <Card
-      className={cn(
-        'group transition-all rounded-none',
-        isAvailable && 'cursor-pointer hover:shadow-lg hover:border-primary/50',
-        !isAvailable && 'opacity-60 cursor-not-allowed'
-      )}
-      onClick={() => isAvailable && navigate(href)}
-    >
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between">
-          <div className={cn(
-            'p-3 transition-colors',
-            isAvailable ? 'bg-primary/10 group-hover:bg-primary/20' : 'bg-muted'
-          )}>
-            <Icon className={cn(
-              'w-6 h-6',
-              isAvailable ? color : 'text-muted-foreground'
-            )} />
-          </div>
-          {status === 'beta' && (
-            <span className="text-[10px] font-medium bg-amber-500/20 text-amber-500 px-2 py-0.5">
-              BETA
-            </span>
-          )}
-          {status === 'coming-soon' && (
-            <span className="text-[10px] font-medium bg-muted text-muted-foreground px-2 py-0.5 flex items-center gap-1">
-              <Construction className="w-3 h-3" />
-              Coming Soon
-            </span>
-          )}
-        </div>
-        <CardTitle className="text-base mt-3">{title}</CardTitle>
-        <CardDescription className="text-sm">{description}</CardDescription>
-      </CardHeader>
-      <CardContent className="pt-0">
-        {features && features.length > 0 && (
-          <ul className="space-y-1.5 mb-4">
-            {features.map((feature, index) => (
-              <li key={index} className="text-xs text-muted-foreground flex items-center gap-2">
-                <span className="w-1 h-1 bg-primary rounded-full flex-shrink-0" />
-                {feature}
-              </li>
-            ))}
-          </ul>
-        )}
-        {isAvailable && (
-          <Button variant="ghost" size="sm" className="w-full rounded-none group-hover:bg-primary group-hover:text-primary-foreground">
-            Open Tool
-            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-          </Button>
-        )}
-      </CardContent>
-    </Card>
-  )
-}
+// ToolCard imported from shared component (see components/common/ToolCard.tsx)
 
 // ============================================================================
 // Section Header
@@ -143,6 +64,7 @@ export function Tools() {
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <ToolCard
+            variant="detailed"
             icon={Scissors}
             title="Segmentation Tool"
             description="Compare ground truth annotations with AI predictions, evaluate quality, and export results to ELAN format."
@@ -167,6 +89,7 @@ export function Tools() {
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           <ToolCard
+            variant="detailed"
             icon={BookOpen}
             title="Vocabulary Analysis"
             description="Sign frequency, Zipf's law, type-token ratio, and lexical diversity metrics."
@@ -179,6 +102,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={FileSearch}
             title="Concordance (KWIC)"
             description="Keyword-in-context search to find glosses in their surrounding context."
@@ -191,6 +115,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Hash}
             title="N-gram Analysis"
             description="Discover frequent gloss sequences and recurring patterns."
@@ -203,6 +128,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Link2}
             title="Collocations"
             description="Analyze co-occurrence patterns and measure association strength."
@@ -215,6 +141,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Clock}
             title="Duration Analysis"
             description="Analyze sign timing patterns and duration distributions."
@@ -227,6 +154,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={GitCompare}
             title="Minimal Pairs"
             description="Find phonologically similar signs that differ minimally."
@@ -239,6 +167,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={ShieldCheck}
             title="Quality Metrics"
             description="Assess annotation quality with coverage and consistency metrics."
@@ -251,6 +180,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Activity}
             title="Embeddings"
             description="Visualize sign representations in 2D/3D embedding space."
@@ -264,6 +194,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Layers}
             title="Cross-Dataset"
             description="Compare glosses across different sign language datasets."
@@ -277,6 +208,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Users}
             title="Inter-Rater Reliability"
             description="Calculate Cohen's Kappa and agreement metrics between annotators."
@@ -289,6 +221,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Eye}
             title="Non-Manual Signals"
             description="Analyze facial expressions, head movements, and other non-manual markers."
@@ -301,6 +234,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Hand}
             title="Phonology"
             description="Analyze handshapes, locations, movements, and phonological features."
@@ -323,6 +257,7 @@ export function Tools() {
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <ToolCard
+            variant="detailed"
             icon={FileCheck}
             title="Annotation Validator"
             description="Validate ELAN annotations for consistency, detect gaps, overlaps, and missing tiers."
@@ -336,6 +271,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Activity}
             title="Pose Quality Checker"
             description="Analyze pose extraction quality, identify problem frames, and visualize confidence scores."
@@ -349,6 +285,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Layers}
             title="Tier Manager"
             description="Bulk operations on annotation tiers - rename, merge, split, and reorganize tiers across files."
@@ -362,6 +299,7 @@ export function Tools() {
             ]}
           />
           <ToolCard
+            variant="detailed"
             icon={Sparkles}
             title="Feature Visualizer"
             description="Visualize extracted features including hand angles, body poses, and embedding spaces."
@@ -396,7 +334,7 @@ export function Tools() {
             Beta
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-gray-500 rounded-full" />
+            <span className="w-2 h-2 bg-muted-foreground rounded-full" />
             Coming Soon
           </div>
         </div>

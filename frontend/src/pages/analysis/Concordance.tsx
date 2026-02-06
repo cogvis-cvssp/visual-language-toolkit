@@ -125,7 +125,7 @@ export function ConcordanceAnalysis() {
                 max="10"
                 value={contextSize}
                 onChange={(e) => setContextSize(parseInt(e.target.value))}
-                className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer"
+                className="w-full h-2 bg-muted rounded-sm appearance-none cursor-pointer"
               />
               <div className="flex justify-between text-xs text-muted-foreground mt-1">
                 <span>1</span>
@@ -215,7 +215,7 @@ function ConcordanceLine({ entry }: { entry: ConcordanceEntry }) {
   const hasStartTime = entry.start_time !== undefined
 
   return (
-    <div className="flex items-center gap-2 p-3 bg-muted/50 hover:bg-muted rounded-lg transition-colors group">
+    <div className="flex items-center gap-2 p-3 bg-muted/50 hover:bg-muted rounded-sm transition-colors group">
       {/* Left context - right aligned */}
       <div className="flex-1 text-right text-sm text-muted-foreground font-mono truncate">
         {entry.left_context.join(' ')}

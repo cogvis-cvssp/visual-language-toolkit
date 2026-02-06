@@ -64,10 +64,10 @@ export function ServerConnectionGate({ children }: ServerConnectionGateProps) {
       <div className="max-w-md w-full">
         {/* Logo and Title */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 mb-4 relative">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-sm bg-gradient-to-br from-primary/20 to-primary/5 mb-4 relative">
             <Server className="w-10 h-10 text-primary" />
             {connectionState === 'connecting' && (
-              <div className="absolute inset-0 rounded-2xl border-2 border-primary/30 animate-pulse" />
+              <div className="absolute inset-0 rounded-sm border-2 border-primary/30 animate-pulse" />
             )}
           </div>
           <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">
@@ -77,7 +77,7 @@ export function ServerConnectionGate({ children }: ServerConnectionGateProps) {
         </div>
 
         {/* Connection Card */}
-        <div className="rounded-xl border bg-card shadow-lg overflow-hidden">
+        <div className="rounded-sm border bg-card shadow-lg overflow-hidden">
           {connectionState === 'connecting' ? (
             <ConnectingState retryCount={retryCount} />
           ) : (
@@ -93,7 +93,7 @@ export function ServerConnectionGate({ children }: ServerConnectionGateProps) {
         <p className="text-xs text-muted-foreground text-center mt-6">
           Need help? Check the{' '}
           <a
-            href="https://github.com/your-repo/vltk"
+            href="#"
             className="text-primary hover:underline"
             target="_blank"
             rel="noopener noreferrer"
@@ -128,7 +128,7 @@ function ConnectingState({ retryCount }: { retryCount: number }) {
         {/* Connection nodes */}
         <div className="relative w-32 h-16 flex items-center justify-between">
           {/* Left node (Client) */}
-          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center z-10">
+          <div className="w-10 h-10 rounded-sm bg-primary/10 flex items-center justify-center z-10">
             <div className="w-6 h-6 rounded bg-primary/20 flex items-center justify-center">
               <div className="w-2 h-2 rounded-full bg-primary" />
             </div>
@@ -156,7 +156,7 @@ function ConnectingState({ retryCount }: { retryCount: number }) {
           </div>
 
           {/* Right node (Server) */}
-          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center z-10">
+          <div className="w-10 h-10 rounded-sm bg-primary/10 flex items-center justify-center z-10">
             <Server className="w-5 h-5 text-primary" />
           </div>
         </div>
@@ -222,7 +222,7 @@ function ErrorState({ message, onRetry, retryCount }: ErrorStateProps) {
       </div>
 
       {/* Instructions */}
-      <div className="bg-muted/50 rounded-lg p-4 mb-6">
+      <div className="bg-muted/50 rounded-sm p-4 mb-6">
         <h3 className="text-sm font-medium mb-3 flex items-center gap-2">
           <Terminal className="w-4 h-4" />
           To start the server:

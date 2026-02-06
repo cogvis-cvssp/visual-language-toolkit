@@ -97,14 +97,14 @@ export function VideoPlayer({
 
   if (!src) {
     return (
-      <div className={cn('bg-slate-900 rounded-lg flex items-center justify-center', className)}>
+      <div className={cn('bg-background rounded-sm flex items-center justify-center', className)}>
         <div className="text-muted-foreground">No video loaded</div>
       </div>
     )
   }
 
   return (
-    <div className={cn('video-container relative bg-black rounded-lg overflow-hidden', className)}>
+    <div className={cn('video-container relative bg-black rounded-sm overflow-hidden', className)}>
       <video
         ref={videoRef}
         src={src}

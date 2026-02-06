@@ -35,7 +35,7 @@ export function ErrorState({
       <p className="text-muted-foreground max-w-md mb-6">{message}</p>
 
       {showHelp && (
-        <div className="flex items-start gap-2 p-3 bg-muted rounded-md max-w-md mb-6">
+        <div className="flex items-start gap-2 p-3 bg-muted rounded-sm max-w-md mb-6">
           <HelpCircle className="w-5 h-5 text-muted-foreground flex-shrink-0 mt-0.5" />
           <p className="text-sm text-muted-foreground text-left">{helpText}</p>
         </div>

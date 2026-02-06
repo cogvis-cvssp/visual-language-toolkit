@@ -86,7 +86,7 @@ export function CooccurrenceAnalysis() {
 
   // Get PMI color
   const getCellColor = (value: number, maxValue: number) => {
-    if (value === 0) return 'bg-gray-100 dark:bg-gray-800'
+    if (value === 0) return 'bg-muted'
     const intensity = Math.min(value / Math.max(maxValue * 0.5, 1), 1)
     if (intensity < 0.25) return 'bg-orange-100 dark:bg-orange-900/30'
     if (intensity < 0.5) return 'bg-orange-300 dark:bg-orange-700/50'
@@ -203,7 +203,7 @@ export function CooccurrenceAnalysis() {
                       value={targetGloss}
                       onChange={(e) => setTargetGloss(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                      className="w-full pl-10 pr-4 py-2 border rounded-md text-sm"
+                      className="w-full pl-10 pr-4 py-2 border rounded-sm text-sm"
                     />
                   </div>
                   <Button onClick={handleSearch} disabled={!targetGloss.trim()}>
@@ -227,7 +227,7 @@ export function CooccurrenceAnalysis() {
                     max="50"
                     value={topN}
                     onChange={(e) => setTopN(parseInt(e.target.value))}
-                    className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer"
+                    className="w-full h-2 bg-muted rounded-sm appearance-none cursor-pointer"
                   />
                   <div className="flex justify-between text-xs text-muted-foreground mt-1">
                     <span>10</span>
@@ -247,7 +247,7 @@ export function CooccurrenceAnalysis() {
                     max="5"
                     value={windowSize}
                     onChange={(e) => setWindowSize(parseInt(e.target.value))}
-                    className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer"
+                    className="w-full h-2 bg-muted rounded-sm appearance-none cursor-pointer"
                   />
                   <div className="flex justify-between text-xs text-muted-foreground mt-1">
                     <span>1</span>
@@ -374,7 +374,7 @@ export function CooccurrenceAnalysis() {
                       <div className="flex items-center gap-4 mt-4 text-sm">
                         <span className="text-muted-foreground">Frequency:</span>
                         <div className="flex items-center gap-1">
-                          <div className="w-6 h-4 bg-gray-100 dark:bg-gray-800 rounded border" />
+                          <div className="w-6 h-4 bg-muted rounded border" />
                           <span className="text-xs">0</span>
                         </div>
                         <div className="flex items-center gap-1">
@@ -464,13 +464,13 @@ export function CooccurrenceAnalysis() {
                           placeholder="Filter collocates..."
                           value={filterGloss}
                           onChange={(e) => setFilterGloss(e.target.value)}
-                          className="pl-10 pr-4 py-2 border rounded-md text-sm w-64"
+                          className="pl-10 pr-4 py-2 border rounded-sm text-sm w-64"
                         />
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <div className="border rounded-lg overflow-hidden">
+                    <div className="border rounded-sm overflow-hidden">
                       {/* Header */}
                       <div className="grid grid-cols-12 gap-4 p-3 bg-muted font-medium text-sm">
                         <div className="col-span-1">#</div>

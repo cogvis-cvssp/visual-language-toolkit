@@ -47,7 +47,7 @@ export function DatasetSelector({
 
   if (isLoading) {
     return (
-      <div className={cn('flex items-center gap-2 p-3 border rounded-md bg-muted/50', className)}>
+      <div className={cn('flex items-center gap-2 p-3 border rounded-sm bg-muted/50', className)}>
         <Spinner size="sm" />
         <span className="text-sm text-muted-foreground">Loading datasets...</span>
       </div>
@@ -56,7 +56,7 @@ export function DatasetSelector({
 
   if (isError) {
     return (
-      <div className={cn('p-3 border rounded-md border-destructive/50', className)}>
+      <div className={cn('p-3 border rounded-sm border-destructive/50', className)}>
         <div className="flex items-center gap-2 text-destructive">
           <AlertCircle className="w-4 h-4" />
           <span className="text-sm">Failed to load datasets</span>
@@ -75,7 +75,7 @@ export function DatasetSelector({
 
   if (!datasets || datasets.length === 0) {
     return (
-      <div className={cn('p-3 border rounded-md bg-muted/50', className)}>
+      <div className={cn('p-3 border rounded-sm bg-muted/50', className)}>
         <div className="flex items-center gap-2 text-muted-foreground">
           <Database className="w-4 h-4" />
           <span className="text-sm">No datasets available</span>
@@ -132,7 +132,7 @@ export function DatasetSelector({
                     key={dataset.name}
                     onClick={() => handleSelect(dataset)}
                     className={cn(
-                      'w-full flex items-center gap-3 p-3 rounded-md text-left transition-colors',
+                      'w-full flex items-center gap-3 p-3 rounded-sm text-left transition-colors',
                       'hover:bg-muted',
                       value === dataset.name && 'bg-primary/10'
                     )}
@@ -199,7 +199,7 @@ export function DatasetSelectorCompact({
       value={value || ''}
       onChange={(e) => onChange(e.target.value)}
       className={cn(
-        'h-9 px-3 rounded-md border bg-background text-sm',
+        'h-9 px-3 rounded-sm border bg-background text-sm',
         'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
         className
       )}

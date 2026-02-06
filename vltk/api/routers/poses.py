@@ -12,7 +12,7 @@ import logging
 import numpy as np
 from fastapi import APIRouter, HTTPException
 
-from vltk.api.dependencies import validate_path
+from vltk.api.dependencies import safe_error_detail, validate_path
 
 router = APIRouter(prefix="/api/poses", tags=["poses"])
 logger = logging.getLogger(__name__)
@@ -82,7 +82,7 @@ async def load_poses(
 
         return result
     except Exception as e:
-        raise HTTPException(500, f"Failed to load poses: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to load poses", e))
 
 
 @router.get("/metadata")
@@ -95,7 +95,7 @@ async def get_poses_metadata(path: str):
     try:
         return await asyncio.to_thread(get_h5_metadata, h5_path)
     except Exception as e:
-        raise HTTPException(500, f"Failed to get metadata: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to get metadata", e))
 
 
 @router.get("/frame")
@@ -125,7 +125,7 @@ async def get_pose_frame(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(500, f"Failed to get frame: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to get frame", e))
 
 
 @router.get("/statistics")
@@ -168,4 +168,4 @@ async def get_pose_statistics(path: str):
             },
         }
     except Exception as e:
-        raise HTTPException(500, f"Failed to compute statistics: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to compute statistics", e))

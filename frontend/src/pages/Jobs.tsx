@@ -528,7 +528,7 @@ function JobLogs({ jobId, isRunning }: { jobId: string; isRunning: boolean }) {
     if (log.includes('[ERROR]')) return 'text-red-400'
     if (log.includes('[WARNING]')) return 'text-yellow-400'
     if (log.includes('[INFO]')) return 'text-blue-400'
-    return 'text-gray-400'
+    return 'text-muted-foreground'
   }
 
   return (

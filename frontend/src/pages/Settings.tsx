@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   Cpu,
   HardDrive,
@@ -30,17 +30,18 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Tooltip } from '@/components/ui/Tooltip'
+import { Switch } from '@/components/ui/Switch'
 import { useAppStore } from '@/stores/appStore'
 import { cn } from '@/lib/utils'
 import * as api from '@/api'
 
 // Version info
 const APP_VERSION = '0.1.0'
-const GITHUB_URL = 'https://github.com/your-org/vltk'
-const DOCS_URL = 'https://vltk.readthedocs.io'
+const GITHUB_URL = '#'
+const DOCS_URL = '#'
 
 // Settings sections
-type SettingsSection = 'api' | 'weights' | 'paths' | 'datasets' | 'compute' | 'appearance' | 'storage' | 'about'
+type SettingsSection = 'api' | 'weights' | 'paths' | 'compute' | 'appearance' | 'storage' | 'about'
 
 interface SectionConfig {
   id: SettingsSection
@@ -53,7 +54,6 @@ const SECTIONS: SectionConfig[] = [
   { id: 'api', label: 'API', icon: Globe, description: 'Backend connection settings' },
   { id: 'weights', label: 'WEIGHTS', icon: Package, description: 'Model checkpoint status' },
   { id: 'paths', label: 'PATHS', icon: FolderOpen, description: 'Output directories' },
-  { id: 'datasets', label: 'DATASETS', icon: Database, description: 'Connected datasets' },
   { id: 'compute', label: 'COMPUTE', icon: Cpu, description: 'GPU and processing options' },
   { id: 'appearance', label: 'UI', icon: Palette, description: 'Theme and display preferences' },
   { id: 'storage', label: 'STORAGE', icon: HardDrive, description: 'Cache and data management' },
@@ -119,38 +119,6 @@ export function Settings() {
     staleTime: 60000, // 1 minute
   })
 
-  // Connected datasets
-  const { data: connectedDatasets, refetch: refetchConnections } = useQuery({
-    queryKey: ['dataset-connections'],
-    queryFn: api.listDatasetConnections,
-  })
-
-  // Delete connection mutation
-  const deleteConnectionMutation = useMutation({
-    mutationFn: api.deleteDatasetConnection,
-    onSuccess: () => {
-      refetchConnections()
-      addNotification('success', 'Dataset connection removed')
-    },
-    onError: (error: Error) => {
-      addNotification('error', error.message)
-    },
-  })
-
-  // Clear all connections mutation
-  const clearConnectionsMutation = useMutation({
-    mutationFn: api.clearAllConnections,
-    onSuccess: (data) => {
-      refetchConnections()
-      queryClient.invalidateQueries({ queryKey: ['dataset-connections'] })
-      queryClient.invalidateQueries({ queryKey: ['dataset-validation'] })
-      addNotification('success', `Cleared ${data.deleted_count} dataset connections`)
-    },
-    onError: (error: Error) => {
-      addNotification('error', `Failed to clear connections: ${error.message}`)
-    },
-  })
-
   // Clear workspace handler
   const handleClearWorkspace = () => {
     clearDataSource()
@@ -195,39 +163,7 @@ export function Settings() {
     addNotification('info', 'Paths reset to defaults')
   }
 
-  // Toggle switch component
-  const Toggle = ({
-    checked,
-    onChange,
-    label,
-    description,
-  }: {
-    checked: boolean
-    onChange: (checked: boolean) => void
-    label: string
-    description: string
-  }) => (
-    <div className="flex items-center justify-between py-3 border-b border-border/50 last:border-0">
-      <div>
-        <p className="font-mono text-xs">{label}</p>
-        <p className="text-[10px] text-muted-foreground">{description}</p>
-      </div>
-      <button
-        onClick={() => onChange(!checked)}
-        className={cn(
-          'w-10 h-5 relative transition-colors',
-          checked ? 'bg-primary' : 'bg-muted'
-        )}
-      >
-        <span
-          className={cn(
-            'absolute top-0.5 w-4 h-4 bg-background transition-transform',
-            checked ? 'translate-x-5' : 'translate-x-0.5'
-          )}
-        />
-      </button>
-    </div>
-  )
+  // Toggle replaced with shared Switch component (see components/ui/Switch.tsx)
 
   // Connection status indicator
   const connectionStatus = hasHealthError ? 'error' : apiHealth ? 'connected' : 'unknown'
@@ -428,67 +364,6 @@ export function Settings() {
           </div>
         )
 
-      case 'datasets':
-        const datasets = Object.values(connectedDatasets || {})
-        return (
-          <div className="space-y-4">
-            <p className="text-[10px] text-muted-foreground">
-              Manage your connected datasets
-            </p>
-
-            {datasets.length === 0 ? (
-              <div className="py-6 text-center technical-panel">
-                <Database className="w-8 h-8 mx-auto mb-2 text-muted-foreground/50" />
-                <p className="text-xs text-muted-foreground">
-                  No datasets connected yet
-                </p>
-                <p className="text-[10px] text-muted-foreground mt-1">
-                  Use the Data page to connect datasets
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {datasets.map((conn) => (
-                  <div
-                    key={conn.name}
-                    className="flex items-center justify-between p-3 bg-muted/50"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <Database className="w-3 h-3 text-primary" />
-                        <span className="font-mono text-xs font-medium">{conn.name}</span>
-                        <span className="text-[10px] bg-muted px-1.5 py-0.5">
-                          {conn.language.toUpperCase()}
-                        </span>
-                      </div>
-                      <p className="text-[10px] text-muted-foreground mt-1 truncate max-w-xs">
-                        {conn.video_root}
-                      </p>
-                      <p className="text-[10px] text-muted-foreground">
-                        {conn.video_count} videos
-                        {conn.annotation_count > 0 && ` • ${conn.annotation_count} annotations`}
-                        {conn.feature_count > 0 && ` • ${conn.feature_count} features`}
-                      </p>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-6 w-6 text-muted-foreground hover:text-red-500"
-                      onClick={() => {
-                        if (confirm(`Remove connection to "${conn.name}"?`)) {
-                          deleteConnectionMutation.mutate(conn.name)
-                        }
-                      }}
-                    >
-                      <Trash2 className="w-3 h-3" />
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )
-
       case 'compute':
         return (
           <div className="space-y-4">
@@ -525,16 +400,16 @@ export function Settings() {
               </p>
             </div>
 
-            <Toggle
+            <Switch
               checked={compressOutput}
-              onChange={setCompressOutput}
+              onCheckedChange={setCompressOutput}
               label="COMPRESS_OUTPUT"
               description="Use LZ4 compression for H5 files"
             />
 
-            <Toggle
+            <Switch
               checked={autoDetectFeatures}
-              onChange={setAutoDetectFeatures}
+              onCheckedChange={setAutoDetectFeatures}
               label="AUTO_DETECT"
               description="Scan for existing features on load"
             />
@@ -664,41 +539,15 @@ export function Settings() {
                 )}
               </Button>
 
-              {/* Clear All Connections */}
-              <Button
-                variant="outline"
-                size="sm"
-                className="font-mono text-xs w-full justify-start text-orange-600 hover:text-orange-700 hover:border-orange-500"
-                onClick={() => {
-                  if (window.confirm('Remove all dataset connections? You will need to reconnect them.')) {
-                    clearConnectionsMutation.mutate()
-                  }
-                }}
-                disabled={clearConnectionsMutation.isPending || !connectedDatasets || Object.keys(connectedDatasets).length === 0}
-              >
-                {clearConnectionsMutation.isPending ? (
-                  <Loader2 className="w-3 h-3 mr-2 animate-spin" />
-                ) : (
-                  <Trash2 className="w-3 h-3 mr-2" />
-                )}
-                CLEAR_ALL_CONNECTIONS
-                {connectedDatasets && Object.keys(connectedDatasets).length > 0 && (
-                  <span className="ml-auto">
-                    ({Object.keys(connectedDatasets).length})
-                  </span>
-                )}
-              </Button>
-
               {/* Full Reset */}
               <Button
                 variant="outline"
                 size="sm"
                 className="font-mono text-xs w-full justify-start text-red-600 hover:text-red-700 hover:border-red-500"
                 onClick={() => {
-                  if (window.confirm('Clear ALL data? This will remove workspace, connections, and browser cache.')) {
+                  if (window.confirm('Clear ALL data? This will remove workspace and browser cache.')) {
                     clearDataSource()
                     clearRecentItems()
-                    clearConnectionsMutation.mutate()
                     localStorage.clear()
                     sessionStorage.clear()
                     setTimeout(() => window.location.reload(), 500)

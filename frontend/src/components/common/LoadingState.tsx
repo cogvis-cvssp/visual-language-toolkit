@@ -43,7 +43,7 @@ export function SkeletonCard({
   return (
     <div
       className={cn(
-        'rounded-lg border bg-card shadow-sm overflow-hidden',
+        'rounded-sm border bg-card shadow-sm overflow-hidden',
         className
       )}
     >
@@ -69,8 +69,8 @@ export function SkeletonCard({
 
       {showFooter && (
         <div className="p-6 pt-0 flex gap-2">
-          <div className="h-9 w-24 bg-muted animate-pulse rounded-md" />
-          <div className="h-9 w-24 bg-muted animate-pulse rounded-md" />
+          <div className="h-9 w-24 bg-muted animate-pulse rounded-sm" />
+          <div className="h-9 w-24 bg-muted animate-pulse rounded-sm" />
         </div>
       )}
     </div>
@@ -100,7 +100,7 @@ export function SkeletonList({
         <div
           key={i}
           className={cn(
-            'flex items-center gap-3 p-3 rounded-md bg-muted/50',
+            'flex items-center gap-3 p-3 rounded-sm bg-muted/50',
             heightClasses[itemHeight]
           )}
         >

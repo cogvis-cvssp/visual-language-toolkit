@@ -513,7 +513,7 @@ function PoseScene({
 function EmptyState() {
   return (
     <Html center>
-      <div className="text-muted-foreground text-sm bg-background/80 px-4 py-2 rounded-lg">
+      <div className="text-muted-foreground text-sm bg-background/80 px-4 py-2 rounded-sm">
         No pose data available
       </div>
     </Html>
@@ -535,7 +535,7 @@ function ViewerLegend({
   showConfidence?: boolean
 }) {
   return (
-    <div className="absolute bottom-2 left-2 bg-background/80 backdrop-blur-sm rounded-lg p-2 text-xs space-y-1">
+    <div className="absolute bottom-2 left-2 bg-background/80 backdrop-blur-sm rounded-sm p-2 text-xs space-y-1">
       {showBody && (
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-blue-400" />
@@ -622,7 +622,7 @@ export function PoseViewer3D({
 
   return (
     <div
-      className={cn('relative rounded-lg overflow-hidden', className)}
+      className={cn('relative rounded-sm overflow-hidden', className)}
       style={{ width, height }}
     >
       <Canvas

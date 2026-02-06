@@ -70,7 +70,7 @@ export function PrerequisiteChecker({
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 text-gray-400 p-4">
+      <div className="flex items-center gap-2 text-muted-foreground p-4">
         <Loader2 className="w-4 h-4 animate-spin" />
         <span>Checking prerequisites...</span>
       </div>
@@ -79,7 +79,7 @@ export function PrerequisiteChecker({
 
   if (error) {
     return (
-      <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-4">
+      <div className="bg-red-900/20 border border-red-500/30 rounded-sm p-4">
         <div className="flex items-center gap-2 text-red-400">
           <AlertTriangle className="w-5 h-5" />
           <span>{error}</span>
@@ -178,10 +178,10 @@ export function PrerequisiteChecker({
     <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-medium text-white">Prerequisites</h3>
+        <h3 className="text-lg font-medium text-foreground">Prerequisites</h3>
         <button
           onClick={fetchStatus}
-          className="text-gray-400 hover:text-white p-1 rounded"
+          className="text-muted-foreground hover:text-foreground p-1 rounded"
           title="Refresh status"
         >
           <RefreshCw className="w-4 h-4" />
@@ -190,7 +190,7 @@ export function PrerequisiteChecker({
 
       {/* GPU Status Warning */}
       {gpuBusy && (
-        <div className="bg-yellow-900/20 border border-yellow-500/30 rounded-lg p-3">
+        <div className="bg-yellow-900/20 border border-yellow-500/30 rounded-sm p-3">
           <div className="flex items-center gap-2 text-yellow-400 text-sm">
             <AlertTriangle className="w-4 h-4" />
             <span>
@@ -209,7 +209,7 @@ export function PrerequisiteChecker({
         {steps.map((step) => (
           <div
             key={step.name}
-            className={`border rounded-lg p-3 ${getStatusColor(step.status)}`}
+            className={`border rounded-sm p-3 ${getStatusColor(step.status)}`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -218,12 +218,12 @@ export function PrerequisiteChecker({
                   <div className="flex items-center gap-2">
                     <span className="text-white font-medium">{step.name}</span>
                     {step.count !== undefined && step.count > 0 && (
-                      <span className="text-xs bg-gray-700 px-2 py-0.5 rounded text-gray-300">
+                      <span className="text-xs bg-muted px-2 py-0.5 rounded text-foreground">
                         {step.count}
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-gray-400">{step.description}</p>
+                  <p className="text-sm text-muted-foreground">{step.description}</p>
                 </div>
               </div>
 
@@ -233,7 +233,7 @@ export function PrerequisiteChecker({
                   disabled={gpuBusy && (step.name === 'Pose Features' || step.name === 'Segmentation' || step.name === 'Embeddings')}
                   className={`flex items-center gap-1 px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                     gpuBusy && (step.name === 'Pose Features' || step.name === 'Segmentation' || step.name === 'Embeddings')
-                      ? 'bg-gray-700 text-gray-500 cursor-not-allowed'
+                      ? 'bg-muted text-muted-foreground cursor-not-allowed'
                       : 'bg-blue-600 hover:bg-blue-500 text-white'
                   }`}
                 >
@@ -248,12 +248,12 @@ export function PrerequisiteChecker({
 
       {/* Next Step Guidance */}
       {!prerequisites.all_ready && prerequisites.next_step && (
-        <div className="bg-blue-900/20 border border-blue-500/30 rounded-lg p-4">
+        <div className="bg-blue-900/20 border border-blue-500/30 rounded-sm p-4">
           <div className="flex items-start gap-3">
             <ArrowRight className="w-5 h-5 text-blue-400 mt-0.5" />
             <div>
               <p className="text-blue-300 font-medium">Next Step</p>
-              <p className="text-sm text-gray-400">{prerequisites.next_step_description}</p>
+              <p className="text-sm text-muted-foreground">{prerequisites.next_step_description}</p>
             </div>
           </div>
         </div>
@@ -261,12 +261,12 @@ export function PrerequisiteChecker({
 
       {/* All Ready */}
       {prerequisites.all_ready && (
-        <div className="bg-green-900/20 border border-green-500/30 rounded-lg p-4">
+        <div className="bg-green-900/20 border border-green-500/30 rounded-sm p-4">
           <div className="flex items-center gap-3">
             <CheckCircle className="w-5 h-5 text-green-400" />
             <div>
               <p className="text-green-300 font-medium">Ready to Visualize</p>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 All prerequisites are met. Click "Visualize" to see your embeddings.
               </p>
             </div>

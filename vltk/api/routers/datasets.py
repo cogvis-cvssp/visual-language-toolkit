@@ -24,6 +24,7 @@ from vltk.api.dependencies import (
     get_vocabulary_cache,
     load_dataset_segments,
     rate_limit,
+    safe_error_detail,
     scan_videos_bounded,
 )
 from vltk.api.models import (
@@ -242,7 +243,11 @@ def _check_builtin_dataset(name: str, dataset_info: dict) -> tuple[str, dict]:
                 pass
 
         return name, {
-            "status": "connected" if accessible and sample_count > 0 else "empty" if accessible else "inaccessible",
+            "status": (
+                "connected"
+                if accessible and sample_count > 0
+                else "empty" if accessible else "inaccessible"
+            ),
             "accessible": accessible,
             "path": str(root_path),
             "has_content": sample_count > 0,
@@ -304,8 +309,7 @@ async def validate_dataset_connections():
     # Check user connections
     connections = _load_connections()
     user_tasks = [
-        asyncio.to_thread(_check_user_connection, name, conn)
-        for name, conn in connections.items()
+        asyncio.to_thread(_check_user_connection, name, conn) for name, conn in connections.items()
     ]
 
     # Run all checks concurrently
@@ -408,7 +412,7 @@ async def list_datasets():
     Uses lazy loading - only returns sample counts if dataset is already cached.
     This avoids initializing all datasets just for a listing (5-20s → instant).
     """
-    from vltk.api.dependencies import _dataset_cache, _dataset_cache_lock, DATASET_CACHE_TTL
+    from vltk.api.dependencies import DATASET_CACHE_TTL, _dataset_cache, _dataset_cache_lock
     from vltk.data.datasets import DATASETS
 
     result = []
@@ -535,7 +539,7 @@ async def get_dataset_videos(name: str, limit: int = Query(1000, ge=1, le=10000)
         raise
     except Exception as e:
         _add_server_log("ERROR", f"Failed to load dataset videos: {e}", "datasets")
-        raise HTTPException(500, f"Failed to load dataset: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to load dataset", e))
 
 
 @router.get("/{name}/samples")
@@ -614,7 +618,7 @@ async def get_dataset_samples(
         raise
     except (OSError, ValueError, RuntimeError) as e:
         logger.debug(f"Failed to load dataset {name}: {e}")
-        raise HTTPException(500, f"Failed to load dataset: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to load dataset", e))
 
 
 @router.get("/{name}/sample/{sample_id}")
@@ -655,7 +659,7 @@ async def get_dataset_sample(name: str, sample_id: str):
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(500, f"Failed to load sample: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to load sample", e))
 
 
 # ============================================================================
@@ -742,7 +746,10 @@ async def get_dataset_vocabulary(
                 "source": "none",
                 "samples_analyzed": samples_loaded,
                 "frequencies": {},
-                "message": "This dataset does not have gloss annotations. It may only contain captions or translations.",
+                "message": (
+                    "This dataset does not have gloss annotations."
+                    " It may only contain captions or translations."
+                ),
             }
 
         # Cache the full vocabulary data
@@ -776,7 +783,7 @@ async def get_dataset_vocabulary(
         raise
     except Exception as e:
         logger.error(f"Failed to get vocabulary for {name}: {e}")
-        raise HTTPException(500, f"Failed to get vocabulary: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to get vocabulary", e))
 
 
 @router.get("/{name}/gloss/{gloss}/examples")
@@ -895,7 +902,7 @@ async def get_gloss_examples(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(500, f"Failed to find examples: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to find examples", e))
 
 
 # ============================================================================
@@ -936,7 +943,7 @@ async def get_dataset_concordance(
         raise
     except Exception as e:
         logger.error(f"Concordance analysis failed for {name}: {e}")
-        raise HTTPException(500, f"Concordance analysis failed: {e}")
+        raise HTTPException(500, safe_error_detail("Concordance analysis failed", e))
 
     return {
         "dataset": name,
@@ -992,7 +999,7 @@ async def get_dataset_ngrams(
         raise
     except Exception as e:
         logger.error(f"N-gram analysis failed for {name}: {e}")
-        raise HTTPException(500, f"N-gram analysis failed: {e}")
+        raise HTTPException(500, safe_error_detail("N-gram analysis failed", e))
 
     # Count total n-grams before filtering
     total_ngrams = sum(ng.count for ng in ngrams)
@@ -1044,7 +1051,7 @@ async def get_dataset_cooccurrence(
         raise
     except Exception as e:
         logger.error(f"Co-occurrence analysis failed for {name}: {e}")
-        raise HTTPException(500, f"Co-occurrence analysis failed: {e}")
+        raise HTTPException(500, safe_error_detail("Co-occurrence analysis failed", e))
 
     # Filter by min frequency and sort
     cooccurrences = [
@@ -1099,7 +1106,7 @@ async def get_dataset_duration_analysis(
         raise
     except Exception as e:
         logger.error(f"Duration analysis failed for {name}: {e}")
-        raise HTTPException(500, f"Duration analysis failed: {e}")
+        raise HTTPException(500, safe_error_detail("Duration analysis failed", e))
 
     if not results:
         return {
@@ -1176,7 +1183,7 @@ async def get_dataset_minimal_pairs(
         raise
     except Exception as e:
         logger.error(f"Minimal pairs analysis failed for {name}: {e}")
-        raise HTTPException(500, f"Minimal pairs analysis failed: {e}")
+        raise HTTPException(500, safe_error_detail("Minimal pairs analysis failed", e))
 
     return {
         "dataset": name,
@@ -1223,7 +1230,7 @@ async def get_dataset_cooccurrence_matrix(
         raise
     except Exception as e:
         logger.error(f"Co-occurrence matrix analysis failed for {name}: {e}")
-        raise HTTPException(500, f"Co-occurrence matrix analysis failed: {e}")
+        raise HTTPException(500, safe_error_detail("Co-occurrence matrix analysis failed", e))
 
     return {
         "dataset": name,

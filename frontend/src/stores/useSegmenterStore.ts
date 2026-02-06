@@ -1176,61 +1176,8 @@ export const useSegmenterPersistence = () =>
     discardRecoveredSession: state.discardRecoveredSession,
   }))
 
-// ============================================================================
-// Hooks for Unsaved Changes Warning and Auto-save
-// ============================================================================
-
 /**
- * Hook to show browser warning when leaving page with unsaved changes.
- * Also sets up auto-save every 30 seconds.
- *
- * Usage:
- * ```tsx
- * function SegmenterPage() {
- *   useSegmenterUnsavedChangesWarning()
- *   // ...
- * }
- * ```
- */
-export function useSegmenterUnsavedChangesWarning() {
-  const isDirty = useSegmenterStore((state) => state.isDirty)
-  const markAutoSaved = useSegmenterStore((state) => state.markAutoSaved)
-
-  // Set up beforeunload warning
-  if (typeof window !== 'undefined') {
-    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (isDirty) {
-        event.preventDefault()
-        // Modern browsers ignore custom messages, but this is still required
-        event.returnValue = 'You have unsaved changes. Are you sure you want to leave?'
-        return event.returnValue
-      }
-    }
-
-    // Add/remove event listener based on dirty state
-    window.addEventListener('beforeunload', handleBeforeUnload)
-
-    // Set up auto-save interval
-    const autoSaveInterval = setInterval(() => {
-      if (isDirty) {
-        // The persist middleware automatically saves on state change,
-        // but we mark the time for tracking purposes
-        markAutoSaved()
-      }
-    }, AUTO_SAVE_INTERVAL)
-
-    // Return cleanup function (for React useEffect usage)
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload)
-      clearInterval(autoSaveInterval)
-    }
-  }
-
-  return () => {}
-}
-
-/**
- * React hook version for use in components
+ * React hook for auto-save in components
  */
 export function useSegmenterAutoSave() {
   const isDirty = useSegmenterStore((state) => state.isDirty)

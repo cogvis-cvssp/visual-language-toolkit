@@ -68,19 +68,19 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             </CardHeader>
             <CardContent className="space-y-4">
               {this.state.error && (
-                <div className="p-3 bg-muted rounded-md">
+                <div className="p-3 bg-muted rounded-sm">
                   <p className="text-sm font-mono text-muted-foreground break-all">
                     {this.state.error.message}
                   </p>
                 </div>
               )}
 
-              {process.env.NODE_ENV === 'development' && this.state.errorInfo && (
+              {import.meta.env.MODE === 'development' && this.state.errorInfo && (
                 <details className="text-sm">
                   <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
                     View component stack
                   </summary>
-                  <pre className="mt-2 p-3 bg-muted rounded-md overflow-auto max-h-48 text-xs">
+                  <pre className="mt-2 p-3 bg-muted rounded-sm overflow-auto max-h-48 text-xs">
                     {this.state.errorInfo.componentStack}
                   </pre>
                 </details>

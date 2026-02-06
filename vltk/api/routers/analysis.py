@@ -18,7 +18,7 @@ from typing import Any
 import numpy as np
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
 
-from vltk.api.dependencies import rate_limit, validate_path
+from vltk.api.dependencies import rate_limit, safe_error_detail, validate_path
 from vltk.api.models import (
     AnnotationSampleSummary,
     BatchExportRequest,
@@ -144,9 +144,7 @@ async def get_quality_metrics(request: Request, body: QualityMetricsRequest):
 
         for h5_path_str, h5_path, validation_error in validated_paths:
             if validation_error:
-                metrics_list.append(
-                    VideoQualityMetrics(path=h5_path_str, error=validation_error)
-                )
+                metrics_list.append(VideoQualityMetrics(path=h5_path_str, error=validation_error))
                 num_failed += 1
                 continue
 
@@ -237,9 +235,7 @@ async def get_quality_metrics(request: Request, body: QualityMetricsRequest):
                 num_successful += 1
 
             except Exception as e:
-                metrics_list.append(
-                    VideoQualityMetrics(path=h5_path_str, error=str(e))
-                )
+                metrics_list.append(VideoQualityMetrics(path=h5_path_str, error=str(e)))
                 num_failed += 1
 
         # Compute summary statistics
@@ -315,9 +311,7 @@ async def batch_export_segments(request: Request, body: BatchExportRequest):
     from vltk.io.elan import read_eaf
 
     # Security: Validate output path is within allowed directories
-    output_path_validated = validate_path(
-        body.output_path, must_exist=False, allow_creation=True
-    )
+    output_path_validated = validate_path(body.output_path, must_exist=False, allow_creation=True)
 
     all_data = []
     errors = []
@@ -386,7 +380,7 @@ async def batch_export_segments(request: Request, body: BatchExportRequest):
         }
 
     except Exception as e:
-        raise HTTPException(500, f"Export failed: {e}")
+        raise HTTPException(500, safe_error_detail("Export failed", e))
 
 
 @router.post("/api/batch/statistics", response_model=DatasetStatistics)
@@ -587,7 +581,7 @@ async def get_annotation_sample(dataset: str, sample_id: str):
             metadata=sample.metadata or {},
         )
     except Exception as e:
-        raise HTTPException(500, f"Failed to load annotation: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to load annotation", e))
 
 
 @router.get("/api/annotations/{dataset}/sample/{sample_id}/segments")
@@ -640,7 +634,7 @@ async def get_sample_segments(
             "count": len(segments),
         }
     except Exception as e:
-        raise HTTPException(500, f"Failed to load segments: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to load segments", e))
 
 
 @router.post("/api/annotations/cache/clear")
@@ -674,7 +668,7 @@ async def create_vocabulary_mapping(request: VocabularyMappingRequest):
         )
         return mapping
     except Exception as e:
-        raise HTTPException(500, f"Failed to create vocabulary mapping: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to create vocabulary mapping", e))
 
 
 @router.post("/api/research/compare-datasets")
@@ -704,7 +698,7 @@ async def compare_datasets_endpoint(request: DatasetComparisonRequest):
             "comparison": comparison,
         }
     except Exception as e:
-        raise HTTPException(500, f"Failed to compare datasets: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to compare datasets", e))
 
 
 @router.get("/api/research/pose-coverage")
@@ -722,7 +716,7 @@ async def get_pose_coverage(path: str):
         coverage = compute_pose_coverage(pose_path)
         return coverage
     except Exception as e:
-        raise HTTPException(500, f"Failed to compute coverage: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to compute coverage", e))
 
 
 @router.post("/api/research/find-gloss-examples")
@@ -748,7 +742,7 @@ async def find_gloss_examples_endpoint(request: GlossSearchRequest):
             "examples": examples,
         }
     except Exception as e:
-        raise HTTPException(500, f"Failed to find examples: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to find examples", e))
 
 
 @router.post("/api/research/export-training-data")
@@ -775,7 +769,7 @@ async def export_training_data(request: ExportTrainingDataRequest):
             "num_files_processed": len(request.elan_paths),
         }
     except Exception as e:
-        raise HTTPException(500, f"Export failed: {e}")
+        raise HTTPException(500, safe_error_detail("Export failed", e))
 
 
 @router.get("/api/research/dataset-statistics")
@@ -792,7 +786,7 @@ async def get_dataset_statistics(elan_paths: list[str] = Query(default=[])):
         stats = compute_dataset_statistics(elan_paths)
         return stats.to_dict()
     except Exception as e:
-        raise HTTPException(500, f"Failed to compute statistics: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to compute statistics", e))
 
 
 # ============================================================================
@@ -1116,7 +1110,7 @@ async def similarity_search(
             "matches": [m.to_dict() for m in matches],
         }
     except Exception as e:
-        raise HTTPException(500, f"Similarity search failed: {e}")
+        raise HTTPException(500, safe_error_detail("Similarity search failed", e))
 
 
 @router.post("/api/similarity/cross-dataset")
@@ -1153,7 +1147,7 @@ async def cross_dataset_similarity(
             "results": {ds: [m.to_dict() for m in matches] for ds, matches in results.items()},
         }
     except Exception as e:
-        raise HTTPException(500, f"Cross-dataset search failed: {e}")
+        raise HTTPException(500, safe_error_detail("Cross-dataset search failed", e))
 
 
 @router.post("/api/similarity/index-video")
@@ -1191,7 +1185,7 @@ async def index_video_for_similarity(
             "dataset": dataset,
         }
     except Exception as e:
-        raise HTTPException(500, f"Indexing failed: {e}")
+        raise HTTPException(500, safe_error_detail("Indexing failed", e))
 
 
 @router.post("/api/similarity/index-dataset")
@@ -1211,6 +1205,7 @@ async def index_dataset_for_similarity(
     Rate limited to 5 requests per minute (very expensive operation).
     """
     import uuid
+
     from vltk.api.routers.extraction import add_job_log
     from vltk.data.datasets import get_dataset
 
@@ -1275,7 +1270,7 @@ async def save_similarity_index(path: str | None = None):
             "num_embeddings": len(search.store),
         }
     except Exception as e:
-        raise HTTPException(500, f"Failed to save index: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to save index", e))
 
 
 # ============================================================================
@@ -1283,6 +1278,7 @@ async def save_similarity_index(path: str | None = None):
 # ============================================================================
 
 # Cache for vocabulary comparisons (expensive to compute)
+MAX_VOCAB_CACHE_SIZE = 20
 _vocab_comparison_cache: dict[str, tuple[dict, float]] = {}
 _vocab_cache_lock = threading.Lock()
 VOCAB_COMPARISON_CACHE_TTL = 600  # 10 minutes
@@ -1341,7 +1337,6 @@ async def list_available_datasets():
     sample count, and available tiers.
     """
     from vltk.api.dependencies import get_cached_dataset
-    from vltk.api.models import CrossDatasetInfo
     from vltk.data.datasets import DATASETS
 
     datasets = []
@@ -1421,7 +1416,7 @@ async def search_gloss_across_datasets(
 
     Rate limited to 60 requests per minute.
     """
-    from vltk.api.models import CrossDatasetSearchResponse, GlossMatchResponse
+    from vltk.api.models import GlossMatchResponse
 
     # Determine which datasets to search
     target_datasets = datasets if datasets else _get_available_datasets()
@@ -1462,8 +1457,7 @@ async def search_gloss_across_datasets(
                 if label_cmp == target:
                     # Get context
                     context_before = [
-                        filtered_segments[j][2]
-                        for j in range(max(0, idx - context_window), idx)
+                        filtered_segments[j][2] for j in range(max(0, idx - context_window), idx)
                     ]
                     context_after = [
                         filtered_segments[j][2]
@@ -1515,7 +1509,7 @@ async def search_gloss_across_datasets(
 @rate_limit("10/minute")
 async def compare_vocabularies(
     request: Request,
-    body: "VocabularyComparisonRequest",
+    body: VocabularyComparisonRequest,
 ):
     """
     Compare vocabularies across datasets.
@@ -1526,7 +1520,6 @@ async def compare_vocabularies(
     Rate limited to 10 requests per minute (expensive operation).
     Results are cached for 10 minutes.
     """
-    from vltk.api.models import VocabularyComparisonRequest, VocabularyComparisonResponse
 
     # Check cache
     cache_key = f"{','.join(sorted(body.datasets))}:{body.tier}:{body.min_frequency}"
@@ -1578,9 +1571,11 @@ async def compare_vocabularies(
         # Compute unique per dataset
         unique_by_dataset = {}
         for ds_name, vocab in vocabularies.items():
-            other_vocabs = set.union(
-                *[set(v.keys()) for n, v in vocabularies.items() if n != ds_name]
-            ) if len(vocabularies) > 1 else set()
+            other_vocabs = (
+                set.union(*[set(v.keys()) for n, v in vocabularies.items() if n != ds_name])
+                if len(vocabularies) > 1
+                else set()
+            )
             unique_by_dataset[ds_name] = sorted(set(vocab.keys()) - other_vocabs)[:100]
 
         # Compute overlap matrix and Jaccard similarity
@@ -1613,8 +1608,11 @@ async def compare_vocabularies(
 
     result = await asyncio.to_thread(compute_comparison)
 
-    # Cache result
+    # Cache result (with size limit)
     with _vocab_cache_lock:
+        if len(_vocab_comparison_cache) >= MAX_VOCAB_CACHE_SIZE:
+            oldest_key = min(_vocab_comparison_cache, key=lambda k: _vocab_comparison_cache[k][1])
+            del _vocab_comparison_cache[oldest_key]
         _vocab_comparison_cache[cache_key] = (result, current_time)
 
     return VocabularyComparisonResponse(**result)
@@ -1624,7 +1622,7 @@ async def compare_vocabularies(
 @rate_limit("30/minute")
 async def find_parallel_examples(
     request: Request,
-    body: "ParallelExamplesRequest",
+    body: ParallelExamplesRequest,
 ):
     """
     Find parallel examples of glosses across datasets.
@@ -1634,7 +1632,7 @@ async def find_parallel_examples(
 
     Rate limited to 30 requests per minute.
     """
-    from vltk.api.models import ParallelExampleMatch, ParallelExamplesResponse
+    from vltk.api.models import ParallelExampleMatch
 
     # Validate datasets
     available = set(_get_available_datasets())
@@ -1682,8 +1680,7 @@ async def find_parallel_examples(
 
                         # Get context
                         context_before = [
-                            filtered_segments[j][1]
-                            for j in range(max(0, idx - 3), idx)
+                            filtered_segments[j][1] for j in range(max(0, idx - 3), idx)
                         ]
                         context_after = [
                             filtered_segments[j][1]
@@ -1733,7 +1730,7 @@ async def compare_durations(
 
     Rate limited to 60 requests per minute.
     """
-    from vltk.api.models import DurationComparisonResponse, DurationStatistics
+    from vltk.api.models import DurationStatistics
 
     target_datasets = datasets if datasets else _get_available_datasets()
 
@@ -1833,7 +1830,6 @@ async def analyze_contexts(
 
     Rate limited to 30 requests per minute.
     """
-    from vltk.api.models import ContextPattern, ContextPatternsResponse
 
     target_datasets = datasets if datasets else _get_available_datasets()
 
@@ -1872,9 +1868,7 @@ async def analyze_contexts(
 
                     # Left context
                     if idx > 0:
-                        left_ctx = " ".join(
-                            filtered_labels[max(0, idx - context_size) : idx]
-                        )
+                        left_ctx = " ".join(filtered_labels[max(0, idx - context_size) : idx])
                         left_contexts[left_ctx] += 1
                         if left_ctx not in left_context_datasets:
                             left_context_datasets[left_ctx] = set()
@@ -1882,9 +1876,7 @@ async def analyze_contexts(
 
                     # Right context
                     if idx < len(filtered_labels) - 1:
-                        right_ctx = " ".join(
-                            filtered_labels[idx + 1 : idx + 1 + context_size]
-                        )
+                        right_ctx = " ".join(filtered_labels[idx + 1 : idx + 1 + context_size])
                         right_contexts[right_ctx] += 1
                         if right_ctx not in right_context_datasets:
                             right_context_datasets[right_ctx] = set()
@@ -1953,7 +1945,7 @@ async def analyze_contexts(
 @rate_limit("10/minute")
 async def batch_search_glosses(
     request: Request,
-    body: "BatchSearchRequest",
+    body: BatchSearchRequest,
 ):
     """
     Search for multiple glosses across datasets.
@@ -1963,7 +1955,6 @@ async def batch_search_glosses(
 
     Rate limited to 10 requests per minute (expensive operation).
     """
-    from vltk.api.models import BatchSearchRequest, BatchSearchResponse, BatchSearchResultItem
 
     target_datasets = body.datasets if body.datasets else _get_available_datasets()
 
@@ -1997,9 +1988,7 @@ async def batch_search_glosses(
 
                     label_cmp = label if body.case_sensitive else label.lower()
                     if label_cmp in glosses_lookup:
-                        original_gloss = (
-                            label if body.case_sensitive else glosses_lookup[label_cmp]
-                        )
+                        original_gloss = label if body.case_sensitive else glosses_lookup[label_cmp]
                         ds_counts[original_gloss] += 1
                         found_glosses.add(original_gloss)
 

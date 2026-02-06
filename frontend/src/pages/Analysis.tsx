@@ -223,25 +223,25 @@ export function Analysis() {
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-2 gap-4 mb-6">
-                      <div className="text-center p-4 bg-muted rounded-lg">
+                      <div className="text-center p-4 bg-muted rounded-sm">
                         <p className="text-3xl font-bold">
                           {vocabulary?.total_tokens?.toLocaleString() || '-'}
                         </p>
                         <p className="text-sm text-muted-foreground">Total Tokens</p>
                       </div>
-                      <div className="text-center p-4 bg-muted rounded-lg">
+                      <div className="text-center p-4 bg-muted rounded-sm">
                         <p className="text-3xl font-bold">
                           {vocabulary?.vocabulary_size?.toLocaleString() || '-'}
                         </p>
                         <p className="text-sm text-muted-foreground">Unique Glosses</p>
                       </div>
-                      <div className="text-center p-4 bg-muted rounded-lg">
+                      <div className="text-center p-4 bg-muted rounded-sm">
                         <p className="text-3xl font-bold">
                           {vocabulary ? (vocabulary.total_tokens / vocabulary.vocabulary_size).toFixed(2) : '-'}
                         </p>
                         <p className="text-sm text-muted-foreground">Avg Frequency</p>
                       </div>
-                      <div className="text-center p-4 bg-muted rounded-lg">
+                      <div className="text-center p-4 bg-muted rounded-sm">
                         <p className="text-3xl font-bold">
                           {samplesData?.total?.toLocaleString() || '-'}
                         </p>
@@ -501,28 +501,28 @@ export function Analysis() {
                 <div className="grid grid-cols-2 gap-4">
                   <MetricCard
                     title="Boundary Precision"
-                    value={evaluateMutation.data.boundary_precision}
+                    value={evaluateMutation.data.boundaryPrecision}
                     description="Predicted boundaries near ground truth"
                     icon={Target}
                     color="blue"
                   />
                   <MetricCard
                     title="Boundary Recall"
-                    value={evaluateMutation.data.boundary_recall}
+                    value={evaluateMutation.data.boundaryRecall}
                     description="Ground truth boundaries found"
                     icon={TrendingUp}
                     color="green"
                   />
                   <MetricCard
                     title="Boundary F1"
-                    value={evaluateMutation.data.boundary_f1}
+                    value={evaluateMutation.data.boundaryF1}
                     description="Harmonic mean of P & R"
                     icon={BarChart3}
                     color="purple"
                   />
                   <MetricCard
                     title="Mean IoU"
-                    value={evaluateMutation.data.mean_iou}
+                    value={evaluateMutation.data.meanIou}
                     description="Segment overlap quality"
                     icon={PieChart}
                     color="orange"
@@ -667,7 +667,7 @@ function GlossExamples({
       <CardContent className="space-y-4">
         {/* Video Player */}
         {selectedExample && selectedExample.video_path && (
-          <div className="aspect-video bg-black rounded-lg overflow-hidden relative">
+          <div className="aspect-video bg-black rounded-sm overflow-hidden relative">
             <video
               ref={videoRef}
               src={getVideoUrl(selectedExample.video_path)}
@@ -705,7 +705,7 @@ function GlossExamples({
 
         {/* No video selected message */}
         {!selectedExample && (
-          <div className="aspect-video bg-muted rounded-lg flex items-center justify-center">
+          <div className="aspect-video bg-muted rounded-sm flex items-center justify-center">
             <div className="text-center text-muted-foreground">
               <Video className="w-12 h-12 mx-auto mb-2 opacity-50" />
               <p>Select an example below to play</p>
@@ -723,7 +723,7 @@ function GlossExamples({
             {data.examples.map((example: GlossExample, i: number) => (
               <button
                 key={i}
-                className={`w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors ${
+                className={`w-full flex items-center gap-3 p-3 rounded-sm text-left transition-colors ${
                   selectedExample?.sample_id === example.sample_id && selectedExample?.start === example.start
                     ? 'bg-primary/10 border border-primary'
                     : 'bg-muted/50 hover:bg-muted'
@@ -786,7 +786,7 @@ function MetricCard({
     <Card>
       <CardContent className="pt-6">
         <div className="flex items-center gap-4">
-          <div className={`p-3 rounded-lg ${colorClasses[color]}`}>
+          <div className={`p-3 rounded-sm ${colorClasses[color]}`}>
             <Icon className="w-6 h-6" />
           </div>
           <div>
