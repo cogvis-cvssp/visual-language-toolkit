@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useQuery, useMutation } from '@tanstack/react-query'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   Cpu,
   HardDrive,
@@ -69,7 +69,12 @@ export function Settings() {
     outputPath,
     setOutputPath,
     addNotification,
+    clearDataSource,
+    clearRecentItems,
+    dataSource,
   } = useAppStore()
+
+  const queryClient = useQueryClient()
 
   // Active section
   const [activeSection, setActiveSection] = useState<SettingsSection>('api')
@@ -131,6 +136,28 @@ export function Settings() {
       addNotification('error', error.message)
     },
   })
+
+  // Clear all connections mutation
+  const clearConnectionsMutation = useMutation({
+    mutationFn: api.clearAllConnections,
+    onSuccess: (data) => {
+      refetchConnections()
+      queryClient.invalidateQueries({ queryKey: ['dataset-connections'] })
+      queryClient.invalidateQueries({ queryKey: ['dataset-validation'] })
+      addNotification('success', `Cleared ${data.deleted_count} dataset connections`)
+    },
+    onError: (error: Error) => {
+      addNotification('error', `Failed to clear connections: ${error.message}`)
+    },
+  })
+
+  // Clear workspace handler
+  const handleClearWorkspace = () => {
+    clearDataSource()
+    clearRecentItems()
+    queryClient.invalidateQueries({ queryKey: ['dataset-validation'] })
+    addNotification('success', 'Workspace cleared')
+  }
 
   const [testingConnection, setTestingConnection] = useState(false)
 
@@ -602,10 +629,86 @@ export function Settings() {
               </div>
             </div>
 
-            <Button variant="outline" size="sm" className="font-mono text-xs">
-              <RotateCcw className="w-3 h-3 mr-1" />
-              CLEAR_CACHE
-            </Button>
+            <div className="space-y-2 pt-2 border-t border-border/50">
+              <p className="text-[10px] font-mono text-muted-foreground mb-2">CLEAR_OPTIONS</p>
+
+              {/* Clear Browser Cache */}
+              <Button
+                variant="outline"
+                size="sm"
+                className="font-mono text-xs w-full justify-start"
+                onClick={() => {
+                  localStorage.clear()
+                  sessionStorage.clear()
+                  window.location.reload()
+                }}
+              >
+                <RotateCcw className="w-3 h-3 mr-2" />
+                CLEAR_BROWSER_CACHE
+              </Button>
+
+              {/* Clear Workspace */}
+              <Button
+                variant="outline"
+                size="sm"
+                className="font-mono text-xs w-full justify-start"
+                onClick={handleClearWorkspace}
+                disabled={dataSource.type === 'none'}
+              >
+                <Trash2 className="w-3 h-3 mr-2" />
+                CLEAR_WORKSPACE
+                {dataSource.type !== 'none' && (
+                  <span className="ml-auto text-muted-foreground">
+                    ({dataSource.videos.length} videos)
+                  </span>
+                )}
+              </Button>
+
+              {/* Clear All Connections */}
+              <Button
+                variant="outline"
+                size="sm"
+                className="font-mono text-xs w-full justify-start text-orange-600 hover:text-orange-700 hover:border-orange-500"
+                onClick={() => {
+                  if (window.confirm('Remove all dataset connections? You will need to reconnect them.')) {
+                    clearConnectionsMutation.mutate()
+                  }
+                }}
+                disabled={clearConnectionsMutation.isPending || !connectedDatasets || Object.keys(connectedDatasets).length === 0}
+              >
+                {clearConnectionsMutation.isPending ? (
+                  <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                ) : (
+                  <Trash2 className="w-3 h-3 mr-2" />
+                )}
+                CLEAR_ALL_CONNECTIONS
+                {connectedDatasets && Object.keys(connectedDatasets).length > 0 && (
+                  <span className="ml-auto">
+                    ({Object.keys(connectedDatasets).length})
+                  </span>
+                )}
+              </Button>
+
+              {/* Full Reset */}
+              <Button
+                variant="outline"
+                size="sm"
+                className="font-mono text-xs w-full justify-start text-red-600 hover:text-red-700 hover:border-red-500"
+                onClick={() => {
+                  if (window.confirm('Clear ALL data? This will remove workspace, connections, and browser cache.')) {
+                    clearDataSource()
+                    clearRecentItems()
+                    clearConnectionsMutation.mutate()
+                    localStorage.clear()
+                    sessionStorage.clear()
+                    setTimeout(() => window.location.reload(), 500)
+                  }
+                }}
+              >
+                <Trash2 className="w-3 h-3 mr-2" />
+                FULL_RESET
+              </Button>
+            </div>
           </div>
         )
 

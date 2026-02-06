@@ -58,6 +58,10 @@ from typing import Any
 from vltk.data.core import Sample, Segment, SegmentList
 from vltk.data.datasets.base import BaseDataset
 
+# Pre-compiled regex patterns for better performance
+# VTT timestamp format: 00:00:00.000 --> 00:00:00.000
+_VTT_TIME_PATTERN = re.compile(r"(\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}\.\d{3})")
+
 
 def _get_default_video_root() -> Path:
     """Get default video root from config."""
@@ -346,14 +350,12 @@ class BOBSLDataset(BaseDataset):
         with open(vtt_path, encoding="utf-8") as f:
             content = f.read()
 
-        # Parse VTT format
-        pattern = r"(\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}\.\d{3})"
-
+        # Parse VTT format using pre-compiled pattern
         lines = content.split("\n")
         i = 0
         while i < len(lines):
             line = lines[i].strip()
-            match = re.match(pattern, line)
+            match = _VTT_TIME_PATTERN.match(line)
 
             if match:
                 start = self._parse_vtt_time(match.group(1))

@@ -38,9 +38,10 @@ const LANGUAGES = [
 ]
 
 // Known dataset paths on the research network
+// Note: These must match the paths in vltk/config.py and dataset loaders
 const DATASET_PATHS: Record<string, { video?: string; annotation?: string; feature?: string; language?: string }> = {
   wlasl: {
-    video: '/vol/research/datasets/singlevideo/wlasl',
+    video: '/vol/research/datasets/singlevideo/wlasl2',
     language: 'asl',
   },
   how2sign: {
@@ -52,11 +53,12 @@ const DATASET_PATHS: Record<string, { video?: string; annotation?: string; featu
     language: 'dgs',
   },
   bobsl: {
-    video: '/vol/research/datasets/singlevideo/bobsl',
+    video: '/vol/research/datasets/mixedmode/BOBSL',
     language: 'bsl',
   },
   bslcp: {
-    video: '/vol/research/datasets/multiview/bslcp',
+    // BSLCP uses uppercase folder name on research network
+    video: '/vol/research/datasets/multiview/BSLCP',
     language: 'bsl',
   },
   'csl-daily': {
@@ -64,7 +66,7 @@ const DATASET_PATHS: Record<string, { video?: string; annotation?: string; featu
     language: 'csl',
   },
   'asl-citizen': {
-    video: '/vol/research/datasets/singlevideo/asl-citizen',
+    video: '/vol/research/datasets/singlevideo/ASL_Citizen',
     language: 'asl',
   },
 }

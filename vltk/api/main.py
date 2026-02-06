@@ -14,6 +14,7 @@ import os
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.middleware.gzip import GZipMiddleware
 
 # Rate limiting support (optional)
 try:
@@ -119,6 +120,9 @@ app.add_middleware(
 # Add security headers middleware
 app.add_middleware(SecurityHeadersMiddleware)
 
+# Add GZip compression for responses > 500 bytes (50-80% size reduction for JSON)
+app.add_middleware(GZipMiddleware, minimum_size=500)
+
 # ============================================================================
 # Rate Limiting Setup
 # ============================================================================
@@ -147,6 +151,7 @@ from vltk.api.routers import (
     jobs_router,
     linguistics_router,
     poses_router,
+    search_router,
     segments_router,
     settings_router,
     videos_router,
@@ -162,6 +167,7 @@ app.include_router(features_router)
 app.include_router(analysis_router)
 app.include_router(linguistics_router)
 app.include_router(embeddings_router)
+app.include_router(search_router)
 app.include_router(settings_router)
 app.include_router(jobs_router)
 app.include_router(admin_router)

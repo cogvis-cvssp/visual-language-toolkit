@@ -110,6 +110,10 @@ class BaseDataset(ABC):
         # Set for O(1) membership checks (list kept for ordered iteration)
         self._index_set: set[str] = set(self._index)
 
+        # Feature path cache: maps sample_id -> Path (or None if not found)
+        # Avoids repeated filesystem existence checks
+        self._feature_path_cache: dict[str, Path | None] = {}
+
     @abstractmethod
     def _load_index(self) -> list[str]:
         """
@@ -297,6 +301,20 @@ class BaseDataset(ABC):
 
         from vltk.data.core import PoseSequence
 
+        # Check cache first to avoid repeated filesystem existence checks
+        cache_key = f"{self.pose_format}:{sample_id}"
+        if cache_key in self._feature_path_cache:
+            pose_path = self._feature_path_cache[cache_key]
+            if pose_path is None:
+                return None
+            try:
+                return PoseSequence.load(pose_path, format=self.pose_format, fps=self.fps)
+            except Exception as e:
+                import logging
+                logger = logging.getLogger(__name__)
+                logger.debug(f"Failed to load poses from {pose_path}: {e}")
+                return None
+
         # Try common pose file patterns
         pose_patterns = [
             self.feature_root / self.NAME / self.pose_format / f"{sample_id}.h5",
@@ -306,14 +324,17 @@ class BaseDataset(ABC):
 
         for pose_path in pose_patterns:
             if pose_path.exists():
+                # Cache the found path
+                self._feature_path_cache[cache_key] = pose_path
                 try:
                     return PoseSequence.load(pose_path, format=self.pose_format, fps=self.fps)
                 except Exception as e:
                     import logging
-
                     logger = logging.getLogger(__name__)
                     logger.debug(f"Failed to load poses from {pose_path}: {e}")
 
+        # Cache negative result to avoid repeated checks
+        self._feature_path_cache[cache_key] = None
         return None
 
     @property

@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback, useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSearchParams, Link, useNavigate } from 'react-router-dom'
 import {
@@ -16,6 +16,8 @@ import {
   Cpu,
   AlertTriangle,
 } from 'lucide-react'
+import { WorkspaceDatasetSelector, useWorkspaceAwareDataset } from '@/components/WorkspaceDatasetSelector'
+import { useAppStore } from '@/stores/appStore'
 import {
   ScatterChart,
   Scatter,
@@ -78,14 +80,16 @@ function getColorForLabel(label: string, uniqueLabels: string[]): string {
 // ============================================================================
 
 export function EmbeddingsAnalysis() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
+  const { setSelectedAnalysisDataset } = useAppStore()
+
+  // Get initial dataset with workspace awareness
+  const initialDataset = useWorkspaceAwareDataset(searchParams.get('dataset'))
 
   // State
-  const [selectedDataset, setSelectedDataset] = useState<string | null>(
-    searchParams.get('dataset')
-  )
+  const [selectedDataset, setSelectedDataset] = useState<string | null>(initialDataset)
   const [projectionMethod, setProjectionMethod] = useState<ProjectionMethod>('pca')
   const [colorBy, setColorBy] = useState<ColorBy>('gloss')
   const [clusterMethod, setClusterMethod] = useState<ClusterMethod>('none')
@@ -94,11 +98,23 @@ export function EmbeddingsAnalysis() {
   const [shouldFetch, setShouldFetch] = useState(false)
   const [showPrerequisites, setShowPrerequisites] = useState(true)
 
-  // Fetch available datasets
-  const { data: datasets, isLoading: isLoadingDatasets } = useQuery({
-    queryKey: ['datasets-list'],
-    queryFn: api.listDatasets,
-  })
+  // Sync URL with state
+  useEffect(() => {
+    if (selectedDataset) {
+      const params = new URLSearchParams(searchParams)
+      params.set('dataset', selectedDataset)
+      setSearchParams(params, { replace: true })
+      setSelectedAnalysisDataset(selectedDataset)
+    }
+  }, [selectedDataset, searchParams, setSearchParams, setSelectedAnalysisDataset])
+
+  // Handle dataset change - reset state
+  const handleDatasetChange = (dataset: string) => {
+    setSelectedDataset(dataset)
+    setShouldFetch(false)
+    setSelectedPoint(null)
+    setShowPrerequisites(true)
+  }
 
   // Check system status for GPU
   const { data: systemStatus } = useQuery({
@@ -290,40 +306,11 @@ export function EmbeddingsAnalysis() {
             </div>
 
             {/* Dataset Selector */}
-            <div>
-              <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2 block flex items-center gap-1">
-                <Database className="w-3 h-3" />
-                Dataset
-              </label>
-              {isLoadingDatasets ? (
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  Loading...
-                </div>
-              ) : datasets && datasets.length > 0 ? (
-                <div className="space-y-1 max-h-40 overflow-y-auto">
-                  {datasets.map((dataset) => (
-                    <button
-                      key={dataset.name}
-                      onClick={() => {
-                        setSelectedDataset(dataset.name)
-                        setShouldFetch(false)
-                        setSelectedPoint(null)
-                        setShowPrerequisites(true)
-                      }}
-                      className={`w-full px-3 py-2 text-sm text-left border transition-colors ${
-                        selectedDataset === dataset.name
-                          ? 'bg-primary text-primary-foreground border-primary'
-                          : 'bg-background hover:bg-muted border-border'
-                      }`}
-                    >
-                      {dataset.name.toUpperCase()}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-sm text-muted-foreground">No datasets available</p>
-              )}
+            <div className="border rounded overflow-hidden">
+              <WorkspaceDatasetSelector
+                selectedDataset={selectedDataset}
+                onSelectDataset={handleDatasetChange}
+              />
             </div>
 
             {/* Prerequisites Checker (when dataset selected) */}

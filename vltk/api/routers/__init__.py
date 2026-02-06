@@ -13,6 +13,7 @@ from vltk.api.routers.features import router as features_router
 from vltk.api.routers.jobs import router as jobs_router
 from vltk.api.routers.linguistics import router as linguistics_router
 from vltk.api.routers.poses import router as poses_router
+from vltk.api.routers.search import router as search_router
 from vltk.api.routers.segments import router as segments_router
 from vltk.api.routers.settings import router as settings_router
 from vltk.api.routers.videos import router as videos_router
@@ -27,6 +28,7 @@ __all__ = [
     "jobs_router",
     "linguistics_router",
     "poses_router",
+    "search_router",
     "segments_router",
     "settings_router",
     "videos_router",

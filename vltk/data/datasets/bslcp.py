@@ -45,8 +45,20 @@ from vltk.io.elan import get_eaf_tiers, read_eaf
 
 def _get_default_video_root() -> Path:
     """Get default video root from config."""
-    from vltk.config import get_default_dataset_roots
+    import os
 
+    # Use environment variable or hardcoded path to scratch storage
+    custom_root = os.environ.get("VLTK_BSLCP_ROOT")
+    if custom_root:
+        return Path(custom_root)
+
+    # Hardcoded path to BSLCP data
+    scratch_path = Path("/mnt/fast/nobackup/scratch4weeks/ef0036/videos/bslcp/BSLCP")
+    if scratch_path.exists():
+        return scratch_path
+
+    # Fallback to research network path
+    from vltk.config import get_default_dataset_roots
     return get_default_dataset_roots()["multiview"] / "BSLCP"
 
 
@@ -54,7 +66,7 @@ def _get_default_feature_root() -> Path:
     """Get default feature root from config."""
     from vltk.config import _get_feature_pool_root
 
-    return _get_feature_pool_root() / "features2" / "BSLCP2"
+    return _get_feature_pool_root() / "features2" / "bslcp"
 
 
 class BSLCPDataset(BaseDataset):

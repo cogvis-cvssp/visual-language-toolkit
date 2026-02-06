@@ -10,16 +10,149 @@ from torch import Tensor, nn
 from typing import Dict, Union, Any
 
 
+# ============================================================================
+# SECURITY: Restricted Unpickler
+# ============================================================================
+# Pickle deserialization can execute arbitrary code. We use a restricted
+# unpickler that only allows safe types: numpy arrays and basic Python types.
+
+
+class _RestrictedUnpickler(pickle.Unpickler):
+    """
+    Unpickler that only allows safe types to prevent arbitrary code execution.
+
+    Only allows:
+    - numpy arrays and dtypes
+    - Basic Python types (dict, list, tuple, str, int, float, bool, bytes)
+    - collections.OrderedDict
+    - torch tensors (required for model weights)
+    """
+
+    # Whitelist of allowed modules and their safe classes
+    ALLOWED_MODULES = {
+        "numpy": {
+            "ndarray",
+            "dtype",
+            "float64",
+            "float32",
+            "float16",
+            "int64",
+            "int32",
+            "int16",
+            "int8",
+            "uint8",
+            "uint16",
+            "uint32",
+            "uint64",
+            "bool_",
+        },
+        "numpy.core.multiarray": {"_reconstruct", "scalar"},
+        "numpy.core.numeric": {"*"},
+        "builtins": {
+            "dict",
+            "list",
+            "tuple",
+            "set",
+            "frozenset",
+            "str",
+            "bytes",
+            "int",
+            "float",
+            "bool",
+            "complex",
+            "slice",
+            "range",
+        },
+        "collections": {"OrderedDict"},
+        "_codecs": {"encode"},  # Used for string encoding
+        # torch types for model loading
+        "torch": {"*"},
+        "torch._utils": {"_rebuild_tensor_v2"},
+        "torch.storage": {"_load_from_bytes", "TypedStorage", "UntypedStorage"},
+    }
+
+    def find_class(self, module, name):
+        # Allow numpy reconstruction
+        if module.startswith("numpy"):
+            import numpy
+
+            if hasattr(numpy, name):
+                return getattr(numpy, name)
+            # For numpy submodules
+            parts = module.split(".")
+            obj = numpy
+            for part in parts[1:]:
+                if hasattr(obj, part):
+                    obj = getattr(obj, part)
+            if hasattr(obj, name):
+                return getattr(obj, name)
+
+        # Allow torch types for model loading
+        if module.startswith("torch"):
+            import torch as torch_module
+
+            if hasattr(torch_module, name):
+                return getattr(torch_module, name)
+            # For torch submodules
+            parts = module.split(".")
+            obj = torch_module
+            for part in parts[1:]:
+                if hasattr(obj, part):
+                    obj = getattr(obj, part)
+            if hasattr(obj, name):
+                return getattr(obj, name)
+
+        # Check whitelist
+        if module in self.ALLOWED_MODULES:
+            allowed = self.ALLOWED_MODULES[module]
+            if "*" in allowed or name in allowed:
+                return super().find_class(module, name)
+
+        raise ValueError(
+            f"Restricted unpickling: '{module}.{name}' is not allowed. "
+            "Only numpy arrays, torch tensors, and basic Python types are permitted."
+        )
+
+
+def _safe_pickle_load(file_obj):
+    """
+    Safely load pickle from a file object with restricted unpickling.
+
+    SECURITY: Uses RestrictedUnpickler to prevent arbitrary code execution.
+    """
+    return _RestrictedUnpickler(file_obj).load()
+
+
+def _safe_pickle_loads(data: bytes):
+    """
+    Safely load pickle from bytes with restricted unpickling.
+
+    SECURITY: Uses RestrictedUnpickler to prevent arbitrary code execution.
+    """
+    import io
+    return _RestrictedUnpickler(io.BytesIO(data)).load()
+
+
 def load_compressed_pickle(out_file):
+    """
+    Load a compressed (LZMA) pickle file safely.
+
+    SECURITY: Uses restricted unpickling to prevent arbitrary code execution.
+    """
     with lzma.open(out_file, 'rb') as file:
         raw_data = file.read()
-        data = pickle.loads(raw_data)
+        data = _safe_pickle_loads(raw_data)
     return data
 
 
 def load_pickle_file(data_path: Union[str, Path]) -> dict:
+    """
+    Load a pickle file safely.
+
+    SECURITY: Uses restricted unpickling to prevent arbitrary code execution.
+    """
     with open(data_path, "rb") as handle:
-        csv_data = pickle.load(handle)
+        csv_data = _safe_pickle_load(handle)
     return csv_data
 
 

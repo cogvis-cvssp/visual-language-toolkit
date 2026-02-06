@@ -240,7 +240,7 @@ class WiLoRFormat:
                 if attr in f.attrs:
                     metadata[attr] = numpy_to_python(f.attrs[attr])
 
-        # Reconstruct frame-aligned data
+        # Reconstruct frame-aligned data using optimized approach
         # Use frame_idx to map detections back to frames
         num_keypoints = kpts.shape[1]
         num_coords = kpts.shape[2]
@@ -254,37 +254,53 @@ class WiLoRFormat:
 
         confidence = np.zeros(num_frames, dtype=np.float32)
 
-        for frame_num in range(num_frames):
-            start_idx, count = frame_idx[frame_num]
-            start_idx, count = int(start_idx), int(count)
-            if start_idx < 0 or count == 0:
-                continue
+        # Pre-compute valid frames mask for efficiency
+        start_indices = frame_idx[:, 0]
+        counts = frame_idx[:, 1]
+        valid_mask = (start_indices >= 0) & (counts > 0)
+        valid_frames = np.where(valid_mask)[0]
 
-            end_idx = start_idx + count
-            frame_kpts = kpts[start_idx:end_idx]
-            frame_right = right_flags[start_idx:end_idx] if right_flags is not None else None
+        # Vectorize confidence assignment
+        confidence[valid_frames] = 1.0
 
-            if hand == "both" and frame_right is not None:
-                # Separate left and right hands
-                for i, (k, is_right) in enumerate(zip(frame_kpts, frame_right)):
-                    if is_right:
-                        data[frame_num, :num_keypoints] = k
-                    else:
-                        data[frame_num, num_keypoints:] = k
-            else:
-                # Just use first detection or filter by hand
-                if hand == "right" and frame_right is not None:
-                    mask = frame_right
-                elif hand == "left" and frame_right is not None:
-                    mask = ~frame_right
+        if hand == "both" and right_flags is not None:
+            # Need to separate left/right - can't fully vectorize due to variable counts
+            for frame_num in valid_frames:
+                start_idx = int(start_indices[frame_num])
+                count = int(counts[frame_num])
+                end_idx = start_idx + count
+                frame_kpts = kpts[start_idx:end_idx]
+                frame_right = right_flags[start_idx:end_idx]
+
+                # Use vectorized assignment where possible
+                right_mask = frame_right.astype(bool)
+                left_mask = ~right_mask
+
+                if right_mask.any():
+                    data[frame_num, :num_keypoints] = frame_kpts[right_mask][0]
+                if left_mask.any():
+                    data[frame_num, num_keypoints:] = frame_kpts[left_mask][0]
+        elif len(valid_frames) > 0:
+            # Single hand case - can be more vectorized
+            # For simplicity and reliability, use efficient loop with pre-computed indices
+            for frame_num in valid_frames:
+                start_idx = int(start_indices[frame_num])
+                count = int(counts[frame_num])
+                end_idx = start_idx + count
+                frame_kpts = kpts[start_idx:end_idx]
+
+                if right_flags is not None:
+                    frame_right = right_flags[start_idx:end_idx]
+                    if hand == "right":
+                        mask = frame_right.astype(bool)
+                    else:  # hand == "left"
+                        mask = ~frame_right.astype(bool)
+                    filtered = frame_kpts[mask]
                 else:
-                    mask = np.ones(len(frame_kpts), dtype=bool)
+                    filtered = frame_kpts
 
-                filtered = frame_kpts[mask]
                 if len(filtered) > 0:
                     data[frame_num] = filtered[0]
-
-            confidence[frame_num] = 1.0
 
         return PoseSequence(
             data=data,
@@ -361,26 +377,31 @@ class SMPLXFormat:
                 if attr in f.attrs:
                     metadata[attr] = numpy_to_python(f.attrs[attr])
 
-        # Reconstruct frame-aligned data
+        # Reconstruct frame-aligned data using vectorized operations
         num_keypoints = joints.shape[1]
         num_coords = joints.shape[2]
         data = np.zeros((num_frames, num_keypoints, num_coords), dtype=np.float32)
         confidence = np.zeros((num_frames, num_keypoints), dtype=np.float32)
 
-        for frame_num in range(num_frames):
-            start_idx, count = frame_idx[frame_num]
-            start_idx, count = int(start_idx), int(count)
-            if start_idx < 0 or count == 0:
-                continue
+        # Vectorized sparse-to-dense conversion
+        # Find valid frames (where we have detections)
+        start_indices = frame_idx[:, 0]
+        counts = frame_idx[:, 1]
+        valid_mask = (start_indices >= 0) & (counts > 0)
+        valid_frames = np.where(valid_mask)[0]
 
-            # Use first detection (could extend to handle multiple)
-            data[frame_num] = joints[start_idx]
+        if len(valid_frames) > 0:
+            # Get first detection index for each valid frame
+            detection_indices = start_indices[valid_frames].astype(np.intp)
+
+            # Vectorized assignment - assign all valid frames at once
+            data[valid_frames] = joints[detection_indices]
 
             if uncertainties is not None:
                 # Convert uncertainty to confidence (inverse relationship)
-                confidence[frame_num] = 1.0 / (1.0 + uncertainties[start_idx])
+                confidence[valid_frames] = 1.0 / (1.0 + uncertainties[detection_indices])
             else:
-                confidence[frame_num] = 1.0
+                confidence[valid_frames] = 1.0
 
         return PoseSequence(
             data=data,

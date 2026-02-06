@@ -76,8 +76,8 @@ def rate_limit(limit: str) -> Callable[[F], F]:
 
 # Security: Allowed root directories for file access
 # Configure via environment variable or default to common paths
-# Include /tmp for uploads and user home directory
-_default_allowed = "/vol/research,/home,/tmp"
+# Include /tmp for uploads, user home, and scratch storage
+_default_allowed = "/vol/research,/home,/tmp,/mnt/fast/nobackup"
 ALLOWED_ROOTS = [
     Path(p).expanduser().resolve()
     for p in os.environ.get("VLTK_ALLOWED_PATHS", _default_allowed).split(",")
@@ -181,6 +181,131 @@ MAX_DATASET_CACHE_SIZE = 20
 MAX_SEGMENTS_CACHE_SIZE = 50
 MAX_VOCABULARY_CACHE_SIZE = 50
 
+# User connection cache
+_user_dataset_cache: dict[tuple[str, str], tuple[Any, float]] = {}
+_user_dataset_cache_lock = threading.Lock()
+
+
+def _get_user_connected_dataset(name: str, split: str = "all") -> Any:
+    """
+    Get a dataset-like object for a user-connected dataset.
+
+    Loads data from the user's configured paths instead of built-in locations.
+
+    Args:
+        name: Dataset name (without 'user:' prefix)
+        split: Dataset split (ignored for user datasets, always 'all')
+
+    Returns:
+        A dataset-like object with _index, _load_sample, etc.
+
+    Raises:
+        HTTPException: If connection not found or cannot load
+    """
+    import json
+
+    from vltk.data.core import Sample, SegmentList
+    from vltk.io.elan import read_eaf
+
+    # Load connections
+    settings_dir = Path.home() / ".vltk"
+    connections_file = settings_dir / "connections.json"
+
+    try:
+        if not connections_file.exists():
+            raise HTTPException(404, f"No connections file found")
+        with open(connections_file) as f:
+            connections = json.load(f)
+    except Exception as e:
+        raise HTTPException(500, f"Failed to load connections: {e}")
+
+    if name not in connections:
+        raise HTTPException(404, f"User dataset not connected: {name}")
+
+    conn = connections[name]
+    video_root = Path(conn["video_root"])
+    annotation_root = Path(conn.get("annotation_root", conn["video_root"]))
+
+    # Check cache
+    key = (f"user:{name}", split)
+    current_time = time.time()
+
+    with _user_dataset_cache_lock:
+        if key in _user_dataset_cache:
+            ds, ts = _user_dataset_cache[key]
+            if current_time - ts < DATASET_CACHE_TTL:
+                return ds
+            del _user_dataset_cache[key]
+
+    # Build index from annotation files
+    eaf_files = sorted(annotation_root.glob("*.eaf"))
+    if not eaf_files:
+        # Try video files if no annotations
+        video_exts = [".mov", ".mp4", ".avi", ".mkv"]
+        video_files = []
+        for ext in video_exts:
+            video_files.extend(video_root.glob(f"*{ext}"))
+        sample_ids = [f.stem for f in sorted(video_files)]
+    else:
+        sample_ids = [f.stem for f in eaf_files]
+
+    if not sample_ids:
+        raise HTTPException(400, f"No samples found in user dataset: {name}")
+
+    # Create a simple dataset-like object
+    class UserDataset:
+        def __init__(self, index, video_root, annotation_root, name):
+            self._index = index
+            self._video_root = video_root
+            self._annotation_root = annotation_root
+            self._name = name
+
+        def __len__(self):
+            return len(self._index)
+
+        def _load_sample(self, sample_id: str) -> Sample:
+            # Find video
+            video_path = None
+            for ext in [".mov", ".mp4", ".avi", ".mkv"]:
+                candidate = self._video_root / f"{sample_id}{ext}"
+                if candidate.exists():
+                    video_path = candidate
+                    break
+
+            # Load annotations
+            eaf_path = self._annotation_root / f"{sample_id}.eaf"
+            segments = SegmentList()
+            glosses = []
+
+            if eaf_path.exists():
+                try:
+                    segments = read_eaf(eaf_path)
+                    glosses = [s.label for s in segments if s.label]
+                except Exception as e:
+                    logger.debug(f"Failed to load EAF {eaf_path}: {e}")
+
+            # Extract signer ID (first 2 chars typically)
+            signer_id = sample_id[:2] if len(sample_id) >= 2 else sample_id
+
+            return Sample(
+                id=sample_id,
+                video_path=video_path,
+                segments=segments,
+                glosses=glosses,
+                signer_id=signer_id,
+                dataset=self._name,
+                split="all",
+            )
+
+    dataset = UserDataset(sample_ids, video_root, annotation_root, name)
+
+    # Cache it
+    with _user_dataset_cache_lock:
+        _user_dataset_cache[key] = (dataset, current_time)
+
+    return dataset
+
+
 # Cache for loaded segments - avoid reloading for each analysis endpoint
 _segments_cache: dict[tuple[str, int], tuple[dict, dict, float]] = {}
 _segments_cache_lock = threading.Lock()
@@ -208,8 +333,10 @@ def get_cached_dataset(name: str, split: str = "all") -> Any:
     Avoids re-parsing large JSON indexes on every request by caching dataset
     instances with a TTL.
 
+    Supports both built-in datasets and user-connected datasets (with 'user:' prefix).
+
     Args:
-        name: Dataset name
+        name: Dataset name (can be 'bslcp' or 'user:bslcp')
         split: Dataset split (default "all")
 
     Returns:
@@ -219,6 +346,11 @@ def get_cached_dataset(name: str, split: str = "all") -> Any:
         HTTPException: If dataset not found
     """
     from vltk.data.datasets import DATASETS
+
+    # Handle user-connected datasets (prefixed with 'user:')
+    if name.startswith("user:"):
+        actual_name = name[5:]  # Remove 'user:' prefix
+        return _get_user_connected_dataset(actual_name, split)
 
     if name not in DATASETS:
         raise HTTPException(404, f"Dataset not found: {name}")
@@ -237,7 +369,20 @@ def get_cached_dataset(name: str, split: str = "all") -> Any:
 
     # Outside lock for initialization (may be slow)
     dataset_cls = DATASETS[name]
-    dataset = dataset_cls(split=split)
+    try:
+        dataset = dataset_cls(split=split)
+    except Exception as e:
+        # Dataset failed to initialize - likely because the default path doesn't exist
+        # This means the dataset needs to be connected first
+        from vltk.exceptions import DatasetNotFoundError
+        if isinstance(e, DatasetNotFoundError):
+            raise HTTPException(
+                400,
+                f"Dataset '{name}' is not connected. Please connect this dataset first by "
+                f"configuring the video, annotation, and feature paths on the Datasets page."
+            )
+        # Re-raise other errors with more context
+        raise HTTPException(500, f"Failed to load dataset '{name}': {e}")
 
     # Store in cache
     with _dataset_cache_lock:

@@ -30,20 +30,27 @@ import {
   Settings,
   Zap,
   ExternalLink,
+  Scissors,
+  FolderPlus,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { DatasetComparison } from '@/components/DatasetComparison'
 import { FeatureConnectionWizard } from '@/components/FeatureConnectionWizard'
+import { DatasetConnectionWizard } from '@/components/DatasetConnectionWizard'
 import { FeatureAvailabilityMatrix } from '@/components/FeatureAvailabilityMatrix'
 import { ExtractionPlanPreview } from '@/components/ExtractionPlanPreview'
 import * as api from '@/api'
 import type { FeatureConnectionConfig } from '@/types'
-import { useAnnotationDatasets } from '@/hooks'
+import { useAnnotationDatasets, useAnnotationSamples, useAnnotationSample } from '@/hooks'
+import { MultiTierTimeline } from '@/components/MultiTierTimeline'
+import { VideoPlayer } from '@/components/VideoPlayer'
 import type { SampleInfo, SampleDetail, Segment, VocabularyStats, DatasetSamplesResponse } from '@/types'
 import { formatTime, cn } from '@/lib/utils'
 import { useAppStore } from '@/stores/appStore'
+
+// Note: loadInSegmenter is imported below in DatasetDetailPanel
 
 // Comprehensive fallback dataset information for research display
 const FALLBACK_DATASETS = [
@@ -171,6 +178,8 @@ interface DatasetDisplay {
   signers: number
   root?: string
   hasUnifiedAnnotations?: boolean
+  isConnected?: boolean
+  connection?: api.DatasetConnection
 }
 
 export function Datasets() {
@@ -194,11 +203,15 @@ export function Datasets() {
 
   // Panel state
   const [showDetailPanel, setShowDetailPanel] = useState(true)
-  const [detailView, setDetailView] = useState<'dataset' | 'sample' | 'features'>('dataset')
+  const [detailView, setDetailView] = useState<'dataset' | 'sample' | 'features' | 'annotations'>('dataset')
 
   // Comparison state
   const [showComparison, setShowComparison] = useState(false)
   const [comparisonDatasets, setComparisonDatasets] = useState<string[]>([])
+
+  // Connection wizard state
+  const [showConnectionWizard, setShowConnectionWizard] = useState(false)
+  const [connectionWizardDataset, setConnectionWizardDataset] = useState<string | undefined>()
 
   // Refs for keyboard navigation
   const datasetListRef = useRef<HTMLDivElement>(null)
@@ -214,34 +227,74 @@ export function Datasets() {
   // Check which datasets have unified annotations
   const { data: unifiedAnnotations } = useAnnotationDatasets()
 
+  // Fetch connected datasets
+  const { data: connectedDatasets, refetch: refetchConnections } = useQuery({
+    queryKey: ['dataset-connections'],
+    queryFn: api.listDatasetConnections,
+    staleTime: 60 * 1000,
+  })
+
+  // Validate dataset accessibility (this actually checks if paths exist)
+  const { data: validationResult, refetch: refetchValidation } = useQuery({
+    queryKey: ['dataset-validation'],
+    queryFn: api.validateDatasetConnections,
+    staleTime: 2 * 60 * 1000, // Cache for 2 minutes
+    retry: 1,
+  })
+
   // Set of dataset names that have unified annotations
   const datasetsWithAnnotations = useMemo(() => {
     if (!unifiedAnnotations?.datasets) return new Set<string>()
     return new Set(unifiedAnnotations.datasets.map(d => d.name.toLowerCase()))
   }, [unifiedAnnotations])
 
+  // Helper to check if a dataset is actually accessible (path exists and is readable)
+  const isDatasetAccessible = useCallback((datasetId: string): boolean => {
+    if (!validationResult) return false
+    const id = datasetId.toLowerCase()
+    // Check both builtin and user connections
+    const builtinStatus = validationResult.builtin?.[id]
+    const userStatus = validationResult.user?.[id]
+    return builtinStatus?.accessible === true || userStatus?.accessible === true
+  }, [validationResult])
+
   // Transform API datasets or use fallback
   const datasets: DatasetDisplay[] = useMemo(() => {
     if (apiDatasets && apiDatasets.length > 0) {
-      return apiDatasets.map(d => ({
-        id: d.name.toLowerCase(),
-        name: d.name,
-        fullName: d.name,
-        language: d.languages[0] || 'Unknown',
-        tasks: d.tasks.map(t => t.toLowerCase()),
-        sampleCount: d.total_samples,
-        vocabularySize: 0,
-        duration: 0,
-        signers: 0,
-        root: d.root,
-        hasUnifiedAnnotations: datasetsWithAnnotations.has(d.name.toLowerCase()),
-      }))
+      return apiDatasets.map(d => {
+        const connection = connectedDatasets?.[d.name.toLowerCase()] || connectedDatasets?.[d.name]
+        const datasetId = d.name.toLowerCase()
+        // Use validation result for accurate connection status
+        const accessible = isDatasetAccessible(datasetId)
+        return {
+          id: datasetId,
+          name: d.name,
+          fullName: d.name,
+          language: d.languages[0] || 'Unknown',
+          tasks: d.tasks.map(t => t.toLowerCase()),
+          sampleCount: d.total_samples,
+          vocabularySize: 0,
+          duration: 0,
+          signers: 0,
+          root: d.root || connection?.video_root,
+          hasUnifiedAnnotations: datasetsWithAnnotations.has(datasetId),
+          isConnected: accessible, // Use actual accessibility check
+          connection,
+        }
+      })
     }
-    return FALLBACK_DATASETS.map(d => ({
-      ...d,
-      hasUnifiedAnnotations: datasetsWithAnnotations.has(d.id),
-    }))
-  }, [apiDatasets, datasetsWithAnnotations])
+    return FALLBACK_DATASETS.map(d => {
+      const connection = connectedDatasets?.[d.id] || connectedDatasets?.[d.name.toLowerCase()]
+      const accessible = isDatasetAccessible(d.id)
+      return {
+        ...d,
+        hasUnifiedAnnotations: datasetsWithAnnotations.has(d.id),
+        isConnected: accessible, // Use actual accessibility check
+        connection,
+        root: connection?.video_root,
+      }
+    })
+  }, [apiDatasets, datasetsWithAnnotations, connectedDatasets, isDatasetAccessible])
 
   // Sync URL parameter with selection
   useEffect(() => {
@@ -426,6 +479,22 @@ export function Datasets() {
     }
   }, [setDataSource, addNotification, navigate])
 
+  // Open connection wizard for a dataset
+  const handleConnectDataset = useCallback((datasetName?: string) => {
+    setConnectionWizardDataset(datasetName)
+    setShowConnectionWizard(true)
+  }, [])
+
+  // Handle connection wizard completion
+  const handleConnectionComplete = useCallback(() => {
+    setShowConnectionWizard(false)
+    setConnectionWizardDataset(undefined)
+    refetchConnections()
+    refetchDatasets()
+    refetchValidation() // Also refresh accessibility status
+    addNotification('success', 'Dataset connected successfully')
+  }, [refetchConnections, refetchDatasets, refetchValidation, addNotification])
+
   return (
     <div className="h-[calc(100vh-4rem)] flex flex-col bg-background">
       {/* Header Bar */}
@@ -555,6 +624,7 @@ export function Datasets() {
                 onBrowse={handleBrowseDataset}
                 onAnalyze={handleAnalyzeDataset}
                 onCompare={handleCompareDatasets}
+                onConnect={handleConnectDataset}
               />
             </div>
           )}
@@ -575,6 +645,7 @@ export function Datasets() {
                 onLoadForExtraction={handleLoadForExtraction}
                 onAnalyze={() => handleAnalyzeDataset(selectedDataset.id)}
                 onCompare={() => handleCompareDatasets(selectedDataset.id)}
+                onConnect={() => handleConnectDataset(selectedDataset.name)}
                 detailView={detailView}
                 setDetailView={setDetailView}
               />
@@ -598,6 +669,20 @@ export function Datasets() {
         initialDatasets={comparisonDatasets}
         availableDatasets={datasets}
       />
+
+      {/* Dataset Connection Wizard Modal */}
+      {showConnectionWizard && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <DatasetConnectionWizard
+            initialName={connectionWizardDataset}
+            onComplete={handleConnectionComplete}
+            onCancel={() => {
+              setShowConnectionWizard(false)
+              setConnectionWizardDataset(undefined)
+            }}
+          />
+        </div>
+      )}
     </div>
   )
 }
@@ -610,6 +695,7 @@ function DatasetGrid({
   onBrowse,
   onAnalyze,
   onCompare,
+  onConnect,
 }: {
   datasets: DatasetDisplay[]
   selectedId: string | null
@@ -617,6 +703,7 @@ function DatasetGrid({
   onBrowse: (id: string) => void
   onAnalyze: (id: string) => void
   onCompare: (id: string) => void
+  onConnect: (name: string) => void
 }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
@@ -629,6 +716,7 @@ function DatasetGrid({
           onBrowse={() => onBrowse(dataset.id)}
           onAnalyze={() => onAnalyze(dataset.id)}
           onCompare={() => onCompare(dataset.id)}
+          onConnect={() => onConnect(dataset.name)}
         />
       ))}
     </div>
@@ -643,6 +731,7 @@ function DatasetCard({
   onBrowse,
   onAnalyze,
   onCompare,
+  onConnect,
 }: {
   dataset: DatasetDisplay
   isSelected: boolean
@@ -650,6 +739,7 @@ function DatasetCard({
   onBrowse: () => void
   onAnalyze: () => void
   onCompare: () => void
+  onConnect: () => void
 }) {
   return (
     <div
@@ -720,11 +810,40 @@ function DatasetCard({
             </span>
           </Tooltip>
         )}
+        {dataset.isConnected ? (
+          <Tooltip content="Dataset paths configured - ready to use">
+            <span className="px-1.5 py-0.5 text-[10px] font-medium rounded bg-green-500/10 text-green-600 flex items-center gap-0.5">
+              <Database className="w-2.5 h-2.5" />
+              connected
+            </span>
+          </Tooltip>
+        ) : (
+          <Tooltip content="Click to configure dataset paths">
+            <button
+              onClick={(e) => { e.stopPropagation(); onConnect() }}
+              className="px-1.5 py-0.5 text-[10px] font-medium rounded bg-orange-500/10 text-orange-600 flex items-center gap-0.5 hover:bg-orange-500/20 transition-colors"
+            >
+              <AlertCircle className="w-2.5 h-2.5" />
+              not connected
+            </button>
+          </Tooltip>
+        )}
       </div>
 
       {/* Quick Actions (shown on hover/select) */}
       {isSelected && (
         <div className="flex gap-1 mt-2 pt-2 border-t">
+          {!dataset.isConnected && (
+            <Button
+              variant="default"
+              size="sm"
+              className="h-6 px-2 text-xs flex-1"
+              onClick={(e) => { e.stopPropagation(); onConnect() }}
+            >
+              <Database className="w-3 h-3 mr-1" />
+              Connect
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="sm"
@@ -770,6 +889,7 @@ function DatasetDetailPanel({
   onLoadForExtraction,
   onAnalyze,
   onCompare,
+  onConnect,
   detailView,
   setDetailView,
 }: {
@@ -783,8 +903,9 @@ function DatasetDetailPanel({
   onLoadForExtraction: (dataset: DatasetDisplay) => void
   onAnalyze: () => void
   onCompare: () => void
-  detailView: 'dataset' | 'sample' | 'features'
-  setDetailView: (view: 'dataset' | 'sample' | 'features') => void
+  onConnect: () => void
+  detailView: 'dataset' | 'sample' | 'features' | 'annotations'
+  setDetailView: (view: 'dataset' | 'sample' | 'features' | 'annotations') => void
 }) {
   const [split, setSplit] = useState('all')
   const [page, setPage] = useState(0)
@@ -821,7 +942,7 @@ function DatasetDetailPanel({
 
   const totalPages = samplesData ? Math.ceil(samplesData.total / limit) : 0
   const panelNavigate = useNavigate()
-  const { loadInViewer, addRecentItem } = useAppStore()
+  const { loadInViewer, addRecentItem, loadInSegmenter, addToWorkspace, isInWorkspace } = useAppStore()
 
   // Handle play sample in viewer
   const handlePlaySampleInViewer = useCallback((sample: SampleDetail) => {
@@ -838,6 +959,28 @@ function DatasetDetailPanel({
       panelNavigate('/viewer')
     }
   }, [loadInViewer, addRecentItem, panelNavigate, dataset.id])
+
+  // Handle open sample in segmenter for annotation editing
+  const handleOpenInSegmenter = useCallback((sample: SampleDetail) => {
+    if (sample.video_path) {
+      loadInSegmenter(sample.video_path)
+      panelNavigate('/segmenter')
+    }
+  }, [loadInSegmenter, panelNavigate])
+
+  // Handle add sample to workspace
+  const handleAddToWorkspace = useCallback((sample: SampleDetail) => {
+    if (sample.video_path) {
+      addToWorkspace(
+        {
+          path: sample.video_path,
+          name: sample.id,
+          size_mb: 0,
+        },
+        { id: dataset.id, name: dataset.name }
+      )
+    }
+  }, [addToWorkspace, dataset.id, dataset.name])
 
   // Handle analyze sample glosses
   const handleAnalyzeSampleGlosses = useCallback((sample: SampleDetail) => {
@@ -862,11 +1005,27 @@ function DatasetDetailPanel({
             </span>
           </div>
           <div className="flex items-center gap-1">
+            {!dataset.isConnected && (
+              <>
+                <Button
+                  variant="default"
+                  size="sm"
+                  onClick={onConnect}
+                  className="h-7 px-3 text-xs font-medium"
+                >
+                  <Database className="w-3 h-3 mr-1" />
+                  Connect
+                </Button>
+                <div className="w-px h-5 bg-border mx-1" />
+              </>
+            )}
             <Button
-              variant="default"
+              variant={dataset.isConnected ? "default" : "outline"}
               size="sm"
               onClick={() => onLoadForExtraction(dataset)}
               className="h-7 px-3 text-xs font-medium"
+              disabled={!dataset.isConnected}
+              title={!dataset.isConnected ? "Connect dataset first to enable extraction" : undefined}
             >
               <Zap className="w-3 h-3 mr-1" />
               Extract
@@ -899,6 +1058,17 @@ function DatasetDetailPanel({
               <Layers className="w-3 h-3 mr-1" />
               Features
             </Button>
+            {dataset.hasUnifiedAnnotations && (
+              <Button
+                variant={detailView === 'annotations' ? 'secondary' : 'ghost'}
+                size="sm"
+                onClick={() => setDetailView('annotations')}
+                className="h-7 px-2 text-xs"
+              >
+                <Layers className="w-3 h-3 mr-1" />
+                Annotations
+              </Button>
+            )}
           </div>
         </div>
       </div>
@@ -917,6 +1087,7 @@ function DatasetDetailPanel({
               onStartExtraction={() => onLoadForExtraction(dataset)}
               onAnalyze={onAnalyze}
               onCompare={onCompare}
+              onConnect={onConnect}
             />
           </div>
         ) : detailView === 'features' ? (
@@ -924,6 +1095,11 @@ function DatasetDetailPanel({
           <DatasetFeaturesView
             dataset={dataset}
             onLoadForExtraction={() => onLoadForExtraction(dataset)}
+          />
+        ) : detailView === 'annotations' ? (
+          // Unified Annotations View
+          <DatasetAnnotationsView
+            dataset={dataset}
           />
         ) : (
           // Sample Browser View
@@ -1040,6 +1216,9 @@ function DatasetDetailPanel({
                   onGlossClick={onGlossClick}
                   onPlayInViewer={() => handlePlaySampleInViewer(sampleDetail)}
                   onAnalyze={() => handleAnalyzeSampleGlosses(sampleDetail)}
+                  onOpenInSegmenter={() => handleOpenInSegmenter(sampleDetail)}
+                  onAddToWorkspace={() => handleAddToWorkspace(sampleDetail)}
+                  isInWorkspace={isInWorkspace(sampleDetail.video_path || '')}
                 />
               ) : (
                 <div className="flex items-center justify-center h-full text-muted-foreground">
@@ -1067,6 +1246,7 @@ function DatasetStatistics({
   onStartExtraction,
   onAnalyze,
   onCompare,
+  onConnect,
 }: {
   dataset: DatasetDisplay
   vocabulary: VocabularyStats | undefined
@@ -1076,6 +1256,7 @@ function DatasetStatistics({
   onStartExtraction: () => void
   onAnalyze: () => void
   onCompare: () => void
+  onConnect: () => void
 }) {
   return (
     <div className="space-y-6">
@@ -1160,6 +1341,36 @@ function DatasetStatistics({
         )}
       </div>
 
+      {/* Connection Status */}
+      {!dataset.isConnected && (
+        <div className="p-4 bg-orange-500/10 border border-orange-500/30 rounded">
+          <div className="flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <h4 className="text-sm font-semibold text-orange-700 dark:text-orange-400 mb-1">
+                Dataset Not Connected
+              </h4>
+              <p className="text-xs text-muted-foreground mb-2">
+                This dataset needs to be connected before you can use it. Connection tells VLTK where to find the data files on your system.
+              </p>
+              <div className="text-xs text-muted-foreground mb-3 space-y-1">
+                <p className="font-medium">How connection works:</p>
+                <ul className="list-disc list-inside space-y-0.5 pl-1">
+                  <li><span className="text-orange-600 dark:text-orange-400">Video Path</span> - Directory containing video files (.mp4, .mov, etc.)</li>
+                  <li><span className="text-blue-600 dark:text-blue-400">Annotation Path</span> - Optional: ELAN files (.eaf), JSON, or CSV annotations</li>
+                  <li><span className="text-green-600 dark:text-green-400">Feature Path</span> - Optional: Pre-extracted features (.h5, .npy files)</li>
+                </ul>
+                <p className="mt-2 italic">VLTK will scan these directories to discover available files and enable playback, analysis, and extraction.</p>
+              </div>
+              <Button size="sm" onClick={onConnect}>
+                <Database className="w-4 h-4 mr-2" />
+                Connect Dataset
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Actions */}
       <div>
         <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
@@ -1167,7 +1378,19 @@ function DatasetStatistics({
           Actions
         </h3>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" onClick={onStartExtraction}>
+          {!dataset.isConnected && (
+            <Button variant="default" size="sm" onClick={onConnect}>
+              <Database className="w-4 h-4 mr-2" />
+              Connect Dataset
+            </Button>
+          )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onStartExtraction}
+            disabled={!dataset.isConnected}
+            title={!dataset.isConnected ? "Connect dataset first" : undefined}
+          >
             <Zap className="w-4 h-4 mr-2" />
             Start Extraction
           </Button>
@@ -1297,12 +1520,18 @@ function SampleDetailView({
   onGlossClick,
   onPlayInViewer,
   onAnalyze,
+  onOpenInSegmenter,
+  onAddToWorkspace,
+  isInWorkspace,
 }: {
   sample: SampleDetail
   onClose: () => void
   onGlossClick: (gloss: string) => void
   onPlayInViewer?: () => void
   onAnalyze?: () => void
+  onOpenInSegmenter?: () => void
+  onAddToWorkspace?: () => void
+  isInWorkspace?: boolean
 }) {
   const [selectedSegment, setSelectedSegment] = useState<Segment | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -1524,6 +1753,19 @@ function SampleDetailView({
         {/* Actions */}
         <div className="flex gap-2 pt-2 border-t">
           <Button
+            variant={isInWorkspace ? "secondary" : "outline"}
+            size="sm"
+            className="flex-1 h-7 text-xs"
+            onClick={onAddToWorkspace}
+            disabled={!sample.has_video || isInWorkspace}
+            title={isInWorkspace ? "Already in workspace" : "Add video to workspace for use across tools"}
+          >
+            <FolderPlus className="w-3 h-3 mr-1" />
+            {isInWorkspace ? 'In Workspace' : 'Add to Workspace'}
+          </Button>
+        </div>
+        <div className="flex gap-2 pt-1">
+          <Button
             variant="outline"
             size="sm"
             className="flex-1 h-7 text-xs"
@@ -1532,7 +1774,18 @@ function SampleDetailView({
             title="Open in full viewer with pose overlay support"
           >
             <ExternalLink className="w-3 h-3 mr-1" />
-            Open in Viewer
+            Viewer
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="flex-1 h-7 text-xs"
+            onClick={onOpenInSegmenter}
+            disabled={!sample.has_video}
+            title="Open in Segmenter for annotation editing"
+          >
+            <Scissors className="w-3 h-3 mr-1" />
+            Segmenter
           </Button>
           <Button
             variant="outline"
@@ -1544,6 +1797,410 @@ function SampleDetailView({
             Analyze
           </Button>
         </div>
+      </div>
+    </div>
+  )
+}
+
+// Dataset Annotations View Component - Shows unified annotations for datasets
+function DatasetAnnotationsView({
+  dataset,
+}: {
+  dataset: DatasetDisplay
+}) {
+  const navigate = useNavigate()
+  const { loadInViewer, loadInSegmenter, addToWorkspace, isInWorkspace } = useAppStore()
+
+  // Selection state
+  const [selectedSampleId, setSelectedSampleId] = useState<string | null>(null)
+  const [selectedSegment, setSelectedSegment] = useState<Segment | undefined>()
+
+  // Filter/pagination state
+  const [annotationSearch, setAnnotationSearch] = useState('')
+  const [annotationSplit, setAnnotationSplit] = useState<string>('all')
+  const [annotationPage, setAnnotationPage] = useState(0)
+  const [minConfidence, setMinConfidence] = useState(0)
+
+  // Playback state
+  const [currentTime, setCurrentTime] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [duration, setDuration] = useState(0)
+
+  const limit = 50
+
+  // Fetch samples for this dataset's unified annotations
+  const { data: samplesResponse, isLoading: samplesLoading } = useAnnotationSamples(
+    dataset.id,
+    { split: annotationSplit !== 'all' ? annotationSplit : undefined, limit, offset: annotationPage * limit, enabled: dataset.hasUnifiedAnnotations === true }
+  )
+
+  // Fetch selected sample details
+  const { data: sampleData, isLoading: sampleLoading } = useAnnotationSample(
+    dataset.id,
+    selectedSampleId || '',
+    !!selectedSampleId
+  )
+
+  // Filter samples by search
+  const filteredSamples = useMemo(() => {
+    if (!samplesResponse?.samples) return []
+    if (!annotationSearch) return samplesResponse.samples
+    const query = annotationSearch.toLowerCase()
+    return samplesResponse.samples.filter((s: { sample_id: string }) =>
+      s.sample_id.toLowerCase().includes(query)
+    )
+  }, [samplesResponse?.samples, annotationSearch])
+
+  const totalPages = samplesResponse ? Math.ceil(samplesResponse.total / limit) : 0
+
+  // Handlers
+  const handleSelectSample = useCallback((sampleId: string) => {
+    setSelectedSampleId(sampleId)
+    setSelectedSegment(undefined)
+    setCurrentTime(0)
+    setIsPlaying(false)
+  }, [])
+
+  const handleSegmentClick = useCallback((segment: Segment) => {
+    setSelectedSegment(segment)
+    setCurrentTime(segment.start)
+  }, [])
+
+  const handleSeek = useCallback((time: number) => {
+    setCurrentTime(time)
+  }, [])
+
+  const handleOpenInViewer = useCallback(() => {
+    if (sampleData?.video_relative_path && dataset.root) {
+      const videoPath = `${dataset.root}/${sampleData.video_relative_path}`
+      loadInViewer(videoPath)
+      navigate('/viewer')
+    }
+  }, [sampleData, dataset.root, loadInViewer, navigate])
+
+  const handleOpenInSegmenter = useCallback(() => {
+    if (sampleData?.video_relative_path && dataset.root) {
+      const videoPath = `${dataset.root}/${sampleData.video_relative_path}`
+      loadInSegmenter(videoPath)
+      navigate('/segmenter')
+    }
+  }, [sampleData, dataset.root, loadInSegmenter, navigate])
+
+  const handleAddToWorkspace = useCallback(() => {
+    if (sampleData?.video_relative_path && dataset.root) {
+      const videoPath = `${dataset.root}/${sampleData.video_relative_path}`
+      addToWorkspace(
+        {
+          path: videoPath,
+          name: sampleData.sample_id,
+          size_mb: 0,
+        },
+        { id: dataset.id, name: dataset.name }
+      )
+    }
+  }, [sampleData, dataset, addToWorkspace])
+
+  // Check if current video is in workspace
+  const videoPath = sampleData?.video_relative_path && dataset.root
+    ? `${dataset.root}/${sampleData.video_relative_path}`
+    : ''
+  const videoInWorkspace = isInWorkspace(videoPath)
+
+  if (!dataset.hasUnifiedAnnotations) {
+    return (
+      <div className="flex-1 flex items-center justify-center text-muted-foreground">
+        <div className="text-center">
+          <Layers className="w-12 h-12 mx-auto mb-3 opacity-30" />
+          <p className="text-sm">No unified annotations available for this dataset</p>
+          <p className="text-xs mt-1">Convert ELAN files to unified format to enable this view</p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="flex-1 flex overflow-hidden">
+      {/* Sample List */}
+      <div className="w-80 border-r flex flex-col overflow-hidden">
+        {/* Sample List Header */}
+        <div className="flex-shrink-0 border-b px-3 py-2 bg-muted/20">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-muted-foreground" />
+              <Input
+                placeholder="Filter samples..."
+                value={annotationSearch}
+                onChange={(e) => setAnnotationSearch(e.target.value)}
+                className="pl-7 h-7 text-xs font-mono"
+              />
+            </div>
+            <select
+              className="h-7 rounded border bg-background px-2 text-xs font-mono focus:outline-none focus:ring-1 focus:ring-primary"
+              value={annotationSplit}
+              onChange={(e) => { setAnnotationSplit(e.target.value); setAnnotationPage(0) }}
+            >
+              <option value="all">All Splits</option>
+              <option value="train">Train</option>
+              <option value="val">Val</option>
+              <option value="test">Test</option>
+            </select>
+          </div>
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <span className="font-mono">
+              {samplesResponse?.total || 0} annotated samples
+            </span>
+          </div>
+        </div>
+
+        {/* Sample List Content */}
+        <div className="flex-1 overflow-auto">
+          {samplesLoading ? (
+            <div className="p-4 text-center text-sm text-muted-foreground">
+              Loading samples...
+            </div>
+          ) : filteredSamples.length === 0 ? (
+            <div className="p-4 text-center text-sm text-muted-foreground">
+              <FileText className="w-8 h-8 mx-auto mb-2 opacity-50" />
+              No samples found
+            </div>
+          ) : (
+            <div className="divide-y">
+              {filteredSamples.map((sample: { sample_id: string; num_segments: number; duration_sec?: number; signer_id?: string }) => (
+                <button
+                  key={sample.sample_id}
+                  className={cn(
+                    'w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-muted/50 transition-colors',
+                    selectedSampleId === sample.sample_id && 'bg-primary/10'
+                  )}
+                  onClick={() => handleSelectSample(sample.sample_id)}
+                >
+                  <FileText className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <div className="font-mono text-xs truncate">{sample.sample_id}</div>
+                    <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
+                      <span className="flex items-center gap-0.5">
+                        <Hash className="w-2.5 h-2.5" />
+                        {sample.num_segments}
+                      </span>
+                      {sample.duration_sec && (
+                        <span className="flex items-center gap-0.5">
+                          <Clock className="w-2.5 h-2.5" />
+                          {sample.duration_sec.toFixed(1)}s
+                        </span>
+                      )}
+                      {sample.signer_id && (
+                        <span className="flex items-center gap-0.5">
+                          <User className="w-2.5 h-2.5" />
+                          {sample.signer_id}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="flex-shrink-0 border-t px-3 py-2 flex items-center justify-between">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setAnnotationPage(Math.max(0, annotationPage - 1))}
+              disabled={annotationPage === 0}
+              className="h-6 px-2"
+            >
+              <ChevronLeft className="w-3 h-3" />
+            </Button>
+            <span className="text-xs font-mono">
+              {annotationPage + 1} / {totalPages}
+            </span>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setAnnotationPage(annotationPage + 1)}
+              disabled={annotationPage >= totalPages - 1}
+              className="h-6 px-2"
+            >
+              <ChevronRight className="w-3 h-3" />
+            </Button>
+          </div>
+        )}
+      </div>
+
+      {/* Sample Viewer */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {sampleData ? (
+          <>
+            {/* Sample header */}
+            <div className="flex-shrink-0 border-b px-4 py-2 bg-muted/30">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="font-mono text-sm font-medium">{sampleData.sample_id}</h2>
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground mt-0.5">
+                    {sampleData.split && (
+                      <span className="px-1.5 py-0.5 bg-muted rounded text-[10px]">
+                        {sampleData.split}
+                      </span>
+                    )}
+                    {sampleData.signer_id && (
+                      <span className="flex items-center gap-1">
+                        <User className="w-3 h-3" />
+                        {sampleData.signer_id}
+                      </span>
+                    )}
+                    <span>{sampleData.segments?.length || 0} segments</span>
+                    <span>{sampleData.tiers?.length || 0} tiers</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  {sampleData.video_relative_path && (
+                    <>
+                      <Button
+                        variant={videoInWorkspace ? "secondary" : "outline"}
+                        size="sm"
+                        onClick={handleAddToWorkspace}
+                        disabled={videoInWorkspace}
+                        title={videoInWorkspace ? "Already in workspace" : "Add to workspace"}
+                      >
+                        <FolderPlus className="w-3 h-3 mr-1" />
+                        {videoInWorkspace ? 'In Workspace' : 'Add'}
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={handleOpenInViewer}>
+                        <Play className="w-3 h-3 mr-1" />
+                        Viewer
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={handleOpenInSegmenter}>
+                        <Scissors className="w-3 h-3 mr-1" />
+                        Segmenter
+                      </Button>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Content area */}
+            <div className="flex-1 overflow-auto p-4 space-y-4">
+              {/* Video preview (if available) */}
+              {sampleData.video_relative_path && dataset.root && (
+                <div className="aspect-video bg-black max-h-64 rounded overflow-hidden">
+                  <VideoPlayer
+                    src={api.getVideoStreamUrl(`${dataset.root}/${sampleData.video_relative_path}`)}
+                    currentTime={currentTime}
+                    isPlaying={isPlaying}
+                    onTimeUpdate={setCurrentTime}
+                    onPlayPause={setIsPlaying}
+                    onDurationChange={setDuration}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              )}
+
+              {/* Multi-tier timeline */}
+              {sampleData.segments && sampleData.segments.length > 0 && (
+                <div>
+                  <h4 className="text-xs font-semibold mb-2 flex items-center gap-2">
+                    <Layers className="w-3 h-3" />
+                    ANNOTATION TIMELINE
+                    {sampleData.tiers && (
+                      <span className="text-muted-foreground font-normal ml-2">
+                        {sampleData.tiers.join(', ')}
+                      </span>
+                    )}
+                  </h4>
+                  <MultiTierTimeline
+                    duration={sampleData.duration_sec || duration || Math.max(...sampleData.segments.map((s: Segment) => s.end), 1)}
+                    currentTime={currentTime}
+                    segments={sampleData.segments}
+                    onSeek={handleSeek}
+                    onSegmentClick={handleSegmentClick}
+                    selectedSegment={selectedSegment}
+                    showLabels
+                    showConfidence
+                    minConfidence={minConfidence}
+                    onMinConfidenceChange={setMinConfidence}
+                  />
+                </div>
+              )}
+
+              {/* Selected segment details */}
+              {selectedSegment && (
+                <div className="p-3 bg-primary/5 border border-primary/30 rounded">
+                  <h4 className="text-xs font-semibold mb-2">Selected Segment</h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                    <div>
+                      <div className="text-muted-foreground mb-1">Label</div>
+                      <div className="font-mono font-medium">{selectedSegment.label || '(empty)'}</div>
+                    </div>
+                    <div>
+                      <div className="text-muted-foreground mb-1">Tier</div>
+                      <div className="font-mono">{selectedSegment.tier}</div>
+                    </div>
+                    <div>
+                      <div className="text-muted-foreground mb-1">Time</div>
+                      <div className="font-mono">
+                        {formatTime(selectedSegment.start)} - {formatTime(selectedSegment.end)}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-muted-foreground mb-1">Duration</div>
+                      <div className="font-mono">
+                        {(selectedSegment.end - selectedSegment.start).toFixed(3)}s
+                      </div>
+                    </div>
+                    {selectedSegment.confidence !== undefined && (
+                      <div>
+                        <div className="text-muted-foreground mb-1">Confidence</div>
+                        <div className="font-mono flex items-center gap-2">
+                          {Math.round(selectedSegment.confidence * 100)}%
+                          <div className="w-16 h-1.5 bg-muted rounded overflow-hidden">
+                            <div
+                              className="h-full bg-primary"
+                              style={{ width: `${selectedSegment.confidence * 100}%` }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex gap-2 mt-3 pt-3 border-t">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCurrentTime(selectedSegment.start)}
+                    >
+                      Go to Start
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setCurrentTime(selectedSegment.end)}
+                    >
+                      Go to End
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
+        ) : sampleLoading ? (
+          <div className="flex-1 flex items-center justify-center text-muted-foreground">
+            <div className="text-center">
+              <RefreshCw className="w-8 h-8 mx-auto mb-3 animate-spin opacity-50" />
+              <p className="text-sm">Loading sample...</p>
+            </div>
+          </div>
+        ) : (
+          <div className="flex-1 flex items-center justify-center text-muted-foreground">
+            <div className="text-center">
+              <FileText className="w-12 h-12 mx-auto mb-3 opacity-30" />
+              <p className="text-sm">Select a sample to view annotations</p>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -1614,17 +2271,46 @@ function DatasetFeaturesView({
     )
   }
 
-  // No feature config yet - show connect button
+  // No feature config yet - show connect button with explanatory text
   if (!featureConfig && !configLoading) {
     return (
       <div className="flex-1 flex items-center justify-center">
-        <div className="text-center p-8">
+        <div className="text-center p-8 max-w-lg">
           <Layers className="w-12 h-12 mx-auto mb-4 text-muted-foreground opacity-50" />
           <h3 className="text-lg font-semibold mb-2">No Features Connected</h3>
-          <p className="text-sm text-muted-foreground mb-4 max-w-md">
-            Connect pre-extracted features from a directory to view and analyze them,
-            or extract new features from videos.
+          <p className="text-sm text-muted-foreground mb-6">
+            Features are pre-extracted pose data (hand shapes, body poses) from videos.
+            You can connect existing features or extract new ones.
           </p>
+
+          {/* Explanatory cards */}
+          <div className="text-left bg-muted/30 rounded-lg p-4 mb-6 text-xs space-y-3">
+            <div className="flex items-start gap-3">
+              <div className="p-1.5 bg-purple-500/10 rounded">
+                <Layers className="w-4 h-4 text-purple-500" />
+              </div>
+              <div>
+                <div className="font-semibold mb-0.5">Connect Features</div>
+                <div className="text-muted-foreground">
+                  Link to an existing directory of pre-extracted features (e.g., from the research network).
+                  Use this if features have already been extracted for this dataset.
+                </div>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <div className="p-1.5 bg-orange-500/10 rounded">
+                <Zap className="w-4 h-4 text-orange-500" />
+              </div>
+              <div>
+                <div className="font-semibold mb-0.5">Extract New</div>
+                <div className="text-muted-foreground">
+                  Run the extraction pipeline on dataset videos to create new features.
+                  Use this to extract pose data using MediaPipe, WiLoR, or SMPL-X.
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="flex gap-2 justify-center">
             <Button onClick={() => setShowConnectionWizard(true)}>
               <Layers className="w-4 h-4 mr-2" />

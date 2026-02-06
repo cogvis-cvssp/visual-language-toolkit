@@ -17,7 +17,6 @@ import {
   Link2,
   Clock,
   GitCompare,
-  Search,
   Settings,
   ChevronLeft,
   ChevronRight,
@@ -29,10 +28,6 @@ import {
   Activity,
   AlertCircle,
   CheckCircle,
-  Plus,
-  Play,
-  Download,
-  RefreshCw,
   X,
   Loader2,
   Layers,
@@ -46,7 +41,6 @@ import {
 } from 'lucide-react'
 import { useAppStore } from '@/stores/appStore'
 import { cn } from '@/lib/utils'
-import { Button } from './ui/Button'
 import { Tooltip } from './ui/Tooltip'
 import { ServerTerminal } from './common/ServerTerminal'
 import { NotificationHistory } from './notifications/NotificationHistory'
@@ -79,34 +73,24 @@ interface NavSection {
 
 const navSections: NavSection[] = [
   {
-    id: 'data',
-    label: 'Data',
+    id: 'browse',
+    label: 'Browse',
     icon: Database,
     defaultOpen: true,
     items: [
       { to: '/datasets', icon: Database, label: 'Datasets', shortcut: 'D' },
-      { to: '/annotations', icon: Layers, label: 'Annotations', shortcut: 'A' },
-      { to: '/data', icon: FolderOpen, label: 'Local Files' },
+      { to: '/viewer', icon: Eye, label: 'Sample Viewer', shortcut: 'V' },
     ],
   },
   {
-    id: 'extract',
-    label: 'Extract',
+    id: 'process',
+    label: 'Process',
     icon: Upload,
     defaultOpen: true,
     items: [
-      { to: '/extract', icon: Workflow, label: 'Pipeline', shortcut: 'E' },
-      { to: '/extract/jobs', icon: ListChecks, label: 'Jobs' },
-      { to: '/analysis/quality', icon: ShieldCheck, label: 'Quality' },
-    ],
-  },
-  {
-    id: 'viewer',
-    label: 'Viewer',
-    icon: Eye,
-    defaultOpen: false,
-    items: [
-      { to: '/viewer', icon: Eye, label: 'Sample Viewer', shortcut: 'V' },
+      { to: '/extract', icon: Workflow, label: 'Extract Features', shortcut: 'E' },
+      { to: '/jobs', icon: ListChecks, label: 'Jobs' },
+      { to: '/data', icon: FolderOpen, label: 'Local Files' },
     ],
   },
   {
@@ -116,35 +100,27 @@ const navSections: NavSection[] = [
     defaultOpen: true,
     items: [
       { to: '/tools', icon: Wrench, label: 'All Tools' },
-      { to: '/segmenter', icon: Scissors, label: 'Segmenter', shortcut: 'T' },
+      { to: '/segmenter', icon: Scissors, label: 'Segmenter', shortcut: 'T', badge: 'Beta' },
     ],
   },
   {
-    id: 'analysis',
-    label: 'Analysis',
+    id: 'analyze',
+    label: 'Analyze',
     icon: BarChart3,
-    defaultOpen: true,
+    defaultOpen: false, // Collapsed by default to reduce cognitive load
     items: [
       { to: '/analysis/vocabulary', icon: BookOpen, label: 'Vocabulary' },
       { to: '/analysis/concordance', icon: FileSearch, label: 'Concordance' },
       { to: '/analysis/ngrams', icon: Hash, label: 'N-grams' },
       { to: '/analysis/cooccurrence', icon: Link2, label: 'Collocations' },
-      { to: '/analysis/embeddings', icon: Activity, label: 'Embeddings' },
-      { to: '/analysis/durations', icon: Clock, label: 'Durations' },
-      { to: '/analysis/minimal-pairs', icon: GitCompare, label: 'Minimal Pairs' },
-      { to: '/analysis/cross-dataset', icon: Layers, label: 'Cross-Dataset' },
-      { to: '/analysis/reliability', icon: Users, label: 'Reliability' },
-      { to: '/analysis/non-manual', icon: Eye, label: 'Non-Manual' },
-      { to: '/analysis/phonology', icon: Hand, label: 'Phonology' },
-    ],
-  },
-  {
-    id: 'search',
-    label: 'Search',
-    icon: Search,
-    defaultOpen: false,
-    items: [
-      { to: '/search/similarity', icon: Search, label: 'Similarity', shortcut: 'S' },
+      { to: '/analysis?tool=duration', icon: Clock, label: 'Durations' },
+      { to: '/analysis?tool=minimal-pairs', icon: GitCompare, label: 'Minimal Pairs' },
+      { to: '/analysis/quality', icon: ShieldCheck, label: 'Quality' },
+      { to: '/analysis/embeddings', icon: Activity, label: 'Embeddings', badge: 'Beta' },
+      { to: '/analysis/cross-dataset', icon: Layers, label: 'Cross-Dataset', badge: 'Beta' },
+      { to: '/analysis/reliability', icon: Users, label: 'Reliability', badge: 'Soon' },
+      { to: '/analysis/non-manual', icon: Eye, label: 'Non-Manual', badge: 'Soon' },
+      { to: '/analysis/phonology', icon: Hand, label: 'Phonology', badge: 'Soon' },
     ],
   },
 ]
@@ -158,7 +134,7 @@ const pathLabels: Record<string, string> = {
   'datasets': 'Datasets',
   'annotations': 'Annotations',
   'data': 'Local Files',
-  'extract': 'Extract',
+  'extract': 'Extract Features',
   'jobs': 'Jobs',
   'viewer': 'Viewer',
   'tools': 'Tools',
@@ -176,8 +152,6 @@ const pathLabels: Record<string, string> = {
   'reliability': 'Reliability',
   'non-manual': 'Non-Manual',
   'phonology': 'Phonology',
-  'search': 'Search',
-  'similarity': 'Similarity',
   'settings': 'Settings',
 }
 
@@ -357,50 +331,6 @@ function WorkspaceContextIndicator() {
   )
 }
 
-function QuickActionsToolbar() {
-  const { activeExtractionJobs } = useAppStore()
-  const runningJobs = activeExtractionJobs.filter(j => j.status === 'running').length
-
-  return (
-    <div className="flex items-center gap-1" role="toolbar" aria-label="Quick actions">
-      <Tooltip content="New Extraction" side="bottom">
-        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="New Extraction">
-          <Plus className="w-4 h-4" aria-hidden="true" />
-        </Button>
-      </Tooltip>
-
-      <Tooltip content="Run Pipeline" side="bottom">
-        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Run Pipeline">
-          <Play className="w-4 h-4" aria-hidden="true" />
-        </Button>
-      </Tooltip>
-
-      <Tooltip content="Export Data" side="bottom">
-        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Export Data">
-          <Download className="w-4 h-4" aria-hidden="true" />
-        </Button>
-      </Tooltip>
-
-      <Tooltip content="Refresh" side="bottom">
-        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Refresh">
-          <RefreshCw className="w-4 h-4" aria-hidden="true" />
-        </Button>
-      </Tooltip>
-
-      {runningJobs > 0 && (
-        <div
-          className="flex items-center gap-1.5 px-2 py-1 ml-2 bg-orange-500/10 border border-orange-500/20"
-          role="status"
-          aria-live="polite"
-          aria-label={`${runningJobs} extraction jobs running`}
-        >
-          <Activity className="w-3.5 h-3.5 text-orange-500 animate-pulse" aria-hidden="true" />
-          <span className="text-xs text-orange-500 font-medium">{runningJobs} running</span>
-        </div>
-      )}
-    </div>
-  )
-}
 
 function Breadcrumbs() {
   const location = useLocation()
@@ -545,12 +475,24 @@ function NavSectionComponent({
                 >
                   <item.icon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                   <span className="flex-1">{item.label}</span>
-                  {item.shortcut && (
+                  {item.badge && (
+                    <span
+                      className={cn(
+                        'px-1.5 py-0.5 text-[10px] font-medium',
+                        item.badge === 'Beta' && 'bg-amber-500/20 text-amber-500',
+                        item.badge === 'Soon' && 'bg-muted text-muted-foreground',
+                        typeof item.badge === 'number' && 'bg-orange-500 text-white'
+                      )}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                  {item.shortcut && !item.badge && (
                     <kbd className="px-1 py-0.5 text-[10px] bg-muted border border-border font-mono" aria-hidden="true">
                       {item.shortcut}
                     </kbd>
                   )}
-                  {item.to === '/extract' && runningJobs > 0 && (
+                  {item.to === '/extract' && runningJobs > 0 && !item.badge && (
                     <span
                       className="px-1.5 py-0.5 text-[10px] font-medium bg-orange-500 text-white"
                       aria-label={`${runningJobs} running jobs`}
@@ -910,8 +852,7 @@ export function Layout() {
         <header className="h-14 border-b border-border bg-card flex items-center justify-between px-6">
           <div className="flex items-center gap-4">
             <WorkspaceContextIndicator />
-            <div className="w-px h-6 bg-border" />
-            <QuickActionsToolbar />
+            <Breadcrumbs />
           </div>
 
           <div className="flex items-center gap-2">
@@ -923,11 +864,6 @@ export function Layout() {
             <ApiStatusIndicator />
           </div>
         </header>
-
-        {/* Breadcrumb bar */}
-        <nav className="h-8 border-b border-border bg-muted/30 flex items-center px-4" aria-label="Breadcrumb">
-          <Breadcrumbs />
-        </nav>
 
         {/* Page content */}
         <main className="flex-1 overflow-hidden flex flex-col bg-background" role="main" aria-label="Main content">

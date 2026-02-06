@@ -1,15 +1,17 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useSearchParams, Link } from 'react-router-dom'
 import {
   BookOpen,
-  Database,
   Loader2,
   Download,
   ArrowLeft,
   BarChart3,
   TrendingDown,
+  Database,
 } from 'lucide-react'
+import { WorkspaceDatasetSelector, useWorkspaceAwareDataset } from '@/components/WorkspaceDatasetSelector'
+import { useAppStore } from '@/stores/appStore'
 import {
   BarChart,
   Bar,
@@ -30,17 +32,23 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
 import * as api from '@/api'
 
 export function VocabularyAnalysis() {
-  const [searchParams] = useSearchParams()
-  const [selectedDataset, setSelectedDataset] = useState<string | null>(
-    searchParams.get('dataset')
-  )
+  const [searchParams, setSearchParams] = useSearchParams()
+  const { setSelectedAnalysisDataset } = useAppStore()
+
+  // Get initial dataset with workspace awareness
+  const initialDataset = useWorkspaceAwareDataset(searchParams.get('dataset'))
+  const [selectedDataset, setSelectedDataset] = useState<string | null>(initialDataset)
   const [displayLimit, setDisplayLimit] = useState(20)
 
-  // Fetch available datasets from API
-  const { data: datasets, isLoading: isLoadingDatasets } = useQuery({
-    queryKey: ['datasets-list'],
-    queryFn: api.listDatasets,
-  })
+  // Sync URL with state
+  useEffect(() => {
+    if (selectedDataset) {
+      const params = new URLSearchParams(searchParams)
+      params.set('dataset', selectedDataset)
+      setSearchParams(params, { replace: true })
+      setSelectedAnalysisDataset(selectedDataset)
+    }
+  }, [selectedDataset, searchParams, setSearchParams, setSelectedAnalysisDataset])
 
   // Fetch vocabulary with higher limit for analysis
   const { data: vocabulary, isLoading: isLoadingVocab } = useQuery({
@@ -165,36 +173,11 @@ export function VocabularyAnalysis() {
       </div>
 
       {/* Dataset Selector */}
-      <Card className="mb-6">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-sm flex items-center gap-2">
-            <Database className="w-4 h-4" />
-            Dataset
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {isLoadingDatasets ? (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Loading datasets...
-            </div>
-          ) : datasets && datasets.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {datasets.map((dataset) => (
-                <Button
-                  key={dataset.name}
-                  variant={selectedDataset === dataset.name ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setSelectedDataset(dataset.name)}
-                >
-                  {dataset.name.toUpperCase()}
-                </Button>
-              ))}
-            </div>
-          ) : (
-            <div className="text-muted-foreground">No datasets available</div>
-          )}
-        </CardContent>
+      <Card className="mb-6 overflow-hidden">
+        <WorkspaceDatasetSelector
+          selectedDataset={selectedDataset}
+          onSelectDataset={setSelectedDataset}
+        />
       </Card>
 
       {selectedDataset ? (

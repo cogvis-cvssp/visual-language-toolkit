@@ -1,6 +1,5 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
 import {
   Activity,
   Database,
@@ -27,28 +26,40 @@ import {
   Cell,
 } from 'recharts'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
-import * as api from '@/api'
 import { useDatasetQuality, type VideoQualityMetrics } from '@/hooks/useQuality'
 import { formatTime } from '@/lib/utils'
+import { WorkspaceDatasetSelector, useWorkspaceAwareDataset } from '@/components/WorkspaceDatasetSelector'
+import { useAppStore } from '@/stores/appStore'
 
 const COLORS = ['#10b981', '#f59e0b', '#ef4444']
 const THRESHOLD_GOOD = 90
 const THRESHOLD_WARNING = 70
 
 export function QualityAnalysis() {
-  const [searchParams] = useSearchParams()
-  const [selectedDataset, setSelectedDataset] = useState<string | null>(
-    searchParams.get('dataset')
-  )
+  const [searchParams, setSearchParams] = useSearchParams()
+  const { setSelectedAnalysisDataset } = useAppStore()
+
+  // Get initial dataset with workspace awareness
+  const initialDataset = useWorkspaceAwareDataset(searchParams.get('dataset'))
+  const [selectedDataset, setSelectedDataset] = useState<string | null>(initialDataset)
   const [selectedVideo, setSelectedVideo] = useState<VideoQualityMetrics | null>(null)
 
-  // Fetch available datasets from API
-  const { data: datasets, isLoading: isLoadingDatasets } = useQuery({
-    queryKey: ['datasets-list'],
-    queryFn: api.listDatasets,
-  })
+  // Sync URL with state
+  useEffect(() => {
+    if (selectedDataset) {
+      const params = new URLSearchParams(searchParams)
+      params.set('dataset', selectedDataset)
+      setSearchParams(params, { replace: true })
+      setSelectedAnalysisDataset(selectedDataset)
+    }
+  }, [selectedDataset, searchParams, setSearchParams, setSelectedAnalysisDataset])
+
+  // Handle dataset change - clear video selection
+  const handleDatasetChange = (dataset: string) => {
+    setSelectedDataset(dataset)
+    setSelectedVideo(null)
+  }
 
   // Fetch quality metrics
   const { data: qualityData, isLoading, isError, error } = useDatasetQuality(
@@ -151,39 +162,11 @@ export function QualityAnalysis() {
       </div>
 
       {/* Dataset Selector */}
-      <Card className="mb-6">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-sm flex items-center gap-2">
-            <Database className="w-4 h-4" />
-            Dataset
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {isLoadingDatasets ? (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Loading datasets...
-            </div>
-          ) : datasets && datasets.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {datasets.map((dataset) => (
-                <Button
-                  key={dataset.name}
-                  variant={selectedDataset === dataset.name ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => {
-                    setSelectedDataset(dataset.name)
-                    setSelectedVideo(null)
-                  }}
-                >
-                  {dataset.name.toUpperCase()}
-                </Button>
-              ))}
-            </div>
-          ) : (
-            <div className="text-muted-foreground">No datasets available</div>
-          )}
-        </CardContent>
+      <Card className="mb-6 overflow-hidden">
+        <WorkspaceDatasetSelector
+          selectedDataset={selectedDataset}
+          onSelectDataset={handleDatasetChange}
+        />
       </Card>
 
       {/* Results */}

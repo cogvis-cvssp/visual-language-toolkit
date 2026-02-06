@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { useShallow } from 'zustand/react/shallow'
 import type { Segment, ExtractionJob, VideoInfo, SampleInfo } from '@/types'
 
 // ============================================================================
@@ -239,6 +240,15 @@ interface AppState {
 
   // Load video in segmenter helper
   loadInSegmenter: (videoPath: string, elanPath?: string, anglesPath?: string, hamerPath?: string) => void
+
+  // Add video to workspace from dataset browser
+  addToWorkspace: (video: VideoInfo, datasetContext?: { id: string; name: string }) => void
+
+  // Remove video from workspace
+  removeFromWorkspace: (videoPath: string) => void
+
+  // Check if video is in workspace
+  isInWorkspace: (videoPath: string) => boolean
 }
 
 const defaultDataSource: DataSource = {
@@ -539,6 +549,60 @@ export const useAppStore = create<AppState>()(
           name: videoPath.split('/').pop() || videoPath,
         })
       },
+
+      // Add video to workspace
+      addToWorkspace: (video, datasetContext) => {
+        set((state) => {
+          // Check if video already exists in workspace
+          const exists = state.dataSource.videos.some(v => v.path === video.path)
+          if (exists) return state
+
+          // Add video to workspace, preserving or setting dataset context
+          return {
+            dataSource: {
+              ...state.dataSource,
+              type: state.dataSource.type === 'none' ? 'dataset' : state.dataSource.type,
+              datasetId: datasetContext?.id || state.dataSource.datasetId,
+              datasetName: datasetContext?.name || state.dataSource.datasetName,
+              videos: [...state.dataSource.videos, video],
+            },
+          }
+        })
+        // Add notification
+        get().addNotification('success', `Added "${video.name}" to workspace`, {
+          title: 'Video Added',
+          action: {
+            label: 'View Workspace',
+            path: '/tools/segmenter',
+          },
+        })
+      },
+
+      // Remove video from workspace
+      removeFromWorkspace: (videoPath) => {
+        set((state) => {
+          const filtered = state.dataSource.videos.filter(v => v.path !== videoPath)
+          // If no videos left, reset to 'none' type
+          if (filtered.length === 0) {
+            return {
+              dataSource: {
+                ...defaultDataSource,
+              },
+            }
+          }
+          return {
+            dataSource: {
+              ...state.dataSource,
+              videos: filtered,
+            },
+          }
+        })
+      },
+
+      // Check if video is in workspace
+      isInWorkspace: (videoPath) => {
+        return get().dataSource.videos.some(v => v.path === videoPath)
+      },
     }),
     {
       name: 'vltk-storage',
@@ -567,3 +631,154 @@ export const useAppStore = create<AppState>()(
     }
   )
 )
+
+// ============================================================================
+// Shallow Selectors for Performance
+// ============================================================================
+// Use these pre-built selectors to prevent unnecessary re-renders.
+// They use useShallow to do shallow comparison of returned objects/arrays.
+
+/**
+ * Hook for theme state only - prevents re-renders from other state changes
+ */
+export const useTheme = () =>
+  useAppStore(useShallow((state) => ({
+    theme: state.theme,
+    setTheme: state.setTheme,
+    toggleTheme: state.toggleTheme,
+  })))
+
+/**
+ * Hook for sidebar state only
+ */
+export const useSidebar = () =>
+  useAppStore(useShallow((state) => ({
+    sidebarCollapsed: state.sidebarCollapsed,
+    setSidebarCollapsed: state.setSidebarCollapsed,
+  })))
+
+/**
+ * Hook for data source state - commonly used across many components
+ */
+export const useDataSource = () =>
+  useAppStore(useShallow((state) => ({
+    dataSource: state.dataSource,
+    setDataSource: state.setDataSource,
+    clearDataSource: state.clearDataSource,
+  })))
+
+/**
+ * Hook for workspace context state
+ */
+export const useWorkspaceContext = () =>
+  useAppStore(useShallow((state) => ({
+    workspaceContext: state.workspaceContext,
+    setWorkspaceContext: state.setWorkspaceContext,
+    clearWorkspaceContext: state.clearWorkspaceContext,
+  })))
+
+/**
+ * Hook for recent items state
+ */
+export const useRecentItems = () =>
+  useAppStore(useShallow((state) => ({
+    recentItems: state.recentItems,
+    addRecentItem: state.addRecentItem,
+    clearRecentItems: state.clearRecentItems,
+  })))
+
+/**
+ * Hook for notifications state
+ */
+export const useNotifications = () =>
+  useAppStore(useShallow((state) => ({
+    notifications: state.notifications,
+    addNotification: state.addNotification,
+    removeNotification: state.removeNotification,
+    clearNotifications: state.clearNotifications,
+  })))
+
+/**
+ * Hook for viewer playback state
+ */
+export const useViewerPlayback = () =>
+  useAppStore(useShallow((state) => ({
+    currentTime: state.currentTime,
+    setCurrentTime: state.setCurrentTime,
+    isPlaying: state.isPlaying,
+    setIsPlaying: state.setIsPlaying,
+  })))
+
+/**
+ * Hook for viewer paths state
+ */
+export const useViewerPaths = () =>
+  useAppStore(useShallow((state) => ({
+    currentVideoPath: state.currentVideoPath,
+    setCurrentVideoPath: state.setCurrentVideoPath,
+    currentPosePath: state.currentPosePath,
+    setCurrentPosePath: state.setCurrentPosePath,
+    currentSegmentsPath: state.currentSegmentsPath,
+    setCurrentSegmentsPath: state.setCurrentSegmentsPath,
+  })))
+
+/**
+ * Hook for viewer settings state
+ */
+export const useViewerSettings = () =>
+  useAppStore(useShallow((state) => ({
+    showPoseOverlay: state.showPoseOverlay,
+    setShowPoseOverlay: state.setShowPoseOverlay,
+    showSegments: state.showSegments,
+    setShowSegments: state.setShowSegments,
+    poseViewMode: state.poseViewMode,
+    setPoseViewMode: state.setPoseViewMode,
+    timelineZoom: state.timelineZoom,
+    setTimelineZoom: state.setTimelineZoom,
+  })))
+
+/**
+ * Hook for extraction state
+ */
+export const useExtraction = () =>
+  useAppStore(useShallow((state) => ({
+    extractionPaths: state.extractionPaths,
+    setExtractionPaths: state.setExtractionPaths,
+    outputPath: state.outputPath,
+    setOutputPath: state.setOutputPath,
+    extractedFeatures: state.extractedFeatures,
+    addExtractedFeatures: state.addExtractedFeatures,
+    getExtractedFeatures: state.getExtractedFeatures,
+  })))
+
+/**
+ * Hook for video selection state
+ */
+export const useVideoSelection = () =>
+  useAppStore(useShallow((state) => ({
+    selectedVideoFiles: state.selectedVideoFiles,
+    setSelectedVideoFiles: state.setSelectedVideoFiles,
+    toggleVideoSelection: state.toggleVideoSelection,
+  })))
+
+/**
+ * Hook for workspace video management
+ */
+export const useWorkspaceVideos = () =>
+  useAppStore(useShallow((state) => ({
+    videos: state.dataSource.videos,
+    addToWorkspace: state.addToWorkspace,
+    removeFromWorkspace: state.removeFromWorkspace,
+    isInWorkspace: state.isInWorkspace,
+  })))
+
+/**
+ * Hook for navigation helpers
+ */
+export const useNavigationHelpers = () =>
+  useAppStore(useShallow((state) => ({
+    loadInViewer: state.loadInViewer,
+    loadInSegmenter: state.loadInSegmenter,
+    pendingNavigation: state.pendingNavigation,
+    setPendingNavigation: state.setPendingNavigation,
+  })))

@@ -51,6 +51,13 @@ from typing import Any
 from vltk.data.core import Sample, Segment, SegmentList
 from vltk.data.datasets.base import BaseDataset
 
+# Pre-compiled regex patterns for better performance
+_TIME_HMS_PATTERN = re.compile(r"(\d+):(\d+):(\d+)(?:\.(\d+))?")  # HH:MM:SS.mmm
+_TIME_MS_PATTERN = re.compile(r"(\d+):(\d+)(?:\.(\d+))?")  # MM:SS.mmm
+_TIME_CHECK_PATTERN = re.compile(r"\d+:\d+")  # Quick check for time line
+_VTT_TIME_PATTERN = re.compile(r"(\d+:\d+:\d+\.\d+|\d+:\d+\.\d+)\s*-->\s*(\d+:\d+:\d+\.\d+|\d+:\d+\.\d+)")
+_SRT_TIME_PATTERN = re.compile(r"(\d+:\d+:\d+[,\.]\d+)\s*-->\s*(\d+:\d+:\d+[,\.]\d+)")
+
 
 class YTSL25Dataset(BaseDataset):
     """
@@ -225,13 +232,13 @@ class YTSL25Dataset(BaseDataset):
             pass
 
         # Try HH:MM:SS.mmm format
-        match = re.match(r"(\d+):(\d+):(\d+)(?:\.(\d+))?", time_str)
+        match = _TIME_HMS_PATTERN.match(time_str)
         if match:
             h, m, s, ms = match.groups()
             return int(h) * 3600 + int(m) * 60 + int(s) + (int(ms or 0) / 1000)
 
         # Try MM:SS.mmm format
-        match = re.match(r"(\d+):(\d+)(?:\.(\d+))?", time_str)
+        match = _TIME_MS_PATTERN.match(time_str)
         if match:
             m, s, ms = match.groups()
             return int(m) * 60 + int(s) + (int(ms or 0) / 1000)
@@ -458,7 +465,7 @@ class YTASLDataset(BaseDataset):
         # Skip header
         lines = content.strip().split("\n")
         i = 0
-        while i < len(lines) and not re.match(r"\d+:\d+", lines[i]):
+        while i < len(lines) and not _TIME_CHECK_PATTERN.match(lines[i]):
             i += 1
 
         current_cue = None
@@ -466,9 +473,7 @@ class YTASLDataset(BaseDataset):
             line = lines[i].strip()
 
             # Time line
-            time_match = re.match(
-                r"(\d+:\d+:\d+\.\d+|\d+:\d+\.\d+)\s*-->\s*(\d+:\d+:\d+\.\d+|\d+:\d+\.\d+)", line
-            )
+            time_match = _VTT_TIME_PATTERN.match(line)
             if time_match:
                 if current_cue:
                     cues.append(current_cue)
@@ -517,7 +522,7 @@ class YTASLDataset(BaseDataset):
             time_match = None
             text_start = 0
             for j, line in enumerate(lines):
-                time_match = re.match(r"(\d+:\d+:\d+[,\.]\d+)\s*-->\s*(\d+:\d+:\d+[,\.]\d+)", line)
+                time_match = _SRT_TIME_PATTERN.match(line)
                 if time_match:
                     text_start = j + 1
                     break

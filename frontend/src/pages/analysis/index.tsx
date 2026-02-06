@@ -14,6 +14,8 @@ import {
   FileJson,
   ChevronRight,
   Activity,
+  Briefcase,
+  Link,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -94,15 +96,24 @@ const TOOLS: ToolDefinition[] = [
 export function AnalysisHub() {
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
-  const { selectedAnalysisDataset, setSelectedAnalysisDataset } = useAppStore()
+  const { selectedAnalysisDataset, setSelectedAnalysisDataset, dataSource } = useAppStore()
 
-  // State
+  // State - initialize with priority: URL param > workspace > global store
   const [activeTool, setActiveTool] = useState<ToolId>(
     (searchParams.get('tool') as ToolId) || 'vocabulary'
   )
-  const [selectedDataset, setSelectedDataset] = useState<string | null>(
-    searchParams.get('dataset') || selectedAnalysisDataset
-  )
+
+  // Determine initial dataset with priority: URL param > workspace dataset > stored selection
+  const initialDataset = useMemo(() => {
+    const urlDataset = searchParams.get('dataset')
+    if (urlDataset) return urlDataset
+    if (dataSource.type !== 'none' && dataSource.datasetName) {
+      return dataSource.datasetName
+    }
+    return selectedAnalysisDataset
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [selectedDataset, setSelectedDataset] = useState<string | null>(initialDataset)
 
   // Sync URL with state
   useEffect(() => {
@@ -124,6 +135,47 @@ export function AnalysisHub() {
     queryKey: ['datasets-list'],
     queryFn: api.listDatasets,
   })
+
+  // Validate dataset accessibility (this actually checks if paths exist)
+  const { data: validationResult } = useQuery({
+    queryKey: ['dataset-validation'],
+    queryFn: api.validateDatasetConnections,
+    staleTime: 2 * 60 * 1000, // Cache for 2 minutes
+    retry: 1,
+  })
+
+  // Check if a dataset is actually accessible
+  const isDatasetAccessible = useCallback((datasetId: string): boolean => {
+    if (!validationResult) return false
+    const id = datasetId.toLowerCase()
+    const builtinStatus = validationResult.builtin?.[id]
+    const userStatus = validationResult.user?.[id]
+    return builtinStatus?.accessible === true || userStatus?.accessible === true
+  }, [validationResult])
+
+  // Filter to show only connected datasets, but fall back to all if none connected
+  const availableDatasets = useMemo(() => {
+    if (!datasets) return []
+    // Filter to only accessible datasets using validation result
+    const accessible = datasets.filter(d => isDatasetAccessible(d.name))
+    return accessible.length > 0 ? accessible : datasets
+  }, [datasets, isDatasetAccessible])
+
+  // Check if a dataset is connected (use validation result)
+  const isDatasetConnected = useCallback((name: string) => {
+    return isDatasetAccessible(name)
+  }, [isDatasetAccessible])
+
+  // Check if workspace has a dataset
+  const hasWorkspaceDataset = dataSource.type !== 'none' && dataSource.datasetName
+
+  // Use workspace dataset
+  const handleUseWorkspace = useCallback(() => {
+    if (dataSource.datasetName) {
+      setSelectedDataset(dataSource.datasetName)
+      setSelectedAnalysisDataset(dataSource.datasetName)
+    }
+  }, [dataSource.datasetName, setSelectedAnalysisDataset])
 
   // Fetch vocabulary for stats
   const { data: vocabulary, isLoading: isLoadingVocab } = useQuery({
@@ -157,10 +209,16 @@ export function AnalysisHub() {
       concordance: '/analysis/concordance',
       ngrams: '/analysis/ngrams',
       cooccurrence: '/analysis/cooccurrence',
-      duration: '/analysis/vocabulary', // Fallback - duration page not yet created
-      'minimal-pairs': '/analysis/vocabulary', // Fallback - minimal pairs page not yet created
+      duration: '/analysis', // Stay on hub with tool selected
+      'minimal-pairs': '/analysis', // Stay on hub with tool selected
     }
-    const params = selectedDataset ? `?dataset=${selectedDataset}` : ''
+    const baseParams = new URLSearchParams()
+    if (selectedDataset) baseParams.set('dataset', selectedDataset)
+    // For tools without dedicated pages, keep them on the hub with the tool selected
+    if (toolId === 'duration' || toolId === 'minimal-pairs') {
+      baseParams.set('tool', toolId)
+    }
+    const params = baseParams.toString() ? `?${baseParams.toString()}` : ''
     navigate(`${pathMap[toolId]}${params}`)
   }, [navigate, selectedDataset])
 
@@ -241,6 +299,31 @@ export function AnalysisHub() {
         </div>
       </div>
 
+      {/* Workspace Banner - show if workspace has a different dataset than selected */}
+      {hasWorkspaceDataset && dataSource.datasetName !== selectedDataset && (
+        <div className="border-b px-4 py-2 bg-primary/5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Briefcase className="w-4 h-4 text-primary" />
+              <span className="text-sm font-medium">
+                Workspace: <span className="font-mono">{dataSource.datasetName?.toUpperCase()}</span>
+              </span>
+              <span className="text-xs text-muted-foreground">
+                ({dataSource.videos.length} videos)
+              </span>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleUseWorkspace}
+              className="h-7 text-xs"
+            >
+              Use Workspace Dataset
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* Dataset Selector */}
       <div className="border-b px-4 py-2 bg-muted/30">
         <div className="flex items-center gap-3">
@@ -248,21 +331,32 @@ export function AnalysisHub() {
           <span className="text-sm font-medium text-muted-foreground">Dataset:</span>
           {isLoadingDatasets ? (
             <Loader2 className="w-4 h-4 animate-spin" />
-          ) : datasets && datasets.length > 0 ? (
-            <div className="flex gap-1 flex-wrap">
-              {datasets.map((ds) => (
-                <button
-                  key={ds.name}
-                  onClick={() => handleDatasetChange(ds.name)}
-                  className={`px-2 py-1 text-xs font-mono border transition-colors ${
-                    selectedDataset === ds.name
-                      ? 'bg-primary text-primary-foreground border-primary'
-                      : 'bg-background hover:bg-muted border-border'
-                  }`}
-                >
-                  {ds.name.toUpperCase()}
-                </button>
-              ))}
+          ) : availableDatasets && availableDatasets.length > 0 ? (
+            <div className="flex gap-1 flex-wrap items-center">
+              {availableDatasets.map((ds) => {
+                const isConnected = isDatasetConnected(ds.name)
+                return (
+                  <button
+                    key={ds.name}
+                    onClick={() => handleDatasetChange(ds.name)}
+                    className={`px-2 py-1 text-xs font-mono border transition-colors flex items-center gap-1 ${
+                      selectedDataset === ds.name
+                        ? 'bg-primary text-primary-foreground border-primary'
+                        : 'bg-background hover:bg-muted border-border'
+                    }`}
+                    title={isConnected ? 'Connected' : 'Not connected - may have limited functionality'}
+                  >
+                    {isConnected && <Link className="w-2.5 h-2.5" />}
+                    {ds.name.toUpperCase()}
+                  </button>
+                )
+              })}
+              <button
+                onClick={() => navigate('/datasets')}
+                className="px-2 py-1 text-xs font-mono border border-dashed text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+              >
+                + Connect More
+              </button>
             </div>
           ) : (
             <span className="text-sm text-muted-foreground">No datasets available</span>

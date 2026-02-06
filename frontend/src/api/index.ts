@@ -999,10 +999,50 @@ export async function listDatasetConnections(): Promise<Record<string, DatasetCo
 }
 
 /**
+ * Dataset validation status for a single dataset.
+ */
+export interface DatasetValidationStatus {
+  status: 'connected' | 'empty' | 'inaccessible' | 'unconfigured' | 'error'
+  accessible: boolean
+  path?: string
+  video_root?: string
+  annotation_root?: string | null
+  video_count?: number
+  has_content?: boolean
+  error?: string
+}
+
+/**
+ * Response from dataset validation endpoint.
+ */
+export interface DatasetValidationResponse {
+  builtin: Record<string, DatasetValidationStatus>
+  user: Record<string, DatasetValidationStatus>
+  timestamp: number
+}
+
+/**
+ * Validate all dataset connections and check accessibility.
+ * Returns status for each built-in dataset and user connection.
+ */
+export async function validateDatasetConnections(): Promise<DatasetValidationResponse> {
+  return fetchAPI('/datasets/validate')
+}
+
+/**
  * Delete a dataset connection.
  */
 export async function deleteDatasetConnection(name: string): Promise<{ status: string; name: string }> {
   return fetchAPI(`/datasets/connections/${encodeURIComponent(name)}`, {
+    method: 'DELETE',
+  })
+}
+
+/**
+ * Clear all dataset connections.
+ */
+export async function clearAllConnections(): Promise<{ status: string; deleted_count: number }> {
+  return fetchAPI('/datasets/connections', {
     method: 'DELETE',
   })
 }
@@ -1459,4 +1499,80 @@ export async function cancelJob(jobId: string): Promise<{
  */
 export async function forceReleaseGPU(): Promise<{ status: string; message: string }> {
   return fetchAPI('/jobs/gpu/release', { method: 'POST' })
+}
+
+// ============================================================================
+// Cross-Dataset Search API
+// ============================================================================
+
+export interface GlossSearchResult {
+  dataset: string
+  sample_id: string
+  match_type: 'exact_gloss' | 'fuzzy_gloss' | 'transcription'
+  matched_text: string
+  similarity: number
+  start: number
+  end: number
+  context: string[]
+  video_path: string | null
+  signer_id: string | null
+  tier: string | null
+}
+
+export interface GlossSearchResponse {
+  query: string
+  total_results: number
+  datasets_searched: number
+  results: GlossSearchResult[]
+  search_time_ms: number
+}
+
+export interface SearchSuggestionsResponse {
+  query: string
+  suggestions: string[]
+}
+
+/**
+ * Search for glosses across all connected datasets.
+ * Supports exact matching, fuzzy matching, and transcription search.
+ */
+export async function searchGlosses(
+  query: string,
+  options?: {
+    datasets?: string[]
+    includeTranscriptions?: boolean
+    minSimilarity?: number
+    limit?: number
+    maxSamplesPerDataset?: number
+  }
+): Promise<GlossSearchResponse> {
+  const params = new URLSearchParams({ q: query })
+
+  if (options?.datasets && options.datasets.length > 0) {
+    params.set('datasets', options.datasets.join(','))
+  }
+  if (options?.includeTranscriptions !== undefined) {
+    params.set('include_transcriptions', options.includeTranscriptions.toString())
+  }
+  if (options?.minSimilarity !== undefined) {
+    params.set('min_similarity', options.minSimilarity.toString())
+  }
+  if (options?.limit !== undefined) {
+    params.set('limit', options.limit.toString())
+  }
+  if (options?.maxSamplesPerDataset !== undefined) {
+    params.set('max_samples_per_dataset', options.maxSamplesPerDataset.toString())
+  }
+
+  return fetchAPI(`/search/glosses?${params}`)
+}
+
+/**
+ * Get autocomplete suggestions for gloss search.
+ */
+export async function getSearchSuggestions(
+  query: string,
+  limit = 10
+): Promise<SearchSuggestionsResponse> {
+  return fetchAPI(`/search/suggestions?q=${encodeURIComponent(query)}&limit=${limit}`)
 }

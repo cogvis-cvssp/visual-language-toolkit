@@ -87,14 +87,24 @@ DEFAULT_FEATURE_ROOT = _get_feature_pool_root() / "features2"
 
 
 # Dataset-specific paths on research network
+# BSLCP uses custom paths from scratch storage
+_BSLCP_ROOT = Path(os.environ.get(
+    "VLTK_BSLCP_ROOT",
+    "/mnt/fast/nobackup/scratch4weeks/ef0036/videos/bslcp/BSLCP"
+))
+_BSLCP2_ROOT = Path(os.environ.get(
+    "VLTK_BSLCP2_ROOT",
+    "/mnt/fast/nobackup/scratch4weeks/ef0036/videos/BSLCP2/BSLCP"
+))
+
 DATASET_PATHS: dict[str, dict[str, Any]] = {
     "bslcp": {
-        "root": DEFAULT_DATASET_ROOTS["multiview"] / "BSLCP",
+        "root": _BSLCP_ROOT,
         "annotation_format": "elan",
         "language": "bsl",
     },
     "bslcp2": {
-        "root": DEFAULT_DATASET_ROOTS["multiview"] / "BSLCP2",
+        "root": _BSLCP2_ROOT,
         "annotation_format": "elan",
         "language": "bsl",
     },
@@ -215,10 +225,6 @@ class VLTKConfig:
     _default_annotation_root: Path = field(
         default_factory=lambda: Path(__file__).parent / "data" / "annotations" / "v1.0"
     )
-
-    def __post_init__(self):
-        # Ensure default paths are Path objects
-        pass
 
     @property
     def annotation_root(self) -> Path:

@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   Video,
   AlertCircle,
+  Scissors,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -33,7 +34,7 @@ import { useAppStore } from '@/stores/appStore'
 
 export function AnnotationBrowser() {
   const navigate = useNavigate()
-  const { loadInViewer } = useAppStore()
+  const { loadInViewer, loadInSegmenter } = useAppStore()
 
   // Selection state
   const [selectedDataset, setSelectedDataset] = useState<string | null>(null)
@@ -127,6 +128,15 @@ export function AnnotationBrowser() {
       navigate('/viewer')
     }
   }, [sampleData, selectedDatasetInfo, loadInViewer, navigate])
+
+  const handleOpenInSegmenter = useCallback(() => {
+    if (sampleData?.video_relative_path && selectedDatasetInfo) {
+      // Construct full video path
+      const videoPath = `/vol/research/datasets/mixedmode/${selectedDatasetInfo.name.toUpperCase()}/${sampleData.video_relative_path}`
+      loadInSegmenter(videoPath)
+      navigate('/segmenter')
+    }
+  }, [sampleData, selectedDatasetInfo, loadInSegmenter, navigate])
 
   const totalPages = samplesResponse ? Math.ceil(samplesResponse.total / limit) : 0
 
@@ -345,10 +355,16 @@ export function AnnotationBrowser() {
                   </div>
                   <div className="flex items-center gap-2">
                     {sampleData.video_relative_path && (
-                      <Button variant="outline" size="sm" onClick={handleOpenInViewer}>
-                        <Play className="w-3 h-3 mr-1" />
-                        Open in Viewer
-                      </Button>
+                      <>
+                        <Button variant="outline" size="sm" onClick={handleOpenInViewer}>
+                          <Play className="w-3 h-3 mr-1" />
+                          Viewer
+                        </Button>
+                        <Button variant="outline" size="sm" onClick={handleOpenInSegmenter}>
+                          <Scissors className="w-3 h-3 mr-1" />
+                          Segmenter
+                        </Button>
+                      </>
                     )}
                   </div>
                 </div>

@@ -14,7 +14,6 @@ import {
   Settings,
   Data,
   Jobs,
-  AnnotationBrowser,
   Segmenter,
   Tools,
 } from '@/pages'
@@ -33,6 +32,7 @@ import {
   Embeddings,
 } from '@/pages/analysis'
 import { useAppStore } from '@/stores/appStore'
+import { useDatasetConnectionInit } from '@/hooks/useDatasetConnection'
 import { logger } from '@/lib/logger'
 import { AlertTriangle, RefreshCw, Home, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -232,6 +232,10 @@ export default function App() {
   const [showDebugPanel, setShowDebugPanel] = useState(false)
   const { isOpen: showCommandPalette, close: closeCommandPalette } = useCommandPalette()
 
+  // Initialize dataset connection validation on app startup
+  // This checks if previously connected datasets are still accessible
+  useDatasetConnectionInit()
+
   // Apply theme class to document
   useEffect(() => {
     document.documentElement.classList.remove('light', 'dark')
@@ -406,14 +410,8 @@ export default function App() {
               </WithRouteErrorBoundary>
             }
           />
-          <Route
-            path="annotations"
-            element={
-              <WithRouteErrorBoundary routeName="Annotations" fallbackPath="/">
-                <AnnotationBrowser />
-              </WithRouteErrorBoundary>
-            }
-          />
+          {/* Redirect /annotations to /datasets - annotations are now integrated */}
+          <Route path="annotations" element={<Navigate to="/datasets" replace />} />
           <Route
             path="jobs"
             element={

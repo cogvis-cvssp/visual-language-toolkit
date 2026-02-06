@@ -1,6 +1,5 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
 import {
   Hash,
   Database,
@@ -22,28 +21,35 @@ import {
 } from 'recharts'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
-import * as api from '@/api'
 import type { NgramEntry } from '@/api'
 import { useNgrams } from '@/hooks/useLinguistic'
+import { WorkspaceDatasetSelector, useWorkspaceAwareDataset } from '@/components/WorkspaceDatasetSelector'
+import { useAppStore } from '@/stores/appStore'
 
 type SortField = 'frequency' | 'ngram'
 type SortDirection = 'asc' | 'desc'
 
 export function NgramsAnalysis() {
-  const [searchParams] = useSearchParams()
-  const [selectedDataset, setSelectedDataset] = useState<string | null>(
-    searchParams.get('dataset')
-  )
+  const [searchParams, setSearchParams] = useSearchParams()
+  const { setSelectedAnalysisDataset } = useAppStore()
+
+  // Get initial dataset with workspace awareness
+  const initialDataset = useWorkspaceAwareDataset(searchParams.get('dataset'))
+  const [selectedDataset, setSelectedDataset] = useState<string | null>(initialDataset)
   const [ngramSize, setNgramSize] = useState(2)
   const [minFrequency, setMinFrequency] = useState(2)
   const [sortField, setSortField] = useState<SortField>('frequency')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
 
-  // Fetch available datasets from API
-  const { data: datasets, isLoading: isLoadingDatasets } = useQuery({
-    queryKey: ['datasets-list'],
-    queryFn: api.listDatasets,
-  })
+  // Sync URL with state
+  useEffect(() => {
+    if (selectedDataset) {
+      const params = new URLSearchParams(searchParams)
+      params.set('dataset', selectedDataset)
+      setSearchParams(params, { replace: true })
+      setSelectedAnalysisDataset(selectedDataset)
+    }
+  }, [selectedDataset, searchParams, setSearchParams, setSelectedAnalysisDataset])
 
   // Fetch n-grams
   const { data: ngramsData, isLoading: isLoadingNgrams, isError, error } = useNgrams(
@@ -146,36 +152,11 @@ export function NgramsAnalysis() {
       </div>
 
       {/* Dataset Selector */}
-      <Card className="mb-6">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-sm flex items-center gap-2">
-            <Database className="w-4 h-4" />
-            Dataset
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {isLoadingDatasets ? (
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Loading datasets...
-            </div>
-          ) : datasets && datasets.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {datasets.map((dataset) => (
-                <Button
-                  key={dataset.name}
-                  variant={selectedDataset === dataset.name ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setSelectedDataset(dataset.name)}
-                >
-                  {dataset.name.toUpperCase()}
-                </Button>
-              ))}
-            </div>
-          ) : (
-            <div className="text-muted-foreground">No datasets available</div>
-          )}
-        </CardContent>
+      <Card className="mb-6 overflow-hidden">
+        <WorkspaceDatasetSelector
+          selectedDataset={selectedDataset}
+          onSelectDataset={setSelectedDataset}
+        />
       </Card>
 
       {/* Controls */}
