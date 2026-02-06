@@ -17,7 +17,7 @@ import type { WizardStep } from './types'
  * Extract Page - Orchestrates the extraction wizard workflow
  *
  * The wizard has 4 steps:
- * 1. Source Selection - Choose dataset, local path, or upload
+ * 1. Source Selection - Choose workspace, local path, or upload
  * 2. Video Selection - Select which videos to process
  * 3. Configuration - Configure extractors and output
  * 4. Run - Review and start extraction
@@ -30,7 +30,6 @@ export function ExtractPage() {
     currentStep,
     setCurrentStep,
     sourceType,
-    selectedDataset,
     customPath,
     setCustomPath,
     isScanning,
@@ -51,6 +50,9 @@ export function ExtractPage() {
 
     // Computed
     hasDataSource,
+    hasWorkspace,
+    workspaceVideoCount,
+    workspacePath,
     videos,
     featureMap,
     detectingFeatures,
@@ -59,14 +61,11 @@ export function ExtractPage() {
     totalSize,
 
     // Query data
-    datasets,
-    datasetsLoading,
-    isLoadingDataset,
     jobs,
     activeJobData,
 
     // Handlers
-    handleSelectDataset,
+    handleUseWorkspace,
     handleScanPath,
     handleFilesUploaded,
     handleSelectAll,
@@ -151,13 +150,12 @@ export function ExtractPage() {
         <div className="flex-1 overflow-y-auto p-6">
           {currentStep === 1 && (
             <SourceSelection
-              datasets={datasets}
-              datasetsLoading={datasetsLoading}
-              isLoadingDataset={isLoadingDataset}
-              selectedDataset={selectedDataset}
+              hasWorkspace={hasWorkspace}
+              workspaceVideoCount={workspaceVideoCount}
+              workspacePath={workspacePath}
+              onUseWorkspace={handleUseWorkspace}
               customPath={customPath}
               isScanning={isScanning}
-              onSelectDataset={handleSelectDataset}
               onCustomPathChange={setCustomPath}
               onScanPath={handleScanPath}
               onFilesUploaded={handleFilesUploaded}

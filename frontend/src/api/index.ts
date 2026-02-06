@@ -269,7 +269,12 @@ export async function evaluateSegments(
   referencesPath: string,
   toleranceSec = 0.1
 ): Promise<SegmentationMetrics> {
-  return fetchAPI('/segments/evaluate', {
+  const raw = await fetchAPI<{
+    boundary_precision: number
+    boundary_recall: number
+    boundary_f1: number
+    mean_iou: number
+  }>('/segments/evaluate', {
     method: 'POST',
     body: JSON.stringify({
       predictions_path: predictionsPath,
@@ -277,6 +282,12 @@ export async function evaluateSegments(
       tolerance_sec: toleranceSec,
     }),
   })
+  return {
+    boundaryPrecision: raw.boundary_precision,
+    boundaryRecall: raw.boundary_recall,
+    boundaryF1: raw.boundary_f1,
+    meanIou: raw.mean_iou,
+  }
 }
 
 export async function exportSegments(
@@ -950,53 +961,146 @@ export async function saveUserSettings(settings: UserSettings): Promise<{ status
 }
 
 // ============================================================================
-// Dataset Connections API
+// Workspace API
 // ============================================================================
 
-export interface DatasetConnection {
+/**
+ * Information about a single file discovered in the workspace.
+ */
+export interface WorkspaceFileInfo {
+  path: string
   name: string
-  language: string
-  video_root: string
-  annotation_root?: string | null
-  feature_root?: string | null
-  video_count: number
-  annotation_count: number
-  feature_count: number
-  created_at: string
-}
-
-export interface ConnectDatasetRequest {
-  name: string
-  language?: string
-  video_root: string
-  annotation_root?: string | null
-  feature_root?: string | null
-}
-
-export interface ConnectDatasetResponse {
-  name: string
-  status: string
-  video_count: number
-  annotation_count: number
-  feature_count: number
+  stem: string
+  extension: string
+  size_mb: number
+  type: 'video' | 'elan' | 'features'
+  fps?: number
+  duration_sec?: number
 }
 
 /**
- * Connect a new dataset by specifying its root directories.
+ * A matched group: a video paired with its ELAN annotation and any feature files.
  */
-export async function connectDataset(request: ConnectDatasetRequest): Promise<ConnectDatasetResponse> {
-  return fetchAPI('/datasets/connect', {
+export interface WorkspaceMatch {
+  id: string
+  video: WorkspaceFileInfo
+  elan?: WorkspaceFileInfo | null
+  features: WorkspaceFileInfo[]
+}
+
+/**
+ * Response from workspace scan / rescan / status endpoints.
+ */
+export interface WorkspaceScanResponse {
+  path: string
+  matches: WorkspaceMatch[]
+  unmatched_videos: WorkspaceFileInfo[]
+  unmatched_elan: WorkspaceFileInfo[]
+  features: WorkspaceFileInfo[]
+  counts: Record<string, number>
+  annotator_id: string
+}
+
+export type WorkspaceStatusResponse = WorkspaceScanResponse
+
+/**
+ * Scan a directory for videos, ELAN files, and features.
+ */
+export async function scanWorkspace(
+  path: string,
+  recursive = true
+): Promise<WorkspaceScanResponse> {
+  return fetchAPI('/workspace/scan', {
     method: 'POST',
-    body: JSON.stringify(request),
+    body: JSON.stringify({ path, recursive }),
   })
 }
 
 /**
- * List all user-connected datasets.
+ * Get current workspace status (what was last scanned).
  */
-export async function listDatasetConnections(): Promise<Record<string, DatasetConnection>> {
-  return fetchAPI('/datasets/connections')
+export async function getWorkspaceStatus(): Promise<WorkspaceStatusResponse> {
+  return fetchAPI('/workspace/status')
 }
+
+/**
+ * Manually pair (or unpair) a video with an ELAN annotation file.
+ * Pass elan_path = null to unpair.
+ */
+export async function manualMatchWorkspace(
+  videoPath: string,
+  elanPath: string | null
+): Promise<WorkspaceScanResponse> {
+  return fetchAPI('/workspace/match', {
+    method: 'PATCH',
+    body: JSON.stringify({ video_path: videoPath, elan_path: elanPath }),
+  })
+}
+
+/**
+ * Upload files to the workspace.
+ * Files are uploaded one at a time. Each upload triggers a rescan on the
+ * backend. Returns the final scan response after the last file.
+ */
+export async function uploadWorkspaceFiles(
+  files: File[]
+): Promise<WorkspaceScanResponse> {
+  let lastResponse: WorkspaceScanResponse | null = null
+  for (const file of files) {
+    const formData = new FormData()
+    formData.append('file', file)
+    const resp = await fetch('/api/workspace/upload', { method: 'POST', body: formData })
+    if (!resp.ok) {
+      const detail = await resp.text().catch(() => resp.statusText)
+      throw new Error(`Upload failed for ${file.name}: ${detail}`)
+    }
+    lastResponse = await resp.json()
+  }
+  return lastResponse ?? fetchAPI<WorkspaceScanResponse>('/workspace/status')
+}
+
+/**
+ * Download a file from a URL into the workspace.
+ */
+export async function fetchWorkspaceUrl(
+  url: string,
+  filename?: string
+): Promise<WorkspaceScanResponse> {
+  return fetchAPI('/workspace/fetch-url', {
+    method: 'POST',
+    body: JSON.stringify({ url, filename }),
+  })
+}
+
+/**
+ * Clear the workspace (delete temp files, reset state).
+ */
+export async function clearWorkspace(): Promise<{ status: string }> {
+  return fetchAPI('/workspace/clear', { method: 'DELETE' })
+}
+
+/**
+ * Rescan the current workspace directory.
+ */
+export async function rescanWorkspace(): Promise<WorkspaceScanResponse> {
+  return fetchAPI('/workspace/rescan', { method: 'POST' })
+}
+
+/**
+ * Set the annotator ID for ELAN exports.
+ */
+export async function setAnnotatorId(
+  annotatorId: string
+): Promise<{ annotator_id: string }> {
+  return fetchAPI('/workspace/annotator', {
+    method: 'PUT',
+    body: JSON.stringify({ annotator_id: annotatorId }),
+  })
+}
+
+// ============================================================================
+// Dataset Validation API
+// ============================================================================
 
 /**
  * Dataset validation status for a single dataset.
@@ -1027,34 +1131,6 @@ export interface DatasetValidationResponse {
  */
 export async function validateDatasetConnections(): Promise<DatasetValidationResponse> {
   return fetchAPI('/datasets/validate')
-}
-
-/**
- * Delete a dataset connection.
- */
-export async function deleteDatasetConnection(name: string): Promise<{ status: string; name: string }> {
-  return fetchAPI(`/datasets/connections/${encodeURIComponent(name)}`, {
-    method: 'DELETE',
-  })
-}
-
-/**
- * Clear all dataset connections.
- */
-export async function clearAllConnections(): Promise<{ status: string; deleted_count: number }> {
-  return fetchAPI('/datasets/connections', {
-    method: 'DELETE',
-  })
-}
-
-/**
- * Get videos from a connected dataset.
- */
-export async function getConnectedDatasetVideos(
-  name: string,
-  limit = 1000
-): Promise<{ dataset: string; videos: Array<{ path: string; name: string; size_mb?: number }>; total_count: number }> {
-  return fetchAPI(`/datasets/connections/${encodeURIComponent(name)}/videos?limit=${limit}`)
 }
 
 // ============================================================================

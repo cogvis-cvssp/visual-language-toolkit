@@ -32,7 +32,7 @@ import {
   Embeddings,
 } from '@/pages/analysis'
 import { useAppStore } from '@/stores/appStore'
-import { useDatasetConnectionInit } from '@/hooks/useDatasetConnection'
+import { useEventListener } from '@/hooks/useEventListener'
 import { logger } from '@/lib/logger'
 import { AlertTriangle, RefreshCw, Home, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -121,19 +121,19 @@ function RouteErrorFallback({
         </CardHeader>
         <CardContent className="space-y-4">
           {error && (
-            <div className="p-3 bg-muted rounded-md">
+            <div className="p-3 bg-muted rounded-sm">
               <p className="text-sm font-mono text-muted-foreground break-all">
                 {error.message}
               </p>
             </div>
           )}
 
-          {process.env.NODE_ENV === 'development' && error?.stack && (
+          {import.meta.env.MODE === 'development' && error?.stack && (
             <details className="text-sm">
               <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
                 View stack trace
               </summary>
-              <pre className="mt-2 p-3 bg-muted rounded-md overflow-auto max-h-48 text-xs">
+              <pre className="mt-2 p-3 bg-muted rounded-sm overflow-auto max-h-48 text-xs">
                 {error.stack}
               </pre>
             </details>
@@ -200,30 +200,6 @@ function NotFound() {
 }
 
 // ============================================================================
-// Custom hook for keyboard events with proper cleanup
-// ============================================================================
-
-function useEventListener<K extends keyof WindowEventMap>(
-  eventType: K,
-  handler: (event: WindowEventMap[K]) => void,
-  element: Window | HTMLElement | null = typeof window !== 'undefined' ? window : null
-) {
-  // Use useCallback's return as the stored callback
-  const savedHandler = useCallback(handler, [handler])
-
-  useEffect(() => {
-    if (!element) return
-
-    const eventListener = (event: WindowEventMap[K]) => savedHandler(event)
-    element.addEventListener(eventType, eventListener as EventListener)
-
-    return () => {
-      element.removeEventListener(eventType, eventListener as EventListener)
-    }
-  }, [eventType, element, savedHandler])
-}
-
-// ============================================================================
 // Main App Component
 // ============================================================================
 
@@ -231,10 +207,6 @@ export default function App() {
   const { theme } = useAppStore()
   const [showDebugPanel, setShowDebugPanel] = useState(false)
   const { isOpen: showCommandPalette, close: closeCommandPalette } = useCommandPalette()
-
-  // Initialize dataset connection validation on app startup
-  // This checks if previously connected datasets are still accessible
-  useDatasetConnectionInit()
 
   // Apply theme class to document
   useEffect(() => {
@@ -410,8 +382,9 @@ export default function App() {
               </WithRouteErrorBoundary>
             }
           />
-          {/* Redirect /annotations to /datasets - annotations are now integrated */}
+          {/* Legacy redirects */}
           <Route path="annotations" element={<Navigate to="/datasets" replace />} />
+          <Route path="workspace" element={<Navigate to="/datasets" replace />} />
           <Route
             path="jobs"
             element={
@@ -447,7 +420,14 @@ export default function App() {
             }
           />
           {/* Redirect export to extract page */}
-          <Route path="export" element={<Extract />} />
+          <Route
+            path="export"
+            element={
+              <WithRouteErrorBoundary routeName="Export" fallbackPath="/">
+                <Extract />
+              </WithRouteErrorBoundary>
+            }
+          />
           {/* Tools hub and specific tools */}
           <Route
             path="tools"

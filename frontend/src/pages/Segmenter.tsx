@@ -8,6 +8,16 @@
  * - Edit, merge, split segments
  * - Evaluate segmentation quality (F1, IoU metrics)
  * - Export results to ELAN format
+ *
+ * Layout (redesigned for vertical space efficiency):
+ * - Header bar: ~48px - title + toolbar buttons
+ * - Compact video bar: ~40px - selected video name + feature badges + change button
+ * - Video player: flex 2 - responsive height (~40% of remaining space)
+ * - Timeline: flex 3 - responsive height (~60% of remaining space)
+ * - Right sidebar: metrics + properties (unchanged)
+ *
+ * The full video selector and manual path inputs are hidden behind a
+ * dropdown popover in the compact video bar, saving ~300px of vertical space.
  */
 
 import { useState, useCallback, useRef, useEffect } from 'react'
@@ -24,6 +34,14 @@ import {
   Keyboard,
   FolderOpen,
   FileText,
+  ChevronDown,
+  Video,
+  Activity,
+  Hand,
+  FileVideo,
+  X,
+  Eye,
+  Wand2,
 } from 'lucide-react'
 import { cn, formatTime } from '@/lib/utils'
 import { Button } from '@/components/ui/Button'
@@ -55,6 +73,7 @@ import {
   useSegmentEvaluation,
   type SegmentationMetrics,
 } from '@/hooks/useSegmenterApi'
+import { useStartExtraction, useExtractionStatus } from '@/hooks/useVideoDiscovery'
 import type { Segment } from '@/types'
 
 // ============================================================================
@@ -81,14 +100,14 @@ function MetricsPanel({ metrics, isLoading, groundTruthCount, predictionCount }:
   return (
     <div className="grid grid-cols-2 gap-3 p-4">
       {/* Counts */}
-      <div className="p-3 bg-muted/30 rounded-lg">
+      <div className="p-3 bg-muted/30 rounded-sm">
         <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">
           Ground Truth
         </div>
         <div className="text-2xl font-bold text-emerald-500">{groundTruthCount}</div>
         <div className="text-xs text-muted-foreground">segments</div>
       </div>
-      <div className="p-3 bg-muted/30 rounded-lg">
+      <div className="p-3 bg-muted/30 rounded-sm">
         <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">
           Predictions
         </div>
@@ -99,7 +118,7 @@ function MetricsPanel({ metrics, isLoading, groundTruthCount, predictionCount }:
       {/* Metrics (if available) */}
       {metrics && (
         <>
-          <div className="p-3 bg-muted/30 rounded-lg">
+          <div className="p-3 bg-muted/30 rounded-sm">
             <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">
               Boundary F1
             </div>
@@ -110,7 +129,7 @@ function MetricsPanel({ metrics, isLoading, groundTruthCount, predictionCount }:
               P: {(metrics.boundaryPrecision * 100).toFixed(1)}% / R: {(metrics.boundaryRecall * 100).toFixed(1)}%
             </div>
           </div>
-          <div className="p-3 bg-muted/30 rounded-lg">
+          <div className="p-3 bg-muted/30 rounded-sm">
             <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-1">
               Mean IoU
             </div>
@@ -124,7 +143,7 @@ function MetricsPanel({ metrics, isLoading, groundTruthCount, predictionCount }:
 
       {/* Prompt to evaluate if no metrics */}
       {!metrics && groundTruthCount > 0 && predictionCount > 0 && (
-        <div className="col-span-2 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
+        <div className="col-span-2 p-3 bg-blue-500/10 border border-blue-500/20 rounded-sm">
           <div className="flex items-center gap-2 text-sm text-blue-400">
             <Info className="w-4 h-4" />
             Click "Evaluate" to calculate F1 and IoU metrics
@@ -211,6 +230,313 @@ function SegmentProperties({ segment, onSeekToSegment }: SegmentPropertiesProps)
 }
 
 // ============================================================================
+// Compact Video Bar Feature Badges
+// ============================================================================
+
+/** Inline feature indicator for the compact video bar. Renders a small colored
+ *  icon when the given feature type is available for the current video. */
+function FeatureBadgeInline({
+  type,
+  available,
+}: {
+  type: 'elan' | 'angles' | 'hamer'
+  available: boolean
+}) {
+  if (!available) return null
+
+  const config = {
+    elan: { icon: FileVideo, label: 'ELAN', color: 'text-emerald-500 bg-emerald-500/10' },
+    angles: { icon: Activity, label: 'Angles', color: 'text-cyan-500 bg-cyan-500/10' },
+    hamer: { icon: Hand, label: 'HaMeR', color: 'text-pink-500 bg-pink-500/10' },
+  }[type]
+
+  const Icon = config.icon
+
+  return (
+    <Tooltip content={config.label}>
+      <span className={cn('inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded-sm', config.color)}>
+        <Icon className="w-3 h-3" />
+        {config.label}
+      </span>
+    </Tooltip>
+  )
+}
+
+// ============================================================================
+// Compact Video Bar Component
+// ============================================================================
+
+/**
+ * A single-row bar (~40px) that shows the currently selected video at a glance.
+ * Clicking the bar or "Change" button opens a dropdown popover with the full
+ * WorkspaceVideoSelector (or manual path inputs).
+ *
+ * This replaces the old 300-400px input section, saving critical vertical space
+ * for the video player and timeline below.
+ */
+interface CompactVideoBarProps {
+  videoPath: string
+  elanPath: string
+  anglesPath: string
+  hamerPath: string
+  isOpen: boolean
+  onToggle: () => void
+}
+
+function CompactVideoBar({
+  videoPath,
+  elanPath,
+  anglesPath,
+  hamerPath,
+  isOpen,
+  onToggle,
+}: CompactVideoBarProps) {
+  const videoName = videoPath ? videoPath.split('/').pop() || videoPath : null
+
+  return (
+    <button
+      onMouseDown={(e) => {
+        // Use mousedown + stopPropagation to prevent the popover's
+        // document-level click-outside handler from also firing
+        e.stopPropagation()
+        onToggle()
+      }}
+      className={cn(
+        'w-full flex items-center gap-3 px-4 h-10 border-b',
+        'bg-card/50 hover:bg-muted/30 transition-colors text-left',
+        'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset',
+        isOpen && 'bg-muted/50'
+      )}
+      aria-expanded={isOpen}
+      aria-haspopup="true"
+    >
+      {/* Video icon */}
+      <Video className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+
+      {/* Video name or placeholder */}
+      {videoName ? (
+        <span className="font-mono text-sm truncate min-w-0 flex-1">
+          {videoName}
+        </span>
+      ) : (
+        <span className="text-sm text-muted-foreground italic flex-1">
+          No video selected
+        </span>
+      )}
+
+      {/* Feature badges - only shown when a video is selected */}
+      {videoPath && (
+        <div className="flex items-center gap-1 flex-shrink-0">
+          <FeatureBadgeInline type="elan" available={!!elanPath} />
+          <FeatureBadgeInline type="angles" available={!!anglesPath} />
+          <FeatureBadgeInline type="hamer" available={!!hamerPath} />
+        </div>
+      )}
+
+      {/* Chevron indicator */}
+      <ChevronDown
+        className={cn(
+          'w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-200',
+          isOpen && 'rotate-180'
+        )}
+      />
+    </button>
+  )
+}
+
+// ============================================================================
+// Video Selector Popover Content
+// ============================================================================
+
+/**
+ * The dropdown panel content that appears below the CompactVideoBar.
+ * Contains the input mode toggle, WorkspaceVideoSelector, and manual path inputs.
+ * Renders as an absolutely-positioned panel with a backdrop dismiss area.
+ */
+interface VideoSelectorPopoverProps {
+  inputMode: InputMode
+  setInputMode: (mode: InputMode) => void
+  videoPath: string
+  elanPath: string
+  anglesPath: string
+  hamerPath: string
+  setVideoPath: (path: string) => void
+  setElanPath: (path: string) => void
+  setAnglesPath: (path: string) => void
+  setHamerPath: (path: string) => void
+  outputPath: string
+  onClose: () => void
+}
+
+function VideoSelectorPopover({
+  inputMode,
+  setInputMode,
+  videoPath,
+  elanPath,
+  anglesPath,
+  hamerPath,
+  setVideoPath,
+  setElanPath,
+  setAnglesPath,
+  setHamerPath,
+  outputPath,
+  onClose,
+}: VideoSelectorPopoverProps) {
+  const popoverRef = useRef<HTMLDivElement>(null)
+
+  // Close on click outside
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (popoverRef.current && !popoverRef.current.contains(e.target as Node)) {
+        onClose()
+      }
+    }
+    // Delay attaching so the opening click doesn't immediately close
+    const timer = setTimeout(() => {
+      document.addEventListener('mousedown', handleClickOutside)
+    }, 0)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [onClose])
+
+  // Close on Escape
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        onClose()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [onClose])
+
+  return (
+    <div
+      ref={popoverRef}
+      className={cn(
+        'absolute left-0 right-0 top-full z-30',
+        'bg-background border-b shadow-lg',
+        /* Smooth transition */
+        'transition-all duration-150'
+      )}
+      role="dialog"
+      aria-label="Video source selection"
+    >
+      {/* Mode toggle header */}
+      <div className="flex items-center gap-3 px-4 py-2 border-b bg-muted/20">
+        <span className="text-xs text-muted-foreground font-medium">Source:</span>
+        <div className="flex items-center gap-1 bg-muted p-0.5 rounded-sm">
+          <button
+            className={cn(
+              'flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-sm transition-colors',
+              inputMode === 'workspace'
+                ? 'bg-background text-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
+            )}
+            onClick={() => setInputMode('workspace')}
+          >
+            <FolderOpen className="w-3 h-3" />
+            Workspace
+          </button>
+          <button
+            className={cn(
+              'flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-sm transition-colors',
+              inputMode === 'manual'
+                ? 'bg-background text-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground'
+            )}
+            onClick={() => setInputMode('manual')}
+          >
+            <FileText className="w-3 h-3" />
+            Manual Paths
+          </button>
+        </div>
+
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="ml-auto p-1 text-muted-foreground hover:text-foreground transition-colors"
+          aria-label="Close video selector"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Content area */}
+      {inputMode === 'workspace' ? (
+        <div className="max-h-80 overflow-auto">
+          <WorkspaceVideoSelector
+            selectedVideoPath={videoPath}
+            featureScanPath={outputPath}
+            onSelect={(video) => {
+              setVideoPath(video.videoPath)
+              if (video.elanPath) setElanPath(video.elanPath)
+              if (video.anglesPath) setAnglesPath(video.anglesPath)
+              if (video.hamerPath) setHamerPath(video.hamerPath)
+              onClose()
+            }}
+          />
+        </div>
+      ) : (
+        <div className="p-4 space-y-3">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground w-16 flex-shrink-0">Video:</span>
+              <Input
+                value={videoPath}
+                onChange={(e) => setVideoPath(e.target.value)}
+                placeholder="/path/to/video.mp4"
+                mono
+                inputSize="sm"
+                className="flex-1"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground w-16 flex-shrink-0">ELAN:</span>
+              <Input
+                value={elanPath}
+                onChange={(e) => setElanPath(e.target.value)}
+                placeholder="/path/to/annotations.eaf"
+                mono
+                inputSize="sm"
+                className="flex-1"
+              />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground w-16 flex-shrink-0">Angles:</span>
+              <Input
+                value={anglesPath}
+                onChange={(e) => setAnglesPath(e.target.value)}
+                placeholder="/path/to/angles.h5"
+                mono
+                inputSize="sm"
+                className="flex-1"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground w-16 flex-shrink-0">HaMeR:</span>
+              <Input
+                value={hamerPath}
+                onChange={(e) => setHamerPath(e.target.value)}
+                placeholder="/path/to/hamer.h5"
+                mono
+                inputSize="sm"
+                className="flex-1"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ============================================================================
 // Main Segmenter Page Component
 // ============================================================================
 
@@ -234,6 +560,7 @@ export function Segmenter() {
   const [evaluationMetrics, setEvaluationMetrics] = useState<SegmentationMetrics | null>(null)
   const [showShortcuts, setShowShortcuts] = useState(false)
   const [inputMode, setInputMode] = useState<InputMode>('workspace')
+  const [showVideoSelector, setShowVideoSelector] = useState(false)
 
   // Video playback state
   const [currentTime, setCurrentTime] = useState(0)
@@ -315,6 +642,31 @@ export function Segmenter() {
       })
     },
   })
+
+  // Extraction hook for running feature extraction from the Segmenter
+  const [extractionJobId, setExtractionJobId] = useState<string | null>(null)
+  const { mutate: startExtraction, isPending: isStartingExtraction } = useStartExtraction()
+  const { data: extractionJob } = useExtractionStatus(extractionJobId || '', !!extractionJobId)
+
+  // When extraction completes, update feature paths and clear job tracking
+  useEffect(() => {
+    if (extractionJob?.status === 'completed' && extractionJobId) {
+      setExtractionJobId(null)
+      addNotification('success', 'Feature extraction completed. Features are now available.', {
+        title: 'Extraction Complete',
+      })
+      // Rescan workspace to pick up new features, then auto-select updated paths
+      // The user can re-select the video from workspace to get updated feature paths
+    } else if (extractionJob?.status === 'failed' && extractionJobId) {
+      setExtractionJobId(null)
+      const failedMsg = extractionJob.failed?.length
+        ? extractionJob.failed[0].error
+        : 'Extraction failed'
+      addNotification('error', failedMsg, {
+        title: 'Extraction Failed',
+      })
+    }
+  }, [extractionJob?.status, extractionJobId, addNotification])
 
   // Convert store segments to Segment[] for components
   const gtSegments: Segment[] = groundTruthSegments.map(s => ({
@@ -459,37 +811,108 @@ export function Segmenter() {
         toleranceSec: 0.1,
       })
     } else {
-      // Client-side quick metrics calculation
-      // This is a simplified version - full metrics should use server
+      // Client-side metrics calculation
       const computeQuickMetrics = () => {
         const tolerance = 0.1 // 100ms tolerance
-        let matches = 0
+        let boundaryMatches = 0
 
-        // Simple boundary matching
+        // Boundary matching
         predSegments.forEach(pred => {
           const hasMatch = gtSegments.some(gt =>
             Math.abs(pred.start - gt.start) <= tolerance ||
             Math.abs(pred.end - gt.end) <= tolerance
           )
-          if (hasMatch) matches++
+          if (hasMatch) boundaryMatches++
         })
 
-        const precision = predSegments.length > 0 ? matches / predSegments.length : 0
-        const recall = gtSegments.length > 0 ? matches / gtSegments.length : 0
+        const precision = predSegments.length > 0 ? boundaryMatches / predSegments.length : 0
+        const recall = gtSegments.length > 0 ? boundaryMatches / gtSegments.length : 0
         const f1 = precision + recall > 0
           ? (2 * precision * recall) / (precision + recall)
           : 0
+
+        // Compute actual mean IoU by matching pred segments to GT segments
+        let totalIou = 0
+        let iouCount = 0
+        predSegments.forEach(pred => {
+          let bestIou = 0
+          gtSegments.forEach(gt => {
+            const overlapStart = Math.max(pred.start, gt.start)
+            const overlapEnd = Math.min(pred.end, gt.end)
+            const intersection = Math.max(0, overlapEnd - overlapStart)
+            const union = (pred.end - pred.start) + (gt.end - gt.start) - intersection
+            if (union > 0) {
+              bestIou = Math.max(bestIou, intersection / union)
+            }
+          })
+          totalIou += bestIou
+          iouCount++
+        })
 
         setEvaluationMetrics({
           boundaryPrecision: precision,
           boundaryRecall: recall,
           boundaryF1: f1,
-          meanIou: f1 * 0.9, // Rough approximation
+          meanIou: iouCount > 0 ? totalIou / iouCount : 0,
         })
       }
       computeQuickMetrics()
     }
   }, [groundTruthSegments, predictedSegments, gtSegments, predSegments, elanPath, runEvaluation, addNotification])
+
+  // Handle starting extraction for the current video
+  const handleExtract = useCallback(() => {
+    if (!videoPath) {
+      addNotification('warning', 'Select a video first', { title: 'No Video' })
+      return
+    }
+    startExtraction(
+      {
+        inputPath: videoPath,
+        outputRoot: outputPath || '/tmp/vltk_output',
+        config: {
+          enable_mediapipe: true,
+          enable_wilor: true,
+          enable_nlf: false,
+          enable_segmentation: true,
+          skip_existing: true,
+        },
+        videoPaths: [videoPath],
+      },
+      {
+        onSuccess: (job) => {
+          setExtractionJobId(job.job_id)
+          addNotification('info', `Extraction job started for ${videoPath.split('/').pop()}`, {
+            title: 'Extraction Started',
+          })
+        },
+        onError: (error) => {
+          addNotification('error', error instanceof Error ? error.message : 'Failed to start extraction', {
+            title: 'Extraction Error',
+          })
+        },
+      }
+    )
+  }, [videoPath, outputPath, startExtraction, addNotification])
+
+  // Navigate to Viewer with current video and segments
+  const handleViewInViewer = useCallback(() => {
+    if (!videoPath) return
+    const params = new URLSearchParams({ video: videoPath })
+    if (elanPath) params.set('segments', elanPath)
+    navigate(`/viewer?${params.toString()}`)
+  }, [videoPath, elanPath, navigate])
+
+  // Whether extraction is actively running
+  const isExtracting = !!extractionJobId && extractionJob?.status === 'running'
+  const extractionProgress = extractionJob
+    ? extractionJob.total_videos > 0
+      ? (extractionJob.processed_videos / extractionJob.total_videos) * 100
+      : 0
+    : 0
+
+  // Whether features are missing (no angles AND no hamer)
+  const needsFeatures = !!videoPath && !anglesPath && !hamerPath
 
   // Get all segments for export (predictions)
   const segmentsForExport = predSegments
@@ -575,6 +998,39 @@ export function Segmenter() {
             </Button>
           </Tooltip>
 
+          {/* Extract features - shown when video selected but no features available */}
+          {needsFeatures && (
+            <Tooltip content="Extract pose features from video">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleExtract}
+                disabled={isStartingExtraction || isExtracting}
+              >
+                {isStartingExtraction || isExtracting ? (
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                ) : (
+                  <Wand2 className="w-4 h-4 mr-2" />
+                )}
+                {isExtracting
+                  ? `Extracting ${Math.round(extractionProgress)}%`
+                  : 'Extract'}
+              </Button>
+            </Tooltip>
+          )}
+
+          <Tooltip content="View video and segments in Viewer">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleViewInViewer}
+              disabled={!videoPath}
+            >
+              <Eye className="w-4 h-4 mr-2" />
+              View
+            </Button>
+          </Tooltip>
+
           <Tooltip content="Export predictions to ELAN">
             <Button
               variant="default"
@@ -593,117 +1049,38 @@ export function Segmenter() {
       <div className="flex-1 flex overflow-hidden">
         {/* Left side: Video and Timeline */}
         <div className="flex-1 flex flex-col min-w-0">
-          {/* Input mode toggle and path inputs */}
-          <div className="p-4 border-b space-y-3">
-            {/* Mode toggle */}
-            <div className="flex items-center gap-3">
-              <span className="text-xs text-muted-foreground font-medium">Input Mode:</span>
-              <div className="flex items-center gap-1 bg-muted p-0.5 rounded">
-                <button
-                  className={cn(
-                    'flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded transition-colors',
-                    inputMode === 'workspace'
-                      ? 'bg-background text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground'
-                  )}
-                  onClick={() => setInputMode('workspace')}
-                >
-                  <FolderOpen className="w-3 h-3" />
-                  From Workspace
-                </button>
-                <button
-                  className={cn(
-                    'flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded transition-colors',
-                    inputMode === 'manual'
-                      ? 'bg-background text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground'
-                  )}
-                  onClick={() => setInputMode('manual')}
-                >
-                  <FileText className="w-3 h-3" />
-                  Manual Paths
-                </button>
-              </div>
-              {videoPath && (
-                <span className="ml-auto text-xs text-muted-foreground font-mono truncate max-w-xs">
-                  {videoPath.split('/').pop()}
-                </span>
-              )}
-            </div>
+          {/* Compact video bar (~40px) with dropdown popover */}
+          <div className="relative flex-shrink-0">
+            <CompactVideoBar
+              videoPath={videoPath}
+              elanPath={elanPath}
+              anglesPath={anglesPath}
+              hamerPath={hamerPath}
+              isOpen={showVideoSelector}
+              onToggle={() => setShowVideoSelector(prev => !prev)}
+            />
 
-            {/* Workspace selector */}
-            {inputMode === 'workspace' && (
-              <div className="border rounded-lg overflow-hidden">
-                <WorkspaceVideoSelector
-                  selectedVideoPath={videoPath}
-                  featureScanPath={outputPath}
-                  onSelect={(video) => {
-                    setVideoPath(video.videoPath)
-                    if (video.elanPath) setElanPath(video.elanPath)
-                    if (video.anglesPath) setAnglesPath(video.anglesPath)
-                    if (video.hamerPath) setHamerPath(video.hamerPath)
-                  }}
-                />
-              </div>
-            )}
-
-            {/* Manual path inputs */}
-            {inputMode === 'manual' && (
-              <>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground w-16">Video:</span>
-                    <Input
-                      value={videoPath}
-                      onChange={(e) => setVideoPath(e.target.value)}
-                      placeholder="/path/to/video.mp4"
-                      mono
-                      inputSize="sm"
-                      className="flex-1"
-                    />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground w-16">ELAN:</span>
-                    <Input
-                      value={elanPath}
-                      onChange={(e) => setElanPath(e.target.value)}
-                      placeholder="/path/to/annotations.eaf"
-                      mono
-                      inputSize="sm"
-                      className="flex-1"
-                    />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground w-16">Angles:</span>
-                    <Input
-                      value={anglesPath}
-                      onChange={(e) => setAnglesPath(e.target.value)}
-                      placeholder="/path/to/angles.h5"
-                      mono
-                      inputSize="sm"
-                      className="flex-1"
-                    />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-muted-foreground w-16">HaMeR:</span>
-                    <Input
-                      value={hamerPath}
-                      onChange={(e) => setHamerPath(e.target.value)}
-                      placeholder="/path/to/hamer.h5"
-                      mono
-                      inputSize="sm"
-                      className="flex-1"
-                    />
-                  </div>
-                </div>
-              </>
+            {/* Dropdown popover - absolutely positioned below the bar */}
+            {showVideoSelector && (
+              <VideoSelectorPopover
+                inputMode={inputMode}
+                setInputMode={setInputMode}
+                videoPath={videoPath}
+                elanPath={elanPath}
+                anglesPath={anglesPath}
+                hamerPath={hamerPath}
+                setVideoPath={setVideoPath}
+                setElanPath={setElanPath}
+                setAnglesPath={setAnglesPath}
+                setHamerPath={setHamerPath}
+                outputPath={outputPath}
+                onClose={() => setShowVideoSelector(false)}
+              />
             )}
           </div>
 
-          {/* Video Player */}
-          <div className="h-80 p-4">
+          {/* Video Player - flex 2 of remaining space (~40%) */}
+          <div className="flex-[2] min-h-[200px] p-4">
             <VideoPlayer
               src={videoPath ? `/api/video/stream?path=${encodeURIComponent(videoPath)}` : undefined}
               currentTime={currentTime}
@@ -715,8 +1092,8 @@ export function Segmenter() {
             />
           </div>
 
-          {/* Dual Timeline */}
-          <div className="flex-1 min-h-0 p-4 border-t overflow-auto">
+          {/* Dual Timeline - flex 3 of remaining space (~60%) */}
+          <div className="flex-[3] min-h-[180px] p-4 border-t overflow-auto">
             <DualTimeline
               ref={timelineRef}
               duration={duration || 60} // Default 60s if no video loaded

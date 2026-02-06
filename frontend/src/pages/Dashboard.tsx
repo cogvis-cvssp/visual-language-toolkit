@@ -1,9 +1,8 @@
-import { useState, useMemo, memo, Component, ReactNode } from 'react'
+import { useState, useMemo, memo } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import {
   Upload,
-  Database,
   BarChart3,
   Activity,
   Cpu,
@@ -11,7 +10,6 @@ import {
   WifiOff,
   Clock,
   ChevronRight,
-  AlertCircle,
   CheckCircle,
   Loader2,
   Eye,
@@ -27,61 +25,19 @@ import {
   FolderOpen,
   ListChecks,
   LayoutGrid,
-  type LucideIcon,
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Tooltip } from '@/components/ui/Tooltip'
-import { DatasetConnectionStatus } from '@/components/DatasetConnectionStatus'
 import { GlossSearch } from '@/components/GlossSearch'
 import { useExtractionJobs } from '@/hooks'
 import { useAppStore } from '@/stores/appStore'
+import { useWorkspaceStore } from '@/stores/workspaceStore'
 import * as api from '@/api'
 import { queryKeys } from '@/api/queryKeys'
 import { cn } from '@/lib/utils'
-
-// Error Boundary Component
-interface ErrorBoundaryProps {
-  children: ReactNode
-  fallback?: ReactNode
-}
-
-interface ErrorBoundaryState {
-  hasError: boolean
-  error?: Error
-}
-
-class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
-  constructor(props: ErrorBoundaryProps) {
-    super(props)
-    this.state = { hasError: false }
-  }
-
-  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    return { hasError: true, error }
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return this.props.fallback || (
-        <Card className="border-destructive">
-          <CardContent className="py-8 text-center">
-            <AlertCircle className="w-12 h-12 mx-auto mb-4 text-destructive" />
-            <h3 className="font-semibold text-lg mb-2">Component Error</h3>
-            <p className="text-muted-foreground text-sm mb-4 font-mono">
-              {this.state.error?.message || 'An unexpected error occurred'}
-            </p>
-            <Button onClick={() => this.setState({ hasError: false })}>
-              Retry
-            </Button>
-          </CardContent>
-        </Card>
-      )
-    }
-
-    return this.props.children
-  }
-}
+import { ErrorBoundary } from '@/components/common/ErrorBoundary'
+import { ToolCard } from '@/components/common/ToolCard'
 
 // Type for API info response
 interface ApiInfoResponse {
@@ -91,68 +47,7 @@ interface ApiInfoResponse {
   [key: string]: unknown
 }
 
-// ============================================================================
-// Tool Card Component (from Tools.tsx pattern)
-// ============================================================================
-
-interface ToolCardProps {
-  icon: LucideIcon
-  title: string
-  description: string
-  href: string
-  status?: 'available' | 'beta' | 'soon'
-  badge?: string | number
-  color?: string
-}
-
-const ToolCard = memo(function ToolCard({ icon: Icon, title, description, href, status = 'available', badge, color = 'text-primary' }: ToolCardProps) {
-  const navigate = useNavigate()
-  const isAvailable = status === 'available' || status === 'beta'
-
-  return (
-    <Card
-      className={cn(
-        'group transition-all rounded-none',
-        isAvailable && 'cursor-pointer hover:border-primary/50',
-        !isAvailable && 'opacity-60 cursor-not-allowed'
-      )}
-      onClick={() => isAvailable && navigate(href)}
-    >
-      <CardContent className="p-4">
-        <div className="flex items-start justify-between mb-3">
-          <div className={cn(
-            'p-2.5 transition-colors',
-            isAvailable ? 'bg-primary/10 group-hover:bg-primary/20' : 'bg-muted'
-          )}>
-            <Icon className={cn(
-              'w-5 h-5',
-              isAvailable ? color : 'text-muted-foreground'
-            )} />
-          </div>
-          <div className="flex items-center gap-2">
-            {badge !== undefined && (
-              <span className="px-1.5 py-0.5 text-[10px] font-mono bg-blue-500/20 text-blue-400 border border-blue-500/30">
-                {badge}
-              </span>
-            )}
-            {status === 'beta' && (
-              <span className="text-[10px] font-medium bg-amber-500/20 text-amber-500 px-2 py-0.5">
-                BETA
-              </span>
-            )}
-            {status === 'soon' && (
-              <span className="text-[10px] font-medium bg-muted text-muted-foreground px-2 py-0.5">
-                SOON
-              </span>
-            )}
-          </div>
-        </div>
-        <h3 className="font-semibold text-sm mb-1">{title}</h3>
-        <p className="text-xs text-muted-foreground line-clamp-2">{description}</p>
-      </CardContent>
-    </Card>
-  )
-})
+// ToolCard imported from shared component (see components/common/ToolCard.tsx)
 
 // ============================================================================
 // Section Header Component
@@ -233,11 +128,11 @@ const CompactStatusPanel = memo(function CompactStatusPanel({
 
 export function Dashboard() {
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
   const { data: jobs, isLoading: jobsLoading, refetch: refetchJobs } = useExtractionJobs()
 
-  // Get workspace data from app store
-  const { dataSource, recentItems } = useAppStore()
+  // Get workspace data from stores
+  const { recentItems } = useAppStore()
+  const workspaceStore = useWorkspaceStore()
 
   // API health check with latency measurement (using standardized query key)
   const [apiLatency, setApiLatency] = useState<number | null>(null)
@@ -262,13 +157,6 @@ export function Dashboard() {
     retry: false,
   })
 
-  // Dataset list (using standardized query key)
-  const { data: datasets, isLoading: datasetsLoading } = useQuery({
-    queryKey: queryKeys.datasets.list(),
-    queryFn: api.listDatasets,
-    staleTime: 10 * 60 * 1000,  // Dataset metadata is very stable - 10 min
-  })
-
   // Memoize computed values to prevent unnecessary re-renders
   const runningJobs = useMemo(
     () => jobs?.filter(j => j.status === 'running' || j.status === 'pending') || [],
@@ -278,17 +166,6 @@ export function Dashboard() {
   const completedJobs = useMemo(
     () => jobs?.filter(j => j.status === 'completed') || [],
     [jobs]
-  )
-
-  // Stats calculation - memoized
-  const indexedDatasets = useMemo(
-    () => datasets?.filter(d => d.total_samples > 0).length || 0,
-    [datasets]
-  )
-
-  const totalSamples = useMemo(
-    () => datasets?.reduce((sum, d) => sum + d.total_samples, 0) || 0,
-    [datasets]
   )
 
   // Recent videos from workspace - memoized
@@ -320,7 +197,6 @@ export function Dashboard() {
               onClick={() => {
                 refetchHealth()
                 refetchJobs()
-                queryClient.invalidateQueries({ queryKey: ['datasets'] })
               }}
               className="rounded-none"
             >
@@ -329,49 +205,56 @@ export function Dashboard() {
           </div>
         </div>
 
-        {/* Workspace Context Banner (if connected) */}
-        {dataSource.type !== 'none' && (
-          <Card className="rounded-none border-primary/30 bg-primary/5">
-            <CardContent className="py-3 px-4 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                {dataSource.type === 'dataset' ? (
-                  <Database className="w-5 h-5 text-primary" />
-                ) : (
-                  <FolderOpen className="w-5 h-5 text-primary" />
-                )}
-                <div>
-                  <p className="font-semibold text-sm">
-                    Working with: {dataSource.datasetName || dataSource.rootPath?.split('/').pop()}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {dataSource.videos.length} videos available
-                  </p>
+        {/* Workspace Section */}
+        <section>
+          <SectionHeader title="Your Workspace" action={{ label: 'Open Workspace', href: '/datasets' }} />
+          {workspaceStore.sourcePath ? (
+            <Card className="rounded-none border-primary/30 bg-primary/5">
+              <CardContent className="py-4 px-5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <FolderOpen className="w-5 h-5 text-primary" />
+                    <div>
+                      <p className="font-semibold text-sm">{workspaceStore.sourcePath.split('/').pop()}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {workspaceStore.counts.videos || 0} videos · {workspaceStore.counts.matched || 0} matched · {workspaceStore.counts.elan || 0} annotations
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button size="sm" variant="outline" className="rounded-none" onClick={() => navigate('/datasets')}>
+                      <Eye className="w-4 h-4 mr-1" /> Browse
+                    </Button>
+                    <Button size="sm" variant="outline" className="rounded-none" onClick={() => navigate('/extract')}>
+                      <Upload className="w-4 h-4 mr-1" /> Extract
+                    </Button>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button size="sm" variant="outline" className="rounded-none" onClick={() => navigate('/viewer')}>
-                  <Eye className="w-4 h-4 mr-1" />
-                  View
+              </CardContent>
+            </Card>
+          ) : (
+            <Card className="rounded-none border-dashed border-2">
+              <CardContent className="py-8 text-center">
+                <FolderOpen className="w-10 h-10 mx-auto mb-3 text-muted-foreground" />
+                <p className="font-medium mb-1">No workspace set up</p>
+                <p className="text-sm text-muted-foreground mb-4">Point to a directory with your videos and annotations to get started.</p>
+                <Button variant="default" className="rounded-none" onClick={() => navigate('/datasets')}>
+                  Set Up Workspace
                 </Button>
-                <Button size="sm" variant="outline" className="rounded-none" onClick={() => navigate('/extract')}>
-                  <Upload className="w-4 h-4 mr-1" />
-                  Extract
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        )}
+              </CardContent>
+            </Card>
+          )}
+        </section>
 
         {/* Browse & Explore Section */}
         <section>
-          <SectionHeader title="Browse & Explore" action={{ label: 'View All Datasets', href: '/datasets' }} />
+          <SectionHeader title="Browse & Explore" action={{ label: 'View All', href: '/datasets' }} />
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
             <ToolCard
-              icon={Database}
-              title="Datasets"
-              description="Browse available corpora"
+              icon={FolderOpen}
+              title="Workspace"
+              description="Your files"
               href="/datasets"
-              badge={datasetsLoading ? undefined : indexedDatasets}
               color="text-blue-500"
             />
             <ToolCard
@@ -382,25 +265,11 @@ export function Dashboard() {
               color="text-green-500"
             />
             <ToolCard
-              icon={Layers}
-              title="Annotations"
-              description="Browse ELAN files"
-              href="/datasets"
-              color="text-purple-500"
-            />
-            <ToolCard
               icon={FolderOpen}
               title="Local Files"
               description="Manage data files"
               href="/data"
               color="text-amber-500"
-            />
-            <ToolCard
-              icon={FileVideo}
-              title="Samples"
-              description={`${totalSamples.toLocaleString()} total`}
-              href="/datasets"
-              color="text-cyan-500"
             />
             <ToolCard
               icon={BookOpen}
@@ -578,12 +447,12 @@ export function Dashboard() {
             <CardContent className="p-0">
               <div className="divide-y">
                 <div className="px-4 py-3 flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">Indexed Datasets</span>
-                  <span className="text-sm font-semibold font-mono">{datasetsLoading ? '...' : indexedDatasets}</span>
+                  <span className="text-sm text-muted-foreground">Workspace Videos</span>
+                  <span className="text-sm font-semibold font-mono">{workspaceStore.counts.videos || 0}</span>
                 </div>
                 <div className="px-4 py-3 flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">Total Samples</span>
-                  <span className="text-sm font-semibold font-mono">{datasetsLoading ? '...' : totalSamples.toLocaleString()}</span>
+                  <span className="text-sm text-muted-foreground">Matched Pairs</span>
+                  <span className="text-sm font-semibold font-mono">{workspaceStore.counts.matched || 0}</span>
                 </div>
                 <div className="px-4 py-3 flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">Active Jobs</span>
@@ -616,8 +485,29 @@ export function Dashboard() {
             </CardContent>
           </Card>
 
-          {/* Dataset Connection Status */}
-          <DatasetConnectionStatus showDetails={true} />
+          {/* Quick Actions */}
+          <Card className="rounded-none">
+            <CardHeader className="py-3 px-4 border-b">
+              <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                <Layers className="w-4 h-4" />
+                Quick Actions
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-3 space-y-2">
+              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/datasets')}>
+                <FolderOpen className="w-4 h-4 mr-2" /> Open Workspace
+              </Button>
+              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/extract')}>
+                <Upload className="w-4 h-4 mr-2" /> Extract Features
+              </Button>
+              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/segmenter')}>
+                <Scissors className="w-4 h-4 mr-2" /> Segmenter
+              </Button>
+              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/viewer')}>
+                <Eye className="w-4 h-4 mr-2" /> Sample Viewer
+              </Button>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Recent Videos (if any) */}

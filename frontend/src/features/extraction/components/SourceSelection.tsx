@@ -1,32 +1,32 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
-  Database,
+  FolderHeart,
   Folder,
   Upload,
   FolderOpen,
   Loader2,
-  Check,
+  Video,
+  ArrowRight,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { FileUpload } from '@/components/common'
 import { cn } from '@/lib/utils'
 import type { Step1Props, SourceType } from '../types'
-import type { DatasetInfo } from '@/types'
 
 export function SourceSelection({
-  datasets,
-  datasetsLoading,
-  isLoadingDataset,
-  selectedDataset,
+  hasWorkspace,
+  workspaceVideoCount,
+  workspacePath,
+  onUseWorkspace,
   customPath,
   isScanning,
-  onSelectDataset,
   onCustomPathChange,
   onScanPath,
   onFilesUploaded,
 }: Step1Props) {
-  const [activeTab, setActiveTab] = useState<SourceType>('dataset')
+  const [activeTab, setActiveTab] = useState<SourceType>('workspace')
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -40,16 +40,16 @@ export function SourceSelection({
       {/* Source Type Tabs */}
       <div className="flex gap-2 border-b border-border">
         <button
-          onClick={() => setActiveTab('dataset')}
+          onClick={() => setActiveTab('workspace')}
           className={cn(
             'flex items-center gap-2 px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors',
-            activeTab === 'dataset'
+            activeTab === 'workspace'
               ? 'border-primary text-primary'
               : 'border-transparent text-muted-foreground hover:text-foreground'
           )}
         >
-          <Database className="w-4 h-4" />
-          Datasets
+          <FolderHeart className="w-4 h-4" />
+          Workspace
         </button>
         <button
           onClick={() => setActiveTab('local')}
@@ -77,32 +77,43 @@ export function SourceSelection({
         </button>
       </div>
 
-      {/* Dataset Selection */}
-      {activeTab === 'dataset' && (
+      {/* Workspace Selection */}
+      {activeTab === 'workspace' && (
         <div className="space-y-4">
-          {datasetsLoading ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="h-24 bg-muted animate-pulse rounded" />
-              ))}
-            </div>
-          ) : datasets.length === 0 ? (
-            <div className="text-center py-12 text-muted-foreground">
-              <Database className="w-12 h-12 mx-auto mb-3 opacity-30" />
-              <p>No datasets available</p>
-              <p className="text-sm mt-1">Check that the API is running and datasets are configured</p>
+          {hasWorkspace ? (
+            <div className="border border-border rounded-lg p-6 space-y-4">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-lg bg-primary/10">
+                  <Video className="w-6 h-6 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-base">Workspace Ready</h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {workspaceVideoCount} video{workspaceVideoCount !== 1 ? 's' : ''} found in your workspace
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1 font-mono truncate" title={workspacePath}>
+                    {workspacePath}
+                  </p>
+                </div>
+              </div>
+              <Button onClick={onUseWorkspace} className="w-full">
+                Use workspace videos
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-              {datasets.map((dataset) => (
-                <DatasetCard
-                  key={dataset.name}
-                  dataset={dataset}
-                  isSelected={selectedDataset?.name === dataset.name}
-                  isLoading={selectedDataset?.name === dataset.name && isLoadingDataset}
-                  onClick={() => onSelectDataset(dataset)}
-                />
-              ))}
+            <div className="text-center py-12 text-muted-foreground">
+              <FolderHeart className="w-12 h-12 mx-auto mb-3 opacity-30" />
+              <p>No workspace configured</p>
+              <p className="text-sm mt-1">
+                Set up your workspace first to load videos for extraction.
+              </p>
+              <Link to="/datasets">
+                <Button variant="outline" className="mt-4">
+                  Go to Workspace Setup
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
             </div>
           )}
         </div>
@@ -149,56 +160,5 @@ export function SourceSelection({
         </div>
       )}
     </div>
-  )
-}
-
-// Dataset Card Component
-function DatasetCard({
-  dataset,
-  isSelected,
-  isLoading,
-  onClick,
-}: {
-  dataset: DatasetInfo
-  isSelected: boolean
-  isLoading: boolean
-  onClick: () => void
-}) {
-  return (
-    <button
-      onClick={onClick}
-      disabled={isLoading}
-      className={cn(
-        'relative text-left p-4 border rounded transition-all',
-        isSelected
-          ? 'border-primary bg-primary/5 ring-1 ring-primary'
-          : 'border-border hover:border-primary/50 hover:bg-muted/30',
-        isLoading && 'cursor-wait opacity-80'
-      )}
-    >
-      {isLoading ? (
-        <div className="absolute top-2 right-2">
-          <Loader2 className="w-4 h-4 text-primary animate-spin" />
-        </div>
-      ) : isSelected ? (
-        <div className="absolute top-2 right-2">
-          <Check className="w-4 h-4 text-primary" />
-        </div>
-      ) : null}
-      <div className="flex items-center gap-2 mb-2">
-        <Database className="w-4 h-4 text-muted-foreground" />
-        <span className="font-semibold">{dataset.name}</span>
-      </div>
-      <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        {isLoading ? (
-          <span>Loading videos...</span>
-        ) : (
-          <>
-            <span>{dataset.total_samples.toLocaleString()} samples</span>
-            <span>{dataset.languages.join(', ')}</span>
-          </>
-        )}
-      </div>
-    </button>
   )
 }

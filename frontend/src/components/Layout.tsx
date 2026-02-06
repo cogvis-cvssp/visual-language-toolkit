@@ -3,7 +3,6 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
   Home,
-  Database,
   FolderOpen,
   Upload,
   Workflow,
@@ -40,6 +39,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useAppStore } from '@/stores/appStore'
+import { useWorkspaceStore } from '@/stores/workspaceStore'
 import { cn } from '@/lib/utils'
 import { Tooltip } from './ui/Tooltip'
 import { ServerTerminal } from './common/ServerTerminal'
@@ -75,10 +75,10 @@ const navSections: NavSection[] = [
   {
     id: 'browse',
     label: 'Browse',
-    icon: Database,
+    icon: FolderOpen,
     defaultOpen: true,
     items: [
-      { to: '/datasets', icon: Database, label: 'Datasets', shortcut: 'D' },
+      { to: '/datasets', icon: FolderOpen, label: 'Workspace', shortcut: 'W' },
       { to: '/viewer', icon: Eye, label: 'Sample Viewer', shortcut: 'V' },
     ],
   },
@@ -131,7 +131,7 @@ const navSections: NavSection[] = [
 
 const pathLabels: Record<string, string> = {
   '': 'Dashboard',
-  'datasets': 'Datasets',
+  'datasets': 'Workspace',
   'annotations': 'Annotations',
   'data': 'Local Files',
   'extract': 'Extract Features',
@@ -277,23 +277,34 @@ function CommandPaletteTrigger() {
 // Workspace Context Indicator - shows what dataset/directory user is working with
 function WorkspaceContextIndicator() {
   const { workspaceContext, dataSource, clearDataSource } = useAppStore()
+  const workspaceState = useWorkspaceStore()
   const navigate = useNavigate()
 
-  // Determine current context from both workspace and data source
-  const hasContext = workspaceContext.type !== 'none' || dataSource.type !== 'none'
-  const contextName = workspaceContext.name || dataSource.datasetName || dataSource.rootPath?.split('/').pop() || ''
-  const contextType = workspaceContext.type !== 'none' ? workspaceContext.type : dataSource.type === 'dataset' ? 'dataset' : dataSource.type === 'local' ? 'directory' : 'none'
+  // Prefer workspace store path over old dataSource context
+  const hasWorkspace = !!workspaceState.sourcePath
+  const hasLegacyContext = workspaceContext.type !== 'none' || dataSource.type !== 'none'
+  const hasContext = hasWorkspace || hasLegacyContext
+
+  // Derive display name: workspace store takes priority
+  const contextName = hasWorkspace
+    ? workspaceState.sourcePath!.split('/').pop() || 'Workspace'
+    : workspaceContext.name || dataSource.datasetName || dataSource.rootPath?.split('/').pop() || ''
 
   if (!hasContext) {
     return null
   }
 
   const handleClick = () => {
-    if (contextType === 'dataset' && (workspaceContext.datasetId || dataSource.datasetId)) {
-      navigate(`/datasets/${workspaceContext.datasetId || dataSource.datasetId}`)
-    } else {
-      navigate('/data')
+    navigate('/datasets')
+  }
+
+  const handleClear = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (hasWorkspace) {
+      // Clear workspace store
+      useWorkspaceStore.getState().clearWorkspace()
     }
+    clearDataSource()
   }
 
   return (
@@ -308,19 +319,15 @@ function WorkspaceContextIndicator() {
         )}
         aria-label={`Current workspace: ${contextName}. Click to view details.`}
       >
-        {contextType === 'dataset' ? (
-          <Database className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-        ) : (
-          <FolderOpen className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-        )}
+        <FolderOpen className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
         <span className="truncate font-medium">{contextName}</span>
+        {hasWorkspace && workspaceState.counts.videos > 0 && (
+          <span className="text-[10px] text-primary/70 font-mono">{workspaceState.counts.videos}</span>
+        )}
       </button>
       <Tooltip content="Clear workspace">
         <button
-          onClick={(e) => {
-            e.stopPropagation()
-            clearDataSource()
-          }}
+          onClick={handleClear}
           className="p-1 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           aria-label="Clear current workspace"
         >
@@ -512,30 +519,27 @@ function NavSectionComponent({
 
 // Sidebar workspace info - shows current context in sidebar
 function SidebarWorkspaceInfo({ collapsed }: { collapsed: boolean }) {
-  const { dataSource, recentItems, activeExtractionJobs } = useAppStore()
+  const { recentItems, activeExtractionJobs } = useAppStore()
+  const workspaceState = useWorkspaceStore()
   const navigate = useNavigate()
 
-  const hasContext = dataSource.type !== 'none'
+  const hasWorkspace = !!workspaceState.sourcePath
   const completedJobs = activeExtractionJobs.filter(j => j.status === 'completed')
   const recentVideos = recentItems.filter(i => i.type === 'video').slice(0, 3)
 
   if (collapsed) {
     // Collapsed view - just show indicator
-    if (!hasContext && recentVideos.length === 0) return null
+    if (!hasWorkspace && recentVideos.length === 0) return null
 
     return (
       <div className="border-t border-border p-2 space-y-1">
-        {hasContext && (
-          <Tooltip content={dataSource.datasetName || dataSource.rootPath?.split('/').pop() || 'Current workspace'} side="right">
+        {hasWorkspace && (
+          <Tooltip content={workspaceState.sourcePath!.split('/').pop() || 'Workspace'} side="right">
             <button
-              onClick={() => navigate('/data')}
+              onClick={() => navigate('/datasets')}
               className="flex items-center justify-center w-10 h-10 text-primary hover:bg-muted transition-colors"
             >
-              {dataSource.type === 'dataset' ? (
-                <Database className="w-5 h-5" />
-              ) : (
-                <FolderOpen className="w-5 h-5" />
-              )}
+              <FolderOpen className="w-5 h-5" />
             </button>
           </Tooltip>
         )}
@@ -544,34 +548,43 @@ function SidebarWorkspaceInfo({ collapsed }: { collapsed: boolean }) {
   }
 
   // Full view
-  if (!hasContext && recentVideos.length === 0 && completedJobs.length === 0) return null
+  if (!hasWorkspace && recentVideos.length === 0 && completedJobs.length === 0) return null
 
   return (
     <div className="border-t border-border p-3 space-y-3">
       {/* Current workspace */}
-      {hasContext && (
+      {hasWorkspace && (
         <div>
           <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
             Workspace
           </div>
           <button
-            onClick={() => navigate('/data')}
+            onClick={() => navigate('/datasets')}
             className="flex items-center gap-2 w-full p-2 bg-primary/5 border border-primary/20 hover:bg-primary/10 transition-colors text-left"
           >
-            {dataSource.type === 'dataset' ? (
-              <Database className="w-4 h-4 text-primary flex-shrink-0" />
-            ) : (
-              <FolderOpen className="w-4 h-4 text-primary flex-shrink-0" />
-            )}
+            <FolderOpen className="w-4 h-4 text-primary flex-shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium truncate">
-                {dataSource.datasetName || dataSource.rootPath?.split('/').pop()}
+                {workspaceState.sourcePath!.split('/').pop()}
               </p>
               <p className="text-xs text-muted-foreground">
-                {dataSource.videos.length} videos
+                {workspaceState.counts.videos || 0} videos · {workspaceState.counts.matched || 0} matched
               </p>
             </div>
           </button>
+          {/* Rescan button */}
+          {workspaceState.sourcePath && (
+            <button
+              onClick={() => {
+                useWorkspaceStore.getState().rescan()
+              }}
+              className="flex items-center gap-1.5 w-full mt-1.5 px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors text-left"
+              disabled={workspaceState.isScanning}
+            >
+              <Loader2 className={cn('w-3 h-3', workspaceState.isScanning && 'animate-spin')} />
+              <span>{workspaceState.isScanning ? 'Scanning...' : 'Rescan'}</span>
+            </button>
+          )}
         </div>
       )}
 
@@ -604,7 +617,7 @@ function SidebarWorkspaceInfo({ collapsed }: { collapsed: boolean }) {
       )}
 
       {/* Recent videos */}
-      {recentVideos.length > 0 && !hasContext && (
+      {recentVideos.length > 0 && !hasWorkspace && (
         <div>
           <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
             Recent

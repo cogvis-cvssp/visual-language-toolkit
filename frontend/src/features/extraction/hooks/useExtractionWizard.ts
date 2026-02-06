@@ -2,8 +2,9 @@ import { useState, useCallback, useEffect, useRef, useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useVideoDiscovery, useStartExtraction, useExtractionStatus, useCancelExtraction, useExtractionJobs } from '@/hooks'
 import { useAppStore } from '@/stores/appStore'
+import { useWorkspaceStore } from '@/stores/workspaceStore'
 import * as api from '@/api'
-import type { ExtractionConfig, VideoInfo, DatasetInfo } from '@/types'
+import type { ExtractionConfig, VideoInfo } from '@/types'
 import type { WizardStep, SourceType } from '../types'
 
 export function useExtractionWizard() {
@@ -12,10 +13,8 @@ export function useExtractionWizard() {
   const [sourceType, setSourceType] = useState<SourceType | null>(null)
 
   // Source selection state
-  const [selectedDataset, setSelectedDataset] = useState<DatasetInfo | null>(null)
   const [customPath, setCustomPath] = useState('')
   const [isScanning, setIsScanning] = useState(false)
-  const [isLoadingDataset, setIsLoadingDataset] = useState(false)
 
   // Job monitoring state
   const [activeJobId, setActiveJobId] = useState<string | null>(null)
@@ -54,17 +53,23 @@ export function useExtractionWizard() {
     setWorkspaceContext,
   } = useAppStore()
 
+  // Workspace store
+  const {
+    matches: workspaceMatches,
+    unmatchedVideos: workspaceUnmatched,
+    sourcePath: workspacePath,
+    sourceType: workspaceSourceType,
+  } = useWorkspaceStore()
+
   // Computed values
   const hasDataSource = dataSource.type !== 'none'
   const videos = hasDataSource ? dataSource.videos : []
 
-  // Queries
-  const { data: datasets, isLoading: datasetsLoading } = useQuery({
-    queryKey: ['datasets-list'],
-    queryFn: api.listDatasets,
-    staleTime: 5 * 60 * 1000,
-  })
+  // Workspace video count (matches + unmatched videos)
+  const workspaceVideoCount = workspaceMatches.length + workspaceUnmatched.length
+  const hasWorkspace = workspaceSourceType !== 'none' && workspaceVideoCount > 0
 
+  // Queries
   const { data: discoveredVideos, isLoading: isDiscovering, refetch: rediscover } = useVideoDiscovery(
     customPath,
     sourceType === 'local' && !!customPath
@@ -105,13 +110,6 @@ export function useExtractionWizard() {
   const startMutation = useStartExtraction()
   const cancelMutation = useCancelExtraction()
 
-  // Auto-set output path based on dataset
-  useEffect(() => {
-    if (selectedDataset && !outputPath) {
-      setOutputPath(`~/vltk_output/${selectedDataset.name.toLowerCase()}/`)
-    }
-  }, [selectedDataset, outputPath, setOutputPath])
-
   // Auto-select active job
   useEffect(() => {
     if (jobs && jobs.length > 0 && !activeJobId) {
@@ -143,38 +141,39 @@ export function useExtractionWizard() {
   }, [discoveredVideos, customPath, sourceType, setDataSource])
 
   // Handlers
-  const handleSelectDataset = useCallback(async (dataset: DatasetInfo) => {
-    // Clear previous data first
-    clearDataSource()
-    setSelectedVideoFiles([])
+  const handleUseWorkspace = useCallback(() => {
+    // Build video list from workspace matches + unmatched videos
+    const workspaceVideos = [
+      ...workspaceMatches.map((m) => ({
+        path: m.video.path,
+        name: m.video.name,
+        size_mb: m.video.size_mb,
+        duration_sec: m.video.duration_sec,
+        fps: m.video.fps,
+      })),
+      ...workspaceUnmatched.map((v) => ({
+        path: v.path,
+        name: v.name,
+        size_mb: v.size_mb,
+        duration_sec: v.duration_sec,
+        fps: v.fps,
+      })),
+    ]
 
-    // Set loading and selected state
-    setSelectedDataset(dataset)
-    setSourceType('dataset')
-    setIsLoadingDataset(true)
+    setSourceType('workspace')
+    setDataSource({
+      type: 'local',
+      rootPath: workspacePath,
+      videos: workspaceVideos,
+    })
 
-    try {
-      const response = await api.loadDatasetForExtraction(dataset.name)
-      setDataSource({
-        type: 'dataset',
-        datasetId: dataset.name.toLowerCase(),
-        datasetName: dataset.name,
-        rootPath: dataset.root,
-        videos: response.videos.map(v => ({
-          path: v.path,
-          name: v.name,
-          size_mb: v.size_mb || 0,
-        })),
-      })
-      setCurrentStep(2)
-    } catch (error) {
-      addNotification('error', `Failed to load dataset: ${error}`)
-      setSelectedDataset(null)
-      setSourceType(null)
-    } finally {
-      setIsLoadingDataset(false)
+    // Auto-set output path based on workspace
+    if (!outputPath && workspacePath) {
+      setOutputPath(`~/vltk_output/workspace/`)
     }
-  }, [setDataSource, clearDataSource, setSelectedVideoFiles, addNotification])
+
+    setCurrentStep(2)
+  }, [workspaceMatches, workspaceUnmatched, workspacePath, setDataSource, outputPath, setOutputPath])
 
   const handleScanPath = useCallback(async () => {
     if (!customPath) return
@@ -283,7 +282,6 @@ export function useExtractionWizard() {
 
   const handleReset = useCallback(() => {
     clearDataSource()
-    setSelectedDataset(null)
     setSourceType(null)
     setCustomPath('')
     setCurrentStep(1)
@@ -312,7 +310,6 @@ export function useExtractionWizard() {
     currentStep,
     setCurrentStep,
     sourceType,
-    selectedDataset,
     customPath,
     setCustomPath,
     isScanning: isScanning || isDiscovering,
@@ -333,6 +330,9 @@ export function useExtractionWizard() {
 
     // Computed
     hasDataSource,
+    hasWorkspace,
+    workspaceVideoCount,
+    workspacePath,
     videos,
     featureMap,
     detectingFeatures,
@@ -341,14 +341,11 @@ export function useExtractionWizard() {
     totalSize,
 
     // Query data
-    datasets: datasets || [],
-    datasetsLoading,
-    isLoadingDataset,
     jobs: jobs || [],
     activeJobData,
 
     // Handlers
-    handleSelectDataset,
+    handleUseWorkspace,
     handleScanPath,
     handleFilesUploaded,
     handleSelectAll,

@@ -32,7 +32,6 @@ import { Input } from '@/components/ui/Input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Progress } from '@/components/ui/Progress'
 import { Tooltip } from '@/components/ui/Tooltip'
-import { DataSourceSelector } from '@/components/DataSourceSelector'
 import { useAppStore } from '@/stores/appStore'
 import { formatFileSize, formatDuration, cn } from '@/lib/utils'
 import * as api from '@/api'
@@ -435,7 +434,7 @@ export function Data() {
       <div className="shrink-0 border-b bg-card/50">
         <div className="flex items-center gap-4 px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-primary/10">
+            <div className="p-2 rounded-sm bg-primary/10">
               <Database className="w-5 h-5 text-primary" />
             </div>
             <div>
@@ -449,10 +448,10 @@ export function Data() {
           <div className="flex-1" />
 
           {/* View mode toggle */}
-          <div className="flex items-center gap-1 bg-muted p-1 rounded-lg">
+          <div className="flex items-center gap-1 bg-muted p-1 rounded-sm">
             <button
               className={cn(
-                'px-3 py-1.5 text-sm font-medium rounded-md transition-colors',
+                'px-3 py-1.5 text-sm font-medium rounded-sm transition-colors',
                 viewMode === 'workspace'
                   ? 'bg-background text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
@@ -464,7 +463,7 @@ export function Data() {
             </button>
             <button
               className={cn(
-                'px-3 py-1.5 text-sm font-medium rounded-md transition-colors',
+                'px-3 py-1.5 text-sm font-medium rounded-sm transition-colors',
                 viewMode === 'source'
                   ? 'bg-background text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
@@ -504,7 +503,7 @@ export function Data() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className={`p-2 rounded-lg ${sourceInfo.color}`}>
+                      <div className={`p-2 rounded-sm ${sourceInfo.color}`}>
                         <SourceIcon className="w-5 h-5" />
                       </div>
                       <div>
@@ -554,7 +553,7 @@ export function Data() {
 
                   {/* Path Info */}
                   {dataSource.rootPath && (
-                    <div className="p-3 bg-muted rounded-lg">
+                    <div className="p-3 bg-muted rounded-sm">
                       <p className="text-xs text-muted-foreground mb-1">Source Path</p>
                       <p className="font-mono text-sm truncate">{dataSource.rootPath}</p>
                     </div>
@@ -563,8 +562,6 @@ export function Data() {
               </Card>
             )}
 
-            {/* Data Source Selector */}
-            <DataSourceSelector onComplete={() => setViewMode('workspace')} />
           </div>
         ) : (
           // Workspace View (Feature Browser)
@@ -775,8 +772,8 @@ function StatCard({
   }
 
   return (
-    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-      <div className={`p-2 rounded-lg ${colorClasses[color]}`}>
+    <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-sm">
+      <div className={`p-2 rounded-sm ${colorClasses[color]}`}>
         <Icon className="w-4 h-4" />
       </div>
       <div>
@@ -932,7 +929,7 @@ function FeatureDetailPanel({
                 <CardContent className="p-4">
                   <div className="flex items-start gap-3">
                     <div className={cn(
-                      'p-2 rounded-lg',
+                      'p-2 rounded-sm',
                       hasFeature ? config.bgColor : 'bg-muted'
                     )}>
                       <Icon className={cn('w-5 h-5', hasFeature ? config.color : 'text-muted-foreground')} />
@@ -990,7 +987,7 @@ function FeatureDetailPanel({
       {entry.features.length > 0 && (
         <div className="pt-4 border-t">
           <h3 className="text-sm font-medium mb-3">Feature File Paths</h3>
-          <div className="space-y-2 bg-muted/50 rounded-lg p-3">
+          <div className="space-y-2 bg-muted/50 rounded-sm p-3">
             {entry.features.map((feature) => {
               const config = FEATURE_TYPES[feature.type]
               return (

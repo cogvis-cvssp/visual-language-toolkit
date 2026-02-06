@@ -1,7 +1,7 @@
-import type { ExtractionConfig, VideoInfo, DatasetInfo, ExtractionJob } from '@/types'
+import type { ExtractionConfig, VideoInfo, ExtractionJob } from '@/types'
 import type { DetectedFeatures } from '@/api'
 
-export type SourceType = 'dataset' | 'local' | 'upload'
+export type SourceType = 'workspace' | 'local' | 'upload'
 export type WizardStep = 1 | 2 | 3 | 4
 
 export interface ExtractionPathsType {
@@ -17,13 +17,12 @@ export interface StepProps {
 }
 
 export interface Step1Props extends StepProps {
-  datasets: DatasetInfo[]
-  datasetsLoading: boolean
-  isLoadingDataset: boolean
-  selectedDataset: DatasetInfo | null
+  hasWorkspace: boolean
+  workspaceVideoCount: number
+  workspacePath: string
+  onUseWorkspace: () => void
   customPath: string
   isScanning: boolean
-  onSelectDataset: (dataset: DatasetInfo) => void
   onCustomPathChange: (path: string) => void
   onScanPath: () => void
   onFilesUploaded: (videos: VideoInfo[]) => void

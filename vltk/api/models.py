@@ -1655,3 +1655,63 @@ class DeleteSessionResponse(BaseModel):
     success: bool
     session_id: str
     message: str
+
+
+# ============================================================================
+# Workspace Models
+# ============================================================================
+
+
+class WorkspaceScanRequest(BaseModel):
+    """Request to scan a directory for videos and ELAN files."""
+
+    path: str
+    recursive: bool = True
+
+
+class WorkspaceFileInfo(BaseModel):
+    """Information about a discovered file."""
+
+    path: str
+    name: str
+    stem: str
+    extension: str
+    size_mb: float
+    type: Literal["video", "elan", "features"]
+    fps: float | None = None
+    duration_sec: float | None = None
+
+
+class WorkspaceMatch(BaseModel):
+    """A matched video-annotation pair."""
+
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    video: WorkspaceFileInfo
+    elan: WorkspaceFileInfo | None = None
+    features: list[WorkspaceFileInfo] = Field(default_factory=list)
+
+
+class WorkspaceScanResponse(BaseModel):
+    """Response from workspace scan."""
+
+    path: str
+    matches: list[WorkspaceMatch]
+    unmatched_videos: list[WorkspaceFileInfo]
+    unmatched_elan: list[WorkspaceFileInfo]
+    features: list[WorkspaceFileInfo]
+    counts: dict[str, int] = Field(default_factory=dict)
+    annotator_id: str = ""
+
+
+class WorkspaceManualMatchRequest(BaseModel):
+    """Request to manually pair or unpair a video and ELAN file."""
+
+    video_path: str
+    elan_path: str | None = None
+
+
+class WorkspaceFetchUrlRequest(BaseModel):
+    """Request to download a file from URL into workspace."""
+
+    url: str
+    filename: str | None = None
