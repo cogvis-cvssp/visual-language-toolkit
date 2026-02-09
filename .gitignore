@@ -42,6 +42,8 @@ ENV/
 /data/
 /weights/
 /checkpoints/
+/vltk/weights/
+/vltk/checkpoints
 
 # IDE
 .idea/
