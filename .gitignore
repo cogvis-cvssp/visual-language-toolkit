@@ -82,6 +82,9 @@ site/
 .env
 .env.local
 
+# Claude Code (local agent config)
+.claude/
+
 # Bundled model weights (symlinked, dont commit)
 vltk/weights/wilor/*.ckpt
 vltk/weights/wilor/*.pt

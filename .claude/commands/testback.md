@@ -1,2 +1,0 @@
-When run the testback overview agent will instruct all agents to run test-driven development for 5 rounds, where half the agents generate tests that fail, and the other half have to update the code to fix these bugs. Everytime a test fails, the testback overview agent should update thier memory to include a note about the failing test. 
-After the backend testing agents are finished, the testback agent will generate a report and check that all failed tests have been repaired and then update their own internal memory. 
