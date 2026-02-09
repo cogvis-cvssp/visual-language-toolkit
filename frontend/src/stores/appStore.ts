@@ -505,14 +505,14 @@ export const useAppStore = create<AppState>()(
       pendingNavigation: null,
       setPendingNavigation: (nav) => set({ pendingNavigation: nav }),
 
-      // Helper to load content in viewer
+      // Helper to load content in viewer (Annotate view mode)
       loadInViewer: (videoPath, posePath, segmentsPath) => {
         set({
           currentVideoPath: videoPath,
           currentPosePath: posePath,
           currentSegmentsPath: segmentsPath,
           pendingNavigation: {
-            target: '/viewer',
+            target: '/annotate',
             params: {
               video: videoPath,
               ...(posePath ? { poses: posePath } : {}),
@@ -528,12 +528,12 @@ export const useAppStore = create<AppState>()(
         })
       },
 
-      // Helper to load content in segmenter
+      // Helper to load content in segmenter (Annotate segment mode)
       loadInSegmenter: (videoPath, elanPath, anglesPath, hamerPath) => {
         set({
           currentVideoPath: videoPath,
           pendingNavigation: {
-            target: '/segmenter',
+            target: '/annotate?mode=segment',
             params: {
               video: videoPath,
               ...(elanPath ? { elan: elanPath } : {}),
@@ -573,7 +573,7 @@ export const useAppStore = create<AppState>()(
           title: 'Video Added',
           action: {
             label: 'View Workspace',
-            path: '/tools/segmenter',
+            path: '/annotate?mode=segment',
           },
         })
       },

@@ -15,6 +15,10 @@ import time
 from unittest.mock import Mock, patch
 
 import pytest
+
+# Mark all tests in this module as API tests
+pytestmark = pytest.mark.api
+
 from fastapi.testclient import TestClient
 
 from vltk.api.main import app

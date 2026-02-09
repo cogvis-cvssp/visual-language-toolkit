@@ -12,6 +12,8 @@ export {
 
 export { ExportDialog, type ExportDialogProps } from './ExportDialog'
 
+export { TierSelector, type TierSelectorProps } from './TierSelector'
+
 export {
   WorkspaceVideoSelector,
   type WorkspaceVideoSelectorProps,
@@ -131,3 +133,7 @@ export {
   type UseKeyboardShortcutsOptions,
   type ExtendedShortcutConfig,
 } from './hooks'
+
+// Extracted from Studio.tsx
+export { MetricsPanel } from './MetricsPanel'
+export { SegmentProperties } from './SegmentProperties'

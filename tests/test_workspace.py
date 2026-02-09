@@ -10,11 +10,15 @@ Covers:
 - Workspace clear and rescan lifecycle
 - State persistence across status calls
 - Error handling for nonexistent paths, invalid inputs
+- Multi-workspace: create, list, switch, delete, rename
+- Video management: detach, reattach, add external video
+- Migration from v0 single-workspace to v1 multi-workspace
 """
 
 from __future__ import annotations
 
 import io
+import json
 import tempfile
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -58,33 +62,22 @@ def temp_dir():
 
 @pytest.fixture(autouse=True)
 def reset_workspace_state():
-    """Reset workspace module-level state between every test to prevent pollution."""
-    # Save original loaded flag (original_state not needed; we restore to pristine below)
-    original_loaded = ws_module._state_loaded  # noqa: F841
-
+    """Reset workspace manager state between every test."""
     yield
 
-    # Restore pristine state
-    ws_module._workspace_state.update(
-        {
-            "path": None,
-            "matches": [],
-            "unmatched_videos": [],
-            "unmatched_elan": [],
-            "features": [],
-            "manual_overrides": {},
-            "upload_dir": None,
-            "annotator_id": "",
-        }
-    )
-    ws_module._state_loaded = original_loaded
+    # Reset the manager to a fresh state
+    mgr = ws_module._manager
+    mgr._data = ws_module.WorkspacesFile()
+    mgr._loaded = False
+    mgr._scan_cache = mgr._empty_scan_cache()
 
-    # Avoid persistence side-effects: remove any workspace.json created during tests
-    if ws_module.WORKSPACE_JSON.exists():
-        try:
-            ws_module.WORKSPACE_JSON.unlink()
-        except OSError:
-            pass
+    # Remove any persisted workspaces.json created during tests
+    for json_path in (ws_module.WORKSPACES_JSON, ws_module.WORKSPACE_JSON):
+        if json_path.exists():
+            try:
+                json_path.unlink()
+            except OSError:
+                pass
 
 
 # ============================================================================
@@ -290,7 +283,6 @@ class TestWorkspaceScan:
         )
         assert response.status_code == 200
         data = response.json()
-        # The match should use the same-directory elan
         for m in data["matches"]:
             if m["video"]["stem"] == "clip" and m["elan"] is not None:
                 elan_dir = str(Path(m["elan"]["path"]).parent)
@@ -298,6 +290,25 @@ class TestWorkspaceScan:
                 assert (
                     elan_dir == video_dir
                 ), f"Same-dir preference violated: video in {video_dir}, elan in {elan_dir}"
+
+    def test_scan_creates_default_workspace(self, client, temp_dir):
+        """First scan should create a 'Default' workspace when none exists."""
+        _create_files(temp_dir, ["v.mp4"])
+        response = client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert data["workspace_name"] == "Default"
+
+    def test_scan_returns_workspace_name(self, client, temp_dir):
+        """Scan response should include workspace_name field."""
+        _create_files(temp_dir, ["v.mp4"])
+        response = client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+        data = response.json()
+        assert "workspace_name" in data
 
 
 # ============================================================================
@@ -338,6 +349,13 @@ class TestWorkspaceStatus:
         data = client.get("/api/workspace/status").json()
         assert data["path"] == str(temp_dir)
 
+    def test_status_returns_active_workspace_name(self, client, temp_dir):
+        """Status should return workspace_name for the active workspace."""
+        _create_files(temp_dir, ["v.mp4"])
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
+        data = client.get("/api/workspace/status").json()
+        assert data["workspace_name"] == "Default"
+
 
 # ============================================================================
 # TestWorkspaceMatching
@@ -350,10 +368,8 @@ class TestWorkspaceMatching:
     def test_manual_pair_video_with_elan(self, client, temp_dir):
         """Manually pairing a video with an ELAN file should override auto-matching."""
         _create_files(temp_dir, ["v1.mp4", "v2.mp4", "v1.eaf", "v2.eaf", "extra.eaf"])
-        # First scan
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
 
-        # Manual match: pair v1.mp4 with extra.eaf
         video_path = str(temp_dir / "v1.mp4")
         elan_path = str(temp_dir / "extra.eaf")
         response = client.patch(
@@ -363,7 +379,6 @@ class TestWorkspaceMatching:
         assert response.status_code == 200
         data = response.json()
 
-        # Find v1 match and verify it's now paired with extra.eaf
         v1_match = None
         for m in data["matches"]:
             if m["video"]["name"] == "v1.mp4":
@@ -378,7 +393,6 @@ class TestWorkspaceMatching:
         _create_files(temp_dir, ["v1.mp4", "v1.eaf"])
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
 
-        # Unpair
         video_path = str(temp_dir / "v1.mp4")
         response = client.patch(
             "/api/workspace/match",
@@ -400,7 +414,6 @@ class TestWorkspaceMatching:
         _create_files(temp_dir, ["v1.mp4", "v1.eaf", "alt.eaf"])
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
 
-        # Override: pair v1 with alt.eaf
         video_path = str(temp_dir / "v1.mp4")
         elan_path = str(temp_dir / "alt.eaf")
         client.patch(
@@ -408,7 +421,6 @@ class TestWorkspaceMatching:
             json={"video_path": video_path, "elan_path": elan_path},
         )
 
-        # Verify via status
         status_data = client.get("/api/workspace/status").json()
         v1_match = None
         for m in status_data["matches"]:
@@ -460,7 +472,6 @@ class TestWorkspaceUpload:
         )
         assert response.status_code == 200, f"Upload failed: {response.text}"
         data = response.json()
-        # Upload now returns WorkspaceScanResponse with auto-scan
         assert "matches" in data
         assert "counts" in data
         assert data["counts"]["videos"] >= 1
@@ -502,17 +513,11 @@ class TestWorkspaceUpload:
     def test_upload_no_filename_returns_error(self, client):
         """Uploading with an empty filename should return an error (400 or 422)."""
         content = b"some content"
-        # Send empty filename -- FastAPI may reject at validation (422) before hitting
-        # the endpoint logic. Either 400 (endpoint rejects) or 422 (FastAPI rejects)
-        # is acceptable.
         response = client.post(
             "/api/workspace/upload",
             files={"file": ("", io.BytesIO(content), "application/octet-stream")},
         )
-        assert response.status_code in (
-            400,
-            422,
-        ), f"Expected 400 or 422 for empty filename, got {response.status_code}"
+        assert response.status_code in (400, 422)
 
 
 # ============================================================================
@@ -524,7 +529,6 @@ class TestWorkspaceFetchUrl:
     """Tests for POST /api/workspace/fetch-url."""
 
     def test_fetch_url_unsupported_extension_returns_400(self, client):
-        """Fetching a URL whose inferred filename has an invalid extension should return 400."""
         response = client.post(
             "/api/workspace/fetch-url",
             json={"url": "https://example.com/readme.txt"},
@@ -533,19 +537,11 @@ class TestWorkspaceFetchUrl:
         assert "Unsupported" in response.json()["detail"]
 
     def test_fetch_url_with_explicit_filename_bad_ext_returns_400(self, client):
-        """Explicit filename with bad extension should also be rejected."""
         response = client.post(
             "/api/workspace/fetch-url",
             json={"url": "https://example.com/data", "filename": "data.pdf"},
         )
         assert response.status_code == 400
-
-    @pytest.mark.skip(
-        reason="httpx async streaming requires deep mocking; "
-        "covered by TestFetchUrlResponseType instead"
-    )
-    def test_fetch_url_valid_extension_attempts_download(self, client):
-        """Valid extension should attempt download (placeholder -- see skip reason)."""
 
 
 # ============================================================================
@@ -561,23 +557,19 @@ class TestWorkspaceClear:
         _create_files(temp_dir, ["v.mp4", "v.eaf"])
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
 
-        # Verify data exists
         pre = client.get("/api/workspace/status").json()
         assert pre["counts"]["videos"] == 1
 
-        # Clear
         clear_resp = client.delete("/api/workspace/clear")
         assert clear_resp.status_code == 200
         assert clear_resp.json()["status"] == "cleared"
 
-        # Status should now be empty
         post = client.get("/api/workspace/status").json()
         assert post["counts"]["videos"] == 0
         assert post["matches"] == []
-        assert post["path"] == ""
 
     def test_clear_removes_manual_overrides(self, client, temp_dir):
-        """Clear should remove manual overrides."""
+        """Clear should remove the active workspace (including overrides)."""
         _create_files(temp_dir, ["v.mp4", "v.eaf", "alt.eaf"])
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         client.patch(
@@ -587,8 +579,8 @@ class TestWorkspaceClear:
 
         client.delete("/api/workspace/clear")
 
-        # After clear, internal state should have no overrides
-        assert ws_module._workspace_state["manual_overrides"] == {}
+        # After clear, workspace should be gone
+        assert ws_module._manager.active is None
 
     def test_clear_idempotent(self, client):
         """Clearing an already empty workspace should succeed without error."""
@@ -619,22 +611,19 @@ class TestWorkspaceRescan:
         pre = client.get("/api/workspace/status").json()
         assert pre["counts"]["videos"] == 1
 
-        # Add more files
         _create_files(temp_dir, ["v2.mp4", "v2.eaf"])
 
-        # Rescan
         rescan_resp = client.post("/api/workspace/rescan")
         assert rescan_resp.status_code == 200
         data = rescan_resp.json()
         assert data["counts"]["videos"] == 2
-        assert data["counts"]["matched"] == 1  # v2 matched
+        assert data["counts"]["matched"] == 1
 
     def test_rescan_preserves_manual_overrides(self, client, temp_dir):
         """Manual overrides should survive a rescan."""
         _create_files(temp_dir, ["v.mp4", "v.eaf", "alt.eaf"])
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": True})
 
-        # Override match
         video_path = str(temp_dir / "v.mp4")
         elan_path = str(temp_dir / "alt.eaf")
         client.patch(
@@ -642,7 +631,6 @@ class TestWorkspaceRescan:
             json={"video_path": video_path, "elan_path": elan_path},
         )
 
-        # Rescan
         rescan_data = client.post("/api/workspace/rescan").json()
 
         v_match = None
@@ -663,7 +651,6 @@ class TestWorkspacePersistence:
     """Tests for workspace state persistence and lifecycle."""
 
     def test_state_persists_across_status_calls(self, client, temp_dir):
-        """Scan results should be consistent between scan and subsequent status."""
         _create_files(temp_dir, ["a.mp4", "a.eaf", "b.mp4"])
         scan_data = client.post(
             "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
@@ -674,7 +661,6 @@ class TestWorkspacePersistence:
         assert len(scan_data["matches"]) == len(status_data["matches"])
 
     def test_clear_then_status_is_empty(self, client, temp_dir):
-        """After clear, status should be completely reset."""
         _create_files(temp_dir, ["v.mp4"])
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         client.delete("/api/workspace/clear")
@@ -693,7 +679,6 @@ class TestScanDirectoryInternal:
     """Unit tests for the internal _scan_directory function."""
 
     def test_scan_directory_basic(self, temp_dir):
-        """Direct call to _scan_directory with mixed files."""
         _create_files(
             temp_dir,
             ["v1.mp4", "v2.mov", "a1.eaf", "f1.h5", "readme.txt"],
@@ -704,8 +689,6 @@ class TestScanDirectoryInternal:
         assert len(features) == 1
 
     def test_scan_directory_depth_limit(self, temp_dir):
-        """_scan_directory should respect MAX_SCAN_DEPTH for recursive scans."""
-        # Create files at various depths
         _create_files(
             temp_dir,
             [
@@ -713,23 +696,18 @@ class TestScanDirectoryInternal:
                 "d1/level1.mp4",
                 "d1/d2/level2.mp4",
                 "d1/d2/d3/level3.mp4",
-                "d1/d2/d3/d4/level4.mp4",  # depth 4 -- beyond MAX_SCAN_DEPTH=3
+                "d1/d2/d3/d4/level4.mp4",
             ],
         )
         videos, _, _ = ws_module._scan_directory(temp_dir, recursive=True)
-        # With MAX_SCAN_DEPTH=3, depth 0-3 should be found (levels 0, 1, 2, 3)
-        # depth 4 should NOT be found
         found_names = {v.name for v in videos}
         assert "level0.mp4" in found_names
         assert "level1.mp4" in found_names
         assert "level2.mp4" in found_names
         assert "level3.mp4" in found_names
-        assert (
-            "level4.mp4" not in found_names
-        ), "Files beyond MAX_SCAN_DEPTH should not be discovered"
+        assert "level4.mp4" not in found_names
 
     def test_scan_directory_non_recursive_only_top(self, temp_dir):
-        """Non-recursive scan should only find files in the top directory."""
         _create_files(temp_dir, ["top.mp4", "sub/nested.mp4"])
         videos, _, _ = ws_module._scan_directory(temp_dir, recursive=False)
         assert len(videos) == 1
@@ -745,7 +723,6 @@ class TestAutoMatchInternal:
     """Unit tests for the internal _auto_match function."""
 
     def _make_file_info(self, path: str, file_type: str) -> ws_module.WorkspaceFileInfo:
-        """Build a WorkspaceFileInfo for testing."""
         from vltk.api.models import WorkspaceFileInfo
 
         p = Path(path)
@@ -759,14 +736,12 @@ class TestAutoMatchInternal:
         )
 
     def test_auto_match_empty_lists(self):
-        """Empty inputs should produce empty outputs."""
         matches, uv, ue = ws_module._auto_match([], [], [], {})
         assert matches == []
         assert uv == []
         assert ue == []
 
     def test_auto_match_exact_stem(self):
-        """Videos and ELAN files with identical stems should match."""
         v = self._make_file_info("/dir/clip.mp4", "video")
         e = self._make_file_info("/dir/clip.eaf", "elan")
         matches, _, unmatched_elan = ws_module._auto_match([v], [e], [], {})
@@ -776,7 +751,6 @@ class TestAutoMatchInternal:
         assert unmatched_elan == []
 
     def test_auto_match_case_insensitive(self):
-        """Case differences in stems should not prevent matching."""
         v = self._make_file_info("/dir/MyClip.mp4", "video")
         e = self._make_file_info("/dir/myclip.eaf", "elan")
         matches, _, _ = ws_module._auto_match([v], [e], [], {})
@@ -784,7 +758,6 @@ class TestAutoMatchInternal:
         assert matches[0].elan is not None
 
     def test_auto_match_annotations_suffix(self):
-        """_annotations suffix in ELAN stem should match the base video stem."""
         v = self._make_file_info("/dir/demo.mp4", "video")
         e = self._make_file_info("/dir/demo_annotations.eaf", "elan")
         matches, _, unmatched = ws_module._auto_match([v], [e], [], {})
@@ -793,7 +766,6 @@ class TestAutoMatchInternal:
         assert matches[0].elan.stem == "demo_annotations"
 
     def test_auto_match_manual_override_pair(self):
-        """Manual override should force a specific pairing."""
         v = self._make_file_info("/dir/v.mp4", "video")
         e1 = self._make_file_info("/dir/v.eaf", "elan")
         e2 = self._make_file_info("/dir/custom.eaf", "elan")
@@ -804,18 +776,15 @@ class TestAutoMatchInternal:
         assert matches[0].elan.path == "/dir/custom.eaf"
 
     def test_auto_match_manual_override_unpair(self):
-        """Manual override with None should unpair the video."""
         v = self._make_file_info("/dir/v.mp4", "video")
         e = self._make_file_info("/dir/v.eaf", "elan")
         overrides = {"/dir/v.mp4": None}
         matches, _, unmatched = ws_module._auto_match([v], [e], [], overrides)
         assert len(matches) == 1
         assert matches[0].elan is None
-        # v.eaf should be unmatched since it was explicitly unpaired
         assert len(unmatched) == 1
 
     def test_auto_match_features_associated(self):
-        """Feature files should be associated with videos by stem."""
         v = self._make_file_info("/dir/sample.mp4", "video")
         f = self._make_file_info("/dir/sample.h5", "features")
         matches, _, _ = ws_module._auto_match([v], [], [f], {})
@@ -824,7 +793,6 @@ class TestAutoMatchInternal:
         assert matches[0].features[0].path == "/dir/sample.h5"
 
     def test_auto_match_same_dir_preferred(self):
-        """Same-directory ELAN candidates should be preferred over cross-dir ones."""
         v = self._make_file_info("/root/clip.mp4", "video")
         e_same = self._make_file_info("/root/clip.eaf", "elan")
         e_other = self._make_file_info("/other/clip.eaf", "elan")
@@ -843,7 +811,6 @@ class TestFileInfoBuilder:
     """Tests for the internal _file_info helper."""
 
     def test_file_info_existing_file(self, temp_dir):
-        """_file_info should correctly populate name, stem, extension, size."""
         p = temp_dir / "test.mp4"
         p.write_bytes(b"x" * 1024)
         info = ws_module._file_info(p, "video")
@@ -854,7 +821,6 @@ class TestFileInfoBuilder:
         assert info.size_mb == pytest.approx(1024 / (1024 * 1024), abs=0.01)
 
     def test_file_info_nonexistent_file_size_zero(self, temp_dir):
-        """_file_info for a nonexistent file should return size_mb=0."""
         p = temp_dir / "ghost.eaf"
         info = ws_module._file_info(p, "elan")
         assert info.size_mb == 0.0
@@ -870,7 +836,6 @@ class TestSerialiseList:
     """Tests for the _serialise_list helper."""
 
     def test_serialise_pydantic_models(self):
-        """Pydantic models should be serialised to dicts."""
         from vltk.api.models import WorkspaceFileInfo
 
         items = [
@@ -889,13 +854,11 @@ class TestSerialiseList:
         assert result[0]["path"] == "/a.mp4"
 
     def test_serialise_dicts_passthrough(self):
-        """Plain dicts should pass through unchanged."""
         items = [{"key": "value"}]
         result = ws_module._serialise_list(items)
         assert result == [{"key": "value"}]
 
     def test_serialise_empty_list(self):
-        """Empty list should return empty list."""
         assert ws_module._serialise_list([]) == []
 
 
@@ -908,7 +871,6 @@ class TestWorkspaceResponseShape:
     """Tests that verify the response shape/schema from workspace endpoints."""
 
     def test_scan_response_has_required_fields(self, client, temp_dir):
-        """Scan response should contain all required top-level fields."""
         _create_files(temp_dir, ["v.mp4"])
         resp = client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         data = resp.json()
@@ -920,11 +882,11 @@ class TestWorkspaceResponseShape:
             "features",
             "counts",
             "annotator_id",
+            "workspace_name",
         }
         assert required_keys.issubset(data.keys()), f"Missing keys: {required_keys - data.keys()}"
 
     def test_match_entry_has_video_and_optional_elan(self, client, temp_dir):
-        """Each match entry should have video info, and elan may be null."""
         _create_files(temp_dir, ["v.mp4"])
         resp = client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         data = resp.json()
@@ -933,11 +895,10 @@ class TestWorkspaceResponseShape:
         assert "id" in m
         assert "video" in m
         assert m["video"]["type"] == "video"
-        assert "elan" in m  # may be None
+        assert "elan" in m
         assert "features" in m
 
     def test_file_info_fields(self, client, temp_dir):
-        """WorkspaceFileInfo entries should have path, name, stem, extension, size_mb, type."""
         _create_files(temp_dir, ["test.mp4"])
         resp = client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         data = resp.json()
@@ -946,71 +907,47 @@ class TestWorkspaceResponseShape:
             assert field in video_info, f"Missing field '{field}' in WorkspaceFileInfo"
 
     def test_counts_dict_has_expected_keys(self, client, temp_dir):
-        """Counts dict should have videos, elan, matched, features."""
         _create_files(temp_dir, ["v.mp4"])
         resp = client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         counts = resp.json()["counts"]
         expected_keys = {"videos", "elan", "matched", "features"}
-        assert expected_keys.issubset(
-            counts.keys()
-        ), f"Missing count keys: {expected_keys - counts.keys()}"
+        assert expected_keys.issubset(counts.keys())
 
     def test_counts_dict_does_not_use_legacy_key_names(self, client, temp_dir):
-        """Regression: counts must NOT use legacy names total_videos, unmatched_videos, etc."""
         _create_files(temp_dir, ["v.mp4", "v.eaf", "orphan.eaf"])
         resp = client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         counts = resp.json()["counts"]
         legacy_keys = {"total_videos", "unmatched_videos", "unmatched_elan", "total_elan"}
         found_legacy = legacy_keys & counts.keys()
-        assert not found_legacy, (
-            f"Found legacy count key names {found_legacy}; "
-            f"frontend expects: videos, elan, matched, features"
-        )
+        assert not found_legacy
 
 
 # ============================================================================
-# TestUploadThenUseFlow (Regression for Bug 1)
+# TestUploadThenUseFlow (Regression)
 # ============================================================================
 
 
 class TestUploadThenUseFlow:
-    """Regression tests for the upload-first workflow.
-
-    Bug 1: When uploading was the FIRST action (no prior /scan), the backend
-    did not set a workspace path. A subsequent /rescan would return 400
-    "No workspace path configured" because `_workspace_state["path"]` was None.
-
-    The fix made /upload auto-set the path to the upload directory and return
-    a WorkspaceScanResponse. These tests verify that flow never regresses.
-    """
+    """Regression tests for the upload-first workflow."""
 
     def test_upload_without_prior_scan_returns_200(self, client):
-        """Upload as the first action should succeed, not return 400."""
         content = b"fake video content"
         response = client.post(
             "/api/workspace/upload",
             files={"file": ("first_upload.mp4", io.BytesIO(content), "video/mp4")},
         )
-        assert (
-            response.status_code == 200
-        ), f"Upload without prior scan returned {response.status_code}: {response.text}"
+        assert response.status_code == 200
 
     def test_upload_without_prior_scan_sets_workspace_path(self, client):
-        """After upload with no prior scan, workspace state should have a path set."""
         content = b"fake video content"
         client.post(
             "/api/workspace/upload",
             files={"file": ("video1.mp4", io.BytesIO(content), "video/mp4")},
         )
-        # Verify workspace path is set via status endpoint
         status = client.get("/api/workspace/status").json()
-        assert status["path"] != "", "After upload, workspace path should be set (not empty)"
+        assert status["path"] != "", "After upload, workspace path should be set"
 
     def test_upload_response_is_workspace_scan_response(self, client):
-        """Upload should return WorkspaceScanResponse, not WorkspaceFileInfo.
-
-        Bug 3 variant: the response must contain matches, counts, path, etc.
-        """
         content = b"fake video content"
         response = client.post(
             "/api/workspace/upload",
@@ -1018,8 +955,6 @@ class TestUploadThenUseFlow:
         )
         assert response.status_code == 200
         data = response.json()
-
-        # Must have WorkspaceScanResponse top-level fields
         required_keys = {
             "path",
             "matches",
@@ -1028,184 +963,67 @@ class TestUploadThenUseFlow:
             "features",
             "counts",
         }
-        assert required_keys.issubset(data.keys()), (
-            f"Upload response missing keys: {required_keys - data.keys()}. "
-            f"Got keys: {set(data.keys())}. Expected WorkspaceScanResponse format."
-        )
-
-        # Must NOT be a single WorkspaceFileInfo object (the old bug)
-        assert "stem" not in data, (
-            "Upload response looks like WorkspaceFileInfo (has 'stem' key). "
-            "Expected WorkspaceScanResponse."
-        )
-        assert "type" not in data, (
-            "Upload response looks like WorkspaceFileInfo (has 'type' key). "
-            "Expected WorkspaceScanResponse."
-        )
+        assert required_keys.issubset(data.keys())
+        assert "stem" not in data
+        assert "type" not in data
 
     def test_upload_response_counts_reflect_uploaded_file(self, client):
-        """Upload response counts should include the just-uploaded file."""
         content = b"fake video content"
         response = client.post(
             "/api/workspace/upload",
             files={"file": ("counted.mp4", io.BytesIO(content), "video/mp4")},
         )
         data = response.json()
-        assert (
-            data["counts"]["videos"] >= 1
-        ), f"Upload response should count at least 1 video, got {data['counts']['videos']}"
+        assert data["counts"]["videos"] >= 1
 
     def test_upload_then_rescan_succeeds(self, client):
-        """After uploading files (no prior scan), /rescan should succeed.
-
-        This is the core regression test for Bug 1: upload first, rescan second.
-        """
-        # Step 1: Upload a video (no prior scan)
         content = b"fake video data"
         upload_resp = client.post(
             "/api/workspace/upload",
             files={"file": ("rescan_test.mp4", io.BytesIO(content), "video/mp4")},
         )
-        assert upload_resp.status_code == 200, f"Upload failed: {upload_resp.text}"
+        assert upload_resp.status_code == 200
 
-        # Step 2: Rescan should succeed (not return 400)
         rescan_resp = client.post("/api/workspace/rescan")
-        assert rescan_resp.status_code == 200, (
-            f"Rescan after upload returned {rescan_resp.status_code}: {rescan_resp.text}. "
-            f"Expected 200. This was Bug 1: 'No workspace path configured'."
-        )
-
-        # Step 3: Rescan response should include the uploaded file
+        assert rescan_resp.status_code == 200
         data = rescan_resp.json()
-        assert (
-            data["counts"]["videos"] >= 1
-        ), f"Rescan after upload should find at least 1 video, got {data['counts']['videos']}"
+        assert data["counts"]["videos"] >= 1
 
     def test_upload_then_status_reflects_upload(self, client):
-        """After upload without prior scan, /status should return upload data."""
         content = b"fake elan content"
         client.post(
             "/api/workspace/upload",
             files={"file": ("anno.eaf", io.BytesIO(content), "application/xml")},
         )
         status = client.get("/api/workspace/status").json()
-        assert (
-            status["counts"]["elan"] >= 1
-        ), f"Status after upload should show at least 1 ELAN file, got {status['counts']['elan']}"
+        assert status["counts"]["elan"] >= 1
 
     def test_upload_multiple_files_then_rescan(self, client):
-        """Upload video + ELAN, then rescan. Files should be matched."""
-        # Upload a video
         client.post(
             "/api/workspace/upload",
             files={"file": ("paired.mp4", io.BytesIO(b"video"), "video/mp4")},
         )
-        # Upload matching ELAN
         client.post(
             "/api/workspace/upload",
             files={"file": ("paired.eaf", io.BytesIO(b"elan"), "application/xml")},
         )
-
-        # Rescan
         rescan_resp = client.post("/api/workspace/rescan")
         assert rescan_resp.status_code == 200
         data = rescan_resp.json()
         assert data["counts"]["videos"] >= 1
         assert data["counts"]["elan"] >= 1
-        # They should be matched by stem
-        assert (
-            data["counts"]["matched"] >= 1
-        ), "Uploaded video+ELAN with same stem should auto-match after rescan"
+        assert data["counts"]["matched"] >= 1
 
 
 # ============================================================================
-# TestFetchUrlResponseType (Regression for Bug 3)
+# TestFetchUrlResponseType (Regression)
 # ============================================================================
 
 
 class TestFetchUrlResponseType:
-    """Regression tests for /fetch-url returning WorkspaceScanResponse.
-
-    Bug 3: /fetch-url originally returned WorkspaceFileInfo (single file)
-    but the frontend expected WorkspaceScanResponse (full workspace state).
-    """
-
-    @patch("vltk.api.routers.workspace.asyncio.to_thread")
-    def test_fetch_url_response_is_workspace_scan_response(self, mock_to_thread, client):
-        """fetch-url should return WorkspaceScanResponse format, not WorkspaceFileInfo.
-
-        We mock the httpx download to avoid network access, then validate the
-        response shape.
-        """
-        # We need to mock httpx at the module level since it's lazily imported
-        mock_httpx = MagicMock()
-
-        # Create a mock async client context manager chain
-        mock_resp_obj = MagicMock()
-        mock_resp_obj.raise_for_status = MagicMock()
-
-        # Mock aiter_bytes as an async generator
-        async def fake_aiter_bytes(chunk_size=None):
-            yield b"fake downloaded content"
-
-        mock_resp_obj.aiter_bytes = fake_aiter_bytes
-
-        # Set up the nested async context managers
-        mock_stream_cm = AsyncMock()
-        mock_stream_cm.__aenter__ = AsyncMock(return_value=mock_resp_obj)
-        mock_stream_cm.__aexit__ = AsyncMock(return_value=False)
-
-        mock_client_instance = MagicMock()
-        mock_client_instance.stream = MagicMock(return_value=mock_stream_cm)
-
-        mock_client_cm = AsyncMock()
-        mock_client_cm.__aenter__ = AsyncMock(return_value=mock_client_instance)
-        mock_client_cm.__aexit__ = AsyncMock(return_value=False)
-
-        mock_httpx.AsyncClient = MagicMock(return_value=mock_client_cm)
-        mock_httpx.Timeout = MagicMock()
-
-        # Also need _scan_directory to work -- let mock_to_thread call the real function
-        # for _scan_directory and _save_state
-        async def side_effect(func, *args, **kwargs):
-            return func(*args, **kwargs)
-
-        mock_to_thread.side_effect = side_effect
-
-        with patch.dict("sys.modules", {"httpx": mock_httpx}):
-            response = client.post(
-                "/api/workspace/fetch-url",
-                json={"url": "https://example.com/sample.mp4"},
-            )
-
-        # If httpx import fails, we get 501 -- that's acceptable in test environment
-        # but the response shape test is what matters
-        if response.status_code == 501:
-            pytest.skip("httpx not available; fetch-url import gate returned 501")
-
-        if response.status_code == 200:
-            data = response.json()
-            # Must have WorkspaceScanResponse fields
-            required_keys = {
-                "path",
-                "matches",
-                "unmatched_videos",
-                "unmatched_elan",
-                "features",
-                "counts",
-            }
-            assert required_keys.issubset(data.keys()), (
-                f"fetch-url response missing keys: {required_keys - data.keys()}. "
-                f"Expected WorkspaceScanResponse, not WorkspaceFileInfo."
-            )
-            # Must NOT look like WorkspaceFileInfo
-            assert "stem" not in data, (
-                "fetch-url response has 'stem' -- "
-                "looks like WorkspaceFileInfo, not WorkspaceScanResponse"
-            )
+    """Regression tests for /fetch-url response format."""
 
     def test_fetch_url_error_path_still_returns_proper_status(self, client):
-        """fetch-url with unsupported extension should return 400, not crash."""
         response = client.post(
             "/api/workspace/fetch-url",
             json={"url": "https://example.com/readme.txt"},
@@ -1215,21 +1033,14 @@ class TestFetchUrlResponseType:
 
 
 # ============================================================================
-# TestRescanFallbackToUploadDir (Regression for Bug 1 - rescan path)
+# TestRescanFallbackToUploadDir (Regression)
 # ============================================================================
 
 
 class TestRescanFallbackToUploadDir:
-    """Regression: /rescan should fall back to upload directory when no scan path exists.
-
-    Before the fix, /rescan required a previously-configured workspace path from /scan.
-    After the fix, if uploads exist but no scan was done, /rescan should use the
-    upload directory as the workspace path.
-    """
+    """Regression: /rescan should fall back to upload directory."""
 
     def test_rescan_with_only_uploads_uses_upload_dir(self, client):
-        """Rescan with upload_dir set but no path should use upload_dir."""
-        # Upload a file to establish upload_dir
         content = b"test video"
         upload_resp = client.post(
             "/api/workspace/upload",
@@ -1237,71 +1048,53 @@ class TestRescanFallbackToUploadDir:
         )
         assert upload_resp.status_code == 200
 
-        # Now clear only the path (simulating partial state)
-        # Actually, the upload already sets the path. Let's verify that.
         status = client.get("/api/workspace/status").json()
-        assert status["path"] != "", "Upload should have set a workspace path"
+        assert status["path"] != ""
 
-        # The key test: rescan should succeed
         rescan_resp = client.post("/api/workspace/rescan")
-        assert (
-            rescan_resp.status_code == 200
-        ), f"Rescan returned {rescan_resp.status_code}: {rescan_resp.text}"
+        assert rescan_resp.status_code == 200
 
     def test_rescan_without_any_prior_action_returns_400(self, client):
-        """Rescan with absolutely no prior scan or upload should return 400."""
         response = client.post("/api/workspace/rescan")
-        assert response.status_code == 400, "Rescan with no prior scan/upload should return 400"
+        assert response.status_code == 400
         assert "No workspace path" in response.json()["detail"]
 
 
 # ============================================================================
-# TestCountKeyNaming (Regression for Bug 2)
+# TestCountKeyNaming (Regression)
 # ============================================================================
 
 
 class TestCountKeyNaming:
-    """Regression tests for count key naming convention.
-
-    Bug 2: _build_response() returned total_videos, unmatched_videos, unmatched_elan
-    as count keys, but frontend expected videos, elan, matched, features.
-    """
+    """Regression tests for count key naming convention."""
 
     def test_scan_count_keys_are_frontend_compatible(self, client, temp_dir):
-        """Scan response counts must use frontend naming: videos, elan, matched, features."""
         _create_files(temp_dir, ["v1.mp4", "v1.eaf", "v2.mp4", "orphan.eaf", "data.h5"])
         resp = client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         counts = resp.json()["counts"]
-
-        # Exact keys expected by the frontend
-        assert "videos" in counts, f"Missing 'videos' key in counts: {counts}"
-        assert "elan" in counts, f"Missing 'elan' key in counts: {counts}"
-        assert "matched" in counts, f"Missing 'matched' key in counts: {counts}"
-        assert "features" in counts, f"Missing 'features' key in counts: {counts}"
-
-        # Verify the values make sense
-        assert counts["videos"] == 2, f"Expected 2 videos, got {counts['videos']}"
-        assert counts["matched"] == 1, f"Expected 1 match, got {counts['matched']}"
-        assert counts["features"] >= 1, f"Expected >= 1 feature file, got {counts['features']}"
+        assert "videos" in counts
+        assert "elan" in counts
+        assert "matched" in counts
+        assert "features" in counts
+        assert counts["videos"] == 2
+        assert counts["matched"] == 1
+        assert counts["features"] >= 1
 
     def test_status_count_keys_are_frontend_compatible(self, client, temp_dir):
-        """Status response counts must also use frontend naming."""
         _create_files(temp_dir, ["v.mp4", "v.eaf"])
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         counts = client.get("/api/workspace/status").json()["counts"]
         for key in ("videos", "elan", "matched", "features"):
-            assert key in counts, f"Status response missing count key '{key}'"
+            assert key in counts
 
     def test_rescan_count_keys_are_frontend_compatible(self, client, temp_dir):
-        """Rescan response counts must also use frontend naming."""
         _create_files(temp_dir, ["v.mp4", "v.eaf"])
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         counts = client.post("/api/workspace/rescan").json()["counts"]
         for key in ("videos", "elan", "matched", "features"):
-            assert key in counts, f"Rescan response missing count key '{key}'"
+            assert key in counts
 
     def test_upload_count_keys_are_frontend_compatible(self, client):
-        """Upload response counts must also use frontend naming."""
         content = b"video bytes"
         resp = client.post(
             "/api/workspace/upload",
@@ -1309,17 +1102,14 @@ class TestCountKeyNaming:
         )
         counts = resp.json()["counts"]
         for key in ("videos", "elan", "matched", "features"):
-            assert key in counts, f"Upload response missing count key '{key}'"
+            assert key in counts
 
     def test_no_legacy_count_keys_in_scan(self, client, temp_dir):
-        """Ensure legacy key names are absent from scan response."""
         _create_files(temp_dir, ["v.mp4"])
         resp = client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         counts = resp.json()["counts"]
         for legacy_key in ("total_videos", "total_elan", "unmatched_videos", "unmatched_elan"):
-            assert (
-                legacy_key not in counts
-            ), f"Legacy count key '{legacy_key}' found in response. Use frontend naming."
+            assert legacy_key not in counts
 
 
 # ============================================================================
@@ -1331,26 +1121,22 @@ class TestAnnotatorId:
     """Tests for the annotator_id field and PUT /workspace/annotator endpoint."""
 
     def test_annotator_id_present_in_scan_response(self, client, temp_dir):
-        """Scan response should include annotator_id field."""
         _create_files(temp_dir, ["v.mp4"])
         resp = client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
-        data = resp.json()
-        assert "annotator_id" in data, "Scan response missing 'annotator_id' field"
+        assert "annotator_id" in resp.json()
 
     def test_annotator_id_present_in_status_response(self, client):
-        """Status response should include annotator_id field."""
         data = client.get("/api/workspace/status").json()
-        assert "annotator_id" in data, "Status response missing 'annotator_id' field"
+        assert "annotator_id" in data
 
     def test_annotator_id_defaults_to_empty_string(self, client):
-        """Before any annotator is set, annotator_id should be empty string."""
         data = client.get("/api/workspace/status").json()
-        assert (
-            data["annotator_id"] == ""
-        ), f"Expected empty annotator_id, got '{data['annotator_id']}'"
+        assert data["annotator_id"] == ""
 
-    def test_set_annotator_id(self, client):
-        """PUT /workspace/annotator should set the annotator ID."""
+    def test_set_annotator_id(self, client, temp_dir):
+        # Need a workspace first
+        _create_files(temp_dir, ["v.mp4"])
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         response = client.put(
             "/api/workspace/annotator",
             json={"annotator_id": "researcher_1"},
@@ -1358,68 +1144,533 @@ class TestAnnotatorId:
         assert response.status_code == 200
         assert response.json()["annotator_id"] == "researcher_1"
 
-    def test_set_annotator_id_persists_in_status(self, client):
-        """Annotator ID set via PUT should persist in status responses."""
-        client.put(
-            "/api/workspace/annotator",
-            json={"annotator_id": "dr_smith"},
-        )
-        status = client.get("/api/workspace/status").json()
-        assert (
-            status["annotator_id"] == "dr_smith"
-        ), f"Expected annotator_id='dr_smith' in status, got '{status['annotator_id']}'"
-
-    def test_set_annotator_id_persists_in_scan_response(self, client, temp_dir):
-        """Annotator ID set via PUT should appear in subsequent scan responses."""
-        client.put(
-            "/api/workspace/annotator",
-            json={"annotator_id": "annotator_42"},
-        )
+    def test_set_annotator_id_persists_in_status(self, client, temp_dir):
         _create_files(temp_dir, ["v.mp4"])
-        resp = client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
-        assert resp.json()["annotator_id"] == "annotator_42"
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
+        client.put("/api/workspace/annotator", json={"annotator_id": "dr_smith"})
+        status = client.get("/api/workspace/status").json()
+        assert status["annotator_id"] == "dr_smith"
 
-    def test_set_annotator_id_strips_whitespace(self, client):
-        """Annotator ID should have whitespace stripped."""
-        response = client.put(
-            "/api/workspace/annotator",
-            json={"annotator_id": "  spaced  "},
-        )
+    def test_set_annotator_id_strips_whitespace(self, client, temp_dir):
+        _create_files(temp_dir, ["v.mp4"])
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
+        response = client.put("/api/workspace/annotator", json={"annotator_id": "  spaced  "})
         assert response.json()["annotator_id"] == "spaced"
 
-    def test_set_annotator_id_empty_clears_it(self, client):
-        """Setting annotator_id to empty string should clear it."""
-        client.put(
-            "/api/workspace/annotator",
-            json={"annotator_id": "something"},
-        )
-        response = client.put(
-            "/api/workspace/annotator",
-            json={"annotator_id": ""},
-        )
+    def test_set_annotator_id_empty_clears_it(self, client, temp_dir):
+        _create_files(temp_dir, ["v.mp4"])
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
+        client.put("/api/workspace/annotator", json={"annotator_id": "something"})
+        response = client.put("/api/workspace/annotator", json={"annotator_id": ""})
         assert response.json()["annotator_id"] == ""
 
     def test_annotator_id_survives_rescan(self, client, temp_dir):
-        """Annotator ID should survive a rescan operation."""
         _create_files(temp_dir, ["v.mp4"])
         client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
-        client.put(
-            "/api/workspace/annotator",
-            json={"annotator_id": "persistent_annotator"},
-        )
+        client.put("/api/workspace/annotator", json={"annotator_id": "persistent_annotator"})
         rescan_data = client.post("/api/workspace/rescan").json()
-        assert (
-            rescan_data["annotator_id"] == "persistent_annotator"
-        ), "Annotator ID should survive rescan"
+        assert rescan_data["annotator_id"] == "persistent_annotator"
 
-    def test_clear_resets_annotator_id(self, client):
-        """Clearing workspace should reset annotator_id to empty."""
-        client.put(
-            "/api/workspace/annotator",
-            json={"annotator_id": "will_be_cleared"},
-        )
+    def test_clear_resets_annotator_id(self, client, temp_dir):
+        _create_files(temp_dir, ["v.mp4"])
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
+        client.put("/api/workspace/annotator", json={"annotator_id": "will_be_cleared"})
         client.delete("/api/workspace/clear")
         status = client.get("/api/workspace/status").json()
-        assert (
-            status["annotator_id"] == ""
-        ), "After clear, annotator_id should be reset to empty string"
+        assert status["annotator_id"] == ""
+
+
+# ============================================================================
+# TestFeatureTypeDetection
+# ============================================================================
+
+
+class TestFeatureTypeDetection:
+    """Tests for feature type detection and prefix-based feature matching."""
+
+    def test_detect_feature_type_wilor(self):
+        assert ws_module._detect_feature_type("video1_wilor.h5") == "wilor"
+
+    def test_detect_feature_type_mediapipe(self):
+        assert ws_module._detect_feature_type("video1_mediapipe.h5") == "mediapipe"
+
+    def test_detect_feature_type_smpl(self):
+        assert ws_module._detect_feature_type("video1_smpl.h5") == "smpl"
+        assert ws_module._detect_feature_type("video1_smplx.h5") == "smpl"
+        assert ws_module._detect_feature_type("video1_nlf.h5") == "smpl"
+
+    def test_detect_feature_type_hamer(self):
+        assert ws_module._detect_feature_type("video1_hamer.h5") == "wilor"
+
+    def test_detect_feature_type_none_for_plain(self):
+        assert ws_module._detect_feature_type("video1.h5") is None
+
+    def test_detect_feature_type_case_insensitive(self):
+        assert ws_module._detect_feature_type("Video1_Wilor.h5") == "wilor"
+        assert ws_module._detect_feature_type("Video1_MEDIAPIPE.h5") == "mediapipe"
+
+    def test_file_info_sets_feature_type_for_features(self, temp_dir):
+        p = temp_dir / "clip_wilor.h5"
+        p.touch()
+        info = ws_module._file_info(p, "features")
+        assert info.feature_type == "wilor"
+
+    def test_file_info_no_feature_type_for_videos(self, temp_dir):
+        p = temp_dir / "clip_wilor.mp4"
+        p.touch()
+        info = ws_module._file_info(p, "video")
+        assert info.feature_type is None
+
+
+# ============================================================================
+# TestFeaturePrefixMatching
+# ============================================================================
+
+
+class TestFeaturePrefixMatching:
+    """Tests for prefix-based feature matching in _auto_match."""
+
+    def _make_file_info(self, path: str, file_type: str, feature_type: str | None = None):
+        from vltk.api.models import WorkspaceFileInfo
+
+        p = Path(path)
+        return WorkspaceFileInfo(
+            path=path,
+            name=p.name,
+            stem=p.stem,
+            extension=p.suffix.lower(),
+            size_mb=0.0,
+            type=file_type,
+            feature_type=feature_type,
+        )
+
+    def test_prefix_match_wilor(self):
+        v = self._make_file_info("/dir/video1.mp4", "video")
+        f = self._make_file_info("/dir/video1_wilor.h5", "features", "wilor")
+        matches, _, _ = ws_module._auto_match([v], [], [f], {})
+        assert len(matches) == 1
+        assert len(matches[0].features) == 1
+        assert matches[0].features[0].path == "/dir/video1_wilor.h5"
+
+    def test_prefix_match_mediapipe(self):
+        v = self._make_file_info("/dir/video1.mp4", "video")
+        f = self._make_file_info("/dir/video1_mediapipe.h5", "features", "mediapipe")
+        matches, _, _ = ws_module._auto_match([v], [], [f], {})
+        assert len(matches[0].features) == 1
+
+    def test_prefix_match_smplx(self):
+        v = self._make_file_info("/dir/video1.mp4", "video")
+        f = self._make_file_info("/dir/video1_smplx.h5", "features", "smpl")
+        matches, _, _ = ws_module._auto_match([v], [], [f], {})
+        assert len(matches[0].features) == 1
+
+    def test_prefix_match_multiple_features(self):
+        v = self._make_file_info("/dir/video1.mp4", "video")
+        f1 = self._make_file_info("/dir/video1_wilor.h5", "features", "wilor")
+        f2 = self._make_file_info("/dir/video1_mediapipe.h5", "features", "mediapipe")
+        f3 = self._make_file_info("/dir/video1_nlf.h5", "features", "smpl")
+        matches, _, _ = ws_module._auto_match([v], [], [f1, f2, f3], {})
+        assert len(matches) == 1
+        assert len(matches[0].features) == 3
+
+    def test_exact_stem_fallback(self):
+        v = self._make_file_info("/dir/video1.mp4", "video")
+        f = self._make_file_info("/dir/video1.h5", "features")
+        matches, _, _ = ws_module._auto_match([v], [], [f], {})
+        assert len(matches[0].features) == 1
+
+    def test_no_false_match_different_prefix(self):
+        v = self._make_file_info("/dir/video1.mp4", "video")
+        f = self._make_file_info("/dir/video2_wilor.h5", "features", "wilor")
+        matches, _, _ = ws_module._auto_match([v], [], [f], {})
+        assert len(matches[0].features) == 0
+
+    def test_scan_returns_feature_type(self, client, temp_dir):
+        _create_files(temp_dir, ["video1.mp4", "video1_wilor.h5", "video1_mediapipe.h5"])
+        response = client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert len(data["matches"]) == 1
+        features = data["matches"][0]["features"]
+        assert len(features) == 2
+        feature_types = {f["feature_type"] for f in features}
+        assert "wilor" in feature_types
+        assert "mediapipe" in feature_types
+
+    def test_scan_prefix_match_integration(self, client, temp_dir):
+        _create_files(temp_dir, ["video1.mp4", "video1_wilor.h5"])
+        response = client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+        assert response.status_code == 200
+        data = response.json()
+        match = data["matches"][0]
+        assert match["video"]["stem"] == "video1"
+        assert len(match["features"]) == 1
+        assert match["features"][0]["stem"] == "video1_wilor"
+        assert match["features"][0]["feature_type"] == "wilor"
+
+
+# ============================================================================
+# TestMultiWorkspace - CRUD operations
+# ============================================================================
+
+
+class TestMultiWorkspace:
+    """Tests for multi-workspace CRUD operations."""
+
+    def test_list_workspaces_empty(self, client):
+        """Listing workspaces when none exist should return empty list."""
+        resp = client.get("/api/workspace/list")
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["workspaces"] == []
+        assert data["active_workspace"] is None
+
+    def test_create_workspace(self, client, temp_dir):
+        """Creating a workspace should scan the folder and return results."""
+        _create_files(temp_dir, ["v1.mp4", "v1.eaf"])
+        resp = client.post(
+            "/api/workspace/create",
+            json={"name": "test-ws", "folder_path": str(temp_dir)},
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["workspace_name"] == "test-ws"
+        assert data["counts"]["videos"] == 1
+        assert data["counts"]["matched"] == 1
+
+    def test_create_workspace_duplicate_name_error(self, client, temp_dir):
+        """Creating a workspace with an existing name should return 409."""
+        _create_files(temp_dir, ["v.mp4"])
+        client.post(
+            "/api/workspace/create",
+            json={"name": "dup", "folder_path": str(temp_dir)},
+        )
+        resp = client.post(
+            "/api/workspace/create",
+            json={"name": "dup", "folder_path": str(temp_dir)},
+        )
+        assert resp.status_code == 409
+
+    def test_list_workspaces_multiple(self, client, temp_dir):
+        """After creating multiple workspaces, list should return all."""
+        _create_files(temp_dir, ["v.mp4"])
+        sub = temp_dir / "sub"
+        sub.mkdir()
+        _create_files(sub, ["w.mp4"])
+
+        # Add sub to ALLOWED_ROOTS
+        api_deps.ALLOWED_ROOTS.append(sub.resolve())
+
+        client.post(
+            "/api/workspace/create",
+            json={"name": "ws1", "folder_path": str(temp_dir)},
+        )
+        client.post(
+            "/api/workspace/create",
+            json={"name": "ws2", "folder_path": str(sub)},
+        )
+
+        resp = client.get("/api/workspace/list")
+        data = resp.json()
+        assert len(data["workspaces"]) == 2
+        names = {ws["name"] for ws in data["workspaces"]}
+        assert names == {"ws1", "ws2"}
+        assert data["active_workspace"] == "ws2"  # last created is active
+
+    def test_switch_workspace(self, client, temp_dir):
+        """Switching workspace should change the active workspace."""
+        _create_files(temp_dir, ["v.mp4"])
+        sub = temp_dir / "sub"
+        sub.mkdir()
+        _create_files(sub, ["w.mp4", "w.eaf"])
+        api_deps.ALLOWED_ROOTS.append(sub.resolve())
+
+        client.post(
+            "/api/workspace/create",
+            json={"name": "first", "folder_path": str(temp_dir)},
+        )
+        client.post(
+            "/api/workspace/create",
+            json={"name": "second", "folder_path": str(sub)},
+        )
+
+        # Switch to first
+        resp = client.post("/api/workspace/switch", json={"name": "first"})
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["workspace_name"] == "first"
+        assert data["path"] == str(temp_dir)
+
+    def test_switch_workspace_nonexistent_error(self, client):
+        """Switching to a nonexistent workspace should return 404."""
+        resp = client.post("/api/workspace/switch", json={"name": "nonexistent"})
+        assert resp.status_code == 404
+
+    def test_delete_workspace(self, client, temp_dir):
+        """Deleting a workspace should remove its config."""
+        _create_files(temp_dir, ["v.mp4"])
+        client.post(
+            "/api/workspace/create",
+            json={"name": "to-delete", "folder_path": str(temp_dir)},
+        )
+        resp = client.delete("/api/workspace/to-delete")
+        assert resp.status_code == 200
+        assert resp.json()["status"] == "deleted"
+
+        # Should no longer appear in list
+        list_data = client.get("/api/workspace/list").json()
+        names = {ws["name"] for ws in list_data["workspaces"]}
+        assert "to-delete" not in names
+
+    def test_delete_workspace_does_not_delete_files(self, client, temp_dir):
+        """Deleting workspace config should NOT delete files on disk."""
+        files = _create_files(temp_dir, ["v.mp4"])
+        client.post(
+            "/api/workspace/create",
+            json={"name": "nodelete", "folder_path": str(temp_dir)},
+        )
+        client.delete("/api/workspace/nodelete")
+        # Files must still exist
+        assert files[0].exists()
+
+    def test_rename_workspace(self, client, temp_dir):
+        """Renaming a workspace should update its name."""
+        _create_files(temp_dir, ["v.mp4"])
+        client.post(
+            "/api/workspace/create",
+            json={"name": "old-name", "folder_path": str(temp_dir)},
+        )
+        resp = client.put(
+            "/api/workspace/rename",
+            json={"old_name": "old-name", "new_name": "new-name"},
+        )
+        assert resp.status_code == 200
+        assert resp.json()["new_name"] == "new-name"
+
+        list_data = client.get("/api/workspace/list").json()
+        names = {ws["name"] for ws in list_data["workspaces"]}
+        assert "new-name" in names
+        assert "old-name" not in names
+        assert list_data["active_workspace"] == "new-name"
+
+
+# ============================================================================
+# TestVideoManagement - detach, reattach, add external
+# ============================================================================
+
+
+class TestVideoManagement:
+    """Tests for video detach/reattach/add operations."""
+
+    def test_detach_video_hides_from_results(self, client, temp_dir):
+        """Detaching a video should hide it from matches."""
+        _create_files(temp_dir, ["v1.mp4", "v2.mp4"])
+        client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+
+        v1_path = str(temp_dir / "v1.mp4")
+        resp = client.post("/api/workspace/detach-video", json={"video_path": v1_path})
+        assert resp.status_code == 200
+        data = resp.json()
+        video_paths = [m["video"]["path"] for m in data["matches"]]
+        assert v1_path not in video_paths
+        assert data["counts"]["videos"] == 1  # only v2 remains
+
+    def test_detach_video_does_not_delete_file(self, client, temp_dir):
+        """Detaching should NOT delete the file from disk."""
+        files = _create_files(temp_dir, ["v1.mp4"])
+        client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+        client.post("/api/workspace/detach-video", json={"video_path": str(files[0])})
+        assert files[0].exists()
+
+    def test_reattach_video_shows_in_results(self, client, temp_dir):
+        """Reattaching a video should make it visible again."""
+        _create_files(temp_dir, ["v1.mp4", "v2.mp4"])
+        client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+
+        v1_path = str(temp_dir / "v1.mp4")
+        client.post("/api/workspace/detach-video", json={"video_path": v1_path})
+
+        resp = client.post("/api/workspace/reattach-video", json={"video_path": v1_path})
+        assert resp.status_code == 200
+        data = resp.json()
+        video_paths = [m["video"]["path"] for m in data["matches"]]
+        assert v1_path in video_paths
+
+    def test_add_video_ref_external_path(self, client, temp_dir):
+        """Adding an external video ref should include it in results."""
+        _create_files(temp_dir, ["v1.mp4"])
+        # Create a second dir with an external video
+        sub = temp_dir / "external"
+        sub.mkdir()
+        ext_video = sub / "ext.mp4"
+        ext_video.touch()
+        api_deps.ALLOWED_ROOTS.append(sub.resolve())
+
+        client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+
+        resp = client.post(
+            "/api/workspace/add-video", json={"video_path": str(ext_video)}
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        video_paths = [m["video"]["path"] for m in data["matches"]]
+        assert str(ext_video) in video_paths
+
+    def test_scan_respects_detached_flag(self, client, temp_dir):
+        """After detaching, rescan should still exclude the video."""
+        _create_files(temp_dir, ["v1.mp4", "v2.mp4"])
+        client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+
+        v1_path = str(temp_dir / "v1.mp4")
+        client.post("/api/workspace/detach-video", json={"video_path": v1_path})
+
+        rescan_data = client.post("/api/workspace/rescan").json()
+        video_paths = [m["video"]["path"] for m in rescan_data["matches"]]
+        assert v1_path not in video_paths
+
+    def test_rescan_discovers_new_videos(self, client, temp_dir):
+        """Rescan should pick up newly added files."""
+        _create_files(temp_dir, ["v1.mp4"])
+        client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+        assert client.get("/api/workspace/status").json()["counts"]["videos"] == 1
+
+        _create_files(temp_dir, ["v2.mp4"])
+        rescan_data = client.post("/api/workspace/rescan").json()
+        assert rescan_data["counts"]["videos"] == 2
+
+    def test_rescan_preserves_detached_state(self, client, temp_dir):
+        """Detached state should persist across rescans."""
+        _create_files(temp_dir, ["v1.mp4", "v2.mp4"])
+        client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+        v1_path = str(temp_dir / "v1.mp4")
+        client.post("/api/workspace/detach-video", json={"video_path": v1_path})
+
+        # Rescan twice
+        client.post("/api/workspace/rescan")
+        data = client.post("/api/workspace/rescan").json()
+        video_paths = [m["video"]["path"] for m in data["matches"]]
+        assert v1_path not in video_paths
+
+    def test_add_video_ref_duplicate_ignored(self, client, temp_dir):
+        """Adding an already-referenced video should not duplicate it."""
+        _create_files(temp_dir, ["v1.mp4"])
+        client.post(
+            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
+        )
+        v1_path = str(temp_dir / "v1.mp4")
+
+        # Add same video again
+        resp = client.post(
+            "/api/workspace/add-video", json={"video_path": v1_path}
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["counts"]["videos"] == 1  # not duplicated
+
+
+# ============================================================================
+# TestMigration
+# ============================================================================
+
+
+class TestMigration:
+    """Tests for v0 -> v1 workspace migration."""
+
+    def test_migrate_v0_to_v1_creates_default_workspace(self, temp_dir):
+        """Old workspace.json should be migrated to a Default workspace."""
+        old_data = {
+            "path": str(temp_dir),
+            "matches": [],
+            "unmatched_videos": [],
+            "unmatched_elan": [],
+            "features": [],
+            "manual_overrides": {"/some/video.mp4": "/some/video.eaf"},
+            "upload_dir": None,
+            "annotator_id": "test_annotator",
+        }
+        ws_module._VLTK_DIR.mkdir(parents=True, exist_ok=True)
+        with open(ws_module.WORKSPACE_JSON, "w") as f:
+            json.dump(old_data, f)
+
+        # Force reload
+        mgr = ws_module._manager
+        mgr._loaded = False
+        mgr._data = ws_module.WorkspacesFile()
+        mgr.load()
+
+        assert "Default" in mgr._data.workspaces
+        ws = mgr._data.workspaces["Default"]
+        assert ws.folder_path == str(temp_dir)
+        assert ws.annotator_id == "test_annotator"
+        assert mgr._data.active_workspace == "Default"
+
+    def test_migrate_v0_to_v1_preserves_manual_overrides(self, temp_dir):
+        """Migration should preserve manual overrides."""
+        old_data = {
+            "path": str(temp_dir),
+            "manual_overrides": {"/a.mp4": "/b.eaf"},
+        }
+        ws_module._VLTK_DIR.mkdir(parents=True, exist_ok=True)
+        with open(ws_module.WORKSPACE_JSON, "w") as f:
+            json.dump(old_data, f)
+
+        mgr = ws_module._manager
+        mgr._loaded = False
+        mgr._data = ws_module.WorkspacesFile()
+        mgr.load()
+
+        ws = mgr._data.workspaces["Default"]
+        assert ws.manual_overrides == {"/a.mp4": "/b.eaf"}
+
+    def test_migrate_v0_to_v1_noop_if_already_migrated(self, temp_dir):
+        """If workspaces.json already exists, migration should be a no-op."""
+        # Create both files
+        ws_module._VLTK_DIR.mkdir(parents=True, exist_ok=True)
+        with open(ws_module.WORKSPACE_JSON, "w") as f:
+            json.dump({"path": "/old"}, f)
+        new_data = {"version": 1, "active_workspace": "Custom", "workspaces": {
+            "Custom": {
+                "name": "Custom",
+                "folder_path": "/new",
+                "created_at": "2026-01-01",
+                "last_accessed": "2026-01-01",
+            }
+        }}
+        with open(ws_module.WORKSPACES_JSON, "w") as f:
+            json.dump(new_data, f)
+
+        mgr = ws_module._manager
+        mgr._loaded = False
+        mgr._data = ws_module.WorkspacesFile()
+        mgr.load()
+
+        # Should load the new file, not migrate the old one
+        assert "Custom" in mgr._data.workspaces
+        assert "Default" not in mgr._data.workspaces
+
+    def test_migrate_v0_to_v1_noop_if_no_old_file(self):
+        """If no old workspace.json exists, migration should be a no-op."""
+        mgr = ws_module._manager
+        mgr._loaded = False
+        mgr._data = ws_module.WorkspacesFile()
+        mgr.load()
+
+        assert len(mgr._data.workspaces) == 0

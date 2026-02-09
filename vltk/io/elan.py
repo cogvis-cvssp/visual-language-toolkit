@@ -9,14 +9,29 @@ References:
     - EAF format: https://www.mpi.nl/tools/elan/EAF_Annotation_Format_3.0_and_ELAN.pdf
 """
 
+import logging
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-from xml.dom import minidom
 from xml.etree import ElementTree as ET
 
 from vltk.data.core import Segment, SegmentList
-from vltk.exceptions import FileNotFoundError as VLTKFileNotFoundError
+from vltk.exceptions import VLTKFileNotFoundError
+
+_logger = logging.getLogger(__name__)
+
+# Use defusedxml for safe XML parsing (prevents XML bomb / billion laughs attacks).
+# Falls back to stdlib with a warning if defusedxml is not installed.
+try:
+    from defusedxml import ElementTree as SafeET
+    from defusedxml import minidom as safe_minidom
+except ImportError:
+    _logger.warning(
+        "defusedxml is not installed. XML parsing will use stdlib xml.etree.ElementTree, "
+        "which is vulnerable to XML bomb attacks. Install defusedxml: pip install defusedxml"
+    )
+    SafeET = ET  # type: ignore[assignment,misc]
+    from xml.dom import minidom as safe_minidom  # type: ignore[no-redef]
 
 
 def read_eaf(
@@ -45,7 +60,7 @@ def read_eaf(
     if not path.exists():
         raise VLTKFileNotFoundError(str(path))
 
-    tree = ET.parse(path)
+    tree = SafeET.parse(path)
     root = tree.getroot()
 
     # Build time slot mapping (ms -> seconds)
@@ -210,7 +225,7 @@ def write_eaf(
 
     # Write with pretty formatting
     xml_str = ET.tostring(root, encoding="unicode")
-    pretty_xml = minidom.parseString(xml_str).toprettyxml(indent="    ")
+    pretty_xml = safe_minidom.parseString(xml_str).toprettyxml(indent="    ")
 
     # Remove extra blank lines from minidom output
     lines = [line for line in pretty_xml.split("\n") if line.strip()]
@@ -233,7 +248,7 @@ def get_eaf_tiers(path: str | Path) -> list[str]:
         List of tier names
     """
     path = Path(path)
-    tree = ET.parse(path)
+    tree = SafeET.parse(path)
     root = tree.getroot()
 
     tiers = []
@@ -256,7 +271,7 @@ def get_eaf_metadata(path: str | Path) -> dict[str, Any]:
         Dictionary with metadata (author, date, media files, etc.)
     """
     path = Path(path)
-    tree = ET.parse(path)
+    tree = SafeET.parse(path)
     root = tree.getroot()
 
     metadata = {
@@ -335,7 +350,7 @@ def add_tier_to_eaf(
         )
 
     # Parse existing file
-    tree = ET.parse(source_path)
+    tree = SafeET.parse(source_path)
     root = tree.getroot()
 
     # Get existing time slots and find the highest slot number
@@ -454,7 +469,7 @@ def add_tier_to_eaf(
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     xml_str = ET.tostring(root, encoding="unicode")
-    pretty_xml = minidom.parseString(xml_str).toprettyxml(indent="    ")
+    pretty_xml = safe_minidom.parseString(xml_str).toprettyxml(indent="    ")
 
     # Remove extra blank lines from minidom output
     lines = [line for line in pretty_xml.split("\n") if line.strip()]
@@ -540,7 +555,7 @@ def _validate_eaf_xml(path: Path) -> bool:
         True if valid, False otherwise
     """
     try:
-        tree = ET.parse(path)
+        tree = SafeET.parse(path)
         root = tree.getroot()
         # Check for required ELAN elements
         if root.tag != "ANNOTATION_DOCUMENT":
@@ -669,7 +684,7 @@ def get_eaf_tier_info(path: str | Path) -> list[dict[str, Any]]:
     if not path.exists():
         raise VLTKFileNotFoundError(str(path))
 
-    tree = ET.parse(path)
+    tree = SafeET.parse(path)
     root = tree.getroot()
 
     tier_info = []

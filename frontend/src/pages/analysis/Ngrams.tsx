@@ -41,15 +41,15 @@ export function NgramsAnalysis() {
   const [sortField, setSortField] = useState<SortField>('frequency')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
 
-  // Sync URL with state
+  // Sync URL with state (read from window.location to avoid infinite loop)
   useEffect(() => {
     if (selectedDataset) {
-      const params = new URLSearchParams(searchParams)
+      const params = new URLSearchParams(window.location.search)
       params.set('dataset', selectedDataset)
       setSearchParams(params, { replace: true })
       setSelectedAnalysisDataset(selectedDataset)
     }
-  }, [selectedDataset, searchParams, setSearchParams, setSelectedAnalysisDataset])
+  }, [selectedDataset, setSearchParams, setSelectedAnalysisDataset])
 
   // Fetch n-grams
   const { data: ngramsData, isLoading: isLoadingNgrams, isError, error } = useNgrams(

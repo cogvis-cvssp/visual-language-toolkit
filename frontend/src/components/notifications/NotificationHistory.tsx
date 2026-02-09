@@ -176,7 +176,7 @@ export function NotificationHistory() {
             <div className="flex items-center justify-between p-3 border-b">
               <div className="flex items-center gap-2">
                 <Bell className="w-4 h-4" aria-hidden="true" />
-                <span className="font-mono text-xs font-medium" id="notifications-title">NOTIFICATIONS</span>
+                <span className="text-xs font-medium" id="notifications-title">Notifications</span>
                 <span className="text-[10px] text-muted-foreground">
                   ({filteredNotifications.length})
                 </span>

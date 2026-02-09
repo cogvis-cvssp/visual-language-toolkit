@@ -40,15 +40,15 @@ export function VocabularyAnalysis() {
   const [selectedDataset, setSelectedDataset] = useState<string | null>(initialDataset)
   const [displayLimit, setDisplayLimit] = useState(20)
 
-  // Sync URL with state
+  // Sync URL with state (read from window.location to avoid infinite loop)
   useEffect(() => {
     if (selectedDataset) {
-      const params = new URLSearchParams(searchParams)
+      const params = new URLSearchParams(window.location.search)
       params.set('dataset', selectedDataset)
       setSearchParams(params, { replace: true })
       setSelectedAnalysisDataset(selectedDataset)
     }
-  }, [selectedDataset, searchParams, setSearchParams, setSelectedAnalysisDataset])
+  }, [selectedDataset, setSearchParams, setSelectedAnalysisDataset])
 
   // Fetch vocabulary with higher limit for analysis
   const { data: vocabulary, isLoading: isLoadingVocab } = useQuery({

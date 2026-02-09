@@ -10,43 +10,43 @@
 @layer base {
   /* Light mode (secondary) */
   :root {
-    /* Core backgrounds */
-    --background: 0 0% 98%;
-    --foreground: 220 20% 10%;
+    /* Core backgrounds - warm light */
+    --background: 40 20% 97%;
+    --foreground: 30 15% 12%;
 
     /* Surface colors */
-    --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
+    --card: 40 15% 100%;
+    --card-foreground: 30 15% 12%;
+    --popover: 40 15% 100%;
+    --popover-foreground: 30 15% 12%;
 
-    /* Interactive elements */
-    --primary: 220 90% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 220 20% 15%;
+    /* Interactive elements - amber gold */
+    --primary: 38 92% 50%;
+    --primary-foreground: 30 15% 8%;
+    --secondary: 35 15% 92%;
+    --secondary-foreground: 30 15% 15%;
 
     /* Utility colors */
-    --muted: 220 15% 95%;
-    --muted-foreground: 220 10% 45%;
-    --accent: 220 15% 90%;
-    --accent-foreground: 220 20% 10%;
+    --muted: 35 15% 95%;
+    --muted-foreground: 30 10% 45%;
+    --accent: 35 15% 90%;
+    --accent-foreground: 30 15% 10%;
 
     /* State colors */
     --destructive: 0 85% 55%;
     --destructive-foreground: 0 0% 100%;
-    --success: 145 70% 40%;
+    --success: 150 70% 38%;
     --success-foreground: 0 0% 100%;
-    --warning: 35 95% 50%;
+    --warning: 40 95% 50%;
     --warning-foreground: 0 0% 10%;
-    --info: 200 90% 45%;
+    --info: 200 85% 48%;
     --info-foreground: 0 0% 100%;
 
     /* Borders and inputs */
-    --border: 220 15% 85%;
-    --border-strong: 220 15% 70%;
-    --input: 220 15% 90%;
-    --ring: 220 90% 50%;
+    --border: 35 15% 85%;
+    --border-strong: 35 15% 70%;
+    --input: 35 15% 90%;
+    --ring: 38 92% 50%;
 
     /* Sharp radius values */
     --radius-none: 0px;
@@ -56,117 +56,117 @@
 
     /* Tool category accent colors */
     --tool-extraction: 260 80% 60%;
-    --tool-analysis: 180 70% 45%;
+    --tool-analysis: 175 70% 42%;
     --tool-processing: 320 75% 55%;
-    --tool-io: 35 90% 50%;
-    --tool-glossing: 145 65% 45%;
+    --tool-io: 38 90% 50%;
+    --tool-glossing: 150 65% 42%;
 
     /* Data visualization */
-    --chart-1: 220 90% 55%;
-    --chart-2: 145 70% 45%;
-    --chart-3: 35 90% 55%;
+    --chart-1: 38 92% 55%;
+    --chart-2: 150 70% 42%;
+    --chart-3: 200 85% 50%;
     --chart-4: 320 75% 55%;
     --chart-5: 260 80% 60%;
-    --chart-6: 180 70% 50%;
+    --chart-6: 175 70% 48%;
 
     /* Segmentation colors - Light mode */
     /* Ground truth: Teal/Cyan - verified human annotations */
-    --segment-gt: 180 65% 45%;
-    --segment-gt-hover: 180 65% 50%;
-    --segment-gt-selected: 180 70% 55%;
-    --segment-gt-muted: 180 30% 40%;
+    --segment-gt: 175 65% 42%;
+    --segment-gt-hover: 175 65% 48%;
+    --segment-gt-selected: 175 70% 52%;
+    --segment-gt-muted: 175 30% 38%;
     --segment-gt-foreground: 0 0% 100%;
 
     /* Predictions: Orange/Amber - computed machine predictions */
-    --segment-pred: 35 85% 55%;
-    --segment-pred-hover: 35 85% 60%;
-    --segment-pred-selected: 35 90% 65%;
-    --segment-pred-muted: 35 40% 45%;
+    --segment-pred: 28 85% 55%;
+    --segment-pred-hover: 28 85% 60%;
+    --segment-pred-selected: 28 90% 65%;
+    --segment-pred-muted: 28 40% 45%;
     --segment-pred-foreground: 0 0% 0%;
 
     /* User-created: Purple/Violet - user-edited annotations */
-    --segment-user: 260 60% 55%;
-    --segment-user-hover: 260 60% 60%;
-    --segment-user-selected: 260 65% 65%;
-    --segment-user-muted: 260 30% 45%;
+    --segment-user: 265 60% 55%;
+    --segment-user-hover: 265 60% 60%;
+    --segment-user-selected: 265 65% 65%;
+    --segment-user-muted: 265 30% 45%;
     --segment-user-foreground: 0 0% 100%;
   }
 
   /* Dark mode (primary/default) */
   .dark {
-    /* Core backgrounds - deep, technical dark */
-    --background: 220 25% 6%;
-    --foreground: 220 15% 92%;
+    /* Core backgrounds - deeper charcoal, warmer */
+    --background: 220 18% 8%;
+    --foreground: 45 10% 92%;
 
-    /* Surface colors - layered depths */
-    --card: 220 25% 9%;
-    --card-foreground: 220 15% 92%;
-    --popover: 220 25% 11%;
-    --popover-foreground: 220 15% 92%;
+    /* Surface colors - elevated warm */
+    --card: 220 16% 11%;
+    --card-foreground: 45 10% 92%;
+    --popover: 220 16% 13%;
+    --popover-foreground: 45 10% 92%;
 
-    /* Interactive elements - vivid accent */
-    --primary: 215 95% 55%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 20% 16%;
-    --secondary-foreground: 220 15% 85%;
+    /* Interactive elements - amber gold */
+    --primary: 38 92% 58%;
+    --primary-foreground: 220 18% 8%;
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 45 10% 85%;
 
     /* Utility colors */
-    --muted: 220 20% 14%;
-    --muted-foreground: 220 10% 55%;
-    --accent: 220 20% 18%;
-    --accent-foreground: 220 15% 92%;
+    --muted: 220 16% 14%;
+    --muted-foreground: 45 5% 60%;
+    --accent: 220 16% 18%;
+    --accent-foreground: 45 10% 92%;
 
     /* State colors - high contrast */
     --destructive: 0 75% 50%;
     --destructive-foreground: 0 0% 100%;
-    --success: 145 65% 45%;
+    --success: 150 65% 45%;
     --success-foreground: 0 0% 100%;
     --warning: 40 95% 55%;
     --warning-foreground: 0 0% 10%;
     --info: 200 85% 55%;
     --info-foreground: 0 0% 100%;
 
-    /* Borders - subtle but visible */
-    --border: 220 20% 18%;
-    --border-strong: 220 20% 28%;
-    --input: 220 20% 14%;
-    --ring: 215 95% 55%;
+    /* Borders - subtle warm */
+    --border: 220 16% 18%;
+    --border-strong: 220 16% 28%;
+    --input: 220 16% 14%;
+    --ring: 38 92% 58%;
 
     /* Tool category accent colors - vivid for dark */
     --tool-extraction: 260 85% 65%;
-    --tool-analysis: 180 75% 50%;
+    --tool-analysis: 175 75% 48%;
     --tool-processing: 320 80% 60%;
-    --tool-io: 40 95% 55%;
-    --tool-glossing: 145 70% 50%;
+    --tool-io: 38 95% 55%;
+    --tool-glossing: 150 70% 48%;
 
     /* Data visualization - bright on dark */
-    --chart-1: 215 95% 60%;
-    --chart-2: 145 70% 50%;
-    --chart-3: 40 95% 60%;
+    --chart-1: 38 92% 60%;
+    --chart-2: 150 70% 48%;
+    --chart-3: 200 85% 58%;
     --chart-4: 320 80% 60%;
     --chart-5: 260 85% 65%;
-    --chart-6: 180 75% 55%;
+    --chart-6: 175 75% 52%;
 
-    /* Segmentation colors - Dark mode (slightly brighter) */
+    /* Segmentation colors - Dark mode (warmer) */
     /* Ground truth: Teal/Cyan - verified human annotations */
-    --segment-gt: 180 70% 50%;
-    --segment-gt-hover: 180 70% 55%;
-    --segment-gt-selected: 180 75% 60%;
-    --segment-gt-muted: 180 35% 35%;
+    --segment-gt: 175 70% 48%;
+    --segment-gt-hover: 175 70% 53%;
+    --segment-gt-selected: 175 75% 58%;
+    --segment-gt-muted: 175 35% 33%;
     --segment-gt-foreground: 0 0% 100%;
 
     /* Predictions: Orange/Amber - computed machine predictions */
-    --segment-pred: 35 90% 58%;
-    --segment-pred-hover: 35 90% 62%;
-    --segment-pred-selected: 35 95% 68%;
-    --segment-pred-muted: 35 45% 40%;
+    --segment-pred: 28 90% 56%;
+    --segment-pred-hover: 28 90% 60%;
+    --segment-pred-selected: 28 95% 66%;
+    --segment-pred-muted: 28 45% 38%;
     --segment-pred-foreground: 0 0% 0%;
 
     /* User-created: Purple/Violet - user-edited annotations */
-    --segment-user: 260 65% 60%;
-    --segment-user-hover: 260 65% 65%;
-    --segment-user-selected: 260 70% 70%;
-    --segment-user-muted: 260 35% 40%;
+    --segment-user: 265 65% 60%;
+    --segment-user-hover: 265 65% 65%;
+    --segment-user-selected: 265 70% 70%;
+    --segment-user-muted: 265 35% 38%;
     --segment-user-foreground: 0 0% 100%;
   }
 
@@ -189,23 +189,25 @@
 
   body {
     @apply bg-background text-foreground font-sans;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
   }
 
-  /* Tighter default heading spacing */
+  /* Heading spacing */
   h1, h2, h3, h4, h5, h6 {
     @apply font-semibold tracking-tight;
   }
 
-  h1 { @apply text-2xl; }
-  h2 { @apply text-xl; }
-  h3 { @apply text-lg; }
-  h4 { @apply text-base; }
+  h1 { @apply text-3xl; }
+  h2 { @apply text-2xl; }
+  h3 { @apply text-xl; }
+  h4 { @apply text-lg; }
 
   /* Code and pre elements use mono */
   code, pre, kbd, samp {
-    @apply font-mono text-[13px];
+    @apply font-mono text-sm;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -244,11 +246,11 @@
    Component Classes
    ============================================ */
 @layer components {
-  /* Technical Panel - Sharp-edged container */
+  /* Technical Panel - Sharp-edged container with subtle gradient */
   .technical-panel {
-    @apply bg-card border border-border p-4;
+    @apply bg-gradient-to-b from-card to-card/80 border border-border p-4;
     border-radius: var(--radius-base);
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.1);
+    box-shadow: 0 2px 4px 0 rgb(0 0 0 / 0.3);
   }
 
   .technical-panel-header {
@@ -277,7 +279,7 @@
   }
 
   .data-table td {
-    @apply px-3 py-2 border-b border-border font-mono text-[13px];
+    @apply px-3 py-2 border-b border-border font-mono text-sm;
   }
 
   .data-table tr:hover td {
@@ -524,7 +526,7 @@
    Video Player Styles - Sharp, technical
    ============================================ */
 .video-container {
-  @apply relative bg-black overflow-hidden border border-border;
+  @apply relative bg-black overflow-hidden border border-border/60;
   border-radius: var(--radius-base);
 }
 
@@ -685,15 +687,15 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 150ms ease-out;
+  animation: fadeIn 200ms ease-out;
 }
 
 .animate-slide-up {
-  animation: slideUp 150ms ease-out;
+  animation: slideUp 200ms ease-out;
 }
 
 .animate-slide-down {
-  animation: slideDown 150ms ease-out;
+  animation: slideDown 200ms ease-out;
 }
 
 /* ============================================
@@ -790,12 +792,12 @@
 /* Segment labels */
 .segment-label-light {
   color: hsl(var(--segment-gt-foreground));
-  @apply text-xs font-medium truncate;
+  @apply text-sm font-medium truncate;
 }
 
 .segment-label-dark {
   color: hsl(var(--segment-pred-foreground));
-  @apply text-xs font-medium truncate;
+  @apply text-sm font-medium truncate;
 }
 
 /* Confidence badge */
@@ -887,6 +889,39 @@
   border-top: 6px solid hsl(var(--destructive));
 }
 
+/* ============================================
+   Resizable Panel Handles (react-resizable-panels v4)
+   ============================================ */
+[data-separator] {
+  @apply relative transition-colors;
+}
+
+[data-separator]:hover {
+  @apply bg-primary/40;
+}
+
+/* Grab indicator — vertical bar for horizontal layout, horizontal bar for vertical */
+[data-separator]::after {
+  content: '';
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+  @apply rounded-full bg-muted-foreground/30;
+}
+
+/* Separator in horizontal group runs vertically → vertical grab bar */
+[data-separator][aria-orientation="vertical"]::after {
+  @apply w-1 h-8;
+}
+
+/* Separator in vertical group runs horizontally → horizontal grab bar */
+[data-separator][aria-orientation="horizontal"]::after {
+  @apply w-8 h-1;
+}
+
+/* Keyboard focus styling for resize handle */
+[data-separator]:focus-visible {
+  @apply outline-none ring-1 ring-ring ring-offset-1 ring-offset-background;
+}
+
 /* Accessibility: Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .segment,
@@ -900,4 +935,37 @@
   .segment.editing {
     animation: none;
   }
+
+  [data-separator] {
+    transition: none;
+  }
+}
+
+/* ============================================
+   Accessibility: High Contrast Segments
+   Adds hatching pattern to AI-sourced segments
+   ============================================ */
+
+.high-contrast-segments [data-segment][class*="border-dashed"] {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.15) 3px,
+    rgba(255, 255, 255, 0.15) 6px
+  ) !important;
+}
+
+/* ============================================
+   Accessibility: Reduce Motion
+   Overrides all transitions/animations
+   ============================================ */
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

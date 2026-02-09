@@ -246,12 +246,8 @@ class TestAddTierToEAF:
 
     def test_add_tier_handles_duplicate_tier_names(self):
         """Test that duplicate tier names get auto-renamed."""
-        segments = SegmentList(
-            [Segment(start=0.0, end=1.0, label="A", tier="AI_Segmentation")]
-        )
-        new_segments = SegmentList(
-            [Segment(start=1.0, end=2.0, label="B", tier="AI_Segmentation")]
-        )
+        segments = SegmentList([Segment(start=0.0, end=1.0, label="A", tier="AI_Segmentation")])
+        new_segments = SegmentList([Segment(start=1.0, end=2.0, label="B", tier="AI_Segmentation")])
 
         with tempfile.TemporaryDirectory() as tmpdir:
             source_path = Path(tmpdir) / "source.eaf"
@@ -283,9 +279,7 @@ class TestAddTierToEAF:
                 Segment(start=2.0, end=3.0, label="ANOTHER", tier="Original"),
             ]
         )
-        new_segments = SegmentList(
-            [Segment(start=0.5, end=1.5, label="NEW", tier="New")]
-        )
+        new_segments = SegmentList([Segment(start=0.5, end=1.5, label="NEW", tier="New")])
 
         with tempfile.TemporaryDirectory() as tmpdir:
             source_path = Path(tmpdir) / "source.eaf"
@@ -305,9 +299,7 @@ class TestAddTierToEAF:
     def test_add_tier_with_reused_time_slots(self):
         """Test that existing time slots are reused when possible."""
         # Create segments that share some time boundaries
-        original = SegmentList(
-            [Segment(start=0.0, end=1.0, label="A", tier="T1")]
-        )
+        original = SegmentList([Segment(start=0.0, end=1.0, label="A", tier="T1")])
         new_segments = SegmentList(
             [
                 Segment(start=1.0, end=2.0, label="B", tier="T2"),  # Shares 1.0
@@ -328,11 +320,9 @@ class TestAddTierToEAF:
 
     def test_add_tier_file_not_found(self):
         """Test error handling for non-existent source file."""
-        from vltk.exceptions import FileNotFoundError as VLTKFileNotFoundError
+        from vltk.exceptions import VLTKFileNotFoundError
 
-        new_segments = SegmentList(
-            [Segment(start=0.0, end=1.0, label="A", tier="T1")]
-        )
+        new_segments = SegmentList([Segment(start=0.0, end=1.0, label="A", tier="T1")])
 
         with pytest.raises(VLTKFileNotFoundError):
             add_tier_to_eaf(

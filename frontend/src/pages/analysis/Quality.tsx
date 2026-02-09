@@ -45,15 +45,15 @@ export function QualityAnalysis() {
   const [selectedDataset, setSelectedDataset] = useState<string | null>(initialDataset)
   const [selectedVideo, setSelectedVideo] = useState<VideoQualityMetrics | null>(null)
 
-  // Sync URL with state
+  // Sync URL with state (read from window.location to avoid infinite loop)
   useEffect(() => {
     if (selectedDataset) {
-      const params = new URLSearchParams(searchParams)
+      const params = new URLSearchParams(window.location.search)
       params.set('dataset', selectedDataset)
       setSearchParams(params, { replace: true })
       setSelectedAnalysisDataset(selectedDataset)
     }
-  }, [selectedDataset, searchParams, setSearchParams, setSelectedAnalysisDataset])
+  }, [selectedDataset, setSearchParams, setSelectedAnalysisDataset])
 
   // Handle dataset change - clear video selection
   const handleDatasetChange = (dataset: string) => {

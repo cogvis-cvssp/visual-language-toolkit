@@ -6,16 +6,9 @@ import { DebugPanel } from '@/components/common/DebugPanel'
 import { CommandPalette, useCommandPalette } from '@/components/CommandPalette'
 import { NotificationToast } from '@/components/notifications/NotificationToast'
 import {
-  Dashboard,
-  Extract,
-  Viewer,
-  Analysis,
+  Studio,
   Datasets,
   Settings,
-  Data,
-  Jobs,
-  Segmenter,
-  Tools,
 } from '@/pages'
 import {
   AnalysisLayout,
@@ -25,9 +18,6 @@ import {
   Ngrams,
   Cooccurrence,
   Quality,
-  Reliability,
-  NonManual,
-  Phonology,
   CrossDataset,
   Embeddings,
 } from '@/pages/analysis'
@@ -150,7 +140,7 @@ function RouteErrorFallback({
             </Button>
             <Button onClick={() => navigate(fallbackPath)} variant="outline">
               <Home className="w-4 h-4 mr-2" />
-              Dashboard
+              Project
             </Button>
           </div>
         </CardContent>
@@ -192,7 +182,7 @@ function NotFound() {
           {window.location.pathname}
         </p>
         <a href="/" className="text-primary hover:underline mt-4 block">
-          Go to Dashboard
+          Go to Project
         </a>
       </div>
     </div>
@@ -238,30 +228,24 @@ export default function App() {
     <ErrorBoundary>
       <Routes>
         <Route path="/" element={<Layout />}>
+          {/* Primary routes */}
           <Route
             index
             element={
-              <WithRouteErrorBoundary routeName="Dashboard">
-                <Dashboard />
+              <WithRouteErrorBoundary routeName="Project">
+                <Datasets />
               </WithRouteErrorBoundary>
             }
           />
           <Route
-            path="extract"
+            path="annotate"
             element={
-              <WithRouteErrorBoundary routeName="Extract" fallbackPath="/">
-                <Extract />
+              <WithRouteErrorBoundary routeName="Annotate" fallbackPath="/">
+                <Studio />
               </WithRouteErrorBoundary>
             }
           />
-          <Route
-            path="viewer"
-            element={
-              <WithRouteErrorBoundary routeName="Viewer" fallbackPath="/">
-                <Viewer />
-              </WithRouteErrorBoundary>
-            }
-          />
+
           {/* Analysis routes with nested layout */}
           <Route path="analysis" element={<AnalysisLayout />}>
             <Route
@@ -313,30 +297,6 @@ export default function App() {
               }
             />
             <Route
-              path="reliability"
-              element={
-                <WithRouteErrorBoundary routeName="Reliability" fallbackPath="/analysis">
-                  <Reliability />
-                </WithRouteErrorBoundary>
-              }
-            />
-            <Route
-              path="non-manual"
-              element={
-                <WithRouteErrorBoundary routeName="Non-Manual" fallbackPath="/analysis">
-                  <NonManual />
-                </WithRouteErrorBoundary>
-              }
-            />
-            <Route
-              path="phonology"
-              element={
-                <WithRouteErrorBoundary routeName="Phonology" fallbackPath="/analysis">
-                  <Phonology />
-                </WithRouteErrorBoundary>
-              }
-            />
-            <Route
               path="cross-dataset"
               element={
                 <WithRouteErrorBoundary routeName="Cross-Dataset" fallbackPath="/analysis">
@@ -357,52 +317,8 @@ export default function App() {
             <Route path="duration" element={<Navigate to="/analysis?tool=duration" replace />} />
             <Route path="minimal-pairs" element={<Navigate to="/analysis?tool=minimal-pairs" replace />} />
           </Route>
-          {/* Legacy route for backward compatibility */}
-          <Route
-            path="analysis-old"
-            element={
-              <WithRouteErrorBoundary routeName="Analysis (Legacy)" fallbackPath="/">
-                <Analysis />
-              </WithRouteErrorBoundary>
-            }
-          />
-          <Route
-            path="datasets"
-            element={
-              <WithRouteErrorBoundary routeName="Datasets" fallbackPath="/">
-                <Datasets />
-              </WithRouteErrorBoundary>
-            }
-          />
-          <Route
-            path="datasets/:datasetName"
-            element={
-              <WithRouteErrorBoundary routeName="Dataset Details" fallbackPath="/datasets">
-                <Datasets />
-              </WithRouteErrorBoundary>
-            }
-          />
-          {/* Legacy redirects */}
-          <Route path="annotations" element={<Navigate to="/datasets" replace />} />
-          <Route path="workspace" element={<Navigate to="/datasets" replace />} />
-          <Route
-            path="jobs"
-            element={
-              <WithRouteErrorBoundary routeName="Jobs" fallbackPath="/">
-                <Jobs />
-              </WithRouteErrorBoundary>
-            }
-          />
-          <Route
-            path="jobs/:jobId"
-            element={
-              <WithRouteErrorBoundary routeName="Job Details" fallbackPath="/jobs">
-                <Jobs />
-              </WithRouteErrorBoundary>
-            }
-          />
-          {/* Redirect /extract/jobs to /jobs */}
-          <Route path="extract/jobs" element={<Navigate to="/jobs" replace />} />
+
+          {/* Settings */}
           <Route
             path="settings"
             element={
@@ -411,48 +327,46 @@ export default function App() {
               </WithRouteErrorBoundary>
             }
           />
-          <Route
-            path="data"
-            element={
-              <WithRouteErrorBoundary routeName="Data" fallbackPath="/">
-                <Data />
-              </WithRouteErrorBoundary>
-            }
-          />
-          {/* Redirect export to extract page */}
-          <Route
-            path="export"
-            element={
-              <WithRouteErrorBoundary routeName="Export" fallbackPath="/">
-                <Extract />
-              </WithRouteErrorBoundary>
-            }
-          />
-          {/* Tools hub and specific tools */}
-          <Route
-            path="tools"
-            element={
-              <WithRouteErrorBoundary routeName="Tools" fallbackPath="/">
-                <Tools />
-              </WithRouteErrorBoundary>
-            }
-          />
-          <Route
-            path="tools/segmenter"
-            element={
-              <WithRouteErrorBoundary routeName="Segmenter" fallbackPath="/tools">
-                <Segmenter />
-              </WithRouteErrorBoundary>
-            }
-          />
-          <Route
-            path="segmenter"
-            element={
-              <WithRouteErrorBoundary routeName="Segmenter" fallbackPath="/tools">
-                <Segmenter />
-              </WithRouteErrorBoundary>
-            }
-          />
+
+          {/* ================================================================
+           * Legacy redirects - old routes -> new routes
+           * ================================================================ */}
+
+          {/* /studio -> /annotate */}
+          <Route path="studio" element={<Navigate to="/annotate" replace />} />
+
+          {/* /viewer -> /annotate */}
+          <Route path="viewer" element={<Navigate to="/annotate" replace />} />
+
+          {/* /segmenter -> /annotate?mode=segment */}
+          <Route path="segmenter" element={<Navigate to="/annotate?mode=segment" replace />} />
+
+          {/* /datasets -> / */}
+          <Route path="datasets" element={<Navigate to="/" replace />} />
+          <Route path="datasets/:datasetName" element={<Navigate to="/" replace />} />
+
+          {/* /data -> / */}
+          <Route path="data" element={<Navigate to="/" replace />} />
+
+          {/* /extract, /process, /jobs -> / */}
+          <Route path="extract" element={<Navigate to="/" replace />} />
+          <Route path="process" element={<Navigate to="/" replace />} />
+          <Route path="jobs" element={<Navigate to="/" replace />} />
+          <Route path="jobs/:jobId" element={<Navigate to="/" replace />} />
+          <Route path="extract/jobs" element={<Navigate to="/" replace />} />
+
+          {/* /tools -> /analysis */}
+          <Route path="tools" element={<Navigate to="/analysis" replace />} />
+          <Route path="tools/segmenter" element={<Navigate to="/annotate?mode=segment" replace />} />
+
+          {/* /export -> / */}
+          <Route path="export" element={<Navigate to="/" replace />} />
+
+          {/* Legacy routes */}
+          <Route path="annotations" element={<Navigate to="/" replace />} />
+          <Route path="workspace" element={<Navigate to="/" replace />} />
+          <Route path="analysis-old" element={<Navigate to="/analysis" replace />} />
+
           {/* Catch-all for unmatched routes */}
           <Route path="*" element={<NotFound />} />
         </Route>

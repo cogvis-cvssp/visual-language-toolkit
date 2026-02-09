@@ -14,8 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from vltk.data.core import Sample, Segment, SegmentList
-from vltk.exceptions import ConfigurationError
-from vltk.exceptions import FileNotFoundError as VLTKFileNotFoundError
+from vltk.exceptions import ConfigurationError, VLTKFileNotFoundError
 
 # Schema version
 SCHEMA_VERSION = "1.0.0"

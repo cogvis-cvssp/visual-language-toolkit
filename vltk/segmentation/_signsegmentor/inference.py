@@ -57,7 +57,9 @@ class SignSegmentorInference(nn.Module):
         self.adapter_size = adapter_size
         self.hidden_size = hidden_size
 
-        # Build encoder
+        # Build encoder — layer_norm="pre" is critical: all training configs use
+        # pre-norm, and without it encoder.layer_norm is None so those checkpoint
+        # weights are silently dropped, producing un-normalized output.
         self.encoder = TransformerEncoder(
             hidden_size=hidden_size,
             ff_size=ff_size,
@@ -65,6 +67,7 @@ class SignSegmentorInference(nn.Module):
             num_layers=num_layers,
             dropout=dropout,
             emb_dropout=dropout,
+            layer_norm="pre",
         )
 
         # Input projection layers
@@ -222,26 +225,35 @@ class SignSegmentorInference(nn.Module):
         Args:
             checkpoint_path: Path to .ckpt file
             device: Device to load model on
-            config: Optional config dict to override defaults
+            config: Optional config dict to override defaults.
+                If None, config is extracted from the checkpoint's
+                hyper_parameters (falling back to sensible defaults).
 
         Returns:
             Loaded inference model
         """
-        # Default config
-        if config is None:
-            config = {
-                "model": {
-                    "hidden_size": 512,
-                    "ff_size": 1024,
-                    "num_heads": 4,
-                    "num_layers": 4,
-                    "dropout": 0.2,
-                },
+        # Lightning checkpoints contain complex Python types (pathlib, argparse,
+        # callback states) that require full pickle. This is acceptable because
+        # the checkpoint is a bundled model, not user-provided content.
+        checkpoint = torch.load(
+            checkpoint_path, map_location=device, weights_only=False
+        )
+
+        # Resolve model config: explicit config > checkpoint hyper_parameters > defaults
+        if config is not None:
+            model_cfg = config.get("model", config)
+        else:
+            hp = checkpoint.get("hyper_parameters", {})
+            hp_model = hp.get("model_config", {})
+            hp_encoder = hp_model.get("encoder", {})
+            model_cfg = hp_encoder if hp_encoder else {
+                "hidden_size": 512,
+                "ff_size": 1024,
+                "num_heads": 4,
+                "num_layers": 4,
+                "dropout": 0.2,
             }
 
-        model_cfg = config.get("model", config)
-
-        # Create model
         model = cls(
             hidden_size=model_cfg.get("hidden_size", 512),
             ff_size=model_cfg.get("ff_size", 1024),
@@ -250,21 +262,14 @@ class SignSegmentorInference(nn.Module):
             dropout=model_cfg.get("dropout", 0.2),
         )
 
-        # Load checkpoint
-        # NOTE: Using weights_only=False because PyTorch Lightning checkpoints from
-        # SignSegmentor contain many numpy types (dtypes, arrays, scalars) that are
-        # not in PyTorch's default safe list. The checkpoint is from a trusted
-        # research project. If loading untrusted checkpoints, consider validating
-        # the source or using a restricted unpickler.
-        checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
-
         # Get state dict - handle different checkpoint formats
         if "state_dict" in checkpoint:
             state_dict = checkpoint["state_dict"]
         else:
             state_dict = checkpoint
 
-        # Load weights (strict=False to allow missing training-only layers)
+        # Load weights (strict=False to allow missing training-only layers
+        # like mixer and gloss_layer which aren't needed for inference)
         model.load_state_dict(state_dict, strict=False)
         model.to(device)
         model.eval()

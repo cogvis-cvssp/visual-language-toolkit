@@ -176,7 +176,7 @@ class UnsupportedFormatError(FormatError):
         super().__init__(msg)
 
 
-class IOError(VLTKError):
+class VLTKIOError(VLTKError):
     """Input/Output operation errors.
 
     Raised when there are issues reading or writing files.
@@ -185,7 +185,7 @@ class IOError(VLTKError):
     pass
 
 
-class FileNotFoundError(IOError):
+class VLTKFileNotFoundError(VLTKIOError):
     """File not found error.
 
     Raised when a required file cannot be found.
@@ -262,8 +262,8 @@ __all__ = [
     "ValidationError",
     "FormatError",
     "UnsupportedFormatError",
-    "IOError",
-    "FileNotFoundError",
+    "VLTKIOError",
+    "VLTKFileNotFoundError",
     "MetricsError",
     "DependencyError",
     "AnnotationError",

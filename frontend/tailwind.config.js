@@ -21,8 +21,8 @@ export default {
     extend: {
       // Font families
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        sans: ['DM Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
 
       // Tight spacing scale (2/4/6/8 focused)
@@ -141,38 +141,43 @@ export default {
         },
       },
 
-      // Sharp, minimal shadows
+      // Deep shadows for dark mode + amber glow
       boxShadow: {
-        'sm': '0 1px 2px 0 rgb(0 0 0 / 0.1)',
-        'DEFAULT': '0 1px 3px 0 rgb(0 0 0 / 0.15), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
-        'md': '0 2px 4px -1px rgb(0 0 0 / 0.15), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-        'lg': '0 4px 6px -2px rgb(0 0 0 / 0.15), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-        'xl': '0 8px 10px -4px rgb(0 0 0 / 0.15), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+        'sm': '0 1px 3px 0 rgb(0 0 0 / 0.3)',
+        'DEFAULT': '0 2px 4px 0 rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.2)',
+        'md': '0 4px 8px -2px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.2)',
+        'lg': '0 8px 16px -4px rgb(0 0 0 / 0.45), 0 4px 6px -4px rgb(0 0 0 / 0.2)',
+        'xl': '0 12px 24px -6px rgb(0 0 0 / 0.5), 0 6px 10px -4px rgb(0 0 0 / 0.2)',
+        'glow': '0 0 20px -4px hsl(38 92% 58% / 0.4)',
         'sharp': '2px 2px 0 0 hsl(var(--border))',
         'sharp-sm': '1px 1px 0 0 hsl(var(--border))',
         'sharp-lg': '3px 3px 0 0 hsl(var(--border))',
-        'inner': 'inset 0 1px 2px 0 rgb(0 0 0 / 0.1)',
+        'inner': 'inset 0 1px 2px 0 rgb(0 0 0 / 0.15)',
         'none': '0 0 #0000',
       },
 
-      // Tighter font sizes
+      // Comfortable font sizes for research use
       fontSize: {
-        'xs': ['11px', { lineHeight: '1.4' }],
-        'sm': ['13px', { lineHeight: '1.5' }],
-        'base': ['14px', { lineHeight: '1.5' }],
-        'lg': ['16px', { lineHeight: '1.5' }],
-        'xl': ['18px', { lineHeight: '1.4' }],
-        '2xl': ['20px', { lineHeight: '1.3' }],
-        '3xl': ['24px', { lineHeight: '1.3' }],
-        '4xl': ['30px', { lineHeight: '1.2' }],
-        '5xl': ['36px', { lineHeight: '1.1' }],
+        'xs': ['12px', { lineHeight: '1.4' }],
+        'sm': ['14px', { lineHeight: '1.5' }],
+        'base': ['15px', { lineHeight: '1.6' }],
+        'lg': ['17px', { lineHeight: '1.5' }],
+        'xl': ['20px', { lineHeight: '1.4' }],
+        '2xl': ['24px', { lineHeight: '1.3' }],
+        '3xl': ['30px', { lineHeight: '1.3' }],
+        '4xl': ['36px', { lineHeight: '1.2' }],
+        '5xl': ['48px', { lineHeight: '1.1' }],
       },
 
       // Custom animations
       animation: {
-        'fade-in': 'fadeIn 150ms ease-out',
-        'slide-up': 'slideUp 150ms ease-out',
-        'slide-down': 'slideDown 150ms ease-out',
+        'fade-in': 'fadeIn 200ms ease-out',
+        'slide-up': 'slideUp 200ms ease-out',
+        'slide-down': 'slideDown 200ms ease-out',
+        'slide-left': 'slideLeft 200ms ease-out',
+        'slide-right': 'slideRight 200ms ease-out',
+        'scale-in': 'scaleIn 200ms ease-out',
+        'glow-pulse': 'glowPulse 2s ease-in-out infinite',
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'slide': 'slide 1s ease-in-out infinite',
       },
@@ -190,6 +195,22 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(-4px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        slideLeft: {
+          '0%': { opacity: '0', transform: 'translateX(4px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
+        },
+        slideRight: {
+          '0%': { opacity: '0', transform: 'translateX(-4px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
+        },
+        scaleIn: {
+          '0%': { opacity: '0', transform: 'scale(0.95)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        glowPulse: {
+          '0%, 100%': { boxShadow: '0 0 20px -4px hsl(38 92% 58% / 0.2)' },
+          '50%': { boxShadow: '0 0 20px -4px hsl(38 92% 58% / 0.6)' },
+        },
         slide: {
           '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(200%)' },
@@ -202,6 +223,8 @@ export default {
         '100': '100ms',
         '150': '150ms',
         '200': '200ms',
+        '300': '300ms',
+        '400': '400ms',
       },
 
       // Z-index scale

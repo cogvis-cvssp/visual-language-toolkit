@@ -1,8 +1,9 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import * as api from '@/api'
-import type { WorkspaceScanResponse, WorkspaceFileInfo, WorkspaceMatch } from '@/api'
+import type { WorkspaceScanResponse, WorkspaceFileInfo, WorkspaceMatch, WorkspaceListItem } from '@/api'
 import { useAppStore } from './appStore'
+import type { ExtractedFeatures } from './appStore'
 
 // ============================================================================
 // Workspace State Types
@@ -21,6 +22,10 @@ export interface WorkspaceState {
   counts: Record<string, number>
   annotatorId: string
 
+  // Multi-workspace state
+  workspaces: WorkspaceListItem[]
+  activeWorkspaceName: string | null
+
   // Actions
   scanDirectory: (path: string, recursive?: boolean) => Promise<void>
   uploadFiles: (files: File[]) => Promise<void>
@@ -30,6 +35,16 @@ export interface WorkspaceState {
   rescan: () => Promise<void>
   loadStatus: () => Promise<void>
   setAnnotatorId: (id: string) => Promise<void>
+
+  // Multi-workspace actions
+  listWorkspaces: () => Promise<void>
+  createWorkspace: (name: string, folderPath: string, recursive?: boolean) => Promise<void>
+  switchWorkspace: (name: string) => Promise<void>
+  deleteWorkspace: (name: string) => Promise<void>
+  renameWorkspace: (oldName: string, newName: string) => Promise<void>
+  detachVideo: (videoPath: string) => Promise<void>
+  reattachVideo: (videoPath: string) => Promise<void>
+  addVideoRef: (videoPath: string) => Promise<void>
 
   // Bridge to appStore
   _syncToAppStore: () => void
@@ -51,6 +66,8 @@ const defaultState = {
   scanError: null as string | null,
   counts: {} as Record<string, number>,
   annotatorId: '',
+  workspaces: [] as WorkspaceListItem[],
+  activeWorkspaceName: null as string | null,
 }
 
 // ============================================================================
@@ -64,6 +81,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
 
       /**
        * Apply a scan/status response to store state and sync to appStore.
+       * Also extracts workspace_name from the response when present.
        */
       _applyResponse: (response: WorkspaceScanResponse, type: 'directory' | 'upload' | 'url') => {
         set({
@@ -77,6 +95,8 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           annotatorId: response.annotator_id || get().annotatorId,
           isScanning: false,
           scanError: null,
+          // Update active workspace name when present in the response
+          ...(response.workspace_name ? { activeWorkspaceName: response.workspace_name } : {}),
         })
         get()._syncToAppStore()
       },
@@ -152,6 +172,145 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         }
       },
 
+      // ====================================================================
+      // Multi-workspace actions
+      // ====================================================================
+
+      /**
+       * Fetch the list of all workspaces from the server.
+       */
+      listWorkspaces: async () => {
+        try {
+          const response = await api.listWorkspaces()
+          set({
+            workspaces: response.workspaces,
+            activeWorkspaceName: response.active_workspace ?? get().activeWorkspaceName,
+          })
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Failed to list workspaces'
+          set({ scanError: message })
+        }
+      },
+
+      /**
+       * Create a new named workspace from a folder path.
+       * The new workspace becomes the active workspace.
+       */
+      createWorkspace: async (name: string, folderPath: string, recursive = true) => {
+        set({ isScanning: true, scanError: null })
+        try {
+          const response = await api.createWorkspace(name, folderPath, recursive)
+          get()._applyResponse(response, 'directory')
+          // Refresh workspace list
+          get().listWorkspaces()
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Failed to create workspace'
+          set({ isScanning: false, scanError: message })
+        }
+      },
+
+      /**
+       * Switch to a different workspace by name.
+       */
+      switchWorkspace: async (name: string) => {
+        set({ isScanning: true, scanError: null })
+        try {
+          const response = await api.switchWorkspace(name)
+          get()._applyResponse(response, 'directory')
+          // Refresh workspace list to update last_accessed
+          get().listWorkspaces()
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Failed to switch workspace'
+          set({ isScanning: false, scanError: message })
+        }
+      },
+
+      /**
+       * Delete a workspace configuration (does NOT delete files on disk).
+       * If the deleted workspace was active, reset state.
+       */
+      deleteWorkspace: async (name: string) => {
+        try {
+          await api.deleteWorkspace(name)
+          const isActive = get().activeWorkspaceName === name
+          // Remove from local list
+          set((state) => ({
+            workspaces: state.workspaces.filter((w) => w.name !== name),
+            // If we deleted the active workspace, reset state
+            ...(isActive ? {
+              ...defaultState,
+              workspaces: state.workspaces.filter((w) => w.name !== name),
+            } : {}),
+          }))
+          if (isActive) {
+            useAppStore.getState().clearDataSource()
+          }
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Failed to delete workspace'
+          set({ scanError: message })
+        }
+      },
+
+      /**
+       * Rename a workspace.
+       */
+      renameWorkspace: async (oldName: string, newName: string) => {
+        try {
+          await api.renameWorkspace(oldName, newName)
+          set((state) => ({
+            workspaces: state.workspaces.map((w) =>
+              w.name === oldName ? { ...w, name: newName } : w
+            ),
+            activeWorkspaceName: state.activeWorkspaceName === oldName ? newName : state.activeWorkspaceName,
+          }))
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Failed to rename workspace'
+          set({ scanError: message })
+        }
+      },
+
+      /**
+       * Detach (hide) a video from the active workspace.
+       */
+      detachVideo: async (videoPath: string) => {
+        try {
+          const response = await api.detachVideo(videoPath)
+          const currentType = get().sourceType
+          get()._applyResponse(response, currentType === 'none' ? 'directory' : currentType)
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Failed to detach video'
+          set({ scanError: message })
+        }
+      },
+
+      /**
+       * Re-attach a previously detached video.
+       */
+      reattachVideo: async (videoPath: string) => {
+        try {
+          const response = await api.reattachVideo(videoPath)
+          const currentType = get().sourceType
+          get()._applyResponse(response, currentType === 'none' ? 'directory' : currentType)
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Failed to reattach video'
+          set({ scanError: message })
+        }
+      },
+
+      /**
+       * Add an external video reference to the active workspace.
+       */
+      addVideoRef: async (videoPath: string) => {
+        try {
+          const response = await api.addVideoRef(videoPath)
+          const currentType = get().sourceType
+          get()._applyResponse(response, currentType === 'none' ? 'directory' : currentType)
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Failed to add video'
+          set({ scanError: message })
+        }
+      },
+
       /**
        * Clear all workspace data and reset to initial state.
        */
@@ -183,16 +342,29 @@ export const useWorkspaceStore = create<WorkspaceState>()(
 
       /**
        * Load current workspace status from the server (used on app startup).
+       * Retries once after a short delay if the server is not ready.
        */
       loadStatus: async () => {
-        try {
-          const response = await api.getWorkspaceStatus()
-          if (response.path) {
-            const currentType = get().sourceType
-            get()._applyResponse(response, currentType === 'none' ? 'directory' : currentType)
+        const tryLoad = async (): Promise<boolean> => {
+          try {
+            const response = await api.getWorkspaceStatus()
+            if (response.path) {
+              const currentType = get().sourceType
+              get()._applyResponse(response, currentType === 'none' ? 'directory' : currentType)
+              return true
+            }
+            return false
+          } catch {
+            return false
           }
-        } catch {
-          // Server may not have a workspace yet -- that's fine
+        }
+
+        // First attempt
+        const ok = await tryLoad()
+        if (!ok && get().sourcePath) {
+          // Retry after 2s -- server may still be starting
+          await new Promise((r) => setTimeout(r, 2000))
+          await tryLoad()
         }
       },
 
@@ -227,6 +399,20 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           rootPath: state.sourcePath,
           videos,
         })
+
+        // Bridge extracted features from workspace matches to appStore
+        for (const match of state.matches) {
+          if (match.features.length === 0) continue
+          const features: ExtractedFeatures = { videoPath: match.video.path }
+          for (const f of match.features) {
+            if (f.feature_type === 'mediapipe') features.mediapipe = f.path
+            else if (f.feature_type === 'wilor') features.wilor = f.path
+            else if (f.feature_type === 'smpl' || f.feature_type === 'nlf') features.nlf = f.path
+          }
+          if (features.mediapipe || features.wilor || features.nlf) {
+            appStore.addExtractedFeatures(features)
+          }
+        }
       },
     }),
     {
@@ -235,12 +421,27 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         sourcePath: state.sourcePath,
         sourceType: state.sourceType,
         annotatorId: state.annotatorId,
+        // Persist matches so videos appear immediately on page reload
+        matches: state.matches,
+        unmatchedVideos: state.unmatchedVideos,
+        unmatchedElan: state.unmatchedElan,
+        features: state.features,
+        counts: state.counts,
+        // Multi-workspace persistence
+        workspaces: state.workspaces,
+        activeWorkspaceName: state.activeWorkspaceName,
       }),
       onRehydrateStorage: () => (state) => {
-        // After restoring persisted state, load full data from server
-        if (state?.sourcePath && state.sourceType !== 'none') {
+        if (!state) return
+        // If we have persisted workspace data, sync to appStore immediately
+        // so videos are visible before the server responds
+        if (state.sourcePath && state.sourceType !== 'none') {
+          state._syncToAppStore()
+          // Then refresh from server in the background for latest data
           state.loadStatus()
         }
+        // Always refresh workspace list from server
+        state.listWorkspaces()
       },
     }
   )

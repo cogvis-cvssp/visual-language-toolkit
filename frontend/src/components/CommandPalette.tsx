@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Home,
-  Upload,
   Eye,
   BarChart3,
   Database,
@@ -21,7 +20,6 @@ import {
   Command,
   ArrowRight,
   X,
-  Wrench,
   Scissors,
 } from 'lucide-react'
 import { useAppStore } from '@/stores/appStore'
@@ -231,28 +229,18 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         action: () => navigate('/'),
       },
       {
-        id: 'nav-extract',
-        label: 'Go to Extract',
-        description: 'Extract pose features from videos',
-        category: 'navigate',
-        icon: Upload,
-        shortcut: 'G E',
-        keywords: ['pose', 'features', 'upload'],
-        action: () => navigate('/extract'),
-      },
-      {
-        id: 'nav-viewer',
-        label: 'Go to Viewer',
-        description: 'View and analyze pose data',
+        id: 'nav-annotate',
+        label: 'Go to Annotate',
+        description: 'View, analyze, and segment videos',
         category: 'navigate',
         icon: Eye,
         shortcut: 'G V',
-        keywords: ['watch', 'see', 'video', 'pose'],
-        action: () => navigate('/viewer'),
+        keywords: ['watch', 'see', 'video', 'pose', 'viewer', 'segment'],
+        action: () => navigate('/annotate'),
       },
       {
         id: 'nav-analysis',
-        label: 'Go to Analysis',
+        label: 'Go to Corpus Analysis',
         description: 'Linguistic analysis tools',
         category: 'navigate',
         icon: BarChart3,
@@ -261,14 +249,14 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         action: () => navigate('/analysis'),
       },
       {
-        id: 'nav-datasets',
-        label: 'Go to Datasets',
-        description: 'Browse and manage datasets',
+        id: 'nav-project',
+        label: 'Go to Project',
+        description: 'Browse and manage workspace',
         category: 'navigate',
         icon: Database,
         shortcut: 'G B',
-        keywords: ['data', 'browse', 'files'],
-        action: () => navigate('/datasets'),
+        keywords: ['data', 'browse', 'files', 'workspace', 'datasets'],
+        action: () => navigate('/'),
       },
       {
         id: 'nav-settings',
@@ -281,24 +269,14 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         action: () => navigate('/settings'),
       },
       {
-        id: 'nav-tools',
-        label: 'Go to Tools',
-        description: 'Browse available tools',
-        category: 'navigate',
-        icon: Wrench,
-        shortcut: 'G T',
-        keywords: ['tools', 'utilities'],
-        action: () => navigate('/tools'),
-      },
-      {
-        id: 'nav-segmenter',
-        label: 'Go to Segmenter',
+        id: 'nav-segment-mode',
+        label: 'Go to Segment Mode',
         description: 'Segment videos and compare predictions',
         category: 'navigate',
         icon: Scissors,
         shortcut: 'T',
-        keywords: ['segment', 'segmentation', 'boundaries', 'elan', 'annotation'],
-        action: () => navigate('/segmenter'),
+        keywords: ['segment', 'segmentation', 'boundaries', 'elan', 'annotation', 'segmenter'],
+        action: () => navigate('/annotate?mode=segment'),
       },
 
       // Actions
@@ -309,7 +287,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         category: 'actions',
         icon: Play,
         keywords: ['run', 'process', 'extract'],
-        action: () => navigate('/extract'),
+        action: () => navigate('/'),
       },
       {
         id: 'action-search-similarity',
@@ -334,7 +312,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         category: 'actions',
         icon: Download,
         keywords: ['save', 'download', 'export'],
-        action: () => navigate('/data'),
+        action: () => navigate('/'),
       },
       {
         id: 'action-run-analysis',
@@ -440,7 +418,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
             setSelectedAnalysisDataset(item.name)
             navigate('/analysis')
           } else if (item.type === 'video') {
-            navigate('/viewer')
+            navigate('/annotate')
           }
         },
       })

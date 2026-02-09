@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useSearchParams, Link, useNavigate } from 'react-router-dom'
+import { useSearchParams, Link } from 'react-router-dom'
 import {
   ScatterChart as ScatterIcon,
   Database,
@@ -34,7 +34,6 @@ import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/common/EmptyState'
 import { ErrorState } from '@/components/common/ErrorState'
 import { Spinner } from '@/components/common/LoadingState'
-import { PrerequisiteChecker } from '@/components/PrerequisiteChecker'
 import * as api from '@/api'
 
 // ============================================================================
@@ -81,7 +80,6 @@ function getColorForLabel(label: string, uniqueLabels: string[]): string {
 
 export function EmbeddingsAnalysis() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { setSelectedAnalysisDataset } = useAppStore()
 
@@ -96,24 +94,23 @@ export function EmbeddingsAnalysis() {
   const [maxSamples, setMaxSamples] = useState(200)
   const [selectedPoint, setSelectedPoint] = useState<SelectedPoint | null>(null)
   const [shouldFetch, setShouldFetch] = useState(false)
-  const [showPrerequisites, setShowPrerequisites] = useState(true)
 
-  // Sync URL with state
+
+  // Sync URL with state (read from window.location to avoid infinite loop)
   useEffect(() => {
     if (selectedDataset) {
-      const params = new URLSearchParams(searchParams)
+      const params = new URLSearchParams(window.location.search)
       params.set('dataset', selectedDataset)
       setSearchParams(params, { replace: true })
       setSelectedAnalysisDataset(selectedDataset)
     }
-  }, [selectedDataset, searchParams, setSearchParams, setSelectedAnalysisDataset])
+  }, [selectedDataset, setSearchParams, setSelectedAnalysisDataset])
 
   // Handle dataset change - reset state
   const handleDatasetChange = (dataset: string) => {
     setSelectedDataset(dataset)
     setShouldFetch(false)
     setSelectedPoint(null)
-    setShowPrerequisites(true)
   }
 
   // Check system status for GPU
@@ -312,18 +309,6 @@ export function EmbeddingsAnalysis() {
                 onSelectDataset={handleDatasetChange}
               />
             </div>
-
-            {/* Prerequisites Checker (when dataset selected) */}
-            {selectedDataset && showPrerequisites && (
-              <div className="border-t border-border pt-4">
-                <PrerequisiteChecker
-                  datasetName={selectedDataset}
-                  onReady={() => setShowPrerequisites(false)}
-                  onStartExtraction={() => navigate('/extract')}
-                  onComputeEmbeddings={handleVisualize}
-                />
-              </div>
-            )}
 
             {/* Projection Method */}
             <div>

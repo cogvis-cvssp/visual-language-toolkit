@@ -92,6 +92,14 @@ export function Settings() {
   const [cacheDir, setCacheDir] = useState('~/.cache/vltk')
   const [maxCacheSize, setMaxCacheSize] = useState(10)
 
+  // Accessibility settings
+  const [highContrastSegments, setHighContrastSegments] = useState(
+    () => localStorage.getItem('vltk-high-contrast-segments') === 'true'
+  )
+  const [reducedMotion, setReducedMotion] = useState(
+    () => localStorage.getItem('vltk-reduced-motion') === 'true'
+  )
+
   // API health check
   const {
     data: apiHealth,
@@ -228,7 +236,7 @@ export function Settings() {
                 <div>
                   {connectionStatus === 'error' && (
                     <>
-                      <p className="font-mono text-xs text-red-500">CONNECTION_FAILED</p>
+                      <p className="text-xs text-red-500">Connection failed</p>
                       <p className="text-[10px] text-muted-foreground">
                         Backend unreachable at {apiUrl}
                       </p>
@@ -236,7 +244,7 @@ export function Settings() {
                   )}
                   {connectionStatus === 'connected' && apiHealth && (
                     <>
-                      <p className="font-mono text-xs text-green-500">CONNECTED</p>
+                      <p className="text-xs text-green-500">Connected</p>
                       <p className="text-[10px] text-muted-foreground">
                         Last: {new Date(apiHealth.timestamp).toLocaleTimeString()}
                       </p>
@@ -244,7 +252,7 @@ export function Settings() {
                   )}
                   {connectionStatus === 'unknown' && (
                     <>
-                      <p className="font-mono text-xs">NOT_TESTED</p>
+                      <p className="text-xs">Not tested</p>
                       <p className="text-[10px] text-muted-foreground">
                         Click TEST to verify connection
                       </p>
@@ -258,7 +266,7 @@ export function Settings() {
             {backendVersion !== 'unknown' && (
               <div className="space-y-1">
                 <div className="flex justify-between items-center py-2 border-b border-border/50">
-                  <span className="text-[10px] font-mono text-muted-foreground">BACKEND_VERSION</span>
+                  <span className="text-[10px] text-muted-foreground">Backend version</span>
                   <span className="font-mono text-xs">{backendVersion}</span>
                 </div>
               </div>
@@ -451,10 +459,39 @@ export function Settings() {
               </div>
             </div>
 
+            {/* Accessibility */}
+            <div className="border-t border-border/50 pt-4">
+              <label className="text-[10px] font-mono text-muted-foreground block mb-2">
+                ACCESSIBILITY
+              </label>
+              <div className="space-y-3">
+                <Switch
+                  checked={highContrastSegments}
+                  onCheckedChange={(checked) => {
+                    setHighContrastSegments(checked)
+                    localStorage.setItem('vltk-high-contrast-segments', String(checked))
+                    document.documentElement.classList.toggle('high-contrast-segments', checked)
+                  }}
+                  label="HIGH_CONTRAST_SEGMENTS"
+                  description="Add hatching patterns to AI segments for color-independent distinction"
+                />
+                <Switch
+                  checked={reducedMotion}
+                  onCheckedChange={(checked) => {
+                    setReducedMotion(checked)
+                    localStorage.setItem('vltk-reduced-motion', String(checked))
+                    document.documentElement.classList.toggle('reduce-motion', checked)
+                  }}
+                  label="REDUCE_MOTION"
+                  description="Minimize animations and transitions throughout the UI"
+                />
+              </div>
+            </div>
+
             <div className="technical-panel p-3">
               <div className="flex items-center gap-2 mb-2">
                 <Monitor className="w-3 h-3" />
-                <span className="font-mono text-xs">DISPLAY_INFO</span>
+                <span className="text-xs">Display info</span>
               </div>
               <div className="space-y-1 text-[10px] font-mono text-muted-foreground">
                 <p>Resolution: {window.innerWidth}x{window.innerHeight}</p>
@@ -469,8 +506,8 @@ export function Settings() {
         return (
           <div className="space-y-4">
             <div>
-              <label className="text-[10px] font-mono text-muted-foreground block mb-1">
-                CACHE_DIR
+              <label className="text-[10px] text-muted-foreground block mb-1">
+                Cache directory
               </label>
               <Input
                 value={cacheDir}
@@ -481,8 +518,8 @@ export function Settings() {
             </div>
 
             <div>
-              <label className="text-[10px] font-mono text-muted-foreground block mb-1">
-                MAX_CACHE_SIZE_GB
+              <label className="text-[10px] text-muted-foreground block mb-1">
+                Max cache size (GB)
               </label>
               <Input
                 type="number"
@@ -496,7 +533,7 @@ export function Settings() {
             <div className="technical-panel p-3">
               <div className="flex items-center gap-2 mb-2">
                 <Database className="w-3 h-3" />
-                <span className="font-mono text-xs">STORAGE_STATUS</span>
+                <span className="text-xs">Storage status</span>
               </div>
               <div className="space-y-1 text-[10px] font-mono text-muted-foreground">
                 <p>LocalStorage: {(localStorage.length * 2 / 1024).toFixed(1)}KB used</p>
@@ -505,7 +542,7 @@ export function Settings() {
             </div>
 
             <div className="space-y-2 pt-2 border-t border-border/50">
-              <p className="text-[10px] font-mono text-muted-foreground mb-2">CLEAR_OPTIONS</p>
+              <p className="text-[10px] text-muted-foreground mb-2">Clear options</p>
 
               {/* Clear Browser Cache */}
               <Button
@@ -519,7 +556,7 @@ export function Settings() {
                 }}
               >
                 <RotateCcw className="w-3 h-3 mr-2" />
-                CLEAR_BROWSER_CACHE
+                Clear browser cache
               </Button>
 
               {/* Clear Workspace */}
@@ -531,7 +568,7 @@ export function Settings() {
                 disabled={dataSource.type === 'none'}
               >
                 <Trash2 className="w-3 h-3 mr-2" />
-                CLEAR_WORKSPACE
+                Clear workspace
                 {dataSource.type !== 'none' && (
                   <span className="ml-auto text-muted-foreground">
                     ({dataSource.videos.length} videos)
@@ -555,7 +592,7 @@ export function Settings() {
                 }}
               >
                 <Trash2 className="w-3 h-3 mr-2" />
-                FULL_RESET
+                Full reset
               </Button>
             </div>
           </div>
@@ -569,24 +606,24 @@ export function Settings() {
               <table className="w-full">
                 <tbody>
                   <tr>
-                    <td className="text-muted-foreground">FRONTEND</td>
+                    <td className="text-muted-foreground">Frontend</td>
                     <td className="text-right">{APP_VERSION}</td>
                   </tr>
                   <tr>
-                    <td className="text-muted-foreground">BACKEND</td>
+                    <td className="text-muted-foreground">Backend</td>
                     <td className="text-right">
                       {backendVersion}
                     </td>
                   </tr>
                   <tr>
-                    <td className="text-muted-foreground">STATUS</td>
+                    <td className="text-muted-foreground">Status</td>
                     <td className="text-right">
                       {hasHealthError ? (
-                        <span className="text-red-500">OFFLINE</span>
+                        <span className="text-red-500">Offline</span>
                       ) : apiHealth ? (
-                        <span className="text-green-500">ONLINE</span>
+                        <span className="text-green-500">Online</span>
                       ) : (
-                        <span>UNKNOWN</span>
+                        <span>Unknown</span>
                       )}
                     </td>
                   </tr>
@@ -613,7 +650,7 @@ export function Settings() {
               >
                 <div className="flex items-center gap-2">
                   <Terminal className="w-4 h-4" />
-                  <span className="font-mono text-xs">GITHUB</span>
+                  <span className="text-xs">GitHub</span>
                 </div>
                 <ExternalLink className="w-3 h-3 text-muted-foreground" />
               </a>
@@ -625,7 +662,7 @@ export function Settings() {
               >
                 <div className="flex items-center gap-2">
                   <Info className="w-4 h-4" />
-                  <span className="font-mono text-xs">DOCUMENTATION</span>
+                  <span className="text-xs">Documentation</span>
                 </div>
                 <ExternalLink className="w-3 h-3 text-muted-foreground" />
               </a>
@@ -650,7 +687,7 @@ export function Settings() {
         <div className="p-4 border-b">
           <div className="flex items-center gap-2">
             <Settings2 className="w-4 h-4 text-primary" />
-            <span className="font-mono text-sm font-medium">SETTINGS</span>
+            <span className="text-sm font-medium">Settings</span>
           </div>
         </div>
 
@@ -713,7 +750,7 @@ export function Settings() {
         <div className="flex-1 overflow-auto p-6">
           <Card variant="technical" className="max-w-xl">
             <CardHeader className="py-3 px-4">
-              <CardTitle className="text-xs font-mono">CONFIGURATION</CardTitle>
+              <CardTitle className="text-xs">Configuration</CardTitle>
             </CardHeader>
             <CardContent className="p-4">{renderSection()}</CardContent>
           </Card>

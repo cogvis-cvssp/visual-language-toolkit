@@ -362,6 +362,21 @@ export async function getElanInfo(path: string): Promise<ElanFileInfo> {
   return fetchAPI(`/segments/elan-info?path=${encodeURIComponent(path)}`)
 }
 
+// New Annotation (create blank ELAN)
+export interface NewAnnotationResponse {
+  session_id: string
+  created_at: string
+  segment_count: number
+  source_path: string | null
+  video_path: string | null
+}
+
+export async function createNewAnnotation(videoPath: string): Promise<NewAnnotationResponse> {
+  return fetchAPI(`/segments/new-annotation?video_path=${encodeURIComponent(videoPath)}`, {
+    method: 'POST',
+  })
+}
+
 // Datasets
 export async function listDatasets(): Promise<DatasetInfo[]> {
   return fetchAPI('/datasets/list')
@@ -974,6 +989,7 @@ export interface WorkspaceFileInfo {
   extension: string
   size_mb: number
   type: 'video' | 'elan' | 'features'
+  feature_type?: string | null  // "wilor", "smpl", "mediapipe"
   fps?: number
   duration_sec?: number
 }
@@ -992,6 +1008,7 @@ export interface WorkspaceMatch {
  * Response from workspace scan / rescan / status endpoints.
  */
 export interface WorkspaceScanResponse {
+  workspace_name: string
   path: string
   matches: WorkspaceMatch[]
   unmatched_videos: WorkspaceFileInfo[]
@@ -999,6 +1016,24 @@ export interface WorkspaceScanResponse {
   features: WorkspaceFileInfo[]
   counts: Record<string, number>
   annotator_id: string
+}
+
+/**
+ * Summary of a workspace for the list endpoint.
+ */
+export interface WorkspaceListItem {
+  name: string
+  folder_path: string
+  video_count: number
+  last_accessed: string
+}
+
+/**
+ * Response from the workspace list endpoint.
+ */
+export interface WorkspaceListResponse {
+  workspaces: WorkspaceListItem[]
+  active_workspace: string | null
 }
 
 export type WorkspaceStatusResponse = WorkspaceScanResponse
@@ -1095,6 +1130,107 @@ export async function setAnnotatorId(
   return fetchAPI('/workspace/annotator', {
     method: 'PUT',
     body: JSON.stringify({ annotator_id: annotatorId }),
+  })
+}
+
+// ============================================================================
+// Multi-Workspace API
+// ============================================================================
+
+/**
+ * List all workspaces with summary info.
+ */
+export async function listWorkspaces(): Promise<WorkspaceListResponse> {
+  return fetchAPI('/workspace/list')
+}
+
+/**
+ * Create a new named workspace from a folder path.
+ * Scans the folder and returns the initial scan response.
+ */
+export async function createWorkspace(
+  name: string,
+  folderPath: string,
+  recursive = true
+): Promise<WorkspaceScanResponse> {
+  return fetchAPI('/workspace/create', {
+    method: 'POST',
+    body: JSON.stringify({ name, folder_path: folderPath, recursive }),
+  })
+}
+
+/**
+ * Switch to a different workspace by name.
+ * Returns the scan response for the newly active workspace.
+ */
+export async function switchWorkspace(
+  name: string
+): Promise<WorkspaceScanResponse> {
+  return fetchAPI('/workspace/switch', {
+    method: 'POST',
+    body: JSON.stringify({ name }),
+  })
+}
+
+/**
+ * Delete a workspace configuration (does NOT delete files on disk).
+ */
+export async function deleteWorkspace(
+  name: string
+): Promise<{ status: string; name: string }> {
+  return fetchAPI(`/workspace/${encodeURIComponent(name)}`, {
+    method: 'DELETE',
+  })
+}
+
+/**
+ * Rename a workspace.
+ */
+export async function renameWorkspace(
+  oldName: string,
+  newName: string
+): Promise<{ status: string; new_name: string }> {
+  return fetchAPI('/workspace/rename', {
+    method: 'PUT',
+    body: JSON.stringify({ old_name: oldName, new_name: newName }),
+  })
+}
+
+/**
+ * Detach (hide) a video from the active workspace.
+ * The file is NOT deleted -- only removed from workspace view.
+ */
+export async function detachVideo(
+  videoPath: string
+): Promise<WorkspaceScanResponse> {
+  return fetchAPI('/workspace/detach-video', {
+    method: 'POST',
+    body: JSON.stringify({ video_path: videoPath }),
+  })
+}
+
+/**
+ * Re-attach a previously detached video in the active workspace.
+ */
+export async function reattachVideo(
+  videoPath: string
+): Promise<WorkspaceScanResponse> {
+  return fetchAPI('/workspace/reattach-video', {
+    method: 'POST',
+    body: JSON.stringify({ video_path: videoPath }),
+  })
+}
+
+/**
+ * Add an external video reference to the active workspace.
+ * The video can be located outside the workspace folder.
+ */
+export async function addVideoRef(
+  videoPath: string
+): Promise<WorkspaceScanResponse> {
+  return fetchAPI('/workspace/add-video', {
+    method: 'POST',
+    body: JSON.stringify({ video_path: videoPath }),
   })
 }
 

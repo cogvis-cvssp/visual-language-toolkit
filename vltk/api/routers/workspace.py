@@ -1,5 +1,5 @@
 """
-Workspace router for simplified data ingestion.
+Workspace router for simplified data ingestion with multi-workspace support.
 
 Users point to a directory (or upload files, or provide URLs) containing videos
 and optionally ELAN annotation files. The system auto-discovers and matches them
@@ -13,7 +13,12 @@ Matching algorithm:
    ``video1_annotations.eaf`` matches ``video1.mp4``.
 5. Same-directory matches are preferred on collision.
 
-Persistence: workspace state is stored in ``~/.vltk/workspace.json``.
+Multi-workspace model:
+- Multiple named workspaces stored in ``~/.vltk/workspaces.json``
+- One "active workspace" at a time; all existing endpoints operate on it
+- Videos are referenced by path (never copied or deleted)
+- Detaching a video hides it from the workspace without deleting the file
+- Migration from old ``workspace.json`` to new format is automatic
 """
 
 from __future__ import annotations
@@ -22,6 +27,7 @@ import asyncio
 import json
 import logging
 import shutil
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -29,12 +35,22 @@ from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from vltk.api.dependencies import safe_error_detail, validate_path
 from vltk.api.models import (
+    AddVideoRefRequest,
+    CreateWorkspaceRequest,
+    DetachVideoRequest,
+    RenameWorkspaceRequest,
+    SwitchWorkspaceRequest,
+    VideoRef,
+    WorkspaceConfig,
     WorkspaceFetchUrlRequest,
     WorkspaceFileInfo,
+    WorkspaceListItem,
+    WorkspaceListResponse,
     WorkspaceManualMatchRequest,
     WorkspaceMatch,
     WorkspaceScanRequest,
     WorkspaceScanResponse,
+    WorkspacesFile,
 )
 from vltk.api.security import sanitize_filename
 
@@ -46,80 +62,49 @@ router = APIRouter(prefix="/api/workspace", tags=["workspace"])
 # Constants
 # ---------------------------------------------------------------------------
 
-VIDEO_EXTENSIONS: frozenset[str] = frozenset({".mp4", ".mov", ".avi", ".mkv", ".webm"})
+VIDEO_EXTENSIONS: frozenset[str] = frozenset(
+    {".mp4", ".mov", ".avi", ".mkv", ".webm"}
+)
 ELAN_EXTENSIONS: frozenset[str] = frozenset({".eaf"})
 FEATURE_EXTENSIONS: frozenset[str] = frozenset({".h5", ".hdf5"})
 
-ALL_EXTENSIONS: frozenset[str] = VIDEO_EXTENSIONS | ELAN_EXTENSIONS | FEATURE_EXTENSIONS
+ALL_EXTENSIONS: frozenset[str] = (
+    VIDEO_EXTENSIONS | ELAN_EXTENSIONS | FEATURE_EXTENSIONS
+)
 
 MAX_SCAN_DEPTH = 3
 MAX_UPLOAD_SIZE_MB = 500
+MAX_WORKSPACES = 50
+
+# Known feature-type suffixes (order matters: longer suffixes first)
+_FEATURE_SUFFIXES: tuple[tuple[str, str], ...] = (
+    ("_mediapipe", "mediapipe"),
+    ("_smplx", "smpl"),
+    ("_smpl", "smpl"),
+    ("_nlf", "smpl"),
+    ("_wilor", "wilor"),
+    ("_hamer", "wilor"),
+    ("_angles", "mediapipe"),
+)
+
+
+def _detect_feature_type(filename: str) -> str | None:
+    """Detect the feature type from a feature filename.
+
+    Returns ``"wilor"``, ``"smpl"``, ``"mediapipe"``, or ``None``.
+    """
+    stem = Path(filename).stem.lower()
+    for suffix, ftype in _FEATURE_SUFFIXES:
+        if stem.endswith(suffix):
+            return ftype
+    return None
+
 
 # Persistence / upload paths (under user home)
 _VLTK_DIR = Path.home() / ".vltk"
-WORKSPACE_JSON = _VLTK_DIR / "workspace.json"
+WORKSPACE_JSON = _VLTK_DIR / "workspace.json"  # old single-workspace file
+WORKSPACES_JSON = _VLTK_DIR / "workspaces.json"  # new multi-workspace file
 UPLOAD_DIR = _VLTK_DIR / "uploads"
-
-# ---------------------------------------------------------------------------
-# In-memory workspace state
-# ---------------------------------------------------------------------------
-
-_workspace_state: dict[str, Any] = {
-    "path": None,
-    "matches": [],
-    "unmatched_videos": [],
-    "unmatched_elan": [],
-    "features": [],
-    "manual_overrides": {},  # video_path -> elan_path | None
-    "upload_dir": None,
-    "annotator_id": "",
-}
-
-_state_loaded = False
-
-
-# ---------------------------------------------------------------------------
-# Persistence helpers
-# ---------------------------------------------------------------------------
-
-
-def _save_state() -> None:
-    """Persist workspace state to ``~/.vltk/workspace.json``."""
-    try:
-        _VLTK_DIR.mkdir(parents=True, exist_ok=True)
-        with open(WORKSPACE_JSON, "w") as fh:
-            json.dump(_workspace_state, fh, indent=2, default=str)
-    except OSError:
-        logger.exception("Failed to persist workspace state")
-
-
-def _load_state() -> None:
-    """Load workspace state from disk on first access."""
-    global _state_loaded
-    if _state_loaded:
-        return
-    _state_loaded = True
-    if not WORKSPACE_JSON.exists():
-        return
-    try:
-        with open(WORKSPACE_JSON) as fh:
-            data = json.load(fh)
-        # Only restore fields we expect (ignore stale keys)
-        for key in (
-            "path",
-            "matches",
-            "unmatched_videos",
-            "unmatched_elan",
-            "features",
-            "manual_overrides",
-            "upload_dir",
-            "annotator_id",
-        ):
-            if key in data:
-                _workspace_state[key] = data[key]
-        logger.info("Loaded workspace state from %s", WORKSPACE_JSON)
-    except (OSError, json.JSONDecodeError):
-        logger.exception("Failed to load workspace state; starting fresh")
 
 
 # ---------------------------------------------------------------------------
@@ -134,6 +119,10 @@ def _file_info(path: Path, file_type: str) -> WorkspaceFileInfo:
     except OSError:
         size_mb = 0.0
 
+    feature_type = (
+        _detect_feature_type(path.name) if file_type == "features" else None
+    )
+
     return WorkspaceFileInfo(
         path=str(path),
         name=path.name,
@@ -141,6 +130,7 @@ def _file_info(path: Path, file_type: str) -> WorkspaceFileInfo:
         extension=path.suffix.lower(),
         size_mb=round(size_mb, 2),
         type=file_type,
+        feature_type=feature_type,
     )
 
 
@@ -151,7 +141,11 @@ def _file_info(path: Path, file_type: str) -> WorkspaceFileInfo:
 
 def _scan_directory(
     root: Path, recursive: bool
-) -> tuple[list[WorkspaceFileInfo], list[WorkspaceFileInfo], list[WorkspaceFileInfo]]:
+) -> tuple[
+    list[WorkspaceFileInfo],
+    list[WorkspaceFileInfo],
+    list[WorkspaceFileInfo],
+]:
     """Walk *root*, classify files, and return (videos, elan, features).
 
     When *recursive* is ``True`` the walk is bounded to ``MAX_SCAN_DEPTH``
@@ -175,7 +169,6 @@ def _scan_directory(
 
         for entry in entries:
             if entry.name.startswith("."):
-                # Skip hidden files / directories
                 continue
             if entry.is_dir():
                 if recursive and depth < MAX_SCAN_DEPTH:
@@ -206,7 +199,11 @@ def _auto_match(
     elan_files: list[WorkspaceFileInfo],
     feature_files: list[WorkspaceFileInfo],
     manual_overrides: dict[str, str | None],
-) -> tuple[list[WorkspaceMatch], list[WorkspaceFileInfo], list[WorkspaceFileInfo]]:
+) -> tuple[
+    list[WorkspaceMatch],
+    list[WorkspaceFileInfo],
+    list[WorkspaceFileInfo],
+]:
     """Match videos to ELAN annotation files by filename stem.
 
     Returns ``(matches, unmatched_videos, unmatched_elan)``.
@@ -217,44 +214,45 @@ def _auto_match(
     for ef in elan_files:
         stem_lower = ef.stem.lower()
         elan_index.setdefault(stem_lower, []).append(ef)
-        # Also index with ``_annotations`` suffix stripped so that
-        # ``video1_annotations.eaf`` can match ``video1.mp4``.
         if stem_lower.endswith("_annotations"):
             stripped = stem_lower[: -len("_annotations")]
             elan_index.setdefault(stripped, []).append(ef)
 
-    # Build feature index similarly
+    # Build feature index: exact stem + prefix-stripped stem
     feat_index: dict[str, list[WorkspaceFileInfo]] = {}
     for ff in feature_files:
-        feat_index.setdefault(ff.stem.lower(), []).append(ff)
+        stem_lower = ff.stem.lower()
+        feat_index.setdefault(stem_lower, []).append(ff)
+        for suffix, _ in _FEATURE_SUFFIXES:
+            if stem_lower.endswith(suffix):
+                base_stem = stem_lower[: -len(suffix)]
+                feat_index.setdefault(base_stem, []).append(ff)
+                break
 
-    # Track which ELAN files have been consumed (by path)
     used_elan_paths: set[str] = set()
-
     matches: list[WorkspaceMatch] = []
     unmatched_videos: list[WorkspaceFileInfo] = []
 
     for video in videos:
         matched_elan: WorkspaceFileInfo | None = None
 
-        # 1. Manual override takes priority
         if video.path in manual_overrides:
             override_path = manual_overrides[video.path]
             if override_path is not None:
-                # Find the WorkspaceFileInfo for the override
                 for ef in elan_files:
                     if ef.path == override_path:
                         matched_elan = ef
                         break
-            # If override_path is None the user explicitly unpaired it.
         else:
-            # 2. Automatic stem lookup
             stem_lower = video.stem.lower()
             candidates = elan_index.get(stem_lower, [])
             if candidates:
-                # Prefer same-directory match
                 video_dir = str(Path(video.path).parent)
-                same_dir = [c for c in candidates if str(Path(c.path).parent) == video_dir]
+                same_dir = [
+                    c
+                    for c in candidates
+                    if str(Path(c.path).parent) == video_dir
+                ]
                 chosen = same_dir[0] if same_dir else candidates[0]
                 if chosen.path not in used_elan_paths:
                     matched_elan = chosen
@@ -262,7 +260,6 @@ def _auto_match(
         if matched_elan is not None:
             used_elan_paths.add(matched_elan.path)
 
-        # Associate feature files with the same stem
         matched_features = feat_index.get(video.stem.lower(), [])
 
         match = WorkspaceMatch(
@@ -273,58 +270,13 @@ def _auto_match(
         if matched_elan is not None or matched_features:
             matches.append(match)
         else:
-            # Still create a match entry for videos without annotations
             matches.append(match)
 
-    # Unmatched ELAN files
-    unmatched_elan = [ef for ef in elan_files if ef.path not in used_elan_paths]
+    unmatched_elan = [
+        ef for ef in elan_files if ef.path not in used_elan_paths
+    ]
 
     return matches, unmatched_videos, unmatched_elan
-
-
-# ---------------------------------------------------------------------------
-# Build a scan response from current state
-# ---------------------------------------------------------------------------
-
-
-def _build_response() -> WorkspaceScanResponse:
-    """Build a ``WorkspaceScanResponse`` from in-memory state."""
-    # Deserialise stored dicts back into Pydantic models where needed
-    matches_raw = _workspace_state.get("matches", [])
-    matches = [m if isinstance(m, WorkspaceMatch) else WorkspaceMatch(**m) for m in matches_raw]
-    unmatched_videos_raw = _workspace_state.get("unmatched_videos", [])
-    unmatched_videos = [
-        v if isinstance(v, WorkspaceFileInfo) else WorkspaceFileInfo(**v)
-        for v in unmatched_videos_raw
-    ]
-    unmatched_elan_raw = _workspace_state.get("unmatched_elan", [])
-    unmatched_elan = [
-        e if isinstance(e, WorkspaceFileInfo) else WorkspaceFileInfo(**e)
-        for e in unmatched_elan_raw
-    ]
-    features_raw = _workspace_state.get("features", [])
-    features = [
-        f if isinstance(f, WorkspaceFileInfo) else WorkspaceFileInfo(**f) for f in features_raw
-    ]
-
-    total_videos = len(matches) + len(unmatched_videos)
-    total_elan = sum(1 for m in matches if m.elan is not None) + len(unmatched_elan)
-    matched_count = sum(1 for m in matches if m.elan is not None)
-
-    return WorkspaceScanResponse(
-        path=_workspace_state.get("path") or "",
-        matches=matches,
-        unmatched_videos=unmatched_videos,
-        unmatched_elan=unmatched_elan,
-        features=features,
-        counts={
-            "videos": total_videos,
-            "elan": total_elan,
-            "matched": matched_count,
-            "features": len(features),
-        },
-        annotator_id=_workspace_state.get("annotator_id", ""),
-    )
 
 
 # ---------------------------------------------------------------------------
@@ -345,8 +297,565 @@ def _serialise_list(items: list) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------------------
+# WorkspacesManager -- multi-workspace persistence and state
+# ---------------------------------------------------------------------------
+
+
+def _now_iso() -> str:
+    """Return current UTC time in ISO format."""
+    return datetime.now(timezone.utc).isoformat()
+
+
+class WorkspacesManager:
+    """Manages multiple named workspaces with disk persistence.
+
+    State is stored in ``~/.vltk/workspaces.json``. On first load, the
+    manager checks for the old single-workspace file and migrates it.
+    """
+
+    def __init__(self) -> None:
+        self._data: WorkspacesFile = WorkspacesFile()
+        self._loaded = False
+        # In-memory cache of scan results for the active workspace.
+        # Keys: matches, unmatched_videos, unmatched_elan, features, upload_dir
+        self._scan_cache: dict[str, Any] = self._empty_scan_cache()
+
+    @staticmethod
+    def _empty_scan_cache() -> dict[str, Any]:
+        return {
+            "matches": [],
+            "unmatched_videos": [],
+            "unmatched_elan": [],
+            "features": [],
+            "upload_dir": None,
+        }
+
+    # -- Persistence --------------------------------------------------------
+
+    def load(self) -> None:
+        """Load workspaces from disk (once)."""
+        if self._loaded:
+            return
+        self._loaded = True
+
+        # Try migration first
+        self._migrate_v0_to_v1()
+
+        if not WORKSPACES_JSON.exists():
+            return
+        try:
+            with open(WORKSPACES_JSON) as fh:
+                raw = json.load(fh)
+            self._data = WorkspacesFile(**raw)
+            logger.info(
+                "Loaded %d workspace(s) from %s",
+                len(self._data.workspaces),
+                WORKSPACES_JSON,
+            )
+        except (OSError, json.JSONDecodeError, Exception):
+            logger.exception(
+                "Failed to load workspaces; starting fresh"
+            )
+
+    def save(self) -> None:
+        """Persist all workspace configs to disk (blocking)."""
+        try:
+            _VLTK_DIR.mkdir(parents=True, exist_ok=True)
+            with open(WORKSPACES_JSON, "w") as fh:
+                json.dump(
+                    self._data.model_dump(), fh, indent=2, default=str
+                )
+        except OSError:
+            logger.exception("Failed to persist workspaces")
+
+    def _migrate_v0_to_v1(self) -> None:
+        """Migrate old ``workspace.json`` to new multi-workspace format.
+
+        The old workspace becomes the "Default" workspace.
+        The old file is never deleted.
+        """
+        if WORKSPACES_JSON.exists() or not WORKSPACE_JSON.exists():
+            return
+        try:
+            with open(WORKSPACE_JSON) as fh:
+                old_data = json.load(fh)
+            name = "Default"
+            now = _now_iso()
+            config = WorkspaceConfig(
+                name=name,
+                folder_path=old_data.get("path") or "",
+                created_at=now,
+                last_accessed=now,
+                annotator_id=old_data.get("annotator_id", ""),
+                video_refs=[],
+                manual_overrides=old_data.get("manual_overrides", {}),
+                scan_config={"recursive": True},
+            )
+            self._data = WorkspacesFile(
+                version=1,
+                active_workspace=name,
+                workspaces={name: config},
+            )
+            self.save()
+            logger.info(
+                "Migrated old workspace.json to workspaces.json"
+            )
+        except (OSError, json.JSONDecodeError):
+            logger.exception("Migration from v0 workspace failed")
+
+    # -- Active workspace ---------------------------------------------------
+
+    @property
+    def active_name(self) -> str | None:
+        return self._data.active_workspace
+
+    @property
+    def active(self) -> WorkspaceConfig | None:
+        name = self._data.active_workspace
+        if name is None:
+            return None
+        return self._data.workspaces.get(name)
+
+    def _require_active(self) -> WorkspaceConfig:
+        ws = self.active
+        if ws is None:
+            raise HTTPException(
+                400,
+                "No active workspace. Create or switch to one first.",
+            )
+        return ws
+
+    # -- CRUD ---------------------------------------------------------------
+
+    def list_workspaces(self) -> WorkspaceListResponse:
+        items: list[WorkspaceListItem] = []
+        for ws in self._data.workspaces.values():
+            active_count = sum(
+                1 for vr in ws.video_refs if not vr.detached
+            )
+            items.append(
+                WorkspaceListItem(
+                    name=ws.name,
+                    folder_path=ws.folder_path,
+                    video_count=active_count,
+                    last_accessed=ws.last_accessed,
+                )
+            )
+        return WorkspaceListResponse(
+            workspaces=items,
+            active_workspace=self._data.active_workspace,
+        )
+
+    def create_workspace(
+        self, name: str, folder_path: str, recursive: bool = True
+    ) -> WorkspaceConfig:
+        if name in self._data.workspaces:
+            raise HTTPException(
+                409, f"Workspace '{name}' already exists"
+            )
+        if len(self._data.workspaces) >= MAX_WORKSPACES:
+            raise HTTPException(
+                400,
+                f"Maximum number of workspaces ({MAX_WORKSPACES}) reached",
+            )
+        now = _now_iso()
+        config = WorkspaceConfig(
+            name=name,
+            folder_path=folder_path,
+            created_at=now,
+            last_accessed=now,
+            scan_config={"recursive": recursive},
+        )
+        self._data.workspaces[name] = config
+        self._data.active_workspace = name
+        self._scan_cache = self._empty_scan_cache()
+        return config
+
+    def switch_workspace(self, name: str) -> WorkspaceConfig:
+        if name not in self._data.workspaces:
+            raise HTTPException(
+                404, f"Workspace '{name}' not found"
+            )
+        self._data.active_workspace = name
+        ws = self._data.workspaces[name]
+        ws.last_accessed = _now_iso()
+        self._scan_cache = self._empty_scan_cache()
+        return ws
+
+    def delete_workspace(self, name: str) -> None:
+        if name not in self._data.workspaces:
+            raise HTTPException(
+                404, f"Workspace '{name}' not found"
+            )
+        del self._data.workspaces[name]
+        if self._data.active_workspace == name:
+            # Switch to another workspace if available
+            remaining = list(self._data.workspaces.keys())
+            self._data.active_workspace = (
+                remaining[0] if remaining else None
+            )
+            self._scan_cache = self._empty_scan_cache()
+
+    def rename_workspace(
+        self, old_name: str, new_name: str
+    ) -> WorkspaceConfig:
+        if old_name not in self._data.workspaces:
+            raise HTTPException(
+                404, f"Workspace '{old_name}' not found"
+            )
+        if new_name in self._data.workspaces:
+            raise HTTPException(
+                409, f"Workspace '{new_name}' already exists"
+            )
+        ws = self._data.workspaces.pop(old_name)
+        ws.name = new_name
+        self._data.workspaces[new_name] = ws
+        if self._data.active_workspace == old_name:
+            self._data.active_workspace = new_name
+        return ws
+
+    # -- Video ref management -----------------------------------------------
+
+    def detach_video(self, video_path: str) -> None:
+        ws = self._require_active()
+        for ref in ws.video_refs:
+            if ref.path == video_path:
+                ref.detached = True
+                return
+        raise HTTPException(
+            404, "Video not found in active workspace"
+        )
+
+    def reattach_video(self, video_path: str) -> None:
+        ws = self._require_active()
+        for ref in ws.video_refs:
+            if ref.path == video_path:
+                if not Path(video_path).exists():
+                    raise HTTPException(
+                        404,
+                        "Cannot reattach: file no longer exists on disk",
+                    )
+                ref.detached = False
+                return
+        raise HTTPException(
+            404, "Video not found in active workspace"
+        )
+
+    def add_video_ref(self, video_path: str) -> None:
+        ws = self._require_active()
+        # Check if already referenced
+        for ref in ws.video_refs:
+            if ref.path == video_path:
+                # If it was detached, reattach it
+                ref.detached = False
+                return
+        ws.video_refs.append(VideoRef(path=video_path, detached=False))
+
+    # -- Scan & match helpers -----------------------------------------------
+
+    def merge_video_refs(
+        self,
+        ws: WorkspaceConfig,
+        discovered_videos: list[WorkspaceFileInfo],
+    ) -> list[WorkspaceFileInfo]:
+        """Merge discovered videos with existing video_refs.
+
+        - New videos get added as active refs.
+        - Detached videos are excluded from the returned list.
+        - Externally-added refs (not in scan results) are included
+          if the file still exists.
+
+        Returns the list of *active* videos for matching.
+        """
+        existing_paths = {ref.path for ref in ws.video_refs}
+        detached_paths = {
+            ref.path for ref in ws.video_refs if ref.detached
+        }
+
+        # Add newly discovered videos to refs
+        for v in discovered_videos:
+            if v.path not in existing_paths:
+                ws.video_refs.append(
+                    VideoRef(path=v.path, detached=False)
+                )
+                existing_paths.add(v.path)
+
+        # Build active video list: discovered + external refs, minus detached
+        discovered_map = {v.path: v for v in discovered_videos}
+        active_videos: list[WorkspaceFileInfo] = []
+
+        for ref in ws.video_refs:
+            if ref.detached:
+                continue
+            if ref.path in discovered_map:
+                active_videos.append(discovered_map[ref.path])
+            else:
+                # Externally-added video -- build file info if it exists
+                p = Path(ref.path)
+                if p.is_file():
+                    active_videos.append(_file_info(p, "video"))
+
+        return active_videos
+
+    def update_scan_cache(
+        self,
+        matches: list[WorkspaceMatch],
+        unmatched_videos: list[WorkspaceFileInfo],
+        unmatched_elan: list[WorkspaceFileInfo],
+        features: list[WorkspaceFileInfo],
+    ) -> None:
+        """Store scan results in the in-memory cache."""
+        self._scan_cache["matches"] = _serialise_list(matches)
+        self._scan_cache["unmatched_videos"] = _serialise_list(
+            unmatched_videos
+        )
+        self._scan_cache["unmatched_elan"] = _serialise_list(
+            unmatched_elan
+        )
+        self._scan_cache["features"] = _serialise_list(features)
+
+    def build_response(self) -> WorkspaceScanResponse:
+        """Build a ``WorkspaceScanResponse`` from current state."""
+        ws = self.active
+
+        matches_raw = self._scan_cache.get("matches", [])
+        matches = [
+            m if isinstance(m, WorkspaceMatch) else WorkspaceMatch(**m)
+            for m in matches_raw
+        ]
+        unmatched_videos_raw = self._scan_cache.get(
+            "unmatched_videos", []
+        )
+        unmatched_videos = [
+            v
+            if isinstance(v, WorkspaceFileInfo)
+            else WorkspaceFileInfo(**v)
+            for v in unmatched_videos_raw
+        ]
+        unmatched_elan_raw = self._scan_cache.get("unmatched_elan", [])
+        unmatched_elan = [
+            e
+            if isinstance(e, WorkspaceFileInfo)
+            else WorkspaceFileInfo(**e)
+            for e in unmatched_elan_raw
+        ]
+        features_raw = self._scan_cache.get("features", [])
+        features = [
+            f
+            if isinstance(f, WorkspaceFileInfo)
+            else WorkspaceFileInfo(**f)
+            for f in features_raw
+        ]
+
+        total_videos = len(matches) + len(unmatched_videos)
+        total_elan = (
+            sum(1 for m in matches if m.elan is not None)
+            + len(unmatched_elan)
+        )
+        matched_count = sum(
+            1 for m in matches if m.elan is not None
+        )
+
+        return WorkspaceScanResponse(
+            workspace_name=ws.name if ws else "",
+            path=ws.folder_path if ws else "",
+            matches=matches,
+            unmatched_videos=unmatched_videos,
+            unmatched_elan=unmatched_elan,
+            features=features,
+            counts={
+                "videos": total_videos,
+                "elan": total_elan,
+                "matched": matched_count,
+                "features": len(features),
+            },
+            annotator_id=ws.annotator_id if ws else "",
+        )
+
+
+# Module-level manager instance
+_manager = WorkspacesManager()
+
+# Backward-compatibility aliases used by tests
+_workspace_state: dict[str, Any] = {}
+_state_loaded = False
+
+
+def _ensure_loaded() -> None:
+    """Ensure the workspaces manager has loaded from disk."""
+    _manager.load()
+
+
 # ============================================================================
-# Endpoints
+# Helper: scan active workspace and rebuild matches
+# ============================================================================
+
+
+async def _scan_and_match_active(
+    include_uploads: bool = True,
+) -> WorkspaceScanResponse:
+    """Scan the active workspace's folder, merge refs, run matching.
+
+    This is the shared core logic for scan, rescan, upload, etc.
+    """
+    ws = _manager._require_active()
+    ws.last_accessed = _now_iso()
+
+    folder = ws.folder_path
+    recursive = ws.scan_config.get("recursive", True)
+
+    if folder and Path(folder).is_dir():
+        videos, elan_files, feature_files = await asyncio.to_thread(
+            _scan_directory, Path(folder), recursive
+        )
+    else:
+        videos, elan_files, feature_files = [], [], []
+
+    # Include uploads directory if present and different from root
+    upload_dir = _manager._scan_cache.get("upload_dir")
+    if include_uploads and upload_dir:
+        upload_path = Path(upload_dir)
+        if upload_path.is_dir() and str(upload_path) != folder:
+            uv, ue, uf = await asyncio.to_thread(
+                _scan_directory, upload_path, False
+            )
+            videos.extend(uv)
+            elan_files.extend(ue)
+            feature_files.extend(uf)
+
+    # Merge discovered videos with stored refs (respects detach state)
+    active_videos = _manager.merge_video_refs(ws, videos)
+
+    matches, unmatched_videos, unmatched_elan = _auto_match(
+        active_videos, elan_files, feature_files, ws.manual_overrides
+    )
+
+    _manager.update_scan_cache(
+        matches, unmatched_videos, unmatched_elan, feature_files
+    )
+    await asyncio.to_thread(_manager.save)
+
+    return _manager.build_response()
+
+
+# ============================================================================
+# New multi-workspace endpoints
+# ============================================================================
+
+
+@router.get("/list", response_model=WorkspaceListResponse)
+async def list_workspaces():
+    """List all workspaces with summary info."""
+    _ensure_loaded()
+    return _manager.list_workspaces()
+
+
+@router.post("/create", response_model=WorkspaceScanResponse)
+async def create_workspace(request: CreateWorkspaceRequest):
+    """Create a new named workspace from a folder path and scan it."""
+    _ensure_loaded()
+
+    root = validate_path(request.folder_path, must_exist=True)
+    if not root.is_dir():
+        raise HTTPException(400, "Path must be a directory")
+
+    _manager.create_workspace(
+        request.name, str(root), request.recursive
+    )
+    await asyncio.to_thread(_manager.save)
+
+    return await _scan_and_match_active()
+
+
+@router.post("/switch", response_model=WorkspaceScanResponse)
+async def switch_workspace(request: SwitchWorkspaceRequest):
+    """Switch the active workspace by name and return its state."""
+    _ensure_loaded()
+    _manager.switch_workspace(request.name)
+    await asyncio.to_thread(_manager.save)
+
+    # Re-scan to get fresh data
+    return await _scan_and_match_active()
+
+
+@router.delete("/clear")
+async def clear_workspace():
+    """Clear the active workspace and optionally remove uploaded files."""
+    _ensure_loaded()
+
+    ws = _manager.active
+    if ws is not None:
+        _manager.delete_workspace(ws.name)
+
+    _manager._scan_cache = _manager._empty_scan_cache()
+
+    # Clean upload directory (non-blocking)
+    if UPLOAD_DIR.exists():
+        try:
+            await asyncio.to_thread(shutil.rmtree, UPLOAD_DIR, True)
+        except Exception:
+            logger.exception("Failed to clean upload directory")
+
+    await asyncio.to_thread(_manager.save)
+
+    return {"status": "cleared"}
+
+
+@router.delete("/{name}")
+async def delete_workspace(name: str):
+    """Delete a workspace config. Files on disk are NOT deleted."""
+    _ensure_loaded()
+    _manager.delete_workspace(name)
+    await asyncio.to_thread(_manager.save)
+    return {"status": "deleted", "name": name}
+
+
+@router.put("/rename")
+async def rename_workspace(request: RenameWorkspaceRequest):
+    """Rename a workspace."""
+    _ensure_loaded()
+    _manager.rename_workspace(request.old_name, request.new_name)
+    await asyncio.to_thread(_manager.save)
+    return {"status": "renamed", "new_name": request.new_name}
+
+
+@router.post(
+    "/detach-video", response_model=WorkspaceScanResponse
+)
+async def detach_video(request: DetachVideoRequest):
+    """Mark a video as detached (hidden) in the active workspace.
+
+    The file is NOT deleted from disk.
+    """
+    _ensure_loaded()
+    _manager.detach_video(request.video_path)
+    return await _scan_and_match_active()
+
+
+@router.post(
+    "/reattach-video", response_model=WorkspaceScanResponse
+)
+async def reattach_video(request: DetachVideoRequest):
+    """Reattach a previously detached video. File must still exist."""
+    _ensure_loaded()
+    _manager.reattach_video(request.video_path)
+    return await _scan_and_match_active()
+
+
+@router.post(
+    "/add-video", response_model=WorkspaceScanResponse
+)
+async def add_video_ref(request: AddVideoRefRequest):
+    """Add an external video reference to the active workspace."""
+    _ensure_loaded()
+    validate_path(request.video_path, must_exist=True)
+    _manager.add_video_ref(request.video_path)
+    return await _scan_and_match_active()
+
+
+# ============================================================================
+# Existing endpoints (adapted to multi-workspace)
 # ============================================================================
 
 
@@ -354,44 +863,35 @@ def _serialise_list(items: list) -> list[dict]:
 async def scan_workspace(request: WorkspaceScanRequest):
     """Scan a directory for videos, ELAN files, and features.
 
-    Discovers files, auto-matches videos to annotations by stem, and
-    persists the result for subsequent ``/status`` calls.
+    If no active workspace exists, creates a "Default" workspace.
+    Otherwise operates on the active workspace, updating its folder_path.
     """
-    _load_state()
+    _ensure_loaded()
 
-    # Validate path via the shared security helper
     root = validate_path(request.path, must_exist=True)
     if not root.is_dir():
         raise HTTPException(400, "Path must be a directory")
 
-    # Run blocking I/O off the event loop
-    videos, elan_files, feature_files = await asyncio.to_thread(
-        _scan_directory, root, request.recursive
-    )
+    ws = _manager.active
+    if ws is None:
+        # Create a default workspace
+        _manager.create_workspace(
+            "Default", str(root), request.recursive
+        )
+    else:
+        # Update the active workspace's folder path
+        ws.folder_path = str(root)
+        ws.scan_config["recursive"] = request.recursive
+        ws.last_accessed = _now_iso()
 
-    overrides: dict[str, str | None] = _workspace_state.get("manual_overrides", {})
-
-    matches, unmatched_videos, unmatched_elan = _auto_match(
-        videos, elan_files, feature_files, overrides
-    )
-
-    # Update in-memory state and persist
-    _workspace_state["path"] = str(root)
-    _workspace_state["matches"] = _serialise_list(matches)
-    _workspace_state["unmatched_videos"] = _serialise_list(unmatched_videos)
-    _workspace_state["unmatched_elan"] = _serialise_list(unmatched_elan)
-    _workspace_state["features"] = _serialise_list(feature_files)
-
-    await asyncio.to_thread(_save_state)
-
-    return _build_response()
+    return await _scan_and_match_active()
 
 
 @router.get("/status", response_model=WorkspaceScanResponse)
 async def workspace_status():
     """Return the current workspace state (no re-scan)."""
-    _load_state()
-    return _build_response()
+    _ensure_loaded()
+    return _manager.build_response()
 
 
 @router.patch("/match", response_model=WorkspaceScanResponse)
@@ -400,9 +900,8 @@ async def manual_match(request: WorkspaceManualMatchRequest):
 
     Set ``elan_path`` to ``null`` to explicitly unpair a video.
     """
-    _load_state()
+    _ensure_loaded()
 
-    # Validate the video path
     validate_path(request.video_path, must_exist=True)
 
     if request.elan_path is not None:
@@ -413,32 +912,27 @@ async def manual_match(request: WorkspaceManualMatchRequest):
                 f"File is not an ELAN annotation: {elan.suffix}",
             )
 
-    overrides: dict[str, str | None] = _workspace_state.setdefault("manual_overrides", {})
-    overrides[request.video_path] = request.elan_path
+    ws = _manager.active
+    if ws is None:
+        raise HTTPException(
+            400, "No active workspace to set match on"
+        )
 
-    # If we already have scan data, re-run matching with updated overrides
-    if _workspace_state.get("path"):
-        root = Path(_workspace_state["path"])
-        if root.is_dir():
-            videos, elan_files, feature_files = await asyncio.to_thread(_scan_directory, root, True)
-            matches, unmatched_videos, unmatched_elan = _auto_match(
-                videos, elan_files, feature_files, overrides
-            )
-            _workspace_state["matches"] = _serialise_list(matches)
-            _workspace_state["unmatched_videos"] = _serialise_list(unmatched_videos)
-            _workspace_state["unmatched_elan"] = _serialise_list(unmatched_elan)
-            _workspace_state["features"] = _serialise_list(feature_files)
+    ws.manual_overrides[request.video_path] = request.elan_path
 
-    await asyncio.to_thread(_save_state)
-    return _build_response()
+    # Re-scan and re-match to pick up the override
+    if ws.folder_path and Path(ws.folder_path).is_dir():
+        return await _scan_and_match_active()
+
+    await asyncio.to_thread(_manager.save)
+    return _manager.build_response()
 
 
 @router.post("/upload", response_model=WorkspaceScanResponse)
 async def upload_file(file: UploadFile = File(...)):
     """Upload a video or ELAN file into the workspace upload directory.
 
-    After saving the file, automatically rescans to include it in
-    the workspace results.
+    After saving the file, automatically rescans to include it.
     """
     if file.filename is None:
         raise HTTPException(400, "Filename is required")
@@ -455,18 +949,16 @@ async def upload_file(file: UploadFile = File(...)):
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     dest = UPLOAD_DIR / safe_name
 
-    # Stream upload to disk to avoid holding the full file in memory
     try:
         size = 0
         max_bytes = MAX_UPLOAD_SIZE_MB * 1024 * 1024
         with open(dest, "wb") as out:
             while True:
-                chunk = await file.read(1024 * 1024)  # 1 MiB chunks
+                chunk = await file.read(1024 * 1024)
                 if not chunk:
                     break
                 size += len(chunk)
                 if size > max_bytes:
-                    # Clean up partial file
                     out.close()
                     dest.unlink(missing_ok=True)
                     raise HTTPException(
@@ -478,50 +970,26 @@ async def upload_file(file: UploadFile = File(...)):
         raise
     except Exception as exc:
         dest.unlink(missing_ok=True)
-        raise HTTPException(500, safe_error_detail("Upload failed", exc)) from exc
+        raise HTTPException(
+            500, safe_error_detail("Upload failed", exc)
+        ) from exc
 
-    # Update state and auto-scan
-    _load_state()
-    _workspace_state["upload_dir"] = str(UPLOAD_DIR)
+    _ensure_loaded()
 
-    # If no workspace path, use the upload directory
-    if not _workspace_state.get("path"):
-        _workspace_state["path"] = str(UPLOAD_DIR)
+    # Ensure an active workspace exists
+    if _manager.active is None:
+        _manager.create_workspace(
+            "Default", str(UPLOAD_DIR), recursive=True
+        )
 
-    # Rescan to include the new file
-    root = Path(_workspace_state["path"])
-    videos, elan_files, feature_files = await asyncio.to_thread(_scan_directory, root, True)
+    _manager._scan_cache["upload_dir"] = str(UPLOAD_DIR)
 
-    # Include uploads if in a different directory
-    upload_path = UPLOAD_DIR
-    if upload_path.is_dir() and upload_path != root:
-        uv, ue, uf = await asyncio.to_thread(_scan_directory, upload_path, False)
-        videos.extend(uv)
-        elan_files.extend(ue)
-        feature_files.extend(uf)
-
-    overrides: dict[str, str | None] = _workspace_state.get("manual_overrides", {})
-    matches, unmatched_videos, unmatched_elan = _auto_match(
-        videos, elan_files, feature_files, overrides
-    )
-
-    _workspace_state["matches"] = _serialise_list(matches)
-    _workspace_state["unmatched_videos"] = _serialise_list(unmatched_videos)
-    _workspace_state["unmatched_elan"] = _serialise_list(unmatched_elan)
-    _workspace_state["features"] = _serialise_list(feature_files)
-
-    await asyncio.to_thread(_save_state)
-
-    return _build_response()
+    return await _scan_and_match_active()
 
 
 @router.post("/fetch-url", response_model=WorkspaceScanResponse)
 async def fetch_url(request: WorkspaceFetchUrlRequest):
-    """Download a file from a URL into the workspace upload directory.
-
-    After downloading, automatically rescans to include the new file
-    in the workspace results.
-    """
+    """Download a file from a URL into the workspace upload directory."""
     try:
         import httpx  # lazy import -- optional dependency
     except ImportError:
@@ -530,12 +998,13 @@ async def fetch_url(request: WorkspaceFetchUrlRequest):
             "httpx is not installed. Install it with: pip install httpx",
         )
 
-    # Determine filename from request or URL
     if request.filename:
         safe_name = sanitize_filename(request.filename)
     else:
         url_path = request.url.rsplit("/", 1)[-1].split("?")[0]
-        safe_name = sanitize_filename(url_path) if url_path else "download"
+        safe_name = (
+            sanitize_filename(url_path) if url_path else "download"
+        )
 
     ext = Path(safe_name).suffix.lower()
     if ext not in ALL_EXTENSIONS:
@@ -558,7 +1027,9 @@ async def fetch_url(request: WorkspaceFetchUrlRequest):
                 size = 0
                 max_bytes = MAX_UPLOAD_SIZE_MB * 1024 * 1024
                 with open(dest, "wb") as out:
-                    async for chunk in resp.aiter_bytes(chunk_size=1024 * 1024):
+                    async for chunk in resp.aiter_bytes(
+                        chunk_size=1024 * 1024
+                    ):
                         size += len(chunk)
                         if size > max_bytes:
                             out.close()
@@ -572,137 +1043,75 @@ async def fetch_url(request: WorkspaceFetchUrlRequest):
         raise
     except Exception as exc:
         dest.unlink(missing_ok=True)
-        raise HTTPException(500, safe_error_detail("URL fetch failed", exc)) from exc
+        raise HTTPException(
+            500, safe_error_detail("URL fetch failed", exc)
+        ) from exc
 
-    _load_state()
-    _workspace_state["upload_dir"] = str(UPLOAD_DIR)
+    _ensure_loaded()
 
-    # If no workspace path, use the upload directory
-    if not _workspace_state.get("path"):
-        _workspace_state["path"] = str(UPLOAD_DIR)
+    if _manager.active is None:
+        _manager.create_workspace(
+            "Default", str(UPLOAD_DIR), recursive=True
+        )
 
-    # Rescan to include the new file
-    root = Path(_workspace_state["path"])
-    videos, elan_files, feature_files = await asyncio.to_thread(_scan_directory, root, True)
+    _manager._scan_cache["upload_dir"] = str(UPLOAD_DIR)
 
-    # Include uploads if in a different directory
-    upload_path = UPLOAD_DIR
-    if upload_path.is_dir() and upload_path != root:
-        uv, ue, uf = await asyncio.to_thread(_scan_directory, upload_path, False)
-        videos.extend(uv)
-        elan_files.extend(ue)
-        feature_files.extend(uf)
-
-    overrides: dict[str, str | None] = _workspace_state.get("manual_overrides", {})
-    matches, unmatched_videos, unmatched_elan = _auto_match(
-        videos, elan_files, feature_files, overrides
-    )
-
-    _workspace_state["matches"] = _serialise_list(matches)
-    _workspace_state["unmatched_videos"] = _serialise_list(unmatched_videos)
-    _workspace_state["unmatched_elan"] = _serialise_list(unmatched_elan)
-    _workspace_state["features"] = _serialise_list(feature_files)
-
-    await asyncio.to_thread(_save_state)
-
-    return _build_response()
+    return await _scan_and_match_active()
 
 
 @router.put("/annotator")
 async def set_annotator_id(request: dict):
     """Set the annotator ID for ELAN exports."""
-    _load_state()
+    _ensure_loaded()
     annotator_id = request.get("annotator_id", "").strip()
-    _workspace_state["annotator_id"] = annotator_id
-    await asyncio.to_thread(_save_state)
+    ws = _manager.active
+    if ws is not None:
+        ws.annotator_id = annotator_id
+    await asyncio.to_thread(_manager.save)
     return {"annotator_id": annotator_id}
-
-
-@router.delete("/clear")
-async def clear_workspace():
-    """Clear the workspace state and optionally remove uploaded files."""
-    global _state_loaded
-
-    _workspace_state.update(
-        {
-            "path": None,
-            "matches": [],
-            "unmatched_videos": [],
-            "unmatched_elan": [],
-            "features": [],
-            "manual_overrides": {},
-            "upload_dir": None,
-            "annotator_id": "",
-        }
-    )
-
-    # Remove persisted state
-    try:
-        if WORKSPACE_JSON.exists():
-            WORKSPACE_JSON.unlink()
-    except OSError:
-        logger.exception("Failed to remove workspace JSON")
-
-    # Clean upload directory (non-blocking)
-    if UPLOAD_DIR.exists():
-        try:
-            await asyncio.to_thread(shutil.rmtree, UPLOAD_DIR, True)
-        except Exception:
-            logger.exception("Failed to clean upload directory")
-
-    _state_loaded = False
-
-    return {"status": "cleared"}
 
 
 @router.post("/rescan", response_model=WorkspaceScanResponse)
 async def rescan_workspace():
-    """Re-scan the current workspace directory for new files.
+    """Re-scan the current workspace directory for new files."""
+    _ensure_loaded()
 
-    Equivalent to calling ``/scan`` with the previously stored path.
-    """
-    _load_state()
+    ws = _manager.active
+    upload_dir = _manager._scan_cache.get("upload_dir")
 
-    workspace_path = _workspace_state.get("path")
-    upload_dir = _workspace_state.get("upload_dir")
+    if ws is None:
+        if upload_dir and Path(upload_dir).is_dir():
+            _manager.create_workspace(
+                "Default", upload_dir, recursive=True
+            )
+        else:
+            raise HTTPException(
+                400,
+                "No workspace path configured. "
+                "Scan a directory or upload files first.",
+            )
 
-    # If no workspace path but uploads exist, use the upload directory
-    if not workspace_path and upload_dir and Path(upload_dir).is_dir():
-        workspace_path = upload_dir
-        _workspace_state["path"] = workspace_path
+    ws = _manager._require_active()
+    folder = ws.folder_path
 
-    if not workspace_path:
-        raise HTTPException(400, "No workspace path configured. Scan a directory or upload files first.")
+    if not folder:
+        if upload_dir and Path(upload_dir).is_dir():
+            ws.folder_path = upload_dir
+        else:
+            raise HTTPException(
+                400,
+                "No workspace path configured. "
+                "Scan a directory or upload files first.",
+            )
 
-    root = Path(workspace_path)
+    root = Path(ws.folder_path)
     if not root.is_dir():
-        raise HTTPException(404, "Previously configured workspace directory no longer exists.")
+        raise HTTPException(
+            404,
+            "Previously configured workspace directory "
+            "no longer exists.",
+        )
 
-    # Validate the path is still allowed
-    validate_path(workspace_path, must_exist=True)
+    validate_path(ws.folder_path, must_exist=True)
 
-    videos, elan_files, feature_files = await asyncio.to_thread(_scan_directory, root, True)
-
-    # Also include uploads directory if present (and different from root)
-    if upload_dir:
-        upload_path = Path(upload_dir)
-        if upload_path.is_dir() and upload_path != root:
-            uv, ue, uf = await asyncio.to_thread(_scan_directory, upload_path, False)
-            videos.extend(uv)
-            elan_files.extend(ue)
-            feature_files.extend(uf)
-
-    overrides: dict[str, str | None] = _workspace_state.get("manual_overrides", {})
-
-    matches, unmatched_videos, unmatched_elan = _auto_match(
-        videos, elan_files, feature_files, overrides
-    )
-
-    _workspace_state["matches"] = _serialise_list(matches)
-    _workspace_state["unmatched_videos"] = _serialise_list(unmatched_videos)
-    _workspace_state["unmatched_elan"] = _serialise_list(unmatched_elan)
-    _workspace_state["features"] = _serialise_list(feature_files)
-
-    await asyncio.to_thread(_save_state)
-
-    return _build_response()
+    return await _scan_and_match_active()

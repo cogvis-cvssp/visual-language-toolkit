@@ -312,6 +312,10 @@ class SegmentData(BaseModel):
         description="Optional confidence score in [0, 1]",
     )
     tier: str = Field(default="default", min_length=1, description="ELAN tier name")
+    annotation_id: str | None = Field(
+        default=None,
+        description="ELAN annotation ID (for round-trip editing)",
+    )
 
     @field_validator("start")
     @classmethod
@@ -1538,6 +1542,14 @@ class SegmentEditSession(BaseModel):
         default=False,
         description="Whether the session has unsaved changes",
     )
+    file_mtime: float | None = Field(
+        default=None,
+        description="mtime of source .eaf file when session was created",
+    )
+    tiers: list[str] = Field(
+        default_factory=list,
+        description="Tier names in the session",
+    )
 
 
 class CreateSessionRequest(BaseModel):
@@ -1678,6 +1690,7 @@ class WorkspaceFileInfo(BaseModel):
     extension: str
     size_mb: float
     type: Literal["video", "elan", "features"]
+    feature_type: str | None = None  # "wilor", "smpl", "mediapipe", etc.
     fps: float | None = None
     duration_sec: float | None = None
 
@@ -1694,6 +1707,7 @@ class WorkspaceMatch(BaseModel):
 class WorkspaceScanResponse(BaseModel):
     """Response from workspace scan."""
 
+    workspace_name: str = ""
     path: str
     matches: list[WorkspaceMatch]
     unmatched_videos: list[WorkspaceFileInfo]
@@ -1715,3 +1729,216 @@ class WorkspaceFetchUrlRequest(BaseModel):
 
     url: str
     filename: str | None = None
+
+
+# ============================================================================
+# Multi-Workspace Models
+# ============================================================================
+
+
+class VideoRef(BaseModel):
+    """Reference to a video file (by path, no copying)."""
+
+    path: str
+    detached: bool = False
+
+
+class WorkspaceConfig(BaseModel):
+    """Configuration for a single named workspace."""
+
+    name: str
+    folder_path: str
+    created_at: str
+    last_accessed: str
+    annotator_id: str = ""
+    video_refs: list[VideoRef] = Field(default_factory=list)
+    manual_overrides: dict[str, str | None] = Field(default_factory=dict)
+    scan_config: dict[str, Any] = Field(
+        default_factory=lambda: {"recursive": True}
+    )
+
+
+class WorkspacesFile(BaseModel):
+    """Top-level structure for ~/.vltk/workspaces.json."""
+
+    version: int = 1
+    active_workspace: str | None = None
+    workspaces: dict[str, WorkspaceConfig] = Field(default_factory=dict)
+
+
+class CreateWorkspaceRequest(BaseModel):
+    """Request to create a new workspace."""
+
+    name: str = Field(..., min_length=1, max_length=100)
+    folder_path: str
+    recursive: bool = True
+
+
+class SwitchWorkspaceRequest(BaseModel):
+    """Request to switch to a different workspace."""
+
+    name: str
+
+
+class DetachVideoRequest(BaseModel):
+    """Request to detach (hide) a video from a workspace."""
+
+    video_path: str
+
+
+class AddVideoRefRequest(BaseModel):
+    """Request to add a video reference to the workspace."""
+
+    video_path: str
+
+
+class RenameWorkspaceRequest(BaseModel):
+    """Request to rename a workspace."""
+
+    old_name: str
+    new_name: str = Field(..., min_length=1, max_length=100)
+
+
+class WorkspaceListItem(BaseModel):
+    """Summary of a workspace for the list endpoint."""
+
+    name: str
+    folder_path: str
+    video_count: int
+    last_accessed: str
+
+
+class WorkspaceListResponse(BaseModel):
+    """Response listing all workspaces."""
+
+    workspaces: list[WorkspaceListItem]
+    active_workspace: str | None = None
+
+
+# ============================================================================
+# Visualization Overlay Models
+# ============================================================================
+
+
+class OverlayRequest(BaseModel):
+    """Request to generate a skeleton overlay video."""
+
+    video_path: str
+    h5_path: str
+    viz_type: Literal["mediapipe", "wilor", "nlf"]
+    force: bool = False
+
+
+class VizJob(BaseModel):
+    """Status of a visualization overlay generation job."""
+
+    job_id: str
+    status: Literal["pending", "running", "completed", "failed"]
+    current_frame: int = 0
+    total_frames: int = 0
+    output_path: str | None = None
+    error: str | None = None
+
+
+# ============================================================================
+# Audio Waveform Models
+# ============================================================================
+
+
+class WaveformResponse(BaseModel):
+    """Waveform peak data extracted from a video's audio track."""
+
+    peaks: list[list[float]]
+    duration: float
+    sample_rate: int = 16000
+    num_samples: int
+
+
+# ============================================================================
+# Session Batch / ELAN Round-Trip Models
+# ============================================================================
+
+
+class BatchOperation(BaseModel):
+    """A single operation in a batch request."""
+
+    op: Literal["create", "update", "delete"]
+    segment_id: str | None = Field(
+        default=None,
+        description="Segment ID (required for update/delete)",
+    )
+    data: SegmentData | None = Field(
+        default=None,
+        description="Segment data (required for create)",
+    )
+    updates: dict | None = Field(
+        default=None,
+        description="Fields to update (for update op)",
+    )
+
+
+class BatchRequest(BaseModel):
+    """Batch of segment operations to apply atomically."""
+
+    operations: list[BatchOperation] = Field(
+        ..., max_length=500, description="Operations to apply (max 500)"
+    )
+
+
+class BatchResponse(BaseModel):
+    """Response from a batch operation."""
+
+    success: bool
+    applied: int = 0
+    errors: list[str] = Field(default_factory=list)
+    session_id: str
+    segment_count: int
+
+
+class SessionTierInfo(BaseModel):
+    """Tier metadata within a session."""
+
+    name: str
+    linguistic_type: str = "default-lt"
+    participant: str = ""
+    annotator: str = ""
+    segment_count: int = 0
+
+
+class TierCreateRequest(BaseModel):
+    """Request to create a new tier."""
+
+    name: str = Field(..., min_length=1)
+    linguistic_type: str = "default-lt"
+
+
+class TierUpdateRequest(BaseModel):
+    """Request to update a tier."""
+
+    name: str | None = Field(
+        default=None, description="New name for the tier"
+    )
+
+
+class SaveRequest(BaseModel):
+    """Request to save session to a specific path."""
+
+    path: str
+    auto_version: bool = False
+
+
+class SaveResponse(BaseModel):
+    """Response from a save operation."""
+
+    success: bool
+    path: str
+    was_versioned: bool = False
+    error: str | None = None
+
+
+class ConflictInfo(BaseModel):
+    """Information about file conflicts."""
+
+    has_conflict: bool
+    file_mtime: float | None = None
+    session_mtime: float | None = None

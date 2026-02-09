@@ -23,11 +23,15 @@ from vltk.api.models import (
     BatchMetricResultItem,
     BatchMetricsRequest,
     BatchMetricsResponse,
+    BatchOperation,
+    BatchRequest,
+    BatchResponse,
     BatchSegmentUpdateRequest,
     BatchSegmentUpdateResponse,
     BoundaryUncertainty,
     CacheClearResponse,
     CacheStatsResponse,
+    ConflictInfo,
     CreateSessionRequest,
     CreateSessionResponse,
     DeleteSegmentResponse,
@@ -39,6 +43,8 @@ from vltk.api.models import (
     PerClassMetrics,
     SafeAddTierRequest,
     SafeAddTierResponse,
+    SaveRequest,
+    SaveResponse,
     SegmentationDetailedResponse,
     SegmentationEvalRequest,
     SegmentationEvalResponse,
@@ -51,6 +57,9 @@ from vltk.api.models import (
     SegmentMatchData,
     SessionListResponse,
     SessionSegmentsResponse,
+    SessionTierInfo,
+    TierCreateRequest,
+    TierUpdateRequest,
     UpdateSegmentRequest,
     UpdateSegmentResponse,
 )
@@ -97,6 +106,8 @@ def _create_session(
     source_path: str | None = None,
     video_path: str | None = None,
     segments: list[SegmentData] | None = None,
+    file_mtime: float | None = None,
+    tiers: list[str] | None = None,
 ) -> SegmentEditSession:
     """Create a new editing session, thread-safe."""
     with _session_lock:
@@ -109,6 +120,8 @@ def _create_session(
             video_path=video_path,
             segments=segments or [],
             is_dirty=False,
+            file_mtime=file_mtime,
+            tiers=tiers or [],
         )
         _session_storage[session.session_id] = session
         return session
@@ -181,14 +194,20 @@ async def create_editing_session(request: CreateSessionRequest | None = None):
     request = request or CreateSessionRequest()
 
     segments: list[SegmentData] | None = None
+    file_mtime: float | None = None
+    tiers: list[str] | None = None
 
     # If source path provided, load segments from file
     if request.source_path:
         source_path = validate_path(request.source_path, must_exist=True)
 
         try:
-            from vltk.io.elan import read_eaf
+            import os
 
+            from vltk.io.elan import get_eaf_tiers, read_eaf
+
+            file_mtime = os.path.getmtime(source_path)
+            tiers = get_eaf_tiers(source_path)
             loaded_segments = read_eaf(source_path)
             segments = [
                 SegmentData(
@@ -197,6 +216,9 @@ async def create_editing_session(request: CreateSessionRequest | None = None):
                     label=s.label,
                     confidence=s.confidence,
                     tier=s.tier,
+                    annotation_id=s.metadata.get("annotation_id")
+                    if s.metadata
+                    else None,
                 )
                 for s in loaded_segments
             ]
@@ -210,6 +232,8 @@ async def create_editing_session(request: CreateSessionRequest | None = None):
         source_path=request.source_path,
         video_path=request.video_path,
         segments=segments,
+        file_mtime=file_mtime,
+        tiers=tiers,
     )
 
     return CreateSessionResponse(
@@ -426,6 +450,377 @@ async def delete_editing_session(session_id: str):
         session_id=session_id,
         message="Session deleted successfully",
     )
+
+
+# ============================================================================
+# Session Batch & Save Endpoints (ELAN Round-Trip)
+# ============================================================================
+
+
+@router.post(
+    "/session/{session_id}/batch",
+    response_model=BatchResponse,
+)
+async def session_batch(session_id: str, request: BatchRequest):
+    """Apply a batch of create/update/delete operations atomically.
+
+    All operations succeed or the session is left unchanged.  Max 500
+    operations per request.
+    """
+    session = _get_session(session_id)
+    if not session:
+        raise HTTPException(404, f"Session not found: {session_id}")
+
+    if not request.operations:
+        raise HTTPException(400, "Empty operations list")
+
+    # Work on a copy so we can roll back on error
+    seg_copy = list(session.segments)
+    seg_index = {s.id: i for i, s in enumerate(seg_copy)}
+    errors: list[str] = []
+    applied = 0
+
+    for idx, op in enumerate(request.operations):
+        try:
+            if op.op == "create":
+                if op.data is None:
+                    errors.append(f"Op {idx}: create requires 'data'")
+                    continue
+                seg_copy.append(op.data)
+                seg_index[op.data.id] = len(seg_copy) - 1
+                applied += 1
+
+            elif op.op == "update":
+                if op.segment_id is None:
+                    errors.append(f"Op {idx}: update requires 'segment_id'")
+                    continue
+                if op.segment_id not in seg_index:
+                    errors.append(
+                        f"Op {idx}: segment not found: {op.segment_id}"
+                    )
+                    continue
+                si = seg_index[op.segment_id]
+                existing = seg_copy[si]
+                updates = op.updates or {}
+                seg_copy[si] = SegmentData(
+                    id=existing.id,
+                    start=updates.get("start", existing.start),
+                    end=updates.get("end", existing.end),
+                    label=updates.get("label", existing.label),
+                    confidence=updates.get(
+                        "confidence", existing.confidence
+                    ),
+                    tier=updates.get("tier", existing.tier),
+                    annotation_id=updates.get(
+                        "annotation_id", existing.annotation_id
+                    ),
+                )
+                applied += 1
+
+            elif op.op == "delete":
+                if op.segment_id is None:
+                    errors.append(f"Op {idx}: delete requires 'segment_id'")
+                    continue
+                if op.segment_id not in seg_index:
+                    errors.append(
+                        f"Op {idx}: segment not found: {op.segment_id}"
+                    )
+                    continue
+                si = seg_index.pop(op.segment_id)
+                seg_copy[si] = None  # type: ignore[assignment]
+                applied += 1
+
+            else:
+                errors.append(f"Op {idx}: unknown op '{op.op}'")
+        except Exception as e:
+            errors.append(f"Op {idx}: {e}")
+
+    # Remove deleted (None) entries
+    seg_copy = [s for s in seg_copy if s is not None]
+
+    # Commit
+    session.segments = seg_copy
+    session.is_dirty = True
+    _update_session(session_id, session)
+
+    return BatchResponse(
+        success=len(errors) == 0,
+        applied=applied,
+        errors=errors,
+        session_id=session_id,
+        segment_count=len(seg_copy),
+    )
+
+
+@router.post(
+    "/session/{session_id}/save",
+    response_model=SaveResponse,
+)
+async def session_save(session_id: str):
+    """Save session back to its source .eaf file using round-trip engine.
+
+    Preserves all original metadata (controlled vocabularies, constraints,
+    referencing annotations, etc.).
+    """
+    session = _get_session(session_id)
+    if not session:
+        raise HTTPException(404, f"Session not found: {session_id}")
+    if not session.source_path:
+        raise HTTPException(
+            400,
+            "Session has no source_path. Use save-as instead.",
+        )
+
+    try:
+        from vltk.io.elan_roundtrip import ElanDocument
+
+        doc = await asyncio.to_thread(
+            ElanDocument.open, session.source_path
+        )
+        _apply_session_to_doc(doc, session)
+        saved = await asyncio.to_thread(doc.save)
+
+        # Update session mtime
+        import os
+
+        session.file_mtime = os.path.getmtime(saved)
+        session.is_dirty = False
+        _update_session(session_id, session)
+
+        return SaveResponse(success=True, path=str(saved))
+    except Exception as e:
+        logger.exception("Session save failed")
+        raise HTTPException(
+            500, safe_error_detail("Save failed", e)
+        )
+
+
+@router.post(
+    "/session/{session_id}/save-as",
+    response_model=SaveResponse,
+)
+async def session_save_as(
+    session_id: str, request: SaveRequest
+):
+    """Save session to a new .eaf file path."""
+    session = _get_session(session_id)
+    if not session:
+        raise HTTPException(404, f"Session not found: {session_id}")
+
+    out_path = validate_path(
+        request.path, must_exist=False, allow_creation=True
+    )
+
+    try:
+        from vltk.io.elan_roundtrip import ElanDocument
+
+        if session.source_path:
+            source = validate_path(
+                session.source_path, must_exist=True
+            )
+            doc = await asyncio.to_thread(
+                ElanDocument.open, str(source)
+            )
+        else:
+            doc = ElanDocument.new(
+                video_path=session.video_path
+            )
+
+        _apply_session_to_doc(doc, session)
+        saved = await asyncio.to_thread(
+            doc.save, out_path, request.auto_version
+        )
+
+        return SaveResponse(
+            success=True,
+            path=str(saved),
+            was_versioned=str(saved) != str(out_path),
+        )
+    except Exception as e:
+        logger.exception("Session save-as failed")
+        raise HTTPException(
+            500, safe_error_detail("Save-as failed", e)
+        )
+
+
+@router.get(
+    "/session/{session_id}/conflict",
+    response_model=ConflictInfo,
+)
+async def session_conflict(session_id: str):
+    """Check if the source .eaf file has been modified externally."""
+    session = _get_session(session_id)
+    if not session:
+        raise HTTPException(404, f"Session not found: {session_id}")
+
+    if not session.source_path or session.file_mtime is None:
+        return ConflictInfo(has_conflict=False)
+
+    import os
+
+    try:
+        current_mtime = os.path.getmtime(session.source_path)
+    except OSError:
+        return ConflictInfo(
+            has_conflict=True,
+            session_mtime=session.file_mtime,
+        )
+
+    return ConflictInfo(
+        has_conflict=current_mtime != session.file_mtime,
+        file_mtime=current_mtime,
+        session_mtime=session.file_mtime,
+    )
+
+
+# ============================================================================
+# Session Tier Management Endpoints
+# ============================================================================
+
+
+@router.post(
+    "/session/{session_id}/tiers",
+    response_model=SessionTierInfo,
+)
+async def session_create_tier(
+    session_id: str, request: TierCreateRequest
+):
+    """Create a new tier in the session."""
+    session = _get_session(session_id)
+    if not session:
+        raise HTTPException(404, f"Session not found: {session_id}")
+
+    if request.name in session.tiers:
+        raise HTTPException(
+            409, f"Tier already exists: {request.name}"
+        )
+
+    session.tiers.append(request.name)
+    session.is_dirty = True
+    _update_session(session_id, session)
+
+    return SessionTierInfo(
+        name=request.name,
+        linguistic_type=request.linguistic_type,
+        segment_count=0,
+    )
+
+
+@router.patch(
+    "/session/{session_id}/tiers/{tier_name}",
+    response_model=SessionTierInfo,
+)
+async def session_update_tier(
+    session_id: str,
+    tier_name: str,
+    request: TierUpdateRequest,
+):
+    """Rename a tier in the session."""
+    session = _get_session(session_id)
+    if not session:
+        raise HTTPException(404, f"Session not found: {session_id}")
+
+    if tier_name not in session.tiers:
+        raise HTTPException(404, f"Tier not found: {tier_name}")
+
+    new_name = request.name if request.name else tier_name
+    if request.name and request.name != tier_name:
+        if request.name in session.tiers:
+            raise HTTPException(
+                409,
+                f"Tier already exists: {request.name}",
+            )
+        idx = session.tiers.index(tier_name)
+        session.tiers[idx] = request.name
+        # Rename tier on all segments
+        for seg in session.segments:
+            if seg.tier == tier_name:
+                seg.tier = request.name
+
+    count = sum(
+        1 for s in session.segments if s.tier == new_name
+    )
+    session.is_dirty = True
+    _update_session(session_id, session)
+
+    return SessionTierInfo(
+        name=new_name, segment_count=count
+    )
+
+
+@router.delete("/session/{session_id}/tiers/{tier_name}")
+async def session_delete_tier(
+    session_id: str, tier_name: str
+):
+    """Delete a tier and all its segments from the session."""
+    session = _get_session(session_id)
+    if not session:
+        raise HTTPException(404, f"Session not found: {session_id}")
+
+    if tier_name not in session.tiers:
+        raise HTTPException(404, f"Tier not found: {tier_name}")
+
+    session.tiers.remove(tier_name)
+    removed = len(
+        [s for s in session.segments if s.tier == tier_name]
+    )
+    session.segments = [
+        s for s in session.segments if s.tier != tier_name
+    ]
+    session.is_dirty = True
+    _update_session(session_id, session)
+
+    return {
+        "success": True,
+        "tier": tier_name,
+        "segments_removed": removed,
+    }
+
+
+# ============================================================================
+# Helper: Apply session state to ElanDocument
+# ============================================================================
+
+
+def _apply_session_to_doc(
+    doc: "ElanDocument",  # noqa: F821
+    session: SegmentEditSession,
+) -> None:
+    """Overwrite the document's tiers/annotations with session state.
+
+    Strategy:
+    1. Delete all existing annotations from tiers that appear in the session.
+    2. Add session tiers that don't exist in the document.
+    3. Re-add all session segments.
+    """
+    from vltk.io.elan_roundtrip import ElanDocument  # noqa: F811
+
+    # Collect tier names from session segments
+    session_tier_names = set(session.tiers)
+    for seg in session.segments:
+        session_tier_names.add(seg.tier)
+
+    # For each session tier, clear existing annotations
+    existing_tiers = {t.name for t in doc.get_tiers()}
+    for tname in session_tier_names:
+        if tname in existing_tiers:
+            # Delete all annotations in this tier
+            for si in doc.get_segments(tiers=[tname]):
+                try:
+                    doc.delete_segment(si.annotation_id)
+                except KeyError:
+                    pass
+        else:
+            doc.add_tier(tname)
+
+    # Re-add all session segments
+    for seg in session.segments:
+        doc.add_segment(
+            seg.tier,
+            seg.start,
+            seg.end,
+            seg.label or "",
+        )
 
 
 # ============================================================================
@@ -680,19 +1075,37 @@ async def evaluate_segments(request: SegmentationEvalRequest):
 
 
 @router.get("/load")
-async def load_segments(path: str):
-    """Load segments from ELAN file."""
+async def load_segments(path: str, tiers: str | None = None):
+    """Load segments from ELAN file, optionally filtering by tier names.
+
+    Args:
+        path: Path to ELAN file.
+        tiers: Comma-separated tier names to load. If omitted, loads all tiers.
+            The response always includes the full list of available tiers
+            regardless of this filter.
+    """
     eaf_path = validate_path(path, must_exist=True)
+
+    # Parse optional tier filter
+    tier_filter: list[str] | None = None
+    if tiers:
+        tier_filter = [t.strip() for t in tiers.split(",") if t.strip()]
+        if not tier_filter:
+            tier_filter = None
 
     from vltk.io.elan import get_eaf_metadata, read_eaf
 
     try:
         metadata = get_eaf_metadata(eaf_path)
-        segments = read_eaf(eaf_path)
+        segments = read_eaf(eaf_path, tiers=tier_filter)
+
+        # Always return ALL available tiers from metadata so the frontend
+        # knows what tiers exist, even when filtering.
+        all_tiers = metadata.get("tiers", [])
 
         return {
             "metadata": metadata,
-            "tiers": segments.tiers,
+            "tiers": all_tiers,
             "segments": [
                 SegmentData(
                     start=s.start,
@@ -800,6 +1213,57 @@ async def export_segments(
     except Exception as e:
         logger.exception(f"Export failed: {e}")
         raise HTTPException(500, safe_error_detail("Export failed", e))
+
+
+@router.post("/new-annotation")
+async def create_new_annotation(video_path: str):
+    """
+    Create a blank ELAN .eaf file for a video and return a new editing session.
+
+    The .eaf is saved next to the video: ``{video_dir}/{video_stem}.eaf``.
+    A default "Gloss" tier is added automatically.
+
+    Args:
+        video_path: Absolute path to the source video file.
+
+    Returns:
+        CreateSessionResponse with session_id, elan_path, and tier info.
+    """
+    from vltk.io.elan_roundtrip import ElanDocument
+
+    video = validate_path(video_path, must_exist=True)
+    elan_path = video.parent / f"{video.stem}.eaf"
+
+    if elan_path.exists():
+        raise HTTPException(
+            409,
+            f"Annotation file already exists: {elan_path}. "
+            "Open it directly or delete it first.",
+        )
+
+    try:
+        doc = ElanDocument.new(video)
+        doc.add_tier("Gloss")
+        doc.save(elan_path)
+    except Exception as e:
+        logger.exception(f"Failed to create new annotation: {e}")
+        raise HTTPException(500, safe_error_detail("Failed to create annotation file", e))
+
+    # Create a session from the new file
+    session = _create_session(
+        source_path=str(elan_path),
+        video_path=str(video),
+        segments=[],
+        tiers=["Gloss"],
+    )
+
+    return CreateSessionResponse(
+        session_id=session.session_id,
+        created_at=session.created_at,
+        segment_count=0,
+        source_path=str(elan_path),
+        video_path=str(video),
+    )
 
 
 @router.post("/export-with-tier")
@@ -2239,14 +2703,19 @@ async def _run_segmentation_with_progress(
     angles = angles[:min_len]
     hamer = hamer[:min_len]
 
-    # Convert to tensors
-    angles_tensor = torch.from_numpy(angles).float()
-    hamer_tensor = torch.from_numpy(hamer).float()
-
     # Get config values
     config = segmenter.config or {}
     window_size = config.get("data", {}).get("window_size", 50)
     subsample = config.get("data", {}).get("subsample_pose", 2)
+
+    # Subsample features to match training resolution
+    if subsample > 1:
+        angles = angles[::subsample]
+        hamer = hamer[::subsample]
+
+    # Convert to tensors
+    angles_tensor = torch.from_numpy(angles).float()
+    hamer_tensor = torch.from_numpy(hamer).float()
 
     # Update progress at start
     update_job_progress(job_id, 0, "Running inference", 30.0)

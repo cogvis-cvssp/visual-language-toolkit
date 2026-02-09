@@ -19,30 +19,19 @@ from pathlib import Path
 import numpy as np
 
 from vltk.data.core import Segment, SegmentList
-from vltk.exceptions import ConfigurationError, ExtractionError
-from vltk.exceptions import FileNotFoundError as VLTKFileNotFoundError
-
+from vltk.exceptions import ConfigurationError, ExtractionError, VLTKFileNotFoundError
 
 # SECURITY: Restricted unpickler to prevent arbitrary code execution
 # Only allows safe types: numpy arrays, basic Python types (dict, list, tuple, etc.)
-def _safe_pickle_load(file_obj):
-    """
-    Safely load pickle files with restricted unpickling.
 
-    Only allows:
-    - numpy arrays and dtypes
-    - Basic Python types (dict, list, tuple, str, int, float, bool, bytes)
-    - collections.OrderedDict
 
-    Raises:
-        ValueError: If pickle contains disallowed types
-    """
+def _get_restricted_unpickler():
+    """Return the RestrictedUnpickler class (lazy import of pickle)."""
     import pickle
 
-    class RestrictedUnpickler(pickle.Unpickler):
-        """Unpickler that only allows safe types."""
+    class _RestrictedUnpickler(pickle.Unpickler):
+        """Unpickler that only allows numpy arrays + builtins."""
 
-        # Whitelist of allowed modules and their safe classes
         ALLOWED_MODULES = {
             "numpy": {
                 "ndarray",
@@ -57,7 +46,9 @@ def _safe_pickle_load(file_obj):
                 "bool_",
             },
             "numpy.core.multiarray": {"_reconstruct", "scalar"},
+            "numpy._core.multiarray": {"_reconstruct", "scalar"},
             "numpy.core.numeric": {"*"},
+            "numpy._core.numeric": {"*"},
             "builtins": {
                 "dict",
                 "list",
@@ -74,17 +65,15 @@ def _safe_pickle_load(file_obj):
                 "range",
             },
             "collections": {"OrderedDict"},
-            "_codecs": {"encode"},  # Used for string encoding
+            "_codecs": {"encode"},
         }
 
         def find_class(self, module, name):
-            # Allow numpy reconstruction
             if module.startswith("numpy"):
                 import numpy
 
                 if hasattr(numpy, name):
                     return getattr(numpy, name)
-                # For numpy submodules
                 parts = module.split(".")
                 obj = numpy
                 for part in parts[1:]:
@@ -93,7 +82,6 @@ def _safe_pickle_load(file_obj):
                 if hasattr(obj, name):
                     return getattr(obj, name)
 
-            # Check whitelist
             if module in self.ALLOWED_MODULES:
                 allowed = self.ALLOWED_MODULES[module]
                 if "*" in allowed or name in allowed:
@@ -104,7 +92,69 @@ def _safe_pickle_load(file_obj):
                 "Only numpy arrays and basic Python types are permitted."
             )
 
-    return RestrictedUnpickler(file_obj).load()
+    return _RestrictedUnpickler
+
+
+def _safe_pickle_load(file_obj):
+    """Safely load pickle files with restricted unpickling."""
+    return _get_restricted_unpickler()(file_obj).load()
+
+
+def _safe_load_pt(path):
+    """
+    Safely load a .pt file containing numpy arrays (not torch tensors).
+
+    Uses torch.load with a restricted pickle_module to prevent
+    arbitrary code execution from malicious .pt files.
+    """
+    import pickle
+    import types
+
+    import torch
+
+    safe_pickle = types.ModuleType("safe_pickle")
+    safe_pickle.Unpickler = _get_restricted_unpickler()  # type: ignore[attr-defined]
+    safe_pickle.load = pickle.load  # type: ignore[attr-defined]
+
+    return torch.load(path, map_location="cpu", pickle_module=safe_pickle)
+
+
+# Angle feature dimensions from the extraction pipeline
+BODY_ANGLE_DIM = 22
+HAND_ANGLE_DIM = 41
+
+
+def load_segmentation_features(angle_path, hamer_path):
+    """
+    Load angle and HaMeR features for segmentation.
+
+    Args:
+        angle_path: Path to angle features (.pt file)
+        hamer_path: Path to HaMeR features (.lzma file)
+
+    Returns:
+        Tuple of (angles, hamer) as numpy arrays.
+    """
+    import lzma
+
+    angle_data = _safe_load_pt(angle_path)
+    if isinstance(angle_data, dict):
+        angles = np.concatenate(
+            [
+                angle_data.get("body_angles", np.zeros((1, BODY_ANGLE_DIM))),
+                angle_data.get("right_angles", np.zeros((1, HAND_ANGLE_DIM))),
+                angle_data.get("left_angles", np.zeros((1, HAND_ANGLE_DIM))),
+            ],
+            axis=-1,
+        )
+    else:
+        angles = angle_data.numpy() if hasattr(angle_data, "numpy") else angle_data
+
+    with lzma.open(hamer_path, "rb") as f:
+        hamer_data = _safe_pickle_load(f)
+    hamer = hamer_data.get("features", hamer_data)
+
+    return angles, hamer
 
 
 # Constants from SignSegmentor
@@ -246,12 +296,17 @@ class SignSegmenter:
         window_size = self.config.get("data", {}).get("window_size", 50)
         subsample = self.config.get("data", {}).get("subsample_pose", 2)
 
+        # Subsample features to match training resolution (model was trained
+        # on subsampled data). _predictions_to_segments will upsample back.
+        if subsample > 1:
+            angles = angles[::subsample]
+            hamer = hamer[::subsample]
+
         # Run inference
         with torch.no_grad():
             if compute_confidence:
                 predictions, logits = self.model.inference_hamer(
-                    angles, hamer, window_size=window_size, subsample=subsample,
-                    return_logits=True
+                    angles, hamer, window_size=window_size, subsample=subsample, return_logits=True
                 )
                 # Convert logits to probabilities
                 probs = torch.nn.functional.softmax(logits, dim=-1).cpu().numpy()
@@ -288,35 +343,7 @@ class SignSegmenter:
         Returns:
             SegmentList with detected sign boundaries
         """
-        import lzma
-
-        import torch
-
-        # Load angle features
-        # NOTE: Using weights_only=False because angle features are saved as numpy arrays
-        # (from vltk.processing.features.save_features), which require numpy reconstruction.
-        # These are generated internally by the pipeline from trusted pose data.
-        angle_data = torch.load(angle_path, weights_only=False)
-        if isinstance(angle_data, dict):
-            # Concatenate body, right, and left angles
-            angles = np.concatenate(
-                [
-                    angle_data.get("body_angles", np.zeros((1, 22))),
-                    angle_data.get("right_angles", np.zeros((1, 41))),
-                    angle_data.get("left_angles", np.zeros((1, 41))),
-                ],
-                axis=-1,
-            )
-        else:
-            angles = angle_data.numpy() if hasattr(angle_data, "numpy") else angle_data
-
-        # Load HaMeR features
-        # SECURITY: Use RestrictedUnpickler to only allow safe types (numpy arrays, dicts)
-        # This prevents arbitrary code execution from malicious pickle files
-        with lzma.open(hamer_path, "rb") as f:
-            hamer_data = _safe_pickle_load(f)
-        hamer = hamer_data.get("features", hamer_data)
-
+        angles, hamer = load_segmentation_features(angle_path, hamer_path)
         return self.segment(angles, hamer, fps, min_segment_duration)
 
     def segment_with_details(
@@ -363,11 +390,15 @@ class SignSegmenter:
         window_size = self.config.get("data", {}).get("window_size", 50)
         subsample = self.config.get("data", {}).get("subsample_pose", 2)
 
+        # Subsample features to match training resolution
+        if subsample > 1:
+            angles = angles[::subsample]
+            hamer = hamer[::subsample]
+
         # Run inference with logits
         with torch.no_grad():
             predictions, logits = self.model.inference_hamer(
-                angles, hamer, window_size=window_size, subsample=subsample,
-                return_logits=True
+                angles, hamer, window_size=window_size, subsample=subsample, return_logits=True
             )
             # Convert logits to probabilities
             probs = torch.nn.functional.softmax(logits, dim=-1).cpu().numpy()
@@ -453,11 +484,15 @@ class SignSegmenter:
         window_size = self.config.get("data", {}).get("window_size", 50)
         subsample = self.config.get("data", {}).get("subsample_pose", 2)
 
+        # Subsample features to match training resolution
+        if subsample > 1:
+            angles = angles[::subsample]
+            hamer = hamer[::subsample]
+
         # Run inference with logits
         with torch.no_grad():
             predictions, logits = self.model.inference_hamer(
-                angles, hamer, window_size=window_size, subsample=subsample,
-                return_logits=True
+                angles, hamer, window_size=window_size, subsample=subsample, return_logits=True
             )
             probs = torch.nn.functional.softmax(logits, dim=-1).cpu().numpy()
 
@@ -585,13 +620,15 @@ class SignSegmenter:
             else:
                 end_uncertainty = 0.0
 
-            uncertainties.append({
-                "segment_start": seg.start,
-                "segment_end": seg.end,
-                "start_uncertainty": start_uncertainty,
-                "end_uncertainty": end_uncertainty,
-                "mean_uncertainty": (start_uncertainty + end_uncertainty) / 2,
-            })
+            uncertainties.append(
+                {
+                    "segment_start": seg.start,
+                    "segment_end": seg.end,
+                    "start_uncertainty": start_uncertainty,
+                    "end_uncertainty": end_uncertainty,
+                    "mean_uncertainty": (start_uncertainty + end_uncertainty) / 2,
+                }
+            )
 
         return uncertainties
 

@@ -95,11 +95,47 @@ def convert_poses(poses: PoseSequence, target_format: str) -> PoseSequence:
     """
     Convert poses to a different format.
 
-    Note: This performs data transformation, not just metadata change.
-    For complex conversions, additional parameters may be needed.
+    Currently only supports relabelling (same format family or explicit opt-in).
+    Full keypoint mapping between different pose formats (e.g. MediaPipe -> SMPL-X)
+    is not yet implemented.
+
+    Args:
+        poses: Source pose sequence.
+        target_format: Target format string.
+
+    Returns:
+        A new PoseSequence with the target format label and copied data.
+
+    Raises:
+        NotImplementedError: If source and target formats require keypoint remapping
+            (i.e. they belong to different format families).
     """
-    # For now, just update the format label
-    # Full conversion would require keypoint mapping
+    # If same format, just return a copy
+    if poses.format == target_format:
+        return poses.copy()
+
+    # Determine format families for safety check
+    # Formats in the same family share keypoint layout and can be relabelled
+    _FAMILY = {
+        "mediapipe": "mediapipe",
+        "mediapipe_holistic": "mediapipe",
+        "wilor": "mano",
+        "mano": "mano",
+        "smplx": "smplx",
+        "nlf": "smplx",
+        "generic": "generic",
+    }
+    src_family = _FAMILY.get(poses.format, poses.format)
+    tgt_family = _FAMILY.get(target_format, target_format)
+
+    if src_family != tgt_family:
+        raise NotImplementedError(
+            f"Conversion from '{poses.format}' to '{target_format}' requires "
+            f"keypoint remapping between format families '{src_family}' -> '{tgt_family}', "
+            f"which is not yet implemented."
+        )
+
+    # Same family: safe to relabel without keypoint remapping
     return PoseSequence(
         data=poses.data.copy(),
         fps=poses.fps,

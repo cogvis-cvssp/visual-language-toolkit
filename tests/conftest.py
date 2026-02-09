@@ -15,19 +15,19 @@ import pytest
 @pytest.fixture
 def sample_poses():
     """Generate random pose data for testing (T, N, C format)."""
-    return np.random.randn(100, 21, 3).astype(np.float32)
+    return np.random.default_rng(42).standard_normal((100, 21, 3)).astype(np.float32)
 
 
 @pytest.fixture
 def sample_poses_large():
     """Generate larger pose data for performance testing."""
-    return np.random.randn(1000, 33, 3).astype(np.float32)
+    return np.random.default_rng(42).standard_normal((1000, 33, 3)).astype(np.float32)
 
 
 @pytest.fixture
 def sample_poses_with_nan():
     """Generate pose data with some NaN values for edge case testing."""
-    data = np.random.randn(100, 21, 3).astype(np.float32)
+    data = np.random.default_rng(42).standard_normal((100, 21, 3)).astype(np.float32)
     data[10:15] = np.nan  # NaN frames
     return data
 
@@ -35,7 +35,7 @@ def sample_poses_with_nan():
 @pytest.fixture
 def sample_poses_with_zeros():
     """Generate pose data with zero frames (missing detections)."""
-    data = np.random.randn(100, 21, 3).astype(np.float32)
+    data = np.random.default_rng(42).standard_normal((100, 21, 3)).astype(np.float32)
     data[20:30] = 0  # Gap of 10 frames
     return data
 
@@ -142,22 +142,24 @@ def temp_references_file(tmp_path):
 def sample_body_poses():
     """Generate random body pose data for feature computation."""
     # MediaPipe body has 33 keypoints
-    return np.random.randn(100, 33, 3).astype(np.float32)
+    return np.random.default_rng(42).standard_normal((100, 33, 3)).astype(np.float32)
 
 
 @pytest.fixture
 def sample_hand_poses():
     """Generate random hand pose data for feature computation."""
     # 21 keypoints per hand
-    return np.random.randn(100, 21, 3).astype(np.float32)
+    return np.random.default_rng(42).standard_normal((100, 21, 3)).astype(np.float32)
 
 
 @pytest.fixture
 def sample_mano_params():
     """Generate random MANO hand pose parameters."""
     return {
-        "hand_pose": np.random.randn(100, 15, 3, 3).astype(np.float32),
-        "global_orient": np.random.randn(100, 1, 3, 3).astype(np.float32),
+        "hand_pose": np.random.default_rng(42).standard_normal((100, 15, 3, 3)).astype(np.float32),
+        "global_orient": np.random.default_rng(42)
+        .standard_normal((100, 1, 3, 3))
+        .astype(np.float32),
     }
 
 
@@ -238,7 +240,9 @@ def temp_wlasl_json(tmp_path):
 def temp_how2sign_csv(tmp_path):
     """Create a temporary How2Sign-style CSV file."""
     path = tmp_path / "how2sign_train.csv"
-    content = """VIDEO_ID\tVIDEO_NAME\tSENTENCE_ID\tSENTENCE_NAME\tSTART_REALIGNED\tEND_REALIGNED\tSENTENCE
+    header = "VIDEO_ID\tVIDEO_NAME\tSENTENCE_ID\tSENTENCE_NAME"
+    header += "\tSTART_REALIGNED\tEND_REALIGNED\tSENTENCE"
+    content = f"""{header}
 vid001\tvideo_001\tsent001\tsentence_001\t0.0\t2.5\tHello world
 vid002\tvideo_002\tsent002\tsentence_002\t1.0\t3.5\tHow are you
 """
@@ -270,7 +274,7 @@ def sample_pose_sequence():
     """Create a PoseSequence instance for testing."""
     from vltk.data.core import PoseSequence
 
-    data = np.random.randn(100, 21, 3).astype(np.float32)
+    data = np.random.default_rng(42).standard_normal((100, 21, 3)).astype(np.float32)
     return PoseSequence(data=data, fps=25.0, format="test")
 
 
@@ -279,7 +283,7 @@ def sample_sample():
     """Create a Sample instance for testing."""
     from vltk.data.core import PoseSequence, Sample, Segment, SegmentList
 
-    data = np.random.randn(100, 21, 3).astype(np.float32)
+    data = np.random.default_rng(42).standard_normal((100, 21, 3)).astype(np.float32)
     poses = PoseSequence(data=data, fps=25.0, format="test")
     segments = SegmentList(
         [

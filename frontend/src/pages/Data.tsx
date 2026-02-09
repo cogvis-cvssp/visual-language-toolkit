@@ -353,14 +353,13 @@ export function Data() {
     })
 
     // Navigate to viewer
-    navigate('/viewer')
+    navigate('/annotate')
   }, [navigate, setCurrentVideoPath, setCurrentPosePath, setCurrentSegmentsPath, addExtractedFeatures])
 
   const handleExtract = useCallback((entry: VideoFeatureEntry) => {
-    // Navigate to extract page with video pre-selected
+    // Navigate to project page with video pre-selected
     if (entry.videoPath) {
-      // Store the video path to pre-select it in extraction
-      navigate('/extract')
+      navigate('/')
     }
   }, [navigate])
 
@@ -378,7 +377,7 @@ export function Data() {
       anglesFeature?.path,
       hamerFeature?.path
     )
-    navigate('/segmenter')
+    navigate('/annotate?mode=segment')
   }, [loadInSegmenter, navigate])
 
   const toggleFeatureTypeFilter = useCallback((type: FeatureType) => {

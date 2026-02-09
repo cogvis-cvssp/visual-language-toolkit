@@ -213,7 +213,7 @@ export function ExtractionPlanPreview({
   return (
     <Card variant="technical" className="max-w-2xl">
       <CardHeader className="py-3 px-4 border-b">
-        <CardTitle className="text-sm font-mono">EXTRACTION PLAN</CardTitle>
+        <CardTitle className="text-sm">Extraction Plan</CardTitle>
       </CardHeader>
 
       <CardContent className="p-4 space-y-4">
@@ -233,13 +233,13 @@ export function ExtractionPlanPreview({
 
         {/* Dependency graph */}
         <div>
-          <p className="text-[10px] font-mono text-muted-foreground mb-2">DEPENDENCY CHAIN</p>
+          <p className="text-[10px] text-muted-foreground mb-2">Dependency chain</p>
           {renderDependencyGraph(plan)}
         </div>
 
         {/* Steps */}
         <div>
-          <p className="text-[10px] font-mono text-muted-foreground mb-2">EXTRACTION STEPS</p>
+          <p className="text-[10px] text-muted-foreground mb-2">Extraction steps</p>
           <div className="space-y-2">
             {plan.steps.map(renderStep)}
           </div>
@@ -247,8 +247,8 @@ export function ExtractionPlanPreview({
 
         {/* Output path */}
         <div>
-          <label className="text-[10px] font-mono text-muted-foreground block mb-1">
-            OUTPUT_PATH <span className="text-primary">*</span>
+          <label className="text-[10px] text-muted-foreground block mb-1">
+            Output path <span className="text-primary">*</span>
           </label>
           <div className="flex gap-2">
             <Input

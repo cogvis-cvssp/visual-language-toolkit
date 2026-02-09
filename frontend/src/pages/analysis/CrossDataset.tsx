@@ -69,12 +69,31 @@ export function CrossDatasetAnalysis() {
     queryFn: api.listDatasets,
   })
 
-  // Auto-select all datasets when loaded
+  // Validate dataset accessibility
+  const { data: validationResult } = useQuery({
+    queryKey: ['dataset-validation'],
+    queryFn: () => api.validateDatasetConnections(),
+    staleTime: 5 * 60 * 1000,
+    retry: 0,
+  })
+
+  // Filter to only accessible datasets
+  const accessibleDatasets = useMemo(() => {
+    if (!datasets || !validationResult) return []
+    return datasets.filter(d => {
+      const id = d.name.toLowerCase()
+      const builtinStatus = validationResult.builtin?.[id]
+      const userStatus = validationResult.user?.[id]
+      return builtinStatus?.accessible === true || userStatus?.accessible === true
+    })
+  }, [datasets, validationResult])
+
+  // Auto-select all accessible datasets when loaded
   useMemo(() => {
-    if (datasets && datasets.length > 0 && selectedDatasets.length === 0) {
-      setSelectedDatasets(datasets.map(d => d.name))
+    if (accessibleDatasets.length > 0 && selectedDatasets.length === 0) {
+      setSelectedDatasets(accessibleDatasets.map(d => d.name))
     }
-  }, [datasets, selectedDatasets.length])
+  }, [accessibleDatasets, selectedDatasets.length])
 
   // Mutation for cross-dataset search
   const searchMutation = useMutation({
@@ -159,8 +178,8 @@ export function CrossDatasetAnalysis() {
   }
 
   const selectAllDatasets = () => {
-    if (datasets) {
-      setSelectedDatasets(datasets.map(d => d.name))
+    if (accessibleDatasets.length > 0) {
+      setSelectedDatasets(accessibleDatasets.map(d => d.name))
     }
   }
 
@@ -286,9 +305,9 @@ export function CrossDatasetAnalysis() {
                 <Loader2 className="w-4 h-4 animate-spin" />
                 Loading datasets...
               </div>
-            ) : datasets && datasets.length > 0 ? (
+            ) : accessibleDatasets.length > 0 ? (
               <div className="flex flex-wrap gap-2">
-                {datasets.map((dataset) => (
+                {accessibleDatasets.map((dataset) => (
                   <button
                     key={dataset.name}
                     onClick={() => toggleDatasetSelection(dataset.name)}

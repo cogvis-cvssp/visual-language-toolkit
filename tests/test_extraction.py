@@ -95,6 +95,7 @@ class TestMediaPipeExtractor:
         assert extractor.output_format == "mediapipe"
         assert not extractor.is_initialized
 
+    @pytest.mark.slow
     @pytest.mark.skipif(not _check_mediapipe_available(), reason="MediaPipe not installed")
     def test_extractor_load_model(self):
         """Test loading MediaPipe model."""
@@ -106,6 +107,7 @@ class TestMediaPipeExtractor:
         assert extractor.is_initialized
         extractor.close()
 
+    @pytest.mark.slow
     @pytest.mark.skipif(not _check_mediapipe_available(), reason="MediaPipe not installed")
     def test_extract_from_frames(self):
         """Test extraction from numpy frames."""
@@ -200,10 +202,18 @@ class TestNLFExtractor:
         assert not extractor.is_initialized
 
     def test_load_requires_model_path(self):
-        """Test that load_model requires model path."""
-        from vltk.extraction.nlf import NLFExtractor
+        """Test that load_model raises ConfigurationError when model_path is None.
 
-        extractor = NLFExtractor()
+        NLFConfig.__post_init__ auto-resolves bundled weights if they exist
+        on disk, so we must explicitly set model_path=None after construction
+        to simulate missing weights and test the error path.
+        """
+        from vltk.extraction.nlf import NLFConfig, NLFExtractor
+
+        config = NLFConfig()
+        # Override auto-resolved path to simulate missing weights
+        config.model_path = None
+        extractor = NLFExtractor(config)
 
         with pytest.raises(ConfigurationError, match="model_path required"):
             extractor.load_model()

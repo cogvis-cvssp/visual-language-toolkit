@@ -144,6 +144,7 @@ if RATE_LIMITING_AVAILABLE:
 from vltk.api.routers import (
     admin_router,
     analysis_router,
+    audio_router,
     datasets_router,
     embeddings_router,
     extraction_router,
@@ -155,6 +156,7 @@ from vltk.api.routers import (
     segments_router,
     settings_router,
     videos_router,
+    visualization_router,
     workspace_router,
 )
 
@@ -172,7 +174,9 @@ app.include_router(search_router)
 app.include_router(settings_router)
 app.include_router(jobs_router)
 app.include_router(admin_router)
+app.include_router(visualization_router)
 app.include_router(workspace_router)
+app.include_router(audio_router)
 
 # ============================================================================
 # Startup Events

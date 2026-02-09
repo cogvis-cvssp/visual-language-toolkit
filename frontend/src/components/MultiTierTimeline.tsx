@@ -210,7 +210,7 @@ export function MultiTierTimeline({
             {showFilterMenu && (
               <div className="absolute right-0 top-full mt-1 z-50 bg-card border rounded shadow-lg p-2 min-w-[160px]">
                 <div className="text-[10px] text-muted-foreground mb-1 font-medium">
-                  SHOW/HIDE TIERS
+                  Show/hide tiers
                 </div>
                 {allTiers.map(tier => {
                   const style = getTierStyle(tier)

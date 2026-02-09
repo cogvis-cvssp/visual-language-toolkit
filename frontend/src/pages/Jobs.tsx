@@ -131,7 +131,7 @@ export function Jobs() {
       }
       addExtractedFeatures(features)
 
-      navigate('/viewer')
+      navigate('/annotate')
     }
   }
 
@@ -214,7 +214,7 @@ export function Jobs() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => navigate('/extract')}
+                onClick={() => navigate('/')}
                 className="mt-3"
               >
                 Start Extraction
@@ -349,9 +349,9 @@ function JobDetail({
           <Button
             variant="outline"
             size="sm"
-            onClick={() => navigate('/extract', { state: { jobId: job.job_id } })}
+            onClick={() => navigate('/', { state: { jobId: job.job_id } })}
           >
-            View in Extract
+            View Job
           </Button>
         </div>
       </div>

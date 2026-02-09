@@ -11,6 +11,9 @@ import pytest
 # Skip all tests if fastapi not installed
 pytest.importorskip("fastapi")
 
+# Mark all tests in this module as API tests
+pytestmark = pytest.mark.api
+
 from fastapi.testclient import TestClient
 
 from vltk.api import dependencies as api_deps

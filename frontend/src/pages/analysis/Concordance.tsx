@@ -32,15 +32,15 @@ export function ConcordanceAnalysis() {
     contextSize: number
   } | null>(null)
 
-  // Sync URL with state
+  // Sync URL with state (read from window.location to avoid infinite loop)
   useEffect(() => {
     if (selectedDataset) {
-      const params = new URLSearchParams(searchParams)
+      const params = new URLSearchParams(window.location.search)
       params.set('dataset', selectedDataset)
       setSearchParams(params, { replace: true })
       setSelectedAnalysisDataset(selectedDataset)
     }
-  }, [selectedDataset, searchParams, setSearchParams, setSelectedAnalysisDataset])
+  }, [selectedDataset, setSearchParams, setSelectedAnalysisDataset])
 
   // Use mutation for on-demand concordance search
   const concordanceMutation = useConcordanceMutation()

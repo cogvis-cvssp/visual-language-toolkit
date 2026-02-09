@@ -35,8 +35,6 @@ def compute_angle_features(
     Returns:
         Angle features array (T, 104)
     """
-    len(body_poses)
-
     # Body angles (22 dims) - computed from body pose joint angles
     body_angles = compute_body_angles(body_poses)  # (T, 22)
 
@@ -96,9 +94,6 @@ def compute_body_angles(body_poses: np.ndarray) -> np.ndarray:
         (25, 27, 29),  # left ankle
         (26, 28, 30),  # right ankle
     ]
-
-    # We need 22 dimensions - add more features
-    len(body_joints)  # 12 joints
 
     angles = np.zeros((T, 22), dtype=np.float32)
 
@@ -326,6 +321,11 @@ def load_features_from_h5(
     """
     import h5py
 
+    try:
+        import hdf5plugin  # noqa: F401 — registers LZ4/BLOSC HDF5 filters
+    except ImportError:
+        pass  # Optional: only needed for compressed H5 files (e.g. from WiLoR Docker)
+
     mediapipe_path = Path(mediapipe_path)
     wilor_path = Path(wilor_path)
 
@@ -351,11 +351,20 @@ def load_features_from_h5(
 
     # Load WiLoR MANO parameters
     with h5py.File(wilor_path, "r") as f:
+        # Support both formats:
+        #   frame_idx: shape (num_frames, 2), each entry is (start_idx, count)
+        #   img_idx: shape (num_detections,), each entry is the frame number
         frame_idx = f["frame_idx"][:] if "frame_idx" in f else None
+        img_idx = f["img_idx"][:] if "img_idx" in f else None
 
         # Get number of video frames
         if num_frames is None:
-            num_frames = len(frame_idx) if frame_idx is not None else len(body_poses)
+            if frame_idx is not None:
+                num_frames = len(frame_idx)
+            elif img_idx is not None:
+                num_frames = int(img_idx.max()) + 1
+            else:
+                num_frames = len(body_poses)
 
         # Initialize arrays for per-frame MANO params
         mano_hand_pose_right = np.zeros((num_frames, 15, 3, 3), dtype=np.float32)
@@ -370,39 +379,49 @@ def load_features_from_h5(
         # Load MANO parameters
         if "mano" in f:
             mano_group = f["mano"]
-            hand_pose_data = mano_group["hand_pose"][:] if "hand_pose" in mano_group else None
+            hand_pose_data = (
+                mano_group["hand_pose"][:].astype(np.float32)
+                if "hand_pose" in mano_group
+                else None
+            )
             global_orient_data = (
-                mano_group["global_orient"][:] if "global_orient" in mano_group else None
+                mano_group["global_orient"][:].astype(np.float32)
+                if "global_orient" in mano_group
+                else None
             )
 
             # Get handedness
             right_mask = f["right"][:] if "right" in f else np.ones(len(hand_pose_data), dtype=bool)
 
-            # Map sparse detections to dense frames
-            if frame_idx is not None and hand_pose_data is not None:
-                for frame in range(num_frames):
-                    if frame < len(frame_idx):
-                        start_idx, count = frame_idx[frame]
-                        if start_idx >= 0 and count > 0:
-                            for i in range(min(count, 2)):  # Max 2 hands
-                                det_idx = int(start_idx + i)
-                                if det_idx < len(hand_pose_data):
-                                    is_right = (
-                                        right_mask[det_idx] if det_idx < len(right_mask) else True
-                                    )
+            def _assign_detection(det_idx):
+                """Assign a single detection to the appropriate hand array."""
+                is_right = right_mask[det_idx] if det_idx < len(right_mask) else True
+                if is_right:
+                    mano_hand_pose_right[frame] = hand_pose_data[det_idx]
+                    if global_orient_data is not None:
+                        mano_global_orient_right[frame] = global_orient_data[det_idx]
+                else:
+                    mano_hand_pose_left[frame] = hand_pose_data[det_idx]
+                    if global_orient_data is not None:
+                        mano_global_orient_left[frame] = global_orient_data[det_idx]
 
-                                    if is_right:
-                                        mano_hand_pose_right[frame] = hand_pose_data[det_idx]
-                                        if global_orient_data is not None:
-                                            mano_global_orient_right[frame] = global_orient_data[
-                                                det_idx
-                                            ]
-                                    else:
-                                        mano_hand_pose_left[frame] = hand_pose_data[det_idx]
-                                        if global_orient_data is not None:
-                                            mano_global_orient_left[frame] = global_orient_data[
-                                                det_idx
-                                            ]
+            if hand_pose_data is not None:
+                if frame_idx is not None:
+                    # Legacy format: frame_idx[frame] = (start_idx, count)
+                    for frame in range(num_frames):
+                        if frame < len(frame_idx):
+                            start_idx, count = frame_idx[frame]
+                            if start_idx >= 0 and count > 0:
+                                for i in range(min(count, 2)):
+                                    det_idx = int(start_idx + i)
+                                    if det_idx < len(hand_pose_data):
+                                        _assign_detection(det_idx)
+                elif img_idx is not None:
+                    # WiLoR format: img_idx[det] = frame_number
+                    for det_idx in range(len(img_idx)):
+                        frame = int(img_idx[det_idx])
+                        if frame < num_frames and det_idx < len(hand_pose_data):
+                            _assign_detection(det_idx)
 
     # Compute angle features
     angle_features = compute_angle_features(

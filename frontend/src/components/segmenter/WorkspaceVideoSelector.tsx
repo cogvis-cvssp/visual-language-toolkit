@@ -200,7 +200,7 @@ export function WorkspaceVideoSelector({
         <FolderOpen className="w-10 h-10 mx-auto mb-3 text-muted-foreground/30" />
         <p className="text-sm text-muted-foreground mb-2">No workspace configured</p>
         <p className="text-xs text-muted-foreground">
-          <Link to="/datasets" className="text-primary hover:underline">
+          <Link to="/" className="text-primary hover:underline">
             Set up a workspace
           </Link>{' '}
           to browse and select videos.

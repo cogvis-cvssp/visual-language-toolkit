@@ -139,9 +139,9 @@ export function AnalysisHub() {
   // Validate dataset accessibility (this actually checks if paths exist)
   const { data: validationResult } = useQuery({
     queryKey: ['dataset-validation'],
-    queryFn: api.validateDatasetConnections,
-    staleTime: 2 * 60 * 1000, // Cache for 2 minutes
-    retry: 1,
+    queryFn: () => api.validateDatasetConnections(),
+    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
+    retry: 0,
   })
 
   // Check if a dataset is actually accessible
@@ -153,13 +153,13 @@ export function AnalysisHub() {
     return builtinStatus?.accessible === true || userStatus?.accessible === true
   }, [validationResult])
 
-  // Filter to show only connected datasets, but fall back to all if none connected
+  // Filter to show only connected (accessible) datasets
   const availableDatasets = useMemo(() => {
     if (!datasets) return []
-    // Filter to only accessible datasets using validation result
-    const accessible = datasets.filter(d => isDatasetAccessible(d.name))
-    return accessible.length > 0 ? accessible : datasets
-  }, [datasets, isDatasetAccessible])
+    // Only show datasets that are actually accessible (no fallback to all)
+    if (!validationResult) return [] // Still validating
+    return datasets.filter(d => isDatasetAccessible(d.name))
+  }, [datasets, validationResult, isDatasetAccessible])
 
   // Check if a dataset is connected (use validation result)
   const isDatasetConnected = useCallback((name: string) => {
@@ -352,7 +352,7 @@ export function AnalysisHub() {
                 )
               })}
               <button
-                onClick={() => navigate('/datasets')}
+                onClick={() => navigate('/')}
                 className="px-2 py-1 text-xs font-mono border border-dashed text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
               >
                 + Connect More
@@ -1089,8 +1089,5 @@ export { ConcordanceAnalysis as Concordance } from './Concordance'
 export { NgramsAnalysis as Ngrams } from './Ngrams'
 export { CooccurrenceAnalysis as Cooccurrence } from './Cooccurrence'
 export { QualityAnalysis as Quality } from './Quality'
-export { ReliabilityAnalysis as Reliability } from './Reliability'
-export { NonManualAnalysis as NonManual } from './NonManual'
-export { PhonologyAnalysis as Phonology } from './Phonology'
 export { CrossDatasetAnalysis as CrossDataset } from './CrossDataset'
 export { EmbeddingsAnalysis as Embeddings } from './Embeddings'

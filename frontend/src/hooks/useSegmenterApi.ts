@@ -212,7 +212,7 @@ export function useExportToElan(options: UseExportToElanOptions = {}) {
         title: 'Export complete',
         action: {
           label: 'View file',
-          path: '/viewer',
+          path: '/annotate',
           params: { segments: data.path },
         },
       })

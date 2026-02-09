@@ -68,7 +68,7 @@ export function Tools() {
             icon={Scissors}
             title="Segmentation Tool"
             description="Compare ground truth annotations with AI predictions, evaluate quality, and export results to ELAN format."
-            href="/segmenter"
+            href="/annotate?mode=segment"
             status="available"
             color="text-pink-500"
             features={[

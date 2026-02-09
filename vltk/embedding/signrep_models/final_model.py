@@ -1,6 +1,6 @@
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
+import torch.nn.functional as F  # noqa: F401
 
 from vltk.embedding.signrep_models.backbones.hiera_nodec_mae import mae_hiera_base_16x224
 from vltk.embedding.signrep_models.heads.dict_head import ProjectionModel
@@ -16,12 +16,10 @@ class Model(nn.Module):
         cls_head_params,
         init_weights=True,
     ):
-        super(Model, self).__init__()
-        self.backbone = mae_hiera_base_16x224(
-            num_classes=400, pretrained=False, **backbone_params
-        )
+        super().__init__()
+        self.backbone = mae_hiera_base_16x224(num_classes=400, pretrained=False, **backbone_params)
         if ckpt_dir is not None:
-            ckpt = torch.load(ckpt_dir, map_location="cpu")
+            ckpt = torch.load(ckpt_dir, map_location="cpu", weights_only=True)
 
             res = self.backbone.load_state_dict(ckpt["model_state"], strict=False)
             print(res)
@@ -29,9 +27,7 @@ class Model(nn.Module):
         self.num_features = out_dim
 
         try:
-            self.cls_head = ProjectionModel(
-                **cls_head_params, in_dim=self.num_features
-            )
+            self.cls_head = ProjectionModel(**cls_head_params, in_dim=self.num_features)
 
             self.fc = torch.nn.Sequential(
                 nn.LayerNorm(out_dim),

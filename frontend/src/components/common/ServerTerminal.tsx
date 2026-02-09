@@ -114,7 +114,7 @@ export function ServerTerminal({ className }: ServerTerminalProps) {
         >
           <div className="flex items-center gap-2">
             <Terminal className="w-4 h-4 text-muted-foreground" />
-            <span className="text-xs font-mono text-muted-foreground">SERVER_LOGS</span>
+            <span className="text-xs text-muted-foreground">Server Logs</span>
             {errorCount > 0 && (
               <span className="px-1.5 py-0.5 text-[10px] font-mono bg-red-500/20 text-red-400 border border-red-500/30">
                 {errorCount} errors
@@ -145,7 +145,7 @@ export function ServerTerminal({ className }: ServerTerminalProps) {
       <div className="flex items-center justify-between px-3 py-1.5 border-b border-zinc-800 bg-zinc-950">
         <div className="flex items-center gap-3">
           <Terminal className="w-4 h-4 text-muted-foreground" />
-          <span className="text-xs font-mono text-foreground">SERVER_LOGS</span>
+          <span className="text-xs text-foreground">Server Logs</span>
           <div className="flex items-center gap-1">
             <button
               onClick={() => setFilter('all')}

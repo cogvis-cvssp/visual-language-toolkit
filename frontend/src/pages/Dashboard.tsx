@@ -29,7 +29,6 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Tooltip } from '@/components/ui/Tooltip'
-import { GlossSearch } from '@/components/GlossSearch'
 import { useExtractionJobs } from '@/hooks'
 import { useAppStore } from '@/stores/appStore'
 import { useWorkspaceStore } from '@/stores/workspaceStore'
@@ -222,10 +221,10 @@ export function Dashboard() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Button size="sm" variant="outline" className="rounded-none" onClick={() => navigate('/datasets')}>
+                    <Button size="sm" variant="outline" className="rounded-none" onClick={() => navigate('/')}>
                       <Eye className="w-4 h-4 mr-1" /> Browse
                     </Button>
-                    <Button size="sm" variant="outline" className="rounded-none" onClick={() => navigate('/extract')}>
+                    <Button size="sm" variant="outline" className="rounded-none" onClick={() => navigate('/')}>
                       <Upload className="w-4 h-4 mr-1" /> Extract
                     </Button>
                   </div>
@@ -238,7 +237,7 @@ export function Dashboard() {
                 <FolderOpen className="w-10 h-10 mx-auto mb-3 text-muted-foreground" />
                 <p className="font-medium mb-1">No workspace set up</p>
                 <p className="text-sm text-muted-foreground mb-4">Point to a directory with your videos and annotations to get started.</p>
-                <Button variant="default" className="rounded-none" onClick={() => navigate('/datasets')}>
+                <Button variant="default" className="rounded-none" onClick={() => navigate('/')}>
                   Set Up Workspace
                 </Button>
               </CardContent>
@@ -261,7 +260,7 @@ export function Dashboard() {
               icon={Eye}
               title="Viewer"
               description="Pose + video player"
-              href="/viewer"
+              href="/annotate"
               color="text-green-500"
             />
             <ToolCard
@@ -289,7 +288,7 @@ export function Dashboard() {
               icon={Upload}
               title="Extract Features"
               description="MediaPipe, WiLoR, NLF"
-              href="/extract"
+              href="/"
               badge={runningJobs.length > 0 ? runningJobs.length : undefined}
               color="text-orange-500"
             />
@@ -304,7 +303,7 @@ export function Dashboard() {
               icon={Scissors}
               title="Segmenter"
               description="AI-powered segmentation"
-              href="/segmenter"
+              href="/annotate?mode=segment"
               status="beta"
               color="text-pink-500"
             />
@@ -360,12 +359,6 @@ export function Dashboard() {
           </div>
         </section>
 
-        {/* Gloss Search Section */}
-        <section>
-          <SectionHeader title="Search" />
-          <GlossSearch />
-        </section>
-
         {/* Active Work Section */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Running Jobs */}
@@ -392,7 +385,7 @@ export function Dashboard() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => navigate('/extract')}
+                    onClick={() => navigate('/')}
                     className="mt-3 rounded-none"
                   >
                     Start Extraction
@@ -494,16 +487,13 @@ export function Dashboard() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-3 space-y-2">
-              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/datasets')}>
+              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/')}>
                 <FolderOpen className="w-4 h-4 mr-2" /> Open Workspace
               </Button>
-              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/extract')}>
-                <Upload className="w-4 h-4 mr-2" /> Extract Features
-              </Button>
-              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/segmenter')}>
+              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/annotate?mode=segment')}>
                 <Scissors className="w-4 h-4 mr-2" /> Segmenter
               </Button>
-              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/viewer')}>
+              <Button variant="outline" size="sm" className="w-full rounded-none justify-start" onClick={() => navigate('/annotate')}>
                 <Eye className="w-4 h-4 mr-2" /> Sample Viewer
               </Button>
             </CardContent>

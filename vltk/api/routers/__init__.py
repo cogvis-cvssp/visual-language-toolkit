@@ -6,6 +6,7 @@ Each router handles a specific domain of functionality.
 
 from vltk.api.routers.admin import router as admin_router
 from vltk.api.routers.analysis import router as analysis_router
+from vltk.api.routers.audio import router as audio_router
 from vltk.api.routers.datasets import router as datasets_router
 from vltk.api.routers.embeddings import router as embeddings_router
 from vltk.api.routers.extraction import router as extraction_router
@@ -17,11 +18,13 @@ from vltk.api.routers.search import router as search_router
 from vltk.api.routers.segments import router as segments_router
 from vltk.api.routers.settings import router as settings_router
 from vltk.api.routers.videos import router as videos_router
+from vltk.api.routers.visualization import router as visualization_router
 from vltk.api.routers.workspace import router as workspace_router
 
 __all__ = [
     "admin_router",
     "analysis_router",
+    "audio_router",
     "datasets_router",
     "embeddings_router",
     "extraction_router",
@@ -33,5 +36,6 @@ __all__ = [
     "segments_router",
     "settings_router",
     "videos_router",
+    "visualization_router",
     "workspace_router",
 ]

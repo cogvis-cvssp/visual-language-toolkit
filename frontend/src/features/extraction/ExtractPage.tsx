@@ -88,7 +88,7 @@ export function ExtractPage() {
       <div className="flex-none border-b border-border bg-background px-6 py-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Pose Extraction</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Process</h1>
             <p className="text-sm text-muted-foreground mt-1">
               Extract pose features from video datasets
             </p>
@@ -100,14 +100,16 @@ export function ExtractPage() {
                 Reset
               </Button>
             )}
-            {jobs && jobs.filter(j => j.status === 'running').length > 0 && (
+            {jobs && jobs.length > 0 && (
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setShowJobPanel(!showJobPanel)}
               >
                 <Terminal className="w-4 h-4 mr-2" />
-                {jobs.filter(j => j.status === 'running').length} Running
+                {jobs.filter(j => j.status === 'running').length > 0
+                  ? `${jobs.filter(j => j.status === 'running').length} Running`
+                  : `${jobs.length} Jobs`}
               </Button>
             )}
           </div>
@@ -205,7 +207,7 @@ export function ExtractPage() {
               activeJob={activeJobData || jobs?.find(j => j.job_id === activeJobId)}
               onStart={handleStartExtraction}
               onBack={() => setCurrentStep(3)}
-              onViewJobs={() => navigate('/jobs')}
+              onViewJobs={() => navigate('/')}
             />
           )}
         </div>

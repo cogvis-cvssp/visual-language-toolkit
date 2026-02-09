@@ -1,0 +1,296 @@
+"""Video overlay generation pipeline.
+
+Reads original video frames, draws skeleton overlays from H5 data,
+and writes a composited MP4 at the same resolution/fps.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Callable
+from pathlib import Path
+
+import numpy as np
+
+logger = logging.getLogger(__name__)
+
+
+def generate_overlay_video(
+    video_path: Path,
+    h5_path: Path,
+    output_path: Path,
+    viz_type: str,
+    progress_callback: Callable[[int, int], None] | None = None,
+) -> Path:
+    """Generate a skeleton overlay video from pose H5 data.
+
+    Args:
+        video_path: Path to the original video file.
+        h5_path: Path to H5 file containing pose detections.
+        output_path: Where to write the overlay MP4.
+        viz_type: One of "mediapipe", "wilor", "nlf".
+        progress_callback: Called with (current_frame, total_frames) during processing.
+
+    Returns:
+        Path to the generated overlay video.
+
+    Raises:
+        FileNotFoundError: If video or H5 file doesn't exist.
+        ValueError: If viz_type is not recognized.
+    """
+    import cv2
+    import h5py
+
+    video_path = Path(video_path)
+    h5_path = Path(h5_path)
+    output_path = Path(output_path)
+
+    if not video_path.exists():
+        raise FileNotFoundError(f"Video not found: {video_path}")
+    if not h5_path.exists():
+        raise FileNotFoundError(f"H5 file not found: {h5_path}")
+    if viz_type not in ("mediapipe", "wilor", "nlf"):
+        raise ValueError(
+            f"Unknown viz_type: {viz_type!r}. Expected 'mediapipe', 'wilor', or 'nlf'."
+        )
+
+    # Open video
+    cap = cv2.VideoCapture(str(video_path))
+    if not cap.isOpened():
+        raise RuntimeError(f"Cannot open video: {video_path}")
+
+    fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+
+    # Prepare output
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+    writer = cv2.VideoWriter(str(output_path), fourcc, fps, (width, height))
+
+    if not writer.isOpened():
+        cap.release()
+        raise RuntimeError(f"Cannot create video writer for: {output_path}")
+
+    try:
+        with h5py.File(h5_path, "r") as f:
+            frame_idx = f["frame_idx"][:] if "frame_idx" in f else None
+
+            if viz_type == "mediapipe":
+                _render_mediapipe(cap, writer, f, frame_idx, total_frames, progress_callback)
+            elif viz_type == "wilor":
+                _render_wilor(cap, writer, f, frame_idx, total_frames, progress_callback)
+            elif viz_type == "nlf":
+                _render_nlf(cap, writer, f, frame_idx, total_frames, progress_callback)
+    finally:
+        cap.release()
+        writer.release()
+
+    # Re-encode to H.264 for browser compatibility if ffmpeg is available
+    _reencode_h264(output_path)
+
+    logger.info("Overlay video written to %s (%d frames)", output_path, total_frames)
+    return output_path
+
+
+def _render_mediapipe(
+    cap,
+    writer,
+    f,
+    frame_idx: np.ndarray | None,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Render MediaPipe skeleton overlay."""
+    from vltk.io.h5 import get_frame_detections
+    from vltk.visualization.skeleton import draw_mediapipe_skeleton
+
+    poses = f["poses"][:] if "poses" in f else None
+    confidence = f["confidence"][:] if "confidence" in f else None
+    left_hand = f["left_hand"][:] if "left_hand" in f else None
+    right_hand = f["right_hand"][:] if "right_hand" in f else None
+
+    if poses is None:
+        logger.warning("No 'poses' dataset found in H5 file")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    # Detect dense vs sparse format
+    is_sparse = (
+        frame_idx is not None
+        and len(poses) < total_frames
+        and len(frame_idx) >= total_frames
+    )
+
+    for frame_num in range(total_frames):
+        ret, frame = cap.read()
+        if not ret:
+            break
+
+        if is_sparse:
+            start, end = get_frame_detections(f, frame_num, frame_idx)
+            if start >= 0 and start < len(poses):
+                for det_i in range(start, min(end, len(poses))):
+                    kpts = poses[det_i]
+                    conf = (
+                        confidence[det_i]
+                        if confidence is not None and det_i < len(confidence)
+                        else None
+                    )
+                    lh = (
+                        left_hand[det_i]
+                        if left_hand is not None and det_i < len(left_hand)
+                        else None
+                    )
+                    rh = (
+                        right_hand[det_i]
+                        if right_hand is not None and det_i < len(right_hand)
+                        else None
+                    )
+                    draw_mediapipe_skeleton(frame, kpts, conf, lh, rh)
+        elif frame_num < len(poses):
+            kpts = poses[frame_num]
+            conf = (
+                confidence[frame_num]
+                if confidence is not None and frame_num < len(confidence)
+                else None
+            )
+            lh = (
+                left_hand[frame_num]
+                if left_hand is not None and frame_num < len(left_hand)
+                else None
+            )
+            rh = (
+                right_hand[frame_num]
+                if right_hand is not None and frame_num < len(right_hand)
+                else None
+            )
+            draw_mediapipe_skeleton(frame, kpts, conf, lh, rh)
+
+        writer.write(frame)
+        if progress_callback:
+            progress_callback(frame_num + 1, total_frames)
+
+
+def _render_wilor(
+    cap,
+    writer,
+    f,
+    frame_idx: np.ndarray | None,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Render WiLoR hand overlay."""
+    from vltk.io.h5 import get_frame_detections
+    from vltk.visualization.skeleton import draw_wilor_hands
+
+    kpts_2d = f["kpts_2d"][:] if "kpts_2d" in f else None
+    right_flags = f["right"][:] if "right" in f else None
+
+    if kpts_2d is None or frame_idx is None:
+        logger.warning("No 'kpts_2d' or 'frame_idx' in H5 file for WiLoR")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    for frame_num in range(total_frames):
+        ret, frame = cap.read()
+        if not ret:
+            break
+
+        start, end = get_frame_detections(f, frame_num, frame_idx)
+        if start >= 0:
+            det_kpts = kpts_2d[start:end]  # (N, 21, 2)
+            det_right = right_flags[start:end] if right_flags is not None else None
+            draw_wilor_hands(frame, det_kpts, det_right)
+
+        writer.write(frame)
+        if progress_callback:
+            progress_callback(frame_num + 1, total_frames)
+
+
+def _render_nlf(
+    cap,
+    writer,
+    f,
+    frame_idx: np.ndarray | None,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Render NLF/SMPL-X body overlay."""
+    from vltk.io.h5 import get_frame_detections
+    from vltk.visualization.skeleton import draw_nlf_body
+
+    joints2d = f["joints2d"][:] if "joints2d" in f else None
+
+    if joints2d is None or frame_idx is None:
+        logger.warning("No 'joints2d' or 'frame_idx' in H5 file for NLF")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    for frame_num in range(total_frames):
+        ret, frame = cap.read()
+        if not ret:
+            break
+
+        start, end = get_frame_detections(f, frame_num, frame_idx)
+        if start >= 0:
+            det_joints = joints2d[start:end]  # (N, 55, 2)
+            draw_nlf_body(frame, det_joints)
+
+        writer.write(frame)
+        if progress_callback:
+            progress_callback(frame_num + 1, total_frames)
+
+
+def _copy_video(
+    cap,
+    writer,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Copy video frames unchanged (fallback when no pose data found)."""
+    for frame_num in range(total_frames):
+        ret, frame = cap.read()
+        if not ret:
+            break
+        writer.write(frame)
+        if progress_callback:
+            progress_callback(frame_num + 1, total_frames)
+
+
+def _reencode_h264(path: Path) -> None:
+    """Re-encode from mp4v to H.264 for browser playback compatibility."""
+    import shutil
+    import subprocess
+
+    if shutil.which("ffmpeg") is None:
+        logger.debug("ffmpeg not found, skipping H.264 re-encode")
+        return
+
+    tmp = path.with_suffix(".tmp.mp4")
+    try:
+        subprocess.run(
+            [
+                "ffmpeg", "-y",
+                "-i", str(path),
+                "-c:v", "libx264",
+                "-preset", "fast",
+                "-crf", "23",
+                "-movflags", "+faststart",
+                "-an",  # No audio needed for overlay
+                str(tmp),
+            ],
+            capture_output=True,
+            timeout=600,
+            check=True,
+        )
+        tmp.replace(path)
+    except Exception as exc:
+        logger.warning("H.264 re-encode failed (%s), keeping mp4v version", exc)
+        tmp.unlink(missing_ok=True)
+        if not isinstance(
+            exc,
+            (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError),
+        ):
+            raise

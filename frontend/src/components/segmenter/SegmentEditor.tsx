@@ -628,7 +628,7 @@ export function SegmentEditor({
             <div className="flex items-center justify-between p-3 border-b">
               <div className="flex items-center gap-2">
                 <Keyboard className="w-4 h-4" />
-                <span className="font-mono text-sm font-medium">SHORTCUTS</span>
+                <span className="text-sm font-medium">Keyboard Shortcuts</span>
               </div>
               <Button variant="ghost" size="icon-sm" onClick={() => setShowShortcutsModal(false)}>
                 <X className="w-4 h-4" />

@@ -27,6 +27,9 @@ import pytest
 # Skip all tests if fastapi not installed
 pytest.importorskip("fastapi")
 
+# Mark all tests in this module as API tests
+pytestmark = pytest.mark.api
+
 from fastapi.testclient import TestClient
 
 from vltk.api import dependencies as api_deps
@@ -1786,3 +1789,445 @@ class TestSessionBasedEditing:
 
         # Clean up
         client.delete(f"/api/segments/session/{session_id}")
+
+
+# ============================================================================
+# Session Batch & Round-Trip Tests
+# ============================================================================
+
+
+class TestSessionBatch:
+    """Tests for batch operations and ELAN round-trip endpoints."""
+
+    def _create_session(self, client, segments=None, source_path=None):
+        """Helper: create a session and return session_id."""
+        body = {}
+        if segments:
+            body["segments"] = segments
+        if source_path:
+            body["source_path"] = source_path
+        resp = client.post("/api/segments/session", json=body or None)
+        assert resp.status_code == 200
+        return resp.json()["session_id"]
+
+    # ---- batch endpoint ----
+
+    def test_batch_create(self, client):
+        """Batch create adds segments."""
+        sid = self._create_session(client)
+        resp = client.post(
+            f"/api/segments/session/{sid}/batch",
+            json={
+                "operations": [
+                    {
+                        "op": "create",
+                        "data": {
+                            "start": 0.0,
+                            "end": 1.0,
+                            "label": "A",
+                            "tier": "T",
+                        },
+                    },
+                    {
+                        "op": "create",
+                        "data": {
+                            "start": 1.0,
+                            "end": 2.0,
+                            "label": "B",
+                            "tier": "T",
+                        },
+                    },
+                ]
+            },
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["success"] is True
+        assert data["applied"] == 2
+        assert data["segment_count"] == 2
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_batch_update_delete(self, client):
+        """Batch update + delete in one request."""
+        segs = [
+            {"start": 0.0, "end": 1.0, "label": "X", "tier": "T"},
+            {"start": 1.0, "end": 2.0, "label": "Y", "tier": "T"},
+        ]
+        sid = self._create_session(client, segments=segs)
+
+        # Get segment IDs
+        get = client.get(f"/api/segments/session/{sid}")
+        seg_ids = [s["id"] for s in get.json()["segments"]]
+
+        resp = client.post(
+            f"/api/segments/session/{sid}/batch",
+            json={
+                "operations": [
+                    {
+                        "op": "update",
+                        "segment_id": seg_ids[0],
+                        "updates": {"label": "UPDATED"},
+                    },
+                    {"op": "delete", "segment_id": seg_ids[1]},
+                ]
+            },
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["applied"] == 2
+        assert data["segment_count"] == 1
+
+        # Verify update took effect
+        get2 = client.get(f"/api/segments/session/{sid}")
+        remaining = get2.json()["segments"]
+        assert len(remaining) == 1
+        assert remaining[0]["label"] == "UPDATED"
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_batch_empty_operations(self, client):
+        """Empty operations list returns 400."""
+        sid = self._create_session(client)
+        resp = client.post(
+            f"/api/segments/session/{sid}/batch",
+            json={"operations": []},
+        )
+        assert resp.status_code == 400
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_batch_session_not_found(self, client):
+        """Batch on non-existent session returns 404."""
+        resp = client.post(
+            "/api/segments/session/nonexistent/batch",
+            json={
+                "operations": [
+                    {
+                        "op": "create",
+                        "data": {
+                            "start": 0.0,
+                            "end": 1.0,
+                            "label": "X",
+                            "tier": "T",
+                        },
+                    }
+                ]
+            },
+        )
+        assert resp.status_code == 404
+
+    def test_batch_invalid_op(self, client):
+        """Invalid operation reports error but doesn't crash."""
+        sid = self._create_session(client)
+        resp = client.post(
+            f"/api/segments/session/{sid}/batch",
+            json={
+                "operations": [
+                    {
+                        "op": "create",
+                        "data": {
+                            "start": 0.0,
+                            "end": 1.0,
+                            "label": "OK",
+                            "tier": "T",
+                        },
+                    },
+                    {"op": "update"},  # missing segment_id
+                ]
+            },
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["applied"] == 1
+        assert len(data["errors"]) == 1
+        client.delete(f"/api/segments/session/{sid}")
+
+    # ---- save / save-as endpoints ----
+
+    def test_save_to_source(self, client, sample_elan_file):
+        """Save session back to its source .eaf file."""
+        sid = self._create_session(
+            client, source_path=str(sample_elan_file)
+        )
+
+        # Modify a segment
+        get = client.get(f"/api/segments/session/{sid}")
+        seg_id = get.json()["segments"][0]["id"]
+        client.patch(
+            f"/api/segments/session/{sid}/{seg_id}",
+            json={"label": "CHANGED"},
+        )
+
+        # Save
+        resp = client.post(
+            f"/api/segments/session/{sid}/save"
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["success"] is True
+        assert data["path"] == str(sample_elan_file)
+
+        # Verify the file was updated
+        from vltk.io.elan_roundtrip import ElanDocument
+
+        doc = ElanDocument.open(sample_elan_file)
+        segs = doc.get_segments()
+        # At least one segment should have the new label
+        labels = [s.label for s in segs]
+        assert "CHANGED" in labels
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_save_no_source(self, client):
+        """Save without source_path returns 400."""
+        sid = self._create_session(
+            client,
+            segments=[
+                {
+                    "start": 0.0,
+                    "end": 1.0,
+                    "label": "X",
+                    "tier": "T",
+                }
+            ],
+        )
+        resp = client.post(
+            f"/api/segments/session/{sid}/save"
+        )
+        assert resp.status_code == 400
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_save_as(self, client, temp_dir):
+        """Save-as writes to a new path."""
+        sid = self._create_session(
+            client,
+            segments=[
+                {
+                    "start": 0.0,
+                    "end": 1.0,
+                    "label": "NEW",
+                    "tier": "Gloss",
+                }
+            ],
+        )
+
+        out = temp_dir / "save_as_test.eaf"
+        resp = client.post(
+            f"/api/segments/session/{sid}/save-as",
+            json={"path": str(out)},
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["success"] is True
+        assert Path(data["path"]).exists()
+
+        # Verify content
+        from vltk.io.elan_roundtrip import ElanDocument
+
+        doc = ElanDocument.open(data["path"])
+        segs = doc.get_segments()
+        assert len(segs) == 1
+        assert segs[0].label == "NEW"
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_save_as_from_source(
+        self, client, sample_elan_file, temp_dir
+    ):
+        """Save-as from source preserves original metadata."""
+        sid = self._create_session(
+            client, source_path=str(sample_elan_file)
+        )
+        out = temp_dir / "copy.eaf"
+        resp = client.post(
+            f"/api/segments/session/{sid}/save-as",
+            json={"path": str(out)},
+        )
+        assert resp.status_code == 200
+        assert Path(resp.json()["path"]).exists()
+        client.delete(f"/api/segments/session/{sid}")
+
+    # ---- conflict detection ----
+
+    def test_conflict_no_conflict(
+        self, client, sample_elan_file
+    ):
+        """No conflict right after session creation."""
+        sid = self._create_session(
+            client, source_path=str(sample_elan_file)
+        )
+        resp = client.get(
+            f"/api/segments/session/{sid}/conflict"
+        )
+        assert resp.status_code == 200
+        assert resp.json()["has_conflict"] is False
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_conflict_after_external_edit(
+        self, client, sample_elan_file
+    ):
+        """Conflict detected after file is externally modified."""
+        import time
+
+        sid = self._create_session(
+            client, source_path=str(sample_elan_file)
+        )
+        # Modify the file externally
+        time.sleep(0.05)
+        sample_elan_file.write_text(
+            sample_elan_file.read_text().replace(
+                "HELLO", "MODIFIED"
+            )
+        )
+        resp = client.get(
+            f"/api/segments/session/{sid}/conflict"
+        )
+        assert resp.status_code == 200
+        assert resp.json()["has_conflict"] is True
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_conflict_no_source(self, client):
+        """No conflict when session has no source path."""
+        sid = self._create_session(client)
+        resp = client.get(
+            f"/api/segments/session/{sid}/conflict"
+        )
+        assert resp.status_code == 200
+        assert resp.json()["has_conflict"] is False
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_conflict_session_not_found(self, client):
+        """Conflict check on missing session returns 404."""
+        resp = client.get(
+            "/api/segments/session/nonexistent/conflict"
+        )
+        assert resp.status_code == 404
+
+    # ---- tier management ----
+
+    def test_create_tier(self, client):
+        """Create a new tier in session."""
+        sid = self._create_session(client)
+        resp = client.post(
+            f"/api/segments/session/{sid}/tiers",
+            json={"name": "NewTier"},
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["name"] == "NewTier"
+        assert data["segment_count"] == 0
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_create_duplicate_tier(self, client):
+        """Creating a duplicate tier returns 409."""
+        sid = self._create_session(client)
+        client.post(
+            f"/api/segments/session/{sid}/tiers",
+            json={"name": "T"},
+        )
+        resp = client.post(
+            f"/api/segments/session/{sid}/tiers",
+            json={"name": "T"},
+        )
+        assert resp.status_code == 409
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_rename_tier(self, client):
+        """Rename a tier and verify segments are updated."""
+        segs = [
+            {"start": 0.0, "end": 1.0, "label": "A", "tier": "Old"},
+        ]
+        sid = self._create_session(client, segments=segs)
+        # Ensure tier is tracked
+        client.post(
+            f"/api/segments/session/{sid}/tiers",
+            json={"name": "Old"},
+        )
+
+        resp = client.patch(
+            f"/api/segments/session/{sid}/tiers/Old",
+            json={"name": "New"},
+        )
+        assert resp.status_code == 200
+        assert resp.json()["name"] == "New"
+
+        # Verify segments moved to new tier
+        get = client.get(f"/api/segments/session/{sid}")
+        assert get.json()["segments"][0]["tier"] == "New"
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_rename_tier_not_found(self, client):
+        """Rename missing tier returns 404."""
+        sid = self._create_session(client)
+        resp = client.patch(
+            f"/api/segments/session/{sid}/tiers/NoSuch",
+            json={"name": "X"},
+        )
+        assert resp.status_code == 404
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_delete_tier(self, client):
+        """Delete a tier removes it and its segments."""
+        segs = [
+            {"start": 0.0, "end": 1.0, "label": "A", "tier": "Keep"},
+            {"start": 1.0, "end": 2.0, "label": "B", "tier": "Remove"},
+        ]
+        sid = self._create_session(client, segments=segs)
+        client.post(
+            f"/api/segments/session/{sid}/tiers",
+            json={"name": "Keep"},
+        )
+        client.post(
+            f"/api/segments/session/{sid}/tiers",
+            json={"name": "Remove"},
+        )
+
+        resp = client.delete(
+            f"/api/segments/session/{sid}/tiers/Remove"
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["success"] is True
+        assert data["segments_removed"] == 1
+
+        # Verify only Keep segments remain
+        get = client.get(f"/api/segments/session/{sid}")
+        remaining = get.json()["segments"]
+        assert len(remaining) == 1
+        assert remaining[0]["tier"] == "Keep"
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_delete_tier_not_found(self, client):
+        """Delete missing tier returns 404."""
+        sid = self._create_session(client)
+        resp = client.delete(
+            f"/api/segments/session/{sid}/tiers/NoSuch"
+        )
+        assert resp.status_code == 404
+        client.delete(f"/api/segments/session/{sid}")
+
+    def test_annotation_id_field(self):
+        """SegmentData model supports annotation_id field."""
+        from vltk.api.models import SegmentData
+
+        seg = SegmentData(
+            start=0.0,
+            end=1.0,
+            annotation_id="a42",
+        )
+        assert seg.annotation_id == "a42"
+
+        seg2 = SegmentData(start=0.0, end=1.0)
+        assert seg2.annotation_id is None
+
+    def test_session_stores_mtime_and_tiers(
+        self, client, sample_elan_file
+    ):
+        """Session created from source stores file_mtime and tiers."""
+        sid = self._create_session(
+            client, source_path=str(sample_elan_file)
+        )
+        # Verify through conflict endpoint (mtime is stored)
+        resp = client.get(
+            f"/api/segments/session/{sid}/conflict"
+        )
+        data = resp.json()
+        assert data["has_conflict"] is False
+        assert data["session_mtime"] is not None
+        client.delete(f"/api/segments/session/{sid}")

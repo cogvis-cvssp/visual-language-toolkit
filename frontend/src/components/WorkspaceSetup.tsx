@@ -123,14 +123,49 @@ export function WorkspaceSetup({ onComplete }: { onComplete?: () => void }) {
 
 function DirectoryTab() {
   const [path, setPath] = useState('')
+  const [workspaceName, setWorkspaceName] = useState('')
+  const [nameWarning, setNameWarning] = useState('')
   const [recursive, setRecursive] = useState(true)
-  const { scanDirectory, isScanning } = useWorkspaceStore()
+  const { createWorkspace, scanDirectory, isScanning, workspaces } = useWorkspaceStore()
+
+  // Auto-derive workspace name from folder path
+  const handlePathChange = useCallback(
+    (newPath: string) => {
+      setPath(newPath)
+      // Only auto-fill if the user hasn't manually typed a name
+      if (!workspaceName || workspaceName === deriveName(path)) {
+        setWorkspaceName(deriveName(newPath))
+      }
+    },
+    [workspaceName, path]
+  )
+
+  // Validate workspace name against existing workspaces
+  useEffect(() => {
+    const trimmed = workspaceName.trim()
+    if (!trimmed) {
+      setNameWarning('')
+      return
+    }
+    const isDuplicate = workspaces.some(
+      (w) => w.name.toLowerCase() === trimmed.toLowerCase()
+    )
+    setNameWarning(isDuplicate ? 'A workspace with this name already exists' : '')
+  }, [workspaceName, workspaces])
 
   const handleScan = useCallback(() => {
-    const trimmed = path.trim()
-    if (!trimmed) return
-    scanDirectory(trimmed, recursive)
-  }, [path, recursive, scanDirectory])
+    const trimmedPath = path.trim()
+    const trimmedName = workspaceName.trim()
+    if (!trimmedPath) return
+
+    if (trimmedName) {
+      // Use createWorkspace for named workspaces
+      createWorkspace(trimmedName, trimmedPath, recursive)
+    } else {
+      // Fall back to scanDirectory for unnamed (creates "Default")
+      scanDirectory(trimmedPath, recursive)
+    }
+  }, [path, workspaceName, recursive, createWorkspace, scanDirectory])
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -139,14 +174,38 @@ function DirectoryTab() {
     [handleScan]
   )
 
+  const canScan = path.trim() && !isScanning
+
   return (
     <div className="space-y-3">
+      {/* Workspace name */}
+      <div className="space-y-1">
+        <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+          Workspace Name
+        </label>
+        <Input
+          placeholder="my-corpus (auto-derived from folder)"
+          value={workspaceName}
+          onChange={(e) => setWorkspaceName(e.target.value)}
+          disabled={isScanning}
+          aria-label="Workspace name"
+          className={cn(nameWarning && 'border-yellow-500/50')}
+        />
+        {nameWarning && (
+          <p className="text-xs text-yellow-500 flex items-center gap-1">
+            <AlertCircle className="w-3 h-3" />
+            {nameWarning}
+          </p>
+        )}
+      </div>
+
+      {/* Directory path */}
       <div className="flex gap-2">
         <Input
           variant="monospace"
           placeholder="/path/to/your/sign-language/data"
           value={path}
-          onChange={(e) => setPath(e.target.value)}
+          onChange={(e) => handlePathChange(e.target.value)}
           onKeyDown={handleKeyDown}
           disabled={isScanning}
           className="flex-1"
@@ -154,7 +213,7 @@ function DirectoryTab() {
         />
         <Button
           onClick={handleScan}
-          disabled={isScanning || !path.trim()}
+          disabled={!canScan}
         >
           {isScanning ? (
             <>
@@ -188,6 +247,17 @@ function DirectoryTab() {
       </p>
     </div>
   )
+}
+
+/**
+ * Derive a workspace name from a folder path.
+ * "/home/user/data/sign-language/corpus" -> "corpus"
+ */
+function deriveName(path: string): string {
+  const trimmed = path.trim().replace(/\/+$/, '')
+  if (!trimmed) return ''
+  const lastSegment = trimmed.split('/').pop() || ''
+  return lastSegment
 }
 
 // ============================================================================

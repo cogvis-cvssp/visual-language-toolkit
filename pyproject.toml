@@ -26,6 +26,7 @@ dependencies = [
     "tqdm>=4.65.0",
     "pyyaml>=6.0",
     "click>=8.1.0",
+    "defusedxml>=0.7.0",
 ]
 
 [project.optional-dependencies]
@@ -142,6 +143,12 @@ exclude = ["vltk/extraction/wilor_deps"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v --cov=vltk --cov-config=pyproject.toml"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "api: marks tests that test API endpoints",
+    "integration: marks integration tests",
+    "gpu: marks tests requiring GPU",
+]
 
 [tool.coverage.run]
 omit = [

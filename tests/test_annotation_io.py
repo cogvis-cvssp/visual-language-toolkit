@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from vltk.data.core import Sample, Segment, SegmentList
-from vltk.exceptions import FileNotFoundError as VLTKFileNotFoundError
+from vltk.exceptions import VLTKFileNotFoundError
 from vltk.io.annotations import (
     SCHEMA_VERSION,
     TIER_GLOSS,
