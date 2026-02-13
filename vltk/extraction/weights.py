@@ -35,6 +35,11 @@ ENV_OVERRIDES = {
     "nlf_detector": "VLTK_NLF_DETECTOR",
     "signrep_checkpoint": "VLTK_SIGNREP_CHECKPOINT",
     "segmentor": "VLTK_SEGMENTOR_CHECKPOINT",
+    "teaser_checkpoint": "VLTK_TEASER_CHECKPOINT",
+    "teaser_face_detector": "VLTK_TEASER_FACE_DETECTOR",
+    "flame_model": "VLTK_FLAME_MODEL",
+    "flame_centroids": "VLTK_FLAME_CENTROIDS",
+    "flame_indices": "VLTK_FLAME_INDICES",
 }
 
 # Default paths within the weights directory
@@ -47,6 +52,11 @@ WEIGHT_PATHS = {
     "nlf_detector": WEIGHTS_DIR / "nlf" / "yolov8x.pt",
     "signrep_checkpoint": WEIGHTS_DIR / "signrep" / "ckpt.pt",
     "segmentor": WEIGHTS_DIR / "segmentor" / "segmentor.ckpt",
+    "teaser_checkpoint": WEIGHTS_DIR / "teaser" / "Teaser.pt",
+    "teaser_face_detector": WEIGHTS_DIR / "teaser" / "yolov8l_100e.pt",
+    "flame_model": WEIGHTS_DIR / "teaser" / "flame_assets" / "generic_model.pkl",
+    "flame_centroids": WEIGHTS_DIR / "teaser" / "flame_assets" / "flame_mesh_centroids_20.pt",
+    "flame_indices": WEIGHTS_DIR / "teaser" / "flame_assets" / "indices_of_interest.pt",
 }
 
 # Descriptions for UI display
@@ -59,6 +69,11 @@ WEIGHT_DESCRIPTIONS = {
     "nlf_detector": "YOLOv8 body detector for NLF",
     "signrep_checkpoint": "SignRep video embedding model checkpoint",
     "segmentor": "Sign segmentation model checkpoint",
+    "teaser_checkpoint": "TEASER FLAME face encoder checkpoint",
+    "teaser_face_detector": "YOLOv8 face detector for TEASER",
+    "flame_model": "FLAME 2020 generic face model (pickle)",
+    "flame_centroids": "K-means centroids for expression classification (20 clusters)",
+    "flame_indices": "Indices of interest (lower-face vertices) for classification",
 }
 
 

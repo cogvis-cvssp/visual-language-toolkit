@@ -49,9 +49,10 @@ def generate_overlay_video(
         raise FileNotFoundError(f"Video not found: {video_path}")
     if not h5_path.exists():
         raise FileNotFoundError(f"H5 file not found: {h5_path}")
-    if viz_type not in ("mediapipe", "wilor", "nlf"):
+    if viz_type not in ("mediapipe", "wilor", "nlf", "teaser"):
         raise ValueError(
-            f"Unknown viz_type: {viz_type!r}. Expected 'mediapipe', 'wilor', or 'nlf'."
+            f"Unknown viz_type: {viz_type!r}. "
+            f"Expected 'mediapipe', 'wilor', 'nlf', or 'teaser'."
         )
 
     # Open video
@@ -83,6 +84,8 @@ def generate_overlay_video(
                 _render_wilor(cap, writer, f, frame_idx, total_frames, progress_callback)
             elif viz_type == "nlf":
                 _render_nlf(cap, writer, f, frame_idx, total_frames, progress_callback)
+            elif viz_type == "teaser":
+                _render_teaser(cap, writer, f, frame_idx, total_frames, progress_callback)
     finally:
         cap.release()
         writer.release()
@@ -285,6 +288,72 @@ def _render_nlf(
         if start >= 0:
             det_joints = joints2d[start:end]  # (N, 55, 2)
             draw_nlf_body(frame, det_joints)
+
+        writer.write(frame)
+        if progress_callback:
+            progress_callback(frame_num + 1, total_frames)
+
+
+def _render_teaser(
+    cap,
+    writer,
+    f,
+    frame_idx: np.ndarray | None,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Render TEASER face detection + FLAME parameter overlay.
+
+    H5 layout expected:
+    - ``boxes (M, 4)`` xyxy bounding boxes
+    - ``boxes_scores (M,)`` detection confidences
+    - ``flame/jaw_pose (M, 3)``
+    - ``flame/expression (M, 50)``
+    - ``flame/eyelid_params (M, 2)``
+    - ``frame_idx (T, 2)`` sparse index
+    """
+    from vltk.visualization.skeleton import draw_teaser_face, draw_teaser_landmarks
+
+    boxes = f["boxes"][:] if "boxes" in f else None
+    scores = f["boxes_scores"][:] if "boxes_scores" in f else None
+
+    # FLAME params (in group)
+    jaw_pose = f["flame/jaw_pose"][:] if "flame/jaw_pose" in f else None
+    expression = f["flame/expression"][:] if "flame/expression" in f else None
+    eyelid = f["flame/eyelid_params"][:] if "flame/eyelid_params" in f else None
+
+    # Optional FLAME landmarks (computed by FLAMEProcessor)
+    landmarks_2d = f["landmarks_2d"][:] if "landmarks_2d" in f else None
+
+    if boxes is None:
+        logger.warning("No 'boxes' dataset in H5 file for TEASER")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    use_sparse = frame_idx is not None
+    if use_sparse:
+        from vltk.io.h5 import get_frame_detections
+
+    for frame_num in range(total_frames):
+        ret, frame = cap.read()
+        if not ret:
+            break
+
+        if use_sparse:
+            start, end = get_frame_detections(f, frame_num, frame_idx)
+        else:
+            start, end = -1, -1
+
+        if start >= 0:
+            det_boxes = np.array(boxes[start:end], dtype=np.float32)
+            det_scores = np.array(scores[start:end], dtype=np.float32) if scores is not None else None
+            det_jaw = np.array(jaw_pose[start:end], dtype=np.float32) if jaw_pose is not None else None
+            det_expr = np.array(expression[start:end], dtype=np.float32) if expression is not None else None
+            det_eyelid = np.array(eyelid[start:end], dtype=np.float32) if eyelid is not None else None
+            draw_teaser_face(frame, det_boxes, det_scores, det_jaw, det_expr, det_eyelid)
+            if landmarks_2d is not None:
+                det_lmk = np.array(landmarks_2d[start:end], dtype=np.float32)
+                draw_teaser_landmarks(frame, det_lmk)
 
         writer.write(frame)
         if progress_callback:

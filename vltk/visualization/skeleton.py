@@ -84,6 +84,8 @@ COLOR_BODY = (250, 165, 96)       # Blue-ish (matches PoseViewer2D #60a5fa)
 COLOR_LEFT_HAND = (74, 222, 128)  # Green (matches #4ade80)
 COLOR_RIGHT_HAND = (168, 85, 247)  # Purple (matches #f755a8 -> BGR)
 COLOR_JOINT = (255, 255, 255)     # White joint dots
+COLOR_FACE = (0, 200, 255)       # Orange/amber for face box
+COLOR_FACE_LANDMARK = (0, 220, 255)  # Slightly brighter amber for landmarks
 
 
 def _line_thickness(h: int, w: int) -> int:
@@ -311,3 +313,117 @@ def draw_nlf_body(
                     frame, np.concatenate([r_wrist, mcp], axis=0),
                     [(0, 1)], COLOR_RIGHT_HAND, thickness,
                 )
+
+
+def draw_teaser_face(
+    frame: np.ndarray,
+    boxes: np.ndarray,
+    scores: np.ndarray | None = None,
+    jaw_pose: np.ndarray | None = None,
+    expression: np.ndarray | None = None,
+    eyelid_params: np.ndarray | None = None,
+) -> None:
+    """Draw TEASER face detection boxes and FLAME parameter HUD.
+
+    Args:
+        frame: BGR video frame (H, W, 3), modified in-place.
+        boxes: Bounding boxes (N, 4) in xyxy pixel coords.
+        scores: Detection confidence (N,).
+        jaw_pose: FLAME jaw pose (N, 3).
+        expression: FLAME expression coefficients (N, 50).
+        eyelid_params: FLAME eyelid parameters (N, 2).
+    """
+    import cv2
+
+    h, w = frame.shape[:2]
+    thickness = _line_thickness(h, w)
+    font_scale = max(0.3, min(h, w) / 800)
+    font = cv2.FONT_HERSHEY_SIMPLEX
+
+    for i in range(len(boxes)):
+        box = boxes[i]
+        if not np.isfinite(box).all():
+            continue
+
+        x1, y1, x2, y2 = int(box[0]), int(box[1]), int(box[2]), int(box[3])
+
+        # Draw bounding box
+        cv2.rectangle(frame, (x1, y1), (x2, y2), COLOR_FACE, thickness)
+
+        # Build text lines for HUD
+        lines: list[str] = []
+        if scores is not None and i < len(scores):
+            lines.append(f"conf: {float(scores[i]):.2f}")
+        if jaw_pose is not None and i < len(jaw_pose):
+            jp = jaw_pose[i]
+            lines.append(f"jaw: {jp[0]:.2f} {jp[1]:.2f} {jp[2]:.2f}")
+        if eyelid_params is not None and i < len(eyelid_params):
+            ep = eyelid_params[i]
+            lines.append(f"eyelid: {ep[0]:.2f} {ep[1]:.2f}")
+        if expression is not None and i < len(expression):
+            # Show L2 norm of expression vector as a compact summary
+            expr_norm = float(np.linalg.norm(expression[i]))
+            lines.append(f"expr|: {expr_norm:.1f}")
+
+        # Draw text above the box
+        text_y = max(y1 - 4, 12)
+        for line in reversed(lines):
+            (tw, th), _ = cv2.getTextSize(line, font, font_scale, 1)
+            # Background rectangle for readability
+            cv2.rectangle(
+                frame,
+                (x1, text_y - th - 4),
+                (x1 + tw + 4, text_y + 2),
+                (0, 0, 0),
+                -1,
+            )
+            cv2.putText(frame, line, (x1 + 2, text_y), font, font_scale, COLOR_FACE, 1, cv2.LINE_AA)
+            text_y -= th + 6
+
+
+# 68-point FAN landmark connections (face contour, brows, nose, eyes, mouth)
+FLAME_FACE_CONNECTIONS: list[tuple[int, int]] = [
+    # Jaw contour (0-16)
+    *[(i, i + 1) for i in range(16)],
+    # Right eyebrow (17-21)
+    *[(i, i + 1) for i in range(17, 21)],
+    # Left eyebrow (22-26)
+    *[(i, i + 1) for i in range(22, 26)],
+    # Nose bridge (27-30)
+    *[(i, i + 1) for i in range(27, 30)],
+    # Nose bottom (31-35)
+    *[(i, i + 1) for i in range(31, 35)],
+    # Right eye (36-41, closed loop)
+    *[(i, i + 1) for i in range(36, 41)],
+    (41, 36),
+    # Left eye (42-47, closed loop)
+    *[(i, i + 1) for i in range(42, 47)],
+    (47, 42),
+    # Outer mouth (48-59, closed loop)
+    *[(i, i + 1) for i in range(48, 59)],
+    (59, 48),
+    # Inner mouth (60-67, closed loop)
+    *[(i, i + 1) for i in range(60, 67)],
+    (67, 60),
+]
+
+
+def draw_teaser_landmarks(
+    frame: np.ndarray,
+    landmarks_2d: np.ndarray,
+) -> None:
+    """Draw 68-point FAN face landmarks from FLAME on a video frame.
+
+    Args:
+        frame: BGR video frame (H, W, 3), modified in-place.
+        landmarks_2d: 2D landmarks shape (N, 68, 2) in pixel coords.
+            N is the number of face detections for this frame.
+    """
+    h, w = frame.shape[:2]
+    thickness = _line_thickness(h, w)
+    radius = max(1, _circle_radius(h, w) // 2)  # Smaller dots for face
+
+    for det_idx in range(len(landmarks_2d)):
+        lmk = landmarks_2d[det_idx]  # (68, 2)
+        _draw_connections(frame, lmk, FLAME_FACE_CONNECTIONS, COLOR_FACE_LANDMARK, thickness)
+        _draw_joints(frame, lmk, radius, COLOR_FACE_LANDMARK)
