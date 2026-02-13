@@ -42,6 +42,11 @@ wilor = [
     "dill>=0.3.0",
 ]
 nlf = ["torch>=2.0.0"]
+teaser = [
+    "torch>=2.0.0",
+    "ultralytics>=8.0.0",
+    "timm>=0.9.0",
+]
 
 # Deep learning
 torch = ["torch>=2.0.0", "torchvision>=0.15.0"]
@@ -85,7 +90,7 @@ docs = [
 ]
 
 # All optional deps (except dev)
-all = ["vltk[mediapipe,torch,data,metrics,analysis,vis,api]"]
+all = ["vltk[mediapipe,torch,data,metrics,analysis,vis,api,teaser]"]
 
 [project.scripts]
 vltk = "vltk.cli.main:main"
