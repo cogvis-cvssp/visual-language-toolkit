@@ -40,6 +40,26 @@ HAND_CONNECTIONS: list[tuple[int, int]] = [
     (5, 9), (9, 13), (13, 17),             # Palm
 ]
 
+# COCO 17-body-joint connections
+# Joint order: 0=nose, 1=L_eye, 2=R_eye, 3=L_ear, 4=R_ear,
+#   5=L_shoulder, 6=R_shoulder, 7=L_elbow, 8=R_elbow,
+#   9=L_wrist, 10=R_wrist, 11=L_hip, 12=R_hip,
+#   13=L_knee, 14=R_knee, 15=L_ankle, 16=R_ankle
+# COCO upper-body connections only (no legs 13-16, no feet 17-22)
+COCO_UPPER_BODY_CONNECTIONS: list[tuple[int, int]] = [
+    (0, 1), (0, 2), (1, 3), (2, 4),          # Head
+    (5, 6),                                    # Shoulders
+    (5, 7), (7, 9),                            # Left arm
+    (6, 8), (8, 10),                           # Right arm
+    (5, 11), (6, 12), (11, 12),                # Torso
+]
+
+# Full COCO 17-body connections (upper body + legs)
+COCO_BODY_CONNECTIONS: list[tuple[int, int]] = COCO_UPPER_BODY_CONNECTIONS + [
+    (11, 13), (13, 15),                        # Left leg
+    (12, 14), (14, 16),                        # Right leg
+]
+
 # SMPL-X 22-body-joint connections
 # Joint order: 0=pelvis, 1=L_hip, 2=R_hip, 3=spine1, 4=L_knee, 5=R_knee,
 #   6=spine2, 7=L_ankle, 8=R_ankle, 9=spine3, 10=L_foot, 11=R_foot,
@@ -427,3 +447,53 @@ def draw_teaser_landmarks(
         lmk = landmarks_2d[det_idx]  # (68, 2)
         _draw_connections(frame, lmk, FLAME_FACE_CONNECTIONS, COLOR_FACE_LANDMARK, thickness)
         _draw_joints(frame, lmk, radius, COLOR_FACE_LANDMARK)
+
+
+def draw_rtmpose_wholebody(
+    frame: np.ndarray,
+    keypoints: np.ndarray,
+) -> None:
+    """Draw COCO-WholeBody skeleton on a video frame.
+
+    Args:
+        frame: BGR video frame (H, W, 3), modified in-place.
+        keypoints: Whole-body landmarks shape ``(N, 133, 3)`` in pixel coords.
+            Layout: body(0-16) + foot(17-22) + face(23-90) + left_hand(91-111)
+            + right_hand(112-132).  Channel 2 is confidence.
+    """
+    h, w = frame.shape[:2]
+    thickness = _line_thickness(h, w)
+    radius = _circle_radius(h, w)
+    face_radius = max(1, radius // 2)
+
+    for det_idx in range(len(keypoints)):
+        kpts = keypoints[det_idx]  # (133, 3)
+        conf = kpts[:, 2]
+
+        # Upper body only (0-12): head, arms, torso — skip legs (13-16) and feet (17-22)
+        body_xy = kpts[:17, :2]
+        _draw_connections(
+            frame, body_xy, COCO_UPPER_BODY_CONNECTIONS, COLOR_BODY, thickness, conf[:17],
+        )
+        _draw_joints(frame, body_xy[:13], radius, COLOR_BODY, conf[:13])
+
+        # Face (23-90, 68 points) — use FLAME connections (same 68-point layout)
+        face_xy = kpts[23:91, :2]
+        _draw_connections(
+            frame, face_xy, FLAME_FACE_CONNECTIONS, COLOR_FACE_LANDMARK, thickness,
+        )
+        _draw_joints(frame, face_xy, face_radius, COLOR_FACE_LANDMARK)
+
+        # Left hand (91-111, 21 points)
+        left_hand = kpts[91:112, :2]
+        _draw_connections(
+            frame, left_hand, HAND_CONNECTIONS, COLOR_LEFT_HAND, thickness,
+        )
+        _draw_joints(frame, left_hand, radius, COLOR_LEFT_HAND)
+
+        # Right hand (112-132, 21 points)
+        right_hand = kpts[112:133, :2]
+        _draw_connections(
+            frame, right_hand, HAND_CONNECTIONS, COLOR_RIGHT_HAND, thickness,
+        )
+        _draw_joints(frame, right_hand, radius, COLOR_RIGHT_HAND)

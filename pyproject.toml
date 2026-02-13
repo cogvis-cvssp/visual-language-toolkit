@@ -47,6 +47,15 @@ teaser = [
     "ultralytics>=8.0.0",
     "timm>=0.9.0",
 ]
+rtmpose = [
+    "torch>=2.0.0",
+    "mmpose>=1.1.0",
+    "mmdet>=3.0.0",
+    "mmengine>=0.7.0",
+    "mmcv>=2.0.0",
+    "openmim>=0.3.0",
+    "decord>=0.6.0",
+]
 
 # Deep learning
 torch = ["torch>=2.0.0", "torchvision>=0.15.0"]
@@ -90,7 +99,7 @@ docs = [
 ]
 
 # All optional deps (except dev)
-all = ["vltk[mediapipe,torch,data,metrics,analysis,vis,api,teaser]"]
+all = ["vltk[mediapipe,torch,data,metrics,analysis,vis,api,teaser,rtmpose]"]
 
 [project.scripts]
 vltk = "vltk.cli.main:main"

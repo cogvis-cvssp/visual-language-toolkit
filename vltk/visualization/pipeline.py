@@ -49,10 +49,10 @@ def generate_overlay_video(
         raise FileNotFoundError(f"Video not found: {video_path}")
     if not h5_path.exists():
         raise FileNotFoundError(f"H5 file not found: {h5_path}")
-    if viz_type not in ("mediapipe", "wilor", "nlf", "teaser"):
+    if viz_type not in ("mediapipe", "wilor", "nlf", "teaser", "rtmpose"):
         raise ValueError(
             f"Unknown viz_type: {viz_type!r}. "
-            f"Expected 'mediapipe', 'wilor', 'nlf', or 'teaser'."
+            f"Expected 'mediapipe', 'wilor', 'nlf', 'teaser', or 'rtmpose'."
         )
 
     # Open video
@@ -86,6 +86,8 @@ def generate_overlay_video(
                 _render_nlf(cap, writer, f, frame_idx, total_frames, progress_callback)
             elif viz_type == "teaser":
                 _render_teaser(cap, writer, f, frame_idx, total_frames, progress_callback)
+            elif viz_type == "rtmpose":
+                _render_rtmpose(cap, writer, f, total_frames, progress_callback)
     finally:
         cap.release()
         writer.release()
@@ -354,6 +356,44 @@ def _render_teaser(
             if landmarks_2d is not None:
                 det_lmk = np.array(landmarks_2d[start:end], dtype=np.float32)
                 draw_teaser_landmarks(frame, det_lmk)
+
+        writer.write(frame)
+        if progress_callback:
+            progress_callback(frame_num + 1, total_frames)
+
+
+def _render_rtmpose(
+    cap,
+    writer,
+    f,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Render RTMPose whole-body skeleton overlay.
+
+    RTMPose H5 stores dense aligned arrays (filtered mode):
+    ``keypoints (T, N, 133, 3)`` where N = number of people.
+    """
+    from vltk.visualization.skeleton import draw_rtmpose_wholebody
+
+    keypoints = f["keypoints"][:] if "keypoints" in f else None
+
+    if keypoints is None:
+        logger.warning("No 'keypoints' dataset in H5 file for RTMPose")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    for frame_num in range(total_frames):
+        ret, frame = cap.read()
+        if not ret:
+            break
+
+        if frame_num < len(keypoints):
+            frame_kpts = np.array(keypoints[frame_num], dtype=np.float32)
+            # Filter out all-NaN persons
+            valid = ~np.isnan(frame_kpts[:, :, 0]).all(axis=1)
+            if valid.any():
+                draw_rtmpose_wholebody(frame, frame_kpts[valid])
 
         writer.write(frame)
         if progress_callback:
