@@ -151,13 +151,15 @@ class WiLoRExtractor(PoseExtractor):
                 "Ensure wilor_deps is present in vltk/extraction/"
             )
 
-        # Create processor config with batch sizes from our config
+        # Create processor config, propagating all relevant settings
         wilor_config = WiLORConfig(
             checkpoint_path=checkpoint,
             cfg_path=config,
             detector_path=detector,
             img_batch_size=self.config.img_batch_size,
             det_batch_size=self.config.det_batch_size,
+            use_compile=self.config.use_compile,
+            use_amp=self.config.use_amp,
         )
 
         # Initialize processor
@@ -172,7 +174,11 @@ class WiLoRExtractor(PoseExtractor):
         video_path: str | Path,
         output_path: str | Path | None = None,
     ) -> ExtractionResult:
-        """Extract hand poses from video using GPU pipeline."""
+        """Extract hand poses from video using GPU pipeline.
+
+        Processes frames in batches of ``img_batch_size`` to stay within GPU
+        memory on consumer cards (e.g. RTX 3090 with 24 GB).
+        """
         if not self._initialized:
             self.load_model()
 
@@ -181,18 +187,34 @@ class WiLoRExtractor(PoseExtractor):
 
         try:
             import torch
+            from vltk.extraction.base import read_video_frames
 
-            # Use GPU video decoding if available
-            if self.config.use_gpu_decode:
-                frames = self._decode_video_gpu(video_path)
-            else:
-                from vltk.extraction.base import read_video_frames
+            # Read all frames on CPU (numpy, ~2 GB for a typical video)
+            all_frames_np = read_video_frames(video_path)
+            total = len(all_frames_np)
+            batch_size = self.config.img_batch_size
 
-                frames = read_video_frames(video_path)
-                frames = torch.from_numpy(frames).to(self.config.device)
+            # Accumulate results across batches
+            all_results: list[dict] = []
 
-            # Process frames
-            results = self._processor.process_frames(frames, base_frame_idx=0)
+            for start in range(0, total, batch_size):
+                end = min(start + batch_size, total)
+                chunk_np = all_frames_np[start:end]
+                chunk_gpu = torch.from_numpy(chunk_np).to(self.config.device)
+
+                batch_result = self._processor.process_frames(
+                    chunk_gpu, base_frame_idx=start,
+                )
+
+                # Free GPU memory immediately
+                del chunk_gpu
+                torch.cuda.empty_cache()
+
+                if batch_result is not None:
+                    all_results.append(batch_result)
+
+            # Merge batch results
+            results = self._merge_batch_results(all_results)
 
             # Convert to PoseSequence
             poses = self._results_to_poses(results, info["fps"], info["num_frames"])
@@ -219,6 +241,40 @@ class WiLoRExtractor(PoseExtractor):
                 errors=[str(e)],
                 fps=info.get("fps", 25.0),
             )
+
+    @staticmethod
+    def _merge_batch_results(batch_results: list[dict]) -> dict:
+        """Merge results from multiple frame batches into a single dict."""
+        if not batch_results:
+            return {
+                "num_detections": 0,
+                "kpts_2d": np.empty((0, 21, 2)),
+                "kpts_3d": np.empty((0, 21, 3)),
+                "frame_idx": np.empty((0,), dtype=np.int32),
+                "right": np.empty((0,), dtype=np.float32),
+            }
+
+        merged: dict = {}
+        # Concatenate all array-valued keys
+        for key in batch_results[0]:
+            vals = [r[key] for r in batch_results if key in r]
+            if isinstance(vals[0], np.ndarray):
+                merged[key] = np.concatenate(vals, axis=0)
+            elif isinstance(vals[0], (int, float)):
+                merged[key] = sum(vals)
+            elif isinstance(vals[0], dict):
+                # Recursively merge nested dicts (e.g. mano params)
+                sub_merged: dict = {}
+                for sub_key in vals[0]:
+                    sub_vals = [v[sub_key] for v in vals if sub_key in v]
+                    if isinstance(sub_vals[0], np.ndarray):
+                        sub_merged[sub_key] = np.concatenate(sub_vals, axis=0)
+                    else:
+                        sub_merged[sub_key] = sub_vals[-1]
+                merged[key] = sub_merged
+            else:
+                merged[key] = vals[-1]
+        return merged
 
     def _decode_video_gpu(self, video_path: Path) -> torch.Tensor:
         """Decode video using GPU acceleration."""

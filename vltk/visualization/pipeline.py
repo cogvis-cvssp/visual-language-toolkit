@@ -181,26 +181,50 @@ def _render_wilor(
     total_frames: int,
     progress_callback: Callable[[int, int], None] | None,
 ) -> None:
-    """Render WiLoR hand overlay."""
-    from vltk.io.h5 import get_frame_detections
+    """Render WiLoR hand overlay.
+
+    Supports two H5 storage formats:
+    - Sparse: ``frame_idx (T, 2)`` with ``[start_idx, count]`` per frame.
+    - Flat: ``img_idx (N,)`` with per-detection absolute frame number.
+    """
     from vltk.visualization.skeleton import draw_wilor_hands
 
     kpts_2d = f["kpts_2d"][:] if "kpts_2d" in f else None
     right_flags = f["right"][:] if "right" in f else None
 
-    if kpts_2d is None or frame_idx is None:
-        logger.warning("No 'kpts_2d' or 'frame_idx' in H5 file for WiLoR")
+    if kpts_2d is None:
+        logger.warning("No 'kpts_2d' in H5 file for WiLoR")
         _copy_video(cap, writer, total_frames, progress_callback)
         return
+
+    # Determine storage format
+    use_sparse = frame_idx is not None
+    img_idx = f["img_idx"][:] if (not use_sparse and "img_idx" in f) else None
+
+    if not use_sparse and img_idx is None:
+        logger.warning("No 'frame_idx' or 'img_idx' in H5 file for WiLoR")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    if use_sparse:
+        from vltk.io.h5 import get_frame_detections
 
     for frame_num in range(total_frames):
         ret, frame = cap.read()
         if not ret:
             break
 
-        start, end = get_frame_detections(f, frame_num, frame_idx)
+        if use_sparse:
+            start, end = get_frame_detections(f, frame_num, frame_idx)
+        else:
+            mask = np.where(img_idx == frame_num)[0]
+            if len(mask) > 0:
+                start, end = int(mask[0]), int(mask[-1]) + 1
+            else:
+                start, end = -1, -1
+
         if start >= 0:
-            det_kpts = kpts_2d[start:end]  # (N, 21, 2)
+            det_kpts = np.array(kpts_2d[start:end], dtype=np.float32)
             det_right = right_flags[start:end] if right_flags is not None else None
             draw_wilor_hands(frame, det_kpts, det_right)
 
@@ -217,23 +241,47 @@ def _render_nlf(
     total_frames: int,
     progress_callback: Callable[[int, int], None] | None,
 ) -> None:
-    """Render NLF/SMPL-X body overlay."""
-    from vltk.io.h5 import get_frame_detections
+    """Render NLF/SMPL-X body overlay.
+
+    Supports two H5 storage formats:
+    - Sparse: ``frame_idx (T, 2)`` with ``[start_idx, count]`` per frame.
+    - Flat: ``img_idx (N,)`` with per-detection absolute frame number.
+    """
     from vltk.visualization.skeleton import draw_nlf_body
 
     joints2d = f["joints2d"][:] if "joints2d" in f else None
 
-    if joints2d is None or frame_idx is None:
-        logger.warning("No 'joints2d' or 'frame_idx' in H5 file for NLF")
+    if joints2d is None:
+        logger.warning("No 'joints2d' in H5 file for NLF")
         _copy_video(cap, writer, total_frames, progress_callback)
         return
+
+    # Determine storage format
+    use_sparse = frame_idx is not None
+    img_idx = f["img_idx"][:] if (not use_sparse and "img_idx" in f) else None
+
+    if not use_sparse and img_idx is None:
+        logger.warning("No 'frame_idx' or 'img_idx' in H5 file for NLF")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    if use_sparse:
+        from vltk.io.h5 import get_frame_detections
 
     for frame_num in range(total_frames):
         ret, frame = cap.read()
         if not ret:
             break
 
-        start, end = get_frame_detections(f, frame_num, frame_idx)
+        if use_sparse:
+            start, end = get_frame_detections(f, frame_num, frame_idx)
+        else:
+            mask = np.where(img_idx == frame_num)[0]
+            if len(mask) > 0:
+                start, end = int(mask[0]), int(mask[-1]) + 1
+            else:
+                start, end = -1, -1
+
         if start >= 0:
             det_joints = joints2d[start:end]  # (N, 55, 2)
             draw_nlf_body(frame, det_joints)

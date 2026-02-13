@@ -5,9 +5,11 @@ Pose processing and normalization utilities.
 from vltk.processing.features import (
     compute_angle_features,
     compute_body_angles,
+    compute_body_angles_from_smplx,
     compute_hamer_features,
     compute_hand_angles,
     load_features_from_h5,
+    load_features_from_nlf_wilor,
     save_features,
 )
 from vltk.processing.normalization import (
@@ -40,7 +42,9 @@ __all__ = [
     "compute_angle_features",
     "compute_hamer_features",
     "compute_body_angles",
+    "compute_body_angles_from_smplx",
     "compute_hand_angles",
     "load_features_from_h5",
+    "load_features_from_nlf_wilor",
     "save_features",
 ]
