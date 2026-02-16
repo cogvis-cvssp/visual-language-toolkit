@@ -639,6 +639,119 @@ def load_features_from_h5(
     return angle_features, hamer_features
 
 
+def extract_wilor_features_for_segmentor_v2(
+    wilor_path: str | Path,
+    num_frames: int | None = None,
+) -> np.ndarray:
+    """
+    Extract WiLoR features for SignSegmenterV2 (192 dimensions).
+
+    SignSegmenterV2 expects (T, 192) where:
+    - 192 = 2 hands × 96 dims per hand
+    - 96 dims = hand_pose (45) + global_orient (3) = 48 dims axis-angle,
+      then duplicated/padded to 96
+
+    Args:
+        wilor_path: Path to WiLoR hand H5 file (contains mano/ group)
+        num_frames: Expected number of frames (auto-detected if None)
+
+    Returns:
+        WiLoR features array (T, 192)
+    """
+    import h5py
+
+    from scipy.spatial.transform import Rotation
+
+    wilor_path = Path(wilor_path)
+
+    with h5py.File(wilor_path, "r") as f:
+        w_frame_idx = f["frame_idx"][:] if "frame_idx" in f else None
+        w_img_idx = f["img_idx"][:] if "img_idx" in f else None
+        right_mask = f["right"][:] if "right" in f else None
+
+        # Get number of frames
+        if num_frames is None:
+            if w_frame_idx is not None:
+                num_frames = len(w_frame_idx)
+            elif w_img_idx is not None:
+                num_frames = int(w_img_idx.max()) + 1
+            else:
+                num_frames = 100  # fallback
+
+        # Initialize axis-angle arrays (not rotation matrices)
+        hand_pose_right = np.zeros((num_frames, 15, 3), dtype=np.float32)  # 45 dims
+        hand_pose_left = np.zeros((num_frames, 15, 3), dtype=np.float32)  # 45 dims
+        global_orient_right = np.zeros((num_frames, 3), dtype=np.float32)  # 3 dims
+        global_orient_left = np.zeros((num_frames, 3), dtype=np.float32)  # 3 dims
+
+        if "mano" in f:
+            hp_data = f["mano/hand_pose"][:].astype(np.float32)  # (N, 15, 3, 3)
+            go_data = f["mano/global_orient"][:].astype(np.float32)  # (N, 1, 3, 3)
+
+            # Convert rotation matrices to axis-angle
+            def rotmat_to_aa(R):
+                """Convert 3x3 rotation matrix to axis-angle (3,)."""
+                rot = Rotation.from_matrix(R)
+                return rot.as_rotvec()
+
+            def _assign(det_idx: int, frame: int) -> None:
+                is_right = right_mask[det_idx] if right_mask is not None else True
+
+                # Convert hand_pose rotation matrices to axis-angle
+                for j in range(15):
+                    aa = rotmat_to_aa(hp_data[det_idx, j])
+                    if is_right:
+                        hand_pose_right[frame, j] = aa
+                    else:
+                        hand_pose_left[frame, j] = aa
+
+                # Convert global_orient rotation matrix to axis-angle
+                go_aa = rotmat_to_aa(go_data[det_idx, 0])
+                if is_right:
+                    global_orient_right[frame] = go_aa
+                else:
+                    global_orient_left[frame] = go_aa
+
+            if w_frame_idx is not None:
+                from vltk.io.h5 import get_frame_detections as _gfd
+
+                for t in range(num_frames):
+                    start, end = _gfd(f, t, w_frame_idx)
+                    if start >= 0:
+                        for i in range(start, min(end, len(hp_data))):
+                            _assign(i, t)
+            elif w_img_idx is not None:
+                for det_idx in range(len(w_img_idx)):
+                    t = int(w_img_idx[det_idx])
+                    if t < num_frames and det_idx < len(hp_data):
+                        _assign(det_idx, t)
+
+    # Flatten to per-frame vectors
+    # Each hand: 15 joints × 3 (axis-angle) + 1 global × 3 = 48 dims
+    # Need to pad to 96 dims per hand
+    hand_right_flat = np.concatenate(
+        [hand_pose_right.reshape(num_frames, 45), global_orient_right], axis=-1
+    )  # (T, 48)
+    hand_left_flat = np.concatenate(
+        [hand_pose_left.reshape(num_frames, 45), global_orient_left], axis=-1
+    )  # (T, 48)
+
+    # Pad to 96 dims per hand (model expects 96, we have 48)
+    # Duplicate the features to fill to 96 dims
+    hand_right_96 = np.concatenate(
+        [hand_right_flat, hand_right_flat], axis=-1
+    )  # (T, 96)
+    hand_left_96 = np.concatenate(
+        [hand_left_flat, hand_left_flat], axis=-1
+    )  # (T, 96)
+
+    # Concatenate left + right → 192 total
+    # Note: model reshapes as (batch, seq, 2, 96) with [:, :, 0, :] = left, [:, :, 1, :] = right
+    features = np.concatenate([hand_left_96, hand_right_96], axis=-1)  # (T, 192)
+
+    return features
+
+
 def save_features(
     angle_features: np.ndarray,
     hamer_features: np.ndarray,

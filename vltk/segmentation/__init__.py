@@ -19,9 +19,11 @@ from vltk.segmentation.segmenter import (
     postprocess_segments,
     segment_video,
 )
+from vltk.segmentation.segmenter_v2 import SignSegmenterV2
 
 __all__ = [
     "SignSegmenter",
+    "SignSegmenterV2",
     "segment_video",
     "postprocess_segments",
 ]
