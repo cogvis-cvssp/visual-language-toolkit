@@ -56,6 +56,13 @@ rtmpose = [
     "openmim>=0.3.0",
     "decord>=0.6.0",
 ]
+smplfx = [
+    "torch>=2.0.0",
+    "smplx>=0.1.28",
+    "h5py>=3.10.0",
+    "hdf5plugin>=4.0.0",
+    "decord>=0.6.0",
+]
 
 # Deep learning
 torch = ["torch>=2.0.0", "torchvision>=0.15.0"]
@@ -122,7 +129,7 @@ target-version = ["py310"]
 [tool.ruff]
 line-length = 100
 # Exclude external vendored code
-exclude = ["vltk/extraction/wilor_deps"]
+exclude = ["vltk/extraction/wilor_deps", "vltk/extraction/smplfx_deps", "vltk/extraction/depth_anything_deps"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP"]
@@ -152,7 +159,7 @@ warn_return_any = false  # Too noisy with numpy/scipy
 warn_unused_ignores = true
 ignore_missing_imports = true
 # Exclude external vendored code
-exclude = ["vltk/extraction/wilor_deps"]
+exclude = ["vltk/extraction/wilor_deps", "vltk/extraction/smplfx_deps", "vltk/extraction/depth_anything_deps"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -168,6 +175,10 @@ markers = [
 omit = [
     "vltk/extraction/wilor_deps/*",
     "vltk/extraction/wilor_deps/**/*",
+    "vltk/extraction/smplfx_deps/*",
+    "vltk/extraction/smplfx_deps/**/*",
+    "vltk/extraction/depth_anything_deps/*",
+    "vltk/extraction/depth_anything_deps/**/*",
 ]
 
 [tool.coverage.report]
@@ -179,4 +190,8 @@ exclude_lines = [
 omit = [
     "vltk/extraction/wilor_deps/*",
     "vltk/extraction/wilor_deps/**/*",
+    "vltk/extraction/smplfx_deps/*",
+    "vltk/extraction/smplfx_deps/**/*",
+    "vltk/extraction/depth_anything_deps/*",
+    "vltk/extraction/depth_anything_deps/**/*",
 ]

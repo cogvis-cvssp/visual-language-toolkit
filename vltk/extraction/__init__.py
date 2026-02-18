@@ -87,6 +87,22 @@ def __getattr__(name):
 
         return locals()[name]
 
+    elif name in ("SMPLFXFitter", "SMPLFXFittingConfig"):
+        from vltk.extraction.smplfx_fitting import (
+            SMPLFXFitter,
+            SMPLFXFittingConfig,
+        )
+
+        return locals()[name]
+
+    elif name in ("DepthExtractor", "DepthExtractionConfig"):
+        from vltk.extraction.depth_extraction import (
+            DepthExtractor,
+            DepthExtractionConfig,
+        )
+
+        return locals()[name]
+
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
@@ -121,4 +137,10 @@ __all__ = [
     "PoseUplifter",
     "UpliftConfig",
     "uplift_poses",
+    # SMPLFX Fitting
+    "SMPLFXFitter",
+    "SMPLFXFittingConfig",
+    # Depth Extraction
+    "DepthExtractor",
+    "DepthExtractionConfig",
 ]

@@ -41,6 +41,12 @@ ENV_OVERRIDES = {
     "flame_model": "VLTK_FLAME_MODEL",
     "flame_centroids": "VLTK_FLAME_CENTROIDS",
     "flame_indices": "VLTK_FLAME_INDICES",
+    "smplfx_model": "VLTK_SMPLFX_MODEL",
+    "smplfx_segmentation": "VLTK_SMPLFX_SEGMENTATION",
+    "smplfx_flame_masks": "VLTK_SMPLFX_FLAME_MASKS",
+    "smplfx_flame_corr": "VLTK_SMPLFX_FLAME_CORR",
+    "depth_anything_vits": "VLTK_DEPTH_ANYTHING_VITS",
+    "depth_anything_vitl": "VLTK_DEPTH_ANYTHING_VITL",
 }
 
 # Default paths within the weights directory
@@ -59,6 +65,16 @@ WEIGHT_PATHS = {
     "flame_model": WEIGHTS_DIR / "teaser" / "flame_assets" / "generic_model.pkl",
     "flame_centroids": WEIGHTS_DIR / "teaser" / "flame_assets" / "flame_mesh_centroids_20.pt",
     "flame_indices": WEIGHTS_DIR / "teaser" / "flame_assets" / "indices_of_interest.pt",
+    # SMPLFX fitting weights
+    "smplfx_model": WEIGHTS_DIR / "smplfx" / "smplx" / "SMPLX_NEUTRAL.npz",
+    "smplfx_segmentation": WEIGHTS_DIR / "smplfx" / "smplx_vert_segmentation.json",
+    "smplfx_flame_masks": WEIGHTS_DIR / "smplfx" / "flame" / "FLAME_masks.pkl",
+    "smplfx_flame_corr": WEIGHTS_DIR / "smplfx" / "flame_corr.npy",
+    # Depth Anything weights
+    "depth_anything_vits": WEIGHTS_DIR / "smplfx" / "depth_anything"
+    / "video_depth_anything_vits.pth",
+    "depth_anything_vitl": WEIGHTS_DIR / "smplfx" / "depth_anything"
+    / "video_depth_anything_vitl.pth",
 }
 
 # Descriptions for UI display
@@ -77,6 +93,14 @@ WEIGHT_DESCRIPTIONS = {
     "flame_model": "FLAME 2020 generic face model (pickle)",
     "flame_centroids": "K-means centroids for expression classification (20 clusters)",
     "flame_indices": "Indices of interest (lower-face vertices) for classification",
+    # SMPLFX
+    "smplfx_model": "SMPLX neutral body model for SMPLFX fitting",
+    "smplfx_segmentation": "SMPLX vertex segmentation JSON for collision detection",
+    "smplfx_flame_masks": "FLAME vertex masks (PKL) for SMPLFX face fitting",
+    "smplfx_flame_corr": "SMPLX-to-FLAME correspondence mapping (NPY)",
+    # Depth Anything
+    "depth_anything_vits": "Video Depth Anything ViT-S checkpoint",
+    "depth_anything_vitl": "Video Depth Anything ViT-L checkpoint",
 }
 
 
