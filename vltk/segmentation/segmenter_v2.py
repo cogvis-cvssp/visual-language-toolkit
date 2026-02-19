@@ -104,7 +104,10 @@ class SignSegmenterV2:
         )
 
         # Load checkpoint (handle Lightning format)
-        checkpoint = torch.load(checkpoint_path, map_location=self.device)
+        # weights_only=False needed: Lightning checkpoints contain PosixPath
+        checkpoint = torch.load(
+            checkpoint_path, map_location=self.device, weights_only=False,
+        )
 
         # Extract state dict (Lightning saves under "state_dict" key)
         if "state_dict" in checkpoint:
