@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useShallow } from 'zustand/react/shallow'
-import type { Segment, ExtractionJob, VideoInfo, SampleInfo } from '@/types'
+import type { Segment, VideoInfo } from '@/types'
 
 // ============================================================================
 // Type Definitions
@@ -16,24 +16,8 @@ export interface DataSource {
   datasetName?: string
   rootPath?: string
   videos: VideoInfo[]
-  samples?: SampleInfo[]
   /** Flag indicating videos need to be re-fetched (set after persistence restore) */
   _needsVideoRefresh?: boolean
-}
-
-export interface ExtractionPaths {
-  wilorCheckpoint?: string
-  wilorDetector?: string
-  nlfCheckpoint?: string
-  mediapipeModelPath?: string
-}
-
-export interface ExtractedFeatures {
-  videoPath: string
-  mediapipe?: string
-  wilor?: string
-  nlf?: string
-  segments?: string
 }
 
 export interface ApiHealthStatus {
@@ -102,10 +86,6 @@ interface AppState {
   addRecentItem: (item: Omit<RecentItem, 'timestamp'>) => void
   clearRecentItems: () => void
 
-  // Recent output directories (persisted)
-  recentOutputPaths: string[]
-  addRecentOutputPath: (path: string) => void
-
   // ============================================================================
   // Data Source State
   // ============================================================================
@@ -116,42 +96,12 @@ interface AppState {
   clearDataSource: () => void
 
   // ============================================================================
-  // Extraction State
-  // ============================================================================
-
-  // Extraction checkpoint paths
-  extractionPaths: ExtractionPaths
-  setExtractionPaths: (paths: Partial<ExtractionPaths>) => void
-
-  // Output path for extractions
-  outputPath: string
-  setOutputPath: (path: string) => void
-
-  // Extracted features tracking
-  extractedFeatures: ExtractedFeatures[]
-  addExtractedFeatures: (features: ExtractedFeatures) => void
-  getExtractedFeatures: (videoPath: string) => ExtractedFeatures | undefined
-
-  // Extraction jobs
-  activeExtractionJobs: ExtractionJob[]
-  addExtractionJob: (job: ExtractionJob) => void
-  updateExtractionJob: (job: ExtractionJob) => void
-  removeExtractionJob: (jobId: string) => void
-
-  // ============================================================================
   // Viewer State
   // ============================================================================
-
-  // NOTE: These viewer states handle file paths and basic playback for the video viewer.
-  // For the dedicated segmentation editing tool with undo/redo, history persistence,
-  // and advanced editing features, use useSegmenterStore instead.
 
   // Current project/session
   currentVideoPath?: string
   setCurrentVideoPath: (path?: string) => void
-
-  currentPosePath?: string
-  setCurrentPosePath: (path?: string) => void
 
   currentSegmentsPath?: string
   setCurrentSegmentsPath: (path?: string) => void
@@ -164,14 +114,8 @@ interface AppState {
   setIsPlaying: (playing: boolean) => void
 
   // Viewer settings
-  showPoseOverlay: boolean
-  setShowPoseOverlay: (show: boolean) => void
-
   showSegments: boolean
   setShowSegments: (show: boolean) => void
-
-  poseViewMode: '2d' | '3d' | 'mesh'
-  setPoseViewMode: (mode: '2d' | '3d' | 'mesh') => void
 
   // Timeline
   timelineZoom: number
@@ -180,11 +124,6 @@ interface AppState {
   // ============================================================================
   // Selection State
   // ============================================================================
-
-  // NOTE: For full segmenter editing functionality (undo/redo, multi-select,
-  // segment manipulation, history, etc.), use useSegmenterStore instead.
-  // The selectedSegment here is ONLY for basic viewer highlighting,
-  // NOT for the full segmenter editing workflow.
 
   selectedSegment?: Segment
   setSelectedSegment: (segment?: Segment) => void
@@ -197,20 +136,16 @@ interface AppState {
   // Analysis State
   // ============================================================================
 
-  // Selected dataset for analysis operations
-  selectedAnalysisDataset: string | null
-  setSelectedAnalysisDataset: (dataset: string | null) => void
-
   // API health status
   apiHealthStatus: ApiHealthStatus | null
   setApiHealthStatus: (status: ApiHealthStatus | null) => void
 
   // ============================================================================
-  // Notification State (Enhanced)
+  // Notification State
   // ============================================================================
 
   notifications: AppNotification[]
-  notificationHistory: AppNotification[]  // Persisted history for review
+  notificationHistory: AppNotification[]
   addNotification: (
     type: 'info' | 'success' | 'warning' | 'error',
     message: string,
@@ -228,7 +163,6 @@ interface AppState {
   // Navigation State
   // ============================================================================
 
-  // Pending navigation - used for cross-page state transfer
   pendingNavigation: {
     target: string
     params: Record<string, string>
@@ -236,19 +170,7 @@ interface AppState {
   setPendingNavigation: (nav: { target: string; params: Record<string, string> } | null) => void
 
   // Load sample/video in viewer helper
-  loadInViewer: (videoPath: string, posePath?: string, segmentsPath?: string) => void
-
-  // Load video in segmenter helper
-  loadInSegmenter: (videoPath: string, elanPath?: string, anglesPath?: string, hamerPath?: string) => void
-
-  // Add video to workspace from dataset browser
-  addToWorkspace: (video: VideoInfo, datasetContext?: { id: string; name: string }) => void
-
-  // Remove video from workspace
-  removeFromWorkspace: (videoPath: string) => void
-
-  // Check if video is in workspace
-  isInWorkspace: (videoPath: string) => boolean
+  loadInViewer: (videoPath: string, segmentsPath?: string) => void
 }
 
 const defaultDataSource: DataSource = {
@@ -263,7 +185,6 @@ const defaultWorkspaceContext: WorkspaceContext = {
 }
 
 const MAX_RECENT_ITEMS = 20
-const MAX_RECENT_OUTPUT_PATHS = 10
 
 export const useAppStore = create<AppState>()(
   persist(
@@ -286,40 +207,24 @@ export const useAppStore = create<AppState>()(
       recentItems: [],
       addRecentItem: (item) => set((state) => {
         const newItem = { ...item, timestamp: Date.now() }
-        // Remove duplicate if exists
         const filtered = state.recentItems.filter(
           (i) => !(i.type === item.type && i.path === item.path)
         )
-        // Add to front and limit
         return {
           recentItems: [newItem, ...filtered].slice(0, MAX_RECENT_ITEMS),
         }
       }),
       clearRecentItems: () => set({ recentItems: [] }),
 
-      // Recent Output Paths
-      recentOutputPaths: [],
-      addRecentOutputPath: (path) => set((state) => {
-        if (!path) return state
-        // Remove duplicate if exists
-        const filtered = state.recentOutputPaths.filter((p) => p !== path)
-        // Add to front and limit
-        return {
-          recentOutputPaths: [path, ...filtered].slice(0, MAX_RECENT_OUTPUT_PATHS),
-        }
-      }),
-
       // Data Source
       dataSource: defaultDataSource,
       setDataSource: (source) => {
-        // Clear error notifications when data source changes
         const currentNotifications = get().notifications
         const nonErrorNotifications = currentNotifications.filter(n => n.type !== 'error')
         set({
           dataSource: source,
           notifications: nonErrorNotifications,
         })
-        // Also update workspace context when data source changes
         if (source.type === 'dataset' && source.datasetName) {
           get().setWorkspaceContext({
             type: 'dataset',
@@ -350,46 +255,14 @@ export const useAppStore = create<AppState>()(
       },
       clearDataSource: () => set({
         dataSource: defaultDataSource,
+        workspaceContext: defaultWorkspaceContext,
         selectedVideoFiles: [],
-        extractedFeatures: [],
       }),
-
-      // Extraction paths
-      extractionPaths: {},
-      setExtractionPaths: (paths) => set((state) => ({
-        extractionPaths: { ...state.extractionPaths, ...paths },
-      })),
-
-      // Output path
-      outputPath: '',
-      setOutputPath: (path) => {
-        set({ outputPath: path })
-        // Track recent output paths
-        if (path) {
-          get().addRecentOutputPath(path)
-        }
-      },
-
-      // Extracted features
-      extractedFeatures: [],
-      addExtractedFeatures: (features) => set((state) => {
-        const existing = state.extractedFeatures.findIndex(f => f.videoPath === features.videoPath)
-        if (existing >= 0) {
-          const updated = [...state.extractedFeatures]
-          updated[existing] = { ...updated[existing], ...features }
-          return { extractedFeatures: updated }
-        }
-        return { extractedFeatures: [...state.extractedFeatures, features] }
-      }),
-      getExtractedFeatures: (videoPath) => {
-        return get().extractedFeatures.find(f => f.videoPath === videoPath)
-      },
 
       // Current paths
       currentVideoPath: undefined,
       setCurrentVideoPath: (path) => {
         set({ currentVideoPath: path })
-        // Track recent videos
         if (path) {
           get().addRecentItem({
             type: 'video',
@@ -398,9 +271,6 @@ export const useAppStore = create<AppState>()(
           })
         }
       },
-
-      currentPosePath: undefined,
-      setCurrentPosePath: (path) => set({ currentPosePath: path }),
 
       currentSegmentsPath: undefined,
       setCurrentSegmentsPath: (path) => set({ currentSegmentsPath: path }),
@@ -431,50 +301,22 @@ export const useAppStore = create<AppState>()(
           }
         }),
 
-      // Extraction jobs
-      activeExtractionJobs: [],
-      addExtractionJob: (job) =>
-        set((state) => ({
-          activeExtractionJobs: [...state.activeExtractionJobs, job],
-        })),
-      updateExtractionJob: (job) =>
-        set((state) => ({
-          activeExtractionJobs: state.activeExtractionJobs.map((j) =>
-            j.job_id === job.job_id ? job : j
-          ),
-        })),
-      removeExtractionJob: (jobId) =>
-        set((state) => ({
-          activeExtractionJobs: state.activeExtractionJobs.filter((j) => j.job_id !== jobId),
-        })),
-
       // Viewer settings
-      showPoseOverlay: true,
-      setShowPoseOverlay: (show) => set({ showPoseOverlay: show }),
-
       showSegments: true,
       setShowSegments: (show) => set({ showSegments: show }),
-
-      poseViewMode: '2d',
-      setPoseViewMode: (mode) => set({ poseViewMode: mode }),
 
       // Timeline
       timelineZoom: 1,
       setTimelineZoom: (zoom) => set({ timelineZoom: zoom }),
 
       // Analysis
-      selectedAnalysisDataset: null,
-      setSelectedAnalysisDataset: (dataset) => set({ selectedAnalysisDataset: dataset }),
-
       apiHealthStatus: null,
       setApiHealthStatus: (status) => set({ apiHealthStatus: status }),
 
-      // Enhanced Notifications with navigation actions and history
+      // Notifications
       notifications: [],
       notificationHistory: [],
       addNotification: (type, message, options) => {
-        // Use crypto.randomUUID() for collision-resistant unique IDs
-        // Falls back to timestamp + random string for older browsers
         const id = typeof crypto !== 'undefined' && crypto.randomUUID
           ? crypto.randomUUID()
           : `${Date.now()}-${Math.random().toString(36).substring(2, 11)}`
@@ -489,7 +331,6 @@ export const useAppStore = create<AppState>()(
         }
         set((state) => ({
           notifications: [...state.notifications, notification],
-          // Add to history (keep last 100)
           notificationHistory: [notification, ...state.notificationHistory].slice(0, 100),
         }))
         return id
@@ -505,103 +346,24 @@ export const useAppStore = create<AppState>()(
       pendingNavigation: null,
       setPendingNavigation: (nav) => set({ pendingNavigation: nav }),
 
-      // Helper to load content in viewer (Annotate view mode)
-      loadInViewer: (videoPath, posePath, segmentsPath) => {
+      // Helper to load content in viewer
+      loadInViewer: (videoPath, segmentsPath) => {
         set({
           currentVideoPath: videoPath,
-          currentPosePath: posePath,
           currentSegmentsPath: segmentsPath,
           pendingNavigation: {
-            target: '/annotate',
+            target: '/viewer',
             params: {
               video: videoPath,
-              ...(posePath ? { poses: posePath } : {}),
               ...(segmentsPath ? { segments: segmentsPath } : {}),
             },
           },
         })
-        // Track recent video
         get().addRecentItem({
           type: 'video',
           path: videoPath,
           name: videoPath.split('/').pop() || videoPath,
         })
-      },
-
-      // Helper to load content in segmenter (Annotate segment mode)
-      loadInSegmenter: (videoPath, elanPath, anglesPath, hamerPath) => {
-        set({
-          currentVideoPath: videoPath,
-          pendingNavigation: {
-            target: '/annotate?mode=segment',
-            params: {
-              video: videoPath,
-              ...(elanPath ? { elan: elanPath } : {}),
-              ...(anglesPath ? { angles: anglesPath } : {}),
-              ...(hamerPath ? { hamer: hamerPath } : {}),
-            },
-          },
-        })
-        // Track recent video
-        get().addRecentItem({
-          type: 'video',
-          path: videoPath,
-          name: videoPath.split('/').pop() || videoPath,
-        })
-      },
-
-      // Add video to workspace
-      addToWorkspace: (video, datasetContext) => {
-        set((state) => {
-          // Check if video already exists in workspace
-          const exists = state.dataSource.videos.some(v => v.path === video.path)
-          if (exists) return state
-
-          // Add video to workspace, preserving or setting dataset context
-          return {
-            dataSource: {
-              ...state.dataSource,
-              type: state.dataSource.type === 'none' ? 'dataset' : state.dataSource.type,
-              datasetId: datasetContext?.id || state.dataSource.datasetId,
-              datasetName: datasetContext?.name || state.dataSource.datasetName,
-              videos: [...state.dataSource.videos, video],
-            },
-          }
-        })
-        // Add notification
-        get().addNotification('success', `Added "${video.name}" to workspace`, {
-          title: 'Video Added',
-          action: {
-            label: 'View Workspace',
-            path: '/annotate?mode=segment',
-          },
-        })
-      },
-
-      // Remove video from workspace
-      removeFromWorkspace: (videoPath) => {
-        set((state) => {
-          const filtered = state.dataSource.videos.filter(v => v.path !== videoPath)
-          // If no videos left, reset to 'none' type
-          if (filtered.length === 0) {
-            return {
-              dataSource: {
-                ...defaultDataSource,
-              },
-            }
-          }
-          return {
-            dataSource: {
-              ...state.dataSource,
-              videos: filtered,
-            },
-          }
-        })
-      },
-
-      // Check if video is in workspace
-      isInWorkspace: (videoPath) => {
-        return get().dataSource.videos.some(v => v.path === videoPath)
       },
     }),
     {
@@ -609,22 +371,14 @@ export const useAppStore = create<AppState>()(
       partialize: (state) => ({
         theme: state.theme,
         sidebarCollapsed: state.sidebarCollapsed,
-        extractionPaths: state.extractionPaths,
-        outputPath: state.outputPath,
-        recentOutputPaths: state.recentOutputPaths,
-        selectedAnalysisDataset: state.selectedAnalysisDataset,
         recentItems: state.recentItems,
         workspaceContext: state.workspaceContext,
-        // Persist the last data source for quick resumption
-        // Store root path so videos can be re-fetched on reload
         dataSource: state.dataSource.type !== 'none' ? {
           type: state.dataSource.type,
           datasetId: state.dataSource.datasetId,
           datasetName: state.dataSource.datasetName,
           rootPath: state.dataSource.rootPath,
-          // Don't persist videos array - too large, will be re-fetched
           videos: [],
-          // Flag to indicate videos need to be refreshed on app load
           _needsVideoRefresh: true,
         } : state.dataSource,
       }),
@@ -635,12 +389,7 @@ export const useAppStore = create<AppState>()(
 // ============================================================================
 // Shallow Selectors for Performance
 // ============================================================================
-// Use these pre-built selectors to prevent unnecessary re-renders.
-// They use useShallow to do shallow comparison of returned objects/arrays.
 
-/**
- * Hook for theme state only - prevents re-renders from other state changes
- */
 export const useTheme = () =>
   useAppStore(useShallow((state) => ({
     theme: state.theme,
@@ -648,18 +397,12 @@ export const useTheme = () =>
     toggleTheme: state.toggleTheme,
   })))
 
-/**
- * Hook for sidebar state only
- */
 export const useSidebar = () =>
   useAppStore(useShallow((state) => ({
     sidebarCollapsed: state.sidebarCollapsed,
     setSidebarCollapsed: state.setSidebarCollapsed,
   })))
 
-/**
- * Hook for data source state - commonly used across many components
- */
 export const useDataSource = () =>
   useAppStore(useShallow((state) => ({
     dataSource: state.dataSource,
@@ -667,9 +410,6 @@ export const useDataSource = () =>
     clearDataSource: state.clearDataSource,
   })))
 
-/**
- * Hook for workspace context state
- */
 export const useWorkspaceContext = () =>
   useAppStore(useShallow((state) => ({
     workspaceContext: state.workspaceContext,
@@ -677,9 +417,6 @@ export const useWorkspaceContext = () =>
     clearWorkspaceContext: state.clearWorkspaceContext,
   })))
 
-/**
- * Hook for recent items state
- */
 export const useRecentItems = () =>
   useAppStore(useShallow((state) => ({
     recentItems: state.recentItems,
@@ -687,9 +424,6 @@ export const useRecentItems = () =>
     clearRecentItems: state.clearRecentItems,
   })))
 
-/**
- * Hook for notifications state
- */
 export const useNotifications = () =>
   useAppStore(useShallow((state) => ({
     notifications: state.notifications,
@@ -698,9 +432,6 @@ export const useNotifications = () =>
     clearNotifications: state.clearNotifications,
   })))
 
-/**
- * Hook for viewer playback state
- */
 export const useViewerPlayback = () =>
   useAppStore(useShallow((state) => ({
     currentTime: state.currentTime,
@@ -709,51 +440,22 @@ export const useViewerPlayback = () =>
     setIsPlaying: state.setIsPlaying,
   })))
 
-/**
- * Hook for viewer paths state
- */
 export const useViewerPaths = () =>
   useAppStore(useShallow((state) => ({
     currentVideoPath: state.currentVideoPath,
     setCurrentVideoPath: state.setCurrentVideoPath,
-    currentPosePath: state.currentPosePath,
-    setCurrentPosePath: state.setCurrentPosePath,
     currentSegmentsPath: state.currentSegmentsPath,
     setCurrentSegmentsPath: state.setCurrentSegmentsPath,
   })))
 
-/**
- * Hook for viewer settings state
- */
 export const useViewerSettings = () =>
   useAppStore(useShallow((state) => ({
-    showPoseOverlay: state.showPoseOverlay,
-    setShowPoseOverlay: state.setShowPoseOverlay,
     showSegments: state.showSegments,
     setShowSegments: state.setShowSegments,
-    poseViewMode: state.poseViewMode,
-    setPoseViewMode: state.setPoseViewMode,
     timelineZoom: state.timelineZoom,
     setTimelineZoom: state.setTimelineZoom,
   })))
 
-/**
- * Hook for extraction state
- */
-export const useExtraction = () =>
-  useAppStore(useShallow((state) => ({
-    extractionPaths: state.extractionPaths,
-    setExtractionPaths: state.setExtractionPaths,
-    outputPath: state.outputPath,
-    setOutputPath: state.setOutputPath,
-    extractedFeatures: state.extractedFeatures,
-    addExtractedFeatures: state.addExtractedFeatures,
-    getExtractedFeatures: state.getExtractedFeatures,
-  })))
-
-/**
- * Hook for video selection state
- */
 export const useVideoSelection = () =>
   useAppStore(useShallow((state) => ({
     selectedVideoFiles: state.selectedVideoFiles,
@@ -761,24 +463,9 @@ export const useVideoSelection = () =>
     toggleVideoSelection: state.toggleVideoSelection,
   })))
 
-/**
- * Hook for workspace video management
- */
-export const useWorkspaceVideos = () =>
-  useAppStore(useShallow((state) => ({
-    videos: state.dataSource.videos,
-    addToWorkspace: state.addToWorkspace,
-    removeFromWorkspace: state.removeFromWorkspace,
-    isInWorkspace: state.isInWorkspace,
-  })))
-
-/**
- * Hook for navigation helpers
- */
 export const useNavigationHelpers = () =>
   useAppStore(useShallow((state) => ({
     loadInViewer: state.loadInViewer,
-    loadInSegmenter: state.loadInSegmenter,
     pendingNavigation: state.pendingNavigation,
     setPendingNavigation: state.setPendingNavigation,
   })))

@@ -9,8 +9,6 @@ import {
   CheckCircle,
   XCircle,
   Loader2,
-  FolderOpen,
-  Save,
   RotateCcw,
   Moon,
   Sun,
@@ -22,9 +20,11 @@ import {
   Monitor,
   Server,
   Terminal,
-  Package,
   Trash2,
-  RefreshCw,
+  Brain,
+  Eye,
+  EyeOff,
+  Save,
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -32,6 +32,7 @@ import { Input } from '@/components/ui/Input'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { Switch } from '@/components/ui/Switch'
 import { useAppStore } from '@/stores/appStore'
+import { useWorkspaceStore } from '@/stores/workspaceStore'
 import { cn } from '@/lib/utils'
 import * as api from '@/api'
 
@@ -41,7 +42,7 @@ const GITHUB_URL = '#'
 const DOCS_URL = '#'
 
 // Settings sections
-type SettingsSection = 'api' | 'weights' | 'paths' | 'compute' | 'appearance' | 'storage' | 'about'
+type SettingsSection = 'ai' | 'api' | 'compute' | 'appearance' | 'storage' | 'about'
 
 interface SectionConfig {
   id: SettingsSection
@@ -51,9 +52,8 @@ interface SectionConfig {
 }
 
 const SECTIONS: SectionConfig[] = [
+  { id: 'ai', label: 'AI', icon: Brain, description: 'LLM provider and API keys' },
   { id: 'api', label: 'API', icon: Globe, description: 'Backend connection settings' },
-  { id: 'weights', label: 'WEIGHTS', icon: Package, description: 'Model checkpoint status' },
-  { id: 'paths', label: 'PATHS', icon: FolderOpen, description: 'Output directories' },
   { id: 'compute', label: 'COMPUTE', icon: Cpu, description: 'GPU and processing options' },
   { id: 'appearance', label: 'UI', icon: Palette, description: 'Theme and display preferences' },
   { id: 'storage', label: 'STORAGE', icon: HardDrive, description: 'Cache and data management' },
@@ -64,12 +64,7 @@ export function Settings() {
   const {
     theme,
     setTheme,
-    extractionPaths,
-    setExtractionPaths,
-    outputPath,
-    setOutputPath,
     addNotification,
-    clearDataSource,
     clearRecentItems,
     dataSource,
   } = useAppStore()
@@ -77,20 +72,74 @@ export function Settings() {
   const queryClient = useQueryClient()
 
   // Active section
-  const [activeSection, setActiveSection] = useState<SettingsSection>('api')
+  const [activeSection, setActiveSection] = useState<SettingsSection>('ai')
 
   // Local state for form inputs
   const [apiUrl, setApiUrl] = useState('/api')
-  const [localWilorPath, setLocalWilorPath] = useState(extractionPaths.wilorCheckpoint || '')
-  const [localWilorDetector, setLocalWilorDetector] = useState(extractionPaths.wilorDetector || '')
-  const [localNlfPath, setLocalNlfPath] = useState(extractionPaths.nlfCheckpoint || '')
-  const [localOutputPath, setLocalOutputPath] = useState(outputPath || '')
   const [batchSize, setBatchSize] = useState(32)
   const [defaultDevice, setDefaultDevice] = useState('cuda:0')
   const [compressOutput, setCompressOutput] = useState(true)
   const [autoDetectFeatures, setAutoDetectFeatures] = useState(true)
   const [cacheDir, setCacheDir] = useState('~/.cache/vltk')
   const [maxCacheSize, setMaxCacheSize] = useState(10)
+
+  // AI settings
+  const [aiProvider, setAiProvider] = useState<'openai' | 'anthropic'>('openai')
+  const [openaiKey, setOpenaiKey] = useState('')
+  const [maskedOpenaiKey, setMaskedOpenaiKey] = useState('')
+  const [openaiModel, setOpenaiModel] = useState('gpt-4o')
+  const [anthropicKey, setAnthropicKey] = useState('')
+  const [maskedAnthropicKey, setMaskedAnthropicKey] = useState('')
+  const [anthropicModel, setAnthropicModel] = useState('claude-sonnet-4-5-20250929')
+  const [showKey, setShowKey] = useState(false)
+  const [aiSaving, setAiSaving] = useState(false)
+  const [aiLoaded, setAiLoaded] = useState(false)
+
+  // Load AI settings from backend on mount
+  const { data: savedSettings } = useQuery({
+    queryKey: ['user-settings'],
+    queryFn: api.getUserSettings,
+    staleTime: 60000,
+  })
+
+  // Populate AI fields when settings load (keys are already masked by backend)
+  if (savedSettings && !aiLoaded) {
+    if (savedSettings.ai_provider) setAiProvider(savedSettings.ai_provider as 'openai' | 'anthropic')
+    if (savedSettings.openai_api_key) setMaskedOpenaiKey(savedSettings.openai_api_key)
+    if (savedSettings.openai_model) setOpenaiModel(savedSettings.openai_model)
+    if (savedSettings.anthropic_api_key) setMaskedAnthropicKey(savedSettings.anthropic_api_key)
+    if (savedSettings.anthropic_model) setAnthropicModel(savedSettings.anthropic_model)
+    setAiLoaded(true)
+  }
+
+  const handleSaveAi = async () => {
+    setAiSaving(true)
+    try {
+      const current = savedSettings || {} as api.UserSettings
+      // Only send the real key if the user typed a new one;
+      // otherwise send the masked value so backend preserves existing key
+      const openaiKeyToSend = openaiKey || maskedOpenaiKey || null
+      const anthropicKeyToSend = anthropicKey || maskedAnthropicKey || null
+      await api.saveUserSettings({
+        ...current,
+        ai_provider: aiProvider,
+        openai_api_key: openaiKeyToSend,
+        openai_model: openaiModel,
+        anthropic_api_key: anthropicKeyToSend,
+        anthropic_model: anthropicModel,
+      } as api.UserSettings)
+      addNotification('success', 'AI settings saved')
+      // Clear typed keys and refresh masked versions from backend
+      setOpenaiKey('')
+      setAnthropicKey('')
+      setAiLoaded(false)
+      queryClient.invalidateQueries({ queryKey: ['user-settings'] })
+    } catch {
+      addNotification('error', 'Failed to save AI settings')
+    } finally {
+      setAiSaving(false)
+    }
+  }
 
   // Accessibility settings
   const [highContrastSegments, setHighContrastSegments] = useState(
@@ -120,18 +169,11 @@ export function Settings() {
     retry: 1,
   })
 
-  // Weights status
-  const { data: weightsStatus, refetch: refetchWeights } = useQuery({
-    queryKey: ['weights-status'],
-    queryFn: api.getWeightsStatus,
-    staleTime: 60000, // 1 minute
-  })
-
-  // Clear workspace handler
-  const handleClearWorkspace = () => {
-    clearDataSource()
+  // Clear workspace handler — calls backend to delete all workspaces + corpus DBs
+  const handleClearWorkspace = async () => {
+    await useWorkspaceStore.getState().clearWorkspace()
     clearRecentItems()
-    queryClient.invalidateQueries({ queryKey: ['dataset-validation'] })
+    queryClient.removeQueries()
     addNotification('success', 'Workspace cleared')
   }
 
@@ -149,28 +191,6 @@ export function Settings() {
     }
   }
 
-  const handleSaveExtractionPaths = () => {
-    setExtractionPaths({
-      wilorCheckpoint: localWilorPath || undefined,
-      wilorDetector: localWilorDetector || undefined,
-      nlfCheckpoint: localNlfPath || undefined,
-    })
-    if (localOutputPath) {
-      setOutputPath(localOutputPath)
-    }
-    addNotification('success', 'Settings saved successfully')
-  }
-
-  const handleResetPaths = () => {
-    setLocalWilorPath('')
-    setLocalWilorDetector('')
-    setLocalNlfPath('')
-    setLocalOutputPath('')
-    setExtractionPaths({})
-    setOutputPath('')
-    addNotification('info', 'Paths reset to defaults')
-  }
-
   // Toggle replaced with shared Switch component (see components/ui/Switch.tsx)
 
   // Connection status indicator
@@ -180,6 +200,182 @@ export function Settings() {
   // Render section content
   const renderSection = () => {
     switch (activeSection) {
+      case 'ai':
+        return (
+          <div className="space-y-4">
+            {/* Provider selector */}
+            <div>
+              <label className="text-[10px] font-mono text-muted-foreground block mb-1">
+                PROVIDER
+              </label>
+              <div className="flex gap-1">
+                <button
+                  onClick={() => setAiProvider('openai')}
+                  className={cn(
+                    'flex-1 py-2 font-mono text-xs transition-colors',
+                    aiProvider === 'openai'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted hover:bg-muted/80'
+                  )}
+                >
+                  OpenAI
+                </button>
+                <button
+                  onClick={() => setAiProvider('anthropic')}
+                  className={cn(
+                    'flex-1 py-2 font-mono text-xs transition-colors',
+                    aiProvider === 'anthropic'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted hover:bg-muted/80'
+                  )}
+                >
+                  Anthropic
+                </button>
+              </div>
+            </div>
+
+            {aiProvider === 'openai' ? (
+              <>
+                {/* OpenAI Key */}
+                <div>
+                  <label className="text-[10px] font-mono text-muted-foreground block mb-1">
+                    OPENAI_API_KEY
+                  </label>
+                  <div className="flex gap-2">
+                    <div className="relative flex-1">
+                      <Input
+                        type={showKey ? 'text' : 'password'}
+                        value={openaiKey}
+                        onChange={(e) => setOpenaiKey(e.target.value)}
+                        placeholder={maskedOpenaiKey || 'sk-...'}
+                        className="font-mono text-xs pr-10"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowKey(!showKey)}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      >
+                        {showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                      </button>
+                    </div>
+                  </div>
+                  {maskedOpenaiKey && !openaiKey && (
+                    <p className="text-[10px] text-muted-foreground mt-1 font-mono">
+                      Saved: {maskedOpenaiKey}
+                    </p>
+                  )}
+                  {openaiKey && (
+                    <p className="text-[10px] text-primary mt-1 font-mono">
+                      New key will be saved
+                    </p>
+                  )}
+                </div>
+
+                {/* OpenAI Model */}
+                <div>
+                  <label className="text-[10px] font-mono text-muted-foreground block mb-1">
+                    MODEL
+                  </label>
+                  <select
+                    className="w-full h-8 bg-muted border-0 px-2 font-mono text-xs focus:outline-none focus:ring-1 focus:ring-primary"
+                    value={openaiModel}
+                    onChange={(e) => setOpenaiModel(e.target.value)}
+                  >
+                    <option value="gpt-4o">gpt-4o</option>
+                    <option value="gpt-4o-mini">gpt-4o-mini</option>
+                    <option value="gpt-4-turbo">gpt-4-turbo</option>
+                    <option value="gpt-4.1">gpt-4.1</option>
+                    <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+                    <option value="gpt-4.1-nano">gpt-4.1-nano</option>
+                  </select>
+                </div>
+              </>
+            ) : (
+              <>
+                {/* Anthropic Key */}
+                <div>
+                  <label className="text-[10px] font-mono text-muted-foreground block mb-1">
+                    ANTHROPIC_API_KEY
+                  </label>
+                  <div className="flex gap-2">
+                    <div className="relative flex-1">
+                      <Input
+                        type={showKey ? 'text' : 'password'}
+                        value={anthropicKey}
+                        onChange={(e) => setAnthropicKey(e.target.value)}
+                        placeholder={maskedAnthropicKey || 'sk-ant-...'}
+                        className="font-mono text-xs pr-10"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowKey(!showKey)}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      >
+                        {showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                      </button>
+                    </div>
+                  </div>
+                  {maskedAnthropicKey && !anthropicKey && (
+                    <p className="text-[10px] text-muted-foreground mt-1 font-mono">
+                      Saved: {maskedAnthropicKey}
+                    </p>
+                  )}
+                  {anthropicKey && (
+                    <p className="text-[10px] text-primary mt-1 font-mono">
+                      New key will be saved
+                    </p>
+                  )}
+                </div>
+
+                {/* Anthropic Model */}
+                <div>
+                  <label className="text-[10px] font-mono text-muted-foreground block mb-1">
+                    MODEL
+                  </label>
+                  <select
+                    className="w-full h-8 bg-muted border-0 px-2 font-mono text-xs focus:outline-none focus:ring-1 focus:ring-primary"
+                    value={anthropicModel}
+                    onChange={(e) => setAnthropicModel(e.target.value)}
+                  >
+                    <option value="claude-sonnet-4-5-20250929">Claude Sonnet 4.5</option>
+                    <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5</option>
+                    <option value="claude-opus-4-6">Claude Opus 4.6</option>
+                  </select>
+                </div>
+              </>
+            )}
+
+            {/* Save */}
+            <Button
+              variant="default"
+              size="sm"
+              onClick={handleSaveAi}
+              disabled={aiSaving}
+              className="font-mono text-xs"
+            >
+              {aiSaving ? (
+                <Loader2 className="w-3 h-3 animate-spin mr-1" />
+              ) : (
+                <Save className="w-3 h-3 mr-1" />
+              )}
+              Save
+            </Button>
+
+            {/* Info */}
+            <div className="technical-panel p-3">
+              <p className="text-[10px] text-muted-foreground leading-relaxed">
+                Your API key is stored locally at <code className="font-mono">~/.vltk/settings.json</code>.
+                It is sent only to {aiProvider === 'anthropic' ? "Anthropic's" : "OpenAI's"} API and never to any other server.
+                {aiProvider === 'openai' ? (
+                  <> Get a key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">platform.openai.com</a>.</>
+                ) : (
+                  <> Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">console.anthropic.com</a>.</>
+                )}
+              </p>
+            </div>
+          </div>
+        )
+
       case 'api':
         return (
           <div className="space-y-4">
@@ -271,104 +467,6 @@ export function Settings() {
                 </div>
               </div>
             )}
-          </div>
-        )
-
-      case 'weights':
-        return (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-[10px] text-muted-foreground">
-                Bundled model weights used for extraction
-              </p>
-              <Button variant="ghost" size="sm" onClick={() => refetchWeights()}>
-                <RefreshCw className="w-3 h-3" />
-              </Button>
-            </div>
-
-            <div className="space-y-2">
-              {weightsStatus ? (
-                Object.entries(weightsStatus).map(([name, status]) => (
-                  <div
-                    key={name}
-                    className="flex items-center justify-between p-2 bg-muted/50"
-                  >
-                    <div className="flex items-center gap-2">
-                      {status.exists ? (
-                        <CheckCircle className="w-3 h-3 text-green-500" />
-                      ) : (
-                        <XCircle className="w-3 h-3 text-red-500" />
-                      )}
-                      <div>
-                        <p className="font-mono text-xs">{name}</p>
-                        <p className="text-[10px] text-muted-foreground">
-                          {status.description}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      {status.exists ? (
-                        <>
-                          <span className="text-[10px] text-green-500 font-mono">
-                            {status.source.toUpperCase()}
-                          </span>
-                          <p className="text-[10px] text-muted-foreground">
-                            {status.size_mb.toFixed(1)} MB
-                          </p>
-                        </>
-                      ) : (
-                        <span className="text-[10px] text-red-500 font-mono">
-                          MISSING
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="py-4 text-center text-muted-foreground">
-                  <Loader2 className="w-4 h-4 mx-auto mb-2 animate-spin" />
-                  <p className="text-xs">Loading weight status...</p>
-                </div>
-              )}
-            </div>
-
-            <div className="technical-panel p-3 mt-4">
-              <p className="text-[10px] text-muted-foreground">
-                Weights are loaded from <code className="bg-muted px-1">vltk/weights/</code> or
-                overridden via environment variables (VLTK_WILOR_CHECKPOINT, etc.)
-              </p>
-            </div>
-          </div>
-        )
-
-      case 'paths':
-        return (
-          <div className="space-y-4">
-            <div>
-              <label className="text-[10px] font-mono text-muted-foreground block mb-1">
-                OUTPUT_DIR
-              </label>
-              <Input
-                value={localOutputPath}
-                onChange={(e) => setLocalOutputPath(e.target.value)}
-                placeholder="/path/to/output/features"
-                className="font-mono text-xs"
-              />
-              <p className="text-[10px] text-muted-foreground mt-1">
-                Where extracted features will be saved
-              </p>
-            </div>
-
-            <div className="flex gap-2 pt-2">
-              <Button variant="tool" size="sm" onClick={handleSaveExtractionPaths}>
-                <Save className="w-3 h-3 mr-1" />
-                SAVE
-              </Button>
-              <Button variant="outline" size="sm" onClick={handleResetPaths}>
-                <RotateCcw className="w-3 h-3 mr-1" />
-                RESET
-              </Button>
-            </div>
           </div>
         )
 
@@ -581,12 +679,13 @@ export function Settings() {
                 variant="outline"
                 size="sm"
                 className="font-mono text-xs w-full justify-start text-red-600 hover:text-red-700 hover:border-red-500"
-                onClick={() => {
+                onClick={async () => {
                   if (window.confirm('Clear ALL data? This will remove workspace and browser cache.')) {
-                    clearDataSource()
+                    await useWorkspaceStore.getState().clearWorkspace()
                     clearRecentItems()
                     localStorage.clear()
                     sessionStorage.clear()
+                    queryClient.removeQueries()
                     setTimeout(() => window.location.reload(), 500)
                   }
                 }}

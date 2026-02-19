@@ -1,10 +1,12 @@
-import { useEffect, useCallback, useState } from 'react'
+import { useEffect, useCallback } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
   Home,
   FolderOpen,
-  Clapperboard,
+  Cpu,
+  Search,
+  Play,
   BookOpen,
   FileSearch,
   Hash,
@@ -16,8 +18,6 @@ import {
   ChevronRight,
   Moon,
   Sun,
-  Command,
-  Activity,
   AlertCircle,
   CheckCircle,
   X,
@@ -25,18 +25,26 @@ import {
   Layers,
   WifiOff,
   ServerOff,
-  ShieldCheck,
   BarChart3,
+  ArrowRight,
+  Timer,
+  Scale,
+  MessageSquare,
+  Users,
+  Hand,
+  Eye,
+  Theater,
+  ListTree,
+  Brain,
+  SplitSquareHorizontal,
   type LucideIcon,
 } from 'lucide-react'
 import { useAppStore } from '@/stores/appStore'
 import { useWorkspaceStore } from '@/stores/workspaceStore'
 import { cn } from '@/lib/utils'
 import { Tooltip } from './ui/Tooltip'
-import { ServerTerminal } from './common/ServerTerminal'
 import { NotificationHistory } from './notifications/NotificationHistory'
 import { useOnlineStatus, useServerStatus } from '@/hooks'
-import { JobDrawer, JobDrawerTrigger, useActiveJobCount } from './JobDrawer'
 import * as api from '@/api'
 
 // ============================================================================
@@ -56,8 +64,12 @@ interface NavItem {
 // ============================================================================
 
 const primaryNav: NavItem[] = [
-  { to: '/', icon: Home, label: 'Project', shortcut: 'H' },
-  { to: '/annotate', icon: Clapperboard, label: 'Annotate', shortcut: 'A' },
+  { to: '/', icon: Home, label: 'Workspaces', shortcut: 'H' },
+  { to: '/dashboard', icon: BarChart3, label: 'Dashboard', shortcut: 'D' },
+  { to: '/process', icon: Cpu, label: 'Process', shortcut: 'P' },
+  { to: '/explore', icon: Search, label: 'Explore', shortcut: 'E' },
+  { to: '/viewer', icon: Play, label: 'Viewer', shortcut: 'V' },
+  { to: '/chat', icon: MessageSquare, label: 'Ask', shortcut: 'A' },
 ]
 
 const analysisNav: NavItem[] = [
@@ -65,11 +77,19 @@ const analysisNav: NavItem[] = [
   { to: '/analysis/concordance', icon: FileSearch, label: 'Concordance' },
   { to: '/analysis/ngrams', icon: Hash, label: 'N-grams' },
   { to: '/analysis/cooccurrence', icon: Link2, label: 'Collocations' },
-  { to: '/analysis?tool=duration', icon: Clock, label: 'Durations' },
-  { to: '/analysis?tool=minimal-pairs', icon: GitCompare, label: 'Minimal Pairs' },
-  { to: '/analysis/quality', icon: ShieldCheck, label: 'Quality' },
-  { to: '/analysis/embeddings', icon: Activity, label: 'Embeddings', badge: 'Beta' },
-  { to: '/analysis/cross-dataset', icon: Layers, label: 'Cross-Dataset', badge: 'Beta' },
+  { to: '/analysis/richness', icon: Scale, label: 'Lexical Richness' },
+  { to: '/analysis/transitions', icon: ArrowRight, label: 'Transitions' },
+  { to: '/analysis/fluency', icon: Timer, label: 'Fluency' },
+  { to: '/analysis/durations', icon: Clock, label: 'Durations' },
+  { to: '/analysis/minimal-pairs', icon: GitCompare, label: 'Minimal Pairs' },
+  { to: '/analysis/signers', icon: Users, label: 'Group Comparison' },
+  { to: '/analysis/handedness', icon: Hand, label: 'Handedness' },
+  { to: '/analysis/multi-tier', icon: SplitSquareHorizontal, label: 'Multi-Tier' },
+  { to: '/analysis/nonmanual', icon: Eye, label: 'Non-Manual' },
+  { to: '/analysis/constructed-action', icon: Theater, label: 'Constructed Action' },
+  { to: '/analysis/clauses', icon: ListTree, label: 'Clauses' },
+  { to: '/analysis/semantics', icon: Brain, label: 'Semantics' },
+  { to: '/analysis/cross-workspace', icon: Layers, label: 'Cross-Workspace' },
 ]
 
 // ============================================================================
@@ -77,28 +97,39 @@ const analysisNav: NavItem[] = [
 // ============================================================================
 
 const pathLabels: Record<string, string> = {
-  '': 'Project',
-  'annotate': 'Annotate',
+  '': 'Workspaces',
+  'dashboard': 'Dashboard',
+  'process': 'Process',
+  'explore': 'Explore',
+  'viewer': 'Viewer',
+  'chat': 'Ask',
   'analysis': 'Corpus Analysis',
   'vocabulary': 'Vocabulary',
   'concordance': 'Concordance',
   'ngrams': 'N-grams',
   'cooccurrence': 'Collocations',
-  'embeddings': 'Embeddings',
-  'quality': 'Quality',
+  'richness': 'Lexical Richness',
+  'transitions': 'Transitions',
+  'fluency': 'Fluency',
   'durations': 'Durations',
   'minimal-pairs': 'Minimal Pairs',
-  'cross-dataset': 'Cross-Dataset',
+  'signers': 'Group Comparison',
+  'handedness': 'Handedness',
+  'multi-tier': 'Multi-Tier',
+  'nonmanual': 'Non-Manual',
+  'constructed-action': 'Constructed Action',
+  'clauses': 'Clauses',
+  'semantics': 'Semantics',
+  'cross-workspace': 'Cross-Workspace',
   'settings': 'Settings',
   // Legacy breadcrumb mappings (for redirects in transition)
-  'datasets': 'Project',
-  'studio': 'Annotate',
-  'viewer': 'Annotate',
-  'segmenter': 'Annotate',
-  'process': 'Project',
-  'extract': 'Project',
-  'jobs': 'Project',
-  'data': 'Project',
+  'datasets': 'Workspaces',
+  'studio': 'Viewer',
+  'annotate': 'Viewer',
+  'segmenter': 'Viewer',
+  'extract': 'Process',
+  'jobs': 'Workspaces',
+  'data': 'Workspaces',
   'tools': 'Corpus Analysis',
 }
 
@@ -189,44 +220,19 @@ function ConnectionStatus() {
   return null
 }
 
-function CommandPaletteTrigger() {
-  return (
-    <Tooltip content="Command Palette" side="bottom">
-      <button
-        className={cn(
-          'flex items-center gap-1.5 px-2 py-1 text-xs',
-          'bg-muted/50 border border-border',
-          'text-muted-foreground hover:text-foreground hover:bg-muted',
-          'transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
-        )}
-        onClick={() => {
-          window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))
-        }}
-        aria-label="Open command palette (Ctrl+K)"
-        aria-keyshortcuts="Control+k"
-      >
-        <Command className="w-3.5 h-3.5" aria-hidden="true" />
-        <span className="hidden sm:inline">Search</span>
-        <kbd className="ml-1 px-1 py-0.5 text-[10px] bg-background border border-border font-mono" aria-hidden="true">
-          Ctrl+K
-        </kbd>
-      </button>
-    </Tooltip>
-  )
-}
-
 // Workspace Context Indicator - shows what workspace the user is working with
 function WorkspaceContextIndicator() {
   const { workspaceContext, dataSource, clearDataSource } = useAppStore()
   const workspaceState = useWorkspaceStore()
   const navigate = useNavigate()
 
-  const hasWorkspace = !!workspaceState.sourcePath
-  const hasLegacyContext = workspaceContext.type !== 'none' || dataSource.type !== 'none'
+  // Only show workspace indicator if we have an active workspace name AND it exists in the list
+  const hasWorkspace = !!workspaceState.activeWorkspaceName && !!workspaceState.sourcePath
+  const hasLegacyContext = workspaceContext.type !== 'none' && dataSource.type !== 'none'
   const hasContext = hasWorkspace || hasLegacyContext
 
   const contextName = hasWorkspace
-    ? workspaceState.activeWorkspaceName || workspaceState.sourcePath!.split('/').pop() || 'Workspace'
+    ? workspaceState.activeWorkspaceName || 'Workspace'
     : workspaceContext.name || dataSource.datasetName || dataSource.rootPath?.split('/').pop() || ''
 
   if (!hasContext) {
@@ -237,10 +243,10 @@ function WorkspaceContextIndicator() {
     navigate('/')
   }
 
-  const handleClear = (e: React.MouseEvent) => {
+  const handleClear = async (e: React.MouseEvent) => {
     e.stopPropagation()
     if (hasWorkspace) {
-      useWorkspaceStore.getState().clearWorkspace()
+      await useWorkspaceStore.getState().clearWorkspace()
     }
     clearDataSource()
   }
@@ -287,7 +293,7 @@ function Breadcrumbs() {
         <li className="flex items-center gap-1">
           <Home className="w-4 h-4" aria-hidden="true" />
           <span className="text-primary/40" aria-hidden="true">/</span>
-          <span className="text-foreground font-medium" aria-current="page">Project</span>
+          <span className="text-foreground font-medium" aria-current="page">Workspaces</span>
         </li>
       </ol>
     )
@@ -382,7 +388,7 @@ function NavItemLink({
           isItemActive
             ? indented
               ? 'border-primary bg-gradient-to-r from-primary/15 to-primary/5 text-foreground shadow-sm'
-              : 'bg-gradient-to-r from-primary to-primary/90 text-background shadow-md'
+              : 'bg-gradient-to-r from-primary to-primary/90 text-primary-foreground shadow-md'
             : indented
               ? 'border-transparent text-muted-foreground hover:bg-muted hover:text-foreground hover:border-muted-foreground/30'
               : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -418,11 +424,12 @@ function SidebarWorkspaceBadge({ collapsed }: { collapsed: boolean }) {
   const workspaceState = useWorkspaceStore()
   const navigate = useNavigate()
 
-  const hasWorkspace = !!workspaceState.sourcePath
+  // Only show if we have both an active workspace name and a source path
+  const hasWorkspace = !!workspaceState.activeWorkspaceName && !!workspaceState.sourcePath
 
   if (!hasWorkspace) return null
 
-  const workspaceName = workspaceState.activeWorkspaceName || workspaceState.sourcePath!.split('/').pop() || 'Workspace'
+  const workspaceName = workspaceState.activeWorkspaceName || 'Workspace'
   const videoCount = workspaceState.counts.videos || 0
   const matchedCount = workspaceState.counts.matched || 0
 
@@ -488,10 +495,6 @@ export function Layout() {
     setSidebarCollapsed(!sidebarCollapsed)
   }, [sidebarCollapsed, setSidebarCollapsed])
 
-  // Job drawer state
-  const [jobDrawerOpen, setJobDrawerOpen] = useState(false)
-  const activeJobCount = useActiveJobCount()
-
   return (
     <div className={cn('flex h-screen bg-background', theme)}>
       {/* Sidebar */}
@@ -543,34 +546,8 @@ export function Layout() {
                 </span>
               </div>
             )}
-            {sidebarCollapsed && (
-              <div className="px-2 mb-1">
-                <Tooltip content="Corpus Analysis" side="right">
-                  <NavLink
-                    to="/analysis"
-                    className={({ isActive }) =>
-                      cn(
-                        'flex items-center justify-center w-10 h-10 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
-                        isActive
-                          ? 'bg-primary text-primary-foreground'
-                          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                      )
-                    }
-                    aria-label="Corpus Analysis"
-                  >
-                    <BarChart3 className="w-5 h-5" aria-hidden="true" />
-                  </NavLink>
-                </Tooltip>
-              </div>
-            )}
             {!sidebarCollapsed && (
               <div className="space-y-0.5 px-2">
-                {/* "All Tools..." link to the analysis hub */}
-                <NavItemLink
-                  item={{ to: '/analysis', icon: BarChart3, label: 'All Tools...' }}
-                  collapsed={false}
-                  indented
-                />
                 {analysisNav.map((item) => (
                   <NavItemLink
                     key={item.to}
@@ -687,9 +664,6 @@ export function Layout() {
 
           <div className="flex items-center gap-2">
             <ConnectionStatus />
-            <CommandPaletteTrigger />
-            <div className="w-px h-6 bg-border" />
-            <JobDrawerTrigger onClick={() => setJobDrawerOpen(true)} activeCount={activeJobCount} />
             <div className="w-px h-6 bg-border" />
             <NotificationHistory />
             <div className="w-px h-6 bg-border" />
@@ -702,13 +676,8 @@ export function Layout() {
           <div className="flex-1 overflow-auto">
             <Outlet />
           </div>
-          {/* Server Terminal at bottom */}
-          <ServerTerminal />
         </main>
       </div>
-
-      {/* Job Drawer - slide-out from right */}
-      <JobDrawer open={jobDrawerOpen} onClose={() => setJobDrawerOpen(false)} />
     </div>
   )
 }

@@ -3,11 +3,17 @@ import { persist } from 'zustand/middleware'
 import * as api from '@/api'
 import type { WorkspaceScanResponse, WorkspaceFileInfo, WorkspaceMatch, WorkspaceListItem } from '@/api'
 import { useAppStore } from './appStore'
-import type { ExtractedFeatures } from './appStore'
+import { queryClient } from '@/lib/queryClient'
 
 // ============================================================================
 // Workspace State Types
 // ============================================================================
+
+export interface UploadProgress {
+  completed: number
+  total: number
+  currentFile: string
+}
 
 export interface WorkspaceState {
   // State
@@ -21,6 +27,7 @@ export interface WorkspaceState {
   scanError: string | null
   counts: Record<string, number>
   annotatorId: string
+  uploadProgress: UploadProgress | null
 
   // Multi-workspace state
   workspaces: WorkspaceListItem[]
@@ -31,20 +38,21 @@ export interface WorkspaceState {
   uploadFiles: (files: File[]) => Promise<void>
   fetchUrl: (url: string, filename?: string) => Promise<void>
   manualMatch: (videoPath: string, elanPath: string | null) => Promise<void>
-  clearWorkspace: () => void
+  clearWorkspace: () => Promise<void>
   rescan: () => Promise<void>
   loadStatus: () => Promise<void>
   setAnnotatorId: (id: string) => Promise<void>
 
   // Multi-workspace actions
   listWorkspaces: () => Promise<void>
-  createWorkspace: (name: string, folderPath: string, recursive?: boolean) => Promise<void>
+  createWorkspace: (name: string, folderPath: string, recursive?: boolean, selectedVideoPaths?: string[]) => Promise<void>
   switchWorkspace: (name: string) => Promise<void>
   deleteWorkspace: (name: string) => Promise<void>
   renameWorkspace: (oldName: string, newName: string) => Promise<void>
   detachVideo: (videoPath: string) => Promise<void>
   reattachVideo: (videoPath: string) => Promise<void>
   addVideoRef: (videoPath: string) => Promise<void>
+  addFolder: (folderPath: string, recursive?: boolean) => Promise<void>
 
   // Bridge to appStore
   _syncToAppStore: () => void
@@ -66,6 +74,7 @@ const defaultState = {
   scanError: null as string | null,
   counts: {} as Record<string, number>,
   annotatorId: '',
+  uploadProgress: null as UploadProgress | null,
   workspaces: [] as WorkspaceListItem[],
   activeWorkspaceName: null as string | null,
 }
@@ -120,13 +129,21 @@ export const useWorkspaceStore = create<WorkspaceState>()(
        * Upload files to the workspace, then rescan to pick them up.
        */
       uploadFiles: async (files: File[]) => {
-        set({ isScanning: true, scanError: null })
+        set({
+          isScanning: true,
+          scanError: null,
+          uploadProgress: { completed: 0, total: files.length, currentFile: files[0]?.name ?? '' },
+        })
         try {
-          const response = await api.uploadWorkspaceFiles(files)
+          const response = await api.uploadWorkspaceFiles(files, (completed, total, currentFile) => {
+            set({ uploadProgress: { completed, total, currentFile } })
+          })
           get()._applyResponse(response, 'upload')
         } catch (error) {
           const message = error instanceof Error ? error.message : 'Failed to upload files'
           set({ isScanning: false, scanError: message })
+        } finally {
+          set({ uploadProgress: null })
         }
       },
 
@@ -182,10 +199,20 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       listWorkspaces: async () => {
         try {
           const response = await api.listWorkspaces()
+          const serverActive = response.active_workspace ?? null
+          // If server says no active workspace, trust it — don't fall back to stale persisted name
+          const resolvedActive = serverActive && response.workspaces.some(w => w.name === serverActive)
+            ? serverActive
+            : null
           set({
             workspaces: response.workspaces,
-            activeWorkspaceName: response.active_workspace ?? get().activeWorkspaceName,
+            activeWorkspaceName: resolvedActive,
           })
+          // If no active workspace, clear stale app state
+          if (!resolvedActive) {
+            useAppStore.getState().clearDataSource()
+            useAppStore.getState().clearWorkspaceContext()
+          }
         } catch (error) {
           const message = error instanceof Error ? error.message : 'Failed to list workspaces'
           set({ scanError: message })
@@ -196,10 +223,10 @@ export const useWorkspaceStore = create<WorkspaceState>()(
        * Create a new named workspace from a folder path.
        * The new workspace becomes the active workspace.
        */
-      createWorkspace: async (name: string, folderPath: string, recursive = true) => {
+      createWorkspace: async (name: string, folderPath: string, recursive = true, selectedVideoPaths?: string[]) => {
         set({ isScanning: true, scanError: null })
         try {
-          const response = await api.createWorkspace(name, folderPath, recursive)
+          const response = await api.createWorkspace(name, folderPath, recursive, selectedVideoPaths)
           get()._applyResponse(response, 'directory')
           // Refresh workspace list
           get().listWorkspaces()
@@ -217,6 +244,8 @@ export const useWorkspaceStore = create<WorkspaceState>()(
         try {
           const response = await api.switchWorkspace(name)
           get()._applyResponse(response, 'directory')
+          // Flush corpus cache -- data belongs to the previous workspace
+          queryClient.removeQueries({ queryKey: ['corpus'] })
           // Refresh workspace list to update last_accessed
           get().listWorkspaces()
         } catch (error) {
@@ -244,6 +273,10 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           }))
           if (isActive) {
             useAppStore.getState().clearDataSource()
+            useAppStore.getState().clearWorkspaceContext()
+            // Flush corpus & workspace caches when deleting the active workspace
+            queryClient.removeQueries({ queryKey: ['corpus'] })
+            queryClient.removeQueries({ queryKey: ['workspace'] })
           }
         } catch (error) {
           const message = error instanceof Error ? error.message : 'Failed to delete workspace'
@@ -312,16 +345,39 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
 
       /**
-       * Clear all workspace data and reset to initial state.
+       * Add an additional source folder to the active workspace.
        */
-      clearWorkspace: () => {
-        // Fire-and-forget the server clear -- don't block the UI
-        api.clearWorkspace().catch(() => {
-          // Silently ignore errors on clear
-        })
+      addFolder: async (folderPath: string, recursive = true) => {
+        set({ isScanning: true, scanError: null })
+        try {
+          const response = await api.addFolder(folderPath, recursive)
+          get()._applyResponse(response, 'directory')
+          // Invalidate corpus caches so PathSegmentExtractor, TierRoleManager, etc. pick up new data
+          queryClient.invalidateQueries({ queryKey: ['corpus'] })
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Failed to add folder'
+          set({ isScanning: false, scanError: message })
+        }
+      },
+
+      /**
+       * Clear all workspace data and reset to initial state.
+       * Awaits the server clear so the backend is consistent before
+       * the user can create a new workspace.
+       */
+      clearWorkspace: async () => {
+        try {
+          await api.clearWorkspace()
+        } catch {
+          // Best-effort -- still reset local state
+        }
         set({ ...defaultState })
-        // Also clear appStore data source
+        // Clear all appStore stale state
         useAppStore.getState().clearDataSource()
+        useAppStore.getState().clearWorkspaceContext()
+        // Flush all corpus & workspace React Query caches so stale data doesn't linger
+        queryClient.removeQueries({ queryKey: ['corpus'] })
+        queryClient.removeQueries({ queryKey: ['workspace'] })
       },
 
       /**
@@ -353,6 +409,19 @@ export const useWorkspaceStore = create<WorkspaceState>()(
               get()._applyResponse(response, currentType === 'none' ? 'directory' : currentType)
               return true
             }
+            // Server has no active workspace — clear stale local state
+            set({
+              sourcePath: '',
+              sourceType: 'none',
+              matches: [],
+              unmatchedVideos: [],
+              unmatchedElan: [],
+              features: [],
+              counts: {},
+              activeWorkspaceName: null,
+            })
+            useAppStore.getState().clearDataSource()
+            useAppStore.getState().clearWorkspaceContext()
             return false
           } catch {
             return false
@@ -399,20 +468,6 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           rootPath: state.sourcePath,
           videos,
         })
-
-        // Bridge extracted features from workspace matches to appStore
-        for (const match of state.matches) {
-          if (match.features.length === 0) continue
-          const features: ExtractedFeatures = { videoPath: match.video.path }
-          for (const f of match.features) {
-            if (f.feature_type === 'mediapipe') features.mediapipe = f.path
-            else if (f.feature_type === 'wilor') features.wilor = f.path
-            else if (f.feature_type === 'smpl' || f.feature_type === 'nlf') features.nlf = f.path
-          }
-          if (features.mediapipe || features.wilor || features.nlf) {
-            appStore.addExtractedFeatures(features)
-          }
-        }
       },
     }),
     {
@@ -433,14 +488,12 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       }),
       onRehydrateStorage: () => (state) => {
         if (!state) return
-        // If we have persisted workspace data, sync to appStore immediately
-        // so videos are visible before the server responds
+        // Load status from server — this will confirm or clear stale local state.
+        // Don't eagerly sync to appStore from localStorage; wait for server to confirm.
         if (state.sourcePath && state.sourceType !== 'none') {
-          state._syncToAppStore()
-          // Then refresh from server in the background for latest data
           state.loadStatus()
         }
-        // Always refresh workspace list from server
+        // Always refresh workspace list from server (authoritative source)
         state.listWorkspaces()
       },
     }

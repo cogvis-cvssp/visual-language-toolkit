@@ -1,6 +1,5 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { useSearchParams, useNavigate } from 'react-router-dom'
+import { useState, useMemo, useCallback, useEffect } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   BookOpen,
   Search,
@@ -10,25 +9,22 @@ import {
   GitCompare,
   Database,
   Loader2,
-  Download,
-  FileJson,
   ChevronRight,
   Activity,
-  Briefcase,
-  Link,
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
-import * as api from '@/api'
-import { useAppStore } from '@/stores/appStore'
-import type { VocabularyStats } from '@/types'
+import { useActiveWorkspaceName } from '@/components/WorkspaceDatasetSelector'
+import { ClickableGloss } from '@/components/explore/ClickableGloss'
 import {
-  useNgrams,
-  useMinimalPairs,
-  useDurationAnalysis,
-  useCooccurrenceMatrix,
-  useConcordanceMutation,
+  useCorpusVocabulary,
+  useCorpusConcordanceMutation,
+  useCorpusNgramsQuery,
+  useCorpusCooccurrenceMatrix,
+  useCorpusDurationAnalysis,
+  useCorpusMinimalPairs,
 } from '@/hooks/useLinguistic'
+import { useCorpusSummary } from '@/hooks/useCorpus'
 
 // ============================================================================
 // Tool Definitions
@@ -50,7 +46,7 @@ const TOOLS: ToolDefinition[] = [
     name: 'Vocabulary',
     description: 'Gloss frequencies, distributions, Zipf\'s law',
     icon: BookOpen,
-    color: 'text-blue-500',
+    color: 'text-primary',
   },
   {
     id: 'concordance',
@@ -69,7 +65,7 @@ const TOOLS: ToolDefinition[] = [
   {
     id: 'cooccurrence',
     name: 'Co-occurrence',
-    description: 'Collocation patterns and PMI',
+    description: 'Collocation patterns',
     icon: Grid3X3,
     color: 'text-orange-500',
   },
@@ -93,174 +89,59 @@ const TOOLS: ToolDefinition[] = [
 // Main Component
 // ============================================================================
 
+const VALID_TOOL_IDS = new Set<string>(['vocabulary', 'concordance', 'ngrams', 'cooccurrence', 'duration', 'minimal-pairs'])
+
 export function AnalysisHub() {
-  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
-  const { selectedAnalysisDataset, setSelectedAnalysisDataset, dataSource } = useAppStore()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const workspace = useActiveWorkspaceName()
 
-  // State - initialize with priority: URL param > workspace > global store
-  const [activeTool, setActiveTool] = useState<ToolId>(
-    (searchParams.get('tool') as ToolId) || 'vocabulary'
-  )
+  // Read ?tool= from URL, default to 'vocabulary'
+  const toolFromUrl = searchParams.get('tool')
+  const initialTool: ToolId = toolFromUrl && VALID_TOOL_IDS.has(toolFromUrl)
+    ? (toolFromUrl as ToolId)
+    : 'vocabulary'
+  const [activeTool, setActiveToolState] = useState<ToolId>(initialTool)
 
-  // Determine initial dataset with priority: URL param > workspace dataset > stored selection
-  const initialDataset = useMemo(() => {
-    const urlDataset = searchParams.get('dataset')
-    if (urlDataset) return urlDataset
-    if (dataSource.type !== 'none' && dataSource.datasetName) {
-      return dataSource.datasetName
-    }
-    return selectedAnalysisDataset
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const [selectedDataset, setSelectedDataset] = useState<string | null>(initialDataset)
-
-  // Sync URL with state
+  // Sync state when URL changes (e.g. sidebar click)
   useEffect(() => {
-    const params = new URLSearchParams()
-    if (selectedDataset) params.set('dataset', selectedDataset)
-    params.set('tool', activeTool)
-    setSearchParams(params, { replace: true })
-  }, [selectedDataset, activeTool, setSearchParams])
-
-  // Sync global store
-  useEffect(() => {
-    if (selectedDataset) {
-      setSelectedAnalysisDataset(selectedDataset)
+    const param = searchParams.get('tool')
+    if (param && VALID_TOOL_IDS.has(param) && param !== activeTool) {
+      setActiveToolState(param as ToolId)
     }
-  }, [selectedDataset, setSelectedAnalysisDataset])
+  }, [searchParams]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Fetch datasets
-  const { data: datasets, isLoading: isLoadingDatasets } = useQuery({
-    queryKey: ['datasets-list'],
-    queryFn: api.listDatasets,
-  })
+  // Update URL when tool changes
+  const setActiveTool = useCallback((toolId: ToolId) => {
+    setActiveToolState(toolId)
+    setSearchParams(toolId === 'vocabulary' ? {} : { tool: toolId }, { replace: true })
+  }, [setSearchParams])
 
-  // Validate dataset accessibility (this actually checks if paths exist)
-  const { data: validationResult } = useQuery({
-    queryKey: ['dataset-validation'],
-    queryFn: () => api.validateDatasetConnections(),
-    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
-    retry: 0,
-  })
+  const { data: summary } = useCorpusSummary(workspace ?? undefined)
 
-  // Check if a dataset is actually accessible
-  const isDatasetAccessible = useCallback((datasetId: string): boolean => {
-    if (!validationResult) return false
-    const id = datasetId.toLowerCase()
-    const builtinStatus = validationResult.builtin?.[id]
-    const userStatus = validationResult.user?.[id]
-    return builtinStatus?.accessible === true || userStatus?.accessible === true
-  }, [validationResult])
-
-  // Filter to show only connected (accessible) datasets
-  const availableDatasets = useMemo(() => {
-    if (!datasets) return []
-    // Only show datasets that are actually accessible (no fallback to all)
-    if (!validationResult) return [] // Still validating
-    return datasets.filter(d => isDatasetAccessible(d.name))
-  }, [datasets, validationResult, isDatasetAccessible])
-
-  // Check if a dataset is connected (use validation result)
-  const isDatasetConnected = useCallback((name: string) => {
-    return isDatasetAccessible(name)
-  }, [isDatasetAccessible])
-
-  // Check if workspace has a dataset
-  const hasWorkspaceDataset = dataSource.type !== 'none' && dataSource.datasetName
-
-  // Use workspace dataset
-  const handleUseWorkspace = useCallback(() => {
-    if (dataSource.datasetName) {
-      setSelectedDataset(dataSource.datasetName)
-      setSelectedAnalysisDataset(dataSource.datasetName)
+  const toolStats = useMemo(() => {
+    if (!summary) return {}
+    return {
+      vocabulary: `${summary.vocabulary_size.toLocaleString()} glosses`,
+      concordance: `${summary.total_segments.toLocaleString()} segments`,
+      ngrams: 'Ready',
+      cooccurrence: 'Ready',
+      duration: 'Ready',
+      'minimal-pairs': 'Ready',
     }
-  }, [dataSource.datasetName, setSelectedAnalysisDataset])
+  }, [summary])
 
-  // Fetch vocabulary for stats
-  const { data: vocabulary, isLoading: isLoadingVocab } = useQuery({
-    queryKey: ['dataset-vocabulary', selectedDataset, 500],
-    queryFn: () => api.getDatasetVocabulary(selectedDataset!, 500),
-    enabled: !!selectedDataset,
-  })
-
-  // Fetch samples count
-  const { data: samplesData } = useQuery({
-    queryKey: ['dataset-samples', selectedDataset],
-    queryFn: () => api.getDatasetSamples(selectedDataset!, 'all', 1, 0),
-    enabled: !!selectedDataset,
-  })
-
-  // Handle dataset change
-  const handleDatasetChange = useCallback((dataset: string) => {
-    setSelectedDataset(dataset)
-    setSelectedAnalysisDataset(dataset)
-  }, [setSelectedAnalysisDataset])
-
-  // Handle tool change via tabs
-  const handleToolChange = useCallback((tool: string) => {
-    setActiveTool(tool as ToolId)
-  }, [])
-
-  // Navigate to dedicated page
   const handleOpenFullPage = useCallback((toolId: ToolId) => {
     const pathMap: Record<ToolId, string> = {
       vocabulary: '/analysis/vocabulary',
       concordance: '/analysis/concordance',
       ngrams: '/analysis/ngrams',
       cooccurrence: '/analysis/cooccurrence',
-      duration: '/analysis', // Stay on hub with tool selected
-      'minimal-pairs': '/analysis', // Stay on hub with tool selected
+      duration: '/analysis?tool=duration',
+      'minimal-pairs': '/analysis?tool=minimal-pairs',
     }
-    const baseParams = new URLSearchParams()
-    if (selectedDataset) baseParams.set('dataset', selectedDataset)
-    // For tools without dedicated pages, keep them on the hub with the tool selected
-    if (toolId === 'duration' || toolId === 'minimal-pairs') {
-      baseParams.set('tool', toolId)
-    }
-    const params = baseParams.toString() ? `?${baseParams.toString()}` : ''
-    navigate(`${pathMap[toolId]}${params}`)
-  }, [navigate, selectedDataset])
-
-  // Stats for tool cards
-  const toolStats = useMemo(() => {
-    if (!vocabulary) return {}
-    return {
-      vocabulary: `${vocabulary.vocabulary_size?.toLocaleString() || '0'} glosses`,
-      concordance: `${vocabulary.total_tokens?.toLocaleString() || '0'} tokens`,
-      ngrams: 'Ready',
-      cooccurrence: 'Ready',
-      duration: 'Ready',
-      'minimal-pairs': 'Ready',
-    }
-  }, [vocabulary])
-
-  // Export functions
-  const exportToCSV = useCallback(() => {
-    if (!vocabulary?.frequencies) return
-    const csv = [
-      ['Gloss', 'Frequency'].join(','),
-      ...Object.entries(vocabulary.frequencies).map(([g, c]) => `${g},${c}`),
-    ].join('\n')
-    const blob = new Blob([csv], { type: 'text/csv' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `analysis_${selectedDataset}_${activeTool}.csv`
-    a.click()
-    URL.revokeObjectURL(url)
-  }, [vocabulary, selectedDataset, activeTool])
-
-  const exportToJSON = useCallback(() => {
-    if (!vocabulary) return
-    const blob = new Blob([JSON.stringify(vocabulary, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `analysis_${selectedDataset}_${activeTool}.json`
-    a.click()
-    URL.revokeObjectURL(url)
-  }, [vocabulary, selectedDataset, activeTool])
+    navigate(pathMap[toolId])
+  }, [navigate])
 
   return (
     <div className="h-full flex flex-col bg-background">
@@ -269,97 +150,10 @@ export function AnalysisHub() {
         <div className="flex items-center gap-3">
           <Activity className="w-5 h-5 text-primary" />
           <h1 className="text-lg font-semibold font-mono">Analysis Hub</h1>
-          {selectedDataset && (
+          {workspace && (
             <span className="text-sm text-muted-foreground font-mono">
-              / {selectedDataset.toUpperCase()}
+              / {workspace}
             </span>
-          )}
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={exportToCSV}
-            disabled={!vocabulary}
-            className="rounded-none"
-          >
-            <Download className="w-4 h-4 mr-1" />
-            CSV
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={exportToJSON}
-            disabled={!vocabulary}
-            className="rounded-none"
-          >
-            <FileJson className="w-4 h-4 mr-1" />
-            JSON
-          </Button>
-        </div>
-      </div>
-
-      {/* Workspace Banner - show if workspace has a different dataset than selected */}
-      {hasWorkspaceDataset && dataSource.datasetName !== selectedDataset && (
-        <div className="border-b px-4 py-2 bg-primary/5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium">
-                Workspace: <span className="font-mono">{dataSource.datasetName?.toUpperCase()}</span>
-              </span>
-              <span className="text-xs text-muted-foreground">
-                ({dataSource.videos.length} videos)
-              </span>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleUseWorkspace}
-              className="h-7 text-xs"
-            >
-              Use Workspace Dataset
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {/* Dataset Selector */}
-      <div className="border-b px-4 py-2 bg-muted/30">
-        <div className="flex items-center gap-3">
-          <Database className="w-4 h-4 text-muted-foreground" />
-          <span className="text-sm font-medium text-muted-foreground">Dataset:</span>
-          {isLoadingDatasets ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : availableDatasets && availableDatasets.length > 0 ? (
-            <div className="flex gap-1 flex-wrap items-center">
-              {availableDatasets.map((ds) => {
-                const isConnected = isDatasetConnected(ds.name)
-                return (
-                  <button
-                    key={ds.name}
-                    onClick={() => handleDatasetChange(ds.name)}
-                    className={`px-2 py-1 text-xs font-mono border transition-colors flex items-center gap-1 ${
-                      selectedDataset === ds.name
-                        ? 'bg-primary text-primary-foreground border-primary'
-                        : 'bg-background hover:bg-muted border-border'
-                    }`}
-                    title={isConnected ? 'Connected' : 'Not connected - may have limited functionality'}
-                  >
-                    {isConnected && <Link className="w-2.5 h-2.5" />}
-                    {ds.name.toUpperCase()}
-                  </button>
-                )
-              })}
-              <button
-                onClick={() => navigate('/')}
-                className="px-2 py-1 text-xs font-mono border border-dashed text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
-              >
-                + Connect More
-              </button>
-            </div>
-          ) : (
-            <span className="text-sm text-muted-foreground">No datasets available</span>
           )}
         </div>
       </div>
@@ -377,7 +171,7 @@ export function AnalysisHub() {
             return (
               <div
                 key={tool.id}
-                onClick={() => handleToolChange(tool.id)}
+                onClick={() => setActiveTool(tool.id)}
                 className={`p-3 border cursor-pointer transition-colors group ${
                   isActive
                     ? 'bg-primary/10 border-primary'
@@ -401,13 +195,9 @@ export function AnalysisHub() {
                   </button>
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">{tool.description}</p>
-                {selectedDataset && toolStats[tool.id] && (
+                {workspace && toolStats[tool.id] && (
                   <div className="mt-2 text-xs font-mono text-primary">
-                    {isLoadingVocab ? (
-                      <Loader2 className="w-3 h-3 animate-spin" />
-                    ) : (
-                      toolStats[tool.id]
-                    )}
+                    {toolStats[tool.id]}
                   </div>
                 )}
               </div>
@@ -426,7 +216,7 @@ export function AnalysisHub() {
                 return (
                   <button
                     key={tool.id}
-                    onClick={() => handleToolChange(tool.id)}
+                    onClick={() => setActiveTool(tool.id)}
                     className={`px-4 py-2 text-sm font-medium flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap ${
                       isActive
                         ? 'border-primary text-foreground'
@@ -443,22 +233,16 @@ export function AnalysisHub() {
 
           {/* Tool Content */}
           <div className="flex-1 overflow-auto p-4">
-            {!selectedDataset ? (
+            {!workspace ? (
               <div className="h-full flex items-center justify-center">
                 <div className="text-center text-muted-foreground">
                   <Database className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                  <p className="font-medium">No Dataset Selected</p>
-                  <p className="text-sm mt-1">Select a dataset above to begin analysis</p>
+                  <p className="font-medium">No Active Workspace</p>
+                  <p className="text-sm mt-1">Create or switch to a workspace to begin analysis</p>
                 </div>
               </div>
             ) : (
-              <ToolContent
-                tool={activeTool}
-                dataset={selectedDataset}
-                vocabulary={vocabulary}
-                isLoading={isLoadingVocab}
-                samplesCount={samplesData?.total}
-              />
+              <ToolContent tool={activeTool} workspace={workspace} />
             )}
           </div>
         </div>
@@ -471,36 +255,20 @@ export function AnalysisHub() {
 // Tool Content Component
 // ============================================================================
 
-interface ToolContentProps {
-  tool: ToolId
-  dataset: string
-  vocabulary: VocabularyStats | undefined
-  isLoading: boolean
-  samplesCount?: number
-}
-
-function ToolContent({ tool, dataset, vocabulary, isLoading, samplesCount }: ToolContentProps) {
-  if (isLoading) {
-    return (
-      <div className="h-full flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
-      </div>
-    )
-  }
-
+function ToolContent({ tool, workspace }: { tool: ToolId; workspace: string }) {
   switch (tool) {
     case 'vocabulary':
-      return <VocabularyContent vocabulary={vocabulary} samplesCount={samplesCount} />
+      return <VocabularyContent workspace={workspace} />
     case 'concordance':
-      return <ConcordanceContent dataset={dataset} />
+      return <ConcordanceContent workspace={workspace} />
     case 'ngrams':
-      return <NgramsContent dataset={dataset} />
+      return <NgramsContent workspace={workspace} />
     case 'cooccurrence':
-      return <CooccurrenceContent dataset={dataset} />
+      return <CooccurrenceContent workspace={workspace} />
     case 'duration':
-      return <DurationContent dataset={dataset} />
+      return <DurationContent workspace={workspace} />
     case 'minimal-pairs':
-      return <MinimalPairsContent dataset={dataset} />
+      return <MinimalPairsContent workspace={workspace} />
     default:
       return <div>Unknown tool</div>
   }
@@ -510,48 +278,45 @@ function ToolContent({ tool, dataset, vocabulary, isLoading, samplesCount }: Too
 // Vocabulary Content
 // ============================================================================
 
-function VocabularyContent({
-  vocabulary,
-  samplesCount,
-}: {
-  vocabulary: VocabularyStats | undefined
-  samplesCount?: number
-}) {
+function VocabularyContent({ workspace }: { workspace: string }) {
+  const { data: vocabulary, isLoading } = useCorpusVocabulary(workspace)
+
+  if (isLoading) {
+    return (
+      <div className="h-full flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+      </div>
+    )
+  }
+
   if (!vocabulary) {
     return <div className="text-muted-foreground">No vocabulary data</div>
   }
 
-  const stats = useMemo(() => {
-    const freqs = Object.values(vocabulary.frequencies || {})
-    const hapax = freqs.filter((f) => f === 1).length
-    const ttr = vocabulary.vocabulary_size / vocabulary.total_tokens
-    return { hapax, ttr, hapaxPct: (hapax / vocabulary.vocabulary_size) * 100 }
-  }, [vocabulary])
+  const freqs = Object.values(vocabulary.frequencies || {})
+  const hapax = freqs.filter((f) => f === 1).length
+  const ttr = vocabulary.vocabulary_size / vocabulary.total_tokens
+  const hapaxPct = (hapax / vocabulary.vocabulary_size) * 100
 
-  const topGlosses = useMemo((): [string, number][] => {
-    return Object.entries(vocabulary.frequencies || {}).slice(0, 30) as [string, number][]
-  }, [vocabulary.frequencies])
+  const topGlosses = Object.entries(vocabulary.frequencies || {}).slice(0, 30)
 
   return (
     <div className="space-y-4">
-      {/* Stats Row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
-        <StatCard label="Samples" value={samplesCount?.toLocaleString() || '-'} />
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
         <StatCard label="Vocabulary Size" value={vocabulary.vocabulary_size.toLocaleString()} />
         <StatCard label="Total Tokens" value={vocabulary.total_tokens.toLocaleString()} />
-        <StatCard label="Type-Token Ratio" value={stats.ttr.toFixed(4)} />
-        <StatCard label="Hapax Legomena" value={stats.hapax.toLocaleString()} />
-        <StatCard label="Hapax %" value={`${stats.hapaxPct.toFixed(1)}%`} />
+        <StatCard label="Type-Token Ratio" value={ttr.toFixed(4)} />
+        <StatCard label="Hapax Legomena" value={hapax.toLocaleString()} />
+        <StatCard label="Hapax %" value={`${hapaxPct.toFixed(1)}%`} />
       </div>
 
-      {/* Top Glosses Table */}
       <div className="border">
         <div className="px-3 py-2 bg-muted/50 border-b">
           <span className="text-sm font-semibold">Top 30 Most Frequent Glosses</span>
         </div>
         <div className="max-h-[400px] overflow-auto">
           <table className="w-full text-sm">
-            <thead className="bg-muted/30 sticky top-0">
+            <thead className="bg-muted sticky top-0 z-10">
               <tr>
                 <th className="text-left px-3 py-2 font-medium">#</th>
                 <th className="text-left px-3 py-2 font-medium">Gloss</th>
@@ -563,7 +328,9 @@ function VocabularyContent({
               {topGlosses.map(([gloss, count], i) => (
                 <tr key={gloss} className="border-t hover:bg-muted/20">
                   <td className="px-3 py-1.5 text-muted-foreground font-mono text-xs">{i + 1}</td>
-                  <td className="px-3 py-1.5 font-mono">{gloss}</td>
+                  <td className="px-3 py-1.5 font-mono">
+                    <ClickableGloss gloss={gloss} category="gloss" className="hover:underline cursor-pointer font-mono text-left" />
+                  </td>
                   <td className="px-3 py-1.5 text-right font-mono">{count.toLocaleString()}</td>
                   <td className="px-3 py-1.5 text-right font-mono text-muted-foreground">
                     {((count / vocabulary.total_tokens) * 100).toFixed(2)}%
@@ -582,23 +349,22 @@ function VocabularyContent({
 // Concordance Content
 // ============================================================================
 
-function ConcordanceContent({ dataset }: { dataset: string }) {
+function ConcordanceContent({ workspace }: { workspace: string }) {
   const [searchGloss, setSearchGloss] = useState('')
   const [contextSize, setContextSize] = useState(5)
-  const concordanceMutation = useConcordanceMutation()
+  const concordanceMutation = useCorpusConcordanceMutation()
 
   const handleSearch = () => {
     if (!searchGloss.trim()) return
     concordanceMutation.mutate({
-      dataset,
-      gloss: searchGloss.trim(),
+      target: searchGloss.trim(),
       contextWindow: contextSize,
+      workspace,
     })
   }
 
   return (
     <div className="space-y-4">
-      {/* Search Controls */}
       <div className="flex gap-3 items-end">
         <div className="flex-1 max-w-md">
           <label className="text-xs font-medium text-muted-foreground mb-1 block">
@@ -609,7 +375,7 @@ function ConcordanceContent({ dataset }: { dataset: string }) {
             onChange={(e) => setSearchGloss(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             placeholder="e.g., HELLO, THANK-YOU"
-            className="rounded-none font-mono"
+            className="font-mono"
           />
         </div>
         <div className="w-32">
@@ -628,7 +394,7 @@ function ConcordanceContent({ dataset }: { dataset: string }) {
         <Button
           onClick={handleSearch}
           disabled={!searchGloss.trim() || concordanceMutation.isPending}
-          className="rounded-none"
+          className=""
         >
           {concordanceMutation.isPending ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -639,35 +405,34 @@ function ConcordanceContent({ dataset }: { dataset: string }) {
         </Button>
       </div>
 
-      {/* Results */}
       {concordanceMutation.data ? (
         <div className="border">
           <div className="px-3 py-2 bg-muted/50 border-b flex justify-between items-center">
             <span className="text-sm font-semibold">
-              Results for "{concordanceMutation.data.gloss}"
+              Results for "{searchGloss}"
             </span>
             <span className="text-xs text-muted-foreground">
-              {concordanceMutation.data.total_occurrences} occurrences
+              {concordanceMutation.data.length} occurrences
             </span>
           </div>
           <div className="max-h-[400px] overflow-auto">
-            {concordanceMutation.data.entries.length > 0 ? (
-              concordanceMutation.data.entries.map((entry, i) => (
+            {concordanceMutation.data.length > 0 ? (
+              concordanceMutation.data.map((entry, i) => (
                 <div
                   key={i}
                   className="flex items-center border-b last:border-b-0 hover:bg-muted/20 group"
                 >
                   <div className="flex-1 text-right px-2 py-1.5 text-sm font-mono text-muted-foreground truncate">
-                    {entry.left_context.join(' ')}
+                    {entry.left.map(w => w.toUpperCase()).join(' ')}
                   </div>
                   <div className="px-2 py-1 bg-primary text-primary-foreground text-sm font-mono font-bold">
-                    {entry.target}
+                    <ClickableGloss gloss={entry.target} category="gloss" className="hover:underline cursor-pointer" />
                   </div>
                   <div className="flex-1 text-left px-2 py-1.5 text-sm font-mono text-muted-foreground truncate">
-                    {entry.right_context.join(' ')}
+                    {entry.right.map(w => w.toUpperCase()).join(' ')}
                   </div>
                   <div className="px-2 text-xs text-muted-foreground opacity-0 group-hover:opacity-100">
-                    {entry.sample_id}
+                    {entry.file_name}
                   </div>
                 </div>
               ))
@@ -694,15 +459,19 @@ function ConcordanceContent({ dataset }: { dataset: string }) {
 // N-grams Content
 // ============================================================================
 
-function NgramsContent({ dataset }: { dataset: string }) {
+function NgramsContent({ workspace }: { workspace: string }) {
   const [ngramSize, setNgramSize] = useState(2)
-  const [minFreq, setMinFreq] = useState(2)
+  const [limit, setLimit] = useState(100)
 
-  const { data, isLoading, isError, error } = useNgrams(dataset, ngramSize, minFreq)
+  const { data: ngramsData, isLoading, isError, error } = useCorpusNgramsQuery(ngramSize, limit, workspace)
+
+  const totalNgrams = useMemo(() => {
+    if (!ngramsData || ngramsData.length === 0) return 0
+    return ngramsData.reduce((sum, e) => sum + e.frequency, 0)
+  }, [ngramsData])
 
   return (
     <div className="space-y-4">
-      {/* Controls */}
       <div className="flex gap-4 items-end">
         <div>
           <label className="text-xs font-medium text-muted-foreground mb-1 block">N-gram Size</label>
@@ -722,22 +491,26 @@ function NgramsContent({ dataset }: { dataset: string }) {
             ))}
           </div>
         </div>
-        <div className="w-40">
-          <label className="text-xs font-medium text-muted-foreground mb-1 block">
-            Min Frequency: {minFreq}
-          </label>
-          <input
-            type="range"
-            min="1"
-            max="20"
-            value={minFreq}
-            onChange={(e) => setMinFreq(parseInt(e.target.value))}
-            className="w-full h-2 bg-muted cursor-pointer"
-          />
+        <div>
+          <label className="text-xs font-medium text-muted-foreground mb-1 block">Limit</label>
+          <div className="flex gap-1">
+            {[50, 100, 200].map((l) => (
+              <button
+                key={l}
+                onClick={() => setLimit(l)}
+                className={`px-3 py-1 text-sm font-mono border ${
+                  limit === l
+                    ? 'bg-primary text-primary-foreground border-primary'
+                    : 'bg-background hover:bg-muted border-border'
+                }`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Results */}
       {isLoading ? (
         <div className="border p-8 text-center">
           <Loader2 className="w-6 h-6 animate-spin mx-auto" />
@@ -746,26 +519,24 @@ function NgramsContent({ dataset }: { dataset: string }) {
         <div className="border border-destructive/50 bg-destructive/10 p-4 text-destructive">
           Error: {(error as Error).message}
         </div>
-      ) : data ? (
+      ) : ngramsData ? (
         <div className="space-y-3">
-          {/* Stats */}
           <div className="grid grid-cols-3 gap-3">
-            <StatCard label={`Total ${ngramSize}-grams`} value={data.total_ngrams.toLocaleString()} />
-            <StatCard label="Unique (filtered)" value={data.ngrams.length.toLocaleString()} />
+            <StatCard label={`Total ${ngramSize}-grams`} value={totalNgrams.toLocaleString()} />
+            <StatCard label="Unique (shown)" value={ngramsData.length.toLocaleString()} />
             <StatCard
               label="Max Frequency"
-              value={data.ngrams[0]?.frequency.toLocaleString() || '0'}
+              value={ngramsData[0]?.frequency.toLocaleString() || '0'}
             />
           </div>
 
-          {/* Table */}
           <div className="border">
             <div className="px-3 py-2 bg-muted/50 border-b">
-              <span className="text-sm font-semibold">{ngramSize}-grams (freq &gt;= {minFreq})</span>
+              <span className="text-sm font-semibold">{ngramSize}-grams (top {limit})</span>
             </div>
             <div className="max-h-[350px] overflow-auto">
               <table className="w-full text-sm">
-                <thead className="bg-muted/30 sticky top-0">
+                <thead className="bg-muted sticky top-0 z-10">
                   <tr>
                     <th className="text-left px-3 py-2 font-medium w-12">#</th>
                     <th className="text-left px-3 py-2 font-medium">N-gram</th>
@@ -773,7 +544,7 @@ function NgramsContent({ dataset }: { dataset: string }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {data.ngrams.slice(0, 100).map((entry, i) => (
+                  {ngramsData.slice(0, 100).map((entry, i) => (
                     <tr key={i} className="border-t hover:bg-muted/20">
                       <td className="px-3 py-1.5 text-muted-foreground font-mono text-xs">
                         {i + 1}
@@ -782,7 +553,9 @@ function NgramsContent({ dataset }: { dataset: string }) {
                         {entry.ngram.map((g, j) => (
                           <span key={j}>
                             {j > 0 && <span className="text-muted-foreground mx-1">+</span>}
-                            <span className="px-1 py-0.5 bg-primary/10 text-primary">{g}</span>
+                            <span className="px-1 py-0.5 bg-primary/10 text-primary">
+                              <ClickableGloss gloss={g} category="gloss" />
+                            </span>
                           </span>
                         ))}
                       </td>
@@ -805,11 +578,11 @@ function NgramsContent({ dataset }: { dataset: string }) {
 // Co-occurrence Content
 // ============================================================================
 
-function CooccurrenceContent({ dataset }: { dataset: string }) {
+function CooccurrenceContent({ workspace }: { workspace: string }) {
   const [topN, setTopN] = useState(20)
   const [windowSize, setWindowSize] = useState(2)
 
-  const { data, isLoading, isError, error } = useCooccurrenceMatrix(dataset, topN, windowSize)
+  const { data, isLoading, isError, error } = useCorpusCooccurrenceMatrix(topN, windowSize, workspace)
 
   const maxValue = useMemo(() => {
     if (!data?.matrix) return 1
@@ -827,7 +600,6 @@ function CooccurrenceContent({ dataset }: { dataset: string }) {
 
   return (
     <div className="space-y-4">
-      {/* Controls */}
       <div className="flex gap-4 items-end">
         <div className="w-40">
           <label className="text-xs font-medium text-muted-foreground mb-1 block">
@@ -857,7 +629,6 @@ function CooccurrenceContent({ dataset }: { dataset: string }) {
         </div>
       </div>
 
-      {/* Matrix */}
       {isLoading ? (
         <div className="border p-8 text-center">
           <Loader2 className="w-6 h-6 animate-spin mx-auto" />
@@ -875,7 +646,6 @@ function CooccurrenceContent({ dataset }: { dataset: string }) {
           </div>
           <div className="p-2 overflow-auto max-h-[400px]">
             <div className="inline-block">
-              {/* Header row */}
               <div className="flex">
                 <div className="w-20 flex-shrink-0" />
                 {data.glosses.map((g) => (
@@ -885,19 +655,15 @@ function CooccurrenceContent({ dataset }: { dataset: string }) {
                     title={g}
                   >
                     <span className="text-[8px] font-mono transform -rotate-90 origin-bottom-left whitespace-nowrap truncate max-w-[70px]">
-                      {g}
+                      {g.toUpperCase()}
                     </span>
                   </div>
                 ))}
               </div>
-              {/* Matrix rows */}
               {data.matrix.map((row, i) => (
                 <div key={i} className="flex">
-                  <div
-                    className="w-20 flex-shrink-0 text-[9px] font-mono flex items-center justify-end pr-1 truncate"
-                    title={data.glosses[i]}
-                  >
-                    {data.glosses[i]}
+                  <div className="w-20 flex-shrink-0 text-[9px] font-mono flex items-center justify-end pr-1 truncate">
+                    <ClickableGloss gloss={data.glosses[i]} category="gloss" className="hover:underline cursor-pointer text-[9px] font-mono truncate text-left" />
                   </div>
                   {row.map((value, j) => (
                     <div
@@ -922,8 +688,9 @@ function CooccurrenceContent({ dataset }: { dataset: string }) {
 // Duration Content
 // ============================================================================
 
-function DurationContent({ dataset }: { dataset: string }) {
-  const { data, isLoading, isError, error } = useDurationAnalysis(dataset)
+function DurationContent({ workspace }: { workspace: string }) {
+  const [limit, setLimit] = useState(50)
+  const { data, isLoading, isError, error } = useCorpusDurationAnalysis(limit, 5, workspace)
 
   return (
     <div className="space-y-4">
@@ -937,40 +704,64 @@ function DurationContent({ dataset }: { dataset: string }) {
         </div>
       ) : data ? (
         <div className="space-y-3">
-          <StatCard label="Glosses with Timing" value={data.total_glosses.toLocaleString()} />
+          <div className="flex items-center gap-3">
+            <StatCard label="Glosses with Timing" value={data.total_glosses.toLocaleString()} />
+            <div className="flex gap-1 ml-auto">
+              {[50, 200, 500].map((n) => (
+                <button
+                  key={n}
+                  onClick={() => setLimit(n)}
+                  className={`px-2 py-1 text-xs border transition-colors ${
+                    limit === n ? 'bg-primary text-primary-foreground border-primary' : 'bg-muted/50 border-border hover:bg-muted'
+                  }`}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="border">
             <div className="px-3 py-2 bg-muted/50 border-b">
               <span className="text-sm font-semibold">Duration Statistics by Gloss</span>
+              <span className="text-xs text-muted-foreground ml-2">
+                (showing {data.items.length} of {data.total_glosses})
+              </span>
             </div>
             <div className="max-h-[400px] overflow-auto">
               <table className="w-full text-sm">
-                <thead className="bg-muted/30 sticky top-0">
+                <thead className="bg-muted sticky top-0 z-10">
                   <tr>
                     <th className="text-left px-3 py-2 font-medium">Gloss</th>
                     <th className="text-right px-3 py-2 font-medium">Count</th>
-                    <th className="text-right px-3 py-2 font-medium">Mean (s)</th>
+                    <th className="text-right px-3 py-2 font-medium">Mean (ms)</th>
                     <th className="text-right px-3 py-2 font-medium">Std</th>
                     <th className="text-right px-3 py-2 font-medium">Min</th>
                     <th className="text-right px-3 py-2 font-medium">Max</th>
+                    <th className="text-right px-3 py-2 font-medium">Median</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {data.stats.slice(0, 50).map((stat) => (
+                  {data.items.map((stat) => (
                     <tr key={stat.gloss} className="border-t hover:bg-muted/20">
-                      <td className="px-3 py-1.5 font-mono">{stat.gloss}</td>
+                      <td className="px-3 py-1.5 font-mono">
+                        <ClickableGloss gloss={stat.gloss} category="gloss" className="hover:underline cursor-pointer font-mono text-left" />
+                      </td>
                       <td className="px-3 py-1.5 text-right font-mono">{stat.count}</td>
                       <td className="px-3 py-1.5 text-right font-mono">
-                        {stat.mean_duration.toFixed(3)}
+                        {stat.mean_ms.toFixed(0)}
                       </td>
                       <td className="px-3 py-1.5 text-right font-mono text-muted-foreground">
-                        {stat.std_duration.toFixed(3)}
+                        {stat.std_ms.toFixed(0)}
                       </td>
                       <td className="px-3 py-1.5 text-right font-mono text-muted-foreground">
-                        {stat.min_duration.toFixed(3)}
+                        {stat.min_ms.toFixed(0)}
                       </td>
                       <td className="px-3 py-1.5 text-right font-mono text-muted-foreground">
-                        {stat.max_duration.toFixed(3)}
+                        {stat.max_ms.toFixed(0)}
+                      </td>
+                      <td className="px-3 py-1.5 text-right font-mono text-muted-foreground">
+                        {stat.median_ms.toFixed(0)}
                       </td>
                     </tr>
                   ))}
@@ -988,14 +779,13 @@ function DurationContent({ dataset }: { dataset: string }) {
 // Minimal Pairs Content
 // ============================================================================
 
-function MinimalPairsContent({ dataset }: { dataset: string }) {
+function MinimalPairsContent({ workspace }: { workspace: string }) {
   const [threshold, setThreshold] = useState(0.7)
 
-  const { data, isLoading, isError, error } = useMinimalPairs(dataset, threshold, 100)
+  const { data, isLoading, isError, error } = useCorpusMinimalPairs(threshold, 100, workspace)
 
   return (
     <div className="space-y-4">
-      {/* Controls */}
       <div className="w-48">
         <label className="text-xs font-medium text-muted-foreground mb-1 block">
           Similarity Threshold: {threshold.toFixed(2)}
@@ -1011,7 +801,6 @@ function MinimalPairsContent({ dataset }: { dataset: string }) {
         />
       </div>
 
-      {/* Results */}
       {isLoading ? (
         <div className="border p-8 text-center">
           <Loader2 className="w-6 h-6 animate-spin mx-auto" />
@@ -1022,38 +811,36 @@ function MinimalPairsContent({ dataset }: { dataset: string }) {
         </div>
       ) : data ? (
         <div className="space-y-3">
-          {/* Stats */}
           <div className="grid grid-cols-3 gap-3">
             <StatCard label="Vocabulary Size" value={data.vocabulary_size.toLocaleString()} />
             <StatCard label="Pairs Found" value={data.total_pairs.toLocaleString()} />
             <StatCard label="Threshold" value={data.similarity_threshold.toFixed(2)} />
           </div>
 
-          {/* Table */}
           <div className="border">
             <div className="px-3 py-2 bg-muted/50 border-b">
               <span className="text-sm font-semibold">Minimal Pairs</span>
             </div>
             <div className="max-h-[350px] overflow-auto">
               <table className="w-full text-sm">
-                <thead className="bg-muted/30 sticky top-0">
+                <thead className="bg-muted sticky top-0 z-10">
                   <tr>
                     <th className="text-left px-3 py-2 font-medium">Gloss 1</th>
                     <th className="text-left px-3 py-2 font-medium">Gloss 2</th>
                     <th className="text-right px-3 py-2 font-medium">Similarity</th>
-                    <th className="text-left px-3 py-2 font-medium">Difference</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.pairs.map((pair, i) => (
                     <tr key={i} className="border-t hover:bg-muted/20">
-                      <td className="px-3 py-1.5 font-mono">{pair.gloss1}</td>
-                      <td className="px-3 py-1.5 font-mono">{pair.gloss2}</td>
+                      <td className="px-3 py-1.5 font-mono">
+                        <ClickableGloss gloss={pair.gloss1} category="gloss" className="hover:underline cursor-pointer font-mono text-left" />
+                      </td>
+                      <td className="px-3 py-1.5 font-mono">
+                        <ClickableGloss gloss={pair.gloss2} category="gloss" className="hover:underline cursor-pointer font-mono text-left" />
+                      </td>
                       <td className="px-3 py-1.5 text-right font-mono">
                         {pair.similarity.toFixed(2)}
-                      </td>
-                      <td className="px-3 py-1.5 text-xs text-muted-foreground">
-                        {pair.difference_type}
                       </td>
                     </tr>
                   ))}
@@ -1088,6 +875,16 @@ export { VocabularyAnalysis as Vocabulary } from './Vocabulary'
 export { ConcordanceAnalysis as Concordance } from './Concordance'
 export { NgramsAnalysis as Ngrams } from './Ngrams'
 export { CooccurrenceAnalysis as Cooccurrence } from './Cooccurrence'
-export { QualityAnalysis as Quality } from './Quality'
-export { CrossDatasetAnalysis as CrossDataset } from './CrossDataset'
-export { EmbeddingsAnalysis as Embeddings } from './Embeddings'
+export { CrossWorkspaceAnalysis as CrossWorkspace } from './CrossWorkspace'
+export { LexicalRichnessAnalysis as LexicalRichness } from './LexicalRichness'
+export { TransitionsAnalysis as Transitions } from './Transitions'
+export { FluencyAnalysis as Fluency } from './Fluency'
+export { DurationsAnalysis as Durations } from './Durations'
+export { MinimalPairsAnalysis as MinimalPairs } from './MinimalPairs'
+export { SignerComparisonAnalysis as SignerComparison } from './SignerComparison'
+export { HandednessAnalysis as Handedness } from './Handedness'
+export { MultiTierAnalysis as MultiTier } from './MultiTier'
+export { NonManualAnalysis as NonManual } from './NonManual'
+export { ConstructedActionAnalysis as ConstructedAction } from './ConstructedAction'
+export { ClauseAnalysis as Clauses } from './Clauses'
+export { SemanticSimilarityAnalysis as SemanticSimilarity } from './SemanticSimilarity'

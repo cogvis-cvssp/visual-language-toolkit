@@ -3,174 +3,189 @@
 @tailwind utilities;
 
 /* ============================================
-   VLTK Design System - Technical Theme
-   Sharp, angular, high-contrast design
+   VLTK Design System - Warm Observatory
+   Warm, confident, accessible research interface
    ============================================ */
 
 @layer base {
-  /* Light mode (secondary) */
+  /* --------------------------------------------------------
+     Light Mode — Blue + Orange
+     Classic ML/data-tool palette. Warm ivory backgrounds
+     (not grey). Blue primary for actions, orange accents
+     for data & highlights. High-contrast dark text.
+     WCAG AA+ throughout.
+     -------------------------------------------------------- */
   :root {
-    /* Core backgrounds - warm light */
-    --background: 40 20% 97%;
-    --foreground: 30 15% 12%;
+    /* Core backgrounds — warm ivory, clearly not grey */
+    --background: 40 28% 96%;
+    --foreground: 220 20% 12%;
 
-    /* Surface colors */
-    --card: 40 15% 100%;
-    --card-foreground: 30 15% 12%;
-    --popover: 40 15% 100%;
-    --popover-foreground: 30 15% 12%;
+    /* Surface colors — warm white cards on ivory */
+    --card: 40 22% 99%;
+    --card-foreground: 220 20% 12%;
+    --popover: 40 22% 99%;
+    --popover-foreground: 220 20% 12%;
 
-    /* Interactive elements - amber gold */
-    --primary: 38 92% 50%;
-    --primary-foreground: 30 15% 8%;
-    --secondary: 35 15% 92%;
-    --secondary-foreground: 30 15% 15%;
+    /* Primary — confident blue, the "action" color
+       ~6:1 contrast vs white (WCAG AAA large) */
+    --primary: 217 72% 46%;
+    --primary-foreground: 0 0% 100%;
+    /* Secondary — warm cream surface */
+    --secondary: 40 20% 93%;
+    --secondary-foreground: 220 18% 16%;
 
-    /* Utility colors */
-    --muted: 35 15% 95%;
-    --muted-foreground: 30 10% 45%;
-    --accent: 35 15% 90%;
-    --accent-foreground: 30 15% 10%;
+    /* Utility colors — warm ivory-tinted, high-contrast text */
+    --muted: 40 18% 92%;
+    --muted-foreground: 220 10% 36%;
+    --accent: 40 16% 89%;
+    --accent-foreground: 220 20% 12%;
 
-    /* State colors */
-    --destructive: 0 85% 55%;
+    /* State colors — clearly distinguishable
+       Destructive: red, Success: green, Warning: amber, Info: sky */
+    --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
-    --success: 150 70% 38%;
+    --success: 152 60% 36%;
     --success-foreground: 0 0% 100%;
-    --warning: 40 95% 50%;
-    --warning-foreground: 0 0% 10%;
-    --info: 200 85% 48%;
+    --warning: 42 92% 50%;
+    --warning-foreground: 42 92% 12%;
+    --info: 199 80% 46%;
     --info-foreground: 0 0% 100%;
 
-    /* Borders and inputs */
-    --border: 35 15% 85%;
-    --border-strong: 35 15% 70%;
-    --input: 35 15% 90%;
-    --ring: 38 92% 50%;
+    /* Borders and inputs — warm cream borders */
+    --border: 40 16% 84%;
+    --border-strong: 40 10% 70%;
+    --input: 40 16% 91%;
+    --ring: 217 72% 46%;
 
-    /* Sharp radius values */
+    /* Functional, sharp radius */
     --radius-none: 0px;
-    --radius-sm: 1px;
-    --radius-base: 2px;
-    --radius: 2px;
+    --radius-sm: 2px;
+    --radius-base: 3px;
+    --radius: 3px;
 
     /* Tool category accent colors */
-    --tool-extraction: 260 80% 60%;
-    --tool-analysis: 175 70% 42%;
-    --tool-processing: 320 75% 55%;
-    --tool-io: 38 90% 50%;
-    --tool-glossing: 150 65% 42%;
+    --tool-extraction: 270 55% 50%;
+    --tool-analysis: 165 55% 38%;
+    --tool-processing: 25 80% 52%;
+    --tool-io: 217 65% 50%;
+    --tool-glossing: 142 55% 36%;
 
-    /* Data visualization */
-    --chart-1: 38 92% 55%;
-    --chart-2: 150 70% 42%;
-    --chart-3: 200 85% 50%;
-    --chart-4: 320 75% 55%;
-    --chart-5: 260 80% 60%;
-    --chart-6: 175 70% 48%;
+    /* Data visualization — blue + orange complementary pair first */
+    --chart-1: 217 72% 50%;
+    --chart-2: 25 85% 55%;
+    --chart-3: 152 55% 42%;
+    --chart-4: 270 50% 52%;
+    --chart-5: 340 55% 50%;
+    --chart-6: 42 85% 52%;
 
     /* Segmentation colors - Light mode */
     /* Ground truth: Teal/Cyan - verified human annotations */
-    --segment-gt: 175 65% 42%;
-    --segment-gt-hover: 175 65% 48%;
-    --segment-gt-selected: 175 70% 52%;
-    --segment-gt-muted: 175 30% 38%;
+    --segment-gt: 175 55% 38%;
+    --segment-gt-hover: 175 55% 44%;
+    --segment-gt-selected: 175 60% 48%;
+    --segment-gt-muted: 175 25% 36%;
     --segment-gt-foreground: 0 0% 100%;
 
-    /* Predictions: Orange/Amber - computed machine predictions */
-    --segment-pred: 28 85% 55%;
-    --segment-pred-hover: 28 85% 60%;
-    --segment-pred-selected: 28 90% 65%;
-    --segment-pred-muted: 28 40% 45%;
-    --segment-pred-foreground: 0 0% 0%;
+    /* Predictions: Orange - computed machine predictions */
+    --segment-pred: 25 82% 52%;
+    --segment-pred-hover: 25 82% 58%;
+    --segment-pred-selected: 25 86% 62%;
+    --segment-pred-muted: 25 35% 42%;
+    --segment-pred-foreground: 0 0% 100%;
 
-    /* User-created: Purple/Violet - user-edited annotations */
-    --segment-user: 265 60% 55%;
-    --segment-user-hover: 265 60% 60%;
-    --segment-user-selected: 265 65% 65%;
-    --segment-user-muted: 265 30% 45%;
+    /* User-created: Lighter blue - user-edited annotations */
+    --segment-user: 200 60% 48%;
+    --segment-user-hover: 200 60% 54%;
+    --segment-user-selected: 200 65% 58%;
+    --segment-user-muted: 200 30% 40%;
     --segment-user-foreground: 0 0% 100%;
   }
 
-  /* Dark mode (primary/default) */
+  /* --------------------------------------------------------
+     Dark Mode — Blue + Orange
+     Deep warm dark with blue primary and orange accents.
+     Slight warm tint prevents cold/clinical feel.
+     Blue brightens for dark-surface legibility.
+     -------------------------------------------------------- */
   .dark {
-    /* Core backgrounds - deeper charcoal, warmer */
-    --background: 220 18% 8%;
-    --foreground: 45 10% 92%;
+    /* Core backgrounds — deep warm charcoal, not cold */
+    --background: 220 12% 8%;
+    --foreground: 40 10% 93%;
 
-    /* Surface colors - elevated warm */
-    --card: 220 16% 11%;
-    --card-foreground: 45 10% 92%;
-    --popover: 220 16% 13%;
-    --popover-foreground: 45 10% 92%;
+    /* Surface colors — elevated via lightness */
+    --card: 220 10% 12%;
+    --card-foreground: 40 10% 93%;
+    --popover: 220 10% 13%;
+    --popover-foreground: 40 10% 93%;
 
-    /* Interactive elements - amber gold */
-    --primary: 38 92% 58%;
-    --primary-foreground: 220 18% 8%;
-    --secondary: 220 16% 16%;
-    --secondary-foreground: 45 10% 85%;
+    /* Primary — brighter blue for dark mode legibility */
+    --primary: 217 72% 60%;
+    --primary-foreground: 0 0% 100%;
+    /* Secondary — subtle elevated surface */
+    --secondary: 220 10% 16%;
+    --secondary-foreground: 40 8% 85%;
 
     /* Utility colors */
-    --muted: 220 16% 14%;
-    --muted-foreground: 45 5% 60%;
-    --accent: 220 16% 18%;
-    --accent-foreground: 45 10% 92%;
+    --muted: 220 8% 14%;
+    --muted-foreground: 220 8% 56%;
+    --accent: 220 8% 18%;
+    --accent-foreground: 40 10% 93%;
 
-    /* State colors - high contrast */
-    --destructive: 0 75% 50%;
+    /* State colors — brighter for dark bg legibility */
+    --destructive: 0 68% 55%;
     --destructive-foreground: 0 0% 100%;
-    --success: 150 65% 45%;
+    --success: 152 55% 46%;
     --success-foreground: 0 0% 100%;
-    --warning: 40 95% 55%;
-    --warning-foreground: 0 0% 10%;
-    --info: 200 85% 55%;
+    --warning: 42 90% 56%;
+    --warning-foreground: 42 90% 10%;
+    --info: 199 80% 58%;
     --info-foreground: 0 0% 100%;
 
-    /* Borders - subtle warm */
-    --border: 220 16% 18%;
-    --border-strong: 220 16% 28%;
-    --input: 220 16% 14%;
-    --ring: 38 92% 58%;
+    /* Borders */
+    --border: 220 8% 20%;
+    --border-strong: 220 6% 28%;
+    --input: 220 8% 15%;
+    --ring: 217 72% 60%;
 
-    /* Tool category accent colors - vivid for dark */
-    --tool-extraction: 260 85% 65%;
-    --tool-analysis: 175 75% 48%;
-    --tool-processing: 320 80% 60%;
-    --tool-io: 38 95% 55%;
-    --tool-glossing: 150 70% 48%;
+    /* Tool category accent colors — vivid for dark */
+    --tool-extraction: 270 60% 62%;
+    --tool-analysis: 165 55% 50%;
+    --tool-processing: 25 80% 58%;
+    --tool-io: 217 65% 60%;
+    --tool-glossing: 142 55% 48%;
 
-    /* Data visualization - bright on dark */
-    --chart-1: 38 92% 60%;
-    --chart-2: 150 70% 48%;
-    --chart-3: 200 85% 58%;
-    --chart-4: 320 80% 60%;
-    --chart-5: 260 85% 65%;
-    --chart-6: 175 75% 52%;
+    /* Data visualization — blue + orange, bright on dark */
+    --chart-1: 217 72% 60%;
+    --chart-2: 25 85% 60%;
+    --chart-3: 152 55% 50%;
+    --chart-4: 270 55% 62%;
+    --chart-5: 340 60% 58%;
+    --chart-6: 42 85% 58%;
 
-    /* Segmentation colors - Dark mode (warmer) */
+    /* Segmentation colors - Dark mode */
     /* Ground truth: Teal/Cyan - verified human annotations */
-    --segment-gt: 175 70% 48%;
-    --segment-gt-hover: 175 70% 53%;
-    --segment-gt-selected: 175 75% 58%;
-    --segment-gt-muted: 175 35% 33%;
+    --segment-gt: 175 60% 46%;
+    --segment-gt-hover: 175 60% 52%;
+    --segment-gt-selected: 175 65% 56%;
+    --segment-gt-muted: 175 30% 32%;
     --segment-gt-foreground: 0 0% 100%;
 
-    /* Predictions: Orange/Amber - computed machine predictions */
-    --segment-pred: 28 90% 56%;
-    --segment-pred-hover: 28 90% 60%;
-    --segment-pred-selected: 28 95% 66%;
-    --segment-pred-muted: 28 45% 38%;
-    --segment-pred-foreground: 0 0% 0%;
+    /* Predictions: Orange - computed machine predictions */
+    --segment-pred: 25 82% 56%;
+    --segment-pred-hover: 25 82% 60%;
+    --segment-pred-selected: 25 86% 64%;
+    --segment-pred-muted: 25 40% 36%;
+    --segment-pred-foreground: 0 0% 100%;
 
-    /* User-created: Purple/Violet - user-edited annotations */
-    --segment-user: 265 65% 60%;
-    --segment-user-hover: 265 65% 65%;
-    --segment-user-selected: 265 70% 70%;
-    --segment-user-muted: 265 35% 38%;
+    /* User-created: Lighter blue - user-edited annotations */
+    --segment-user: 200 60% 58%;
+    --segment-user-hover: 200 60% 64%;
+    --segment-user-selected: 200 65% 68%;
+    --segment-user-muted: 200 30% 34%;
     --segment-user-foreground: 0 0% 100%;
   }
 
-  /* Apply dark mode by default */
+  /* Apply dark mode by default (before JS hydration sets persisted preference) */
   html {
     @apply dark;
   }
@@ -243,6 +258,58 @@
 }
 
 /* ============================================
+   Range Input - Warm, sharp, accessible
+   ============================================ */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: hsl(var(--primary));
+  border: 2px solid hsl(var(--primary-foreground));
+  border-radius: 1px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  transition: box-shadow 150ms ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: hsl(var(--primary));
+  border: 2px solid hsl(var(--primary-foreground));
+  border-radius: 1px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.4);
+}
+
+/* ============================================
    Component Classes
    ============================================ */
 @layer components {
@@ -250,6 +317,10 @@
   .technical-panel {
     @apply bg-gradient-to-b from-card to-card/80 border border-border p-4;
     border-radius: var(--radius-base);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  }
+
+  .dark .technical-panel {
     box-shadow: 0 2px 4px 0 rgb(0 0 0 / 0.3);
   }
 

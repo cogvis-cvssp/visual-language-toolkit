@@ -10,6 +10,7 @@ import json
 import logging
 import os
 import shutil
+import stat
 import threading
 import uuid
 from datetime import datetime
@@ -68,14 +69,28 @@ def add_server_log(level: str, message: str, source: str = "api"):
 # ============================================================================
 
 
+def _mask_api_key(key: str | None) -> str | None:
+    """Mask an API key for safe display: sk-abc...wxyz."""
+    if not key or len(key) < 12:
+        return None
+    return key[:7] + "..." + key[-4:]
+
+
 @router.get("/api/settings")
 async def get_user_settings() -> UserSettings:
-    """Get user settings from ~/.vltk/settings.json."""
+    """Get user settings from ~/.vltk/settings.json.
+
+    API keys are masked in the response to prevent leakage.
+    """
     try:
         if SETTINGS_FILE.exists():
             with open(SETTINGS_FILE) as f:
                 data = json.load(f)
-                return UserSettings(**data)
+                settings = UserSettings(**data)
+                # Mask API keys before returning
+                settings.openai_api_key = _mask_api_key(settings.openai_api_key)
+                settings.anthropic_api_key = _mask_api_key(settings.anthropic_api_key)
+                return settings
     except Exception as e:
         add_server_log("WARNING", f"Failed to load settings: {e}", "settings")
 
@@ -84,11 +99,32 @@ async def get_user_settings() -> UserSettings:
 
 @router.post("/api/settings")
 async def save_user_settings(settings: UserSettings) -> dict[str, str]:
-    """Save user settings to ~/.vltk/settings.json."""
+    """Save user settings to ~/.vltk/settings.json.
+
+    If openai_api_key looks like a masked value (contains '...'),
+    the existing key on disk is preserved instead of being overwritten.
+    """
     try:
         SETTINGS_DIR.mkdir(parents=True, exist_ok=True)
+        data = settings.model_dump()
+
+        # Preserve existing API keys if the incoming values are masked
+        existing_data = {}
+        if SETTINGS_FILE.exists():
+            existing_data = json.load(open(SETTINGS_FILE))
+
+        for key_field in ("openai_api_key", "anthropic_api_key"):
+            incoming_key = data.get(key_field)
+            if incoming_key and "..." in incoming_key:
+                data[key_field] = existing_data.get(key_field)
+
         with open(SETTINGS_FILE, "w") as f:
-            json.dump(settings.model_dump(), f, indent=2)
+            json.dump(data, f, indent=2)
+
+        # Restrict file permissions if it contains an API key (owner rw only)
+        if data.get("openai_api_key") or data.get("anthropic_api_key"):
+            os.chmod(SETTINGS_FILE, stat.S_IRUSR | stat.S_IWUSR)
+
         add_server_log("INFO", "Settings saved successfully", "settings")
         return {"status": "saved", "path": str(SETTINGS_FILE)}
     except Exception as e:

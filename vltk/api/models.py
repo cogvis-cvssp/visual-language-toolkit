@@ -1223,6 +1223,13 @@ class UserSettings(BaseModel):
     theme: str = "dark"
     sidebar_collapsed: bool = False
 
+    # AI / LLM settings
+    ai_provider: str = "openai"  # "openai" or "anthropic"
+    openai_api_key: str | None = None
+    openai_model: str = "gpt-4o"
+    anthropic_api_key: str | None = None
+    anthropic_model: str = "claude-sonnet-4-5-20250929"
+
 
 class WeightStatus(BaseModel):
     """Status of a model weight file."""
@@ -1756,6 +1763,7 @@ class WorkspaceConfig(BaseModel):
     scan_config: dict[str, Any] = Field(
         default_factory=lambda: {"recursive": True}
     )
+    additional_folders: list[str] = Field(default_factory=list)
 
 
 class WorkspacesFile(BaseModel):
@@ -1770,6 +1778,14 @@ class CreateWorkspaceRequest(BaseModel):
     """Request to create a new workspace."""
 
     name: str = Field(..., min_length=1, max_length=100)
+    folder_path: str
+    recursive: bool = True
+    selected_video_paths: list[str] | None = None  # None = all (backward compat)
+
+
+class AddFolderRequest(BaseModel):
+    """Request to add a folder to the active workspace."""
+
     folder_path: str
     recursive: bool = True
 
@@ -1813,6 +1829,62 @@ class WorkspaceListResponse(BaseModel):
 
     workspaces: list[WorkspaceListItem]
     active_workspace: str | None = None
+
+
+class DiscoverDirectoryRequest(BaseModel):
+    """Request to scan a directory without creating a workspace."""
+
+    folder_path: str
+    recursive: bool = True
+
+
+class DiscoverDirectoryResponse(BaseModel):
+    """Response with discovered files from a directory scan."""
+
+    path: str
+    videos: list[WorkspaceFileInfo]
+    elan_files: list[WorkspaceFileInfo]
+    feature_files: list[WorkspaceFileInfo]
+    matches: list[WorkspaceMatch]
+    unmatched_videos: list[WorkspaceFileInfo]
+    unmatched_elan: list[WorkspaceFileInfo]
+    counts: dict[str, int] = Field(default_factory=dict)
+
+
+# ============================================================================
+# Filename Annotation Models
+# ============================================================================
+
+
+class FilenameAnnotationEntry(BaseModel):
+    """A single video path + pre-computed gloss for synthetic annotation."""
+
+    video_path: str
+    gloss: str
+
+
+class FilenameAnnotationRequest(BaseModel):
+    """Request to create synthetic annotations from pre-computed glosses."""
+
+    entries: list[FilenameAnnotationEntry] = Field(..., min_length=1)
+    tier_name: str = "Gloss"
+
+
+class FilenameAnnotationResult(BaseModel):
+    """Result for a single video in filename annotation."""
+
+    video_path: str
+    stem: str
+    gloss: str
+    status: str  # "ok", "truncated", "empty", "error"
+
+
+class FilenameAnnotationResponse(BaseModel):
+    """Response from filename annotation ingestion."""
+
+    created: int = 0
+    skipped: int = 0
+    results: list[FilenameAnnotationResult] = Field(default_factory=list)
 
 
 # ============================================================================
@@ -1942,3 +2014,1037 @@ class ConflictInfo(BaseModel):
     has_conflict: bool
     file_mtime: float | None = None
     session_mtime: float | None = None
+
+
+# ============================================================================
+# Corpus Database Models
+# ============================================================================
+
+
+class CorpusStatusResponse(BaseModel):
+    """Status of the corpus database."""
+
+    file_count: int = 0
+    segment_count: int = 0
+    last_updated: str | None = None
+
+
+class CorpusSummaryResponse(BaseModel):
+    """Summary statistics for the corpus."""
+
+    total_files: int = 0
+    total_segments: int = 0
+    vocabulary_size: int = 0
+    signer_count: int = 0
+    total_tiers: int = 0
+
+
+class GlossFrequency(BaseModel):
+    """A gloss with its frequency count."""
+
+    gloss: str
+    frequency: int
+
+
+class GlossOccurrence(BaseModel):
+    """A single occurrence of a gloss in the corpus."""
+
+    label: str
+    start_ms: int
+    end_ms: int
+    duration_ms: int
+    annotation_id: str
+    confidence: float | None = None
+    source: str = "file"
+    tier: str
+    participant: str = ""
+    file_path: str
+    file_name: str
+    file_stem: str = ""
+
+
+class GlossDurationStats(BaseModel):
+    """Duration statistics for a gloss."""
+
+    count: int = 0
+    mean_ms: float = 0
+    std_ms: float = 0
+    min_ms: int = 0
+    max_ms: int = 0
+    median_ms: float = 0
+
+
+class SignerDurationStats(BaseModel):
+    """Per-signer duration stats for a gloss."""
+
+    participant: str
+    count: int
+    mean_ms: float
+    min_ms: int
+    max_ms: int
+
+
+class CorpusSearchRequest(BaseModel):
+    """Request for FTS search over the corpus."""
+
+    query: str = Field(..., min_length=1)
+    limit: int = Field(default=100, ge=1, le=1000)
+
+
+class CorpusConcordanceRequest(BaseModel):
+    """Request for KWIC concordance."""
+
+    target: str = Field(..., min_length=1)
+    context_window: int = Field(default=5, ge=1, le=20)
+    limit: int = Field(default=0, ge=0, le=5000, description="Max results (0 = unlimited)")
+
+
+class ConcordanceResult(BaseModel):
+    """A single KWIC concordance line."""
+
+    left: list[str]
+    target: str
+    right: list[str]
+    start_ms: int
+    end_ms: int
+    tier: str
+    file_path: str
+    file_name: str
+
+
+class CorpusNgramRequest(BaseModel):
+    """Request for n-gram frequency analysis."""
+
+    n: int = Field(default=2, ge=2, le=5)
+    limit: int = Field(default=50, ge=1, le=5000)
+
+
+class NgramResult(BaseModel):
+    """An n-gram with its frequency."""
+
+    ngram: list[str]
+    frequency: int
+
+
+class CorpusCooccurrenceRequest(BaseModel):
+    """Request for co-occurrence analysis."""
+
+    target: str = Field(..., min_length=1)
+    window: int = Field(default=3, ge=1, le=20)
+    limit: int = Field(default=50, ge=1, le=5000)
+
+
+class CooccurrenceResult(BaseModel):
+    """A co-occurring label with count."""
+
+    label: str
+    count: int
+
+
+class CorpusVocabularyResponse(BaseModel):
+    """Vocabulary frequencies and aggregate stats."""
+
+    vocabulary_size: int = 0
+    total_tokens: int = 0
+    frequencies: dict[str, int] = Field(default_factory=dict)
+
+
+class CorpusCooccurrenceMatrixRequest(BaseModel):
+    """Request for co-occurrence matrix."""
+
+    top_n: int = Field(default=30, ge=2, le=500)
+    window: int = Field(default=2, ge=1, le=20)
+
+
+class CorpusCooccurrenceMatrixResponse(BaseModel):
+    """Co-occurrence matrix for top glosses."""
+
+    glosses: list[str] = Field(default_factory=list)
+    matrix: list[list[int]] = Field(default_factory=list)
+    frequencies: dict[str, int] = Field(default_factory=dict)
+
+
+class CorpusDurationStatsItem(BaseModel):
+    """Per-gloss duration aggregates."""
+
+    gloss: str
+    count: int
+    mean_ms: float
+    std_ms: float
+    min_ms: int
+    max_ms: int
+    median_ms: float
+
+
+class CorpusDurationAnalysisRequest(BaseModel):
+    """Request for corpus-wide duration analysis."""
+
+    limit: int = Field(default=50, ge=1, le=5000)
+    min_count: int = Field(default=5, ge=1, le=100)
+
+
+class CorpusDurationAnalysisResponse(BaseModel):
+    """Response for corpus-wide duration analysis."""
+
+    items: list[CorpusDurationStatsItem] = Field(default_factory=list)
+    total_glosses: int = 0
+
+
+class CorpusMinimalPairItem(BaseModel):
+    """A pair of similar glosses."""
+
+    gloss1: str
+    gloss2: str
+    similarity: float
+
+
+class CorpusMinimalPairsRequest(BaseModel):
+    """Request for minimal pairs analysis."""
+
+    threshold: float = Field(default=0.7, ge=0.1, le=0.99)
+    max_pairs: int = Field(default=50, ge=1, le=5000)
+
+
+class CorpusMinimalPairsResponse(BaseModel):
+    """Response for minimal pairs analysis."""
+
+    vocabulary_size: int = 0
+    total_pairs: int = 0
+    similarity_threshold: float = 0.7
+    pairs: list[CorpusMinimalPairItem] = Field(default_factory=list)
+
+
+class CompareWorkspacesRequest(BaseModel):
+    """Request to compare a gloss across workspaces."""
+
+    gloss: str = Field(..., min_length=1)
+    workspace_names: list[str] = Field(
+        ..., min_length=2, description="Names of workspaces to compare"
+    )
+
+
+class WorkspaceGlossComparison(BaseModel):
+    """Gloss stats from a single workspace."""
+
+    workspace: str
+    db_path: str
+    count: int = 0
+    mean_ms: float = 0
+    std_ms: float = 0
+    min_ms: int = 0
+    max_ms: int = 0
+    median_ms: float = 0
+
+
+# ============================================================================
+# Dashboard Models
+# ============================================================================
+
+
+class SignerTokenCount(BaseModel):
+    """Token count for a single signer."""
+
+    signer: str
+    tokens: int
+
+
+class DashboardStatsResponse(BaseModel):
+    """Comprehensive dashboard statistics."""
+
+    total_files: int = 0
+    total_segments: int = 0
+    vocabulary_size: int = 0
+    signer_count: int = 0
+    unique_tier_names: int = 0
+    total_tokens: int = 0
+    hapax_count: int = 0
+    dis_legomena_count: int = 0
+    avg_signs_per_file: float = 0
+    avg_duration_ms: int = 0
+    median_duration_ms: int = 0
+    total_duration_sec: float = 0
+    ttr: float = 0
+    top_signers: list[SignerTokenCount] = Field(default_factory=list)
+
+
+class FrequencyDistributionItem(BaseModel):
+    """A single item in the frequency distribution."""
+
+    rank: int
+    gloss: str
+    frequency: int
+
+
+class DurationHistogramBin(BaseModel):
+    """A single bin in the duration histogram."""
+
+    bin_start: int
+    bin_end: int
+    count: int
+
+
+# ============================================================================
+# Lexical Richness Models
+# ============================================================================
+
+
+class LexicalRichnessResponse(BaseModel):
+    """Lexical richness metrics for the corpus."""
+
+    total_tokens: int = 0
+    vocabulary_size: int = 0
+    ttr: float = 0
+    hapax_count: int = 0
+    hapax_pct: float = 0
+    dis_legomena_count: int = 0
+    dis_legomena_pct: float = 0
+    yules_k: float = 0
+    simpsons_d: float = 0
+    brunets_w: float = 0
+    honores_r: float = 0
+    mattr: float = 0
+    mattr_window: int = 50
+
+
+class SignerRichnessItem(BaseModel):
+    """Lexical richness metrics for a single signer."""
+
+    participant: str
+    total_tokens: int
+    vocabulary_size: int
+    ttr: float
+    hapax_count: int
+    mattr: float
+    yules_k: float
+
+
+# ============================================================================
+# Transition Models
+# ============================================================================
+
+
+class SignEntropyItem(BaseModel):
+    """Entropy and predictability for a sign."""
+
+    sign: str
+    entropy: float
+    predictability: float
+
+
+class TransitionsResponse(BaseModel):
+    """Bigram transition probabilities."""
+
+    signs: list[str] = Field(default_factory=list)
+    matrix: list[list[float]] = Field(default_factory=list)
+    entropy_scores: list[SignEntropyItem] = Field(default_factory=list)
+    frequencies: dict[str, int] = Field(default_factory=dict)
+
+
+# ============================================================================
+# Fluency Models
+# ============================================================================
+
+
+class FileFlencyStats(BaseModel):
+    """Fluency metrics for a single file."""
+
+    file_name: str
+    file_stem: str
+    sign_count: int
+    span_sec: float
+    signs_per_min: float
+    avg_sign_duration_ms: float
+    pause_count: int
+    avg_pause_ms: float
+    median_pause_ms: float
+
+
+class DurationFrequencyItem(BaseModel):
+    """Duration vs frequency for scatter plot."""
+
+    gloss: str
+    frequency: int
+    mean_duration_ms: float
+
+
+class FluencyResponse(BaseModel):
+    """Fluency analysis results."""
+
+    file_stats: list[FileFlencyStats] = Field(default_factory=list)
+    pause_histogram: list[DurationHistogramBin] = Field(default_factory=list)
+    duration_vs_frequency: list[DurationFrequencyItem] = Field(default_factory=list)
+    global_avg_pause_ms: float = 0
+    global_median_pause_ms: float = 0
+
+
+class SignerFluencyItem(BaseModel):
+    """Fluency metrics for a single signer."""
+
+    participant: str
+    sign_count: int
+    signs_per_min: float
+    avg_sign_duration_ms: float
+    avg_pause_ms: float
+
+
+# ============================================================================
+# Processing Job Models (stub)
+# ============================================================================
+
+
+class ProcessingSubmitRequest(BaseModel):
+    """Request to submit videos for processing."""
+
+    video_paths: list[str] = Field(..., min_length=1)
+    type: Literal["segments", "spots", "both"] = "segments"
+    model: str = "SIGNREP"
+    merge_into_existing: bool = False
+
+
+class ProcessingJobStatus(BaseModel):
+    """Status of a processing job."""
+
+    job_id: str
+    status: Literal[
+        "pending", "running", "completed", "failed"
+    ] = "pending"
+    created_at: str
+    started_at: str | None = None
+    completed_at: str | None = None
+    progress_percent: float = 0.0
+    current_video: str | None = None
+    total_videos: int = 0
+    processed_videos: int = 0
+    type: str = "segments"
+    model: str = "SIGNREP"
+    error: str | None = None
+
+
+class ProcessingJobListResponse(BaseModel):
+    """Response listing processing jobs."""
+
+    jobs: list[ProcessingJobStatus]
+    total: int
+
+
+# ============================================================================
+# Path Metadata Extraction Models
+# ============================================================================
+
+
+class PathExtractionPreviewItem(BaseModel):
+    """A single file's path extraction preview."""
+
+    file_id: int
+    path: str
+    extracted_value: str | None = None
+
+
+class PathExtractionPreviewResponse(BaseModel):
+    """Preview of path extraction results."""
+
+    segment_index: int
+    items: list[PathExtractionPreviewItem] = Field(default_factory=list)
+    unique_values: list[str] = Field(default_factory=list)
+    total_files: int = 0
+    empty_count: int = 0
+
+
+class PathExtractionApplyRequest(BaseModel):
+    """Request to apply path extraction."""
+
+    segment_index: int = Field(..., ge=0, le=20)
+    mode: Literal["participant", "tier"] = "participant"
+    tier_name: str = "PathMeta"
+    only_empty: bool = True
+
+
+class PathExtractionApplyResponse(BaseModel):
+    """Response from applying path extraction."""
+
+    mode: str
+    updated_files: int = 0
+    updated_tiers: int = 0
+    created_tiers: int = 0
+    created_segments: int = 0
+
+
+# ============================================================================
+# Metadata & Substring Extraction Models
+# ============================================================================
+
+
+class SubstringFieldDef(BaseModel):
+    """A named character range within a path segment."""
+
+    key: str
+    start: int
+    end: int
+
+
+class SubstringExtractionPreviewRequest(BaseModel):
+    """Request to preview substring extraction from path segments."""
+
+    segment_index: int
+    definitions: list[SubstringFieldDef]
+
+
+class SubstringExtractionPreviewFile(BaseModel):
+    """One file row in a substring extraction preview."""
+
+    file_id: int
+    path: str
+    segment_value: str | None
+    fields: dict[str, str | None]
+
+
+class SubstringExtractionPreviewResponse(BaseModel):
+    """Response from previewing substring extraction."""
+
+    files: list[SubstringExtractionPreviewFile]
+    unique_per_key: dict[str, list[str]]
+    total_files: int
+    empty_count: int
+
+
+class SubstringExtractionApplyRequest(BaseModel):
+    """Request to apply substring extraction and store as metadata."""
+
+    segment_index: int
+    definitions: list[SubstringFieldDef]
+    set_participant_key: str | None = None
+
+
+class SubstringExtractionApplyResponse(BaseModel):
+    """Response from applying substring extraction."""
+
+    applied_files: int
+    fields_created: int
+    participant_updated: int
+
+
+class SegmentFieldApplyRequest(BaseModel):
+    """Request to store a whole path segment as metadata."""
+
+    segment_index: int = Field(..., ge=0, le=20)
+    field_name: str
+    set_participant_key: bool = False
+
+
+class DelimiterFieldAssignment(BaseModel):
+    """Maps a token position (from delimiter split) to a field name."""
+
+    token_index: int = Field(..., ge=0)
+    field_name: str
+
+
+class DelimiterExtractionPreviewRequest(BaseModel):
+    """Preview delimiter-based extraction from filename tokens."""
+
+    segment_index: int = Field(..., ge=0, le=20)
+    delimiter: str = Field(default="_", min_length=1, max_length=5)
+    assignments: list[DelimiterFieldAssignment] = Field(..., min_length=1)
+
+
+class DelimiterExtractionApplyRequest(BaseModel):
+    """Apply delimiter-based extraction and store as file metadata."""
+
+    segment_index: int = Field(..., ge=0, le=20)
+    delimiter: str = Field(default="_", min_length=1, max_length=5)
+    assignments: list[DelimiterFieldAssignment] = Field(..., min_length=1)
+    set_participant_key: str | None = None
+
+
+class MetadataKeyInfo(BaseModel):
+    """Summary info for a single metadata key."""
+
+    key: str
+    unique_values: int
+    file_count: int
+    sources: list[str]
+
+
+class MetadataStatusResponse(BaseModel):
+    """Overall metadata status for a corpus."""
+
+    keys: list[MetadataKeyInfo]
+    elan_participants: int
+    total_files: int
+    files_with_metadata: int
+
+
+class MetadataValueItem(BaseModel):
+    """A distinct value for a metadata key with file count."""
+
+    value: str
+    file_count: int
+
+
+class TierRoleInfo(BaseModel):
+    """A unique tier ID with its segment/file counts and assigned role."""
+
+    tier_id: str
+    linguistic_type: str | None
+    segment_count: int
+    file_count: int
+    role: str
+    is_explicit: bool = False
+
+
+class TierAutoDetectItem(BaseModel):
+    """A tier with its auto-detected suggested role."""
+
+    tier_id: str
+    linguistic_type: str | None
+    segment_count: int
+    file_count: int
+    suggested_role: str
+    current_role: str | None
+
+
+class TierRolesUpdateRequest(BaseModel):
+    """Request to bulk-update tier role assignments."""
+
+    assignments: dict[str, str]
+
+
+# ============================================================================
+# Group Comparison Models
+# ============================================================================
+
+
+class GroupComparisonItem(BaseModel):
+    """Metrics for a single group (signer, region, etc.)."""
+
+    group_value: str
+    vocabulary_size: int
+    total_tokens: int
+    avg_duration_ms: float
+    file_count: int
+
+
+class GroupComparisonResponse(BaseModel):
+    """Response for grouped comparison analysis."""
+
+    group_by: str
+    metadata_key: str | None = None
+    groups: list[GroupComparisonItem] = Field(default_factory=list)
+
+
+class GroupTopGlossItem(BaseModel):
+    """A gloss with frequency in a group."""
+
+    gloss: str
+    freq: int
+
+
+class GroupTopGlossesResponse(BaseModel):
+    """Top glosses for a specific group."""
+
+    group_by: str
+    group_value: str
+    glosses: list[GroupTopGlossItem] = Field(default_factory=list)
+
+
+# ============================================================================
+# Hand Comparison Models
+# ============================================================================
+
+
+class HandStats(BaseModel):
+    """Aggregate stats for one hand."""
+
+    total_tokens: int = 0
+    vocabulary_size: int = 0
+    avg_duration_ms: float = 0
+    file_count: int = 0
+
+
+class HandVocabItem(BaseModel):
+    """A gloss with its frequency on a hand."""
+
+    gloss: str
+    freq: int
+
+
+class SimultaneousSignItem(BaseModel):
+    """A pair of signs produced simultaneously on both hands."""
+
+    left_gloss: str
+    right_gloss: str
+    freq: int
+
+
+class HandComparisonResponse(BaseModel):
+    """Response for left vs right hand comparison."""
+
+    left_hand: HandStats = Field(default_factory=HandStats)
+    right_hand: HandStats = Field(default_factory=HandStats)
+    left_vocab: list[HandVocabItem] = Field(default_factory=list)
+    right_vocab: list[HandVocabItem] = Field(default_factory=list)
+    shared_count: int = 0
+    left_only_count: int = 0
+    right_only_count: int = 0
+    simultaneous: list[SimultaneousSignItem] = Field(default_factory=list)
+
+
+# ============================================================================
+# Universal Search Models
+# ============================================================================
+
+
+class SearchResultFile(BaseModel):
+    """A file matching the search query."""
+
+    file_id: int
+    path: str
+    name: str
+    stem: str
+    segment_count: int
+    signers: list[str] = Field(default_factory=list)
+
+
+class SearchResultGloss(BaseModel):
+    """A gloss matching the search query."""
+
+    gloss: str
+    count: int
+    file_count: int
+    sample_file_path: str | None = None
+    sample_file_name: str | None = None
+
+
+class SearchResultSigner(BaseModel):
+    """A signer/participant matching the search query."""
+
+    participant: str
+    file_count: int
+    segment_count: int
+
+
+class SearchResultMetadata(BaseModel):
+    """A metadata value matching the search query."""
+
+    key: str
+    value: str
+    file_count: int
+    source: str
+
+
+class UniversalSearchRequest(BaseModel):
+    """Request for universal corpus search."""
+
+    query: str = Field(..., min_length=1)
+    limit: int = Field(default=20, ge=1, le=200)
+    tier_id: str | None = Field(default=None, description="Restrict results to a specific tier")
+
+
+class UniversalSearchResponse(BaseModel):
+    """Response for universal corpus search."""
+
+    query: str
+    files: list[SearchResultFile] = Field(default_factory=list)
+    glosses: list[SearchResultGloss] = Field(default_factory=list)
+    signers: list[SearchResultSigner] = Field(default_factory=list)
+    metadata: list[SearchResultMetadata] = Field(default_factory=list)
+
+
+# ============================================================================
+# Available Tiers
+# ============================================================================
+
+
+class AvailableTier(BaseModel):
+    """A tier with segment data and suggested category."""
+
+    tier_id: str
+    linguistic_type: str | None = None
+    segment_count: int
+    file_count: int
+    suggested_category: str
+
+
+# ============================================================================
+# Multi-Tier Concordance Models
+# ============================================================================
+
+
+class OverlappingAnnotation(BaseModel):
+    """An annotation overlapping with the anchor hit."""
+
+    tier: str
+    label: str
+    start_ms: int
+    end_ms: int
+    overlap_pct: float = 0
+
+
+class MultiTierHit(BaseModel):
+    """A single concordance hit with all overlapping annotations."""
+
+    anchor_label: str
+    anchor_tier: str
+    start_ms: int
+    end_ms: int
+    file_name: str
+    file_path: str
+    participant: str = ""
+    overlapping: list[OverlappingAnnotation] = Field(default_factory=list)
+
+
+class MultiTierConcordanceRequest(BaseModel):
+    """Request for multi-tier concordance."""
+
+    target: str = Field(..., min_length=1)
+    anchor_tier_ids: list[str] | None = None
+    display_tier_ids: list[str] | None = None
+    context_window_ms: int = Field(default=2000, ge=0, le=10000)
+    limit: int = Field(default=200, ge=1, le=2000)
+
+
+class MultiTierConcordanceResponse(BaseModel):
+    """Response for multi-tier concordance."""
+
+    target: str
+    hits: list[MultiTierHit] = Field(default_factory=list)
+    total_hits: int = 0
+
+
+# ============================================================================
+# Non-Manual Feature Co-occurrence Models
+# ============================================================================
+
+
+class NonManualForm(BaseModel):
+    """A non-manual form with its count."""
+
+    tier_label: str
+    count: int
+
+
+class SignNonManualStats(BaseModel):
+    """Non-manual co-occurrence stats for a single sign."""
+
+    sign: str
+    total_count: int
+    with_nonmanual: int
+    nonmanual_rate: float
+    forms: list[NonManualForm] = Field(default_factory=list)
+
+
+class NonManualCooccurrenceRequest(BaseModel):
+    """Request for non-manual co-occurrence analysis."""
+
+    manual_tier_ids: list[str] | None = None
+    nonmanual_tier_ids: list[str] | None = None
+    target_sign: str | None = None
+    min_count: int = Field(default=5, ge=1)
+    top_n: int = Field(default=100, ge=1, le=500)
+
+
+class NonManualCooccurrenceResponse(BaseModel):
+    """Response for non-manual co-occurrence analysis."""
+
+    signs: list[SignNonManualStats] = Field(default_factory=list)
+    total_signs_analyzed: int = 0
+    overall_nm_rate: float = 0
+
+
+# ============================================================================
+# Constructed Action Models
+# ============================================================================
+
+
+class SignFrequency(BaseModel):
+    """A sign with frequency count."""
+
+    sign: str
+    freq: int
+
+
+class CAVocabSummary(BaseModel):
+    """Vocabulary summary for inside/outside CA."""
+
+    total_tokens: int = 0
+    vocabulary_size: int = 0
+    top_signs: list[SignFrequency] = Field(default_factory=list)
+    avg_sign_duration_ms: float = 0
+
+
+class DistinctiveSign(BaseModel):
+    """A sign with distinctive frequency in/outside CA."""
+
+    sign: str
+    inside_freq: int
+    outside_freq: int
+    ratio: float
+    direction: str
+
+
+class ConstructedActionRequest(BaseModel):
+    """Request for constructed action analysis."""
+
+    ca_tier_ids: list[str] | None = None
+    gloss_tier_ids: list[str] | None = None
+    top_n: int = Field(default=50, ge=1, le=500)
+
+
+class ConstructedActionResponse(BaseModel):
+    """Response for constructed action analysis."""
+
+    ca_spans: int = 0
+    files_with_ca: int = 0
+    total_ca_duration_ms: int = 0
+    inside: CAVocabSummary = Field(default_factory=CAVocabSummary)
+    outside: CAVocabSummary = Field(default_factory=CAVocabSummary)
+    distinctive_signs: list[DistinctiveSign] = Field(default_factory=list)
+
+
+# ============================================================================
+# Clause Structure Models
+# ============================================================================
+
+
+class ClauseTypeStats(BaseModel):
+    """Stats for a single clause type."""
+
+    type: str
+    tier: str
+    count: int
+    avg_duration_ms: float = 0
+    avg_signs_per_clause: float = 0
+    vocabulary_size: int = 0
+    top_signs: list[SignFrequency] = Field(default_factory=list)
+
+
+class ClauseStructureRequest(BaseModel):
+    """Request for clause structure analysis."""
+
+    clause_tier_ids: list[str] | None = None
+    gloss_tier_ids: list[str] | None = None
+    top_n: int = Field(default=50, ge=1, le=500)
+
+
+class ClauseStructureResponse(BaseModel):
+    """Response for clause structure analysis."""
+
+    clause_types: list[ClauseTypeStats] = Field(default_factory=list)
+    total_clauses: int = 0
+    avg_signs_per_clause: float = 0
+
+
+# ============================================================================
+# Semantic Similarity Models
+# ============================================================================
+
+
+class SemanticCluster(BaseModel):
+    """A group of glosses sharing a semantic category."""
+
+    category: str
+    glosses: list[str] = Field(default_factory=list)
+    synset_name: str = ""
+
+
+class SimilarPair(BaseModel):
+    """A pair of semantically similar glosses."""
+
+    gloss1: str
+    gloss2: str
+    similarity: float
+    relation_type: str
+
+
+class SemanticSimilarityRequest(BaseModel):
+    """Request for semantic similarity analysis."""
+
+    top_n: int = Field(default=200, ge=1, le=1000)
+    min_count: int = Field(default=5, ge=1)
+
+
+class SemanticSimilarityResponse(BaseModel):
+    """Response for semantic similarity analysis."""
+
+    clusters: list[SemanticCluster] = Field(default_factory=list)
+    pairs: list[SimilarPair] = Field(default_factory=list)
+    wordnet_matched: int = 0
+    unmatched: int = 0
+
+
+# ============================================================================
+# Cross-Tier Co-occurrence Models
+# ============================================================================
+
+
+class CrossTierCooccurrenceRequest(BaseModel):
+    """Request for cross-tier temporal co-occurrence matrix."""
+
+    row_tier_ids: list[str] = Field(..., min_length=1)
+    col_tier_ids: list[str] = Field(..., min_length=1)
+    top_n_rows: int = Field(default=30, ge=2, le=200)
+    top_n_cols: int = Field(default=30, ge=2, le=200)
+    min_overlap_ms: int = Field(default=0, ge=0)
+
+
+class CrossTierCooccurrenceResponse(BaseModel):
+    """Asymmetric co-occurrence matrix based on temporal overlap."""
+
+    row_labels: list[str] = Field(default_factory=list)
+    col_labels: list[str] = Field(default_factory=list)
+    matrix: list[list[int]] = Field(default_factory=list)
+    row_frequencies: dict[str, int] = Field(default_factory=dict)
+    col_frequencies: dict[str, int] = Field(default_factory=dict)
+    total_overlaps: int = 0
+    row_tier_ids: list[str] = Field(default_factory=list)
+    col_tier_ids: list[str] = Field(default_factory=list)
+
+
+# ============================================================================
+# NM Annotator Models
+# ============================================================================
+
+
+class FaceBboxResponse(BaseModel):
+    """Normalized face bounding box (0-1 range)."""
+
+    x: float = Field(ge=0.0, le=1.0)
+    y: float = Field(ge=0.0, le=1.0)
+    width: float = Field(ge=0.0, le=1.0)
+    height: float = Field(ge=0.0, le=1.0)
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+
+
+class NMLabelVocabEntry(BaseModel):
+    """A single NM label with its frequency count."""
+
+    label: str
+    count: int = Field(ge=0)
+
+
+class NMLabelVocabResponse(BaseModel):
+    """NM label vocabulary grouped by tier."""
+
+    tiers: dict[str, list[NMLabelVocabEntry]] = Field(default_factory=dict)
+
+
+class NMAnnotatorSaveRequest(BaseModel):
+    """Request to save NM annotations."""
+
+    session_id: str
+    save_mode: Literal["overwrite", "save_as"] = "overwrite"
+    save_as_path: str | None = None
+
+    @model_validator(mode="after")
+    def _validate_save_as(self) -> "NMAnnotatorSaveRequest":
+        if self.save_mode == "save_as" and not self.save_as_path:
+            raise ValueError("save_as_path is required when save_mode is 'save_as'")
+        return self
+
+
+class NMAnnotatorSaveResponse(BaseModel):
+    """Response after saving NM annotations."""
+
+    status: str
+    saved_path: str
+    segments_saved: int = 0
+    re_ingested: bool = False

@@ -51,7 +51,7 @@ export const ToolCard = memo(function ToolCard({
     return (
       <Card
         className={cn(
-          'group transition-all rounded-none',
+          'group transition-all ',
           isAvailable && 'cursor-pointer hover:shadow-lg hover:border-primary/50',
           isComingSoon && 'opacity-60 cursor-not-allowed'
         )}
@@ -95,7 +95,7 @@ export const ToolCard = memo(function ToolCard({
             </ul>
           )}
           {isAvailable && (
-            <Button variant="ghost" size="sm" className="w-full rounded-none group-hover:bg-primary group-hover:text-primary-foreground">
+            <Button variant="ghost" size="sm" className="w-full  group-hover:bg-primary group-hover:text-primary-foreground">
               Open Tool
               <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
             </Button>
@@ -109,7 +109,7 @@ export const ToolCard = memo(function ToolCard({
   return (
     <Card
       className={cn(
-        'group transition-all rounded-none',
+        'group transition-all ',
         isAvailable && 'cursor-pointer hover:border-primary/50',
         isComingSoon && 'opacity-60 cursor-not-allowed'
       )}
@@ -128,7 +128,7 @@ export const ToolCard = memo(function ToolCard({
           </div>
           <div className="flex items-center gap-2">
             {badge !== undefined && (
-              <span className="px-1.5 py-0.5 text-[10px] font-mono bg-blue-500/20 text-blue-400 border border-blue-500/30">
+              <span className="px-1.5 py-0.5 text-[10px] font-mono bg-primary/15 text-primary border border-primary/30">
                 {badge}
               </span>
             )}

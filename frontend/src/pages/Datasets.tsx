@@ -9,8 +9,8 @@ import {
   FileText,
   Layers,
   Eye,
-  Scissors,
-  Zap,
+  Cpu,
+  Database,
   CheckCircle2,
   AlertTriangle,
   Unlink,
@@ -24,6 +24,11 @@ import { WorkspaceSwitcher } from '@/components/WorkspaceSwitcher'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { useWorkspaceStore } from '@/stores/workspaceStore'
 import { useAppStore } from '@/stores/appStore'
+import { useCorpusStatus, useRebuildCorpus, useSignersPerFile, useIngestionStatus } from '@/hooks/useCorpus'
+import { useActiveWorkspaceName } from '@/components/WorkspaceDatasetSelector'
+import { PathSegmentExtractor } from '@/components/PathSegmentExtractor'
+import TierRoleManager from '@/components/TierRoleManager'
+import { SearchPanel } from '@/components/SearchPanel'
 import type { WorkspaceMatch, WorkspaceFileInfo } from '@/api'
 
 // ============================================================================
@@ -44,9 +49,9 @@ export function Datasets() {
     listWorkspaces,
   } = useWorkspaceStore()
 
-  const { activeExtractionJobs } = useAppStore()
+  const workspace = useActiveWorkspaceName()
   const [showAddPanel, setShowAddPanel] = useState(false)
-  const navigate = useNavigate()
+  const [showCreateNew, setShowCreateNew] = useState(false)
 
   // Load workspace list on mount
   useEffect(() => {
@@ -54,28 +59,19 @@ export function Datasets() {
   }, [listWorkspaces])
 
   const hasWorkspace = sourceType !== 'none' && sourcePath
-  const runningJobs = activeExtractionJobs.filter(j => j.status === 'running')
 
-  if (!hasWorkspace) {
-    return <NoWorkspaceView />
+  if (!hasWorkspace || showCreateNew) {
+    return (
+      <NoWorkspaceView
+        showBack={!!hasWorkspace}
+        onBack={() => setShowCreateNew(false)}
+        onComplete={() => setShowCreateNew(false)}
+      />
+    )
   }
 
   return (
     <div className="p-8 space-y-6 max-w-[1600px] mx-auto">
-      {/* Active jobs banner */}
-      {runningJobs.length > 0 && (
-        <button
-          onClick={() => navigate('/')}
-          className="w-full flex items-center gap-3 px-4 py-2.5 bg-orange-500/10 border border-orange-500/30 hover:bg-orange-500/15 transition-colors text-left"
-        >
-          <Loader2 className="w-4 h-4 text-orange-500 animate-spin shrink-0" />
-          <span className="text-sm text-orange-600 dark:text-orange-400 font-medium">
-            {runningJobs.length} extraction job{runningJobs.length !== 1 ? 's' : ''} running
-          </span>
-          <span className="text-xs text-muted-foreground ml-auto">Click to view</span>
-        </button>
-      )}
-
       {/* Header */}
       <WorkspaceHeader
         sourcePath={sourcePath}
@@ -84,15 +80,28 @@ export function Datasets() {
         isScanning={isScanning}
         showAddPanel={showAddPanel}
         onToggleAdd={() => setShowAddPanel((prev) => !prev)}
+        onCreateNew={() => setShowCreateNew(true)}
         onRescan={rescan}
         onClear={clearWorkspace}
       />
+
+      {/* Universal search */}
+      <SearchPanel />
+
+      {/* Corpus status card */}
+      <CorpusStatusCard />
+
+      {/* Path metadata extraction */}
+      <PathSegmentExtractor />
+
+      {/* Tier role classification */}
+      <TierRoleManager />
 
       {/* Add files panel (collapsible) */}
       {showAddPanel && (
         <Card>
           <CardContent className="p-4">
-            <WorkspaceSetup onComplete={() => setShowAddPanel(false)} />
+            <WorkspaceSetup onComplete={() => setShowAddPanel(false)} mode="add" />
           </CardContent>
         </Card>
       )}
@@ -102,6 +111,7 @@ export function Datasets() {
         matches={matches}
         unmatchedVideos={unmatchedVideos}
         unmatchedElan={unmatchedElan}
+        workspace={workspace}
       />
     </div>
   )
@@ -111,16 +121,33 @@ export function Datasets() {
 // No Workspace View -- shows WorkspaceSetup
 // ============================================================================
 
-function NoWorkspaceView() {
+function NoWorkspaceView({
+  showBack,
+  onBack,
+  onComplete,
+}: {
+  showBack?: boolean
+  onBack?: () => void
+  onComplete?: () => void
+}) {
   const handleComplete = useCallback(() => {
-    // Workspace is loaded, component will re-render to show the grid
-    // No navigation needed since we stay on the same page
-  }, [])
+    onComplete?.()
+  }, [onComplete])
 
   return (
     <div className="p-6 max-w-[800px] mx-auto">
       <div className="mb-6">
-        <h1 className="text-xl font-semibold mb-1">Project</h1>
+        <div className="flex items-center gap-3 mb-1">
+          {showBack && (
+            <Button variant="ghost" size="sm" onClick={onBack}>
+              <X className="w-4 h-4 mr-1" />
+              Cancel
+            </Button>
+          )}
+          <h1 className="text-xl font-semibold">
+            {showBack ? 'New Workspace' : 'Project'}
+          </h1>
+        </div>
         <p className="text-sm text-muted-foreground">
           Point to a directory containing your sign language data.
           Videos, ELAN annotations, and feature files will be automatically detected and paired.
@@ -147,8 +174,9 @@ interface WorkspaceHeaderProps {
   isScanning: boolean
   showAddPanel: boolean
   onToggleAdd: () => void
+  onCreateNew: () => void
   onRescan: () => void
-  onClear: () => void
+  onClear: () => void | Promise<void>
 }
 
 function WorkspaceHeader({
@@ -158,13 +186,13 @@ function WorkspaceHeader({
   isScanning,
   showAddPanel,
   onToggleAdd,
+  onCreateNew,
   onRescan,
   onClear,
 }: WorkspaceHeaderProps) {
   const totalVideos = counts.videos ?? 0
   const totalElan = counts.elan ?? 0
   const totalFeatures = counts.features ?? 0
-  const navigate = useNavigate()
 
   return (
     <div className="flex items-start justify-between gap-4 pb-6 border-b border-border/60">
@@ -172,7 +200,7 @@ function WorkspaceHeader({
         <div className="flex items-center gap-3 mb-1">
           {/* Workspace switcher replaces static heading when multiple workspaces exist */}
           <WorkspaceSwitcher
-            onCreateNew={() => navigate('/')}
+            onCreateNew={onCreateNew}
           />
         </div>
         <p className="font-mono text-sm text-muted-foreground truncate mb-2 ml-0.5">
@@ -200,13 +228,23 @@ function WorkspaceHeader({
 
       <div className="flex items-center gap-2 shrink-0">
         <Button
+          variant="default"
+          size="default"
+          onClick={onCreateNew}
+          disabled={isScanning}
+          className="shadow-sm"
+        >
+          <Plus className="w-3.5 h-3.5 mr-1.5" />
+          New Workspace
+        </Button>
+        <Button
           variant={showAddPanel ? 'default' : 'outline'}
           size="default"
           onClick={onToggleAdd}
           disabled={isScanning}
           className="shadow-sm"
         >
-          <Plus className="w-3.5 h-3.5 mr-1.5" />
+          <FolderOpen className="w-3.5 h-3.5 mr-1.5" />
           Add Files
         </Button>
         <Button
@@ -241,12 +279,14 @@ interface WorkspaceGridProps {
   matches: WorkspaceMatch[]
   unmatchedVideos: WorkspaceFileInfo[]
   unmatchedElan: WorkspaceFileInfo[]
+  workspace?: string | null
 }
 
-function WorkspaceGrid({ matches, unmatchedVideos, unmatchedElan }: WorkspaceGridProps) {
+function WorkspaceGrid({ matches, unmatchedVideos, unmatchedElan, workspace }: WorkspaceGridProps) {
   const navigate = useNavigate()
-  const { loadInViewer, loadInSegmenter } = useAppStore()
+  const { loadInViewer } = useAppStore()
   const { detachVideo } = useWorkspaceStore()
+  const { data: signersMap } = useSignersPerFile(workspace ?? undefined)
 
   if (matches.length === 0 && unmatchedVideos.length === 0 && unmatchedElan.length === 0) {
     return (
@@ -260,6 +300,147 @@ function WorkspaceGrid({ matches, unmatchedVideos, unmatchedElan }: WorkspaceGri
     )
   }
 
+  // Build signer groups: map signer -> list of items (match or unmatched video)
+  // A video may appear in multiple signer groups if it has multiple signers
+  type GridItem = { type: 'match'; match: WorkspaceMatch } | { type: 'video'; video: WorkspaceFileInfo }
+
+  const hasSignerData = signersMap && Object.keys(signersMap).length > 0
+  const signerGroups: Record<string, GridItem[]> = {}
+  const ungrouped: GridItem[] = []
+
+  if (hasSignerData) {
+    // Build lookup: eaf_path -> signers
+    const eafToSigners = signersMap
+
+    // Assign matched items to signer groups
+    for (const match of matches) {
+      const eafPath = match.elan?.path
+      const signers = eafPath ? eafToSigners[eafPath] : undefined
+      if (signers && signers.length > 0) {
+        for (const signer of signers) {
+          if (!signerGroups[signer]) signerGroups[signer] = []
+          signerGroups[signer].push({ type: 'match', match })
+        }
+      } else {
+        ungrouped.push({ type: 'match', match })
+      }
+    }
+
+    // Unmatched videos go to ungrouped
+    for (const video of unmatchedVideos) {
+      ungrouped.push({ type: 'video', video })
+    }
+  }
+
+  const sortedSigners = Object.keys(signerGroups).sort()
+
+  const renderItem = (item: GridItem) => {
+    if (item.type === 'match') {
+      const match = item.match
+      return (
+        <WorkspaceItemCard
+          key={match.id}
+          videoName={match.video.name}
+          videoPath={match.video.path}
+          sizeMb={match.video.size_mb}
+          durationSec={match.video.duration_sec}
+          elanName={match.elan?.name}
+          elanPath={match.elan?.path}
+          featureCount={match.features.length}
+          isMatched={!!match.elan}
+          onView={() => {
+            loadInViewer(match.video.path, match.elan?.path)
+            navigate('/viewer')
+          }}
+          onProcess={() => navigate('/process')}
+          onDetach={() => detachVideo(match.video.path)}
+        />
+      )
+    }
+    const video = item.video
+    return (
+      <WorkspaceItemCard
+        key={video.path}
+        videoName={video.name}
+        videoPath={video.path}
+        sizeMb={video.size_mb}
+        durationSec={video.duration_sec}
+        featureCount={0}
+        isMatched={false}
+        onView={() => {
+          loadInViewer(video.path)
+          navigate('/viewer')
+        }}
+        onProcess={() => navigate('/process')}
+        onDetach={() => detachVideo(video.path)}
+      />
+    )
+  }
+
+  // If we have signer groups, render grouped layout
+  if (hasSignerData && sortedSigners.length > 0) {
+    return (
+      <div className="space-y-6">
+        {sortedSigners.map((signer) => (
+          <div key={signer}>
+            <div className="flex items-center gap-2 mb-3 pb-1.5 border-b border-border/40">
+              <span className="text-sm font-semibold">{signer}</span>
+              <span className="text-xs text-muted-foreground font-mono">
+                {signerGroups[signer].length} video{signerGroups[signer].length !== 1 ? 's' : ''}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {signerGroups[signer].map(renderItem)}
+            </div>
+          </div>
+        ))}
+
+        {/* Ungrouped items (no signer metadata) */}
+        {ungrouped.length > 0 && (
+          <div>
+            <div className="flex items-center gap-2 mb-3 pb-1.5 border-b border-border/40">
+              <span className="text-sm font-semibold text-muted-foreground">No signer assigned</span>
+              <span className="text-xs text-muted-foreground font-mono">
+                {ungrouped.length} video{ungrouped.length !== 1 ? 's' : ''}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {ungrouped.map(renderItem)}
+            </div>
+          </div>
+        )}
+
+        {/* Unmatched ELAN */}
+        {unmatchedElan.length > 0 && (
+          <div>
+            <div className="flex items-center gap-2 mb-3 pb-1.5 border-b border-border/40">
+              <span className="text-sm font-semibold text-muted-foreground">Unmatched annotations</span>
+              <span className="text-xs text-muted-foreground font-mono">
+                {unmatchedElan.length} file{unmatchedElan.length !== 1 ? 's' : ''}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {unmatchedElan.map((elan) => (
+                <Card key={elan.path} className="border-blue-500/30 bg-blue-500/5">
+                  <CardContent className="p-3">
+                    <div className="flex items-center gap-2 mb-2">
+                      <FileText className="w-4 h-4 text-blue-500 shrink-0" />
+                      <span className="font-mono text-xs truncate">{elan.name}</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      No matching video found. Add a video with stem "{elan.stem}" to pair.
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  // Flat layout (no signer data available)
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
       {/* Matched items */}
@@ -275,16 +456,10 @@ function WorkspaceGrid({ matches, unmatchedVideos, unmatchedElan }: WorkspaceGri
           featureCount={match.features.length}
           isMatched={!!match.elan}
           onView={() => {
-            loadInViewer(match.video.path)
-            navigate('/annotate')
+            loadInViewer(match.video.path, match.elan?.path)
+            navigate('/viewer')
           }}
-          onExtract={() => {
-            navigate('/')
-          }}
-          onSegment={() => {
-            loadInSegmenter(match.video.path, match.elan?.path)
-            navigate('/annotate?mode=segment')
-          }}
+          onProcess={() => navigate('/process')}
           onDetach={() => detachVideo(match.video.path)}
         />
       ))}
@@ -301,15 +476,9 @@ function WorkspaceGrid({ matches, unmatchedVideos, unmatchedElan }: WorkspaceGri
           isMatched={false}
           onView={() => {
             loadInViewer(video.path)
-            navigate('/annotate')
+            navigate('/viewer')
           }}
-          onExtract={() => {
-            navigate('/')
-          }}
-          onSegment={() => {
-            loadInSegmenter(video.path)
-            navigate('/annotate?mode=segment')
-          }}
+          onProcess={() => navigate('/process')}
           onDetach={() => detachVideo(video.path)}
         />
       ))}
@@ -346,8 +515,7 @@ interface WorkspaceItemCardProps {
   featureCount: number
   isMatched: boolean
   onView: () => void
-  onExtract: () => void
-  onSegment: () => void
+  onProcess: () => void
   onDetach?: () => void
 }
 
@@ -359,8 +527,7 @@ function WorkspaceItemCard({
   featureCount,
   isMatched,
   onView,
-  onExtract,
-  onSegment,
+  onProcess,
   onDetach,
 }: WorkspaceItemCardProps) {
   const [showDetachConfirm, setShowDetachConfirm] = useState(false)
@@ -454,15 +621,83 @@ function WorkspaceItemCard({
             <Eye className="w-3.5 h-3.5 mr-1" />
             View
           </Button>
-          <Button variant="ghost" size="sm" onClick={onExtract} className="flex-1 h-9">
-            <Zap className="w-3.5 h-3.5 mr-1" />
-            Extract
-          </Button>
-          <Button variant="ghost" size="sm" onClick={onSegment} className="flex-1 h-9">
-            <Scissors className="w-3.5 h-3.5 mr-1" />
-            Segment
+          <Button variant="ghost" size="sm" onClick={onProcess} className="flex-1 h-9">
+            <Cpu className="w-3.5 h-3.5 mr-1" />
+            Process
           </Button>
         </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+// ============================================================================
+// Corpus Status Card
+// ============================================================================
+
+function CorpusStatusCard() {
+  const { data: corpusStatus, isLoading } = useCorpusStatus()
+  const rebuildMutation = useRebuildCorpus()
+  const { data: ingestion } = useIngestionStatus()
+
+  const isIngesting = ingestion?.running
+
+  return (
+    <Card>
+      <CardContent className="p-3 space-y-2">
+        <div className="flex items-center gap-4">
+          <Database className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-3 text-sm">
+              <span className="font-medium">Corpus</span>
+              {isLoading ? (
+                <Loader2 className="w-3 h-3 animate-spin text-muted-foreground" />
+              ) : corpusStatus ? (
+                <span className="text-muted-foreground font-mono text-xs">
+                  {corpusStatus.file_count} files / {corpusStatus.segment_count} segments
+                  {corpusStatus.last_updated && (
+                    <> &middot; updated {new Date(corpusStatus.last_updated).toLocaleDateString()}</>
+                  )}
+                </span>
+              ) : (
+                <span className="text-muted-foreground text-xs">Not built yet</span>
+              )}
+            </div>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => rebuildMutation.mutate()}
+            disabled={rebuildMutation.isPending}
+          >
+            <RefreshCw className={cn('w-3.5 h-3.5 mr-1.5', rebuildMutation.isPending && 'animate-spin')} />
+            Rebuild
+          </Button>
+          {rebuildMutation.isSuccess && (
+            <span className="text-xs text-green-600 dark:text-green-400">
+              {rebuildMutation.data.files_ingested} files ingested
+            </span>
+          )}
+        </div>
+
+        {/* Background ingestion progress */}
+        {isIngesting && ingestion && (
+          <div className="flex items-center gap-3 text-xs text-muted-foreground pl-9">
+            <Loader2 className="w-3 h-3 animate-spin text-primary flex-shrink-0" />
+            <span>
+              Ingesting ELAN files: {ingestion.completed}/{ingestion.total}
+              {ingestion.current_file && (
+                <span className="font-mono ml-1.5">{ingestion.current_file}</span>
+              )}
+            </span>
+            <div className="flex-1 h-1 bg-muted rounded-full overflow-hidden max-w-48">
+              <div
+                className="h-full bg-primary transition-all duration-500"
+                style={{ width: `${ingestion.total > 0 ? (ingestion.completed / ingestion.total) * 100 : 0}%` }}
+              />
+            </div>
+          </div>
+        )}
       </CardContent>
     </Card>
   )

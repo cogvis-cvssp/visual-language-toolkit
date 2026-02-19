@@ -17,111 +17,6 @@ export interface VideoDiscoveryResponse {
   total_size_mb: number
 }
 
-// Extraction types
-export interface ExtractionConfig {
-  enable_mediapipe: boolean
-  enable_wilor: boolean
-  enable_nlf: boolean
-  enable_segmentation: boolean
-  mediapipe_hands: boolean
-  mediapipe_face: boolean
-  wilor_checkpoint?: string
-  wilor_detector?: string
-  nlf_checkpoint?: string
-  nlf_smplx_path?: string
-  segmentor_path?: string
-  segmentor_checkpoint?: string
-  device: string
-  batch_size: number
-  skip_existing: boolean
-  output_format: string
-  compress: boolean
-}
-
-export interface StageStatus {
-  name: string
-  status: 'pending' | 'running' | 'completed' | 'failed' | 'skipped'
-  error?: string
-  start_time?: string
-  end_time?: string
-}
-
-export interface ExtractionJob {
-  job_id: string
-  status: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled'
-  created_at: string
-  started_at?: string
-  completed_at?: string
-
-  // Progress - video level
-  total_videos: number
-  processed_videos: number
-  current_video?: string
-  current_stage?: string
-
-  // Progress - frame level
-  current_frame: number
-  total_frames: number
-
-  // Progress - stage level
-  stages: string[]
-  stage_index: number
-  stage_statuses: Record<string, StageStatus>
-
-  // Timing
-  video_start_time?: string
-  estimated_remaining_sec?: number
-
-  // Results
-  successful: string[]
-  failed: Array<{ path: string; error: string }>
-
-  // Stage-level errors
-  stage_errors: Record<string, string>
-
-  // Config
-  input_path: string
-  output_root: string
-  config?: ExtractionConfig
-}
-
-// Pose types
-export interface PoseData {
-  metadata: Record<string, unknown>
-  num_frames: number
-  num_keypoints: number
-  fps: number
-  format: string
-  data: number[][][]  // [frame][keypoint][coordinate]
-  confidence?: number[][]
-}
-
-export interface PoseFrame {
-  frame: number
-  time: number
-  data: number[][]
-  confidence?: number[]
-}
-
-export interface PoseMetadata {
-  format?: string
-  num_frames?: number
-  features?: string[]
-}
-
-// Feature detection types
-export interface DetectedFeatures {
-  video_name: string
-  video_path?: string
-  mediapipe?: string
-  wilor?: string
-  nlf?: string
-  smpl?: string
-  segments?: string
-  angles?: string
-  hamer?: string
-}
-
 // Segment types
 export interface Segment {
   start: number
@@ -138,58 +33,6 @@ export interface SegmentsResponse {
   count: number
 }
 
-// Dataset types
-export interface DatasetInfo {
-  name: string
-  root: string
-  splits: string[]
-  total_samples: number
-  languages: string[]
-  tasks: string[]
-}
-
-export interface SampleInfo {
-  id: string
-  video_path?: string
-  has_video: boolean
-  has_poses: boolean
-  num_segments: number
-  num_glosses: number
-  signer_id?: string
-  duration_sec?: number
-  metadata: Record<string, unknown>
-}
-
-export interface SampleDetail {
-  id: string
-  dataset: string
-  video_path?: string
-  has_video: boolean
-  signer_id?: string
-  glosses: string[]
-  segments: Segment[]
-  num_total_segments: number
-  num_total_glosses: number
-  metadata: Record<string, unknown>
-}
-
-export interface DatasetSamplesResponse {
-  dataset: string
-  split: string
-  samples: SampleInfo[]
-  total: number
-  offset: number
-  limit: number
-  error?: string
-}
-
-// Analysis types
-export interface VocabularyStats {
-  total_tokens: number
-  vocabulary_size: number
-  frequencies: Record<string, number>
-}
-
 // Metrics types — canonical definition, camelCase to match JS conventions.
 // The backend returns snake_case; API layers must transform before returning this type.
 export interface SegmentationMetrics {
@@ -199,161 +42,427 @@ export interface SegmentationMetrics {
   meanIou: number
 }
 
-// UI state types
-export interface TimelineState {
-  currentTime: number
-  duration: number
-  isPlaying: boolean
-  zoom: number
-  selectedSegment?: Segment
+// Corpus types
+export interface CorpusStatus {
+  file_count: number
+  segment_count: number
+  last_updated: string | null
 }
 
-export interface ViewerState {
-  videoPath?: string
-  posePath?: string
-  segmentsPath?: string
-  showPoseOverlay: boolean
-  showSegments: boolean
-  activeView: '2d' | '3d' | 'mesh'
+export interface CorpusSummary {
+  total_files: number
+  total_segments: number
+  vocabulary_size: number
+  signer_count: number
+  total_tiers: number
 }
 
-// Linguistic analysis types
-export interface ConcordanceEntry {
-  sample_id: string
-  left_context: string[]
+export interface GlossFrequency {
+  gloss: string
+  frequency: number
+}
+
+export interface GlossOccurrence {
+  label: string
+  start_ms: number
+  end_ms: number
+  duration_ms: number
+  annotation_id: string
+  confidence: number | null
+  source: string
+  tier: string
+  participant: string
+  file_path: string
+  file_name: string
+  file_stem?: string
+}
+
+export interface GlossDurationStats {
+  count: number
+  mean_ms: number
+  std_ms: number
+  min_ms: number
+  max_ms: number
+  median_ms: number
+}
+
+export interface SignerDurationStats {
+  participant: string
+  count: number
+  mean_ms: number
+  min_ms: number
+  max_ms: number
+}
+
+export interface ConcordanceResult {
+  left: string[]
   target: string
-  right_context: string[]
-  start_time?: number
-  end_time?: number
+  right: string[]
+  start_ms: number
+  end_ms: number
+  tier: string
+  file_path: string
+  file_name: string
 }
 
-export interface NgramEntry {
+export interface NgramResult {
   ngram: string[]
   frequency: number
 }
 
-export interface CooccurrenceEntry {
-  gloss1: string
-  gloss2: string
+export interface CooccurrenceResult {
+  label: string
   count: number
-  pmi?: number
 }
 
-export interface DurationStats {
+// Corpus vocabulary stats
+export interface CorpusVocabularyResponse {
+  vocabulary_size: number
+  total_tokens: number
+  frequencies: Record<string, number>
+}
+
+// Corpus co-occurrence matrix
+export interface CorpusCooccurrenceMatrixResponse {
+  glosses: string[]
+  matrix: number[][]
+  frequencies: Record<string, number>
+}
+
+// Corpus duration analysis
+export interface CorpusDurationStatsItem {
   gloss: string
   count: number
-  mean_duration: number
-  std_duration: number
-  min_duration: number
-  max_duration: number
+  mean_ms: number
+  std_ms: number
+  min_ms: number
+  max_ms: number
+  median_ms: number
 }
 
-export interface MinimalPair {
+export interface CorpusDurationAnalysisResponse {
+  items: CorpusDurationStatsItem[]
+  total_glosses: number
+}
+
+// Corpus minimal pairs
+export interface CorpusMinimalPairItem {
   gloss1: string
   gloss2: string
-  distance: number
-  difference_type: string
+  similarity: number
 }
 
-// Quality metrics types
-export interface QualityMetrics {
-  video_path: string
-  hand_detection_rate: number
-  body_detection_rate: number
-  mean_confidence: number
-  problem_frames: number[]
-  total_frames: number
+export interface CorpusMinimalPairsResponse {
+  vocabulary_size: number
+  total_pairs: number
+  similarity_threshold: number
+  pairs: CorpusMinimalPairItem[]
 }
 
-// API health types
-export interface ApiHealthStatus {
-  status: 'healthy' | 'degraded' | 'unhealthy'
-  version: string
-  timestamp: string
-  services: {
-    database: boolean
-    extraction: boolean
-    segmentation: boolean
-  }
+// Workspace gloss comparison
+export interface WorkspaceGlossComparison {
+  workspace: string
+  db_path: string
+  count: number
+  mean_ms: number
+  std_ms: number
+  min_ms: number
+  max_ms: number
+  median_ms: number
 }
 
-// Feature connection types
-export interface FeatureSource {
-  path: string
-  feature_types: string[]
-  naming_pattern: string
+// Dashboard types
+export interface SignerTokenCount {
+  signer: string
+  tokens: number
 }
 
-export interface FeatureConnectionConfig {
-  dataset_name: string
-  feature_sources: FeatureSource[]
-  last_scan: string | null
+export interface DashboardStats {
+  total_files: number
+  total_segments: number
+  vocabulary_size: number
+  signer_count: number
+  unique_tier_names: number
+  total_tokens: number
+  hapax_count: number
+  dis_legomena_count: number
+  avg_signs_per_file: number
+  avg_duration_ms: number
+  median_duration_ms: number
+  total_duration_sec: number
+  ttr: number
+  top_signers: SignerTokenCount[]
 }
 
-export interface FeatureAvailability {
-  sample_id: string
-  available: Record<string, string>  // feature_type -> file path
-  missing: string[]
+export interface FrequencyDistributionItem {
+  rank: number
+  gloss: string
+  frequency: number
 }
 
-export interface FeatureSummary {
-  dataset_name: string
-  total_samples: number
-  feature_counts: Record<string, number>  // feature_type -> count
-  last_scan: string | null
-}
-
-export interface ExtractionStep {
-  order: number
-  feature_type: string
-  sample_count: number
-  sample_ids: string[]  // Limited to first 100 for display
-  depends_on: string[]
-  is_extraction: boolean
-}
-
-export interface ExtractionPlan {
-  target_features: string[]
-  steps: ExtractionStep[]
-  total_samples: number
-  total_extractions: number
-}
-
-export interface FeatureScanJob {
-  job_id: string
-  dataset_name: string
-  status: 'pending' | 'running' | 'completed' | 'failed'
-  progress: number  // 0-100
-  total_samples: number
-  scanned_samples: number
-  error?: string
-}
-
-export interface NamingPatternDetection {
-  pattern: string
-  example: string
+export interface DurationHistogramBin {
+  bin_start: number
+  bin_end: number
   count: number
 }
 
-// Embedding visualization types
-export interface EmbeddingPoint {
-  sample_id: string
-  x: number
-  y: number
-  z?: number
-  gloss: string | null
-  signer_id: string | null
-  video_path: string | null
-  cluster_id: number
-  label: string
+// Lexical richness types
+export interface LexicalRichness {
+  total_tokens: number
+  vocabulary_size: number
+  ttr: number
+  hapax_count: number
+  hapax_pct: number
+  dis_legomena_count: number
+  dis_legomena_pct: number
+  yules_k: number
+  simpsons_d: number
+  brunets_w: number
+  honores_r: number
+  mattr: number
+  mattr_window: number
 }
 
-export interface VisualizationResponse {
-  dataset_name: string
-  projection_method: string
-  num_points: number
-  points: EmbeddingPoint[]
-  unique_labels: string[]
-  explained_variance?: number[]
-  statistics: Record<string, unknown>
+export interface SignerRichnessItem {
+  participant: string
+  total_tokens: number
+  vocabulary_size: number
+  ttr: number
+  hapax_count: number
+  mattr: number
+  yules_k: number
+}
+
+// Transition types
+export interface SignEntropyItem {
+  sign: string
+  entropy: number
+  predictability: number
+}
+
+export interface TransitionsResponse {
+  signs: string[]
+  matrix: number[][]
+  entropy_scores: SignEntropyItem[]
+  frequencies: Record<string, number>
+}
+
+// Fluency types
+export interface FileFluencyStats {
+  file_name: string
+  file_stem: string
+  sign_count: number
+  span_sec: number
+  signs_per_min: number
+  avg_sign_duration_ms: number
+  pause_count: number
+  avg_pause_ms: number
+  median_pause_ms: number
+}
+
+export interface DurationFrequencyItem {
+  gloss: string
+  frequency: number
+  mean_duration_ms: number
+}
+
+export interface FluencyResponse {
+  file_stats: FileFluencyStats[]
+  pause_histogram: DurationHistogramBin[]
+  duration_vs_frequency: DurationFrequencyItem[]
+  global_avg_pause_ms: number
+  global_median_pause_ms: number
+}
+
+export interface SignerFluencyItem {
+  participant: string
+  sign_count: number
+  signs_per_min: number
+  avg_sign_duration_ms: number
+  avg_pause_ms: number
+}
+
+// Universal search types
+export interface SearchResultFile {
+  file_id: number
+  path: string
+  name: string
+  stem: string
+  segment_count: number
+  signers: string[]
+}
+
+export interface SearchResultGloss {
+  gloss: string
+  count: number
+  file_count: number
+  sample_file_path: string | null
+  sample_file_name: string | null
+}
+
+export interface SearchResultSigner {
+  participant: string
+  file_count: number
+  segment_count: number
+}
+
+export interface SearchResultMetadata {
+  key: string
+  value: string
+  file_count: number
+  source: string
+}
+
+export interface UniversalSearchResponse {
+  query: string
+  files: SearchResultFile[]
+  glosses: SearchResultGloss[]
+  signers: SearchResultSigner[]
+  metadata: SearchResultMetadata[]
+}
+
+// Available tier (for cross-tier tools)
+export interface AvailableTier {
+  tier_id: string
+  linguistic_type: string | null
+  segment_count: number
+  file_count: number
+  suggested_category: string
+}
+
+// Multi-tier concordance
+export interface OverlappingAnnotation {
+  tier: string
+  label: string
+  start_ms: number
+  end_ms: number
+  overlap_pct: number
+}
+
+export interface MultiTierHit {
+  anchor_label: string
+  anchor_tier: string
+  start_ms: number
+  end_ms: number
+  file_name: string
+  file_path: string
+  participant: string
+  overlapping: OverlappingAnnotation[]
+}
+
+export interface MultiTierConcordanceResponse {
+  target: string
+  hits: MultiTierHit[]
+  total_hits: number
+}
+
+// Non-manual co-occurrence
+export interface NonManualForm {
+  tier_label: string
+  count: number
+}
+
+export interface SignNonManualStats {
+  sign: string
+  total_count: number
+  with_nonmanual: number
+  nonmanual_rate: number
+  forms: NonManualForm[]
+}
+
+export interface NonManualCooccurrenceResponse {
+  signs: SignNonManualStats[]
+  total_signs_analyzed: number
+  overall_nm_rate: number
+}
+
+// Constructed action
+export interface SignFrequencyItem {
+  sign: string
+  freq: number
+}
+
+export interface CAVocabSummary {
+  total_tokens: number
+  vocabulary_size: number
+  top_signs: SignFrequencyItem[]
+  avg_sign_duration_ms: number
+}
+
+export interface DistinctiveSign {
+  sign: string
+  inside_freq: number
+  outside_freq: number
+  ratio: number
+  direction: string
+}
+
+export interface ConstructedActionResponse {
+  ca_spans: number
+  files_with_ca: number
+  total_ca_duration_ms: number
+  inside: CAVocabSummary
+  outside: CAVocabSummary
+  distinctive_signs: DistinctiveSign[]
+}
+
+// Clause structure
+export interface ClauseTypeStats {
+  type: string
+  tier: string
+  count: number
+  avg_duration_ms: number
+  avg_signs_per_clause: number
+  vocabulary_size: number
+  top_signs: SignFrequencyItem[]
+}
+
+export interface ClauseStructureResponse {
+  clause_types: ClauseTypeStats[]
+  total_clauses: number
+  avg_signs_per_clause: number
+}
+
+// Semantic similarity
+export interface SemanticCluster {
+  category: string
+  glosses: string[]
+  synset_name: string
+}
+
+export interface SimilarPair {
+  gloss1: string
+  gloss2: string
+  similarity: number
+  relation_type: string
+}
+
+export interface SemanticSimilarityResponse {
+  clusters: SemanticCluster[]
+  pairs: SimilarPair[]
+  wordnet_matched: number
+  unmatched: number
+}
+
+// Cross-tier co-occurrence
+export interface CrossTierCooccurrenceResponse {
+  row_labels: string[]
+  col_labels: string[]
+  matrix: number[][]
+  row_frequencies: Record<string, number>
+  col_frequencies: Record<string, number>
+  total_overlaps: number
+  row_tier_ids: string[]
+  col_tier_ids: string[]
+}
+
+// Processing types
+export interface ProcessingJob {
+  job_id: string
+  status: string
+  created_at: string
+  total_videos: number
+  processed_videos: number
+  type: string
+  model: string
 }

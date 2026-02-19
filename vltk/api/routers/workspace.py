@@ -27,6 +27,7 @@ import asyncio
 import json
 import logging
 import shutil
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -35,9 +36,12 @@ from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from vltk.api.dependencies import safe_error_detail, validate_path
 from vltk.api.models import (
+    AddFolderRequest,
     AddVideoRefRequest,
     CreateWorkspaceRequest,
     DetachVideoRequest,
+    DiscoverDirectoryRequest,
+    DiscoverDirectoryResponse,
     RenameWorkspaceRequest,
     SwitchWorkspaceRequest,
     VideoRef,
@@ -72,9 +76,12 @@ ALL_EXTENSIONS: frozenset[str] = (
     VIDEO_EXTENSIONS | ELAN_EXTENSIONS | FEATURE_EXTENSIONS
 )
 
-MAX_SCAN_DEPTH = 3
+MAX_SCAN_DEPTH = 10
 MAX_UPLOAD_SIZE_MB = 500
 MAX_WORKSPACES = 50
+
+# Threading event used to cancel an in-progress scan
+_scan_cancel = threading.Event()
 
 # Known feature-type suffixes (order matters: longer suffixes first)
 _FEATURE_SUFFIXES: tuple[tuple[str, str], ...] = (
@@ -98,6 +105,19 @@ def _detect_feature_type(filename: str) -> str | None:
         if stem.endswith(suffix):
             return ftype
     return None
+
+
+# ---------------------------------------------------------------------------
+# Background ingestion status tracking
+# ---------------------------------------------------------------------------
+
+_ingestion_status: dict[str, Any] = {
+    "running": False,
+    "total": 0,
+    "completed": 0,
+    "failed": 0,
+    "current_file": None,
+}
 
 
 # Persistence / upload paths (under user home)
@@ -139,6 +159,10 @@ def _file_info(path: Path, file_type: str) -> WorkspaceFileInfo:
 # ---------------------------------------------------------------------------
 
 
+class ScanCancelled(Exception):
+    """Raised when a scan is cancelled by the user."""
+
+
 def _scan_directory(
     root: Path, recursive: bool
 ) -> tuple[
@@ -150,6 +174,8 @@ def _scan_directory(
 
     When *recursive* is ``True`` the walk is bounded to ``MAX_SCAN_DEPTH``
     levels below *root* to avoid runaway traversal.
+
+    Raises ``ScanCancelled`` if ``_scan_cancel`` is set during traversal.
     """
     videos: list[WorkspaceFileInfo] = []
     elan_files: list[WorkspaceFileInfo] = []
@@ -158,6 +184,8 @@ def _scan_directory(
     root_depth = len(root.parts)
 
     def _visit(directory: Path) -> None:
+        if _scan_cancel.is_set():
+            raise ScanCancelled()
         depth = len(directory.parts) - root_depth
         if recursive and depth > MAX_SCAN_DEPTH:
             return
@@ -168,6 +196,8 @@ def _scan_directory(
             return
 
         for entry in entries:
+            if _scan_cancel.is_set():
+                raise ScanCancelled()
             if entry.name.startswith("."):
                 continue
             if entry.is_dir():
@@ -320,6 +350,8 @@ class WorkspacesManager:
         # In-memory cache of scan results for the active workspace.
         # Keys: matches, unmatched_videos, unmatched_elan, features, upload_dir
         self._scan_cache: dict[str, Any] = self._empty_scan_cache()
+        # Lazy-opened CorpusDB per workspace name
+        self._corpus_dbs: dict[str, Any] = {}
 
     @staticmethod
     def _empty_scan_cache() -> dict[str, Any]:
@@ -477,6 +509,10 @@ class WorkspacesManager:
             raise HTTPException(
                 404, f"Workspace '{name}' not found"
             )
+        # Close old corpus DB before switching
+        old_name = self._data.active_workspace
+        if old_name and old_name != name:
+            self.close_corpus_db(old_name)
         self._data.active_workspace = name
         ws = self._data.workspaces[name]
         ws.last_accessed = _now_iso()
@@ -488,6 +524,17 @@ class WorkspacesManager:
             raise HTTPException(
                 404, f"Workspace '{name}' not found"
             )
+        # Close and remove corpus DB
+        self.close_corpus_db(name)
+        # Remove workspace data directory (contains corpus.db)
+        ws_dir = _VLTK_DIR / "workspaces" / name
+        if ws_dir.is_dir():
+            try:
+                shutil.rmtree(ws_dir, ignore_errors=True)
+            except Exception:
+                logger.exception(
+                    "Failed to remove workspace dir: %s", ws_dir
+                )
         del self._data.workspaces[name]
         if self._data.active_workspace == name:
             # Switch to another workspace if available
@@ -508,6 +555,17 @@ class WorkspacesManager:
             raise HTTPException(
                 409, f"Workspace '{new_name}' already exists"
             )
+        # Close old corpus DB, rename directory
+        self.close_corpus_db(old_name)
+        old_dir = _VLTK_DIR / "workspaces" / old_name
+        new_dir = _VLTK_DIR / "workspaces" / new_name
+        if old_dir.is_dir():
+            try:
+                old_dir.rename(new_dir)
+            except OSError:
+                logger.exception(
+                    "Failed to rename workspace dir"
+                )
         ws = self._data.workspaces.pop(old_name)
         ws.name = new_name
         self._data.workspaces[new_name] = ws
@@ -551,6 +609,39 @@ class WorkspacesManager:
                 ref.detached = False
                 return
         ws.video_refs.append(VideoRef(path=video_path, detached=False))
+
+    # -- Corpus DB management -----------------------------------------------
+
+    def get_corpus_db(self):
+        """Return (or lazy-open) the CorpusDB for the active workspace."""
+        from vltk.db.corpus import CorpusDB
+
+        ws = self._require_active()
+        name = ws.name
+        if name not in self._corpus_dbs:
+            ws_dir = _VLTK_DIR / "workspaces" / name
+            ws_dir.mkdir(parents=True, exist_ok=True)
+            db_path = ws_dir / "corpus.db"
+            self._corpus_dbs[name] = CorpusDB(db_path)
+        return self._corpus_dbs[name]
+
+    def get_corpus_db_by_name(self, name: str):
+        """Return (or lazy-open) the CorpusDB for any workspace by name."""
+        from vltk.db.corpus import CorpusDB
+
+        if name not in self._corpus_dbs:
+            ws_dir = _VLTK_DIR / "workspaces" / name
+            db_path = ws_dir / "corpus.db"
+            if not db_path.exists():
+                raise ValueError(f"No corpus DB for workspace '{name}'")
+            self._corpus_dbs[name] = CorpusDB(db_path)
+        return self._corpus_dbs[name]
+
+    def close_corpus_db(self, name: str) -> None:
+        """Close and remove the CorpusDB for *name*."""
+        db = self._corpus_dbs.pop(name, None)
+        if db is not None:
+            db.close()
 
     # -- Scan & match helpers -----------------------------------------------
 
@@ -699,30 +790,46 @@ async def _scan_and_match_active(
 
     This is the shared core logic for scan, rescan, upload, etc.
     """
+    _scan_cancel.clear()
+
     ws = _manager._require_active()
     ws.last_accessed = _now_iso()
 
     folder = ws.folder_path
     recursive = ws.scan_config.get("recursive", True)
 
-    if folder and Path(folder).is_dir():
-        videos, elan_files, feature_files = await asyncio.to_thread(
-            _scan_directory, Path(folder), recursive
-        )
-    else:
-        videos, elan_files, feature_files = [], [], []
-
-    # Include uploads directory if present and different from root
-    upload_dir = _manager._scan_cache.get("upload_dir")
-    if include_uploads and upload_dir:
-        upload_path = Path(upload_dir)
-        if upload_path.is_dir() and str(upload_path) != folder:
-            uv, ue, uf = await asyncio.to_thread(
-                _scan_directory, upload_path, False
+    try:
+        if folder and Path(folder).is_dir():
+            videos, elan_files, feature_files = await asyncio.to_thread(
+                _scan_directory, Path(folder), recursive
             )
-            videos.extend(uv)
-            elan_files.extend(ue)
-            feature_files.extend(uf)
+        else:
+            videos, elan_files, feature_files = [], [], []
+
+        # Scan additional folders
+        for extra in getattr(ws, "additional_folders", []):
+            extra_path = Path(extra)
+            if extra_path.is_dir():
+                ev, ee, ef = await asyncio.to_thread(
+                    _scan_directory, extra_path, recursive
+                )
+                videos.extend(ev)
+                elan_files.extend(ee)
+                feature_files.extend(ef)
+
+        # Include uploads directory if present and different from root
+        upload_dir = _manager._scan_cache.get("upload_dir")
+        if include_uploads and upload_dir:
+            upload_path = Path(upload_dir)
+            if upload_path.is_dir() and str(upload_path) != folder:
+                uv, ue, uf = await asyncio.to_thread(
+                    _scan_directory, upload_path, False
+                )
+                videos.extend(uv)
+                elan_files.extend(ue)
+                feature_files.extend(uf)
+    except ScanCancelled:
+        raise HTTPException(499, "Scan cancelled")
 
     # Merge discovered videos with stored refs (respects detach state)
     active_videos = _manager.merge_video_refs(ws, videos)
@@ -736,7 +843,82 @@ async def _scan_and_match_active(
     )
     await asyncio.to_thread(_manager.save)
 
+    # Auto-ingest new/changed .eaf files into the corpus DB (background)
+    asyncio.get_running_loop().create_task(_auto_ingest_eaf(elan_files))
+
     return _manager.build_response()
+
+
+async def _auto_ingest_eaf(
+    elan_files: list[WorkspaceFileInfo],
+) -> None:
+    """Ingest discovered .eaf files into the active workspace's corpus DB.
+
+    Runs as a background task. Skips files whose mtime hasn't changed
+    (handled inside CorpusDB).
+    """
+    if not elan_files:
+        return
+
+    _ingestion_status["running"] = True
+    _ingestion_status["total"] = len(elan_files)
+    _ingestion_status["completed"] = 0
+    _ingestion_status["failed"] = 0
+    _ingestion_status["current_file"] = None
+
+    try:
+        db = _manager.get_corpus_db()
+        for ef in elan_files:
+            _ingestion_status["current_file"] = ef.name
+            try:
+                await asyncio.to_thread(db.ingest_eaf, ef.path)
+            except Exception:
+                _ingestion_status["failed"] += 1
+                logger.warning("Failed to ingest %s", ef.path, exc_info=True)
+            _ingestion_status["completed"] += 1
+    except Exception:
+        logger.warning(
+            "Auto-ingest of .eaf files into corpus DB failed",
+            exc_info=True,
+        )
+    finally:
+        _ingestion_status["running"] = False
+        _ingestion_status["current_file"] = None
+
+
+# ============================================================================
+# Directory browsing
+# ============================================================================
+
+
+@router.get("/browse")
+async def browse_directory(path: str = "/"):
+    """List subdirectories and file counts at a given path for directory browsing."""
+    target = validate_path(path, must_exist=True)
+    if not target.is_dir():
+        raise HTTPException(400, "Path must be a directory")
+
+    dirs: list[dict[str, str | int]] = []
+    file_counts = {"video": 0, "elan": 0, "other": 0}
+
+    try:
+        for entry in sorted(target.iterdir()):
+            if entry.name.startswith("."):
+                continue
+            if entry.is_dir():
+                dirs.append({"name": entry.name, "path": str(entry)})
+            elif entry.is_file():
+                ext = entry.suffix.lower()
+                if ext in VIDEO_EXTENSIONS:
+                    file_counts["video"] += 1
+                elif ext in ELAN_EXTENSIONS:
+                    file_counts["elan"] += 1
+                else:
+                    file_counts["other"] += 1
+    except PermissionError:
+        raise HTTPException(403, "Permission denied")
+
+    return {"path": str(target), "dirs": dirs, "file_counts": file_counts}
 
 
 # ============================================================================
@@ -749,6 +931,83 @@ async def list_workspaces():
     """List all workspaces with summary info."""
     _ensure_loaded()
     return _manager.list_workspaces()
+
+
+@router.post("/cancel-scan")
+async def cancel_scan():
+    """Cancel any in-progress directory scan."""
+    _scan_cancel.set()
+    return {"status": "cancelled"}
+
+
+@router.post("/discover", response_model=DiscoverDirectoryResponse)
+async def discover_directory(request: DiscoverDirectoryRequest):
+    """Read-only scan of a directory. Returns discovered files without creating a workspace."""
+    _scan_cancel.clear()
+    root = validate_path(request.folder_path, must_exist=True)
+    if not root.is_dir():
+        raise HTTPException(400, "Path must be a directory")
+
+    try:
+        videos, elan_files, feature_files = await asyncio.to_thread(
+            _scan_directory, root, request.recursive
+        )
+    except ScanCancelled:
+        raise HTTPException(499, "Scan cancelled")
+    matches, unmatched_videos, unmatched_elan = _auto_match(
+        videos, elan_files, feature_files, {}
+    )
+
+    total_videos = len(matches) + len(unmatched_videos)
+    total_elan = sum(1 for m in matches if m.elan is not None) + len(unmatched_elan)
+    matched_count = sum(1 for m in matches if m.elan is not None)
+
+    return DiscoverDirectoryResponse(
+        path=str(root),
+        videos=videos,
+        elan_files=elan_files,
+        feature_files=feature_files,
+        matches=matches,
+        unmatched_videos=unmatched_videos,
+        unmatched_elan=unmatched_elan,
+        counts={
+            "videos": total_videos,
+            "elan": total_elan,
+            "matched": matched_count,
+            "features": len(feature_files),
+        },
+    )
+
+
+@router.get("/{name}/matches")
+async def get_workspace_matches(name: str):
+    """Return video/ELAN matches for any workspace by name (read-only, no switch)."""
+    _ensure_loaded()
+    if name not in _manager._data.workspaces:
+        raise HTTPException(404, f"Workspace '{name}' not found")
+
+    ws = _manager._data.workspaces[name]
+    folder = ws.folder_path
+    recursive = ws.scan_config.get("recursive", True)
+
+    if not folder or not Path(folder).is_dir():
+        return {"matches": []}
+
+    videos, elan_files, feature_files = await asyncio.to_thread(
+        _scan_directory, Path(folder), recursive
+    )
+
+    # Filter out detached videos
+    detached_paths = {ref.path for ref in ws.video_refs if ref.detached}
+    active_videos = [v for v in videos if v.path not in detached_paths]
+
+    matches, _, _ = _auto_match(
+        active_videos, elan_files, feature_files, ws.manual_overrides
+    )
+
+    return {
+        "matches": [m.model_dump() for m in matches],
+    }
 
 
 @router.post("/create", response_model=WorkspaceScanResponse)
@@ -765,7 +1024,19 @@ async def create_workspace(request: CreateWorkspaceRequest):
     )
     await asyncio.to_thread(_manager.save)
 
-    return await _scan_and_match_active()
+    response = await _scan_and_match_active()
+
+    # If specific videos were selected, detach the rest
+    if request.selected_video_paths is not None:
+        selected = set(request.selected_video_paths)
+        ws = _manager._require_active()
+        for ref in ws.video_refs:
+            if ref.path not in selected:
+                ref.detached = True
+        await asyncio.to_thread(_manager.save)
+        response = await _scan_and_match_active()
+
+    return response
 
 
 @router.post("/switch", response_model=WorkspaceScanResponse)
@@ -781,12 +1052,13 @@ async def switch_workspace(request: SwitchWorkspaceRequest):
 
 @router.delete("/clear")
 async def clear_workspace():
-    """Clear the active workspace and optionally remove uploaded files."""
+    """Clear ALL workspaces and optionally remove uploaded files."""
     _ensure_loaded()
 
-    ws = _manager.active
-    if ws is not None:
-        _manager.delete_workspace(ws.name)
+    # Delete every workspace (not just the active one)
+    all_names = list(_manager._data.workspaces.keys())
+    for name in all_names:
+        _manager.delete_workspace(name)
 
     _manager._scan_cache = _manager._empty_scan_cache()
 
@@ -854,6 +1126,25 @@ async def add_video_ref(request: AddVideoRefRequest):
     return await _scan_and_match_active()
 
 
+@router.post("/add-folder", response_model=WorkspaceScanResponse)
+async def add_folder(request: AddFolderRequest):
+    """Add an additional source folder to the active workspace."""
+    _ensure_loaded()
+    root = validate_path(request.folder_path, must_exist=True)
+    if not root.is_dir():
+        raise HTTPException(400, "Path must be a directory")
+
+    ws = _manager._require_active()
+    folder_str = str(root)
+
+    # Don't add duplicates
+    if folder_str != ws.folder_path and folder_str not in ws.additional_folders:
+        ws.additional_folders.append(folder_str)
+        await asyncio.to_thread(_manager.save)
+
+    return await _scan_and_match_active()
+
+
 # ============================================================================
 # Existing endpoints (adapted to multi-workspace)
 # ============================================================================
@@ -894,6 +1185,12 @@ async def workspace_status():
     return _manager.build_response()
 
 
+@router.get("/ingestion-status")
+async def ingestion_status():
+    """Return the status of background EAF corpus ingestion."""
+    return _ingestion_status
+
+
 @router.patch("/match", response_model=WorkspaceScanResponse)
 async def manual_match(request: WorkspaceManualMatchRequest):
     """Manually pair (or unpair) a video with an ELAN file.
@@ -928,6 +1225,42 @@ async def manual_match(request: WorkspaceManualMatchRequest):
     return _manager.build_response()
 
 
+async def _save_upload(file: UploadFile, dest: Path) -> int:
+    """Save an uploaded file to *dest* without blocking the event loop.
+
+    Returns the number of bytes written.  Raises ``HTTPException`` on
+    size-limit violations or I/O errors.
+    """
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    max_bytes = MAX_UPLOAD_SIZE_MB * 1024 * 1024
+
+    def _write_file() -> int:
+        size = 0
+        with open(dest, "wb") as out:
+            while True:
+                chunk = file.file.read(1024 * 1024)
+                if not chunk:
+                    break
+                size += len(chunk)
+                if size > max_bytes:
+                    raise ValueError(
+                        f"File exceeds {MAX_UPLOAD_SIZE_MB} MB limit"
+                    )
+                out.write(chunk)
+        return size
+
+    try:
+        return await asyncio.to_thread(_write_file)
+    except ValueError as exc:
+        dest.unlink(missing_ok=True)
+        raise HTTPException(413, str(exc)) from exc
+    except Exception as exc:
+        dest.unlink(missing_ok=True)
+        raise HTTPException(
+            500, safe_error_detail("Upload failed", exc)
+        ) from exc
+
+
 @router.post("/upload", response_model=WorkspaceScanResponse)
 async def upload_file(file: UploadFile = File(...)):
     """Upload a video or ELAN file into the workspace upload directory.
@@ -946,37 +1279,50 @@ async def upload_file(file: UploadFile = File(...)):
             f"Unsupported file extension: {ext}. Allowed: {allowed}",
         )
 
-    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     dest = UPLOAD_DIR / safe_name
-
-    try:
-        size = 0
-        max_bytes = MAX_UPLOAD_SIZE_MB * 1024 * 1024
-        with open(dest, "wb") as out:
-            while True:
-                chunk = await file.read(1024 * 1024)
-                if not chunk:
-                    break
-                size += len(chunk)
-                if size > max_bytes:
-                    out.close()
-                    dest.unlink(missing_ok=True)
-                    raise HTTPException(
-                        413,
-                        f"File exceeds {MAX_UPLOAD_SIZE_MB} MB limit",
-                    )
-                out.write(chunk)
-    except HTTPException:
-        raise
-    except Exception as exc:
-        dest.unlink(missing_ok=True)
-        raise HTTPException(
-            500, safe_error_detail("Upload failed", exc)
-        ) from exc
+    await _save_upload(file, dest)
 
     _ensure_loaded()
 
     # Ensure an active workspace exists
+    if _manager.active is None:
+        _manager.create_workspace(
+            "Default", str(UPLOAD_DIR), recursive=True
+        )
+
+    _manager._scan_cache["upload_dir"] = str(UPLOAD_DIR)
+
+    return await _scan_and_match_active()
+
+
+@router.post("/upload-batch", response_model=WorkspaceScanResponse)
+async def upload_batch(files: list[UploadFile] = File(...)):
+    """Upload multiple files, save all, then rescan once.
+
+    This avoids the N-rescans problem of calling ``/upload`` in a loop.
+    """
+    if not files:
+        raise HTTPException(400, "No files provided")
+
+    for file in files:
+        if file.filename is None:
+            raise HTTPException(400, "Filename is required")
+
+        safe_name = sanitize_filename(file.filename)
+        ext = Path(safe_name).suffix.lower()
+        if ext not in ALL_EXTENSIONS:
+            allowed = ", ".join(sorted(ALL_EXTENSIONS))
+            raise HTTPException(
+                400,
+                f"Unsupported file extension: {ext}. "
+                f"Allowed: {allowed}",
+            )
+
+        dest = UPLOAD_DIR / safe_name
+        await _save_upload(file, dest)
+
+    _ensure_loaded()
+
     if _manager.active is None:
         _manager.create_workspace(
             "Default", str(UPLOAD_DIR), recursive=True
