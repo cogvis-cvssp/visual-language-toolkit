@@ -45,6 +45,9 @@ class JobType(str, Enum):
     EXTRACTION = "extraction"
     EMBEDDING = "embedding"
     SEGMENTATION = "segmentation"
+    SIGNREP_DICTIONARY = "signrep_dictionary"
+    SIGNREP_CONTINUOUS = "signrep_continuous"
+    SIGNREP_SPOTTING = "signrep_spotting"
 
 
 class JobStatus(str, Enum):
@@ -713,7 +716,14 @@ async def cancel_job(job_id: str):
         )
 
     # Force GPU memory release if this is a GPU job
-    if job.job_type in (JobType.EXTRACTION, JobType.EMBEDDING, JobType.SEGMENTATION):
+    if job.job_type in (
+        JobType.EXTRACTION,
+        JobType.EMBEDDING,
+        JobType.SEGMENTATION,
+        JobType.SIGNREP_DICTIONARY,
+        JobType.SIGNREP_CONTINUOUS,
+        JobType.SIGNREP_SPOTTING,
+    ):
         release_gpu_memory()
 
     return CancelJobResponse(

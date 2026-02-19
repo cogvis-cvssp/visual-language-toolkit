@@ -81,3 +81,21 @@ class Model(nn.Module):
             "cls_head": cls_y,
             "cls_active": cls_active,
         }
+
+    def inference_forward(self, imgs, need_active=True):
+        """Fast inference path that skips intermediates and cls_head.
+
+        Uses backbone eval=True path which calls Hiera.forward with
+        return_intermediates=False, skipping all reroll operations at
+        stage boundaries and the cls_head (pose/keypoint projections).
+
+        Returns raw backbone latent features (768-dim). The fc projection
+        head is only computed internally when need_active=True (the
+        active_head takes fc output as input) but is never exposed.
+        """
+        latent = self.backbone(imgs, mask_ratio=0.0, eval=True)
+        result = {"latent": latent}
+        if need_active:
+            projected = self.fc(latent)
+            result["cls_active"] = self.active_head(projected)
+        return result
