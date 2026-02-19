@@ -155,6 +155,7 @@ from vltk.api.routers import (
     search_router,
     segments_router,
     settings_router,
+    signrep_router,
     videos_router,
     visualization_router,
     workspace_router,
@@ -177,6 +178,7 @@ app.include_router(admin_router)
 app.include_router(visualization_router)
 app.include_router(workspace_router)
 app.include_router(audio_router)
+app.include_router(signrep_router)
 
 # ============================================================================
 # Startup Events

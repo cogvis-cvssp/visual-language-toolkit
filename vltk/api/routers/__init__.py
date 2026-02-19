@@ -17,6 +17,7 @@ from vltk.api.routers.poses import router as poses_router
 from vltk.api.routers.search import router as search_router
 from vltk.api.routers.segments import router as segments_router
 from vltk.api.routers.settings import router as settings_router
+from vltk.api.routers.signrep import router as signrep_router
 from vltk.api.routers.videos import router as videos_router
 from vltk.api.routers.visualization import router as visualization_router
 from vltk.api.routers.workspace import router as workspace_router
@@ -35,6 +36,7 @@ __all__ = [
     "search_router",
     "segments_router",
     "settings_router",
+    "signrep_router",
     "videos_router",
     "visualization_router",
     "workspace_router",
