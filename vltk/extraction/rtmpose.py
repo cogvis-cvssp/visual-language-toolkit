@@ -34,6 +34,17 @@ from vltk.extraction.base import (
 logger = logging.getLogger(__name__)
 
 
+def _to_numpy_batch(batch: Any) -> np.ndarray:
+    """Convert a decord/torch batch object to a numpy array."""
+    if hasattr(batch, "asnumpy"):
+        return batch.asnumpy()
+    if hasattr(batch, "detach"):
+        return batch.detach().cpu().numpy()
+    if hasattr(batch, "numpy"):
+        return batch.numpy()
+    return np.asarray(batch)
+
+
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
@@ -177,7 +188,7 @@ class RTMPoseExtractor(PoseExtractor):
             for batch_start in range(0, total_frames, batch_size):
                 batch_indices = frame_ids[batch_start : batch_start + batch_size]
                 batch = vr.get_batch(batch_indices)
-                frames_np = list(batch.asnumpy())
+                frames_np = list(_to_numpy_batch(batch))
 
                 batch_result = self._processor.process_frames(
                     frames_np, batch_indices,

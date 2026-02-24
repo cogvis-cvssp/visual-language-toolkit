@@ -20,6 +20,17 @@ from tqdm import tqdm
 logger = logging.getLogger(__name__)
 
 
+def _to_numpy_batch(batch: object) -> np.ndarray:
+    """Convert a decord/torch batch object to a numpy array."""
+    if hasattr(batch, "asnumpy"):
+        return batch.asnumpy()  # type: ignore[no-any-return]
+    if hasattr(batch, "detach"):
+        return batch.detach().cpu().numpy()  # type: ignore[no-any-return]
+    if hasattr(batch, "numpy"):
+        return batch.numpy()  # type: ignore[no-any-return]
+    return np.asarray(batch)
+
+
 @dataclass
 class DepthExtractionConfig:
     """Configuration for Video Depth Anything extraction."""
@@ -186,7 +197,7 @@ class DepthExtractor:
             disable=not cfg.device.startswith("cuda"),
         ):
             chunk_idxs = frames_idx[i : i + frame_step]
-            frames = vid.get_batch(chunk_idxs).asnumpy()
+            frames = _to_numpy_batch(vid.get_batch(chunk_idxs))
 
             depth_maps = self._model.infer_video_depth(
                 frames,

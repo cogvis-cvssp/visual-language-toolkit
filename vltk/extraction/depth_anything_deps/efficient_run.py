@@ -9,6 +9,18 @@ from utils.dc_utils import read_video_frames, save_video
 from tqdm import tqdm
 from pathlib import Path
 
+
+def _to_numpy_batch(batch):
+    """Convert a decord/torch batch object to a numpy array."""
+    if hasattr(batch, "asnumpy"):
+        return batch.asnumpy()
+    if hasattr(batch, "detach"):
+        return batch.detach().cpu().numpy()
+    if hasattr(batch, "numpy"):
+        return batch.numpy()
+    return np.asarray(batch)
+
+
 def read_kp_from_h5(kp_path):
     with h5py.File(kp_path, 'r') as hf:
         print('Attributes:')
@@ -151,7 +163,7 @@ if __name__ == '__main__':
         person_inv_frame_map[person_id] = {frame_idx: order_idx for order_idx, frame_idx in enumerate(output_kps['people'][person_id]['successful_frames'])}
 
     for i in tqdm(range(0, len(frames_idx), frame_step)):
-        frames = vid.get_batch(frames_idx[i:i+frame_step]).asnumpy()
+        frames = _to_numpy_batch(vid.get_batch(frames_idx[i:i+frame_step]))
         depths = video_depth_anything.infer_video_depth(frames, target_fps, input_size=args.input_size, device=DEVICE, fp32=args.fp32)[0]
         if TEST:
             depths_all.append(depths) # for test

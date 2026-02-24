@@ -13,6 +13,17 @@ except:
     import cv2
     DECORD_AVAILABLE = False
 
+
+def _to_numpy_batch(batch):
+    """Convert a decord/torch batch object to a numpy array."""
+    if hasattr(batch, "asnumpy"):
+        return batch.asnumpy()
+    if hasattr(batch, "detach"):
+        return batch.detach().cpu().numpy()
+    if hasattr(batch, "numpy"):
+        return batch.numpy()
+    return np.asarray(batch)
+
 def ensure_even(value):
     return value if value % 2 == 0 else value + 1
 
@@ -35,7 +46,7 @@ def read_video_frames(video_path, process_length, target_fps=-1, max_res=-1):
         frames_idx = list(range(0, len(vid), stride))
         if process_length != -1 and process_length < len(frames_idx):
             frames_idx = frames_idx[:process_length]
-        frames = vid.get_batch(frames_idx).asnumpy()
+        frames = _to_numpy_batch(vid.get_batch(frames_idx))
     else:
         cap = cv2.VideoCapture(video_path)
         original_fps = cap.get(cv2.CAP_PROP_FPS)
