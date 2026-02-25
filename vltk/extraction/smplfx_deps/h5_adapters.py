@@ -344,6 +344,7 @@ def load_rtm_for_fitting(
             num_frames = kp.shape[0]
             output: dict = {
                 "filter": False,
+                "resolution": np.asarray(resolution),
                 "video_path": video_path,
                 "people": {
                     "person_0": {
@@ -358,6 +359,7 @@ def load_rtm_for_fitting(
         else:
             output = {
                 "filter": False,
+                "resolution": np.asarray(resolution),
                 "video_path": video_path,
                 "people": {},
             }
@@ -400,6 +402,7 @@ def load_depth_for_fitting(
     """
     output: dict = {}
     with h5py.File(str(h5_path), "r") as hf:
+        output["attrs"] = dict(hf.attrs)
         for person_id in hf.keys():
             grp = hf[person_id]
             if not isinstance(grp, h5py.Group):

@@ -1,13 +1,19 @@
-"""Video Depth Anything extraction wrapper for VLTK.
+"""Video Depth Anything / MoGe extraction wrapper for VLTK.
 
-Extracts per-keypoint relative depth values from video frames using
-Video Depth Anything and RTMPose 2D keypoint locations.  Outputs an H5 file
-consumed by the SMPLFX fitter for depth-correlation supervision.
+Extracts per-keypoint relative depth values from video frames using either
+Video Depth Anything (VDA) or MoGe-2 (Microsoft Metric Geometry), and
+RTMPose 2D keypoint locations.  Outputs an H5 file consumed by the SMPLFX
+fitter for depth-correlation supervision.
+
+When ``use_moge=True`` (default), MoGe-2 is used for both depth estimation
+and camera intrinsic calibration.  The estimated intrinsics are stored as
+root-level H5 attributes for downstream use by the SMPLFX fitter.
 """
 
 from __future__ import annotations
 
 import logging
+import math
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,15 +37,40 @@ def _to_numpy_batch(batch: object) -> np.ndarray:
     return np.asarray(batch)
 
 
+def focal2fov(focal: float, pixels: int) -> float:
+    """Convert focal length to field-of-view in radians.
+
+    Args:
+        focal: Focal length in pixels.
+        pixels: Image dimension (width or height).
+
+    Returns:
+        Field of view in radians.
+    """
+    return 2 * math.atan(pixels / (2 * focal))
+
+
 @dataclass
 class DepthExtractionConfig:
-    """Configuration for Video Depth Anything extraction."""
+    """Configuration for depth extraction (Video Depth Anything or MoGe).
+
+    Attributes:
+        device: Torch device string.
+        encoder: VDA encoder variant (ignored when use_moge=True).
+        checkpoint_path: VDA checkpoint path; auto-resolved if None (VDA only).
+        input_size: Input resolution for VDA (ignored when use_moge=True).
+        fp32: Use FP32 instead of FP16 for VDA (ignored when use_moge=True).
+        use_moge: Use MoGe-2 for depth and camera intrinsic estimation.
+        moge_intrinsic_frames: Number of frames sampled for stable intrinsic median.
+    """
 
     device: str = "cuda:0"
     encoder: str = "vitl"  # 'vits', 'vitb', or 'vitl'
-    checkpoint_path: str | None = None  # auto-resolved if None
+    checkpoint_path: str | None = None  # auto-resolved if None (VDA only)
     input_size: int = 518
     fp32: bool = False
+    use_moge: bool = True
+    moge_intrinsic_frames: int = 10
 
 
 # Model architecture configs (from Video-Depth-Anything)
@@ -82,17 +113,19 @@ def _sample_2d_depth(
 
 
 class DepthExtractor:
-    """Extract per-keypoint depth from video using Video Depth Anything."""
+    """Extract per-keypoint depth from video using Video Depth Anything or MoGe-2."""
 
     name = "depth_anything"
 
     def __init__(self, config: DepthExtractionConfig | None = None) -> None:
         self.config = config or DepthExtractionConfig()
         self._model = None
-        self._resolve_checkpoint()
+        self._moge_model = None
+        if not self.config.use_moge:
+            self._resolve_checkpoint()
 
     def _resolve_checkpoint(self) -> None:
-        """Auto-resolve checkpoint path from VLTK weights dir."""
+        """Auto-resolve VDA checkpoint path from VLTK weights dir."""
         if self.config.checkpoint_path is not None:
             return
 
@@ -126,6 +159,70 @@ class DepthExtractor:
         self._model = self._model.to(cfg.device).eval()
         logger.info("Loaded Video Depth Anything (%s) on %s", cfg.encoder, cfg.device)
 
+    def _load_moge_model(self) -> None:
+        """Load the MoGe-2 model for metric depth and intrinsic estimation."""
+        from moge.model.v2 import MoGeModel
+
+        cfg = self.config
+        self._moge_model = MoGeModel.from_pretrained("Ruicheng/moge-2-vitl-normal").to(
+            cfg.device
+        )
+        self._moge_model.eval()
+        logger.info("Loaded MoGe-2 (moge-2-vitl-normal) on %s", cfg.device)
+
+    def _estimate_intrinsics_with_moge(
+        self,
+        vid: object,
+        frames_idx: list[int],
+        original_w: int,
+        original_h: int,
+    ) -> dict:
+        """Estimate camera intrinsics from a sample of video frames using MoGe.
+
+        Args:
+            vid: Decord VideoReader instance.
+            frames_idx: Full list of frame indices in processing order.
+            original_w: Video frame width in pixels.
+            original_h: Video frame height in pixels.
+
+        Returns:
+            Dict with keys ``focal_x``, ``focal_y``, ``pp_x``, ``pp_y``, ``fov_x``.
+        """
+        cfg = self.config
+        n_frames = len(frames_idx)
+        sample_idxs = np.linspace(0, n_frames - 1, cfg.moge_intrinsic_frames).astype(int)
+        sampled_frame_ids = [frames_idx[i] for i in sample_idxs]
+
+        frames_np = _to_numpy_batch(vid.get_batch(sampled_frame_ids))  # (B, H, W, 3)
+        frames_tensor = torch.tensor(
+            frames_np / 255.0, dtype=torch.float32, device=cfg.device
+        ).permute(0, 3, 1, 2)  # (B, 3, H, W)
+
+        with torch.inference_mode():
+            moge_out = self._moge_model.infer(frames_tensor)
+
+        scale_matrix = torch.tensor(
+            [[original_w, 0.0, 0.0], [0.0, original_h, 0.0], [0.0, 0.0, 1.0]],
+            dtype=moge_out["intrinsics"].dtype,
+            device=moge_out["intrinsics"].device,
+        )
+        intrinsics_abs = scale_matrix @ moge_out["intrinsics"].median(0).values
+
+        fx = intrinsics_abs[0, 0].item()
+        fy = intrinsics_abs[1, 1].item()
+        cx = intrinsics_abs[0, 2].item()
+        cy = intrinsics_abs[1, 2].item()
+        logger.info(
+            "MoGe intrinsics: fx=%.2f fy=%.2f cx=%.2f cy=%.2f", fx, fy, cx, cy
+        )
+        return {
+            "focal_x": fx,
+            "focal_y": fy,
+            "pp_x": cx,
+            "pp_y": cy,
+            "fov_x": focal2fov(fx, original_w),
+        }
+
     def extract(
         self,
         video_path: str | Path,
@@ -142,9 +239,6 @@ class DepthExtractor:
         Returns:
             Path to the written H5 file.
         """
-        if self._model is None:
-            self.load_model()
-
         cfg = self.config
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -169,9 +263,6 @@ class DepthExtractor:
         frames_idx = list(range(total_frames))
         target_fps = fps
 
-        # VideoDepthAnything processes in temporal chunks
-        frame_step = 2 * 22  # from VideoDepthAnything default
-
         # -- Build per-person frame mapping --
         person_inv_map: dict[str, dict[int, int]] = {}
         for pid in data_kpts["people"]:
@@ -185,48 +276,111 @@ class DepthExtractor:
             k: [] for k in data_kpts["people"]
         }
 
-        logger.info(
-            "Extracting depth for %d frames (step=%d)...",
-            len(frames_idx),
-            frame_step,
-        )
+        intrinsics: dict | None = None
 
-        for i in tqdm(
-            range(0, len(frames_idx), frame_step),
-            desc="Depth chunks",
-            disable=not cfg.device.startswith("cuda"),
-        ):
-            chunk_idxs = frames_idx[i : i + frame_step]
-            frames = _to_numpy_batch(vid.get_batch(chunk_idxs))
+        if cfg.use_moge:
+            # -- MoGe path --
+            if self._moge_model is None:
+                self._load_moge_model()
 
-            depth_maps = self._model.infer_video_depth(
-                frames,
-                target_fps,
-                input_size=cfg.input_size,
-                device=cfg.device,
-                fp32=cfg.fp32,
-            )[0]  # (T_chunk, H, W)
+            intrinsics = self._estimate_intrinsics_with_moge(
+                vid, frames_idx, original_w, original_h
+            )
+            fov_x = intrinsics["fov_x"]
+            batch_size = 8
 
-            for pid in data_kpts["people"]:
-                kp_idxs, depth_idxs = [], []
-                for ii, fi in enumerate(chunk_idxs):
-                    if fi in person_inv_map[pid]:
-                        kp_idxs.append(person_inv_map[pid][fi])
-                        depth_idxs.append(ii)
+            logger.info(
+                "Extracting depth with MoGe for %d frames (batch=%d)...",
+                len(frames_idx),
+                batch_size,
+            )
 
-                if kp_idxs:
-                    kp_xy = data_kpts["people"][pid]["keypoints"][kp_idxs, :, :2]
-                    sampled, mask = _sample_2d_depth(
-                        depth_maps[depth_idxs], kp_xy
-                    )
-                    depths_per_person[pid].append(sampled)
-                    masks_per_person[pid].append(mask)
+            for i in tqdm(
+                range(0, len(frames_idx), batch_size),
+                desc="MoGe depth",
+                disable=not cfg.device.startswith("cuda"),
+            ):
+                chunk_idxs = frames_idx[i : i + batch_size]
+                frames_np = _to_numpy_batch(vid.get_batch(chunk_idxs))  # (B, H, W, 3)
+                batch_tensor = torch.tensor(
+                    frames_np / 255.0, dtype=torch.float32, device=cfg.device
+                ).permute(0, 3, 1, 2)  # (B, 3, H, W)
+
+                with torch.inference_mode():
+                    moge_out = self._moge_model.infer(batch_tensor, fov_x=fov_x)
+                depth_maps = moge_out["depth"].detach().cpu().numpy()  # (B, H, W)
+
+                for pid in data_kpts["people"]:
+                    kp_idxs, depth_idxs = [], []
+                    for ii, fi in enumerate(chunk_idxs):
+                        if fi in person_inv_map[pid]:
+                            kp_idxs.append(person_inv_map[pid][fi])
+                            depth_idxs.append(ii)
+
+                    if kp_idxs:
+                        kp_xy = data_kpts["people"][pid]["keypoints"][kp_idxs, :, :2]
+                        sampled, mask = _sample_2d_depth(
+                            depth_maps[depth_idxs], kp_xy
+                        )
+                        depths_per_person[pid].append(sampled)
+                        masks_per_person[pid].append(mask)
+
+        else:
+            # -- Video Depth Anything path --
+            if self._model is None:
+                self.load_model()
+
+            # VideoDepthAnything processes in temporal chunks
+            frame_step = 2 * 22  # from VideoDepthAnything default
+
+            logger.info(
+                "Extracting depth with Video Depth Anything for %d frames (step=%d)...",
+                len(frames_idx),
+                frame_step,
+            )
+
+            for i in tqdm(
+                range(0, len(frames_idx), frame_step),
+                desc="Depth chunks",
+                disable=not cfg.device.startswith("cuda"),
+            ):
+                chunk_idxs = frames_idx[i : i + frame_step]
+                frames = _to_numpy_batch(vid.get_batch(chunk_idxs))
+
+                depth_maps = self._model.infer_video_depth(
+                    frames,
+                    target_fps,
+                    input_size=cfg.input_size,
+                    device=cfg.device,
+                    fp32=cfg.fp32,
+                )[0]  # (T_chunk, H, W)
+
+                for pid in data_kpts["people"]:
+                    kp_idxs, depth_idxs = [], []
+                    for ii, fi in enumerate(chunk_idxs):
+                        if fi in person_inv_map[pid]:
+                            kp_idxs.append(person_inv_map[pid][fi])
+                            depth_idxs.append(ii)
+
+                    if kp_idxs:
+                        kp_xy = data_kpts["people"][pid]["keypoints"][kp_idxs, :, :2]
+                        sampled, mask = _sample_2d_depth(
+                            depth_maps[depth_idxs], kp_xy
+                        )
+                        depths_per_person[pid].append(sampled)
+                        masks_per_person[pid].append(mask)
 
         # -- Concatenate and write --
         with h5py.File(str(output_path), "w") as hf:
             hf.attrs["video_path"] = str(video_path)
             hf.attrs["h5_keypoints"] = str(rtm_h5)
             hf.attrs["encoder"] = cfg.encoder
+
+            if cfg.use_moge and intrinsics is not None:
+                hf.attrs["focal_x"] = intrinsics["focal_x"]
+                hf.attrs["focal_y"] = intrinsics["focal_y"]
+                hf.attrs["pp_x"] = intrinsics["pp_x"]
+                hf.attrs["pp_y"] = intrinsics["pp_y"]
 
             for pid in depths_per_person:
                 if not depths_per_person[pid]:
@@ -257,4 +411,5 @@ class DepthExtractor:
     def close(self) -> None:
         """Release GPU resources."""
         self._model = None
+        self._moge_model = None
         torch.cuda.empty_cache()

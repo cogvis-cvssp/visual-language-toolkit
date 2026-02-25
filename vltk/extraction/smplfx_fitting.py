@@ -19,6 +19,33 @@ import torch
 logger = logging.getLogger(__name__)
 
 
+def _align_smpl_translation(
+    transl: torch.Tensor,
+    K_old: torch.Tensor,
+    K_new: torch.Tensor,
+) -> torch.Tensor:
+    """Analytically re-align SMPL-X translation from K_old to K_new camera space.
+
+    Ensures the projected body position remains visually consistent when the
+    intrinsic matrix is replaced (e.g. by MoGe-estimated intrinsics).
+
+    Args:
+        transl: ``(N, 3)`` tensor of original translations.
+        K_old: ``(3, 3)`` original intrinsic matrix.
+        K_new: ``(3, 3)`` new intrinsic matrix.
+
+    Returns:
+        ``(N, 3)`` updated translation tensor.
+    """
+    fx1, fy1, cx1, cy1 = K_old[0, 0], K_old[1, 1], K_old[0, 2], K_old[1, 2]
+    fx2, fy2, cx2, cy2 = K_new[0, 0], K_new[1, 1], K_new[0, 2], K_new[1, 2]
+    t1x, t1y, t1z = transl[:, 0], transl[:, 1], transl[:, 2]
+    t2z = t1z * (fx2 / fx1)
+    t2x = t1x + (t1z / fx1) * (cx1 - cx2)
+    t2y = t1y + (t1z / fy1) * (cy1 - cy2)
+    return torch.stack((t2x, t2y, t2z), dim=1)
+
+
 @dataclass
 class SMPLFXFittingConfig:
     """Configuration for SMPLFX optimisation."""
@@ -340,14 +367,19 @@ class SMPLFXFitter:
         # -- 6. Camera intrinsics --
         nlf_attrs = data_nlf.data.get("_attrs", data_nlf.meta)
         fov = nlf_attrs.get("fov", 55.0)
-        resolution = nlf_attrs.get("resolution", np.array([1080, 1920]))
-        if isinstance(resolution, np.ndarray):
-            resolution = resolution[::-1]  # (H,W) -> (W,H) for intrinsic fn
+        # Use RTMPose/native frame resolution in (H, W) order when available.
+        # This matches intrinsic_matrix_from_field_of_view() expectation.
+        resolution_hw = data_kpts.get(
+            "resolution",
+            nlf_attrs.get("resolution", np.array([1080, 1920])),
+        )
+        if isinstance(resolution_hw, np.ndarray):
+            resolution_hw = resolution_hw.tolist()
         else:
-            resolution = list(reversed(list(resolution)))
+            resolution_hw = list(resolution_hw)
 
         ks = intrinsic_matrix_from_field_of_view(
-            fov, resolution, to_torch=True
+            fov, resolution_hw, to_torch=True
         )[None]
         rts = torch.eye(3, 4)[None]
 
@@ -429,6 +461,21 @@ class SMPLFXFitter:
             fitting_kwargs["depths"] = depths[:, mapper.idxs][:, None]
             fitting_kwargs["depths_mask"] = depths_mask[:, mapper.idxs][:, None]
             fitting_kwargs["DEPTH_LOSS_WEIGHT"] = cfg.depth_weight_loss
+
+            # Override K with MoGe-estimated intrinsics when available
+            attrs = depths_data.get("attrs", {})
+            if "focal_x" in attrs:
+                logger.info("Using MoGe-estimated camera intrinsics from depth H5.")
+                ks_nlf = ks.clone()  # save original FOV-based K
+                ks[0, 0, 0] = float(attrs["focal_x"])
+                ks[0, 1, 1] = float(attrs["focal_y"])
+                ks[0, 0, 2] = float(attrs["pp_x"])
+                ks[0, 1, 2] = float(attrs["pp_y"])
+                fitting_kwargs["K"] = ks
+                smplx_init["transl"] = _align_smpl_translation(
+                    smplx_init["transl"], ks_nlf[0], ks[0]
+                )
+
         elif cfg.depth_weight_loss > 0:
             logger.warning(
                 "Depth weight > 0 but no depth H5 provided – depth loss disabled."
