@@ -7,6 +7,7 @@ parameters and 3D keypoints that can be consumed by downstream classifiers.
 
 from __future__ import annotations
 
+import json
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -48,6 +49,7 @@ class FittingResult(NamedTuple):
     optimised_pt: Path
     smplfx_h5: Path
     num_frames: int
+    location_features_pt: Path | None = None
 
 
 class SMPLFXFitter:
@@ -58,6 +60,65 @@ class SMPLFXFitter:
     def __init__(self, config: SMPLFXFittingConfig | None = None) -> None:
         self.config = config or SMPLFXFittingConfig()
         self._resolve_weight_paths()
+
+    def _build_smplx_kwargs_from_params(self, smplx_params: dict) -> dict:
+        """Construct SMPLFX kwargs from stored SMPLX params."""
+        from .smplfx_deps.utils_smplx import convertSMPLX2SMPLFXKwargs
+
+        cfg = self.config
+        betas = smplx_params.get("betas")
+        shape = smplx_params.get("shape")
+        expression = smplx_params.get("expression")
+
+        num_betas = int(betas.shape[-1]) if isinstance(betas, torch.Tensor) else 10
+        num_betas_flame = (
+            int(shape.shape[-1])
+            if isinstance(shape, torch.Tensor)
+            else num_betas
+        )
+        num_expression = (
+            int(expression.shape[-1])
+            if isinstance(expression, torch.Tensor)
+            else 50
+        )
+
+        return convertSMPLX2SMPLFXKwargs(
+            {
+                "model_path": cfg.model_path,
+                "model_type": "smplx",
+                "gender": "female",
+                "use_face_contour": False,
+                "num_betas": num_betas,
+                "num_expression_coeffs": num_expression,
+                "use_pca": False,
+                "ext": "npz",
+                "batch_size": 1,
+                "flat_hand_mean": True,
+                "use_euler_angles": True,
+                "gender_flame": "generic",
+                "ext_flame": "pkl",
+            },
+            num_betas_flame=num_betas_flame,
+            v_mask_path_flame=cfg.flame_masks_path,
+            corr_fname=cfg.flame_corr_path,
+        )
+
+    @staticmethod
+    def _infer_num_frames(smplx_params: dict) -> int:
+        """Infer temporal length from SMPLX parameter tensors."""
+        for key in (
+            "body_pose",
+            "transl",
+            "global_orient",
+            "expression",
+            "jaw_pose",
+            "left_hand_pose",
+            "right_hand_pose",
+        ):
+            value = smplx_params.get(key)
+            if isinstance(value, torch.Tensor) and value.ndim >= 1:
+                return int(value.shape[0])
+        return 0
 
     # ------------------------------------------------------------------
     # Weight resolution
@@ -386,15 +447,74 @@ class SMPLFXFitter:
         logger.info("Saved optimised params to %s", pt_path)
 
         # -- 11. Extract 3D keypoints and save as H5 --
-        self._save_keypoints_h5(
+        location_features_pt = self._save_keypoints_h5(
             smplx_kwargs, optimized_smplx, h5_path, cfg.device
         )
         logger.info("Saved 3D keypoints to %s", h5_path)
+        if location_features_pt is not None:
+            logger.info("Saved location features to %s", location_features_pt)
 
         return FittingResult(
             optimised_pt=pt_path,
             smplfx_h5=h5_path,
             num_frames=num_frames,
+            location_features_pt=location_features_pt,
+        )
+
+    def export_from_optimised(
+        self,
+        optimised_pt: str | Path,
+        output_h5: str | Path,
+    ) -> FittingResult:
+        """Export SMPLFX keypoints/features from an existing optimised .pt file.
+
+        Args:
+            optimised_pt: Path to ``smplfx_optimised.pt``.
+            output_h5: Output path for ``body_smplfx.h5``.
+
+        Returns:
+            ``FittingResult`` with regenerated H5 and optional location features.
+        """
+        optimised_path = Path(optimised_pt)
+        output_h5_path = Path(output_h5)
+        output_h5_path.parent.mkdir(parents=True, exist_ok=True)
+
+        if not optimised_path.exists():
+            raise FileNotFoundError(f"Optimised SMPLFX file not found: {optimised_path}")
+
+        payload = torch.load(
+            str(optimised_path),
+            map_location="cpu",
+            weights_only=False,
+        )
+        if isinstance(payload, dict) and "smplx" in payload:
+            smplx_params = payload["smplx"]
+        elif isinstance(payload, dict):
+            smplx_params = payload
+        else:
+            raise TypeError(
+                "Unsupported optimised SMPLFX payload type: "
+                f"{type(payload)}"
+            )
+        if not isinstance(smplx_params, dict):
+            raise TypeError(
+                "Expected dict for smplx params, got "
+                f"{type(smplx_params)}"
+            )
+
+        smplx_kwargs = self._build_smplx_kwargs_from_params(smplx_params)
+        location_features_pt = self._save_keypoints_h5(
+            smplx_kwargs=smplx_kwargs,
+            smplx_params=smplx_params,
+            output_path=output_h5_path,
+            device=self.config.device,
+        )
+        num_frames = self._infer_num_frames(smplx_params)
+        return FittingResult(
+            optimised_pt=optimised_path,
+            smplfx_h5=output_h5_path,
+            num_frames=num_frames,
+            location_features_pt=location_features_pt,
         )
 
     # ------------------------------------------------------------------
@@ -407,7 +527,7 @@ class SMPLFXFitter:
         smplx_params: dict,
         output_path: Path,
         device: str = "cuda:0",
-    ) -> None:
+    ) -> Path | None:
         """Run SMPLFX forward pass and save 3D joints to H5.
 
         Args:
@@ -415,15 +535,38 @@ class SMPLFXFitter:
             smplx_params: Optimised parameter dict.
             output_path: Where to write the H5 file.
             device: Torch device for the forward pass.
+
+        Returns:
+            Path to ``location_features.pt`` if vertex-based features were
+            extracted successfully, otherwise ``None``.
         """
         import h5py
 
         from .smplfx_deps.utils_smplx import getSMPLXOut
 
+        loc_pt_path: Path | None = None
         with torch.no_grad():
-            out, model = getSMPLXOut(
-                smplx_kwargs, device, smplx_params, BS=512, run_with_verts=False
-            )
+            try:
+                out, _model = getSMPLXOut(
+                    smplx_kwargs,
+                    device,
+                    smplx_params,
+                    BS=512,
+                    run_with_verts=True,
+                )
+            except Exception as exc:
+                logger.warning(
+                    "SMPLFX forward with vertices failed (%s). "
+                    "Falling back to joints-only export.",
+                    exc,
+                )
+                out, _model = getSMPLXOut(
+                    smplx_kwargs,
+                    device,
+                    smplx_params,
+                    BS=512,
+                    run_with_verts=False,
+                )
 
         joints_3d = out["joints"].cpu().numpy()  # (T, J, 3)
 
@@ -437,6 +580,78 @@ class SMPLFXFitter:
             hf.attrs["num_frames"] = joints_3d.shape[0]
             hf.attrs["num_joints"] = joints_3d.shape[1]
             hf.attrs["source"] = "smplfx_fitting"
+
+        # Extract location-classifier features when vertices are available:
+        # 127 SMPL-X joints + 1141 sampled vertices = (T, 1268, 3)
+        try:
+            verts = out.get("vertices")
+            joints = out.get("joints")
+            if verts is None or joints is None:
+                logger.warning(
+                    "SMPLFX output missing vertices/joints; "
+                    "location_features.pt not generated."
+                )
+                return None
+
+            vertex_idx_path = (
+                Path(__file__).parent
+                / "smplfx_deps"
+                / "assets"
+                / "sampled_vertex_indices_seed42.json"
+            )
+            if not vertex_idx_path.exists():
+                logger.warning(
+                    "Sampled vertex index file not found at %s; "
+                    "location_features.pt not generated.",
+                    vertex_idx_path,
+                )
+                return None
+
+            sampled_payload = json.loads(vertex_idx_path.read_text())
+            sampled_indices = sampled_payload.get("vertex_indices")
+            if sampled_indices is None:
+                sampled_indices = sampled_payload.get("sampled_vertex_indices")
+            if not isinstance(sampled_indices, list):
+                logger.warning(
+                    "Invalid sampled vertex index payload at %s; "
+                    "location_features.pt not generated.",
+                    vertex_idx_path,
+                )
+                return None
+
+            num_frames = int(joints.shape[0])
+            if int(joints.shape[1]) < 127:
+                pad = torch.zeros(
+                    num_frames,
+                    127 - int(joints.shape[1]),
+                    3,
+                    device=joints.device,
+                    dtype=joints.dtype,
+                )
+                joints_127 = torch.cat([joints, pad], dim=1)
+            else:
+                joints_127 = joints[:, :127, :]
+
+            max_vert = int(verts.shape[1])
+            sampled_indices = [int(i) for i in sampled_indices if 0 <= int(i) < max_vert]
+            if not sampled_indices:
+                logger.warning(
+                    "No valid sampled vertex indices found; "
+                    "location_features.pt not generated."
+                )
+                return None
+
+            sampled_verts = verts[:, sampled_indices, :]
+            location_features = torch.cat([joints_127, sampled_verts], dim=1)
+            loc_pt_path = output_path.parent / "location_features.pt"
+            torch.save(location_features.float().cpu(), str(loc_pt_path))
+            return loc_pt_path
+        except Exception as exc:
+            logger.warning(
+                "Failed to export location_features.pt (%s). Continuing without it.",
+                exc,
+            )
+            return None
 
     # ------------------------------------------------------------------
     # Cleanup
