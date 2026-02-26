@@ -575,7 +575,7 @@ class SMPLFXFitter:
         output_path: Path,
         device: str = "cuda:0",
     ) -> Path | None:
-        """Run SMPLFX forward pass and save 3D joints to H5.
+        """Run SMPLFX forward passes and save 3D joints/features.
 
         Args:
             smplx_kwargs: Model constructor arguments.
@@ -593,29 +593,15 @@ class SMPLFXFitter:
 
         loc_pt_path: Path | None = None
         with torch.no_grad():
-            try:
-                out, _model = getSMPLXOut(
-                    smplx_kwargs,
-                    device,
-                    smplx_params,
-                    BS=512,
-                    run_with_verts=True,
-                )
-            except Exception as exc:
-                logger.warning(
-                    "SMPLFX forward with vertices failed (%s). "
-                    "Falling back to joints-only export.",
-                    exc,
-                )
-                out, _model = getSMPLXOut(
-                    smplx_kwargs,
-                    device,
-                    smplx_params,
-                    BS=512,
-                    run_with_verts=False,
-                )
+            out_camera, _model = getSMPLXOut(
+                smplx_kwargs,
+                device,
+                smplx_params,
+                BS=512,
+                run_with_verts=False,
+            )
 
-        joints_3d = out["joints"].cpu().numpy()  # (T, J, 3)
+        joints_3d = out_camera["joints"].cpu().numpy()  # (T, J, 3)
 
         with h5py.File(str(output_path), "w") as hf:
             hf.create_dataset(
@@ -628,11 +614,33 @@ class SMPLFXFitter:
             hf.attrs["num_joints"] = joints_3d.shape[1]
             hf.attrs["source"] = "smplfx_fitting"
 
+        body_centred_params = {
+            key: value
+            for key, value in smplx_params.items()
+            if key not in {"transl", "global_orient"}
+        }
+        try:
+            with torch.no_grad():
+                out_body_centred, _model = getSMPLXOut(
+                    smplx_kwargs,
+                    device,
+                    body_centred_params,
+                    BS=512,
+                    run_with_verts=True,
+                )
+        except Exception as exc:
+            logger.warning(
+                "SMPLFX body-centred forward with vertices failed (%s). "
+                "location_features.pt not generated.",
+                exc,
+            )
+            return None
+
         # Extract location-classifier features when vertices are available:
         # 127 SMPL-X joints + 1141 sampled vertices = (T, 1268, 3)
         try:
-            verts = out.get("vertices")
-            joints = out.get("joints")
+            verts = out_body_centred.get("vertices")
+            joints = out_body_centred.get("joints")
             if verts is None or joints is None:
                 logger.warning(
                     "SMPLFX output missing vertices/joints; "
