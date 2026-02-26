@@ -9,14 +9,16 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { useCorpusMinimalPairs } from '@/hooks/useLinguistic'
 import { useActiveWorkspaceName } from '@/components/WorkspaceDatasetSelector'
 import { ClickableGloss } from '@/components/explore/ClickableGloss'
+import SourceFilter from '@/components/SourceFilter'
 import { useSortable } from '@/hooks/useSortable'
 
 export function MinimalPairsAnalysis() {
   const workspace = useActiveWorkspaceName()
   const [threshold, setThreshold] = useState(0.7)
+  const [source, setSource] = useState<'all' | 'human' | 'model'>('all')
 
   const { data, isLoading, isError, error } = useCorpusMinimalPairs(
-    threshold, 100, workspace ?? undefined
+    threshold, 100, workspace ?? undefined, source === 'all' ? undefined : source
   )
   const { sorted, sortKey, sortDir, toggleSort } = useSortable(data?.pairs)
 
@@ -47,19 +49,22 @@ export function MinimalPairsAnalysis() {
         </div>
       </div>
 
-      <div className="w-48">
-        <label className="text-xs font-medium text-muted-foreground mb-1 block">
-          Similarity Threshold: {threshold.toFixed(2)}
-        </label>
-        <input
-          type="range"
-          min="0.5"
-          max="0.95"
-          step="0.05"
-          value={threshold}
-          onChange={(e) => setThreshold(parseFloat(e.target.value))}
-          className="w-full h-2 bg-muted cursor-pointer"
-        />
+      <div className="flex items-center gap-4">
+        <div className="w-48">
+          <label className="text-xs font-medium text-muted-foreground mb-1 block">
+            Similarity Threshold: {threshold.toFixed(2)}
+          </label>
+          <input
+            type="range"
+            min="0.5"
+            max="0.95"
+            step="0.05"
+            value={threshold}
+            onChange={(e) => setThreshold(parseFloat(e.target.value))}
+            className="w-full h-2 bg-muted cursor-pointer"
+          />
+        </div>
+        <SourceFilter value={source} onChange={setSource} />
       </div>
 
       {isLoading ? (

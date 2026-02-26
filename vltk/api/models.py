@@ -169,120 +169,8 @@ class PoseDataRequest(BaseModel):
 
 
 # ============================================================================
-# Segmentation Models
+# Segment Data Model
 # ============================================================================
-
-
-class SegmentationRequest(BaseModel):
-    """Request for segmentation."""
-
-    angle_features_path: str
-    hamer_features_path: str
-    fps: float = 25.0
-    min_segment_duration: float = 0.1
-    model_path: str | None = None
-    compute_confidence: bool = True
-    include_uncertainties: bool = False
-    thresholds: list[float] | None = Field(
-        default=None,
-        description="Optional list of probability thresholds for multi-threshold segmentation"
-    )
-
-
-class SegmentationEvalRequest(BaseModel):
-    """Request for segmentation evaluation."""
-
-    predictions_path: str
-    references_path: str
-    tolerance_sec: float = 0.1
-    detailed: bool = Field(
-        default=False,
-        description="If True, return comprehensive metrics including per-class breakdown",
-    )
-    iou_threshold: float = Field(
-        default=0.3,
-        ge=0.0,
-        le=1.0,
-        description="Minimum IoU for segment matching",
-    )
-    match_labels: bool = Field(
-        default=True,
-        description="If True, require label match for segment matching",
-    )
-
-
-class SegmentMatchData(BaseModel):
-    """Data about a matched segment pair."""
-
-    pred_idx: int
-    ref_idx: int
-    pred_start: float
-    pred_end: float
-    pred_label: str | None = None
-    ref_start: float
-    ref_end: float
-    ref_label: str | None = None
-    iou: float
-    label_match: bool
-    boundary_error_start: float
-    boundary_error_end: float
-
-
-class PerClassMetrics(BaseModel):
-    """Metrics for a single class/label."""
-
-    precision: float
-    recall: float
-    f1: float
-    iou: float
-    count: int
-
-
-class SegmentationEvalResponse(BaseModel):
-    """Response for segmentation evaluation with detailed metrics."""
-
-    # Basic counts
-    num_predictions: int = 0
-    num_references: int = 0
-    num_matched: int = 0
-
-    # Boundary metrics (default tolerance)
-    boundary_precision: float = 0.0
-    boundary_recall: float = 0.0
-    boundary_f1: float = 0.0
-
-    # Boundary metrics at multiple tolerances
-    boundary_f1_50ms: float = 0.0
-    boundary_f1_100ms: float = 0.0
-    boundary_f1_200ms: float = 0.0
-
-    # IoU metrics
-    mean_iou: float = 0.0
-    per_segment_iou: list[float] = Field(default_factory=list)
-
-    # Label accuracy
-    label_accuracy: float = 0.0
-    label_precision: float = 0.0
-    label_recall: float = 0.0
-    label_f1: float = 0.0
-
-    # Segmentation rates
-    over_segmentation_rate: float = 0.0
-    under_segmentation_rate: float = 0.0
-    fragmentation_rate: float = 0.0
-
-    # Per-class metrics (optional, only if detailed=True)
-    per_class_metrics: dict[str, PerClassMetrics] | None = None
-
-    # Confusion matrix (optional, only if detailed=True)
-    confusion_matrix: dict[str, dict[str, int]] | None = None
-
-    # Matched segments (optional, only if detailed=True)
-    matches: list[SegmentMatchData] | None = None
-
-    # Unmatched indices (optional, only if detailed=True)
-    unmatched_predictions: list[int] | None = None
-    unmatched_references: list[int] | None = None
 
 
 class SegmentData(BaseModel):
@@ -356,200 +244,8 @@ class SegmentData(BaseModel):
         return self.end - self.start
 
 
-class BoundaryUncertainty(BaseModel):
-    """Boundary uncertainty information for a segment."""
-
-    segment_start: float = Field(..., description="Start time of the segment in seconds")
-    segment_end: float = Field(..., description="End time of the segment in seconds")
-    start_uncertainty: float = Field(
-        ..., ge=0, description="Uncertainty (std dev) at segment start boundary"
-    )
-    end_uncertainty: float = Field(
-        ..., ge=0, description="Uncertainty (std dev) at segment end boundary"
-    )
-    mean_uncertainty: float = Field(
-        ..., ge=0, description="Mean of start and end uncertainties"
-    )
-
-
-class SegmentationDetailedResponse(BaseModel):
-    """Detailed segmentation response with confidence and uncertainty information."""
-
-    segments: list[SegmentData]
-    count: int
-    boundary_uncertainties: list[BoundaryUncertainty] | None = Field(
-        default=None,
-        description="Boundary uncertainty estimates for each segment"
-    )
-    multi_threshold_results: dict[str, list[SegmentData]] | None = Field(
-        default=None,
-        description="Segmentation results at different probability thresholds"
-    )
-
-
-class SegmentationJobRequest(BaseModel):
-    """Request to start a segmentation job."""
-
-    angle_features_path: str
-    hamer_features_path: str
-    fps: float = 25.0
-    min_segment_duration: float = 0.1
-    merge_threshold: float = 0.15
-    model_path: str | None = None
-    output_path: str | None = None  # Optional path to save ELAN file
-    video_path: str | None = None  # Optional video path for ELAN linking
-
-
-class SegmentationJobResponse(BaseModel):
-    """Response from segmentation job endpoints."""
-
-    job_id: str
-    status: Literal[
-        "pending", "queued", "running", "cancelling", "cancelled", "completed", "failed"
-    ]
-    created_at: str
-    started_at: str | None = None
-    completed_at: str | None = None
-    progress_percent: float = 0.0
-    current_step: str = ""
-    error: str | None = None
-    warnings: list[str] = Field(default_factory=list)
-
-    # Segmentation-specific fields
-    total_frames: int = 0
-    processed_frames: int = 0
-
-    # Results (only on completion)
-    segments: list[SegmentData] | None = None
-    segment_count: int = 0
-    output_path: str | None = None
-
-
-class SegmentationJobListResponse(BaseModel):
-    """Response for listing segmentation jobs."""
-
-    jobs: list[SegmentationJobResponse]
-    total: int
-
-
-class ExportToElanRequest(BaseModel):
-    """Request for exporting segments to ELAN format."""
-
-    segments: list[SegmentData]
-    output_path: str = Field(..., description="Path for the output .eaf file")
-    source_elan_path: str | None = Field(
-        default=None,
-        description="If provided, adds segments as new tier to copy of this file",
-    )
-    tier_name: str = Field(
-        default="AI_Segmentation",
-        description="Name for the tier containing exported segments",
-    )
-    video_path: str | None = Field(
-        default=None,
-        description="Video path to link in the ELAN file (for new files only)",
-    )
-
-
-class ExportToElanResponse(BaseModel):
-    """Response from ELAN export."""
-
-    status: str
-    path: str
-    tier_name: str
-    mode: Literal["new_file", "add_tier"]
-    source_tiers: list[str] = Field(default_factory=list)
-    segments_added: int
-
-
-class ElanFileInfo(BaseModel):
-    """Information about an ELAN file."""
-
-    path: str
-    tiers: list[str]
-    author: str | None = None
-    date: str | None = None
-    media_files: list[dict[str, Any]] = Field(default_factory=list)
-
-
-class ElanTierInfo(BaseModel):
-    """Detailed information about a single ELAN tier."""
-
-    tier_id: str
-    linguistic_type: str | None = None
-    annotation_count: int = 0
-    parent_ref: str | None = None
-    participant: str | None = None
-
-
-class ElanTierListResponse(BaseModel):
-    """Response containing list of tiers with details."""
-
-    path: str
-    tiers: list[ElanTierInfo]
-    total_tiers: int
-    total_annotations: int
-
-
-class SafeAddTierRequest(BaseModel):
-    """Request for safely adding a new tier to an ELAN file.
-
-    This endpoint NEVER overwrites files - it always generates a new
-    versioned output file (e.g., original_AI_v1.eaf, original_AI_v2.eaf).
-    """
-
-    source_path: str = Field(..., description="Path to existing .eaf file")
-    segments: list[SegmentData] = Field(..., description="Segments to add to the new tier")
-    tier_name: str | None = Field(
-        default=None,
-        description="Name for the new tier. If None, generates 'AI_Segmentation_[timestamp]'",
-    )
-    output_path: str | None = Field(
-        default=None,
-        description="Explicit output path. If None, auto-generates versioned filename.",
-    )
-
-
-class SafeAddTierResponse(BaseModel):
-    """Response from safe tier addition."""
-
-    status: str
-    source_path: str
-    output_path: str
-    tier_name: str
-    segments_added: int
-    existing_tiers: list[str]
-    all_tiers: list[str]
-
-
-class MergeTiersRequest(BaseModel):
-    """Request for merging segments into an ELAN file as a new tier."""
-
-    source_path: str = Field(..., description="Path to existing .eaf file")
-    segments: list[SegmentData] = Field(..., description="Segments to merge")
-    tier_name: str | None = Field(
-        default=None,
-        description="Name for the merged tier. If None, generates default name.",
-    )
-    output_path: str | None = Field(
-        default=None,
-        description="Explicit output path. If None, auto-generates versioned filename.",
-    )
-
-
-class MergeTiersResponse(BaseModel):
-    """Response from tier merge operation."""
-
-    status: str
-    source_path: str
-    output_path: str
-    tier_name: str
-    segments_merged: int
-    existing_tiers: list[str]
-
-
 # ============================================================================
-# Segment Editing Models (Merge, Split, Validation)
+# Segment Editing Models (Merge, Split, Export)
 # ============================================================================
 
 
@@ -578,16 +274,6 @@ class SegmentMergeRequest(BaseModel):
         default=None,
         description="Tier for the merged segment (uses first segment's tier if not provided)",
     )
-
-
-class SegmentMergeResponse(BaseModel):
-    """Response from segment merge operation."""
-
-    success: bool
-    merged_segment: SegmentData | None = None
-    original_count: int
-    warnings: list[str] = Field(default_factory=list)
-    error: str | None = None
 
 
 class SegmentSplitRequest(BaseModel):
@@ -634,17 +320,6 @@ class SegmentSplitRequest(BaseModel):
         return self
 
 
-class SegmentSplitResponse(BaseModel):
-    """Response from segment split operation."""
-
-    success: bool
-    left_segment: SegmentData | None = None
-    right_segment: SegmentData | None = None
-    original_duration: float
-    warnings: list[str] = Field(default_factory=list)
-    error: str | None = None
-
-
 class SegmentExportRequest(BaseModel):
     """
     Request to export segments to a file.
@@ -679,47 +354,6 @@ class SegmentExportRequest(BaseModel):
         if v.lower() not in allowed:
             raise ValueError(f"Format must be one of {allowed}")
         return v.lower()
-
-
-class SegmentValidationRequest(BaseModel):
-    """Request to validate segments without performing an operation."""
-
-    segments: list[SegmentData] = Field(
-        ...,
-        min_length=1,
-        description="List of segments to validate",
-    )
-    check_overlaps: bool = Field(
-        default=False,
-        description="Check for overlapping segments on the same tier",
-    )
-    check_sorted: bool = Field(
-        default=False,
-        description="Check if segments are sorted by start time",
-    )
-    max_duration: float | None = Field(
-        default=None,
-        ge=0,
-        description="Maximum allowed segment duration",
-    )
-
-
-class ValidationErrorDetail(BaseModel):
-    """Details of a validation error."""
-
-    field: str
-    message: str
-    code: str
-
-
-class SegmentValidationResponse(BaseModel):
-    """Response from segment validation."""
-
-    valid: bool
-    errors: list[ValidationErrorDetail] = Field(default_factory=list)
-    warnings: list[str] = Field(default_factory=list)
-    segment_count: int
-    total_duration: float | None = None
 
 
 # ============================================================================
@@ -1402,281 +1036,6 @@ class CrossDatasetInfo(BaseModel):
 
 
 # ============================================================================
-# Batch Operation Models
-# ============================================================================
-
-
-class BatchSegmentUpdateRequest(BaseModel):
-    """Request for batch segment update operation."""
-
-    segments: list[SegmentData] = Field(
-        ...,
-        description="List of segments to update",
-        max_length=10000,  # Limit to prevent memory issues
-    )
-    output_path: str = Field(..., description="Path for the output ELAN file")
-    video_path: str | None = Field(
-        default=None, description="Optional video path to link in ELAN file"
-    )
-    chunk_size: int = Field(
-        default=100,
-        ge=10,
-        le=1000,
-        description="Number of segments to process per chunk",
-    )
-
-
-class BatchSegmentUpdateResponse(BaseModel):
-    """Response from batch segment update."""
-
-    total: int
-    successful: int
-    failed: int
-    errors: list[dict[str, str]] = Field(default_factory=list)
-    duration_ms: float
-    output_path: str
-
-
-class SegmentFilePair(BaseModel):
-    """A pair of prediction and reference files for metric computation."""
-
-    predictions_path: str
-    references_path: str
-
-
-class BatchMetricsRequest(BaseModel):
-    """Request for batch metric computation."""
-
-    segment_pairs: list[SegmentFilePair] = Field(
-        ...,
-        description="List of prediction/reference file pairs",
-        max_length=500,  # Limit for performance
-    )
-    metric_type: str = Field(
-        default="segmentation",
-        description="Type of metric to compute: 'segmentation' or 'translation'",
-    )
-    tolerance_sec: float = Field(
-        default=0.1,
-        ge=0.0,
-        le=1.0,
-        description="Boundary tolerance in seconds (for segmentation metrics)",
-    )
-    use_cache: bool = Field(
-        default=True, description="Whether to use cached results when available"
-    )
-    max_workers: int = Field(
-        default=4,
-        ge=1,
-        le=16,
-        description="Maximum parallel workers for computation",
-    )
-
-
-class BatchMetricResultItem(BaseModel):
-    """Single result from batch metric computation."""
-
-    predictions: str
-    references: str
-    metrics: dict[str, float] = Field(default_factory=dict)
-    cached: bool = False
-    error: str | None = None
-
-
-class BatchMetricsResponse(BaseModel):
-    """Response from batch metric computation."""
-
-    total_pairs: int
-    successful: int
-    failed: int
-    cache_hits: int
-    results: list[BatchMetricResultItem] = Field(default_factory=list)
-    errors: list[dict[str, str]] = Field(default_factory=list)
-    duration_ms: float
-
-
-class CacheStatsResponse(BaseModel):
-    """Response with cache statistics."""
-
-    segment_predictions: dict[str, Any] | None = None
-    metrics: dict[str, Any] | None = None
-
-
-class CacheClearResponse(BaseModel):
-    """Response from cache clear operation."""
-
-    cleared: dict[str, int] = Field(default_factory=dict)
-    message: str = "Caches cleared successfully"
-
-
-# ============================================================================
-# Session-Based Segment Editing Models
-# ============================================================================
-
-
-class SegmentEditSession(BaseModel):
-    """
-    An editing session for in-progress segment modifications.
-
-    Sessions allow users to make multiple edits before committing to ELAN export.
-    """
-
-    session_id: str = Field(
-        default_factory=lambda: str(uuid.uuid4()),
-        description="Unique session identifier",
-    )
-    created_at: str = Field(
-        default_factory=lambda: datetime.now().isoformat(),
-        description="ISO timestamp of session creation",
-    )
-    modified_at: str = Field(
-        default_factory=lambda: datetime.now().isoformat(),
-        description="ISO timestamp of last modification",
-    )
-    segments: list[SegmentData] = Field(
-        default_factory=list,
-        description="List of segments in this session",
-    )
-    source_path: str | None = Field(
-        default=None,
-        description="Original ELAN file path if loaded from file",
-    )
-    video_path: str | None = Field(
-        default=None,
-        description="Associated video path for playback",
-    )
-    is_dirty: bool = Field(
-        default=False,
-        description="Whether the session has unsaved changes",
-    )
-    file_mtime: float | None = Field(
-        default=None,
-        description="mtime of source .eaf file when session was created",
-    )
-    tiers: list[str] = Field(
-        default_factory=list,
-        description="Tier names in the session",
-    )
-
-
-class CreateSessionRequest(BaseModel):
-    """Request to create a new editing session."""
-
-    source_path: str | None = Field(
-        default=None,
-        description="Optional ELAN file to load initial segments from",
-    )
-    video_path: str | None = Field(
-        default=None,
-        description="Optional video path to associate with session",
-    )
-    segments: list[SegmentData] | None = Field(
-        default=None,
-        description="Optional initial segments (alternative to loading from file)",
-    )
-
-
-class CreateSessionResponse(BaseModel):
-    """Response from session creation."""
-
-    session_id: str
-    created_at: str
-    segment_count: int
-    source_path: str | None = None
-    video_path: str | None = None
-
-
-class SessionSegmentsResponse(BaseModel):
-    """Response containing all segments in a session."""
-
-    session_id: str
-    segments: list[SegmentData]
-    count: int
-    is_dirty: bool
-    modified_at: str
-
-
-class UpdateSegmentRequest(BaseModel):
-    """Request to update a single segment's properties."""
-
-    start: float | None = Field(default=None, ge=0, description="New start time")
-    end: float | None = Field(default=None, description="New end time")
-    label: str | None = Field(default=None, description="New label")
-    confidence: float | None = Field(default=None, ge=0, le=1, description="New confidence")
-    tier: str | None = Field(default=None, min_length=1, description="New tier name")
-
-    @model_validator(mode="after")
-    def validate_at_least_one_field(self) -> "UpdateSegmentRequest":
-        """Validate that at least one field is being updated."""
-        if all(
-            v is None
-            for v in [self.start, self.end, self.label, self.confidence, self.tier]
-        ):
-            raise ValueError("At least one field must be provided for update")
-        return self
-
-
-class UpdateSegmentResponse(BaseModel):
-    """Response from segment update."""
-
-    success: bool
-    segment: SegmentData | None = None
-    error: str | None = None
-
-
-class DeleteSegmentResponse(BaseModel):
-    """Response from segment deletion."""
-
-    success: bool
-    deleted_id: str | None = None
-    remaining_count: int
-    error: str | None = None
-
-
-class AddSegmentRequest(BaseModel):
-    """Request to add a new segment to a session."""
-
-    start: float = Field(..., ge=0, description="Start time in seconds")
-    end: float = Field(..., description="End time in seconds")
-    label: str | None = Field(default=None, description="Optional segment label")
-    confidence: float | None = Field(default=None, ge=0, le=1, description="Optional confidence")
-    tier: str = Field(default="default", min_length=1, description="Tier name")
-
-    @model_validator(mode="after")
-    def validate_timing(self) -> "AddSegmentRequest":
-        """Validate that end > start."""
-        if self.end <= self.start:
-            raise ValueError(
-                f"End time ({self.end}) must be greater than start time ({self.start})"
-            )
-        return self
-
-
-class AddSegmentResponse(BaseModel):
-    """Response from adding a segment."""
-
-    success: bool
-    segment: SegmentData | None = None
-    total_count: int
-    error: str | None = None
-
-
-class SessionListResponse(BaseModel):
-    """Response listing all active sessions."""
-
-    sessions: list[SegmentEditSession]
-    total: int
-
-
-class DeleteSessionResponse(BaseModel):
-    """Response from session deletion."""
-
-    success: bool
-    session_id: str
-    message: str
-
-
-# ============================================================================
 # Workspace Models
 # ============================================================================
 
@@ -1924,96 +1283,6 @@ class WaveformResponse(BaseModel):
     duration: float
     sample_rate: int = 16000
     num_samples: int
-
-
-# ============================================================================
-# Session Batch / ELAN Round-Trip Models
-# ============================================================================
-
-
-class BatchOperation(BaseModel):
-    """A single operation in a batch request."""
-
-    op: Literal["create", "update", "delete"]
-    segment_id: str | None = Field(
-        default=None,
-        description="Segment ID (required for update/delete)",
-    )
-    data: SegmentData | None = Field(
-        default=None,
-        description="Segment data (required for create)",
-    )
-    updates: dict | None = Field(
-        default=None,
-        description="Fields to update (for update op)",
-    )
-
-
-class BatchRequest(BaseModel):
-    """Batch of segment operations to apply atomically."""
-
-    operations: list[BatchOperation] = Field(
-        ..., max_length=500, description="Operations to apply (max 500)"
-    )
-
-
-class BatchResponse(BaseModel):
-    """Response from a batch operation."""
-
-    success: bool
-    applied: int = 0
-    errors: list[str] = Field(default_factory=list)
-    session_id: str
-    segment_count: int
-
-
-class SessionTierInfo(BaseModel):
-    """Tier metadata within a session."""
-
-    name: str
-    linguistic_type: str = "default-lt"
-    participant: str = ""
-    annotator: str = ""
-    segment_count: int = 0
-
-
-class TierCreateRequest(BaseModel):
-    """Request to create a new tier."""
-
-    name: str = Field(..., min_length=1)
-    linguistic_type: str = "default-lt"
-
-
-class TierUpdateRequest(BaseModel):
-    """Request to update a tier."""
-
-    name: str | None = Field(
-        default=None, description="New name for the tier"
-    )
-
-
-class SaveRequest(BaseModel):
-    """Request to save session to a specific path."""
-
-    path: str
-    auto_version: bool = False
-
-
-class SaveResponse(BaseModel):
-    """Response from a save operation."""
-
-    success: bool
-    path: str
-    was_versioned: bool = False
-    error: str | None = None
-
-
-class ConflictInfo(BaseModel):
-    """Information about file conflicts."""
-
-    has_conflict: bool
-    file_mtime: float | None = None
-    session_mtime: float | None = None
 
 
 # ============================================================================
@@ -2399,6 +1668,10 @@ class ProcessingSubmitRequest(BaseModel):
     type: Literal["segments", "spots", "both"] = "segments"
     model: str = "SIGNREP"
     merge_into_existing: bool = False
+    workspace: str | None = None
+    dictionary_dirs: list[str] = Field(default_factory=list)
+    top_k: int = Field(default=5, ge=1, le=20)
+    fps: float = Field(default=25.0, gt=0, le=120)
 
 
 class ProcessingJobStatus(BaseModel):
@@ -2418,6 +1691,8 @@ class ProcessingJobStatus(BaseModel):
     type: str = "segments"
     model: str = "SIGNREP"
     error: str | None = None
+    output_files: list[str] = Field(default_factory=list)
+    workspace: str | None = None
 
 
 class ProcessingJobListResponse(BaseModel):
@@ -2425,6 +1700,59 @@ class ProcessingJobListResponse(BaseModel):
 
     jobs: list[ProcessingJobStatus]
     total: int
+
+
+# ============================================================================
+# AI Evaluation Models
+# ============================================================================
+
+
+class SegmentComparisonPair(BaseModel):
+    """A matched pair of human and AI segments."""
+
+    human: dict
+    model: dict
+    start_error_ms: int
+    end_error_ms: int
+
+
+class ComparisonResult(BaseModel):
+    """Result of comparing AI vs human annotations for a video."""
+
+    human_file: dict
+    model_file: dict
+    precision: float
+    recall: float
+    f1: float
+    mean_start_error_ms: float
+    mean_end_error_ms: float
+    over_segmentation_ratio: float
+    tolerance_ms: int
+    matched_pairs: list[SegmentComparisonPair]
+    unmatched_human: list[dict]
+    unmatched_model: list[dict]
+
+
+class BatchComparisonItem(BaseModel):
+    """Summary comparison for a single video in batch evaluation."""
+
+    file_stem: str
+    precision: float
+    recall: float
+    f1: float
+    human_count: int
+    model_count: int
+    mean_boundary_error_ms: float
+
+
+class SpottingAccuracyResult(BaseModel):
+    """Spotting accuracy evaluation against human labels."""
+
+    file_stem: str
+    top_1_accuracy: float
+    top_5_accuracy: float
+    total_segments: int
+    confusion_pairs: list[dict]
 
 
 # ============================================================================

@@ -28,6 +28,7 @@ import { useActiveWorkspaceName } from '@/components/WorkspaceDatasetSelector'
 import { ClickableGloss } from '@/components/explore/ClickableGloss'
 import { TierBadge } from '@/components/TierBadge'
 import MetadataFilter from '@/components/MetadataFilter'
+import SourceFilter from '@/components/SourceFilter'
 import type { FilterParams } from '@/api'
 
 type SortField = 'frequency' | 'ngram'
@@ -41,6 +42,12 @@ export function NgramsAnalysis() {
   const [sortField, setSortField] = useState<SortField>('frequency')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
   const [filters, setFilters] = useState<FilterParams>({})
+  const [source, setSource] = useState<'all' | 'human' | 'model'>('all')
+
+  const effectiveFilters = useMemo(() => ({
+    ...filters,
+    source: source === 'all' ? undefined : source,
+  }), [filters, source])
 
   // Fetch n-grams from corpus API
   const {
@@ -48,7 +55,7 @@ export function NgramsAnalysis() {
     isLoading: isLoadingNgrams,
     isError,
     error,
-  } = useCorpusNgramsQuery(ngramSize, limit, workspace ?? undefined, filters)
+  } = useCorpusNgramsQuery(ngramSize, limit, workspace ?? undefined, effectiveFilters)
 
   // Compute total n-grams client-side
   const totalNgrams = useMemo(() => {
@@ -160,7 +167,12 @@ export function NgramsAnalysis() {
         </Card>
       )}
 
-      {workspace && <MetadataFilter filters={filters} onChange={setFilters} />}
+      {workspace && (
+        <div className="flex items-center gap-3 mb-6">
+          <MetadataFilter filters={filters} onChange={setFilters} />
+          <SourceFilter value={source} onChange={setSource} />
+        </div>
+      )}
 
       {/* Controls */}
       {workspace && (

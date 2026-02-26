@@ -230,11 +230,12 @@ export function useAutoDetectTierRoles() {
 export function useGroupComparison(
   groupBy: string,
   metadataKey?: string,
-  workspace?: string
+  workspace?: string,
+  source?: string
 ) {
   return useQuery({
-    queryKey: queryKeys.corpus.groupComparison(groupBy, metadataKey, workspace),
-    queryFn: () => api.getGroupComparison(groupBy, metadataKey, workspace),
+    queryKey: [...queryKeys.corpus.groupComparison(groupBy, metadataKey, workspace), source ?? ''],
+    queryFn: () => api.getGroupComparison(groupBy, metadataKey, workspace, source),
     enabled: groupBy === 'participant' || !!metadataKey,
     staleTime: 300_000,
   })
@@ -244,11 +245,12 @@ export function useGroupTopGlosses(
   groupBy: string,
   groupValue: string,
   metadataKey?: string,
-  workspace?: string
+  workspace?: string,
+  source?: string
 ) {
   return useQuery({
-    queryKey: queryKeys.corpus.groupTopGlosses(groupBy, groupValue, metadataKey, workspace),
-    queryFn: () => api.getGroupTopGlosses(groupBy, groupValue, metadataKey, 30, workspace),
+    queryKey: [...queryKeys.corpus.groupTopGlosses(groupBy, groupValue, metadataKey, workspace), source ?? ''],
+    queryFn: () => api.getGroupTopGlosses(groupBy, groupValue, metadataKey, 30, workspace, source),
     enabled: !!groupValue,
     staleTime: 300_000,
   })

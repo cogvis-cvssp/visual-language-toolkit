@@ -385,7 +385,10 @@ class CorpusDB:
                 re.IGNORECASE,
             )
 
-        stripped = sql.strip().rstrip(";")
+        # Strip SQL comments (-- line comments) before validation
+        lines = sql.strip().splitlines()
+        lines = [ln for ln in lines if not ln.strip().startswith("--")]
+        stripped = "\n".join(lines).strip().rstrip(";")
         if not stripped:
             raise ValueError("Empty SQL query")
 
@@ -431,21 +434,36 @@ class CorpusDB:
             for r in rows
         ]
 
-    def corpus_summary(self) -> dict[str, Any]:
+    def corpus_summary(self, source: str | None = None) -> dict[str, Any]:
         """Total files, segments, vocabulary size, signer count.
 
         ``vocabulary_size`` counts distinct labels on **gloss tiers only**.
         ``total_segments`` counts all segments (all tiers).
         """
         gloss_sub = self._GLOSS_TIER_SUBQUERY
+        src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
             conn = self._get_conn()
-            row = conn.execute(Q.CORPUS_SUMMARY).fetchone()
+            if source:
+                # Filtered summary: count only files/segments matching source
+                row = conn.execute(
+                    "SELECT COUNT(DISTINCT s.file_id) AS total_files, "
+                    "COUNT(s.id) AS total_segments, "
+                    "COUNT(DISTINCT t.participant) AS signer_count, "
+                    "COUNT(DISTINCT t.id) AS total_tiers "
+                    "FROM segments s "
+                    "JOIN tiers t ON s.tier_rowid = t.id "
+                    f"WHERE 1=1 {src_clause}",
+                    src_params,
+                ).fetchone()
+            else:
+                row = conn.execute(Q.CORPUS_SUMMARY).fetchone()
             vocab_row = conn.execute(
                 "SELECT COUNT(DISTINCT s.label_lower) AS vocab "
                 "FROM segments s "
                 f"WHERE s.label IS NOT NULL AND s.label != '' "
-                f"AND s.tier_rowid IN ({gloss_sub})"
+                f"AND s.tier_rowid IN ({gloss_sub}) {src_clause}",
+                src_params,
             ).fetchone()
         return {
             "total_files": row["total_files"],
@@ -470,19 +488,21 @@ class CorpusDB:
         top_n: int = 100,
         metadata_filter: dict[str, str] | None = None,
         tier_roles: list[str] | None = None,
+        source: str | None = None,
     ) -> list[dict[str, Any]]:
         """Return the *top_n* most frequent glosses."""
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
+        src_clause, src_params = self._build_source_filter_sql(source)
         query = (
             "SELECT s.label_lower AS gloss, count(*) AS freq "
             "FROM segments s "
-            f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause} "
+            f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause} {src_clause} "
             "GROUP BY s.label_lower ORDER BY freq DESC LIMIT ?"
         )
         with self._rlock:
             rows = self._get_conn().execute(
-                query, file_params + tier_params + [top_n]
+                query, file_params + tier_params + src_params + [top_n]
             ).fetchall()
         return [
             {"gloss": r["gloss"], "frequency": r["freq"]}
@@ -662,6 +682,7 @@ class CorpusDB:
         limit: int = 0,
         metadata_filter: dict[str, str] | None = None,
         tier_roles: list[str] | None = None,
+        source: str | None = None,
     ) -> list[dict[str, Any]]:
         """KWIC concordance view for *target*.
 
@@ -669,6 +690,7 @@ class CorpusDB:
         """
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
+        src_clause, src_params = self._build_source_filter_sql(source)
 
         # Bulk query: fetch all segments from files containing the target,
         # filtered by tier roles and metadata, ordered for sequential scan.
@@ -683,10 +705,10 @@ class CorpusDB:
             "  WHERE s2.label_lower = lower(?)"
             ") "
             f"AND s.label IS NOT NULL AND s.label != '' "
-            f"{file_clause} {tier_clause} "
+            f"{file_clause} {tier_clause} {src_clause} "
             "ORDER BY s.file_id, t.tier_id, s.start_ms"
         )
-        params = [target] + file_params + tier_params
+        params = [target] + file_params + tier_params + src_params
 
         with self._rlock:
             rows = self._get_conn().execute(sql, params).fetchall()
@@ -737,22 +759,24 @@ class CorpusDB:
         limit: int = 50,
         metadata_filter: dict[str, str] | None = None,
         tier_roles: list[str] | None = None,
+        source: str | None = None,
     ) -> list[dict[str, Any]]:
         """N-gram frequency across all files."""
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
+        src_clause, src_params = self._build_source_filter_sql(source)
 
         sql = (
             "SELECT s.label, s.file_id "
             "FROM segments s "
             "JOIN tiers t ON s.tier_rowid = t.id "
             f"WHERE s.label IS NOT NULL AND s.label != '' "
-            f"{file_clause} {tier_clause} "
+            f"{file_clause} {tier_clause} {src_clause} "
             "ORDER BY s.file_id, t.tier_id, s.start_ms"
         )
         with self._rlock:
             rows = self._get_conn().execute(
-                sql, file_params + tier_params
+                sql, file_params + tier_params + src_params
             ).fetchall()
 
         # Single pass: build n-grams per file boundary
@@ -785,10 +809,12 @@ class CorpusDB:
         limit: int = 50,
         metadata_filter: dict[str, str] | None = None,
         tier_roles: list[str] | None = None,
+        source: str | None = None,
     ) -> list[dict[str, Any]]:
         """Co-occurrence of *target* with other labels."""
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
+        src_clause, src_params = self._build_source_filter_sql(source)
 
         # Bulk fetch: only files that contain the target
         sql = (
@@ -799,12 +825,12 @@ class CorpusDB:
             f"  WHERE s2.label_lower = lower(?)"
             f") "
             f"AND s.label IS NOT NULL AND s.label != '' "
-            f"{file_clause} {tier_clause} "
+            f"{file_clause} {tier_clause} {src_clause} "
             "ORDER BY s.file_id, s.start_ms"
         )
         with self._rlock:
             rows = self._get_conn().execute(
-                sql, [target] + file_params + tier_params
+                sql, [target] + file_params + tier_params + src_params
             ).fetchall()
 
         counter: Counter[str] = Counter()
@@ -843,11 +869,13 @@ class CorpusDB:
         limit: int | None = None,
         metadata_filter: dict[str, str] | None = None,
         tier_roles: list[str] | None = None,
+        source: str | None = None,
     ) -> dict[str, Any]:
         """Vocabulary frequencies and aggregate stats."""
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
-        base_where = f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause}"
+        src_clause, src_params = self._build_source_filter_sql(source)
+        base_where = f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause} {src_clause}"
         limit_clause = "LIMIT ?" if limit else ""
         limit_params = [limit] if limit else []
         with self._rlock:
@@ -855,11 +883,11 @@ class CorpusDB:
             rows = conn.execute(
                 f"SELECT s.label_lower AS gloss, count(*) AS freq FROM segments s "
                 f"{base_where} GROUP BY s.label_lower ORDER BY freq DESC {limit_clause}",
-                file_params + tier_params + limit_params,
+                file_params + tier_params + src_params + limit_params,
             ).fetchall()
             total_row = conn.execute(
                 f"SELECT count(*) AS total FROM segments s {base_where}",
-                file_params + tier_params,
+                file_params + tier_params + src_params,
             ).fetchone()
         total_tokens = total_row["total"]
         frequencies: dict[str, int] = {r["gloss"]: r["freq"] for r in rows}
@@ -876,19 +904,21 @@ class CorpusDB:
         window: int = 2,
         metadata_filter: dict[str, str] | None = None,
         tier_roles: list[str] | None = None,
+        source: str | None = None,
     ) -> dict[str, Any]:
         """Co-occurrence matrix for top N glosses."""
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
+        src_clause, src_params = self._build_source_filter_sql(source)
 
         with self._rlock:
             conn = self._get_conn()
             top_rows = conn.execute(
                 f"SELECT s.label_lower AS gloss, count(*) AS freq "
                 f"FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause} "
+                f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause} {src_clause} "
                 f"GROUP BY s.label_lower ORDER BY freq DESC LIMIT ?",
-                file_params + tier_params + [top_n],
+                file_params + tier_params + src_params + [top_n],
             ).fetchall()
             glosses = [r["gloss"] for r in top_rows]
             freq_map = {r["gloss"]: r["freq"] for r in top_rows}
@@ -901,9 +931,9 @@ class CorpusDB:
                 f"SELECT s.label, s.file_id "
                 f"FROM segments s "
                 f"WHERE s.label IS NOT NULL AND s.label != '' "
-                f"{file_clause} {tier_clause} "
+                f"{file_clause} {tier_clause} {src_clause} "
                 f"ORDER BY s.file_id, s.start_ms",
-                file_params + tier_params,
+                file_params + tier_params + src_params,
             ).fetchall()
 
         gloss_set = set(glosses)
@@ -947,18 +977,20 @@ class CorpusDB:
         min_count: int = 5,
         metadata_filter: dict[str, str] | None = None,
         tier_roles: list[str] | None = None,
+        source: str | None = None,
     ) -> list[dict[str, Any]]:
         """Per-gloss duration aggregates for top glosses."""
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
+        src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
             rows = self._get_conn().execute(
                 f"SELECT s.label_lower AS gloss, s.duration_ms "
                 f"FROM segments s "
                 f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 "
-                f"{file_clause} {tier_clause} "
+                f"{file_clause} {tier_clause} {src_clause} "
                 f"ORDER BY s.label_lower",
-                file_params + tier_params,
+                file_params + tier_params + src_params,
             ).fetchall()
 
         # Group durations by gloss
@@ -995,17 +1027,19 @@ class CorpusDB:
         return results[:limit]
 
     def minimal_pairs(
-        self, threshold: float = 0.7, max_pairs: int = 50
+        self, threshold: float = 0.7, max_pairs: int = 50,
+        source: str | None = None,
     ) -> dict[str, Any]:
         """Find glosses that are similar in form (SequenceMatcher). Gloss tiers only."""
         gloss_filter = f"AND s.tier_rowid IN ({self._GLOSS_TIER_SUBQUERY})"
+        src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
             rows = self._get_conn().execute(
                 "SELECT s.label_lower AS gloss, COUNT(*) AS freq "
                 "FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} "
+                f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} {src_clause} "
                 "GROUP BY s.label_lower ORDER BY freq DESC LIMIT ?",
-                (200,),
+                src_params + [200],
             ).fetchall()
 
         glosses = [r["gloss"] for r in rows if len(r["gloss"]) > 1]
@@ -1039,23 +1073,36 @@ class CorpusDB:
     # Dashboard / frequency distribution
     # ------------------------------------------------------------------
 
-    def dashboard_stats(self) -> dict[str, Any]:
+    def dashboard_stats(self, source: str | None = None) -> dict[str, Any]:
         """Comprehensive dashboard metrics.
 
         Vocabulary metrics (vocabulary_size, total_tokens, hapax, dis_legomena)
         are computed from **gloss tiers only**, not all tiers.
         """
         gloss_filter = f"AND s.tier_rowid IN ({self._GLOSS_TIER_SUBQUERY})"
+        src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
             conn = self._get_conn()
-            summary = conn.execute(Q.CORPUS_SUMMARY).fetchone()
+            if source:
+                summary = conn.execute(
+                    "SELECT COUNT(DISTINCT s.file_id) AS total_files, "
+                    "COUNT(s.id) AS total_segments, "
+                    "COUNT(DISTINCT t.participant) AS signer_count "
+                    "FROM segments s "
+                    "JOIN tiers t ON s.tier_rowid = t.id "
+                    f"WHERE 1=1 {src_clause}",
+                    src_params,
+                ).fetchone()
+            else:
+                summary = conn.execute(Q.CORPUS_SUMMARY).fetchone()
 
             # Gloss frequency distribution
             freq_rows = conn.execute(
                 "SELECT s.label_lower AS gloss, COUNT(*) AS freq "
                 "FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} "
-                "GROUP BY s.label_lower ORDER BY freq DESC"
+                f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} {src_clause} "
+                "GROUP BY s.label_lower ORDER BY freq DESC",
+                src_params,
             ).fetchall()
 
             # Duration stats (gloss tiers only)
@@ -1064,27 +1111,38 @@ class CorpusDB:
                 "       SUM(s.duration_ms) AS total_dur "
                 "FROM segments s "
                 f"WHERE s.label IS NOT NULL AND s.label != '' "
-                f"AND s.duration_ms > 0 {gloss_filter}"
+                f"AND s.duration_ms > 0 {gloss_filter} {src_clause}",
+                src_params,
             ).fetchone()
 
             # Median duration via OFFSET trick
             median_row = conn.execute(
                 "SELECT s.duration_ms FROM segments s "
                 f"WHERE s.label IS NOT NULL AND s.label != '' "
-                f"AND s.duration_ms > 0 {gloss_filter} "
+                f"AND s.duration_ms > 0 {gloss_filter} {src_clause} "
                 "ORDER BY s.duration_ms "
                 "LIMIT 1 OFFSET ("
                 "  SELECT COUNT(*) / 2 FROM segments s2 "
                 f"  WHERE s2.label IS NOT NULL AND s2.label != '' "
                 f"  AND s2.duration_ms > 0 "
                 f"  AND s2.tier_rowid IN ({self._GLOSS_TIER_SUBQUERY})"
-                ")"
+                f"  {src_clause}"
+                ")",
+                src_params + src_params,
             ).fetchone()
 
             # Unique tier names (not row count)
-            tier_names_row = conn.execute(
-                "SELECT COUNT(DISTINCT t.tier_id) AS cnt FROM tiers t"
-            ).fetchone()
+            if source:
+                tier_names_row = conn.execute(
+                    "SELECT COUNT(DISTINCT t.tier_id) AS cnt FROM tiers t "
+                    "JOIN segments s ON s.tier_rowid = t.id "
+                    f"WHERE 1=1 {src_clause}",
+                    src_params,
+                ).fetchone()
+            else:
+                tier_names_row = conn.execute(
+                    "SELECT COUNT(DISTINCT t.tier_id) AS cnt FROM tiers t"
+                ).fetchone()
 
             # Per-signer token counts (top 10)
             signer_rows = conn.execute(
@@ -1092,8 +1150,9 @@ class CorpusDB:
                 "FROM segments s "
                 "JOIN tiers t ON t.id = s.tier_rowid "
                 f"WHERE s.label IS NOT NULL AND s.label != '' "
-                f"AND t.participant != '' {gloss_filter} "
-                "GROUP BY t.participant ORDER BY tokens DESC LIMIT 10"
+                f"AND t.participant != '' {gloss_filter} {src_clause} "
+                "GROUP BY t.participant ORDER BY tokens DESC LIMIT 10",
+                src_params,
             ).fetchall()
 
         frequencies = {r["gloss"]: r["freq"] for r in freq_rows}
@@ -1127,15 +1186,19 @@ class CorpusDB:
             ],
         }
 
-    def frequency_distribution(self, limit: int = 500) -> list[dict[str, Any]]:
+    def frequency_distribution(
+        self, limit: int = 500, source: str | None = None,
+    ) -> list[dict[str, Any]]:
         """Ranked frequency distribution (for Zipf curve). Gloss tiers only."""
         gloss_filter = f"AND s.tier_rowid IN ({self._GLOSS_TIER_SUBQUERY})"
+        src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
             rows = self._get_conn().execute(
                 "SELECT s.label_lower AS gloss, COUNT(*) AS freq "
                 "FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} "
-                "GROUP BY s.label_lower ORDER BY freq DESC"
+                f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} {src_clause} "
+                "GROUP BY s.label_lower ORDER BY freq DESC",
+                src_params,
             ).fetchall()
         result = []
         for rank, r in enumerate(rows[:limit], 1):
@@ -1147,14 +1210,17 @@ class CorpusDB:
         return result
 
     def duration_histogram(
-        self, bins: int = 30, max_ms: int = 3000
+        self, bins: int = 30, max_ms: int = 3000,
+        source: str | None = None,
     ) -> list[dict[str, Any]]:
         """Histogram bins for sign durations. Gloss tiers only."""
         gloss_filter = f"AND s.tier_rowid IN ({self._GLOSS_TIER_SUBQUERY})"
+        src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
             rows = self._get_conn().execute(
                 "SELECT s.duration_ms FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 {gloss_filter}"
+                f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 {gloss_filter} {src_clause}",
+                src_params,
             ).fetchall()
 
         durations = [r["duration_ms"] for r in rows if r["duration_ms"] <= max_ms]
@@ -1912,6 +1978,7 @@ class CorpusDB:
         self,
         group_by: str = "participant",
         metadata_key: str | None = None,
+        source: str | None = None,
     ) -> list[dict[str, Any]]:
         """Compare linguistic metrics grouped by signer or metadata key.
 
@@ -1920,6 +1987,7 @@ class CorpusDB:
         Gloss tiers only.
         """
         gloss_sub = self._GLOSS_TIER_SUBQUERY
+        src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
             conn = self._get_conn()
             if group_by == "metadata" and metadata_key:
@@ -1933,9 +2001,9 @@ class CorpusDB:
                     "JOIN files f ON s.file_id = f.id "
                     "JOIN file_metadata fm ON fm.file_id = f.id AND fm.key = ? "
                     "WHERE s.label IS NOT NULL AND s.label != '' "
-                    f"AND s.tier_rowid IN ({gloss_sub}) "
+                    f"AND s.tier_rowid IN ({gloss_sub}) {src_clause} "
                     "GROUP BY fm.value ORDER BY total_tokens DESC",
-                    (metadata_key,),
+                    [metadata_key] + src_params,
                 ).fetchall()
             else:
                 rows = conn.execute(
@@ -1947,8 +2015,9 @@ class CorpusDB:
                     "FROM segments s "
                     "JOIN tiers t ON s.tier_rowid = t.id "
                     "WHERE s.label IS NOT NULL AND s.label != '' AND t.participant != '' "
-                    f"AND s.tier_rowid IN ({gloss_sub}) "
-                    "GROUP BY t.participant ORDER BY total_tokens DESC"
+                    f"AND s.tier_rowid IN ({gloss_sub}) {src_clause} "
+                    "GROUP BY t.participant ORDER BY total_tokens DESC",
+                    src_params,
                 ).fetchall()
         return [
             {
@@ -1967,9 +2036,11 @@ class CorpusDB:
         group_value: str,
         metadata_key: str | None = None,
         limit: int = 30,
+        source: str | None = None,
     ) -> list[dict[str, Any]]:
         """Top glosses for a specific group value. Gloss tiers only."""
         gloss_sub = self._GLOSS_TIER_SUBQUERY
+        src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
             conn = self._get_conn()
             if group_by == "metadata" and metadata_key:
@@ -1979,9 +2050,9 @@ class CorpusDB:
                     "JOIN files f ON s.file_id = f.id "
                     "JOIN file_metadata fm ON fm.file_id = f.id AND fm.key = ? AND fm.value = ? "
                     "WHERE s.label IS NOT NULL AND s.label != '' "
-                    f"AND s.tier_rowid IN ({gloss_sub}) "
+                    f"AND s.tier_rowid IN ({gloss_sub}) {src_clause} "
                     "GROUP BY s.label_lower ORDER BY freq DESC LIMIT ?",
-                    (metadata_key, group_value, limit),
+                    [metadata_key, group_value] + src_params + [limit],
                 ).fetchall()
             else:
                 rows = conn.execute(
@@ -1989,9 +2060,9 @@ class CorpusDB:
                     "FROM segments s "
                     "JOIN tiers t ON s.tier_rowid = t.id "
                     "WHERE s.label IS NOT NULL AND s.label != '' AND t.participant = ? "
-                    f"AND s.tier_rowid IN ({gloss_sub}) "
+                    f"AND s.tier_rowid IN ({gloss_sub}) {src_clause} "
                     "GROUP BY s.label_lower ORDER BY freq DESC LIMIT ?",
-                    (group_value, limit),
+                    [group_value] + src_params + [limit],
                 ).fetchall()
         return [{"gloss": r["gloss"], "freq": r["freq"]} for r in rows]
 
@@ -2168,6 +2239,34 @@ class CorpusDB:
         "OR LOWER(t.tier_id) LIKE '%id-gloss%'"
         "))"
     )
+
+    @staticmethod
+    def _build_source_filter_sql(
+        source: str | None,
+    ) -> tuple[str, list[Any]]:
+        """Build SQL WHERE clause fragment for annotation source filtering.
+
+        Filters segments to only those belonging to files tagged as *source*
+        (``'human'`` or ``'model'``).  Uses the same heuristic fallback as
+        :meth:`get_file_sources`: stems ending with ``_segments`` or
+        ``_spotted`` default to ``'model'``; everything else to ``'human'``.
+
+        When *source* is ``None``, no filtering is applied.
+        """
+        if not source:
+            return ("", [])
+        clause = (
+            "AND s.file_id IN ("
+            "SELECT f.id FROM files f "
+            "LEFT JOIN file_metadata fm "
+            "  ON fm.file_id = f.id AND fm.key = 'annotation_source' "
+            "WHERE COALESCE(fm.value, "
+            "  CASE WHEN f.stem LIKE '%_segments' "
+            "       OR f.stem LIKE '%_spotted' "
+            "  THEN 'model' ELSE 'human' END"
+            ") = ?)"
+        )
+        return (clause, [source])
 
     @classmethod
     def _build_tier_filter_sql(
@@ -3794,6 +3893,453 @@ class CorpusDB:
         return result
 
     # ------------------------------------------------------------------
+    # Source tagging
+    # ------------------------------------------------------------------
+
+    def tag_file_source(self, file_id: int, source: str) -> None:
+        """Tag a file's annotation source as human, model, or unknown."""
+        if source not in ("human", "model", "unknown"):
+            raise ValueError(
+                f"Invalid source {source!r}. Must be human, model, or unknown."
+            )
+        with self._wlock:
+            conn = self._get_write_conn()
+            conn.execute(
+                "INSERT OR REPLACE INTO file_metadata "
+                "(file_id, key, value, source) "
+                "VALUES (?, 'annotation_source', ?, 'system')",
+                (file_id, source),
+            )
+            conn.commit()
+
+    def get_file_sources(self) -> list[dict[str, Any]]:
+        """Return all files with their source tags (human/model/unknown).
+
+        Uses heuristic fallback: stems ending with ``_segments`` or
+        ``_spotted`` default to ``'model'``; everything else to ``'human'``.
+        """
+        sql = (
+            "SELECT f.id, f.path, f.name, f.stem, "
+            "COALESCE(fm.value, "
+            "  CASE WHEN f.stem LIKE '%_segments' "
+            "       OR f.stem LIKE '%_spotted' "
+            "  THEN 'model' ELSE 'human' END"
+            ") AS source "
+            "FROM files f "
+            "LEFT JOIN file_metadata fm "
+            "  ON fm.file_id = f.id AND fm.key = 'annotation_source' "
+            "ORDER BY f.name"
+        )
+        with self._rlock:
+            rows = self._get_conn().execute(sql).fetchall()
+        return [
+            {
+                "file_id": r["id"],
+                "path": r["path"],
+                "name": r["name"],
+                "stem": r["stem"],
+                "source": r["source"],
+            }
+            for r in rows
+        ]
+
+    def files_by_source(self, source: str) -> list[dict[str, Any]]:
+        """Return files matching a given source tag.
+
+        Uses the same heuristic fallback as :meth:`get_file_sources`.
+        """
+        if source not in ("human", "model", "unknown"):
+            raise ValueError(
+                f"Invalid source {source!r}. Must be human, model, or unknown."
+            )
+        sql = (
+            "SELECT f.id, f.path, f.name "
+            "FROM files f "
+            "LEFT JOIN file_metadata fm "
+            "  ON fm.file_id = f.id AND fm.key = 'annotation_source' "
+            "WHERE COALESCE(fm.value, "
+            "  CASE WHEN f.stem LIKE '%_segments' "
+            "       OR f.stem LIKE '%_spotted' "
+            "  THEN 'model' ELSE 'human' END"
+            ") = ? "
+            "ORDER BY f.name"
+        )
+        with self._rlock:
+            rows = self._get_conn().execute(sql, (source,)).fetchall()
+        return [
+            {
+                "file_id": r["id"],
+                "path": r["path"],
+                "name": r["name"],
+            }
+            for r in rows
+        ]
+
+    # ------------------------------------------------------------------
+    # AI vs Human evaluation
+    # ------------------------------------------------------------------
+
+    def _get_source_for_stem(self, stem: str) -> dict[str, Any]:
+        """Find human and model files for a video stem.
+
+        Strips ``_segments`` / ``_spotted`` suffixes to match the base
+        video stem, then looks for files from each source.
+        """
+        # Normalise stem: strip AI suffixes
+        base = stem
+        for suffix in ("_segments", "_spotted"):
+            if base.endswith(suffix):
+                base = base[: -len(suffix)]
+
+        sql = (
+            "SELECT f.id, f.path, f.name, f.stem, f.segment_count, "
+            "  COALESCE(fm.value, "
+            "    CASE WHEN f.stem LIKE '%_segments' "
+            "         OR f.stem LIKE '%_spotted' "
+            "    THEN 'model' ELSE 'human' END"
+            "  ) AS source "
+            "FROM files f "
+            "LEFT JOIN file_metadata fm "
+            "  ON fm.file_id = f.id AND fm.key = 'annotation_source' "
+            "WHERE f.stem = ? "
+            "   OR f.stem = ? || '_segments' "
+            "   OR f.stem = ? || '_spotted' "
+            "   OR f.stem LIKE ? || '%' "
+            "ORDER BY source"
+        )
+        with self._rlock:
+            rows = self._get_conn().execute(
+                sql, (base, base, base, base)
+            ).fetchall()
+
+        result: dict[str, Any] = {"base_stem": base, "human": None, "model": None}
+        for r in rows:
+            src = r["source"]
+            info = {
+                "file_id": r["id"],
+                "path": r["path"],
+                "name": r["name"],
+                "stem": r["stem"],
+                "segment_count": r["segment_count"],
+            }
+            if src == "human" and result["human"] is None:
+                result["human"] = info
+            elif src == "model" and result["model"] is None:
+                result["model"] = info
+        return result
+
+    def compare_sources(
+        self, file_stem: str, tolerance_ms: int = 100
+    ) -> dict[str, Any]:
+        """Compare AI segments against human annotations for a video.
+
+        Uses greedy nearest-neighbour matching: each AI segment is
+        matched to the closest human segment (by midpoint) within
+        *tolerance_ms*.
+
+        Returns precision, recall, F1, boundary errors, and per-segment
+        match details.
+        """
+        pair = self._get_source_for_stem(file_stem)
+        if pair["human"] is None:
+            raise ValueError(f"No human annotation found for stem '{file_stem}'")
+        if pair["model"] is None:
+            raise ValueError(f"No model annotation found for stem '{file_stem}'")
+
+        # Load segments from both files
+        def _load_segs(file_id: int) -> list[dict]:
+            sql = (
+                "SELECT s.start_ms, s.end_ms, s.label "
+                "FROM segments s "
+                "WHERE s.file_id = ? "
+                "ORDER BY s.start_ms"
+            )
+            with self._rlock:
+                rows = self._get_conn().execute(sql, (file_id,)).fetchall()
+            return [dict(r) for r in rows]
+
+        human_segs = _load_segs(pair["human"]["file_id"])
+        model_segs = _load_segs(pair["model"]["file_id"])
+
+        if not human_segs and not model_segs:
+            return {
+                "human_file": pair["human"],
+                "model_file": pair["model"],
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "mean_start_error_ms": 0.0,
+                "mean_end_error_ms": 0.0,
+                "over_segmentation_ratio": 0.0,
+                "tolerance_ms": tolerance_ms,
+                "matched_pairs": [],
+                "unmatched_human": human_segs,
+                "unmatched_model": model_segs,
+            }
+
+        # Greedy nearest-neighbour matching
+        human_matched = set()
+        matched_pairs = []
+
+        for m_seg in model_segs:
+            m_mid = (m_seg["start_ms"] + m_seg["end_ms"]) / 2
+            best_idx = None
+            best_dist = float("inf")
+
+            for h_idx, h_seg in enumerate(human_segs):
+                if h_idx in human_matched:
+                    continue
+                h_mid = (h_seg["start_ms"] + h_seg["end_ms"]) / 2
+                dist = abs(m_mid - h_mid)
+                if dist < best_dist:
+                    best_dist = dist
+                    best_idx = h_idx
+
+            if best_idx is not None:
+                h_seg = human_segs[best_idx]
+                start_err = abs(m_seg["start_ms"] - h_seg["start_ms"])
+                end_err = abs(m_seg["end_ms"] - h_seg["end_ms"])
+                if start_err <= tolerance_ms and end_err <= tolerance_ms:
+                    human_matched.add(best_idx)
+                    matched_pairs.append(
+                        {
+                            "human": h_seg,
+                            "model": m_seg,
+                            "start_error_ms": start_err,
+                            "end_error_ms": end_err,
+                        }
+                    )
+
+        n_matched = len(matched_pairs)
+        precision = n_matched / len(model_segs) if model_segs else 0.0
+        recall = n_matched / len(human_segs) if human_segs else 0.0
+        f1 = (
+            2 * precision * recall / (precision + recall)
+            if (precision + recall) > 0
+            else 0.0
+        )
+
+        mean_start = (
+            sum(p["start_error_ms"] for p in matched_pairs) / n_matched
+            if n_matched
+            else 0.0
+        )
+        mean_end = (
+            sum(p["end_error_ms"] for p in matched_pairs) / n_matched
+            if n_matched
+            else 0.0
+        )
+        over_seg = (
+            len(model_segs) / len(human_segs) if human_segs else 0.0
+        )
+
+        unmatched_human = [
+            human_segs[i]
+            for i in range(len(human_segs))
+            if i not in human_matched
+        ]
+        unmatched_model = [
+            m
+            for m in model_segs
+            if not any(
+                p["model"] is m for p in matched_pairs
+            )
+        ]
+
+        return {
+            "human_file": pair["human"],
+            "model_file": pair["model"],
+            "precision": round(precision, 4),
+            "recall": round(recall, 4),
+            "f1": round(f1, 4),
+            "mean_start_error_ms": round(mean_start, 1),
+            "mean_end_error_ms": round(mean_end, 1),
+            "over_segmentation_ratio": round(over_seg, 2),
+            "tolerance_ms": tolerance_ms,
+            "matched_pairs": matched_pairs,
+            "unmatched_human": unmatched_human,
+            "unmatched_model": unmatched_model,
+        }
+
+    def batch_compare_sources(
+        self, tolerance_ms: int = 100
+    ) -> list[dict[str, Any]]:
+        """Compare all AI vs human annotation pairs in the corpus.
+
+        Finds video stems that have both human and model files, then
+        runs :meth:`compare_sources` for each.  Returns summary-level
+        metrics (no per-segment details).
+        """
+        # Find all base stems that have BOTH human and model files
+        sql = (
+            "SELECT f.stem, "
+            "  COALESCE(fm.value, "
+            "    CASE WHEN f.stem LIKE '%_segments' "
+            "         OR f.stem LIKE '%_spotted' "
+            "    THEN 'model' ELSE 'human' END"
+            "  ) AS source "
+            "FROM files f "
+            "LEFT JOIN file_metadata fm "
+            "  ON fm.file_id = f.id AND fm.key = 'annotation_source'"
+        )
+        with self._rlock:
+            rows = self._get_conn().execute(sql).fetchall()
+
+        # Group by normalised base stem
+        stem_sources: dict[str, set[str]] = {}
+        for r in rows:
+            stem = r["stem"]
+            base = stem
+            for suffix in ("_segments", "_spotted"):
+                if base.endswith(suffix):
+                    base = base[: -len(suffix)]
+            stem_sources.setdefault(base, set()).add(r["source"])
+
+        # Only process stems with both sources
+        results = []
+        for base, sources in sorted(stem_sources.items()):
+            if "human" not in sources or "model" not in sources:
+                continue
+            try:
+                comp = self.compare_sources(base, tolerance_ms)
+                results.append(
+                    {
+                        "file_stem": base,
+                        "precision": comp["precision"],
+                        "recall": comp["recall"],
+                        "f1": comp["f1"],
+                        "human_count": len(comp.get("matched_pairs", []))
+                        + len(comp.get("unmatched_human", [])),
+                        "model_count": len(comp.get("matched_pairs", []))
+                        + len(comp.get("unmatched_model", [])),
+                        "mean_boundary_error_ms": round(
+                            (comp["mean_start_error_ms"]
+                             + comp["mean_end_error_ms"])
+                            / 2,
+                            1,
+                        ),
+                    }
+                )
+            except ValueError:
+                continue
+
+        return results
+
+    def spotting_accuracy(
+        self, file_stem: str, rank_threshold: int = 5
+    ) -> dict[str, Any]:
+        """Evaluate spotting accuracy against human labels.
+
+        Compares the top-N spotted gloss tiers against human annotation
+        labels for segments in the same time range.
+
+        Returns top-1 accuracy, top-N accuracy, and confusion pairs.
+        """
+        pair = self._get_source_for_stem(file_stem)
+        if pair["human"] is None:
+            raise ValueError(f"No human annotation found for stem '{file_stem}'")
+        if pair["model"] is None:
+            raise ValueError(f"No model annotation found for stem '{file_stem}'")
+
+        # Load human segments
+        sql_human = (
+            "SELECT s.start_ms, s.end_ms, s.label "
+            "FROM segments s "
+            "WHERE s.file_id = ? AND s.label IS NOT NULL AND s.label != '' "
+            "ORDER BY s.start_ms"
+        )
+        with self._rlock:
+            conn = self._get_conn()
+            human_rows = conn.execute(
+                sql_human, (pair["human"]["file_id"],)
+            ).fetchall()
+
+        # Load model segments (from spotted tiers)
+        sql_model = (
+            "SELECT t.tier_id, s.start_ms, s.end_ms, s.label "
+            "FROM segments s "
+            "JOIN tiers t ON t.id = s.tier_rowid "
+            "WHERE s.file_id = ? "
+            "ORDER BY s.start_ms, t.tier_id"
+        )
+        with self._rlock:
+            model_rows = conn.execute(
+                sql_model, (pair["model"]["file_id"],)
+            ).fetchall()
+
+        if not human_rows or not model_rows:
+            return {
+                "file_stem": file_stem,
+                "top_1_accuracy": 0.0,
+                "top_5_accuracy": 0.0,
+                "total_segments": len(human_rows),
+                "confusion_pairs": [],
+            }
+
+        # Group model segments by time slot → {(start, end): {tier: label}}
+        model_by_time: dict[tuple[int, int], dict[str, str]] = {}
+        for r in model_rows:
+            key = (r["start_ms"], r["end_ms"])
+            model_by_time.setdefault(key, {})[r["tier_id"]] = r["label"]
+
+        top1_correct = 0
+        topn_correct = 0
+        confusion = []
+
+        for h in human_rows:
+            human_label = h["label"].upper().strip()
+            h_mid = (h["start_ms"] + h["end_ms"]) / 2
+
+            # Find closest model time slot
+            best_key = None
+            best_dist = float("inf")
+            for (ms, me) in model_by_time:
+                m_mid = (ms + me) / 2
+                d = abs(h_mid - m_mid)
+                if d < best_dist:
+                    best_dist = d
+                    best_key = (ms, me)
+
+            if best_key is None:
+                continue
+
+            tiers = model_by_time[best_key]
+            # Check rank tiers
+            matched_any = False
+            rank1_gloss = None
+            for rank in range(1, rank_threshold + 1):
+                tier_name = f"Rank-{rank}"
+                if tier_name in tiers:
+                    gloss = tiers[tier_name].upper().strip()
+                    if rank == 1:
+                        rank1_gloss = gloss
+                    if gloss == human_label:
+                        if rank == 1:
+                            top1_correct += 1
+                        topn_correct += 1
+                        matched_any = True
+                        break
+
+            if not matched_any and rank1_gloss:
+                confusion.append(
+                    {
+                        "human_gloss": human_label,
+                        "predicted_gloss": rank1_gloss,
+                        "start_ms": h["start_ms"],
+                        "end_ms": h["end_ms"],
+                    }
+                )
+
+        total = len(human_rows)
+        return {
+            "file_stem": file_stem,
+            "top_1_accuracy": round(top1_correct / total, 4) if total else 0.0,
+            "top_5_accuracy": round(topn_correct / total, 4) if total else 0.0,
+            "total_segments": total,
+            "confusion_pairs": confusion,
+        }
+
+    # ------------------------------------------------------------------
     # Cross-workspace comparison
     # ------------------------------------------------------------------
 
@@ -3854,6 +4400,11 @@ _CACHED_READ_METHODS = [
     "constructed_action_analysis",
     "clause_structure_analysis",
     "semantic_similarity",
+    "get_file_sources",
+    "files_by_source",
+    "compare_sources",
+    "batch_compare_sources",
+    "spotting_accuracy",
 ]
 for _name in _CACHED_READ_METHODS:
     setattr(CorpusDB, _name, _cached_read(getattr(CorpusDB, _name)))
@@ -3872,6 +4423,7 @@ _CACHE_CLEARING_METHODS = [
     "apply_substring_extraction",
     "apply_segment_as_metadata",
     "apply_delimiter_extraction",
+    "tag_file_source",
 ]
 for _name in _CACHE_CLEARING_METHODS:
     setattr(CorpusDB, _name, _cache_clearing(getattr(CorpusDB, _name)))

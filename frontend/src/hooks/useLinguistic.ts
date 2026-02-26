@@ -7,26 +7,26 @@ import type { FilterParams } from '@/api'
 // Dashboard hooks
 // ============================================================================
 
-export function useDashboardStats(workspace?: string) {
+export function useDashboardStats(workspace?: string, source?: string) {
   return useQuery({
-    queryKey: queryKeys.corpus.dashboard(workspace),
-    queryFn: () => api.getDashboardStats(workspace),
+    queryKey: [...queryKeys.corpus.dashboard(workspace), source ?? ''],
+    queryFn: () => api.getDashboardStats(workspace, source),
     staleTime: 300_000,
   })
 }
 
-export function useFrequencyDistribution(limit = 500, workspace?: string) {
+export function useFrequencyDistribution(limit = 500, workspace?: string, source?: string) {
   return useQuery({
-    queryKey: queryKeys.corpus.frequencyDistribution(limit, workspace),
-    queryFn: () => api.getFrequencyDistribution(limit, workspace),
+    queryKey: [...queryKeys.corpus.frequencyDistribution(limit, workspace), source ?? ''],
+    queryFn: () => api.getFrequencyDistribution(limit, workspace, source),
     staleTime: 300_000,
   })
 }
 
-export function useDurationHistogram(bins = 30, maxMs = 3000, workspace?: string) {
+export function useDurationHistogram(bins = 30, maxMs = 3000, workspace?: string, source?: string) {
   return useQuery({
-    queryKey: queryKeys.corpus.durationHistogram(bins, maxMs, workspace),
-    queryFn: () => api.getDurationHistogram(bins, maxMs, workspace),
+    queryKey: [...queryKeys.corpus.durationHistogram(bins, maxMs, workspace), source ?? ''],
+    queryFn: () => api.getDurationHistogram(bins, maxMs, workspace, source),
     staleTime: 300_000,
   })
 }
@@ -212,11 +212,12 @@ export function useCorpusDurationAnalysis(
 export function useCorpusMinimalPairs(
   threshold = 0.7,
   maxPairs = 50,
-  workspace?: string
+  workspace?: string,
+  source?: string
 ) {
   return useQuery({
-    queryKey: queryKeys.corpus.minimalPairs(threshold, maxPairs, workspace),
-    queryFn: () => api.getCorpusMinimalPairs(threshold, maxPairs, workspace),
+    queryKey: [...queryKeys.corpus.minimalPairs(threshold, maxPairs, workspace), source ?? ''],
+    queryFn: () => api.getCorpusMinimalPairs(threshold, maxPairs, workspace, source),
     staleTime: 300_000,
   })
 }

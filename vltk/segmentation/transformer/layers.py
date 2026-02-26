@@ -1,33 +1,64 @@
-# -*- coding: utf-8 -*-
+"""Transformer encoder/decoder layers for sign language segmentation.
+
+Adapted from segmenterv2/transformer/ with VLT-compatible imports.
 """
-Transformer layers
-"""
+
+from __future__ import annotations
+
 import math
+from typing import Optional, Tuple
+
 import torch
-from typing import Optional
 from torch import Tensor, nn
 
-from vltk.segmentation._signsegmentor.helpers import ConfigurationError
+
+# ---------------------------------------------------------------------------
+# Helpers (inlined from segmenterv2/helpers.py)
+# ---------------------------------------------------------------------------
+
+
+class ConfigurationError(Exception):
+    """Custom exception for misspecifications of configuration."""
+
+
+def freeze_params(module: nn.Module) -> None:
+    """Freeze all parameters of a module."""
+    for _, p in module.named_parameters():
+        p.requires_grad = False
+
+
+# ---------------------------------------------------------------------------
+# Activation builder
+# ---------------------------------------------------------------------------
+
+
+def build_activation(activation: str = "relu"):
+    """Return the activation function class for the given name."""
+    if activation == "relu":
+        return nn.ReLU
+    elif activation == "gelu":
+        return nn.GELU
+    elif activation == "tanh":
+        return torch.tanh
+    elif activation == "swish":
+        return nn.SiLU
+    else:
+        raise ConfigurationError(
+            "Invalid activation function. Valid options: "
+            "'relu', 'gelu', 'tanh', 'swish'."
+        )
+
+
+# ---------------------------------------------------------------------------
+# Multi-Headed Attention
+# ---------------------------------------------------------------------------
 
 
 class MultiHeadedAttention(nn.Module):
-    """
-    Multi-Head Attention module from "Attention is All You Need"
-
-    Implementation modified from OpenNMT-py.
-    https://github.com/OpenNMT/OpenNMT-py
-    """
+    """Multi-Head Attention module from 'Attention is All You Need'."""
 
     def __init__(self, num_heads: int, size: int, dropout: float = 0.1) -> None:
-        """
-        Create a multi-headed attention layer.
-
-        :param num_heads: the number of heads
-        :param size: hidden size (must be divisible by num_heads)
-        :param dropout: probability of dropping a unit
-        """
         super().__init__()
-
         assert size % num_heads == 0
 
         self.head_size = head_size = size // num_heads
@@ -50,51 +81,27 @@ class MultiHeadedAttention(nn.Module):
         mask: Optional[Tensor] = None,
         return_weights: Optional[bool] = None,
     ):
-        """
-        Computes multi-headed attention.
-
-        :param k: keys   [batch_size, seq_len, hidden_size]
-        :param v: values [batch_size, seq_len, hidden_size]
-        :param q: query  [batch_size, seq_len, hidden_size]
-        :param mask: optional mask [batch_size, 1, seq_len]
-        :param return_weights: whether to return the attention weights,
-            averaged over heads.
-        :return:
-            - output  [batch_size, query_len, hidden_size]
-            - attention_weights  [batch_size, query_len, key_len]
-        """
         batch_size = k.size(0)
         key_len = k.size(1)
         query_len = q.size(1)
 
-        # project the queries (q), keys (k), and values (v)
         k = self.k_layer(k)
         v = self.v_layer(v)
         q = self.q_layer(q)
 
-        # reshape q, k, v for our computation to
-        # [batch_size, num_heads, seq_len, head_dim]
         k = k.view(batch_size, -1, self.num_heads, self.head_size).transpose(1, 2)
         v = v.view(batch_size, -1, self.num_heads, self.head_size).transpose(1, 2)
         q = q.view(batch_size, -1, self.num_heads, self.head_size).transpose(1, 2)
 
-        # compute scores
         q = q / math.sqrt(self.head_size)
-
-        # [batch_size, num_heads, query_len, key_len]
         scores = torch.matmul(q, k.transpose(2, 3))
 
-        # apply the mask (if we have one)
-        # we add a dimension for the heads to it below: [batch_size, 1, 1, key_len]
         if mask is not None:
             scores = scores.masked_fill(~mask.unsqueeze(1), float("-inf"))
 
-        # apply attention dropout and compute context vectors.
         attention_weights = self.softmax(scores)
         attention_probs = self.dropout(attention_weights)
 
-        # get context vector (select values with attention) and reshape
-        # back to [batch_size, query_len, hidden_size]
         context = torch.matmul(attention_probs, v)
         context = (
             context.transpose(1, 2)
@@ -105,7 +112,6 @@ class MultiHeadedAttention(nn.Module):
         output = self.output_layer(context)
 
         if return_weights:
-            # average attention weights over heads: [batch_size, query_len, key_len]
             attention_output_weights = attention_weights.view(
                 batch_size, self.num_heads, query_len, key_len
             )
@@ -113,11 +119,13 @@ class MultiHeadedAttention(nn.Module):
         return output, None
 
 
+# ---------------------------------------------------------------------------
+# Position-wise Feed-Forward
+# ---------------------------------------------------------------------------
+
+
 class PositionwiseFeedForward(nn.Module):
-    """
-    Position-wise Feed-forward layer
-    Projects to ff_size and then back down to input_size.
-    """
+    """Position-wise Feed-forward layer."""
 
     def __init__(
         self,
@@ -128,17 +136,7 @@ class PositionwiseFeedForward(nn.Module):
         layer_norm: str = "post",
         activation: str = "relu",
     ) -> None:
-        """
-        Initializes position-wise feed-forward layer.
-        :param input_size: dimensionality of the input.
-        :param ff_size: dimensionality of intermediate representation
-        :param dropout: dropout probability
-        :param alpha: weight factor for residual connection
-        :param layer_norm: either "pre" or "post"
-        :param activation: activation function
-        """
         super().__init__()
-
         activation_fnc = build_activation(activation=activation)
 
         self.layer_norm = nn.LayerNorm(input_size, eps=1e-6)
@@ -166,23 +164,15 @@ class PositionwiseFeedForward(nn.Module):
         return x
 
 
-class PositionalEncoding(nn.Module):
-    """
-    Pre-compute position encodings (PE).
-    In forward pass, this adds the position-encodings to the input for as many time
-    steps as necessary.
+# ---------------------------------------------------------------------------
+# Positional Encoding
+# ---------------------------------------------------------------------------
 
-    Implementation based on OpenNMT-py.
-    https://github.com/OpenNMT/OpenNMT-py
-    """
+
+class PositionalEncoding(nn.Module):
+    """Sinusoidal positional encoding."""
 
     def __init__(self, size: int = 0, max_len: int = 5000) -> None:
-        """
-        Positional Encoding with maximum length
-
-        :param size: embeddings dimension size
-        :param max_len: maximum sequence length
-        """
         if size % 2 != 0:
             raise ValueError(
                 f"Cannot use sin/cos positional encoding with odd dim (got dim={size})"
@@ -194,28 +184,22 @@ class PositionalEncoding(nn.Module):
         )
         pe[:, 0::2] = torch.sin(position.float() * div_term)
         pe[:, 1::2] = torch.cos(position.float() * div_term)
-        pe = pe.unsqueeze(0)  # shape: (1, max_len, size)
+        pe = pe.unsqueeze(0)
         super().__init__()
         self.register_buffer("pe", pe)
         self.dim = size
 
     def forward(self, emb: Tensor) -> Tensor:
-        """
-        Embed inputs.
-
-        :param emb: (Tensor) Sequence of word embeddings vectors
-            shape (seq_len, batch_size, dim)
-        :return: positionally encoded word embeddings
-        """
-        # Add position encodings
         return emb + self.pe[:, : emb.size(1)]
 
 
+# ---------------------------------------------------------------------------
+# Transformer Encoder Layer
+# ---------------------------------------------------------------------------
+
+
 class TransformerEncoderLayer(nn.Module):
-    """
-    One Transformer encoder layer has a Multi-head attention layer plus a position-wise
-    feed-forward layer.
-    """
+    """One Transformer encoder layer: self-attention + feed-forward."""
 
     def __init__(
         self,
@@ -227,20 +211,6 @@ class TransformerEncoderLayer(nn.Module):
         layer_norm: str = "post",
         activation: str = "relu",
     ) -> None:
-        """
-        A single Transformer encoder layer.
-
-        Note: don't change the name or the order of members!
-        otherwise pretrained models cannot be loaded correctly.
-
-        :param size: model dimensionality
-        :param ff_size: size of the feed-forward intermediate layer
-        :param num_heads: number of heads
-        :param dropout: dropout to apply to input
-        :param alpha: weight factor for residual connection
-        :param layer_norm: either "pre" or "post"
-        :param activation: activation function
-        """
         super().__init__()
 
         self.layer_norm = nn.LayerNorm(size, eps=1e-6)
@@ -257,22 +227,11 @@ class TransformerEncoderLayer(nn.Module):
 
         self.dropout = nn.Dropout(dropout)
         self.size = size
-
         self.alpha = alpha
         self._layer_norm_position = layer_norm
         assert self._layer_norm_position in {"pre", "post"}
 
     def forward(self, x: Tensor, mask: Tensor) -> Tensor:
-        """
-        Forward pass for a single transformer encoder layer.
-        First applies self attention, then dropout with residual connection (adding
-        the input to the result), then layer norm, and then a position-wise
-        feed-forward layer.
-
-        :param x: layer input
-        :param mask: input mask
-        :return: output tensor
-        """
         residual = x
         if self._layer_norm_position == "pre":
             x = self.layer_norm(x)
@@ -287,12 +246,80 @@ class TransformerEncoderLayer(nn.Module):
         return out
 
 
-class TransformerDecoderLayer(nn.Module):
-    """
-    Transformer decoder layer.
+# ---------------------------------------------------------------------------
+# Transformer Encoder
+# ---------------------------------------------------------------------------
 
-    Consists of self-attention, source-attention, and feed-forward.
-    """
+
+class TransformerEncoder(nn.Module):
+    """Full Transformer Encoder (stacked encoder layers)."""
+
+    def __init__(
+        self,
+        hidden_size: int = 512,
+        ff_size: int = 2048,
+        num_layers: int = 8,
+        num_heads: int = 4,
+        dropout: float = 0.1,
+        emb_dropout: float = 0.1,
+        freeze: bool = False,
+        **kwargs,
+    ):
+        super().__init__()
+        self._output_size = hidden_size
+
+        self.layers = nn.ModuleList(
+            [
+                TransformerEncoderLayer(
+                    size=hidden_size,
+                    ff_size=ff_size,
+                    num_heads=num_heads,
+                    dropout=dropout,
+                    alpha=kwargs.get("alpha", 1.0),
+                    layer_norm=kwargs.get("layer_norm", "pre"),
+                    activation=kwargs.get("activation", "relu"),
+                )
+                for _ in range(num_layers)
+            ]
+        )
+
+        self.pe = PositionalEncoding(hidden_size)
+        self.emb_dropout = nn.Dropout(p=emb_dropout)
+
+        self.layer_norm = (
+            nn.LayerNorm(hidden_size, eps=1e-6)
+            if kwargs.get("layer_norm", "post") == "pre"
+            else None
+        )
+
+        if freeze:
+            freeze_params(self)
+
+    @property
+    def output_size(self):
+        return self._output_size
+
+    def forward(
+        self, src_embed: Tensor, src_length: Tensor, mask: Tensor = None
+    ) -> Tensor:
+        x = self.pe(src_embed)
+        x = self.emb_dropout(x)
+
+        for layer in self.layers:
+            x = layer(x, mask)
+
+        if self.layer_norm is not None:
+            x = self.layer_norm(x)
+        return x
+
+
+# ---------------------------------------------------------------------------
+# Transformer Decoder Layer
+# ---------------------------------------------------------------------------
+
+
+class TransformerDecoderLayer(nn.Module):
+    """Transformer decoder layer: self-attn + cross-attn + feed-forward."""
 
     def __init__(
         self,
@@ -305,21 +332,6 @@ class TransformerDecoderLayer(nn.Module):
         activation: str = "relu",
         **kwargs,
     ) -> None:
-        """
-        Represents a single Transformer decoder layer.
-        It attends to the source representation and the previous decoder states.
-
-        Note: don't change the name or the order of members!
-        otherwise pretrained models cannot be loaded correctly.
-
-        :param size: model dimensionality
-        :param ff_size: size of the feed-forward intermediate layer
-        :param num_heads: number of heads
-        :param dropout: dropout to apply to input
-        :param alpha: weight factor for residual connection
-        :param layer_norm: either "pre" or "post"
-        :param activation: activation function
-        """
         super().__init__()
         self.size = size
 
@@ -340,7 +352,6 @@ class TransformerDecoderLayer(nn.Module):
 
         self.dropout = nn.Dropout(dropout)
         self.alpha = alpha
-
         self._layer_norm_position = layer_norm
         assert self._layer_norm_position in {"pre", "post"}
 
@@ -353,27 +364,6 @@ class TransformerDecoderLayer(nn.Module):
         return_attention: bool = False,
         **kwargs,
     ) -> Tensor:
-        """
-        Forward pass of a single Transformer decoder layer.
-
-        First applies target-target self-attention, dropout with residual connection
-        (adding the input to the result), and layer norm.
-
-        Second computes source-target cross-attention, dropout with residual connection
-        (adding the self-attention to the result), and layer norm.
-
-        Finally goes through a position-wise feed-forward layer.
-
-        :param x: inputs
-        :param memory: source representations
-        :param src_mask: source mask
-        :param trg_mask: target mask (so as to not condition on future steps)
-        :param return_attention: whether to return the attention weights
-        :return:
-            - output tensor
-            - attention weights
-        """
-        # pylint: disable=unused-argument
         # 1. target-target self-attention
         residual = x
         if self._layer_norm_position == "pre":
@@ -398,29 +388,9 @@ class TransformerDecoderLayer(nn.Module):
         if self._layer_norm_position == "post":
             h2 = self.dec_layer_norm(h2)
 
-        # 3. final position-wise feed-forward layer
+        # 3. feed-forward
         out = self.feed_forward(h2)
 
         if return_attention:
             return out, att
         return out, None
-
-
-def build_activation(activation: str = "relu"):
-    """
-    Returns the activation function
-    """
-    # pylint: disable=no-else-return
-    if activation == "relu":
-        return nn.ReLU
-    elif activation == "gelu":
-        return nn.GELU
-    elif activation == "tanh":
-        return torch.tanh
-    elif activation == "swish":
-        return nn.SiLU
-    else:
-        raise ConfigurationError(
-            "Invalid activation function. Valid options: "
-            "'relu', 'gelu', 'tanh', 'swish'."
-        )

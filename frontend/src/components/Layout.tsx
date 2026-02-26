@@ -66,10 +66,14 @@ interface NavItem {
 const primaryNav: NavItem[] = [
   { to: '/', icon: Home, label: 'Workspaces', shortcut: 'H' },
   { to: '/dashboard', icon: BarChart3, label: 'Dashboard', shortcut: 'D' },
-  { to: '/process', icon: Cpu, label: 'Process', shortcut: 'P' },
   { to: '/explore', icon: Search, label: 'Explore', shortcut: 'E' },
   { to: '/viewer', icon: Play, label: 'Viewer', shortcut: 'V' },
   { to: '/chat', icon: MessageSquare, label: 'Ask', shortcut: 'A' },
+]
+
+const aiToolsNav: NavItem[] = [
+  { to: '/process', icon: Cpu, label: 'Process', shortcut: 'P' },
+  { to: '/evaluation', icon: BarChart3, label: 'Evaluation' },
 ]
 
 const analysisNav: NavItem[] = [
@@ -121,6 +125,7 @@ const pathLabels: Record<string, string> = {
   'clauses': 'Clauses',
   'semantics': 'Semantics',
   'cross-workspace': 'Cross-Workspace',
+  'evaluation': 'Evaluation',
   'settings': 'Settings',
   // Legacy breadcrumb mappings (for redirects in transition)
   'datasets': 'Workspaces',
@@ -535,6 +540,27 @@ export function Layout() {
                 collapsed={sidebarCollapsed}
               />
             ))}
+          </div>
+
+          {/* AI Tools section header + items */}
+          <div className="mt-4">
+            {!sidebarCollapsed && (
+              <div className="px-4 mb-1">
+                <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+                  AI Tools
+                </span>
+              </div>
+            )}
+            <div className="space-y-0.5 px-2">
+              {aiToolsNav.map((item) => (
+                <NavItemLink
+                  key={item.to}
+                  item={item}
+                  collapsed={sidebarCollapsed}
+                  indented={!sidebarCollapsed}
+                />
+              ))}
+            </div>
           </div>
 
           {/* Analysis section header + items */}

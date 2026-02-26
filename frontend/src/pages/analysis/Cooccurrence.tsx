@@ -20,6 +20,7 @@ import { ClickableGloss } from '@/components/explore/ClickableGloss'
 import { TierBadge } from '@/components/TierBadge'
 import { useTierCategoryMap, getTierColors, formatLabel } from '@/lib/tierColors'
 import MetadataFilter from '@/components/MetadataFilter'
+import SourceFilter from '@/components/SourceFilter'
 import TierPicker from '@/components/TierPicker'
 import type { FilterParams } from '@/api'
 
@@ -321,6 +322,12 @@ export function CooccurrenceAnalysis() {
   const [filterGloss, setFilterGloss] = useState('')
   const [activeTab, setActiveTab] = useState('matrix')
   const [filters, setFilters] = useState<FilterParams>({})
+  const [source, setSource] = useState<'all' | 'human' | 'model'>('all')
+
+  const effectiveFilters = useMemo(() => ({
+    ...filters,
+    source: source === 'all' ? undefined : source,
+  }), [filters, source])
 
   // Cross-tier state
   const [rowTierIds, setRowTierIds] = useState<string[]>([])
@@ -355,7 +362,7 @@ export function CooccurrenceAnalysis() {
     isLoading: isLoadingMatrix,
     isError: isMatrixError,
     error: matrixError,
-  } = useCorpusCooccurrenceMatrix(topN, windowSize, workspace ?? undefined, filters)
+  } = useCorpusCooccurrenceMatrix(topN, windowSize, workspace ?? undefined, effectiveFilters)
 
   // Fetch co-occurrence data for specific target gloss (for search)
   const {
@@ -363,7 +370,7 @@ export function CooccurrenceAnalysis() {
     isLoading: isLoadingSearch,
     isError: isSearchError,
     error: searchError,
-  } = useCorpusCooccurrenceSearch(searchedGloss, windowSize, 500, workspace ?? undefined, filters)
+  } = useCorpusCooccurrenceSearch(searchedGloss, windowSize, 500, workspace ?? undefined, effectiveFilters)
 
   // Cross-tier co-occurrence
   const {
@@ -371,7 +378,7 @@ export function CooccurrenceAnalysis() {
     isLoading: isLoadingCrossTier,
     isError: isCrossTierError,
     error: crossTierError,
-  } = useCrossTierCooccurrence(rowTierIds, colTierIds, topNRows, topNCols, 0, workspace ?? undefined, filters)
+  } = useCrossTierCooccurrence(rowTierIds, colTierIds, topNRows, topNCols, 0, workspace ?? undefined, effectiveFilters)
 
   // Auto-default tiers when switching to cross-tier tab for the first time
   useEffect(() => {
@@ -531,7 +538,12 @@ export function CooccurrenceAnalysis() {
         </div>
       </div>
 
-      {workspace && <MetadataFilter filters={filters} onChange={setFilters} />}
+      {workspace && (
+        <div className="flex items-center gap-3 mb-6">
+          <MetadataFilter filters={filters} onChange={setFilters} />
+          <SourceFilter value={source} onChange={setSource} />
+        </div>
+      )}
 
       {/* Controls */}
       {workspace && (

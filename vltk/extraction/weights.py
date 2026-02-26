@@ -46,7 +46,7 @@ WEIGHT_PATHS = {
     "nlf_smplx": WEIGHTS_DIR / "nlf" / "SMPLX_NEUTRAL.npz",
     "nlf_detector": WEIGHTS_DIR / "nlf" / "yolov8x.pt",
     "signrep_checkpoint": WEIGHTS_DIR / "signrep" / "ckpt.pt",
-    "segmentor": WEIGHTS_DIR / "segmentor" / "segmentor.ckpt",
+    "segmentor": WEIGHTS_DIR / "segmentor" / "segmentor_v2.ckpt",
 }
 
 # Descriptions for UI display

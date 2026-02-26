@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { useGroupComparison, useGroupTopGlosses, useMetadataKeys } from '@/hooks/useCorpus'
 import { useActiveWorkspaceName } from '@/components/WorkspaceDatasetSelector'
 import { ClickableGloss } from '@/components/explore/ClickableGloss'
+import SourceFilter from '@/components/SourceFilter'
 import { useSortable } from '@/hooks/useSortable'
 
 export function SignerComparisonAnalysis() {
@@ -17,12 +18,15 @@ export function SignerComparisonAnalysis() {
   const [groupBy, setGroupBy] = useState<'participant' | 'metadata'>('participant')
   const [metadataKey, setMetadataKey] = useState<string>('')
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null)
+  const [source, setSource] = useState<'all' | 'human' | 'model'>('all')
+  const srcParam = source === 'all' ? undefined : source
 
   const { data: metaKeys } = useMetadataKeys(workspace ?? undefined)
   const { data, isLoading, isError, error } = useGroupComparison(
     groupBy,
     groupBy === 'metadata' ? metadataKey : undefined,
-    workspace ?? undefined
+    workspace ?? undefined,
+    srcParam
   )
 
   const groupsWithTtr = useMemo(() =>
@@ -38,7 +42,8 @@ export function SignerComparisonAnalysis() {
     groupBy,
     expandedGroup ?? '',
     groupBy === 'metadata' ? metadataKey : undefined,
-    workspace ?? undefined
+    workspace ?? undefined,
+    srcParam
   )
 
   if (!workspace) {
@@ -69,7 +74,7 @@ export function SignerComparisonAnalysis() {
       </div>
 
       {/* Grouping controls */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 flex-wrap">
         <label className="text-sm font-medium">Group by:</label>
         <select
           value={groupBy}
@@ -100,6 +105,8 @@ export function SignerComparisonAnalysis() {
             ))}
           </select>
         )}
+
+        <SourceFilter value={source} onChange={setSource} className="ml-auto" />
       </div>
 
       {isLoading ? (

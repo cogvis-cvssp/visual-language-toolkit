@@ -157,7 +157,7 @@ from vltk.api.routers import (
     poses_router,
     processing_router,
     search_router,
-    segments_router,
+    segmentation_router,
     settings_router,
     signrep_router,
     videos_router,
@@ -169,7 +169,6 @@ from vltk.api.routers import (
 app.include_router(videos_router)
 app.include_router(extraction_router)
 app.include_router(poses_router)
-app.include_router(segments_router)
 app.include_router(datasets_router)
 app.include_router(features_router)
 app.include_router(analysis_router)
@@ -187,6 +186,7 @@ app.include_router(processing_router)
 app.include_router(chat_router)
 app.include_router(nm_annotator_router)
 app.include_router(signrep_router)
+app.include_router(segmentation_router)
 
 # ============================================================================
 # Startup Events

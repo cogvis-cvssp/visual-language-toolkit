@@ -12,6 +12,7 @@ import {
   ViewerPage,
   DashboardPage,
   ChatPage,
+  EvaluationPage,
 } from '@/pages'
 import {
   AnalysisLayout,
@@ -272,6 +273,14 @@ export default function App() {
             element={
               <WithRouteErrorBoundary routeName="Chat" fallbackPath="/">
                 <ChatPage />
+              </WithRouteErrorBoundary>
+            }
+          />
+          <Route
+            path="evaluation"
+            element={
+              <WithRouteErrorBoundary routeName="Evaluation" fallbackPath="/">
+                <EvaluationPage />
               </WithRouteErrorBoundary>
             }
           />

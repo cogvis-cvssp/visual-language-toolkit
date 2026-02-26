@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import {
   BarChart3,
   FileText,
@@ -34,6 +34,7 @@ import {
   useDurationHistogram,
 } from '@/hooks/useLinguistic'
 import { useCorpusGlosses } from '@/hooks/useCorpus'
+import SourceFilter from '@/components/SourceFilter'
 
 // ============================================================================
 // Helpers
@@ -387,9 +388,11 @@ function VocabHealthPanel({
 
 export function DashboardPage() {
   const workspace = useActiveWorkspaceName()
-  const { data: stats, isLoading: statsLoading } = useDashboardStats(workspace ?? undefined)
-  const { data: freqDist, isLoading: freqLoading } = useFrequencyDistribution(500, workspace ?? undefined)
-  const { data: durHist } = useDurationHistogram(30, 3000, workspace ?? undefined)
+  const [source, setSource] = useState<'all' | 'human' | 'model'>('all')
+  const srcParam = source === 'all' ? undefined : source
+  const { data: stats, isLoading: statsLoading } = useDashboardStats(workspace ?? undefined, srcParam)
+  const { data: freqDist, isLoading: freqLoading } = useFrequencyDistribution(500, workspace ?? undefined, srcParam)
+  const { data: durHist } = useDurationHistogram(30, 3000, workspace ?? undefined, srcParam)
   const { data: topGlosses } = useCorpusGlosses(20, workspace ?? undefined)
 
   if (!workspace) {
@@ -434,12 +437,15 @@ export function DashboardPage() {
     <div className="h-full overflow-auto">
       <div className="p-6 space-y-6 max-w-[1400px] mx-auto">
         {/* Header */}
-        <div className="flex items-center gap-3">
-          <BarChart3 className="w-6 h-6 text-primary" />
-          <div>
-            <h1 className="text-xl font-bold">Corpus Dashboard</h1>
-            <p className="text-sm text-muted-foreground font-mono">{workspace}</p>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <BarChart3 className="w-6 h-6 text-primary" />
+            <div>
+              <h1 className="text-xl font-bold">Corpus Dashboard</h1>
+              <p className="text-sm text-muted-foreground font-mono">{workspace}</p>
+            </div>
           </div>
+          <SourceFilter value={source} onChange={setSource} />
         </div>
 
         {/* Primary Stat Cards - 5 columns */}

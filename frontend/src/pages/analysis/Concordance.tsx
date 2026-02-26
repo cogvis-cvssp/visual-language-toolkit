@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Search,
@@ -20,6 +20,7 @@ import { TierBadge } from '@/components/TierBadge'
 import { useActiveWorkspaceName } from '@/components/WorkspaceDatasetSelector'
 import { ClickableGloss } from '@/components/explore/ClickableGloss'
 import MetadataFilter from '@/components/MetadataFilter'
+import SourceFilter from '@/components/SourceFilter'
 import type { FilterParams } from '@/api'
 
 export function ConcordanceAnalysis() {
@@ -28,6 +29,7 @@ export function ConcordanceAnalysis() {
   const [searchGloss, setSearchGloss] = useState('')
   const [contextSize, setContextSize] = useState(5)
   const [filters, setFilters] = useState<FilterParams>({})
+  const [source, setSource] = useState<'all' | 'human' | 'model'>('all')
   const [submittedSearch, setSubmittedSearch] = useState<{
     gloss: string
     contextSize: number
@@ -36,6 +38,11 @@ export function ConcordanceAnalysis() {
   const tierCategoryMap = useTierCategoryMap()
   const concordanceMutation = useCorpusConcordanceMutation()
 
+  const effectiveFilters = useMemo(() => ({
+    ...filters,
+    source: source === 'all' ? undefined : source,
+  }), [filters, source])
+
   const handleSearch = () => {
     if (!activeWorkspace || !searchGloss.trim()) return
     setSubmittedSearch({ gloss: searchGloss.trim(), contextSize })
@@ -43,7 +50,7 @@ export function ConcordanceAnalysis() {
       target: searchGloss.trim(),
       contextWindow: contextSize,
       workspace: activeWorkspace,
-      filters,
+      filters: effectiveFilters,
     })
   }
 
@@ -89,7 +96,10 @@ export function ConcordanceAnalysis() {
         </Card>
       ) : (
         <>
-          <MetadataFilter filters={filters} onChange={setFilters} />
+          <div className="flex items-center gap-3 mb-6">
+            <MetadataFilter filters={filters} onChange={setFilters} />
+            <SourceFilter value={source} onChange={setSource} />
+          </div>
 
           {/* Search Controls */}
           <Card className="mb-6">

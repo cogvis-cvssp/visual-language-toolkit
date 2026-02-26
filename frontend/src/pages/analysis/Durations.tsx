@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { AnalysisHelp } from '@/components/AnalysisHelp'
 import {
   Clock,
@@ -10,6 +10,7 @@ import { useCorpusDurationAnalysis } from '@/hooks/useLinguistic'
 import { useActiveWorkspaceName } from '@/components/WorkspaceDatasetSelector'
 import { ClickableGloss } from '@/components/explore/ClickableGloss'
 import MetadataFilter from '@/components/MetadataFilter'
+import SourceFilter from '@/components/SourceFilter'
 import { useSortable } from '@/hooks/useSortable'
 import type { FilterParams } from '@/api'
 
@@ -17,9 +18,15 @@ export function DurationsAnalysis() {
   const workspace = useActiveWorkspaceName()
   const [limit, setLimit] = useState(50)
   const [filters, setFilters] = useState<FilterParams>({})
+  const [source, setSource] = useState<'all' | 'human' | 'model'>('all')
+
+  const effectiveFilters = useMemo(() => ({
+    ...filters,
+    source: source === 'all' ? undefined : source,
+  }), [filters, source])
 
   const { data, isLoading, isError, error } = useCorpusDurationAnalysis(
-    limit, 5, workspace ?? undefined, filters
+    limit, 5, workspace ?? undefined, effectiveFilters
   )
   const { sorted, sortKey, sortDir, toggleSort } = useSortable(data?.items)
 
@@ -50,7 +57,10 @@ export function DurationsAnalysis() {
         </div>
       </div>
 
-      <MetadataFilter filters={filters} onChange={setFilters} />
+      <div className="flex items-center gap-3">
+        <MetadataFilter filters={filters} onChange={setFilters} />
+        <SourceFilter value={source} onChange={setSource} />
+      </div>
 
       {isLoading ? (
         <div className="border p-8 text-center">

@@ -860,6 +860,7 @@ function _wsParamAppend(workspace?: string): string {
 export interface FilterParams {
   metadataFilter?: Record<string, string>
   tierRoles?: string[]
+  source?: string  // 'human' | 'model' | undefined (all)
 }
 
 /** Build a query string from workspace + optional filters */
@@ -876,6 +877,9 @@ function _qs(
   }
   if (filters?.tierRoles && filters.tierRoles.length > 0) {
     p.set('tier_roles', JSON.stringify(filters.tierRoles))
+  }
+  if (filters?.source) {
+    p.set('source', filters.source)
   }
   const s = p.toString()
   return s ? `?${s}` : ''
@@ -1016,9 +1020,10 @@ export async function getCorpusDurationAnalysis(
 export async function getCorpusMinimalPairs(
   threshold = 0.7,
   maxPairs = 50,
-  workspace?: string
+  workspace?: string,
+  source?: string
 ): Promise<CorpusMinimalPairsResponse> {
-  return fetchAPI(`/corpus/minimal-pairs${_wsParam(workspace)}`, {
+  return fetchAPI(`/corpus/minimal-pairs${_qs({ workspace }, source ? { source } as FilterParams : undefined)}`, {
     method: 'POST',
     body: JSON.stringify({ threshold, max_pairs: maxPairs }),
   })
@@ -1039,23 +1044,25 @@ export async function rebuildCorpus(): Promise<{ status: string; files_ingested:
 }
 
 // Dashboard endpoints
-export async function getDashboardStats(workspace?: string): Promise<DashboardStats> {
-  return fetchAPI(`/corpus/dashboard${_wsParam(workspace)}`)
+export async function getDashboardStats(workspace?: string, source?: string): Promise<DashboardStats> {
+  return fetchAPI(`/corpus/dashboard${_qs({ workspace }, source ? { source } as FilterParams : undefined)}`)
 }
 
 export async function getFrequencyDistribution(
   limit = 500,
-  workspace?: string
+  workspace?: string,
+  source?: string
 ): Promise<FrequencyDistributionItem[]> {
-  return fetchAPI(`/corpus/frequency-distribution?limit=${limit}${_wsParamAppend(workspace)}`)
+  return fetchAPI(`/corpus/frequency-distribution${_qs({ limit, workspace }, source ? { source } as FilterParams : undefined)}`)
 }
 
 export async function getDurationHistogram(
   bins = 30,
   maxMs = 3000,
-  workspace?: string
+  workspace?: string,
+  source?: string
 ): Promise<DurationHistogramBin[]> {
-  return fetchAPI(`/corpus/duration-histogram?bins=${bins}&max_ms=${maxMs}${_wsParamAppend(workspace)}`)
+  return fetchAPI(`/corpus/duration-histogram${_qs({ bins, max_ms: maxMs, workspace }, source ? { source } as FilterParams : undefined)}`)
 }
 
 // Lexical richness endpoints
@@ -1141,6 +1148,10 @@ export async function submitProcessing(data: {
   type: string
   model: string
   merge_into_existing: boolean
+  workspace?: string
+  dictionary_dirs?: string[]
+  top_k?: number
+  fps?: number
 }): Promise<ProcessingJob> {
   return fetchAPI('/processing/submit', {
     method: 'POST',
@@ -1155,6 +1166,53 @@ export async function getProcessingStatus(jobId: string): Promise<ProcessingJob>
 
 export async function getProcessingJobs(): Promise<{ jobs: ProcessingJob[]; total: number }> {
   return fetchAPI('/processing/jobs')
+}
+
+// Processing outputs
+export function getProcessingOutputUrl(jobId: string, filename: string): string {
+  return `${API_BASE}/processing/output/${jobId}/${encodeURIComponent(filename)}`
+}
+
+// Source tagging
+export async function getFileSources(workspace?: string): Promise<Array<{file_id: number, path: string, name: string, stem: string, source: string}>> {
+  const params = workspace ? `?workspace=${encodeURIComponent(workspace)}` : ''
+  return fetchAPI(`/corpus/files/sources${params}`)
+}
+
+export async function setFileSource(fileId: number, source: string, workspace?: string): Promise<{ok: boolean}> {
+  const params = new URLSearchParams({ source })
+  if (workspace) params.set('workspace', workspace)
+  return fetchAPI(`/corpus/files/${fileId}/source?${params}`, { method: 'PUT' })
+}
+
+// Evaluation
+export async function compareAnnotations(fileStem: string, toleranceMs?: number, workspace?: string): Promise<any> {
+  const params = new URLSearchParams()
+  if (toleranceMs != null) params.set('tolerance_ms', String(toleranceMs))
+  if (workspace) params.set('workspace', workspace)
+  const qs = params.toString()
+  return fetchAPI(`/corpus/evaluation/compare/${encodeURIComponent(fileStem)}${qs ? '?' + qs : ''}`)
+}
+
+export async function batchCompare(toleranceMs?: number, workspace?: string): Promise<any[]> {
+  const params = new URLSearchParams()
+  if (toleranceMs != null) params.set('tolerance_ms', String(toleranceMs))
+  if (workspace) params.set('workspace', workspace)
+  const qs = params.toString()
+  return fetchAPI(`/corpus/evaluation/batch-compare${qs ? '?' + qs : ''}`)
+}
+
+export async function spottingAccuracy(fileStem: string, rankThreshold?: number, workspace?: string): Promise<any> {
+  const params = new URLSearchParams()
+  if (rankThreshold != null) params.set('rank_threshold', String(rankThreshold))
+  if (workspace) params.set('workspace', workspace)
+  const qs = params.toString()
+  return fetchAPI(`/corpus/evaluation/spotting-accuracy/${encodeURIComponent(fileStem)}${qs ? '?' + qs : ''}`)
+}
+
+// SignRep dictionaries
+export async function getSignRepDictionaries(): Promise<Array<{path: string, name: string, dataset: string, num_files: number, format: string}>> {
+  return fetchAPI('/signrep/dictionaries')
 }
 
 // ============================================================================
@@ -1185,7 +1243,7 @@ export async function sendChatMessage(request: ChatRequest): Promise<ChatRespons
   return fetchAPI('/chat', {
     method: 'POST',
     body: JSON.stringify(request),
-    timeout: 120000,
+    timeout: EXTENDED_API_TIMEOUT,
     retryOn5xx: false,
   })
 }
@@ -1376,12 +1434,14 @@ export interface GroupTopGlossesResponse {
 export async function getGroupComparison(
   groupBy: string = 'participant',
   metadataKey?: string,
-  workspace?: string
+  workspace?: string,
+  source?: string
 ): Promise<GroupComparisonResponse> {
   const params = new URLSearchParams()
   params.set('group_by', groupBy)
   if (metadataKey) params.set('metadata_key', metadataKey)
   if (workspace) params.set('workspace', workspace)
+  if (source) params.set('source', source)
   return fetchAPI(`/corpus/group-comparison?${params}`)
 }
 
@@ -1390,7 +1450,8 @@ export async function getGroupTopGlosses(
   groupValue: string,
   metadataKey?: string,
   limit: number = 30,
-  workspace?: string
+  workspace?: string,
+  source?: string
 ): Promise<GroupTopGlossesResponse> {
   const params = new URLSearchParams()
   params.set('group_by', groupBy)
@@ -1398,6 +1459,7 @@ export async function getGroupTopGlosses(
   if (metadataKey) params.set('metadata_key', metadataKey)
   params.set('limit', limit.toString())
   if (workspace) params.set('workspace', workspace)
+  if (source) params.set('source', source)
   return fetchAPI(`/corpus/group-top-glosses?${params}`)
 }
 

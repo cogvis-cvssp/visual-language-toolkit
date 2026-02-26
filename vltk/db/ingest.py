@@ -123,4 +123,13 @@ def parse_and_store_eaf(
             ),
         )
 
+    # Auto-tag file source when ingesting model outputs
+    if source == "model":
+        conn.execute(
+            "INSERT OR REPLACE INTO file_metadata "
+            "(file_id, key, value, source) "
+            "VALUES (?, 'annotation_source', 'model', 'system')",
+            (file_id,),
+        )
+
     return True

@@ -346,6 +346,7 @@ class WiLoRExtractor(PoseExtractor):
             # Metadata
             f.attrs["fps"] = video_info["fps"]
             f.attrs["num_frames"] = video_info["num_frames"]
+            f.attrs["resolution"] = (video_info["width"], video_info["height"])
             f.attrs["extractor"] = self.name
 
     def extract_from_frames(

@@ -201,10 +201,11 @@ async def corpus_status(
 @router.get("/summary", response_model=CorpusSummaryResponse)
 async def corpus_summary(
     workspace: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Vocabulary size, tier counts, signer counts."""
     db = _get_corpus_db(workspace)
-    data = await asyncio.to_thread(db.corpus_summary)
+    data = await asyncio.to_thread(db.corpus_summary, source)
     return CorpusSummaryResponse(**data)
 
 
@@ -214,12 +215,13 @@ async def list_glosses(
     workspace: str | None = Query(default=None),
     metadata_filter: str | None = Query(default=None),
     tier_roles: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Top glosses by frequency."""
     db = _get_corpus_db(workspace)
     mf = _parse_metadata_filter(metadata_filter)
     tr = _parse_tier_roles(tier_roles)
-    rows = await asyncio.to_thread(db.top_glosses, top_n, mf, tr)
+    rows = await asyncio.to_thread(db.top_glosses, top_n, mf, tr, source)
     return [GlossFrequency(**r) for r in rows]
 
 
@@ -297,13 +299,14 @@ async def concordance(
     workspace: str | None = Query(default=None),
     metadata_filter: str | None = Query(default=None),
     tier_roles: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """KWIC concordance for a target gloss."""
     db = _get_corpus_db(workspace)
     mf = _parse_metadata_filter(metadata_filter)
     tr = _parse_tier_roles(tier_roles)
     rows = await asyncio.to_thread(
-        db.concordance, request.target, request.context_window, request.limit, mf, tr
+        db.concordance, request.target, request.context_window, request.limit, mf, tr, source
     )
     return [ConcordanceResult(**r) for r in rows]
 
@@ -314,13 +317,14 @@ async def ngrams(
     workspace: str | None = Query(default=None),
     metadata_filter: str | None = Query(default=None),
     tier_roles: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """N-gram frequency analysis."""
     db = _get_corpus_db(workspace)
     mf = _parse_metadata_filter(metadata_filter)
     tr = _parse_tier_roles(tier_roles)
     rows = await asyncio.to_thread(
-        db.ngram_frequency, request.n, request.limit, mf, tr
+        db.ngram_frequency, request.n, request.limit, mf, tr, source
     )
     return [NgramResult(**r) for r in rows]
 
@@ -333,6 +337,7 @@ async def cooccurrence(
     workspace: str | None = Query(default=None),
     metadata_filter: str | None = Query(default=None),
     tier_roles: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Co-occurrence analysis for a target gloss."""
     db = _get_corpus_db(workspace)
@@ -345,6 +350,7 @@ async def cooccurrence(
         request.limit,
         mf,
         tr,
+        source,
     )
     return [CooccurrenceResult(**r) for r in rows]
 
@@ -360,12 +366,13 @@ async def corpus_vocabulary(
     workspace: str | None = Query(default=None),
     metadata_filter: str | None = Query(default=None),
     tier_roles: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Vocabulary frequencies and aggregate stats. Omit limit to return all glosses."""
     db = _get_corpus_db(workspace)
     mf = _parse_metadata_filter(metadata_filter)
     tr = _parse_tier_roles(tier_roles)
-    data = await asyncio.to_thread(db.vocabulary_stats, limit, mf, tr)
+    data = await asyncio.to_thread(db.vocabulary_stats, limit, mf, tr, source)
     return CorpusVocabularyResponse(**data)
 
 
@@ -378,13 +385,14 @@ async def cooccurrence_matrix(
     workspace: str | None = Query(default=None),
     metadata_filter: str | None = Query(default=None),
     tier_roles: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Co-occurrence matrix for top glosses."""
     db = _get_corpus_db(workspace)
     mf = _parse_metadata_filter(metadata_filter)
     tr = _parse_tier_roles(tier_roles)
     data = await asyncio.to_thread(
-        db.cooccurrence_matrix, request.top_n, request.window, mf, tr
+        db.cooccurrence_matrix, request.top_n, request.window, mf, tr, source
     )
     return CorpusCooccurrenceMatrixResponse(**data)
 
@@ -398,13 +406,14 @@ async def duration_analysis(
     workspace: str | None = Query(default=None),
     metadata_filter: str | None = Query(default=None),
     tier_roles: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Per-gloss duration statistics across the corpus."""
     db = _get_corpus_db(workspace)
     mf = _parse_metadata_filter(metadata_filter)
     tr = _parse_tier_roles(tier_roles)
     items = await asyncio.to_thread(
-        db.all_duration_stats, request.limit, request.min_count, mf, tr
+        db.all_duration_stats, request.limit, request.min_count, mf, tr, source
     )
     return CorpusDurationAnalysisResponse(
         items=[CorpusDurationStatsItem(**i) for i in items],
@@ -419,11 +428,12 @@ async def duration_analysis(
 async def minimal_pairs(
     request: CorpusMinimalPairsRequest,
     workspace: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Find glosses that are similar in form."""
     db = _get_corpus_db(workspace)
     data = await asyncio.to_thread(
-        db.minimal_pairs, request.threshold, request.max_pairs
+        db.minimal_pairs, request.threshold, request.max_pairs, source
     )
     return CorpusMinimalPairsResponse(
         vocabulary_size=data["vocabulary_size"],
@@ -441,10 +451,11 @@ async def minimal_pairs(
 @router.get("/dashboard", response_model=DashboardStatsResponse)
 async def dashboard_stats(
     workspace: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Comprehensive dashboard metrics."""
     db = _get_corpus_db(workspace)
-    data = await asyncio.to_thread(db.dashboard_stats)
+    data = await asyncio.to_thread(db.dashboard_stats, source)
     return DashboardStatsResponse(**data)
 
 
@@ -455,10 +466,11 @@ async def dashboard_stats(
 async def frequency_distribution(
     limit: int = Query(default=500, ge=1, le=5000),
     workspace: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Frequency distribution for Zipf's law curve."""
     db = _get_corpus_db(workspace)
-    rows = await asyncio.to_thread(db.frequency_distribution, limit)
+    rows = await asyncio.to_thread(db.frequency_distribution, limit, source)
     return [FrequencyDistributionItem(**r) for r in rows]
 
 
@@ -470,10 +482,11 @@ async def duration_histogram(
     bins: int = Query(default=30, ge=5, le=100),
     max_ms: int = Query(default=3000, ge=100, le=30000),
     workspace: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Duration histogram bins for sign durations."""
     db = _get_corpus_db(workspace)
-    rows = await asyncio.to_thread(db.duration_histogram, bins, max_ms)
+    rows = await asyncio.to_thread(db.duration_histogram, bins, max_ms, source)
     return [DurationHistogramBin(**r) for r in rows]
 
 
@@ -734,12 +747,13 @@ async def group_comparison(
     group_by: str = Query(default="participant", pattern="^(participant|metadata)$"),
     metadata_key: str | None = Query(default=None),
     workspace: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Compare linguistic metrics grouped by signer or metadata key."""
     if group_by == "metadata" and not metadata_key:
         raise HTTPException(400, "metadata_key is required when group_by=metadata")
     db = _get_corpus_db(workspace)
-    groups = await asyncio.to_thread(db.grouped_comparison, group_by, metadata_key)
+    groups = await asyncio.to_thread(db.grouped_comparison, group_by, metadata_key, source)
     return GroupComparisonResponse(
         group_by=group_by,
         metadata_key=metadata_key,
@@ -754,11 +768,12 @@ async def group_top_glosses(
     metadata_key: str | None = Query(default=None),
     limit: int = Query(default=30, ge=1, le=500),
     workspace: str | None = Query(default=None),
+    source: str | None = Query(default=None, pattern="^(human|model)$"),
 ):
     """Top glosses for a specific group (signer or metadata value)."""
     db = _get_corpus_db(workspace)
     glosses = await asyncio.to_thread(
-        db.top_glosses_for_group, group_by, group_value, metadata_key, limit
+        db.top_glosses_for_group, group_by, group_value, metadata_key, limit, source
     )
     return GroupTopGlossesResponse(
         group_by=group_by,
@@ -1248,3 +1263,101 @@ async def semantic_similarity(
         wordnet_matched=data.get("wordnet_matched", 0),
         unmatched=data.get("unmatched", 0),
     )
+
+
+# ---------------------------------------------------------------------------
+# Source tagging endpoints
+# ---------------------------------------------------------------------------
+
+
+@router.get("/files/sources")
+async def file_sources(
+    workspace: str | None = Query(default=None),
+):
+    """List all files with their source tags (human/model/unknown)."""
+    db = _get_corpus_db(workspace)
+    result = await asyncio.to_thread(db.get_file_sources)
+    return result
+
+
+@router.put("/files/{file_id}/source")
+async def set_file_source(
+    file_id: int,
+    source: str = Query(
+        ..., pattern="^(human|model|unknown)$"
+    ),
+    workspace: str | None = Query(default=None),
+):
+    """Tag a file as human or AI (model) generated."""
+    db = _get_corpus_db(workspace)
+    await asyncio.to_thread(db.tag_file_source, file_id, source)
+    return {"ok": True}
+
+
+@router.get("/files/by-source/{source}")
+async def files_by_source(
+    source: str,
+    workspace: str | None = Query(default=None),
+):
+    """List files filtered by source type."""
+    if source not in ("human", "model", "unknown"):
+        raise HTTPException(
+            400,
+            f"Invalid source: {source}. "
+            "Must be human, model, or unknown.",
+        )
+    db = _get_corpus_db(workspace)
+    result = await asyncio.to_thread(db.files_by_source, source)
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Evaluation endpoints
+# ---------------------------------------------------------------------------
+
+
+@router.get("/evaluation/compare/{file_stem}")
+async def compare_annotations(
+    file_stem: str,
+    tolerance_ms: int = Query(default=100, ge=0, le=2000),
+    workspace: str | None = Query(default=None),
+):
+    """Compare AI vs human annotations for a video."""
+    db = _get_corpus_db(workspace)
+    try:
+        result = await asyncio.to_thread(
+            db.compare_sources, file_stem, tolerance_ms
+        )
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    return result
+
+
+@router.get("/evaluation/batch-compare")
+async def batch_compare(
+    tolerance_ms: int = Query(default=100, ge=0, le=2000),
+    workspace: str | None = Query(default=None),
+):
+    """Compare all AI vs human annotation pairs in the corpus."""
+    db = _get_corpus_db(workspace)
+    result = await asyncio.to_thread(
+        db.batch_compare_sources, tolerance_ms
+    )
+    return result
+
+
+@router.get("/evaluation/spotting-accuracy/{file_stem}")
+async def spotting_accuracy(
+    file_stem: str,
+    rank_threshold: int = Query(default=5, ge=1, le=20),
+    workspace: str | None = Query(default=None),
+):
+    """Evaluate spotting accuracy against human labels."""
+    db = _get_corpus_db(workspace)
+    try:
+        result = await asyncio.to_thread(
+            db.spotting_accuracy, file_stem, rank_threshold
+        )
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    return result

@@ -806,7 +806,7 @@ async def process_single_video(
     # Check for cancellation between stages
     raise_if_cancelled(job_id)
 
-    # Stage 4: Segmentation
+    # Stage 4: Segmentation (v2 — uses WiLoR H5 directly)
     if config.enable_segmentation:
         stage_name = "segmentation"
         job.current_stage = "Segmentation"
@@ -818,116 +818,32 @@ async def process_single_video(
 
         segment_path = segments_dir / f"{video_stem}.eaf"
 
-        if features_computed and angles_path.exists() and hamer_path.exists():
+        if wilor_path.exists():
             if not config.skip_existing or not segment_path.exists():
-                add_job_log(job_id, "  -> Running sign segmentation...", "info")
+                add_job_log(job_id, "  -> Running sign segmentation (v2)...", "info")
                 try:
-                    from vltk.segmentation import SignSegmenter, postprocess_segments
+                    from vltk.segmentation import get_runner, extract_segments
+                    from vltk.segmentation.h5_loader import h5_to_features
+                    from vltk.segmentation.output import save_as_elan
 
-                    # Initialize segmenter (model code is bundled, no external paths needed)
-                    segmenter = SignSegmenter(device=config.device)
+                    runner = get_runner()
+                    features = h5_to_features(wilor_path)
+                    labels = runner.predict(features, include_begin=True)
 
-                    # Find model checkpoint
-                    model_path = None
+                    # Save as ELAN file
+                    save_as_elan({video_stem: labels}, segment_path, fps=25.0)
 
-                    # Check user-specified checkpoint first
-                    if config.segmentor_checkpoint:
-                        checkpoint_path = Path(config.segmentor_checkpoint)
-                        if checkpoint_path.exists():
-                            model_path = checkpoint_path
-                        else:
-                            ckpt_msg = f"  -> Checkpoint not found: {config.segmentor_checkpoint}"
-                            add_job_log(job_id, ckpt_msg, "warning")
-
-                    # Try to find checkpoint in known locations
-                    if model_path is None:
-                        from vltk.config import get_segmentor_path
-
-                        checkpoint_dirs = []
-
-                        # Check environment variable path
-                        env_segmentor = get_segmentor_path()
-                        if env_segmentor:
-                            if env_segmentor.suffix == ".ckpt":
-                                # Direct checkpoint path
-                                if env_segmentor.exists():
-                                    model_path = env_segmentor
-                            else:
-                                # Directory path - look for checkpoints inside
-                                checkpoint_dirs.append(env_segmentor)
-                                if (env_segmentor / "checkpoints").exists():
-                                    checkpoint_dirs.append(env_segmentor / "checkpoints")
-
-                        # Also check common locations
-                        checkpoint_dirs.extend(
-                            [
-                                Path.home() / "Projects" / "SignSegmentor" / "checkpoints",
-                                Path.home() / ".vltk" / "weights" / "segmentor",
-                            ]
-                        )
-
-                        if model_path is None:
-                            for ckpt_dir in checkpoint_dirs:
-                                try:
-                                    if ckpt_dir.exists():
-                                        ckpt_files = list(ckpt_dir.glob("**/*.ckpt"))
-                                        if ckpt_files:
-                                            model_path = ckpt_files[0]
-                                            add_job_log(
-                                                job_id, f"  -> Found checkpoint: {model_path}", "info"
-                                            )
-                                            break
-                                except (PermissionError, OSError):
-                                    # Skip paths we can't access
-                                    add_job_log(
-                                        job_id, f"  -> Skipping inaccessible path: {ckpt_dir}", "debug"
-                                    )
-                                    continue
-
-                    if model_path:
-                        segmenter.load_model(model_path)
-
-                        # Run segmentation
-                        segments = segmenter.segment_from_files(
-                            angle_path=angles_path,
-                            hamer_path=hamer_path,
-                            fps=25.0,
-                            min_segment_duration=0.1,
-                        )
-
-                        # Post-process segments
-                        segments = postprocess_segments(segments, merge_threshold=0.15)
-
-                        # Save as ELAN file
-                        segments.to_elan(segment_path, video_path=video_path)
-
-                        seg_msg = f"  -> Segmented: {len(segments)} segments -> {segment_path.name}"
-                        add_job_log(job_id, seg_msg, "info")
-                        if stage_name in job.stage_statuses:
-                            job.stage_statuses[stage_name].status = "completed"
-                    else:
-                        error_msg = (
-                            "No model checkpoint found. "
-                            "Set VLTK_SEGMENTOR_PATH or configure segmentor_checkpoint."
-                        )
-                        job.stage_errors[stage_name] = error_msg
-                        if stage_name in job.stage_statuses:
-                            job.stage_statuses[stage_name].status = "skipped"
-                            job.stage_statuses[stage_name].error = error_msg
-                        add_job_log(job_id, f"  -> Segmentation skipped: {error_msg}", "warning")
+                    segments = extract_segments(labels)
+                    seg_msg = f"  -> Segmented: {len(segments)} segments -> {segment_path.name}"
+                    add_job_log(job_id, seg_msg, "info")
+                    if stage_name in job.stage_statuses:
+                        job.stage_statuses[stage_name].status = "completed"
                 except ImportError as e:
                     job.stage_errors[stage_name] = f"Not available: {e}"
                     if stage_name in job.stage_statuses:
                         job.stage_statuses[stage_name].status = "failed"
                         job.stage_statuses[stage_name].error = str(e)
                     add_job_log(job_id, f"  -> Segmentation not available: {e}", "warning")
-                except RuntimeError as e:
-                    # Specific error from SignSegmenter about missing path
-                    job.stage_errors[stage_name] = str(e)
-                    if stage_name in job.stage_statuses:
-                        job.stage_statuses[stage_name].status = "failed"
-                        job.stage_statuses[stage_name].error = str(e)
-                    add_job_log(job_id, f"  -> Segmentation error: {e}", "error")
                 except Exception as e:
                     job.stage_errors[stage_name] = str(e)
                     if stage_name in job.stage_statuses:
@@ -941,12 +857,12 @@ async def process_single_video(
                 if stage_name in job.stage_statuses:
                     job.stage_statuses[stage_name].status = "skipped"
         else:
-            error_msg = "Features not available"
+            error_msg = "WiLoR H5 not available for segmentation"
             job.stage_errors[stage_name] = error_msg
             if stage_name in job.stage_statuses:
                 job.stage_statuses[stage_name].status = "skipped"
                 job.stage_statuses[stage_name].error = error_msg
-            add_job_log(job_id, "  -> Segmentation skipped: features not available", "warning")
+            add_job_log(job_id, "  -> Segmentation skipped: WiLoR H5 not available", "warning")
 
         if stage_name in job.stage_statuses:
             job.stage_statuses[stage_name].end_time = datetime.now().isoformat()

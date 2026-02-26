@@ -19,7 +19,7 @@ from vltk.api.routers.nm_annotator import router as nm_annotator_router
 from vltk.api.routers.poses import router as poses_router
 from vltk.api.routers.processing import router as processing_router
 from vltk.api.routers.search import router as search_router
-from vltk.api.routers.segments import router as segments_router
+from vltk.api.routers.segmentation import router as segmentation_router
 from vltk.api.routers.settings import router as settings_router
 from vltk.api.routers.signrep import router as signrep_router
 from vltk.api.routers.videos import router as videos_router
@@ -42,7 +42,7 @@ __all__ = [
     "poses_router",
     "processing_router",
     "search_router",
-    "segments_router",
+    "segmentation_router",
     "settings_router",
     "signrep_router",
     "videos_router",

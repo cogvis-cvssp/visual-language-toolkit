@@ -36,6 +36,7 @@ import { useCorpusVocabulary } from '@/hooks/useLinguistic'
 import { useActiveWorkspaceName } from '@/components/WorkspaceDatasetSelector'
 import { ClickableGloss } from '@/components/explore/ClickableGloss'
 import MetadataFilter from '@/components/MetadataFilter'
+import SourceFilter from '@/components/SourceFilter'
 import { useSortable } from '@/hooks/useSortable'
 import type { FilterParams } from '@/api'
 
@@ -49,10 +50,16 @@ export function VocabularyAnalysis() {
   const workspaceName = useActiveWorkspaceName()
   const [displayLimit, setDisplayLimit] = useState(20)
   const [filters, setFilters] = useState<FilterParams>({})
+  const [source, setSource] = useState<'all' | 'human' | 'model'>('all')
   const [tableFilter, setTableFilter] = useState('')
 
+  const effectiveFilters = useMemo(() => ({
+    ...filters,
+    source: source === 'all' ? undefined : source,
+  }), [filters, source])
+
   // Fetch ALL glosses — no limit
-  const { data: vocabulary, isLoading } = useCorpusVocabulary(workspaceName ?? undefined, filters)
+  const { data: vocabulary, isLoading } = useCorpusVocabulary(workspaceName ?? undefined, effectiveFilters)
 
   const topGlossesData = useMemo(() => {
     if (!vocabulary?.frequencies) return []
@@ -182,7 +189,12 @@ export function VocabularyAnalysis() {
         </div>
       </div>
 
-      {workspaceName && <MetadataFilter filters={filters} onChange={setFilters} />}
+      {workspaceName && (
+        <div className="flex items-center gap-3 mb-6">
+          <MetadataFilter filters={filters} onChange={setFilters} />
+          <SourceFilter value={source} onChange={setSource} />
+        </div>
+      )}
 
       {!workspaceName ? (
         <Card className="h-64 flex items-center justify-center">
