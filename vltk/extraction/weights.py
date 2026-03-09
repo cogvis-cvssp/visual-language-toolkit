@@ -58,23 +58,7 @@ WEIGHT_PATHS = {
     "nlf_smplx": WEIGHTS_DIR / "nlf" / "SMPLX_NEUTRAL.npz",
     "nlf_detector": WEIGHTS_DIR / "nlf" / "yolov8x.pt",
     "signrep_checkpoint": WEIGHTS_DIR / "signrep" / "ckpt.pt",
-    "segmentor": WEIGHTS_DIR / "segmentor" / "segmentor.ckpt",
-    "segmentor_v2": WEIGHTS_DIR / "segmentor_v2" / "segmentor_v2.ckpt",
-    "teaser_checkpoint": WEIGHTS_DIR / "teaser" / "Teaser.pt",
-    "teaser_face_detector": WEIGHTS_DIR / "teaser" / "yolov8l_100e.pt",
-    "flame_model": WEIGHTS_DIR / "teaser" / "flame_assets" / "generic_model.pkl",
-    "flame_centroids": WEIGHTS_DIR / "teaser" / "flame_assets" / "flame_mesh_centroids_20.pt",
-    "flame_indices": WEIGHTS_DIR / "teaser" / "flame_assets" / "indices_of_interest.pt",
-    # SMPLFX fitting weights
-    "smplfx_model": WEIGHTS_DIR / "smplfx" / "smplx" / "SMPLX_NEUTRAL.npz",
-    "smplfx_segmentation": WEIGHTS_DIR / "smplfx" / "smplx_vert_segmentation.json",
-    "smplfx_flame_masks": WEIGHTS_DIR / "smplfx" / "flame" / "FLAME_masks.pkl",
-    "smplfx_flame_corr": WEIGHTS_DIR / "smplfx" / "flame_corr.npy",
-    # Depth Anything weights
-    "depth_anything_vits": WEIGHTS_DIR / "smplfx" / "depth_anything"
-    / "video_depth_anything_vits.pth",
-    "depth_anything_vitl": WEIGHTS_DIR / "smplfx" / "depth_anything"
-    / "video_depth_anything_vitl.pth",
+    "segmentor": WEIGHTS_DIR / "segmentor" / "segmentor_v2.ckpt",
 }
 
 # Descriptions for UI display

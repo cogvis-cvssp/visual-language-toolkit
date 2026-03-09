@@ -206,6 +206,121 @@ class SpottingResult:
             "segments": [s.to_dict() for s in self.segments],
         }
 
+    def save_eaf(
+        self,
+        path: str | Path,
+        media_path: str | Path | None = None,
+    ) -> Path:
+        """Save spotting results as an ELAN EAF file with one tier per rank.
+
+        Creates tiers Rank-1 through Rank-K, each containing the gloss name
+        as the annotation value, plus matching Score-1 through Score-K tiers.
+
+        Args:
+            path: Output EAF file path.
+            media_path: Optional video path for MEDIA_DESCRIPTOR.
+
+        Returns:
+            Path to the saved EAF file.
+        """
+        from xml.etree.ElementTree import Element, SubElement, ElementTree, indent as xml_indent
+
+        path = Path(path)
+        top_k = self.metadata.get("top_k", 0)
+        if self.segments and self.segments[0].top_glosses:
+            top_k = len(self.segments[0].top_glosses)
+
+        root = Element("ANNOTATION_DOCUMENT")
+        root.set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")
+        root.set("xsi:noNamespaceSchemaLocation", "http://www.mpi.nl/tools/elan/EAFv3.0.xsd")
+        root.set("AUTHOR", "vltk_spotter")
+        root.set("FORMAT", "3.0")
+
+        header = SubElement(root, "HEADER")
+        header.set("MEDIA_FILE", "")
+        header.set("TIME_UNITS", "milliseconds")
+
+        if media_path is not None:
+            media_path = Path(media_path).resolve()
+            md = SubElement(header, "MEDIA_DESCRIPTOR")
+            md.set("MEDIA_URL", media_path.as_uri())
+            ext = media_path.suffix.lower()
+            mime = {
+                ".mp4": "video/mp4", ".mov": "video/quicktime",
+                ".avi": "video/x-msvideo", ".mkv": "video/x-matroska",
+            }.get(ext, "video/mp4")
+            md.set("MIME_TYPE", mime)
+            try:
+                rel = media_path.relative_to(path.resolve().parent)
+                md.set("RELATIVE_MEDIA_URL", f"./{rel}")
+            except ValueError:
+                pass
+
+        time_order = SubElement(root, "TIME_ORDER")
+
+        # Create tier pairs: Rank-N and Score-N
+        gloss_tiers = []
+        score_tiers = []
+        for rank in range(1, top_k + 1):
+            gt = SubElement(root, "TIER")
+            gt.set("LINGUISTIC_TYPE_REF", "default-lt")
+            gt.set("TIER_ID", f"Rank-{rank}")
+            gloss_tiers.append(gt)
+
+            st = SubElement(root, "TIER")
+            st.set("LINGUISTIC_TYPE_REF", "default-lt")
+            st.set("TIER_ID", f"Score-{rank}")
+            score_tiers.append(st)
+
+        ts_id = 1
+        for seg in self.segments:
+            # One pair of time slots per segment, shared across all rank tiers
+            ts_start_id = f"ts{ts_id}"
+            ts_start = SubElement(time_order, "TIME_SLOT")
+            ts_start.set("TIME_SLOT_ID", ts_start_id)
+            ts_start.set("TIME_VALUE", str(seg.start_ms))
+            ts_id += 1
+
+            ts_end_id = f"ts{ts_id}"
+            ts_end = SubElement(time_order, "TIME_SLOT")
+            ts_end.set("TIME_SLOT_ID", ts_end_id)
+            ts_end.set("TIME_VALUE", str(seg.end_ms))
+            ts_id += 1
+
+            for g in seg.top_glosses:
+                rank = g["rank"]
+                if rank > top_k:
+                    break
+
+                # Gloss tier
+                ann = SubElement(gloss_tiers[rank - 1], "ANNOTATION")
+                aa = SubElement(ann, "ALIGNABLE_ANNOTATION")
+                aa.set("ANNOTATION_ID", f"a_r{rank}_g_{seg.segment_id}")
+                aa.set("TIME_SLOT_REF1", ts_start_id)
+                aa.set("TIME_SLOT_REF2", ts_end_id)
+                val = SubElement(aa, "ANNOTATION_VALUE")
+                val.text = g["gloss"]
+
+                # Score tier
+                ann2 = SubElement(score_tiers[rank - 1], "ANNOTATION")
+                aa2 = SubElement(ann2, "ALIGNABLE_ANNOTATION")
+                aa2.set("ANNOTATION_ID", f"a_r{rank}_s_{seg.segment_id}")
+                aa2.set("TIME_SLOT_REF1", ts_start_id)
+                aa2.set("TIME_SLOT_REF2", ts_end_id)
+                val2 = SubElement(aa2, "ANNOTATION_VALUE")
+                val2.text = f"{g['similarity']:.4f}"
+
+        lt = SubElement(root, "LINGUISTIC_TYPE")
+        lt.set("LINGUISTIC_TYPE_ID", "default-lt")
+        lt.set("TIME_ALIGNABLE", "true")
+        lt.set("GRAPHIC_REFERENCES", "false")
+
+        xml_indent(root)
+        tree = ElementTree(root)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tree.write(path, encoding="unicode", xml_declaration=True)
+        return path
+
 
 # ---------------------------------------------------------------------------
 # Frame transform
@@ -303,6 +418,66 @@ class VideoSegmentDataset(Dataset):
 
         segment = torch.stack(frames).permute(1, 0, 2, 3)  # (C, T, H, W)
         return segment, start
+
+
+class SegmentCropDataset(Dataset):
+    """Reads the middle SEGMENT_LENGTH frames of each provided segment.
+
+    For segments shorter than SEGMENT_LENGTH, pads by repeating the last frame.
+    For segments longer, takes the centered SEGMENT_LENGTH window.
+    """
+
+    def __init__(self, video_path, segments, segment_length=SEGMENT_LENGTH, transform=None):
+        self.video_path = str(video_path)
+        self.segment_length = segment_length
+        self.transform = transform or FrameTransform()
+        self.segments = segments
+
+        cap = cv2.VideoCapture(self.video_path)
+        if not cap.isOpened():
+            raise RuntimeError(f"Cannot open video: {video_path}")
+        self.total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        self.fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
+        cap.release()
+
+    def __len__(self):
+        return len(self.segments)
+
+    def __getitem__(self, idx):
+        seg = self.segments[idx]
+        seg_start = seg["start_frame"]
+        seg_end = seg["end_frame"]
+        seg_len = seg_end - seg_start + 1
+
+        # Always center a full segment_length window on the segment midpoint,
+        # even when the segment is shorter than segment_length.
+        mid = seg_start + seg_len // 2
+        start = mid - self.segment_length // 2
+        # Clamp to video bounds
+        start = max(0, min(start, self.total_frames - self.segment_length))
+
+        cap = cv2.VideoCapture(self.video_path)
+        cap.set(cv2.CAP_PROP_POS_FRAMES, start)
+
+        frames = []
+        for _ in range(self.segment_length):
+            ret, frame = cap.read()
+            if not ret:
+                break
+            frames.append(self.transform(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
+        cap.release()
+
+        if len(frames) == 0:
+            raise RuntimeError(
+                f"No frames read from {self.video_path} at pos {start} for segment {idx}"
+            )
+
+        # Pad to SEGMENT_LENGTH by repeating last frame
+        while len(frames) < self.segment_length:
+            frames.append(frames[-1].clone())
+
+        segment = torch.stack(frames).permute(1, 0, 2, 3)  # (C, T, H, W)
+        return segment, idx
 
 
 class PreloadedVideoSegmentDataset(Dataset):
@@ -818,6 +993,7 @@ class SignRepPipeline:
         self,
         paths: list[str | Path],
         feature_key: str = "best_latent",
+        deduplicate: bool = True,
     ) -> DictionaryIndex:
         """Load dictionary features from .pt files, .npz directories, or a mix.
 
@@ -830,6 +1006,8 @@ class SignRepPipeline:
         Args:
             paths: List of .pt file paths and/or directories of .npz files.
             feature_key: Key to read from .npz files (default: best_latent).
+            deduplicate: If True, keep only one entry per unique gloss name
+                (the first occurrence). Prevents duplicate matches in results.
 
         Returns:
             DictionaryIndex ready for spotting.
@@ -911,6 +1089,28 @@ class SignRepPipeline:
 
         features = torch.cat(all_features, dim=0)
         features = F.normalize(features, dim=1)
+
+        total_before = len(glosses)
+
+        if deduplicate:
+            seen = {}
+            keep = []
+            for i, gloss in enumerate(glosses):
+                if gloss not in seen:
+                    seen[gloss] = i
+                    keep.append(i)
+            if len(keep) < total_before:
+                keep_t = torch.tensor(keep, dtype=torch.long)
+                features = features[keep_t]
+                glosses = [glosses[i] for i in keep]
+                filenames = [filenames[i] for i in keep]
+                source_dirs = [source_dirs[i] for i in keep]
+                file_paths = [file_paths[i] for i in keep]
+                logger.info(
+                    "Deduplicated: %d -> %d unique glosses",
+                    total_before,
+                    len(glosses),
+                )
 
         logger.info(
             "Dictionary loaded: %d entries from %d source(s), %d-dim",
@@ -1095,6 +1295,117 @@ class SignRepPipeline:
             )
 
         metadata = self._build_metadata(dictionary, top_k, segment_pooling)
+        return SpottingResult(segments=result_segments, metadata=metadata)
+
+    def spot_segments(
+        self,
+        video_path: str | Path,
+        segments: list[dict],
+        dictionary: DictionaryIndex,
+        top_k: int = 20,
+        video_id: str = "unknown",
+    ) -> SpottingResult:
+        """Spot by extracting features from the middle 16 frames of each segment.
+
+        Instead of continuous sliding-window extraction over the whole video,
+        this reads only the centered SEGMENT_LENGTH frames per segment, extracts
+        one feature vector each, and matches directly against the dictionary.
+
+        Args:
+            video_path: Path to the video file.
+            segments: List of segment dicts with start_frame/end_frame keys.
+            dictionary: Loaded DictionaryIndex.
+            top_k: Number of top matches per segment.
+            video_id: Identifier for the video in results.
+
+        Returns:
+            SpottingResult with matches per segment.
+        """
+        video_path = Path(video_path)
+        dataset = SegmentCropDataset(
+            video_path=str(video_path),
+            segments=segments,
+            segment_length=SEGMENT_LENGTH,
+        )
+        fps = dataset.fps
+
+        effective_workers = 0
+        dataloader = DataLoader(
+            dataset,
+            batch_size=self.batch_size,
+            shuffle=False,
+            num_workers=effective_workers,
+            pin_memory=(str(self.device) != "cpu"),
+            drop_last=False,
+        )
+
+        # Extract one feature per segment
+        all_features = []
+        all_seg_indices = []
+        with torch.inference_mode():
+            for batch_segments, batch_indices in dataloader:
+                batch_segments = batch_segments.to(self.device, non_blocking=True)
+                if self.amp:
+                    with torch.amp.autocast("cuda"):
+                        outputs = self.model.inference_forward(
+                            batch_segments, need_active=False
+                        )
+                else:
+                    outputs = self.model.inference_forward(
+                        batch_segments, need_active=False
+                    )
+                all_features.append(outputs["latent"])
+                all_seg_indices.append(batch_indices)
+
+        features = torch.cat(all_features, dim=0).float()
+        seg_indices = torch.cat(all_seg_indices, dim=0)
+
+        # L2-normalize and compute similarities
+        features = F.normalize(features, dim=1)
+        with torch.inference_mode():
+            sims = features @ dictionary.features.T  # (N_segments, N_dict)
+
+        # Build results per segment
+        result_segments = []
+        for i in range(len(segments)):
+            seg = segments[seg_indices[i]]
+            seg_sims = sims[i]  # (N_dict,)
+
+            k = min(top_k, seg_sims.shape[0])
+            top_scores, top_indices = torch.topk(seg_sims, k)
+
+            top_scores_cpu = top_scores.cpu()
+            top_indices_cpu = top_indices.cpu()
+            top_glosses = []
+            for r in range(k):
+                idx = int(top_indices_cpu[r])
+                top_glosses.append({
+                    "rank": r + 1,
+                    "gloss": dictionary.glosses[idx],
+                    "similarity": round(top_scores_cpu[r].item(), 4),
+                    "dict_file": dictionary.filenames[idx],
+                    "file_path": dictionary.file_paths[idx],
+                    "source_dir": dictionary.source_dirs[idx],
+                })
+
+            result_segments.append(
+                SegmentMatch(
+                    segment_id=seg.get("segment_id", i),
+                    video_id=video_id,
+                    start_frame=seg["start_frame"],
+                    end_frame=seg["end_frame"],
+                    start_ms=frame_to_ms(seg["start_frame"], fps),
+                    end_ms=frame_to_ms(seg["end_frame"], fps),
+                    start_timestamp=seg.get("start_timestamp", ""),
+                    end_timestamp=seg.get("end_timestamp", ""),
+                    num_windows=1,
+                    top_glosses=top_glosses,
+                )
+            )
+
+        metadata = self._build_metadata(dictionary, top_k, "segment_middle")
+        metadata["extraction_method"] = "middle_frames"
+        metadata["segment_length"] = SEGMENT_LENGTH
         return SpottingResult(segments=result_segments, metadata=metadata)
 
     def spot_from_video(

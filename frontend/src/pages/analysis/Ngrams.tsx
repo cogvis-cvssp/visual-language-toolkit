@@ -1,5 +1,5 @@
-import { useState, useMemo, useEffect } from 'react'
-import { useSearchParams, Link } from 'react-router-dom'
+import { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import {
   Hash,
   Database,
@@ -20,48 +20,53 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { AnalysisHelp } from '@/components/AnalysisHelp'
 import { Button } from '@/components/ui/Button'
-import type { NgramEntry } from '@/api'
-import { useNgrams } from '@/hooks/useLinguistic'
-import { WorkspaceDatasetSelector, useWorkspaceAwareDataset } from '@/components/WorkspaceDatasetSelector'
-import { useAppStore } from '@/stores/appStore'
+import type { NgramResult } from '@/types'
+import { useCorpusNgramsQuery } from '@/hooks/useLinguistic'
+import { useActiveWorkspaceName } from '@/components/WorkspaceDatasetSelector'
+import { ClickableGloss } from '@/components/explore/ClickableGloss'
+import { TierBadge } from '@/components/TierBadge'
+import MetadataFilter from '@/components/MetadataFilter'
+import SourceFilter from '@/components/SourceFilter'
+import type { FilterParams } from '@/api'
 
 type SortField = 'frequency' | 'ngram'
 type SortDirection = 'asc' | 'desc'
 
 export function NgramsAnalysis() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const { setSelectedAnalysisDataset } = useAppStore()
+  const workspace = useActiveWorkspaceName()
 
-  // Get initial dataset with workspace awareness
-  const initialDataset = useWorkspaceAwareDataset(searchParams.get('dataset'))
-  const [selectedDataset, setSelectedDataset] = useState<string | null>(initialDataset)
   const [ngramSize, setNgramSize] = useState(2)
-  const [minFrequency, setMinFrequency] = useState(2)
+  const [limit, setLimit] = useState(100)
   const [sortField, setSortField] = useState<SortField>('frequency')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
+  const [filters, setFilters] = useState<FilterParams>({})
+  const [source, setSource] = useState<'all' | 'human' | 'model'>('all')
 
-  // Sync URL with state (read from window.location to avoid infinite loop)
-  useEffect(() => {
-    if (selectedDataset) {
-      const params = new URLSearchParams(window.location.search)
-      params.set('dataset', selectedDataset)
-      setSearchParams(params, { replace: true })
-      setSelectedAnalysisDataset(selectedDataset)
-    }
-  }, [selectedDataset, setSearchParams, setSelectedAnalysisDataset])
+  const effectiveFilters = useMemo(() => ({
+    ...filters,
+    source: source === 'all' ? undefined : source,
+  }), [filters, source])
 
-  // Fetch n-grams
-  const { data: ngramsData, isLoading: isLoadingNgrams, isError, error } = useNgrams(
-    selectedDataset,
-    ngramSize,
-    minFrequency
-  )
+  // Fetch n-grams from corpus API
+  const {
+    data: ngramsData,
+    isLoading: isLoadingNgrams,
+    isError,
+    error,
+  } = useCorpusNgramsQuery(ngramSize, limit, workspace ?? undefined, effectiveFilters)
+
+  // Compute total n-grams client-side
+  const totalNgrams = useMemo(() => {
+    if (!ngramsData || ngramsData.length === 0) return 0
+    return ngramsData.reduce((sum, e) => sum + e.frequency, 0)
+  }, [ngramsData])
 
   // Sort n-grams
   const sortedNgrams = useMemo(() => {
-    if (!ngramsData?.ngrams) return []
-    const sorted = [...ngramsData.ngrams]
+    if (!ngramsData) return []
+    const sorted = [...ngramsData]
     sorted.sort((a, b) => {
       if (sortField === 'frequency') {
         return sortDirection === 'desc' ? b.frequency - a.frequency : a.frequency - b.frequency
@@ -72,7 +77,7 @@ export function NgramsAnalysis() {
       }
     })
     return sorted
-  }, [ngramsData?.ngrams, sortField, sortDirection])
+  }, [ngramsData, sortField, sortDirection])
 
   // Prepare chart data (top 20)
   const chartData = useMemo(() => {
@@ -94,11 +99,11 @@ export function NgramsAnalysis() {
 
   // Export to CSV
   const exportToCSV = () => {
-    if (!ngramsData?.ngrams) return
+    if (!ngramsData || ngramsData.length === 0) return
 
     const csv = [
       ['N-gram', 'Frequency'].join(','),
-      ...ngramsData.ngrams.map((entry) =>
+      ...ngramsData.map((entry) =>
         [`"${entry.ngram.join(' ')}"`, entry.frequency].join(',')
       ),
     ].join('\n')
@@ -107,7 +112,7 @@ export function NgramsAnalysis() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `ngrams_${selectedDataset}_n${ngramSize}.csv`
+    a.download = `ngrams_${workspace}_n${ngramSize}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -137,12 +142,13 @@ export function NgramsAnalysis() {
             <h1 className="text-3xl font-bold flex items-center gap-3">
               <Hash className="w-8 h-8 text-purple-500" />
               N-gram Analysis
+              <AnalysisHelp tool="ngrams" />
             </h1>
             <p className="text-muted-foreground mt-2">
               Analyze frequent gloss sequences and patterns
             </p>
           </div>
-          {selectedDataset && ngramsData && (
+          {workspace && ngramsData && ngramsData.length > 0 && (
             <Button onClick={exportToCSV} variant="outline">
               <Download className="w-4 h-4 mr-2" />
               Export CSV
@@ -151,16 +157,25 @@ export function NgramsAnalysis() {
         </div>
       </div>
 
-      {/* Dataset Selector */}
-      <Card className="mb-6 overflow-hidden">
-        <WorkspaceDatasetSelector
-          selectedDataset={selectedDataset}
-          onSelectDataset={setSelectedDataset}
-        />
-      </Card>
+      {/* Workspace indicator */}
+      {workspace && (
+        <Card className="mb-6">
+          <CardContent className="py-3 flex items-center gap-2 text-sm">
+            <Database className="w-4 h-4 text-muted-foreground" />
+            <span className="font-medium">{workspace}</span>
+          </CardContent>
+        </Card>
+      )}
+
+      {workspace && (
+        <div className="flex items-center gap-3 mb-6">
+          <MetadataFilter filters={filters} onChange={setFilters} />
+          <SourceFilter value={source} onChange={setSource} />
+        </div>
+      )}
 
       {/* Controls */}
-      {selectedDataset && (
+      {workspace && (
         <Card className="mb-6">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm">Analysis Settings</CardTitle>
@@ -186,23 +201,22 @@ export function NgramsAnalysis() {
                 </div>
               </div>
 
-              {/* Minimum Frequency */}
+              {/* Results Limit */}
               <div className="flex-1">
                 <label className="text-sm font-medium mb-2 block">
-                  Minimum Frequency: {minFrequency}
+                  Results Limit: {limit}
                 </label>
-                <input
-                  type="range"
-                  min="1"
-                  max="20"
-                  value={minFrequency}
-                  onChange={(e) => setMinFrequency(parseInt(e.target.value))}
-                  className="w-full h-2 bg-muted rounded-sm appearance-none cursor-pointer"
-                />
-                <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                  <span>1</span>
-                  <span>10</span>
-                  <span>20</span>
+                <div className="flex gap-2">
+                  {[50, 100, 200, 500].map((l) => (
+                    <Button
+                      key={l}
+                      variant={limit === l ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setLimit(l)}
+                    >
+                      {l}
+                    </Button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -211,7 +225,7 @@ export function NgramsAnalysis() {
       )}
 
       {/* Results */}
-      {selectedDataset ? (
+      {workspace ? (
         isLoadingNgrams ? (
           <div className="flex items-center justify-center py-12">
             <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
@@ -229,7 +243,7 @@ export function NgramsAnalysis() {
               <Card>
                 <CardContent className="pt-4">
                   <p className="text-2xl font-bold">
-                    {ngramsData.total_ngrams.toLocaleString()}
+                    {totalNgrams.toLocaleString()}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Total {ngramSize}-grams
@@ -239,18 +253,18 @@ export function NgramsAnalysis() {
               <Card>
                 <CardContent className="pt-4">
                   <p className="text-2xl font-bold">
-                    {ngramsData.ngrams.length.toLocaleString()}
+                    {ngramsData.length.toLocaleString()}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Unique {ngramSize}-grams (freq &ge; {minFrequency})
+                    Unique {ngramSize}-grams (top {limit})
                   </p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-4">
                   <p className="text-2xl font-bold">
-                    {ngramsData.ngrams.length > 0
-                      ? ngramsData.ngrams[0].frequency.toLocaleString()
+                    {ngramsData.length > 0
+                      ? ngramsData[0].frequency.toLocaleString()
                       : 0}
                   </p>
                   <p className="text-xs text-muted-foreground">Max Frequency</p>
@@ -283,7 +297,7 @@ export function NgramsAnalysis() {
                   </ResponsiveContainer>
                 ) : (
                   <div className="text-center py-8 text-muted-foreground">
-                    No {ngramSize}-grams found with frequency &ge; {minFrequency}
+                    No {ngramSize}-grams found
                   </div>
                 )}
               </CardContent>
@@ -322,7 +336,7 @@ export function NgramsAnalysis() {
 
                   {/* Rows */}
                   <div className="max-h-[400px] overflow-auto">
-                    {sortedNgrams.map((entry: NgramEntry, index: number) => (
+                    {sortedNgrams.map((entry: NgramResult, index: number) => (
                       <div
                         key={index}
                         className="grid grid-cols-12 gap-4 p-3 border-t text-sm hover:bg-muted/50"
@@ -330,13 +344,13 @@ export function NgramsAnalysis() {
                         <div className="col-span-1 text-muted-foreground">
                           {index + 1}
                         </div>
-                        <div className="col-span-8 font-mono">
+                        <div className="col-span-8 font-mono flex flex-wrap items-center gap-1">
                           {entry.ngram.map((gloss, i) => (
-                            <span key={i}>
-                              {i > 0 && <span className="text-muted-foreground"> + </span>}
-                              <span className="px-1.5 py-0.5 bg-primary/10 rounded text-primary">
-                                {gloss}
-                              </span>
+                            <span key={i} className="flex items-center">
+                              {i > 0 && <span className="text-muted-foreground mx-0.5">+</span>}
+                              <TierBadge category="gloss">
+                                <ClickableGloss gloss={gloss} category="gloss" />
+                              </TierBadge>
                             </span>
                           ))}
                         </div>
@@ -355,7 +369,7 @@ export function NgramsAnalysis() {
         <Card className="h-64 flex items-center justify-center">
           <div className="text-center text-muted-foreground">
             <Database className="w-12 h-12 mx-auto mb-4 opacity-50" />
-            <p>Select a dataset above to analyze n-grams</p>
+            <p>No active workspace. Select a workspace to analyze n-grams.</p>
           </div>
         </Card>
       )}

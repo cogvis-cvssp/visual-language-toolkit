@@ -145,15 +145,20 @@ from vltk.api.routers import (
     admin_router,
     analysis_router,
     audio_router,
+    chat_router,
+    corpus_router,
     datasets_router,
     embeddings_router,
     extraction_router,
     features_router,
     jobs_router,
     linguistics_router,
+    nm_annotator_router,
+    nms_router,
     poses_router,
+    processing_router,
     search_router,
-    segments_router,
+    segmentation_router,
     settings_router,
     signrep_router,
     videos_router,
@@ -165,7 +170,6 @@ from vltk.api.routers import (
 app.include_router(videos_router)
 app.include_router(extraction_router)
 app.include_router(poses_router)
-app.include_router(segments_router)
 app.include_router(datasets_router)
 app.include_router(features_router)
 app.include_router(analysis_router)
@@ -178,7 +182,13 @@ app.include_router(admin_router)
 app.include_router(visualization_router)
 app.include_router(workspace_router)
 app.include_router(audio_router)
+app.include_router(corpus_router)
+app.include_router(processing_router)
+app.include_router(chat_router)
+app.include_router(nm_annotator_router)
 app.include_router(signrep_router)
+app.include_router(segmentation_router)
+app.include_router(nms_router)
 
 # ============================================================================
 # Startup Events
@@ -202,6 +212,23 @@ def create_app():
     """Factory function for creating the app."""
     return app
 
+
+# ============================================================================
+# Static File Serving (production Docker builds)
+# ============================================================================
+
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+_static_dir = Path(__file__).resolve().parent.parent.parent / "static"
+if _static_dir.is_dir():
+    app.mount("/assets", StaticFiles(directory=str(_static_dir / "assets")), name="static-assets")
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        """SPA catch-all: serve index.html for any unmatched route."""
+        return FileResponse(str(_static_dir / "index.html"))
 
 # ============================================================================
 # Main Entry Point

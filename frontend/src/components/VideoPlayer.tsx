@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useCallback, useState } from 'react'
-import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Maximize, PictureInPicture2 } from 'lucide-react'
+import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Maximize } from 'lucide-react'
 import { cn, formatTime } from '@/lib/utils'
 import { Button } from './ui/Button'
 
@@ -13,18 +13,8 @@ interface VideoPlayerProps {
   playbackRate?: number
   className?: string
   overlay?: React.ReactNode
-  /** URL of the skeleton overlay video */
-  overlaySrc?: string
-  /** Whether to show the overlay video on top */
-  showOverlay?: boolean
   /** Callback to expose the video element ref to parent */
   onVideoRef?: (el: HTMLVideoElement | null) => void
-  /** Whether PiP is currently active (controls button highlight) */
-  isPiP?: boolean
-  /** Callback to toggle PiP mode */
-  onPiPToggle?: () => void
-  /** Whether PiP is supported by the browser */
-  pipSupported?: boolean
 }
 
 export function VideoPlayer({
@@ -37,15 +27,9 @@ export function VideoPlayer({
   playbackRate = 1,
   className,
   overlay,
-  overlaySrc,
-  showOverlay = false,
   onVideoRef,
-  isPiP = false,
-  onPiPToggle,
-  pipSupported = false,
 }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const overlayVideoRef = useRef<HTMLVideoElement>(null)
   const [isMuted, setIsMuted] = useState(true)
   const [duration, setDuration] = useState(0)
 
@@ -60,18 +44,12 @@ export function VideoPlayer({
     if (videoRef.current) {
       videoRef.current.playbackRate = playbackRate
     }
-    if (overlayVideoRef.current) {
-      overlayVideoRef.current.playbackRate = playbackRate
-    }
   }, [playbackRate])
 
   // Sync video time with external state
   useEffect(() => {
     if (videoRef.current && Math.abs(videoRef.current.currentTime - currentTime) > 0.1) {
       videoRef.current.currentTime = currentTime
-    }
-    if (overlayVideoRef.current && Math.abs(overlayVideoRef.current.currentTime - currentTime) > 0.1) {
-      overlayVideoRef.current.currentTime = currentTime
     }
   }, [currentTime])
 
@@ -87,27 +65,7 @@ export function VideoPlayer({
         videoRef.current.pause()
       }
     }
-    // Sync overlay video play state
-    if (overlayVideoRef.current) {
-      if (isPlaying && showOverlay) {
-        overlayVideoRef.current.play().catch(() => {})
-      } else {
-        overlayVideoRef.current.pause()
-      }
-    }
-  }, [isPlaying, onPlayPause, showOverlay])
-
-  // When overlay visibility changes, sync time and play state
-  useEffect(() => {
-    if (overlayVideoRef.current && videoRef.current) {
-      overlayVideoRef.current.currentTime = videoRef.current.currentTime
-      if (showOverlay && isPlaying) {
-        overlayVideoRef.current.play().catch(() => {})
-      } else {
-        overlayVideoRef.current.pause()
-      }
-    }
-  }, [showOverlay, isPlaying])
+  }, [isPlaying, onPlayPause])
 
   const handleTimeUpdate = useCallback(() => {
     if (videoRef.current) {
@@ -166,19 +124,6 @@ export function VideoPlayer({
         onEnded={handleEnded}
         onClick={() => onPlayPause(!isPlaying)}
       />
-
-      {/* Overlay video (skeleton composited) */}
-      {overlaySrc && (
-        <video
-          ref={overlayVideoRef}
-          src={overlaySrc}
-          className={cn(
-            'absolute inset-0 w-full h-full object-contain transition-opacity duration-200 pointer-events-none',
-            showOverlay ? 'opacity-100' : 'opacity-0'
-          )}
-          muted
-        />
-      )}
 
       {/* Optional React overlay (e.g., pose skeleton component) */}
       {overlay && (
@@ -242,19 +187,6 @@ export function VideoPlayer({
               <Volume2 className="w-5 h-5" />
             )}
           </Button>
-
-          {/* Picture-in-Picture */}
-          {pipSupported && onPiPToggle && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn('text-white hover:bg-white/20', isPiP && 'bg-white/20')}
-              onClick={onPiPToggle}
-              title={isPiP ? 'Exit Picture-in-Picture' : 'Picture-in-Picture'}
-            >
-              <PictureInPicture2 className="w-5 h-5" />
-            </Button>
-          )}
 
           {/* Fullscreen */}
           <Button

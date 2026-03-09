@@ -68,6 +68,354 @@ vltk from-elan annotations.eaf --output segments.json --tier Gloss
 
 ---
 
+## Processing Pipeline
+
+VLTK provides a three-stage pipeline for processing sign language videos: **pose extraction** (video → H5), **segmentation** (H5 → sign boundaries), and **spotting** (segments → gloss labels). Each stage can be run independently.
+
+### Overview
+
+```
+Video (.mp4)
+    │
+    ├─► 1. Pose Extraction ──► {stem}_wilor.h5
+    │       (WiLoR hand model: MANO params, 3D keypoints)
+    │
+    └─► 2. Segmentation ──► {stem}_segments.eaf / .json
+    │       (Transformer BIO labelling: OUT/IN/BEGIN)
+    │
+    └─► 3. Spotting ──► {stem}_spotted.eaf
+            (SignRep: match segments to dictionary glosses)
+```
+
+### Stage 1: Pose Extraction (Video → H5)
+
+Extract hand poses from video using WiLoR. This produces an H5 file containing MANO rotation matrices and 3D keypoints per frame.
+
+**Python:**
+
+```python
+from vltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+
+config = WiLoRConfig(
+    checkpoint_path="path/to/wilor_final.ckpt",
+    detector_path="path/to/detector.pt",
+)
+extractor = WiLoRExtractor(config)
+extractor.load_model()
+result = extractor.extract_from_video("video.mp4")
+# Saves to video_wilor.h5
+```
+
+**API:**
+
+```bash
+# Start extraction job (runs in background)
+curl -X POST http://localhost:8000/api/extraction/start \
+  -H "Content-Type: application/json" \
+  -d '{
+    "video_path": "/data/video.mp4",
+    "output_root": "/data/output",
+    "config": {"enable_wilor": true, "device": "cuda"}
+  }'
+
+# Poll status
+curl http://localhost:8000/api/extraction/status/{job_id}
+```
+
+**H5 file structure (WiLoR):**
+
+```
+video_wilor.h5
+  attrs: fps, num_frames, resolution, extractor
+  frame_idx:      (num_frames, 2)       # (start_idx, count) per frame
+  kpts_3d:        (num_detections, 21, 3)
+  right:          (num_detections,)      # True = right hand
+  mano/
+    hand_pose:    (num_detections, 15, 3, 3)   # rotation matrices
+    global_orient:(num_detections, 1, 3, 3)
+```
+
+**Weight resolution** — model checkpoints are found in this priority order:
+
+1. Explicit path argument
+2. Environment variable (`VLTK_WILOR_CHECKPOINT`, `VLTK_WILOR_DETECTOR`)
+3. Bundled at `vltk/weights/wilor/`
+
+MediaPipe and NLF extractors are also available for body/face poses — see `vltk/extraction/`.
+
+### Stage 2: Segmentation (H5 → Segments)
+
+The segmenter v2 is a Transformer that reads WiLoR H5 files and predicts per-frame BIO labels (0=OUT, 1=IN, 2=BEGIN), identifying where signs start and end.
+
+**If you already have H5 files**, this is where you start.
+
+**Python:**
+
+```python
+from vltk.segmentation.runner import segment_h5
+from vltk.segmentation.output import OutputFormat
+
+# Segment a single H5 file → JSON output
+segment_h5(
+    "video_wilor.h5",
+    output_path="video_segments.json",
+    output_format=OutputFormat.JSON,
+    fps=25.0,
+)
+
+# Segment a single H5 file → ELAN output
+segment_h5(
+    "video_wilor.h5",
+    output_path="video_segments.eaf",
+    output_format=OutputFormat.ELAN,
+    fps=25.0,
+    media_path="video.mp4",  # links video in the EAF file
+)
+
+# Segment an entire directory of H5 files
+segment_h5(
+    "/data/poses/",
+    output_path="/data/segments/output.json",
+    output_format=OutputFormat.JSON,
+    fps=25.0,
+)
+```
+
+**Lower-level control:**
+
+```python
+from vltk.segmentation.runner import get_runner
+from vltk.segmentation.h5_loader import h5_to_features
+from vltk.segmentation.postprocess import extract_segments
+
+# Load features from H5 (converts MANO rotations → 192-dim features)
+features = h5_to_features("video_wilor.h5")  # shape: (num_frames, 192)
+
+# Get the inference runner (singleton, loads checkpoint once)
+runner = get_runner()
+
+# Predict BIO labels
+labels = runner.predict(features)  # shape: (num_frames,) with values 0/1/2
+
+# Extract segment boundaries as (start_frame, end_frame) tuples
+segments = extract_segments(labels)
+# [(12, 45), (50, 82), (90, 120), ...]
+```
+
+**API:**
+
+```bash
+# Segment a single H5 file
+curl -X POST http://localhost:8000/api/segmentation/segment \
+  -H "Content-Type: application/json" \
+  -d '{"h5_path": "/data/video_wilor.h5", "fps": 25.0}'
+
+# Segment a directory (batch)
+curl -X POST http://localhost:8000/api/segmentation/segment/batch \
+  -H "Content-Type: application/json" \
+  -d '{
+    "directory": "/data/poses/",
+    "fps": 25.0,
+    "output_path": "/data/segments/",
+    "output_format": "json"
+  }'
+```
+
+**JSON output format:**
+
+```json
+{
+  "video_name": {
+    "fps": 25.0,
+    "num_frames": 3000,
+    "segments": [
+      {"start_frame": 12, "end_frame": 45, "start_sec": 0.48, "end_sec": 1.80},
+      {"start_frame": 50, "end_frame": 82, "start_sec": 2.00, "end_sec": 3.28}
+    ]
+  }
+}
+```
+
+**ELAN output:** creates a tier `{video_name}_segmentation` with each segment labelled `"SIGN"`, authored by `segmenter_v2`.
+
+**Checkpoint resolution:** set `VLTK_SEGMENTOR_CHECKPOINT` or place `segmentor_v2.ckpt` in `vltk/weights/segmentor/`.
+
+### Stage 3: Spotting (Segments → Gloss Labels)
+
+Spotting uses SignRep to extract 768-dim visual features from video frames, then matches each detected segment against a **dictionary** of known sign features to produce ranked gloss predictions.
+
+**Prerequisites:**
+
+- A segmented video (from Stage 2) with known segment boundaries
+- A dictionary of sign features — `.npz` files with key `best_latent`, one per sign, typically stored at `/vol/research/SignFeaturePool/features2/{dataset}/{method}/`
+
+**Python — full pipeline:**
+
+```python
+from vltk.embedding.pipeline import SignRepPipeline
+
+pipeline = SignRepPipeline()
+
+# Step 1: Extract dense features from the full video (sliding 16-frame windows)
+continuous = pipeline.extract_continuous("video.mp4", stride=4)
+# continuous.features: (L, 768) L2-normalized
+
+# Step 2: Load dictionary features
+dictionary = pipeline.load_dictionary(
+    ["/data/dictionaries/bsldict/signrep/"],
+    feature_key="best_latent",
+)
+
+# Step 3: Define segments (from Stage 2 output, or load from JSON/EAF)
+segments = [
+    {"segment_id": 0, "start_frame": 12, "end_frame": 45},
+    {"segment_id": 1, "start_frame": 50, "end_frame": 82},
+]
+
+# Step 4: Spot — match each segment against dictionary
+result = pipeline.spot(
+    features=continuous,
+    segments=segments,
+    dictionary=dictionary,
+    top_k=10,
+    segment_pooling="max",  # "max", "mean", or "softmax_weighted"
+)
+
+# Each spotted segment has ranked gloss matches
+for seg in result.segments:
+    print(f"Segment {seg.start_ms}ms–{seg.end_ms}ms:")
+    for gl in seg.top_glosses:
+        print(f"  Rank {gl['rank']}: {gl['gloss']} ({gl['similarity']:.3f})")
+```
+
+**Python — one-shot from video:**
+
+```python
+from vltk.embedding.pipeline import SignRepPipeline
+
+pipeline = SignRepPipeline()
+result = pipeline.spot_from_video(
+    video_path="video.mp4",
+    segments_json="video_segments.json",  # from Stage 2
+    dictionary_dirs=["/data/dictionaries/bsldict/signrep/"],
+    top_k=20,
+    stride=4,
+)
+```
+
+**Save results as ELAN:**
+
+```python
+from vltk.segmentation.output import save_spotted_elan
+
+save_spotted_elan(
+    result,
+    output_path="video_spotted.eaf",
+    fps=25.0,
+    media_path="video.mp4",
+)
+```
+
+This creates an EAF file with tiers `Rank-1` through `Rank-N` (gloss labels) and `Score-1` through `Score-N` (similarity scores), authored by `signrep_spotter`.
+
+**API:**
+
+```bash
+# Extract continuous features (cached server-side for 30 min)
+curl -X POST http://localhost:8000/api/signrep/continuous/extract \
+  -H "Content-Type: application/json" \
+  -d '{"video_path": "/data/video.mp4", "stride": 4}'
+# Returns: {"features_id": "abc123", ...}
+
+# Spot glosses using cached features
+curl -X POST http://localhost:8000/api/signrep/spot \
+  -H "Content-Type: application/json" \
+  -d '{
+    "features_id": "abc123",
+    "segments": [{"segment_id": 0, "start_frame": 12, "end_frame": 45}],
+    "dictionary_dirs": ["/data/dictionaries/bsldict/signrep/"],
+    "top_k": 10
+  }'
+```
+
+**Checkpoint:** set `VLTK_SIGNREP_CHECKPOINT` or place `ckpt.pt` in `vltk/weights/signrep/`.
+
+### End-to-End: Processing API
+
+The processing API combines segmentation and spotting into a single background job. It expects WiLoR H5 files to already exist alongside the videos.
+
+**API:**
+
+```bash
+# Segmentation only
+curl -X POST http://localhost:8000/api/processing/submit \
+  -H "Content-Type: application/json" \
+  -d '{
+    "video_paths": ["/data/video1.mp4", "/data/video2.mp4"],
+    "type": "segments",
+    "fps": 25.0
+  }'
+
+# Segmentation + spotting
+curl -X POST http://localhost:8000/api/processing/submit \
+  -H "Content-Type: application/json" \
+  -d '{
+    "video_paths": ["/data/video1.mp4", "/data/video2.mp4"],
+    "type": "spots",
+    "dictionary_dirs": ["/data/dictionaries/bsldict/signrep/"],
+    "top_k": 5,
+    "fps": 25.0,
+    "workspace": "my_workspace"
+  }'
+
+# Poll job status
+curl http://localhost:8000/api/processing/status/{job_id}
+
+# Download output EAF
+curl -O http://localhost:8000/api/processing/output/{job_id}/video1_spotted.eaf
+```
+
+**H5 file lookup:** the processing API searches for `{stem}_wilor.h5` next to the video, in a `poses/` subdirectory, or in a `{stem}/` subdirectory. If no H5 is found, the video is skipped.
+
+**Output files:**
+
+| Type | Output file | Description |
+|------|-------------|-------------|
+| `segments` | `{stem}_segments.eaf` | Sign boundaries (SIGN labels) |
+| `spots` | `{stem}_segments.eaf` + `{stem}_spotted.eaf` | Boundaries + ranked gloss labels |
+
+When a `workspace` is specified, output EAF files are auto-ingested into the corpus database.
+
+### Building a Dictionary
+
+Before spotting, you need a dictionary of sign features. Extract one feature per isolated sign video:
+
+```python
+from vltk.embedding.pipeline import SignRepPipeline
+
+pipeline = SignRepPipeline()
+
+# Single sign video → 768-dim feature
+result = pipeline.extract_dictionary("isolated_sign.mp4", method="middle")
+result.save_npz("dictionary/HELLO.npz")
+```
+
+**Batch extraction via the API:**
+
+```bash
+curl -X POST http://localhost:8000/api/signrep/dictionary/batch/job \
+  -H "Content-Type: application/json" \
+  -d '{
+    "video_dir": "/data/isolated_signs/",
+    "output_dir": "/data/dictionary/",
+    "method": "middle"
+  }'
+```
+
+Each `.npz` file is named after the gloss (e.g., `HELLO.npz`) and contains a `best_latent` key with the 768-dim feature vector.
+
+---
+
 ## Architecture
 
 ```

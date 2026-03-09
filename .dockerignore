@@ -1,0 +1,13 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.claude/
+tests/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/

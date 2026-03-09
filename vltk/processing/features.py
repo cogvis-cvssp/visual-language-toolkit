@@ -5,7 +5,7 @@ Computes:
 - Angle features (104 dims): body (22) + right hand (41) + left hand (41)
 - HaMeR features (288 dims): MANO hand pose rotation matrices flattened
 
-These features are used by the SignSegmenter model for automatic sign boundary detection.
+These features were used by the legacy segmenter. The v2 segmenter uses WiLoR H5 features directly.
 """
 
 from __future__ import annotations

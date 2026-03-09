@@ -1,28 +1,40 @@
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { useEffect, useState, useCallback, Component, ReactNode } from 'react'
+import { useEffect, Component, ReactNode } from 'react'
 import { Layout } from '@/components/Layout'
 import { ErrorBoundary } from '@/components/common'
-import { DebugPanel } from '@/components/common/DebugPanel'
-import { CommandPalette, useCommandPalette } from '@/components/CommandPalette'
 import { NotificationToast } from '@/components/notifications/NotificationToast'
+import { ChatPopup } from '@/components/chat/ChatPopup'
 import {
-  Studio,
   Datasets,
   Settings,
+  ProcessPage,
+  ExplorePage,
+  ViewerPage,
+  DashboardPage,
+  ChatPage,
+  EvaluationPage,
 } from '@/pages'
 import {
   AnalysisLayout,
-  AnalysisHub,
   Vocabulary,
   Concordance,
   Ngrams,
   Cooccurrence,
-  Quality,
-  CrossDataset,
-  Embeddings,
+  CrossWorkspace,
+  LexicalRichness,
+  Transitions,
+  Fluency,
+  Durations,
+  MinimalPairs,
+  SignerComparison,
+  Handedness,
+  MultiTier,
+  NonManual,
+  ConstructedAction,
+  Clauses,
+  SemanticSimilarity,
 } from '@/pages/analysis'
 import { useAppStore } from '@/stores/appStore'
-import { useEventListener } from '@/hooks/useEventListener'
 import { logger } from '@/lib/logger'
 import { AlertTriangle, RefreshCw, Home, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -140,7 +152,7 @@ function RouteErrorFallback({
             </Button>
             <Button onClick={() => navigate(fallbackPath)} variant="outline">
               <Home className="w-4 h-4 mr-2" />
-              Project
+              Workspaces
             </Button>
           </div>
         </CardContent>
@@ -182,7 +194,7 @@ function NotFound() {
           {window.location.pathname}
         </p>
         <a href="/" className="text-primary hover:underline mt-4 block">
-          Go to Project
+          Go to Workspaces
         </a>
       </div>
     </div>
@@ -195,25 +207,12 @@ function NotFound() {
 
 export default function App() {
   const { theme } = useAppStore()
-  const [showDebugPanel, setShowDebugPanel] = useState(false)
-  const { isOpen: showCommandPalette, close: closeCommandPalette } = useCommandPalette()
 
   // Apply theme class to document
   useEffect(() => {
     document.documentElement.classList.remove('light', 'dark')
     document.documentElement.classList.add(theme)
   }, [theme])
-
-  // Keyboard shortcut for debug panel (Ctrl+Shift+D) - using stable callback
-  const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (e.ctrlKey && e.shiftKey && e.key === 'D') {
-      e.preventDefault()
-      setShowDebugPanel((prev) => !prev)
-    }
-  }, [])
-
-  // Use the custom event listener hook for proper cleanup
-  useEventListener('keydown', handleKeyDown)
 
   // Log app initialization
   useEffect(() => {
@@ -232,34 +231,67 @@ export default function App() {
           <Route
             index
             element={
-              <WithRouteErrorBoundary routeName="Project">
+              <WithRouteErrorBoundary routeName="Workspaces">
                 <Datasets />
               </WithRouteErrorBoundary>
             }
           />
           <Route
-            path="annotate"
+            path="dashboard"
             element={
-              <WithRouteErrorBoundary routeName="Annotate" fallbackPath="/">
-                <Studio />
+              <WithRouteErrorBoundary routeName="Dashboard" fallbackPath="/">
+                <DashboardPage />
               </WithRouteErrorBoundary>
             }
           />
-
+          <Route
+            path="process"
+            element={
+              <WithRouteErrorBoundary routeName="Process" fallbackPath="/">
+                <ProcessPage />
+              </WithRouteErrorBoundary>
+            }
+          />
+          <Route
+            path="explore"
+            element={
+              <WithRouteErrorBoundary routeName="Explore" fallbackPath="/">
+                <ExplorePage />
+              </WithRouteErrorBoundary>
+            }
+          />
+          <Route
+            path="viewer"
+            element={
+              <WithRouteErrorBoundary routeName="Viewer" fallbackPath="/">
+                <ViewerPage />
+              </WithRouteErrorBoundary>
+            }
+          />
+          <Route
+            path="chat"
+            element={
+              <WithRouteErrorBoundary routeName="Chat" fallbackPath="/">
+                <ChatPage />
+              </WithRouteErrorBoundary>
+            }
+          />
+          <Route
+            path="evaluation"
+            element={
+              <WithRouteErrorBoundary routeName="Evaluation" fallbackPath="/">
+                <EvaluationPage />
+              </WithRouteErrorBoundary>
+            }
+          />
           {/* Analysis routes with nested layout */}
           <Route path="analysis" element={<AnalysisLayout />}>
-            <Route
-              index
-              element={
-                <WithRouteErrorBoundary routeName="Analysis Hub" fallbackPath="/">
-                  <AnalysisHub />
-                </WithRouteErrorBoundary>
-              }
-            />
+            {/* /analysis -> redirect to vocabulary (no more hub) */}
+            <Route index element={<Navigate to="/analysis/vocabulary" replace />} />
             <Route
               path="vocabulary"
               element={
-                <WithRouteErrorBoundary routeName="Vocabulary" fallbackPath="/analysis">
+                <WithRouteErrorBoundary routeName="Vocabulary" fallbackPath="/">
                   <Vocabulary />
                 </WithRouteErrorBoundary>
               }
@@ -267,7 +299,7 @@ export default function App() {
             <Route
               path="concordance"
               element={
-                <WithRouteErrorBoundary routeName="Concordance" fallbackPath="/analysis">
+                <WithRouteErrorBoundary routeName="Concordance" fallbackPath="/analysis/vocabulary">
                   <Concordance />
                 </WithRouteErrorBoundary>
               }
@@ -275,7 +307,7 @@ export default function App() {
             <Route
               path="ngrams"
               element={
-                <WithRouteErrorBoundary routeName="N-grams" fallbackPath="/analysis">
+                <WithRouteErrorBoundary routeName="N-grams" fallbackPath="/analysis/vocabulary">
                   <Ngrams />
                 </WithRouteErrorBoundary>
               }
@@ -283,39 +315,121 @@ export default function App() {
             <Route
               path="cooccurrence"
               element={
-                <WithRouteErrorBoundary routeName="Cooccurrence" fallbackPath="/analysis">
+                <WithRouteErrorBoundary routeName="Cooccurrence" fallbackPath="/analysis/vocabulary">
                   <Cooccurrence />
                 </WithRouteErrorBoundary>
               }
             />
             <Route
-              path="quality"
+              path="durations"
               element={
-                <WithRouteErrorBoundary routeName="Quality" fallbackPath="/analysis">
-                  <Quality />
+                <WithRouteErrorBoundary routeName="Durations" fallbackPath="/analysis/vocabulary">
+                  <Durations />
                 </WithRouteErrorBoundary>
               }
             />
             <Route
-              path="cross-dataset"
+              path="minimal-pairs"
               element={
-                <WithRouteErrorBoundary routeName="Cross-Dataset" fallbackPath="/analysis">
-                  <CrossDataset />
+                <WithRouteErrorBoundary routeName="Minimal Pairs" fallbackPath="/analysis/vocabulary">
+                  <MinimalPairs />
                 </WithRouteErrorBoundary>
               }
             />
             <Route
-              path="embeddings"
+              path="cross-workspace"
               element={
-                <WithRouteErrorBoundary routeName="Embeddings" fallbackPath="/analysis">
-                  <Embeddings />
+                <WithRouteErrorBoundary routeName="Cross-Workspace" fallbackPath="/analysis/vocabulary">
+                  <CrossWorkspace />
                 </WithRouteErrorBoundary>
               }
             />
-            {/* Redirect missing analysis pages to hub */}
-            <Route path="durations" element={<Navigate to="/analysis?tool=duration" replace />} />
-            <Route path="duration" element={<Navigate to="/analysis?tool=duration" replace />} />
-            <Route path="minimal-pairs" element={<Navigate to="/analysis?tool=minimal-pairs" replace />} />
+            <Route
+              path="richness"
+              element={
+                <WithRouteErrorBoundary routeName="Lexical Richness" fallbackPath="/analysis/vocabulary">
+                  <LexicalRichness />
+                </WithRouteErrorBoundary>
+              }
+            />
+            <Route
+              path="transitions"
+              element={
+                <WithRouteErrorBoundary routeName="Transitions" fallbackPath="/analysis/vocabulary">
+                  <Transitions />
+                </WithRouteErrorBoundary>
+              }
+            />
+            <Route
+              path="fluency"
+              element={
+                <WithRouteErrorBoundary routeName="Fluency" fallbackPath="/analysis/vocabulary">
+                  <Fluency />
+                </WithRouteErrorBoundary>
+              }
+            />
+            <Route
+              path="signers"
+              element={
+                <WithRouteErrorBoundary routeName="Signer Comparison" fallbackPath="/analysis/vocabulary">
+                  <SignerComparison />
+                </WithRouteErrorBoundary>
+              }
+            />
+            <Route
+              path="handedness"
+              element={
+                <WithRouteErrorBoundary routeName="Handedness" fallbackPath="/analysis/vocabulary">
+                  <Handedness />
+                </WithRouteErrorBoundary>
+              }
+            />
+            <Route
+              path="multi-tier"
+              element={
+                <WithRouteErrorBoundary routeName="Multi-Tier" fallbackPath="/analysis/vocabulary">
+                  <MultiTier />
+                </WithRouteErrorBoundary>
+              }
+            />
+            <Route
+              path="nonmanual"
+              element={
+                <WithRouteErrorBoundary routeName="Non-Manual" fallbackPath="/analysis/vocabulary">
+                  <NonManual />
+                </WithRouteErrorBoundary>
+              }
+            />
+            <Route
+              path="constructed-action"
+              element={
+                <WithRouteErrorBoundary routeName="Constructed Action" fallbackPath="/analysis/vocabulary">
+                  <ConstructedAction />
+                </WithRouteErrorBoundary>
+              }
+            />
+            <Route
+              path="clauses"
+              element={
+                <WithRouteErrorBoundary routeName="Clauses" fallbackPath="/analysis/vocabulary">
+                  <Clauses />
+                </WithRouteErrorBoundary>
+              }
+            />
+            <Route
+              path="semantics"
+              element={
+                <WithRouteErrorBoundary routeName="Semantics" fallbackPath="/analysis/vocabulary">
+                  <SemanticSimilarity />
+                </WithRouteErrorBoundary>
+              }
+            />
+            {/* Legacy redirects */}
+            <Route path="duration" element={<Navigate to="/analysis/durations" replace />} />
+            <Route path="quality" element={<Navigate to="/analysis/vocabulary" replace />} />
+            <Route path="embeddings" element={<Navigate to="/analysis/vocabulary" replace />} />
+            <Route path="cross-dataset" element={<Navigate to="/analysis/cross-workspace" replace />} />
+            <Route path="minimal-pairs" element={<Navigate to="/analysis/semantics" replace />} />
           </Route>
 
           {/* Settings */}
@@ -332,14 +446,14 @@ export default function App() {
            * Legacy redirects - old routes -> new routes
            * ================================================================ */}
 
-          {/* /studio -> /annotate */}
-          <Route path="studio" element={<Navigate to="/annotate" replace />} />
+          {/* /studio -> /viewer */}
+          <Route path="studio" element={<Navigate to="/viewer" replace />} />
 
-          {/* /viewer -> /annotate */}
-          <Route path="viewer" element={<Navigate to="/annotate" replace />} />
+          {/* /annotate -> /viewer */}
+          <Route path="annotate" element={<Navigate to="/viewer" replace />} />
 
-          {/* /segmenter -> /annotate?mode=segment */}
-          <Route path="segmenter" element={<Navigate to="/annotate?mode=segment" replace />} />
+          {/* /segmenter -> /viewer */}
+          <Route path="segmenter" element={<Navigate to="/viewer" replace />} />
 
           {/* /datasets -> / */}
           <Route path="datasets" element={<Navigate to="/" replace />} />
@@ -348,16 +462,17 @@ export default function App() {
           {/* /data -> / */}
           <Route path="data" element={<Navigate to="/" replace />} />
 
-          {/* /extract, /process, /jobs -> / */}
-          <Route path="extract" element={<Navigate to="/" replace />} />
-          <Route path="process" element={<Navigate to="/" replace />} />
+          {/* /extract -> /process */}
+          <Route path="extract" element={<Navigate to="/process" replace />} />
+          <Route path="extract/jobs" element={<Navigate to="/process" replace />} />
+
+          {/* /jobs -> / */}
           <Route path="jobs" element={<Navigate to="/" replace />} />
           <Route path="jobs/:jobId" element={<Navigate to="/" replace />} />
-          <Route path="extract/jobs" element={<Navigate to="/" replace />} />
 
-          {/* /tools -> /analysis */}
-          <Route path="tools" element={<Navigate to="/analysis" replace />} />
-          <Route path="tools/segmenter" element={<Navigate to="/annotate?mode=segment" replace />} />
+          {/* /tools -> /analysis/vocabulary */}
+          <Route path="tools" element={<Navigate to="/analysis/vocabulary" replace />} />
+          <Route path="tools/segmenter" element={<Navigate to="/viewer" replace />} />
 
           {/* /export -> / */}
           <Route path="export" element={<Navigate to="/" replace />} />
@@ -372,14 +487,11 @@ export default function App() {
         </Route>
       </Routes>
 
-      {/* Debug Panel (toggle with Ctrl+Shift+D) */}
-      <DebugPanel isOpen={showDebugPanel} onClose={() => setShowDebugPanel(false)} />
-
-      {/* Command Palette (toggle with Ctrl+K) */}
-      <CommandPalette isOpen={showCommandPalette} onClose={closeCommandPalette} />
-
       {/* Toast Notifications */}
       <NotificationToast />
+
+      {/* Floating chat popup (visible when not on /chat page) */}
+      <ChatPopup />
     </ErrorBoundary>
   )
 }
