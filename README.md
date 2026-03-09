@@ -61,16 +61,11 @@ Extract hand poses from video using the WiLoR hand model. This produces an HDF5 
 ### Python
 
 ```python
-from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+from sltk.extraction.wilor import WiLoRExtractor
 
-config = WiLoRConfig(
-    checkpoint_path="path/to/wilor_final.ckpt",
-    detector_path="path/to/detector.pt",
-    rescale_factor=2.0,
-    detection_confidence=0.3,
-)
-extractor = WiLoRExtractor(config)
-extractor.load_model()
+# Weights are auto-downloaded from HuggingFace Hub on first use
+extractor = WiLoRExtractor()
+extractor.load_model()  # downloads to ~/.cache/sltk/weights/ if needed
 result = extractor.extract_from_video("video.mp4")
 # Saves to video_wilor.h5
 extractor.close()
@@ -110,11 +105,17 @@ video_wilor.h5
 
 ### Model weights
 
-Checkpoints are resolved in this order:
+All model weights are **automatically downloaded** from [HuggingFace Hub](https://huggingface.co/fiskenai/sltk) on first use and cached at `~/.cache/sltk/weights/`. No manual download needed.
 
-1. Explicit path in `WiLoRConfig`
-2. Environment variable: `SLTK_WILOR_CHECKPOINT`, `SLTK_WILOR_DETECTOR`
-3. Bundled at `sltk/weights/wilor/`
+Resolution order (first match wins):
+
+1. Explicit path in config (e.g. `WiLoRConfig(checkpoint_path="...")`)
+2. Environment variable (e.g. `SLTK_WILOR_CHECKPOINT`)
+3. Bundled at `sltk/weights/`
+4. HF Hub cache at `~/.cache/sltk/weights/`
+5. Auto-download from HuggingFace Hub
+
+To override the cache location, set `SLTK_WEIGHTS_DIR`.
 
 Other extractors (MediaPipe, NLF/SMPL-X, TEASER, RTMPose) are also available — see `sltk/extraction/`.
 
@@ -215,7 +216,7 @@ Creates a tier named `{video_name}_segmentation` with each segment labelled `SIG
 
 ### Model checkpoint
 
-Set `SLTK_SEGMENTOR_CHECKPOINT` or place `segmentor_v2.ckpt` in `sltk/weights/segmentor/`.
+Auto-downloaded from HuggingFace Hub on first use. Override with `SLTK_SEGMENTOR_CHECKPOINT` env var if needed.
 
 ---
 
@@ -328,7 +329,7 @@ curl -X POST http://localhost:8000/api/signrep/dictionary/batch/job \
 
 ### Model checkpoint
 
-Set `SLTK_SIGNREP_CHECKPOINT` or place `ckpt.pt` in `sltk/weights/signrep/`.
+Auto-downloaded from HuggingFace Hub on first use. Override with `SLTK_SIGNREP_CHECKPOINT` env var if needed.
 
 ---
 
