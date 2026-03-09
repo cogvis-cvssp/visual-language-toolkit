@@ -689,23 +689,19 @@ class TestScanDirectoryInternal:
         assert len(features) == 1
 
     def test_scan_directory_depth_limit(self, temp_dir):
-        _create_files(
-            temp_dir,
-            [
-                "level0.mp4",
-                "d1/level1.mp4",
-                "d1/d2/level2.mp4",
-                "d1/d2/d3/level3.mp4",
-                "d1/d2/d3/d4/level4.mp4",
-            ],
-        )
+        # MAX_SCAN_DEPTH is 10, so build levels 0..10 and verify level 11 is excluded
+        files = [f"level0.mp4"] + [
+            "/".join(f"d{i}" for i in range(1, depth + 1)) + f"/level{depth}.mp4"
+            for depth in range(1, 12)
+        ]
+        _create_files(temp_dir, files)
         videos, _, _ = ws_module._scan_directory(temp_dir, recursive=True)
         found_names = {v.name for v in videos}
-        assert "level0.mp4" in found_names
-        assert "level1.mp4" in found_names
-        assert "level2.mp4" in found_names
-        assert "level3.mp4" in found_names
-        assert "level4.mp4" not in found_names
+        # Levels 0-10 should be found (depth <= MAX_SCAN_DEPTH=10)
+        for i in range(11):
+            assert f"level{i}.mp4" in found_names, f"level{i}.mp4 should be found"
+        # Level 11 should be excluded (depth > MAX_SCAN_DEPTH)
+        assert "level11.mp4" not in found_names
 
     def test_scan_directory_non_recursive_only_top(self, temp_dir):
         _create_files(temp_dir, ["top.mp4", "sub/nested.mp4"])

@@ -339,6 +339,7 @@ class TestSaveFeatures:
 
     def test_save_features_pt_format(self, tmp_path):
         """Test saving angle features as .pt file."""
+        pytest.importorskip("torch")
         from sltk.processing.features import save_features
 
         angle_features = np.random.randn(100, 104).astype(np.float32)
@@ -356,6 +357,7 @@ class TestSaveFeatures:
 
     def test_save_features_npy_format(self, tmp_path):
         """Test saving features as .npy files."""
+        pytest.importorskip("torch")
         from sltk.processing.features import save_features
 
         angle_features = np.random.randn(100, 104).astype(np.float32)
@@ -375,6 +377,7 @@ class TestSaveFeatures:
 
     def test_save_features_creates_directories(self, tmp_path):
         """Test that save_features creates parent directories."""
+        pytest.importorskip("torch")
         from sltk.processing.features import save_features
 
         angle_features = np.random.randn(50, 104).astype(np.float32)

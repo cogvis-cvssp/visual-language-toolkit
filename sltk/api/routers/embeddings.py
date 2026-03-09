@@ -323,9 +323,9 @@ def _compute_embeddings_sync(
     Returns:
         Tuple of (embeddings array, metadata dict, error list)
     """
-    import torch
-
     embedder = _get_signrep_embedder()
+
+    import torch
     dataset = get_cached_dataset(dataset_name, split="all")
 
     embeddings_list = []
@@ -460,7 +460,7 @@ def _reduce_dimensions_sync(
         tsne = TSNE(
             n_components=n_components,
             perplexity=perplexity,
-            n_iter=kwargs.get("n_iter", 1000),
+            max_iter=kwargs.get("n_iter", 1000),
             random_state=42,
         )
         projections = tsne.fit_transform(embeddings)

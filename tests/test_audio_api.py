@@ -1,6 +1,7 @@
 """Tests for the audio waveform extraction API."""
 
 import json
+import shutil
 import struct
 import subprocess
 import time
@@ -15,6 +16,8 @@ from sltk.api.main import app
 
 client = TestClient(app)
 
+_has_ffmpeg = shutil.which("ffmpeg") is not None
+
 
 # ============================================================================
 # Fixtures
@@ -28,6 +31,8 @@ def test_video(tmp_path):
     Generates a 1-second video with a 440Hz sine tone.
     Uses mpeg4 encoder for broad ffmpeg compatibility (no libx264 needed).
     """
+    if not _has_ffmpeg:
+        pytest.skip("ffmpeg not available")
     video_path = tmp_path / "test_video.mp4"
     cmd = [
         "ffmpeg",
@@ -58,6 +63,8 @@ def test_video(tmp_path):
 @pytest.fixture
 def test_video_no_audio(tmp_path):
     """Create a tiny test video without any audio track."""
+    if not _has_ffmpeg:
+        pytest.skip("ffmpeg not available")
     video_path = tmp_path / "no_audio.mp4"
     cmd = [
         "ffmpeg",

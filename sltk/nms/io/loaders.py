@@ -3,7 +3,12 @@
 from pathlib import Path
 
 import h5py
-import hdf5plugin  # noqa: F401 -- required for LZ4 decompression
+
+try:
+    import hdf5plugin  # noqa: F401 -- required for LZ4 decompression
+except ImportError:
+    pass
+
 import numpy as np
 
 from ..constants import EXPR_BLINK_INDICES, FPS

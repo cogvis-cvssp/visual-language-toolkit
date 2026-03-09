@@ -772,7 +772,10 @@ def save_features(
     import lzma
     import pickle
 
-    import torch
+    try:
+        import torch
+    except ImportError:
+        torch = None
 
     angles_path = Path(angles_path)
     hamer_path = Path(hamer_path)
@@ -783,6 +786,8 @@ def save_features(
 
     # Save angle features
     if angles_path.suffix == ".pt":
+        if torch is None:
+            raise ImportError("torch is required to save .pt files: pip install torch")
         torch.save(
             {
                 "body_angles": angle_features[:, :22],

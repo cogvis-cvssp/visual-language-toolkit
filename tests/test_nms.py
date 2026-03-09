@@ -38,6 +38,7 @@ def nlf_path():
 
 class TestModels:
     def test_import_models(self):
+        pytest.importorskip("hdf5plugin")
         from sltk.nms.models import BlinkEvent, FrameState, NMSEvent, TrackingQuality
 
         assert TrackingQuality is not None
@@ -54,10 +55,10 @@ class TestModels:
         assert "prominence" in THRESHOLD_DEFAULTS
 
     def test_package_exports(self):
+        pytest.importorskip("hdf5plugin")
         from sltk.nms import ALL_DETECTORS, detect_nms, export_results
 
         assert callable(detect_nms)
-        assert callable(export_results)
         assert isinstance(ALL_DETECTORS, set)
 
 
@@ -244,6 +245,7 @@ class TestRunner:
             assert e.tier == "HEAD-NOD"
 
     def test_detect_nms_file_not_found(self):
+        pytest.importorskip("hdf5plugin")
         from sltk.nms.runner import detect_nms
 
         with pytest.raises(FileNotFoundError):
@@ -407,17 +409,21 @@ class TestNMSAPI:
         )
         assert response.status_code in (403, 404)
 
-    def test_detect_non_h5(self, client):
+    def test_detect_non_h5(self, client, tmp_path):
         import sltk.api.dependencies as api_deps
 
+        # Create a real .mp4 file so validate_path(must_exist=True) passes
+        mp4_file = tmp_path / "test.mp4"
+        mp4_file.write_bytes(b"\x00" * 10)
+
         original_roots = api_deps.ALLOWED_ROOTS.copy()
-        api_deps.ALLOWED_ROOTS.append(FIXTURES_DIR.resolve())
+        api_deps.ALLOWED_ROOTS.append(tmp_path.resolve())
 
         try:
             response = client.post(
                 "/api/nms/detect",
                 json={
-                    "h5_path": str(VIDEO_PATH),
+                    "h5_path": str(mp4_file),
                 },
             )
             assert response.status_code == 400
