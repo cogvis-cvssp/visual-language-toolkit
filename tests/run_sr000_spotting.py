@@ -47,36 +47,51 @@ def main():
     logger.info("Loading WiLoR H5: %s", H5_PATH)
 
     from vltk.segmentation.h5_loader import h5_to_features
-    from vltk.segmentation.runner import get_runner
+    from vltk.segmentation.output import (
+        save_as_elan as save_seg_elan,
+    )
+    from vltk.segmentation.output import (
+        save_as_json as save_seg_json,
+    )
     from vltk.segmentation.postprocess import extract_segments
-    from vltk.segmentation.output import save_as_json as save_seg_json, save_as_elan as save_seg_elan
+    from vltk.segmentation.runner import get_runner
 
     features = h5_to_features(H5_PATH)
     logger.info("Features shape: %s", features.shape)
 
     runner = get_runner()
     labels = runner.predict(features, include_begin=True)
-    logger.info("Prediction done: %d frames, labels distribution: OUT=%d, IN=%d, BEGIN=%d",
-                len(labels),
-                (labels == 0).sum().item(),
-                (labels == 1).sum().item(),
-                (labels == 2).sum().item())
+    logger.info(
+        "Prediction done: %d frames, labels distribution: OUT=%d, IN=%d, BEGIN=%d",
+        len(labels),
+        (labels == 0).sum().item(),
+        (labels == 1).sum().item(),
+        (labels == 2).sum().item(),
+    )
 
     raw_segments = extract_segments(labels)
     logger.info("Extracted %d segments", len(raw_segments))
 
     # Get video FPS for timestamps
     import cv2
+
     cap = cv2.VideoCapture(str(VIDEO_PATH))
     fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
     total_video_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     cap.release()
-    logger.info("Video FPS: %.2f, total frames: %d, H5 frames: %d", fps, total_video_frames, features.shape[0])
+    logger.info(
+        "Video FPS: %.2f, total frames: %d, H5 frames: %d",
+        fps,
+        total_video_frames,
+        features.shape[0],
+    )
 
     # Save segmentation outputs
     predictions = {"SR000_wilor": labels}
     save_seg_json(predictions, OUTPUT_DIR / "SR000_segmentation.json", fps=fps)
-    save_seg_elan(predictions, OUTPUT_DIR / "SR000_segmentation.eaf", fps=fps, media_path=VIDEO_PATH)
+    save_seg_elan(
+        predictions, OUTPUT_DIR / "SR000_segmentation.eaf", fps=fps, media_path=VIDEO_PATH
+    )
     logger.info("Segmentation saved to %s", OUTPUT_DIR)
 
     # Build segment dicts for spotting
@@ -84,16 +99,18 @@ def main():
     for i, (start, end) in enumerate(raw_segments):
         start_ms = int(round(start / fps * 1000))
         end_ms = int(round(end / fps * 1000))
-        segments_for_spotting.append({
-            "segment_id": i,
-            "original_video_id": "SR000",
-            "start_frame": start,
-            "end_frame": end,
-            "start_ms": start_ms,
-            "end_ms": end_ms,
-            "start_timestamp": f"{start_ms // 60000:02d}:{(start_ms % 60000) // 1000:02d}.{start_ms % 1000:03d}",
-            "end_timestamp": f"{end_ms // 60000:02d}:{(end_ms % 60000) // 1000:02d}.{end_ms % 1000:03d}",
-        })
+        segments_for_spotting.append(
+            {
+                "segment_id": i,
+                "original_video_id": "SR000",
+                "start_frame": start,
+                "end_frame": end,
+                "start_ms": start_ms,
+                "end_ms": end_ms,
+                "start_timestamp": f"{start_ms // 60000:02d}:{(start_ms % 60000) // 1000:02d}.{start_ms % 1000:03d}",
+                "end_timestamp": f"{end_ms // 60000:02d}:{(end_ms % 60000) // 1000:02d}.{end_ms % 1000:03d}",
+            }
+        )
 
     # Save segments JSON (intermediate)
     with open(OUTPUT_DIR / "SR000_segments.json", "w") as f:
@@ -125,8 +142,12 @@ def main():
     logger.info("=== Step 3: Continuous Feature Extraction ===")
 
     continuous = pipeline.extract_continuous(str(VIDEO_PATH), stride=4)
-    logger.info("Continuous features: %s windows, fps=%.2f, total_frames=%d",
-                continuous.features.shape[0], continuous.fps, continuous.total_frames)
+    logger.info(
+        "Continuous features: %s windows, fps=%.2f, total_frames=%d",
+        continuous.features.shape[0],
+        continuous.fps,
+        continuous.total_frames,
+    )
 
     # Save continuous features for later reuse
     continuous.save_npz(OUTPUT_DIR / "SR000_continuous.npz")
@@ -166,15 +187,19 @@ def main():
         f.write(f"Dictionary size: {len(dictionary)} unique glosses\n")
         f.write(f"Segments found: {len(raw_segments)}\n")
         f.write(f"Top-K: {effective_top_k}\n")
-        f.write(f"Segment pooling: max\n")
+        f.write("Segment pooling: max\n")
         f.write(f"Video FPS: {fps}\n\n")
 
         for seg in result.segments:
-            f.write(f"--- Segment {seg.segment_id}: frames {seg.start_frame}-{seg.end_frame} "
-                    f"({seg.start_timestamp} - {seg.end_timestamp}) ---\n")
+            f.write(
+                f"--- Segment {seg.segment_id}: frames {seg.start_frame}-{seg.end_frame} "
+                f"({seg.start_timestamp} - {seg.end_timestamp}) ---\n"
+            )
             for g in seg.top_glosses[:10]:  # Show top 10 in summary
-                f.write(f"  Rank {g['rank']:>3}: {g['gloss']:<30s} score={g['similarity']:.4f} "
-                        f"(src={g['source_dir']})\n")
+                f.write(
+                    f"  Rank {g['rank']:>3}: {g['gloss']:<30s} score={g['similarity']:.4f} "
+                    f"(src={g['source_dir']})\n"
+                )
             if len(seg.top_glosses) > 10:
                 f.write(f"  ... ({len(seg.top_glosses) - 10} more matches)\n")
             f.write("\n")
@@ -186,7 +211,7 @@ def main():
 
     # Print quick overview
     print(f"\n{'='*60}")
-    print(f"RESULTS OVERVIEW")
+    print("RESULTS OVERVIEW")
     print(f"{'='*60}")
     print(f"Video:       {VIDEO_PATH.name}")
     print(f"Segments:    {len(raw_segments)}")
@@ -200,15 +225,19 @@ def main():
     print(f"{'='*60}")
 
     # Print top-1 for each segment
-    print(f"\nTop-1 gloss per segment:")
+    print("\nTop-1 gloss per segment:")
     for seg in result.segments:
         if seg.top_glosses:
             g = seg.top_glosses[0]
-            print(f"  Seg {seg.segment_id:>3}: {seg.start_timestamp}-{seg.end_timestamp} "
-                  f"-> {g['gloss']:<25s} ({g['similarity']:.4f})")
+            print(
+                f"  Seg {seg.segment_id:>3}: {seg.start_timestamp}-{seg.end_timestamp} "
+                f"-> {g['gloss']:<25s} ({g['similarity']:.4f})"
+            )
         else:
-            print(f"  Seg {seg.segment_id:>3}: {seg.start_timestamp}-{seg.end_timestamp} "
-                  f"-> (no matches)")
+            print(
+                f"  Seg {seg.segment_id:>3}: {seg.start_timestamp}-{seg.end_timestamp} "
+                f"-> (no matches)"
+            )
 
 
 if __name__ == "__main__":

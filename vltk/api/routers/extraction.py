@@ -585,9 +585,7 @@ async def process_single_video(
     run_mediapipe = config.enable_mediapipe and (
         not config.skip_existing or not mediapipe_path.exists()
     )
-    run_wilor = config.enable_wilor and (
-        not config.skip_existing or not wilor_path.exists()
-    )
+    run_wilor = config.enable_wilor and (not config.skip_existing or not wilor_path.exists())
 
     # =========================================================================
     # Sequential extraction: Run MediaPipe then WiLoR to avoid memory issues
@@ -605,9 +603,7 @@ async def process_single_video(
             job.stage_statuses[stage_name].start_time = datetime.now().isoformat()
 
         add_job_log(job_id, "  -> Running MediaPipe extraction...", "info")
-        mp_success, mp_error = _run_mediapipe_extraction(
-            video_path, mediapipe_path, config, job_id
-        )
+        mp_success, mp_error = _run_mediapipe_extraction(video_path, mediapipe_path, config, job_id)
 
         if mp_success:
             if stage_name in job.stage_statuses:
@@ -638,9 +634,7 @@ async def process_single_video(
             job.stage_statuses[stage_name].start_time = datetime.now().isoformat()
 
         add_job_log(job_id, "  -> Running WiLoR extraction...", "info")
-        wilor_success, wilor_error = _run_wilor_extraction(
-            video_path, wilor_path, config, job_id
-        )
+        wilor_success, wilor_error = _run_wilor_extraction(video_path, wilor_path, config, job_id)
 
         if wilor_success:
             if stage_name in job.stage_statuses:
@@ -746,7 +740,6 @@ async def process_single_video(
     mediapipe_path = poses_dir / f"{video_stem}_mediapipe.h5"
     wilor_path = poses_dir / f"{video_stem}_wilor.h5"
 
-    features_computed = False
     if mediapipe_path.exists() and wilor_path.exists():
         if not config.skip_existing or not (angles_path.exists() and hamer_path.exists()):
             add_job_log(job_id, "  -> Computing angle and HaMeR features...", "info")
@@ -770,7 +763,6 @@ async def process_single_video(
                     f"hamer={hamer_features.shape}"
                 )
                 add_job_log(job_id, feature_msg, "info")
-                features_computed = True
                 if stage_name in job.stage_statuses:
                     job.stage_statuses[stage_name].status = "completed"
             except Exception as e:
@@ -785,7 +777,6 @@ async def process_single_video(
                 f"  -> Skipping features (exist): {angles_path.name}, {hamer_path.name}",
                 "info",
             )
-            features_computed = True
             if stage_name in job.stage_statuses:
                 job.stage_statuses[stage_name].status = "skipped"
     else:
@@ -822,7 +813,7 @@ async def process_single_video(
             if not config.skip_existing or not segment_path.exists():
                 add_job_log(job_id, "  -> Running sign segmentation (v2)...", "info")
                 try:
-                    from vltk.segmentation import get_runner, extract_segments
+                    from vltk.segmentation import extract_segments, get_runner
                     from vltk.segmentation.h5_loader import h5_to_features
                     from vltk.segmentation.output import save_as_elan
 

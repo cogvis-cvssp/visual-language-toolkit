@@ -23,25 +23,24 @@ from fastapi.testclient import TestClient
 
 from vltk.api.main import app
 from vltk.api.routers.jobs import (
-    JobRegistry,
-    JobType,
-    JobStatus,
     Job,
-    get_gpu_info,
-    release_gpu_memory,
-    get_job_registry,
+    JobCancelledException,
+    JobRegistry,
+    JobStatus,
+    JobType,
+    check_cancellation,
     check_gpu_availability,
     create_gpu_job,
-    mark_job_started,
+    get_gpu_info,
+    get_job_registry,
+    is_job_cancelled,
+    mark_job_cancelled,
     mark_job_completed,
     mark_job_failed,
-    mark_job_cancelled,
+    mark_job_started,
+    release_gpu_memory,
     update_job_progress,
-    is_job_cancelled,
-    check_cancellation,
-    JobCancelledException,
 )
-
 
 # ============================================================================
 # Fixtures
@@ -124,7 +123,7 @@ class TestJobRegistry:
     def test_list_jobs_filter_by_status(self, registry):
         """Test filtering jobs by status."""
         job1 = registry.create_job(JobType.EMBEDDING)
-        job2 = registry.create_job(JobType.EXTRACTION)
+        registry.create_job(JobType.EXTRACTION)
 
         registry.update_job(job1.job_id, status=JobStatus.RUNNING)
 

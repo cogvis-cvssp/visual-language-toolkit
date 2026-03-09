@@ -3,20 +3,16 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import asdict
 from pathlib import Path
 
-import numpy as np
-
-from .constants import FPS, ALL_DETECTORS, THRESHOLD_DEFAULTS
-from .models import TrackingQuality, BlinkEvent, NMSEvent
-from .io.loaders import load_teaser_data, resolve_smpl_path, load_smpl_eye_data
-from .io.exporters import export_csv, export_json, export_elan
-from .processing.validity import (compute_validity_mask, filter_by_side,
-                                  segment_valid_regions)
-from .processing.adaptive import compute_adaptive_thresholds
+from .constants import ALL_DETECTORS, THRESHOLD_DEFAULTS
 from .detectors.blinks import detect_blinks
 from .detectors.pipeline import detect_all_nms
+from .io.exporters import export_csv, export_elan, export_json
+from .io.loaders import load_smpl_eye_data, load_teaser_data, resolve_smpl_path
+from .models import BlinkEvent, NMSEvent, TrackingQuality
+from .processing.adaptive import compute_adaptive_thresholds
+from .processing.validity import compute_validity_mask, segment_valid_regions
 
 logger = logging.getLogger(__name__)
 
@@ -93,11 +89,13 @@ def detect_nms(
         run_nms = False
 
     # Load data
-    (eyelid, successful_frames, boxes, pose, scores, expression,
-     jaw_pose, quality) = load_teaser_data(
-        h5_path, person,
-        load_expression=True,
-        load_nms=run_nms,
+    (eyelid, successful_frames, boxes, pose, scores, expression, jaw_pose, quality) = (
+        load_teaser_data(
+            h5_path,
+            person,
+            load_expression=True,
+            load_nms=run_nms,
+        )
     )
 
     skip_blinks = False
@@ -119,12 +117,16 @@ def detect_nms(
             resolved_smpl = resolve_smpl_path(h5_path, root) if root else resolve_smpl_path(h5_path)
         if resolved_smpl is not None:
             leye_pose, reye_pose = load_smpl_eye_data(
-                resolved_smpl, successful_frames, boxes,
+                resolved_smpl,
+                successful_frames,
+                boxes,
             )
 
     # Validity masks
     valid = compute_validity_mask(
-        eyelid, scores, pose,
+        eyelid,
+        scores,
+        pose,
         min_score=min_score,
         yaw_limit=yaw_limit,
         require_eyelid=True,
@@ -132,7 +134,9 @@ def detect_nms(
 
     if run_nms:
         nms_valid = compute_validity_mask(
-            eyelid, scores, pose,
+            eyelid,
+            scores,
+            pose,
             min_score=max(0.30, min_score - 0.20),
             yaw_limit=yaw_limit,
             require_eyelid=False,
@@ -142,7 +146,9 @@ def detect_nms(
 
     # Segment valid regions
     segments = segment_valid_regions(valid, min_segment=min_segment)
-    nms_segments = segment_valid_regions(nms_valid, min_segment=min_segment) if run_nms else segments
+    nms_segments = (
+        segment_valid_regions(nms_valid, min_segment=min_segment) if run_nms else segments
+    )
 
     if not segments and not (run_nms and nms_segments):
         return [], [], quality
@@ -154,7 +160,9 @@ def detect_nms(
         adaptive = {}
     else:
         adaptive = compute_adaptive_thresholds(
-            pose, jaw_pose, expression,
+            pose,
+            jaw_pose,
+            expression,
             nms_valid if run_nms else valid,
             eyelid=eyelid,
         )
@@ -173,7 +181,10 @@ def detect_nms(
     blinks = []
     if run_blinks and not skip_blinks and segments:
         blinks = detect_blinks(
-            eyelid, successful_frames, valid, segments,
+            eyelid,
+            successful_frames,
+            valid,
+            segments,
             sigma=sigma,
             prominence=blink_prom,
             min_distance=min_distance,
@@ -186,7 +197,12 @@ def detect_nms(
     nms_events = []
     if run_nms and nms_detectors:
         nms_events = detect_all_nms(
-            pose, jaw_pose, expression, successful_frames, nms_valid, nms_segments,
+            pose,
+            jaw_pose,
+            expression,
+            successful_frames,
+            nms_valid,
+            nms_segments,
             detectors=nms_detectors,
             nod_amplitude=_pick(None, "nod_amplitude"),
             shake_amplitude=_pick(None, "shake_amplitude"),
@@ -242,20 +258,22 @@ def export_results(
         fmt = fmt.lower().strip()
         if fmt == "elan":
             path = str(base_dir / f"{stem}_nms.eaf")
-            export_elan(blinks, path, media_path=media_path,
-                        nms_events=nms_events if nms_events else None,
-                        participant_id=participant_id,
-                        h5_path=h5_path)
+            export_elan(
+                blinks,
+                path,
+                media_path=media_path,
+                nms_events=nms_events if nms_events else None,
+                participant_id=participant_id,
+                h5_path=h5_path,
+            )
             export_paths["elan"] = path
         elif fmt == "csv":
             path = str(base_dir / f"{stem}_nms.csv")
-            export_csv(blinks, path,
-                       nms_events=nms_events if nms_events else None)
+            export_csv(blinks, path, nms_events=nms_events if nms_events else None)
             export_paths["csv"] = path
         elif fmt == "json":
             path = str(base_dir / f"{stem}_nms.json")
-            export_json(blinks, path,
-                        nms_events=nms_events if nms_events else None)
+            export_json(blinks, path, nms_events=nms_events if nms_events else None)
             export_paths["json"] = path
 
     return export_paths

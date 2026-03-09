@@ -444,9 +444,7 @@ def comprehensive_segmentation_metrics(
     b_precision, _ = _boundary_precision_with_tracking(
         pred_boundaries, ref_boundaries, tolerance_sec
     )
-    b_recall, _ = _boundary_precision_with_tracking(
-        ref_boundaries, pred_boundaries, tolerance_sec
-    )
+    b_recall, _ = _boundary_precision_with_tracking(ref_boundaries, pred_boundaries, tolerance_sec)
     result.boundary_precision = b_precision
     result.boundary_recall = b_recall
     result.boundary_f1 = _f1(b_precision, b_recall)
@@ -896,9 +894,7 @@ def segmentation_summary(
             "num_references": result.num_references,
             "num_matched": result.num_matched,
             "match_rate": (
-                result.num_matched / result.num_references
-                if result.num_references > 0
-                else 0.0
+                result.num_matched / result.num_references if result.num_references > 0 else 0.0
             ),
         },
         "boundary_metrics": {
@@ -914,9 +910,7 @@ def segmentation_summary(
             "min_iou": min(result.per_segment_iou) if result.per_segment_iou else 0.0,
             "max_iou": max(result.per_segment_iou) if result.per_segment_iou else 0.0,
             "std_iou": (
-                float(np.std(result.per_segment_iou))
-                if len(result.per_segment_iou) > 1
-                else 0.0
+                float(np.std(result.per_segment_iou)) if len(result.per_segment_iou) > 1 else 0.0
             ),
         },
         "label_metrics": {
@@ -936,9 +930,7 @@ def segmentation_summary(
     # Add frame-level accuracy if fps provided
     if fps is not None and total_duration is not None:
         total_frames = int(total_duration * fps)
-        summary["frame_accuracy"] = frame_accuracy(
-            predictions, references, fps, total_frames
-        )
+        summary["frame_accuracy"] = frame_accuracy(predictions, references, fps, total_frames)
 
     return summary
 
@@ -1048,8 +1040,8 @@ def _compute_label_metrics(
     result.label_accuracy = correct / len(matches)
 
     # Get all unique labels from references
-    ref_labels = Counter(seg.label for seg in references if seg.label is not None)
-    pred_labels = Counter(seg.label for seg in predictions if seg.label is not None)
+    Counter(seg.label for seg in references if seg.label is not None)
+    Counter(seg.label for seg in predictions if seg.label is not None)
 
     # Micro-averaged precision/recall/F1
     tp = 0

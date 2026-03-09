@@ -5,8 +5,7 @@ import numpy as np
 from ..constants import LIP_EXPR_INDICES
 
 
-def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *,
-                                eyelid=None, verbose=False):
+def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *, eyelid=None, verbose=False):
     """Compute per-signer adaptive thresholds from signal statistics."""
     thresholds = {}
 
@@ -22,8 +21,10 @@ def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *,
             thresholds["prominence"] = prominence
             if verbose:
                 el_mean = float(np.mean(el_nz))
-                print(f"  Eyelid: mean={el_mean:.4f}, "
-                      f"std={el_std:.4f} -> prominence={prominence:.4f}")
+                print(
+                    f"  Eyelid: mean={el_mean:.4f}, "
+                    f"std={el_std:.4f} -> prominence={prominence:.4f}"
+                )
 
     if pose is not None:
         pitch = pose[mask, 0].astype(np.float64)
@@ -48,8 +49,10 @@ def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *,
         thresholds["tilt_threshold"] = tilt_thresh
 
         if verbose:
-            print(f"  Signer stats -- pitch: std={pitch_std:.4f}, "
-                  f"yaw: std={yaw_std:.4f}, roll: std={roll_std:.4f}")
+            print(
+                f"  Signer stats -- pitch: std={pitch_std:.4f}, "
+                f"yaw: std={yaw_std:.4f}, roll: std={roll_std:.4f}"
+            )
 
     if jaw_pose is not None:
         jaw = jaw_pose[mask, 0].astype(np.float64)
@@ -77,14 +80,16 @@ def compute_adaptive_thresholds(pose, jaw_pose, expression, valid, *,
     if expression is not None and expression.shape[1] >= max(LIP_EXPR_INDICES) + 1:
         lip_raw = expression[mask][:, LIP_EXPR_INDICES]
         lip_vel = np.diff(lip_raw, axis=0)
-        lip_vel_mag = np.sqrt(np.sum(lip_vel ** 2, axis=1))
+        lip_vel_mag = np.sqrt(np.sum(lip_vel**2, axis=1))
         lip_vel_mean = float(np.mean(lip_vel_mag))
         lip_vel_std = float(np.std(lip_vel_mag))
         lip_thresh = max(0.05, min(lip_vel_mean + lip_vel_std, 0.40))
         thresholds["lip_threshold"] = lip_thresh
 
     if verbose:
-        print(f"  Adaptive thresholds: " +
-              ", ".join(f"{k}={v:.4f}" for k, v in sorted(thresholds.items())))
+        print(
+            "  Adaptive thresholds: "
+            + ", ".join(f"{k}={v:.4f}" for k, v in sorted(thresholds.items()))
+        )
 
     return thresholds

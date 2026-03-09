@@ -11,9 +11,9 @@ segmenterv2/segmenter/model/temporal_conv.py.
 
 from __future__ import annotations
 
+import lightning as L
 import torch
 import torch.nn as nn
-import lightning as L
 
 from vltk.segmentation.transformer.layers import (
     PositionalEncoding,
@@ -50,7 +50,9 @@ class TemporalConv(nn.Module):
                 modules.append(nn.MaxPool1d(kernel_size=int(ks[1]), ceil_mode=False))
             elif ks[0] == "K":
                 modules.append(
-                    nn.Conv1d(input_sz, self.hidden_size, kernel_size=int(ks[1]), stride=1, padding=0)
+                    nn.Conv1d(
+                        input_sz, self.hidden_size, kernel_size=int(ks[1]), stride=1, padding=0
+                    )
                 )
                 modules.append(nn.BatchNorm1d(self.hidden_size))
                 modules.append(nn.ReLU(inplace=True))
@@ -75,9 +77,7 @@ class _XentLossPlaceholder(nn.Module):
 
     def __init__(self, weight: torch.Tensor | None = None):
         super().__init__()
-        self.criterion = nn.NLLLoss(
-            ignore_index=-100, reduction="sum", weight=weight
-        )
+        self.criterion = nn.NLLLoss(ignore_index=-100, reduction="sum", weight=weight)
 
     def forward(self, logits: torch.Tensor, targets: torch.Tensor):
         raise NotImplementedError("Loss computation not available in inference-only mode")
@@ -127,9 +127,12 @@ class Transformer_Encoder(L.LightningModule):
         hidden_size = model_config["encoder"]["hidden_size"]
 
         self.input_layer = nn.Sequential(
-            nn.Linear(hidden_size, hidden_size), nn.ReLU(),
-            nn.Linear(hidden_size, hidden_size), nn.ReLU(),
-            nn.Linear(hidden_size, hidden_size), nn.ReLU(),
+            nn.Linear(hidden_size, hidden_size),
+            nn.ReLU(),
+            nn.Linear(hidden_size, hidden_size),
+            nn.ReLU(),
+            nn.Linear(hidden_size, hidden_size),
+            nn.ReLU(),
         )
 
         two_stream_size = int(self.input_size / 2)
@@ -139,15 +142,21 @@ class Transformer_Encoder(L.LightningModule):
         self.right_conv = TemporalConv(two_stream_size, self.adapter_size, conv_type=self.temp_conv)
 
         self.left_hand = nn.Sequential(
-            nn.Linear(self.adapter_size, self.adapter_size), nn.ReLU(),
-            nn.Linear(self.adapter_size, self.adapter_size), nn.ReLU(),
-            nn.Linear(self.adapter_size, self.adapter_size), nn.ReLU(),
+            nn.Linear(self.adapter_size, self.adapter_size),
+            nn.ReLU(),
+            nn.Linear(self.adapter_size, self.adapter_size),
+            nn.ReLU(),
+            nn.Linear(self.adapter_size, self.adapter_size),
+            nn.ReLU(),
         )
 
         self.right_hand = nn.Sequential(
-            nn.Linear(self.adapter_size, self.adapter_size), nn.ReLU(),
-            nn.Linear(self.adapter_size, self.adapter_size), nn.ReLU(),
-            nn.Linear(self.adapter_size, self.adapter_size), nn.ReLU(),
+            nn.Linear(self.adapter_size, self.adapter_size),
+            nn.ReLU(),
+            nn.Linear(self.adapter_size, self.adapter_size),
+            nn.ReLU(),
+            nn.Linear(self.adapter_size, self.adapter_size),
+            nn.ReLU(),
         )
 
         self.pe = PositionalEncoding(self.adapter_size)

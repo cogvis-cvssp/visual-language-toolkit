@@ -32,14 +32,21 @@ def test_video(tmp_path):
     cmd = [
         "ffmpeg",
         "-y",
-        "-f", "lavfi",
-        "-i", "sine=frequency=440:duration=1",
-        "-f", "lavfi",
-        "-i", "color=c=black:s=64x64:d=1:r=25",
-        "-c:v", "mpeg4",
-        "-c:a", "aac",
+        "-f",
+        "lavfi",
+        "-i",
+        "sine=frequency=440:duration=1",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=black:s=64x64:d=1:r=25",
+        "-c:v",
+        "mpeg4",
+        "-c:a",
+        "aac",
         "-shortest",
-        "-v", "error",
+        "-v",
+        "error",
         str(video_path),
     ]
     result = subprocess.run(cmd, capture_output=True, timeout=30)
@@ -55,11 +62,15 @@ def test_video_no_audio(tmp_path):
     cmd = [
         "ffmpeg",
         "-y",
-        "-f", "lavfi",
-        "-i", "color=c=black:s=64x64:d=1:r=25",
-        "-c:v", "mpeg4",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=black:s=64x64:d=1:r=25",
+        "-c:v",
+        "mpeg4",
         "-an",
-        "-v", "error",
+        "-v",
+        "error",
         str(video_path),
     ]
     result = subprocess.run(cmd, capture_output=True, timeout=30)
@@ -210,6 +221,7 @@ class TestWaveformCaching:
         # Make cache older than video by backdating it
         old_time = time.time() - 1000
         import os
+
         os.utime(cache_path, (old_time, old_time))
 
         # Touch the video to make it newer
@@ -301,9 +313,7 @@ class TestComputePeaks:
         from vltk.api.routers.audio import _compute_peaks
 
         # 8 samples -> 2 peaks (window=4)
-        samples = np.array(
-            [-1.0, 0.5, 0.0, 0.8, -0.3, 0.2, -0.9, 1.0], dtype=np.float32
-        )
+        samples = np.array([-1.0, 0.5, 0.0, 0.8, -0.3, 0.2, -0.9, 1.0], dtype=np.float32)
         raw = samples.tobytes()
         peaks = _compute_peaks(raw, 2)
         assert len(peaks) == 2

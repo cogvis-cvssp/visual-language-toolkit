@@ -628,11 +628,13 @@ def _openai_to_anthropic(tools: list[dict]) -> list[dict]:
     result = []
     for tool in tools:
         fn = tool["function"]
-        result.append({
-            "name": fn["name"],
-            "description": fn["description"],
-            "input_schema": fn["parameters"],
-        })
+        result.append(
+            {
+                "name": fn["name"],
+                "description": fn["description"],
+                "input_schema": fn["parameters"],
+            }
+        )
     return result
 
 

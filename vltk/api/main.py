@@ -135,6 +135,7 @@ if RATE_LIMITING_AVAILABLE:
 
     # Set the global limiter in dependencies module
     from vltk.api.dependencies import set_limiter
+
     set_limiter(limiter)
 
 # ============================================================================
@@ -218,8 +219,9 @@ def create_app():
 # ============================================================================
 
 from pathlib import Path
-from fastapi.staticfiles import StaticFiles
+
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 _static_dir = Path(__file__).resolve().parent / "static"
 if _static_dir.is_dir():
@@ -229,6 +231,7 @@ if _static_dir.is_dir():
     async def serve_spa(full_path: str):
         """SPA catch-all: serve index.html for any unmatched route."""
         return FileResponse(str(_static_dir / "index.html"))
+
 
 # ============================================================================
 # Main Entry Point

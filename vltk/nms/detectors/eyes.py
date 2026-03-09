@@ -8,10 +8,18 @@ from ..models import NMSEvent
 from ..processing.utils import build_idx_to_frame, mask_to_regions, merge_regions
 
 
-def detect_eyebrow_events(expression, successful_frames, valid, segments, *,
-                          sigma=3.0, threshold_std=1.0,
-                          min_duration_frames=2, idx_to_frame=None,
-                          pose=None):
+def detect_eyebrow_events(
+    expression,
+    successful_frames,
+    valid,
+    segments,
+    *,
+    sigma=3.0,
+    threshold_std=1.0,
+    min_duration_frames=2,
+    idx_to_frame=None,
+    pose=None,
+):
     """Detect eyebrow raise and furrow from expression coefficients."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
@@ -96,23 +104,34 @@ def detect_eyebrow_events(expression, successful_frames, valid, segments, *,
 
                 label = "eyebrow raise" if sign > 0 else "eyebrow furrow"
 
-                events.append(NMSEvent(
-                    tier=tier,
-                    start_frame=idx_to_frame.get(global_start, global_start),
-                    end_frame=idx_to_frame.get(global_end, global_end),
-                    peak_frame=idx_to_frame.get(global_peak, global_peak),
-                    peak_value=peak_val,
-                    duration_ms=duration * (1000.0 / FPS),
-                    confidence=float(np.clip(confidence, 0, 1)),
-                    label=label,
-                ))
+                events.append(
+                    NMSEvent(
+                        tier=tier,
+                        start_frame=idx_to_frame.get(global_start, global_start),
+                        end_frame=idx_to_frame.get(global_end, global_end),
+                        peak_frame=idx_to_frame.get(global_peak, global_peak),
+                        peak_value=peak_val,
+                        duration_ms=duration * (1000.0 / FPS),
+                        confidence=float(np.clip(confidence, 0, 1)),
+                        label=label,
+                    )
+                )
 
     return events
 
 
-def detect_eye_gaze_events(leye_pose, reye_pose, successful_frames, valid, segments, *,
-                           sigma=1.5, threshold_factor=1.5, min_duration_frames=2,
-                           idx_to_frame=None):
+def detect_eye_gaze_events(
+    leye_pose,
+    reye_pose,
+    successful_frames,
+    valid,
+    segments,
+    *,
+    sigma=1.5,
+    threshold_factor=1.5,
+    min_duration_frames=2,
+    idx_to_frame=None,
+):
     """Detect gaze shift events from SMPL eye pose data."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
@@ -192,24 +211,35 @@ def detect_eye_gaze_events(leye_pose, reye_pose, successful_frames, valid, segme
             dur_score = float(np.clip(duration / (FPS * 0.2), 0, 1))
             confidence = 0.6 * mag_score + 0.4 * dur_score
 
-            events.append(NMSEvent(
-                tier="EYE-GAZE",
-                start_frame=idx_to_frame.get(global_start, global_start),
-                end_frame=idx_to_frame.get(global_end, global_end),
-                peak_frame=idx_to_frame.get(global_peak, global_peak),
-                peak_value=peak_val,
-                duration_ms=duration * (1000.0 / FPS),
-                confidence=float(np.clip(confidence, 0, 1)),
-                label=label,
-            ))
+            events.append(
+                NMSEvent(
+                    tier="EYE-GAZE",
+                    start_frame=idx_to_frame.get(global_start, global_start),
+                    end_frame=idx_to_frame.get(global_end, global_end),
+                    peak_frame=idx_to_frame.get(global_peak, global_peak),
+                    peak_value=peak_val,
+                    duration_ms=duration * (1000.0 / FPS),
+                    confidence=float(np.clip(confidence, 0, 1)),
+                    label=label,
+                )
+            )
 
     return events
 
 
-def detect_eye_squint(eyelid, successful_frames, valid, segments, *,
-                      sigma=3.0, threshold=0.03, min_duration_frames=10,
-                      baseline_window=251, blink_events=None,
-                      idx_to_frame=None):
+def detect_eye_squint(
+    eyelid,
+    successful_frames,
+    valid,
+    segments,
+    *,
+    sigma=3.0,
+    threshold=0.03,
+    min_duration_frames=10,
+    baseline_window=251,
+    blink_events=None,
+    idx_to_frame=None,
+):
     """Detect sustained eye squint (partial closure) from eyelid parameters."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
@@ -232,7 +262,7 @@ def detect_eye_squint(eyelid, successful_frames, valid, segments, *,
             continue
 
         smoothed = gaussian_filter1d(seg, sigma=sigma)
-        baseline = median_filter(smoothed, size=baseline_window, mode='reflect')
+        baseline = median_filter(smoothed, size=baseline_window, mode="reflect")
 
         deviation = smoothed - baseline
         squint_mask = deviation > threshold
@@ -261,15 +291,17 @@ def detect_eye_squint(eyelid, successful_frames, valid, segments, *,
             dur_score = float(np.clip(duration / (FPS * 1.0), 0, 1))
             confidence = 0.5 * amp_score + 0.5 * dur_score
 
-            events.append(NMSEvent(
-                tier="EYE-SQUINT",
-                start_frame=idx_to_frame.get(global_start, global_start),
-                end_frame=idx_to_frame.get(global_end, global_end),
-                peak_frame=idx_to_frame.get(global_peak, global_peak),
-                peak_value=peak_val,
-                duration_ms=duration * (1000.0 / FPS),
-                confidence=float(np.clip(confidence, 0, 1)),
-                label="eye squint",
-            ))
+            events.append(
+                NMSEvent(
+                    tier="EYE-SQUINT",
+                    start_frame=idx_to_frame.get(global_start, global_start),
+                    end_frame=idx_to_frame.get(global_end, global_end),
+                    peak_frame=idx_to_frame.get(global_peak, global_peak),
+                    peak_value=peak_val,
+                    duration_ms=duration * (1000.0 / FPS),
+                    confidence=float(np.clip(confidence, 0, 1)),
+                    label="eye squint",
+                )
+            )
 
     return events

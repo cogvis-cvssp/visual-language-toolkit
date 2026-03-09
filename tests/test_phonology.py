@@ -5,32 +5,32 @@ Tests phonological form data model, distance calculations,
 minimal pair detection, and inventory analysis.
 """
 
-import pytest
 from collections import Counter
 
+import pytest
+
 from vltk.linguistics import (
-    PhonologicalForm,
-    LinguisticSegment,
-    InventoryStats,
-    Handshape,
-    Location,
-    Movement,
-    PalmOrientation,
-    FingerOrientation,
-    HandArrangement,
-    NonManualSignal,
-    phonological_distance,
-    get_differing_parameters,
-    find_minimal_pairs,
-    find_near_minimal_pairs,
-    analyze_inventory,
-    filter_by_parameter,
-    group_by_parameter,
-    compute_phonological_neighborhood,
     CORE_PARAMETERS,
     EXTENDED_PARAMETERS,
+    FingerOrientation,
+    HandArrangement,
+    Handshape,
+    InventoryStats,
+    LinguisticSegment,
+    Location,
+    Movement,
+    NonManualSignal,
+    PalmOrientation,
+    PhonologicalForm,
+    analyze_inventory,
+    compute_phonological_neighborhood,
+    filter_by_parameter,
+    find_minimal_pairs,
+    find_near_minimal_pairs,
+    get_differing_parameters,
+    group_by_parameter,
+    phonological_distance,
 )
-
 
 # =============================================================================
 # Enum Tests
@@ -710,7 +710,9 @@ class TestInventoryStats:
             movement_counts=Counter({"contact": 50, "linear_away": 30, "hold": 20}),
             palm_orientation_counts=Counter({"palm_in": 60, "palm_out": 40}),
             finger_orientation_counts=Counter({"fingers_up": 70, "fingers_forward": 30}),
-            hand_arrangement_counts=Counter({"one_handed": 70, "symmetric": 20, "dominant_active": 10}),
+            hand_arrangement_counts=Counter(
+                {"one_handed": 70, "symmetric": 20, "dominant_active": 10}
+            ),
             nms_counts=Counter({"brow_raise": 15, "head_nod": 10}),
             one_handed_count=70,
             two_handed_count=30,

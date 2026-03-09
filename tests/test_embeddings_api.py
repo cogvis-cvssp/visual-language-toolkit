@@ -32,7 +32,6 @@ from fastapi.testclient import TestClient
 from vltk.api import dependencies as api_deps
 from vltk.api.main import app
 
-
 # ============================================================================
 # Fixtures
 # ============================================================================
@@ -191,10 +190,11 @@ class TestSignRepInitialization:
         # Force an import error by patching the import
         with patch(
             "vltk.embedding.signrep.SignRepEmbedder",
-            side_effect=ImportError("SignRep not installed (test)")
+            side_effect=ImportError("SignRep not installed (test)"),
         ):
             # Also need to clear cached modules to force re-import
             import sys
+
             # Remove cached import if exists
             emb_router._signrep_init_error = None
 
@@ -290,7 +290,9 @@ class TestEmbeddingCache:
         emb, meta = result
         np.testing.assert_array_equal(emb, mock_embeddings)
 
-    def test_get_cached_embeddings_expired(self, clear_embedding_cache, mock_embeddings, mock_metadata):
+    def test_get_cached_embeddings_expired(
+        self, clear_embedding_cache, mock_embeddings, mock_metadata
+    ):
         """Test that expired cache entries are removed."""
         from vltk.api.routers import embeddings as emb_router
 
@@ -327,10 +329,7 @@ class TestEmbeddingCache:
             result = emb_router._get_cached_embeddings(dataset_name)
             results.append(result is not None)
 
-        threads = [
-            threading.Thread(target=cache_and_get, args=(f"ds_{i}",))
-            for i in range(10)
-        ]
+        threads = [threading.Thread(target=cache_and_get, args=(f"ds_{i}",)) for i in range(10)]
         for t in threads:
             t.start()
         for t in threads:
@@ -347,7 +346,9 @@ class TestEmbeddingCache:
 class TestEmbeddingStatusEndpoint:
     """Tests for GET /api/embeddings/status/{dataset}."""
 
-    def test_embedding_status_not_cached(self, client, clear_embedding_cache, force_signrep_unavailable):
+    def test_embedding_status_not_cached(
+        self, client, clear_embedding_cache, force_signrep_unavailable
+    ):
         """Test status endpoint when dataset is not cached."""
         response = client.get("/api/embeddings/status/uncached_dataset")
         assert response.status_code == 200
@@ -689,6 +690,7 @@ class TestClearCacheEndpoint:
         """Test clearing all cache entries."""
         # First verify cache has entries
         from vltk.api.routers import embeddings as emb_router
+
         assert len(emb_router._embedding_cache) > 0
 
         response = client.delete("/api/embeddings/cache")
@@ -742,7 +744,9 @@ class TestSignRepStatusEndpoint:
 class TestErrorHandling:
     """Tests for error handling in embedding endpoints."""
 
-    def test_signrep_unavailable_returns_503(self, client, force_signrep_unavailable, clear_embedding_cache):
+    def test_signrep_unavailable_returns_503(
+        self, client, force_signrep_unavailable, clear_embedding_cache
+    ):
         """Test that 503 is returned when SignRep is unavailable."""
         response = client.post(
             "/api/embeddings/compute",
@@ -813,9 +817,7 @@ class TestDimensionalityReduction:
         """Test PCA dimensionality reduction."""
         from vltk.api.routers.embeddings import _reduce_dimensions_sync
 
-        projections, explained_variance = _reduce_dimensions_sync(
-            mock_embeddings, "pca", 2
-        )
+        projections, explained_variance = _reduce_dimensions_sync(mock_embeddings, "pca", 2)
 
         assert projections.shape == (50, 2)
         assert explained_variance is not None

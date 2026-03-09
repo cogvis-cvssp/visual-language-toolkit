@@ -6,11 +6,10 @@ All request and response models are defined here for reuse across routers.
 
 from __future__ import annotations
 
+import math
 import uuid
 from datetime import datetime
 from typing import Any, Literal
-
-import math
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -230,7 +229,7 @@ class SegmentData(BaseModel):
         return v
 
     @model_validator(mode="after")
-    def validate_timing(self) -> "SegmentData":
+    def validate_timing(self) -> SegmentData:
         """Validate that end > start."""
         if self.end <= self.start:
             raise ValueError(
@@ -296,7 +295,7 @@ class SegmentSplitRequest(BaseModel):
     )
 
     @model_validator(mode="after")
-    def validate_split_within_bounds(self) -> "SegmentSplitRequest":
+    def validate_split_within_bounds(self) -> SegmentSplitRequest:
         """Validate that split_time is within segment bounds."""
         if self.split_time <= self.segment.start:
             raise ValueError(
@@ -1119,9 +1118,7 @@ class WorkspaceConfig(BaseModel):
     annotator_id: str = ""
     video_refs: list[VideoRef] = Field(default_factory=list)
     manual_overrides: dict[str, str | None] = Field(default_factory=dict)
-    scan_config: dict[str, Any] = Field(
-        default_factory=lambda: {"recursive": True}
-    )
+    scan_config: dict[str, Any] = Field(default_factory=lambda: {"recursive": True})
     additional_folders: list[str] = Field(default_factory=list)
 
 
@@ -1678,9 +1675,7 @@ class ProcessingJobStatus(BaseModel):
     """Status of a processing job."""
 
     job_id: str
-    status: Literal[
-        "pending", "running", "completed", "failed"
-    ] = "pending"
+    status: Literal["pending", "running", "completed", "failed"] = "pending"
     created_at: str
     started_at: str | None = None
     completed_at: str | None = None
@@ -2363,7 +2358,7 @@ class NMAnnotatorSaveRequest(BaseModel):
     save_as_path: str | None = None
 
     @model_validator(mode="after")
-    def _validate_save_as(self) -> "NMAnnotatorSaveRequest":
+    def _validate_save_as(self) -> NMAnnotatorSaveRequest:
         if self.save_mode == "save_as" and not self.save_as_path:
             raise ValueError("save_as_path is required when save_mode is 'save_as'")
         return self

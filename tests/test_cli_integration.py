@@ -102,7 +102,7 @@ class TestConvertCommand:
         mock_pose_seq.load.return_value = mock_instance
         mock_instance.to_format.return_value = mock_instance
 
-        result = runner.invoke(
+        runner.invoke(
             main,
             [
                 "convert",

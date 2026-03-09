@@ -49,12 +49,8 @@ class SegmentRequest(BaseModel):
     """Request for single H5 file segmentation."""
 
     h5_path: str = Field(..., description="Path to WiLoR H5 file")
-    include_begin: bool = Field(
-        default=True, description="Include BEGIN (2) labels"
-    )
-    fps: float = Field(
-        default=25.0, gt=0, le=120, description="FPS for timestamp conversion"
-    )
+    include_begin: bool = Field(default=True, description="Include BEGIN (2) labels")
+    fps: float = Field(default=25.0, gt=0, le=120, description="FPS for timestamp conversion")
 
 
 class SegmentResponse(BaseModel):
@@ -69,19 +65,11 @@ class SegmentResponse(BaseModel):
 class BatchSegmentRequest(BaseModel):
     """Request for batch directory segmentation."""
 
-    directory: str = Field(
-        ..., description="Path to directory with H5 files"
-    )
+    directory: str = Field(..., description="Path to directory with H5 files")
     include_begin: bool = Field(default=True, description="Include BEGIN labels")
-    fps: float = Field(
-        default=25.0, gt=0, le=120, description="FPS for timestamp conversion"
-    )
-    output_path: str | None = Field(
-        default=None, description="Optional path to save results"
-    )
-    output_format: str = Field(
-        default="json", description="Output format: json, pt, or elan"
-    )
+    fps: float = Field(default=25.0, gt=0, le=120, description="FPS for timestamp conversion")
+    output_path: str | None = Field(default=None, description="Optional path to save results")
+    output_format: str = Field(default="json", description="Output format: json, pt, or elan")
 
 
 class BatchSegmentResponse(BaseModel):
@@ -228,9 +216,7 @@ async def segment_batch(body: BatchSegmentRequest):
     # Validate output path if provided
     save_path: Path | None = None
     if body.output_path is not None:
-        save_path = validate_path(
-            body.output_path, must_exist=False, allow_creation=True
-        )
+        save_path = validate_path(body.output_path, must_exist=False, allow_creation=True)
 
     def _run():
         import torch

@@ -2,8 +2,8 @@
 
 from vltk.segmentation.transformer.layers import (
     PositionalEncoding,
-    TransformerEncoder,
     TransformerDecoderLayer,
+    TransformerEncoder,
     TransformerEncoderLayer,
 )
 

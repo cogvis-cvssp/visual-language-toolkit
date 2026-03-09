@@ -23,7 +23,7 @@ Usage:
 
 import hashlib
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -252,9 +252,7 @@ class MediaPipeExtractor(PoseExtractor):
 
             # Determine running mode - VIDEO for sequential processing with tracking
             running_mode = (
-                vision.RunningMode.VIDEO
-                if self.config.use_video_mode
-                else vision.RunningMode.IMAGE
+                vision.RunningMode.VIDEO if self.config.use_video_mode else vision.RunningMode.IMAGE
             )
 
             if self.config.enable_body:
@@ -324,9 +322,7 @@ class MediaPipeExtractor(PoseExtractor):
                 )
 
             if self.config.enable_face and detection.face_landmarks:
-                result["face"] = self._landmarks_to_array(
-                    detection.face_landmarks.landmark, 468
-                )
+                result["face"] = self._landmarks_to_array(detection.face_landmarks.landmark, 468)
 
         elif self._pose is not None:
             detection = self._pose.process(frame)
@@ -345,9 +341,7 @@ class MediaPipeExtractor(PoseExtractor):
 
         return result
 
-    def _process_frame_video_mode(
-        self, frame: np.ndarray, timestamp_ms: int
-    ) -> dict[str, Any]:
+    def _process_frame_video_mode(self, frame: np.ndarray, timestamp_ms: int) -> dict[str, Any]:
         """Process a single frame using new task API with VIDEO mode."""
         result = {
             "body": None,
@@ -362,9 +356,7 @@ class MediaPipeExtractor(PoseExtractor):
         if self._pose is not None:
             detection = self._pose.detect_for_video(mp_image, timestamp_ms)
             if detection.pose_landmarks and len(detection.pose_landmarks) > 0:
-                result["body"] = self._landmarks_to_array_new_api(
-                    detection.pose_landmarks[0], 33
-                )
+                result["body"] = self._landmarks_to_array_new_api(detection.pose_landmarks[0], 33)
 
         if self._hands is not None:
             detection = self._hands.detect_for_video(mp_image, timestamp_ms)
@@ -395,9 +387,7 @@ class MediaPipeExtractor(PoseExtractor):
         if self._pose is not None:
             detection = self._pose.detect(mp_image)
             if detection.pose_landmarks and len(detection.pose_landmarks) > 0:
-                result["body"] = self._landmarks_to_array_new_api(
-                    detection.pose_landmarks[0], 33
-                )
+                result["body"] = self._landmarks_to_array_new_api(detection.pose_landmarks[0], 33)
 
         if self._hands is not None:
             detection = self._hands.detect(mp_image)

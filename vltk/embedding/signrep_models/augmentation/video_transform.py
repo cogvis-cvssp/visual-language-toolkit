@@ -1,11 +1,9 @@
-import random
-import numpy as np
-import torch
 import albumentations as A
+import torch
 from albumentations.pytorch.transforms import ToTensorV2
 
 
-class Transformation(object):
+class Transformation:
     def __init__(
         self,
         mean=[0.485, 0.456, 0.406],

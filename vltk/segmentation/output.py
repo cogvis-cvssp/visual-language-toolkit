@@ -323,9 +323,7 @@ def save_spotted_elan(
             # Gloss annotation
             ann = SubElement(gloss_tiers[rank], "ANNOTATION")
             alignable = SubElement(ann, "ALIGNABLE_ANNOTATION")
-            alignable.set(
-                "ANNOTATION_ID", f"g{seg.segment_id}_r{rank}"
-            )
+            alignable.set("ANNOTATION_ID", f"g{seg.segment_id}_r{rank}")
             alignable.set("TIME_SLOT_REF1", ts_start_id)
             alignable.set("TIME_SLOT_REF2", ts_end_id)
             val = SubElement(alignable, "ANNOTATION_VALUE")
@@ -334,9 +332,7 @@ def save_spotted_elan(
             # Score annotation
             ann_s = SubElement(score_tiers[rank], "ANNOTATION")
             alignable_s = SubElement(ann_s, "ALIGNABLE_ANNOTATION")
-            alignable_s.set(
-                "ANNOTATION_ID", f"s{seg.segment_id}_r{rank}"
-            )
+            alignable_s.set("ANNOTATION_ID", f"s{seg.segment_id}_r{rank}")
             alignable_s.set("TIME_SLOT_REF1", ts_start_id)
             alignable_s.set("TIME_SLOT_REF2", ts_end_id)
             val_s = SubElement(alignable_s, "ANNOTATION_VALUE")

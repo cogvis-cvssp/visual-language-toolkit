@@ -19,15 +19,13 @@ import asyncio
 import gc
 import logging
 import threading
-import time
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from pathlib import Path
-from typing import Any, Callable, Literal
+from typing import Any
 
-from fastapi import APIRouter, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel, Field
 
 router = APIRouter(prefix="/api/jobs", tags=["jobs"])
@@ -394,8 +392,7 @@ class JobRegistry:
             completed_jobs = [
                 (jid, j)
                 for jid, j in self._jobs.items()
-                if j.status
-                in (JobStatus.COMPLETED, JobStatus.FAILED, JobStatus.CANCELLED)
+                if j.status in (JobStatus.COMPLETED, JobStatus.FAILED, JobStatus.CANCELLED)
             ]
             completed_jobs.sort(key=lambda x: x[1].completed_at or "")
 
@@ -841,8 +838,7 @@ def check_gpu_availability(job_type: JobType) -> tuple[bool, str | None]:
         current_job_id = registry.get_current_gpu_job()
         return (
             False,
-            f"GPU busy with job {current_job_id}. "
-            "Wait for it to complete or cancel it first.",
+            f"GPU busy with job {current_job_id}. " "Wait for it to complete or cancel it first.",
         )
 
     # Check GPU memory

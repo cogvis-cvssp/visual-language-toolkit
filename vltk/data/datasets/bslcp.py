@@ -59,6 +59,7 @@ def _get_default_video_root() -> Path:
 
     # Fallback to research network path
     from vltk.config import get_default_dataset_roots
+
     return get_default_dataset_roots()["multiview"] / "BSLCP"
 
 

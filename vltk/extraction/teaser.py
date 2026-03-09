@@ -31,11 +31,10 @@ from vltk.extraction.base import (
     ExtractionResult,
     PoseExtractor,
     get_video_info,
-    read_video_frames,
 )
 
 if TYPE_CHECKING:
-    import torch
+    pass
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +42,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class TeaserConfig(ExtractionConfig):
@@ -76,6 +76,7 @@ class TeaserConfig(ExtractionConfig):
 # ---------------------------------------------------------------------------
 # Extractor
 # ---------------------------------------------------------------------------
+
 
 class TeaserExtractor(PoseExtractor):
     """TEASER face parameter extractor.
@@ -302,9 +303,7 @@ class TeaserExtractor(PoseExtractor):
 
         merged_flame: dict[str, np.ndarray] = {}
         for k in flame_keys:
-            merged_flame[k] = np.concatenate(
-                [r["flame"][k] for r in batch_results], axis=0
-            )
+            merged_flame[k] = np.concatenate([r["flame"][k] for r in batch_results], axis=0)
 
         merged: dict[str, Any] = {"flame": merged_flame}
         for k in flat_keys:
@@ -341,12 +340,12 @@ class TeaserExtractor(PoseExtractor):
             # Concatenate all params per detection
             params = np.concatenate(
                 [
-                    flame["jaw_pose"],                          # (M, 3)
-                    flame["expression"],                        # (M, 50)
-                    flame["eyelid_params"],                     # (M, 2)
-                    flame["shape"],                             # (M, 300)
+                    flame["jaw_pose"],  # (M, 3)
+                    flame["expression"],  # (M, 50)
+                    flame["eyelid_params"],  # (M, 2)
+                    flame["shape"],  # (M, 300)
                     results["pose_params"].astype(np.float32),  # (M, 3)
-                    results["cam"].astype(np.float32),          # (M, 3)
+                    results["cam"].astype(np.float32),  # (M, 3)
                 ],
                 axis=1,
             )  # (M, 361)
@@ -417,16 +416,20 @@ class TeaserExtractor(PoseExtractor):
                 flame_grp.create_dataset(key, data=value, **ckw)
 
             # Top-level arrays
-            for key in ["pose_params", "cam", "boxes", "boxes_scores",
-                        "successful_frames", "frame_idx"]:
+            for key in [
+                "pose_params",
+                "cam",
+                "boxes",
+                "boxes_scores",
+                "successful_frames",
+                "frame_idx",
+            ]:
                 if key in results and results[key] is not None:
                     f.create_dataset(key, data=results[key], **ckw)
 
             # Optional FLAME landmarks (computed post-hoc by FLAMEProcessor)
             if "landmarks_2d" in results and results["landmarks_2d"] is not None:
-                f.create_dataset(
-                    "landmarks_2d", data=results["landmarks_2d"], **ckw
-                )
+                f.create_dataset("landmarks_2d", data=results["landmarks_2d"], **ckw)
 
             # Metadata
             f.attrs["fps"] = video_info["fps"]
@@ -475,6 +478,7 @@ class TeaserExtractor(PoseExtractor):
 # ---------------------------------------------------------------------------
 # Convenience function
 # ---------------------------------------------------------------------------
+
 
 def extract_teaser(
     video_path: str | Path,

@@ -79,8 +79,11 @@ def copy_to_local(missing_mp4s):
         logger.info("All %d mp4s already cached locally", len(missing_mp4s))
         return
 
-    logger.info("Copying %d mp4s to local scratch (%d already cached)...",
-                len(to_copy), len(missing_mp4s) - len(to_copy))
+    logger.info(
+        "Copying %d mp4s to local scratch (%d already cached)...",
+        len(to_copy),
+        len(missing_mp4s) - len(to_copy),
+    )
 
     def _copy(args):
         src, dst = args
@@ -97,7 +100,9 @@ def copy_to_local(missing_mp4s):
                 logger.info("  Copied %d/%d (%.1f/s)", done, len(to_copy), done / elapsed)
 
     elapsed = time.time() - t0
-    logger.info("Copy done: %d files in %.1fs (%.1f/s)", len(to_copy), elapsed, len(to_copy) / elapsed)
+    logger.info(
+        "Copy done: %d files in %.1fs (%.1f/s)", len(to_copy), elapsed, len(to_copy) / elapsed
+    )
 
 
 def extract_missing(missing_mp4s):
@@ -138,13 +143,22 @@ def extract_missing(missing_mp4s):
             remaining = (len(missing_mp4s) - i - 1) / rate if rate > 0 else 0
             logger.info(
                 "Progress: %d/%d (%.1f/s, ~%.0fs remaining) | ok=%d fail=%d skip=%d",
-                i + 1, len(missing_mp4s), rate, remaining, succeeded, failed, skipped,
+                i + 1,
+                len(missing_mp4s),
+                rate,
+                remaining,
+                succeeded,
+                failed,
+                skipped,
             )
 
     elapsed = time.time() - t0
     logger.info(
         "Extraction done: %d succeeded, %d failed, %d skipped in %.1fs",
-        succeeded, failed, skipped, elapsed,
+        succeeded,
+        failed,
+        skipped,
+        elapsed,
     )
     return succeeded, failed
 
@@ -208,7 +222,9 @@ def build_consolidated_pt():
     torch.save(pt_data, str(OUTPUT_PT))
     logger.info(
         "Saved %s: %d glosses, shape %s (%.1f MB)",
-        OUTPUT_PT.name, len(filenames_list), features_tensor.shape,
+        OUTPUT_PT.name,
+        len(filenames_list),
+        features_tensor.shape,
         OUTPUT_PT.stat().st_size / 1e6,
     )
 

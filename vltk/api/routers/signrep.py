@@ -117,18 +117,13 @@ def _cache_features(result: Any, video_path: str) -> str:
     with _feature_cache_lock:
         # Evict expired entries first
         now = time.time()
-        expired = [
-            k for k, (_, _, ts) in _feature_cache.items()
-            if now - ts > FEATURE_CACHE_TTL
-        ]
+        expired = [k for k, (_, _, ts) in _feature_cache.items() if now - ts > FEATURE_CACHE_TTL]
         for k in expired:
             del _feature_cache[k]
 
         # Evict oldest if over size limit
         while len(_feature_cache) >= MAX_FEATURE_CACHE_SIZE:
-            oldest_key = min(
-                _feature_cache, key=lambda k: _feature_cache[k][2]
-            )
+            oldest_key = min(_feature_cache, key=lambda k: _feature_cache[k][2])
             del _feature_cache[oldest_key]
 
         _feature_cache[features_id] = (result, video_path, now)
@@ -165,9 +160,7 @@ class DictionaryExtractRequest(BaseModel):
         default="middle",
         description="Pooling method: middle, max_pool, mean_pool",
     )
-    stride: int = Field(
-        default=1, ge=1, le=16, description="Frame stride between windows"
-    )
+    stride: int = Field(default=1, ge=1, le=16, description="Frame stride between windows")
 
 
 class DictionaryExtractResponse(BaseModel):
@@ -185,12 +178,8 @@ class DictionaryExtractResponse(BaseModel):
 class BatchDictionaryRequest(BaseModel):
     """Request for batch dictionary extraction via job system."""
 
-    input_dir: str = Field(
-        ..., description="Directory of sign videos to process"
-    )
-    output_dir: str = Field(
-        ..., description="Directory to save .npz feature files"
-    )
+    input_dir: str = Field(..., description="Directory of sign videos to process")
+    output_dir: str = Field(..., description="Directory to save .npz feature files")
     method: str = Field(default="middle", description="Pooling method: middle, max_pool, mean_pool")
     stride: int = Field(default=1, ge=1, le=16, description="Frame stride")
     resume: bool = Field(
@@ -214,7 +203,9 @@ class ContinuousExtractRequest(BaseModel):
 
     video_path: str = Field(..., description="Path to continuous sign video")
     stride: int = Field(
-        default=4, ge=1, le=32,
+        default=4,
+        ge=1,
+        le=32,
         description="Frame stride between windows",
     )
 
@@ -222,9 +213,7 @@ class ContinuousExtractRequest(BaseModel):
 class ContinuousExtractResponse(BaseModel):
     """Response from continuous extraction (features cached server-side)."""
 
-    features_id: str = Field(
-        ..., description="ID for cached features, use in /spot"
-    )
+    features_id: str = Field(..., description="ID for cached features, use in /spot")
     num_windows: int
     feature_dim: int
     fps: float
@@ -260,11 +249,15 @@ class SpotRequest(BaseModel):
         description="List of dictionary .pt files or .npz directories",
     )
     top_k: int = Field(
-        default=20, ge=1, le=100,
+        default=20,
+        ge=1,
+        le=100,
         description="Number of top matches per segment",
     )
     stride: int = Field(
-        default=4, ge=1, le=32,
+        default=4,
+        ge=1,
+        le=32,
         description="Frame stride (only used if video_path given)",
     )
     segment_pooling: Literal["max", "mean", "softmax_weighted"] = Field(
@@ -387,9 +380,7 @@ async def get_pipeline_status():
         )
 
 
-@router.post(
-    "/dictionary/extract", response_model=DictionaryExtractResponse
-)
+@router.post("/dictionary/extract", response_model=DictionaryExtractResponse)
 @rate_limit("10/minute")
 async def extract_dictionary(request: Request, body: DictionaryExtractRequest):
     """
@@ -430,8 +421,7 @@ async def extract_dictionary(request: Request, body: DictionaryExtractRequest):
                     torch.cuda.empty_cache()
                 raise HTTPException(
                     503,
-                    "GPU out of memory. Try reducing video length or "
-                    "increasing stride.",
+                    "GPU out of memory. Try reducing video length or " "increasing stride.",
                 )
             raise
 
@@ -453,9 +443,7 @@ async def extract_dictionary(request: Request, body: DictionaryExtractRequest):
     )
 
 
-@router.post(
-    "/dictionary/batch/job", response_model=BatchDictionaryResponse
-)
+@router.post("/dictionary/batch/job", response_model=BatchDictionaryResponse)
 @rate_limit("2/minute")
 async def start_batch_dictionary_job(
     request: Request,
@@ -472,16 +460,13 @@ async def start_batch_dictionary_job(
     """
     # Validate paths
     input_path = validate_path(body.input_dir, must_exist=True)
-    output_path = validate_path(
-        body.output_dir, must_exist=False, allow_creation=True
-    )
+    output_path = validate_path(body.output_dir, must_exist=False, allow_creation=True)
 
     # Count videos for progress estimation
     from vltk.embedding.pipeline import VIDEO_EXTENSIONS
 
     video_files = [
-        p for p in input_path.rglob("*")
-        if p.suffix.lower() in VIDEO_EXTENSIONS and p.is_file()
+        p for p in input_path.rglob("*") if p.suffix.lower() in VIDEO_EXTENSIONS and p.is_file()
     ]
     total_videos = len(video_files)
 
@@ -504,8 +489,7 @@ async def start_batch_dictionary_job(
     except ImportError:
         raise HTTPException(
             503,
-            "Job system not available. Use /dictionary/extract for single "
-            "videos instead.",
+            "Job system not available. Use /dictionary/extract for single " "videos instead.",
         )
 
     # Check GPU availability
@@ -553,12 +537,7 @@ async def start_batch_dictionary_job(
 
                 # Check resume
                 if body.resume:
-                    out_file = (
-                        output_path
-                        / video_file.relative_to(input_path).with_suffix(
-                            ".npz"
-                        )
-                    )
+                    out_file = output_path / video_file.relative_to(input_path).with_suffix(".npz")
                     if out_file.exists():
                         continue
 
@@ -571,20 +550,13 @@ async def start_batch_dictionary_job(
                     results[video_file.stem] = result
 
                     # Save to output
-                    out_file = (
-                        output_path
-                        / video_file.relative_to(input_path).with_suffix(
-                            ".npz"
-                        )
-                    )
+                    out_file = output_path / video_file.relative_to(input_path).with_suffix(".npz")
                     out_file.parent.mkdir(parents=True, exist_ok=True)
                     result.save_npz(out_file)
 
                 except RuntimeError as e:
                     if "out of memory" in str(e).lower():
-                        logger.warning(
-                            "GPU OOM for %s, clearing cache", video_file.name
-                        )
+                        logger.warning("GPU OOM for %s, clearing cache", video_file.name)
                         if torch.cuda.is_available():
                             torch.cuda.empty_cache()
                         errors.append(f"{video_file.name}: GPU OOM")
@@ -617,13 +589,9 @@ async def start_batch_dictionary_job(
     )
 
 
-@router.post(
-    "/continuous/extract", response_model=ContinuousExtractResponse
-)
+@router.post("/continuous/extract", response_model=ContinuousExtractResponse)
 @rate_limit("10/minute")
-async def extract_continuous(
-    request: Request, body: ContinuousExtractRequest
-):
+async def extract_continuous(request: Request, body: ContinuousExtractRequest):
     """
     Extract continuous sliding-window features from a video.
 
@@ -652,8 +620,7 @@ async def extract_continuous(
                     torch.cuda.empty_cache()
                 raise HTTPException(
                     503,
-                    "GPU out of memory. Try increasing stride or using a "
-                    "shorter video.",
+                    "GPU out of memory. Try increasing stride or using a " "shorter video.",
                 )
             raise
 
@@ -662,9 +629,7 @@ async def extract_continuous(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(
-            500, safe_error_detail("Continuous extraction", e)
-        )
+        raise HTTPException(500, safe_error_detail("Continuous extraction", e))
 
     # Cache the result
     features_id = _cache_features(result, body.video_path)
@@ -718,9 +683,7 @@ async def spot_glosses(request: Request, body: SpotRequest):
     # Validate segments_json path if provided
     segments_json_path: Path | None = None
     if body.segments_json is not None:
-        segments_json_path = validate_path(
-            body.segments_json, must_exist=True
-        )
+        segments_json_path = validate_path(body.segments_json, must_exist=True)
 
     # Resolve features
     continuous_result = None
@@ -746,9 +709,7 @@ async def spot_glosses(request: Request, body: SpotRequest):
                 feature_key=body.dict_feature_key,
             )
         except FileNotFoundError as e:
-            raise HTTPException(
-                400, f"Dictionary loading failed: {e}"
-            )
+            raise HTTPException(400, f"Dictionary loading failed: {e}")
 
         # Resolve segments to list[dict]
         if segments_json_path is not None:
@@ -792,9 +753,7 @@ async def spot_glosses(request: Request, body: SpotRequest):
                 if "out of memory" in str(e).lower():
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
-                    raise HTTPException(
-                        503, "GPU out of memory during feature extraction."
-                    )
+                    raise HTTPException(503, "GPU out of memory during feature extraction.")
                 raise
 
         # Run spotting
@@ -894,6 +853,4 @@ async def list_dictionaries():
     try:
         return await asyncio.to_thread(_scan)
     except Exception as e:
-        raise HTTPException(
-            500, safe_error_detail("Dictionary scan", e)
-        )
+        raise HTTPException(500, safe_error_detail("Dictionary scan", e))

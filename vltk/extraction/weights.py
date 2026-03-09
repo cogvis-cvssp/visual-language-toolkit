@@ -74,10 +74,7 @@ WEIGHT_PATHS_RELATIVE = {
 }
 
 # Default paths within the bundled weights directory
-WEIGHT_PATHS = {
-    name: WEIGHTS_DIR / rel_path
-    for name, rel_path in WEIGHT_PATHS_RELATIVE.items()
-}
+WEIGHT_PATHS = {name: WEIGHTS_DIR / rel_path for name, rel_path in WEIGHT_PATHS_RELATIVE.items()}
 
 # Descriptions for UI display
 WEIGHT_DESCRIPTIONS = {
@@ -158,7 +155,7 @@ def get_weight_path(name: str, custom_path: str | None = None) -> Path | None:
         return bundled
 
     # Check HF cache directory
-    from vltk.weights.hub import get_cache_dir, WEIGHT_TO_MODEL
+    from vltk.weights.hub import WEIGHT_TO_MODEL, get_cache_dir
 
     rel_path = WEIGHT_PATHS_RELATIVE.get(name)
     if rel_path:

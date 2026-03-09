@@ -3,22 +3,27 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
+from pathlib import Path as _Path
 
 from fastapi import APIRouter, HTTPException, Query
 
-import json
-
 from vltk.api.models import (
+    AvailableTier,
+    CAVocabSummary,
+    ClauseStructureRequest,
+    ClauseStructureResponse,
+    ClauseTypeStats,
     CompareWorkspacesRequest,
     ConcordanceResult,
+    ConstructedActionRequest,
+    ConstructedActionResponse,
     CooccurrenceResult,
+    CorpusConcordanceRequest,
     CorpusCooccurrenceMatrixRequest,
     CorpusCooccurrenceMatrixResponse,
     CorpusCooccurrenceRequest,
-    CrossTierCooccurrenceRequest,
-    CrossTierCooccurrenceResponse,
-    CorpusConcordanceRequest,
     CorpusDurationAnalysisRequest,
     CorpusDurationAnalysisResponse,
     CorpusDurationStatsItem,
@@ -30,9 +35,12 @@ from vltk.api.models import (
     CorpusStatusResponse,
     CorpusSummaryResponse,
     CorpusVocabularyResponse,
+    CrossTierCooccurrenceRequest,
+    CrossTierCooccurrenceResponse,
     DashboardStatsResponse,
     DelimiterExtractionApplyRequest,
     DelimiterExtractionPreviewRequest,
+    DistinctiveSign,
     DurationHistogramBin,
     FileFlencyStats,
     FilenameAnnotationRequest,
@@ -54,19 +62,29 @@ from vltk.api.models import (
     MetadataKeyInfo,
     MetadataStatusResponse,
     MetadataValueItem,
+    MultiTierConcordanceRequest,
+    MultiTierConcordanceResponse,
+    MultiTierHit,
     NgramResult,
+    NonManualCooccurrenceRequest,
+    NonManualCooccurrenceResponse,
+    NonManualForm,
+    OverlappingAnnotation,
     PathExtractionApplyRequest,
     PathExtractionApplyResponse,
-    SegmentFieldApplyRequest,
     PathExtractionPreviewItem,
     PathExtractionPreviewResponse,
-    SearchResultFile,
-    SearchResultGloss,
-    SearchResultMetadata,
-    SearchResultSigner,
-    SignerFluencyItem,
+    SegmentFieldApplyRequest,
+    SemanticCluster,
+    SemanticSimilarityRequest,
+    SemanticSimilarityResponse,
+    SignEntropyItem,
     SignerDurationStats,
+    SignerFluencyItem,
     SignerRichnessItem,
+    SignFrequency,
+    SignNonManualStats,
+    SimilarPair,
     SimultaneousSignItem,
     SubstringExtractionApplyRequest,
     SubstringExtractionApplyResponse,
@@ -77,33 +95,10 @@ from vltk.api.models import (
     TierRoleInfo,
     TierRolesUpdateRequest,
     TransitionsResponse,
-    SignEntropyItem,
     UniversalSearchRequest,
     UniversalSearchResponse,
     WorkspaceGlossComparison,
-    AvailableTier,
-    MultiTierConcordanceRequest,
-    MultiTierConcordanceResponse,
-    MultiTierHit,
-    OverlappingAnnotation,
-    NonManualCooccurrenceRequest,
-    NonManualCooccurrenceResponse,
-    SignNonManualStats,
-    NonManualForm,
-    ConstructedActionRequest,
-    ConstructedActionResponse,
-    CAVocabSummary,
-    SignFrequency,
-    DistinctiveSign,
-    ClauseStructureRequest,
-    ClauseStructureResponse,
-    ClauseTypeStats,
-    SemanticSimilarityRequest,
-    SemanticSimilarityResponse,
-    SemanticCluster,
-    SimilarPair,
 )
-from pathlib import Path as _Path
 
 logger = logging.getLogger(__name__)
 
@@ -174,14 +169,10 @@ async def rebuild_corpus():
     _ensure_loaded()
     ws = _manager.active
     if ws is None:
-        raise HTTPException(
-            400, "No active workspace."
-        )
+        raise HTTPException(400, "No active workspace.")
     folder = ws.folder_path
     if not folder:
-        raise HTTPException(
-            400, "Workspace has no folder path configured."
-        )
+        raise HTTPException(400, "Workspace has no folder path configured.")
 
     db = _manager.get_corpus_db()
     count = await asyncio.to_thread(db.rebuild, folder)
@@ -237,9 +228,7 @@ async def find_gloss(
 ):
     """All occurrences of a gloss with timestamps and file info."""
     db = _get_corpus_db(workspace)
-    rows = await asyncio.to_thread(
-        db.find_gloss, gloss, signer_id, tier_id
-    )
+    rows = await asyncio.to_thread(db.find_gloss, gloss, signer_id, tier_id)
     return [GlossOccurrence(**r) for r in rows]
 
 
@@ -255,9 +244,7 @@ async def gloss_stats(
 ):
     """Duration statistics for a gloss."""
     db = _get_corpus_db(workspace)
-    data = await asyncio.to_thread(
-        db.gloss_duration_stats, gloss, signer_id, tier_id
-    )
+    data = await asyncio.to_thread(db.gloss_duration_stats, gloss, signer_id, tier_id)
     return GlossDurationStats(**data)
 
 
@@ -272,9 +259,7 @@ async def compare_signers(
 ):
     """Per-signer duration comparison for a gloss."""
     db = _get_corpus_db(workspace)
-    rows = await asyncio.to_thread(
-        db.compare_gloss_duration_by_signer, gloss, tier_id
-    )
+    rows = await asyncio.to_thread(db.compare_gloss_duration_by_signer, gloss, tier_id)
     return [SignerDurationStats(**r) for r in rows]
 
 
@@ -285,15 +270,11 @@ async def search_corpus(
 ):
     """Full-text search over segment labels."""
     db = _get_corpus_db(workspace)
-    rows = await asyncio.to_thread(
-        db.search_glosses, request.query, request.limit
-    )
+    rows = await asyncio.to_thread(db.search_glosses, request.query, request.limit)
     return [GlossOccurrence(**r) for r in rows]
 
 
-@router.post(
-    "/concordance", response_model=list[ConcordanceResult]
-)
+@router.post("/concordance", response_model=list[ConcordanceResult])
 async def concordance(
     request: CorpusConcordanceRequest,
     workspace: str | None = Query(default=None),
@@ -323,15 +304,11 @@ async def ngrams(
     db = _get_corpus_db(workspace)
     mf = _parse_metadata_filter(metadata_filter)
     tr = _parse_tier_roles(tier_roles)
-    rows = await asyncio.to_thread(
-        db.ngram_frequency, request.n, request.limit, mf, tr, source
-    )
+    rows = await asyncio.to_thread(db.ngram_frequency, request.n, request.limit, mf, tr, source)
     return [NgramResult(**r) for r in rows]
 
 
-@router.post(
-    "/cooccurrence", response_model=list[CooccurrenceResult]
-)
+@router.post("/cooccurrence", response_model=list[CooccurrenceResult])
 async def cooccurrence(
     request: CorpusCooccurrenceRequest,
     workspace: str | None = Query(default=None),
@@ -432,9 +409,7 @@ async def minimal_pairs(
 ):
     """Find glosses that are similar in form."""
     db = _get_corpus_db(workspace)
-    data = await asyncio.to_thread(
-        db.minimal_pairs, request.threshold, request.max_pairs, source
-    )
+    data = await asyncio.to_thread(db.minimal_pairs, request.threshold, request.max_pairs, source)
     return CorpusMinimalPairsResponse(
         vocabulary_size=data["vocabulary_size"],
         total_pairs=data["total_pairs"],
@@ -614,15 +589,12 @@ async def compare_workspaces(request: CompareWorkspacesRequest):
         if p.exists():
             db_paths.append(str(p))
         else:
-            logger.warning(
-                "Workspace DB not found: %s", name
-            )
+            logger.warning("Workspace DB not found: %s", name)
 
     if len(db_paths) < 2:
         raise HTTPException(
             400,
-            "Need at least 2 existing workspace databases "
-            "to compare.",
+            "Need at least 2 existing workspace databases " "to compare.",
         )
 
     results = await asyncio.to_thread(
@@ -826,9 +798,7 @@ async def substring_extraction_preview(
     """Preview character-level substring extraction from path segments."""
     db = _get_corpus_db(workspace)
     defs = [{"key": d.key, "start": d.start, "end": d.end} for d in request.definitions]
-    data = await asyncio.to_thread(
-        db.preview_substring_extraction, request.segment_index, defs
-    )
+    data = await asyncio.to_thread(db.preview_substring_extraction, request.segment_index, defs)
     return SubstringExtractionPreviewResponse(
         files=[SubstringExtractionPreviewFile(**f) for f in data["files"]],
         unique_per_key=data["unique_per_key"],
@@ -886,7 +856,9 @@ async def delimiter_extraction_preview(
 ):
     """Preview delimiter-based token extraction from path segments."""
     db = _get_corpus_db(workspace)
-    assignments = [{"token_index": a.token_index, "field_name": a.field_name} for a in request.assignments]
+    assignments = [
+        {"token_index": a.token_index, "field_name": a.field_name} for a in request.assignments
+    ]
     data = await asyncio.to_thread(
         db.preview_delimiter_extraction, request.segment_index, request.delimiter, assignments
     )
@@ -908,7 +880,9 @@ async def delimiter_extraction_apply(
 ):
     """Apply delimiter-based token extraction and store as file metadata."""
     db = _get_corpus_db(workspace)
-    assignments = [{"token_index": a.token_index, "field_name": a.field_name} for a in request.assignments]
+    assignments = [
+        {"token_index": a.token_index, "field_name": a.field_name} for a in request.assignments
+    ]
     data = await asyncio.to_thread(
         db.apply_delimiter_extraction,
         request.segment_index,
@@ -935,11 +909,7 @@ async def path_extraction_preview(
     """Preview path segment extraction for all files."""
     db = _get_corpus_db(workspace)
     items = await asyncio.to_thread(db.preview_path_extraction, segment_index)
-    unique = sorted({
-        i["extracted_value"]
-        for i in items
-        if i["extracted_value"] is not None
-    })
+    unique = sorted({i["extracted_value"] for i in items if i["extracted_value"] is not None})
     empty = sum(1 for i in items if i["extracted_value"] is None)
     return PathExtractionPreviewResponse(
         segment_index=segment_index,
@@ -1001,7 +971,9 @@ async def universal_search(
 ):
     """Search files, glosses, signers, and metadata in one call."""
     db = _get_corpus_db(workspace)
-    data = await asyncio.to_thread(db.universal_search, request.query, request.limit, request.tier_id)
+    data = await asyncio.to_thread(
+        db.universal_search, request.query, request.limit, request.tier_id
+    )
     return UniversalSearchResponse(query=request.query, **data)
 
 
@@ -1283,9 +1255,7 @@ async def file_sources(
 @router.put("/files/{file_id}/source")
 async def set_file_source(
     file_id: int,
-    source: str = Query(
-        ..., pattern="^(human|model|unknown)$"
-    ),
+    source: str = Query(..., pattern="^(human|model|unknown)$"),
     workspace: str | None = Query(default=None),
 ):
     """Tag a file as human or AI (model) generated."""
@@ -1303,8 +1273,7 @@ async def files_by_source(
     if source not in ("human", "model", "unknown"):
         raise HTTPException(
             400,
-            f"Invalid source: {source}. "
-            "Must be human, model, or unknown.",
+            f"Invalid source: {source}. " "Must be human, model, or unknown.",
         )
     db = _get_corpus_db(workspace)
     result = await asyncio.to_thread(db.files_by_source, source)
@@ -1325,9 +1294,7 @@ async def compare_annotations(
     """Compare AI vs human annotations for a video."""
     db = _get_corpus_db(workspace)
     try:
-        result = await asyncio.to_thread(
-            db.compare_sources, file_stem, tolerance_ms
-        )
+        result = await asyncio.to_thread(db.compare_sources, file_stem, tolerance_ms)
     except ValueError as exc:
         raise HTTPException(404, str(exc)) from exc
     return result
@@ -1340,9 +1307,7 @@ async def batch_compare(
 ):
     """Compare all AI vs human annotation pairs in the corpus."""
     db = _get_corpus_db(workspace)
-    result = await asyncio.to_thread(
-        db.batch_compare_sources, tolerance_ms
-    )
+    result = await asyncio.to_thread(db.batch_compare_sources, tolerance_ms)
     return result
 
 
@@ -1355,9 +1320,7 @@ async def spotting_accuracy(
     """Evaluate spotting accuracy against human labels."""
     db = _get_corpus_db(workspace)
     try:
-        result = await asyncio.to_thread(
-            db.spotting_accuracy, file_stem, rank_threshold
-        )
+        result = await asyncio.to_thread(db.spotting_accuracy, file_stem, rank_threshold)
     except ValueError as exc:
         raise HTTPException(404, str(exc)) from exc
     return result

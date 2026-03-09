@@ -80,8 +80,7 @@ class ValidationResult:
         return {
             "valid": self.valid,
             "errors": [
-                {"field": e.field, "message": e.message, "code": e.code}
-                for e in self.errors
+                {"field": e.field, "message": e.message, "code": e.code} for e in self.errors
             ],
             "warnings": self.warnings,
         }
@@ -433,9 +432,7 @@ def validate_merge_candidates(
                 )
             )
         elif gap < 0:
-            warnings.append(
-                f"Segments [{i}] and [{i + 1}] overlap by {abs(gap):.3f}s"
-            )
+            warnings.append(f"Segments [{i}] and [{i + 1}] overlap by {abs(gap):.3f}s")
 
     # Check same tier requirement
     if same_tier_required:
@@ -674,7 +671,9 @@ def validate_export_path(
     # Validate extension
     if allowed_extensions:
         ext = path_obj.suffix.lower()
-        allowed_lower = [e.lower() if e.startswith(".") else f".{e.lower()}" for e in allowed_extensions]
+        allowed_lower = [
+            e.lower() if e.startswith(".") else f".{e.lower()}" for e in allowed_extensions
+        ]
         if ext not in allowed_lower:
             errors.append(
                 ValidationError(
@@ -750,12 +749,14 @@ def validate_export_path(
 def _is_finite(value: float) -> bool:
     """Check if a value is a finite number (not inf or nan)."""
     import math
+
     return math.isfinite(value)
 
 
 def _is_nan(value: float) -> bool:
     """Check if a value is NaN."""
     import math
+
     return math.isnan(value)
 
 

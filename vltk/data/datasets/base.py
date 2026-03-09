@@ -311,6 +311,7 @@ class BaseDataset(ABC):
                 return PoseSequence.load(pose_path, format=self.pose_format, fps=self.fps)
             except Exception as e:
                 import logging
+
                 logger = logging.getLogger(__name__)
                 logger.debug(f"Failed to load poses from {pose_path}: {e}")
                 return None
@@ -330,6 +331,7 @@ class BaseDataset(ABC):
                     return PoseSequence.load(pose_path, format=self.pose_format, fps=self.fps)
                 except Exception as e:
                     import logging
+
                     logger = logging.getLogger(__name__)
                     logger.debug(f"Failed to load poses from {pose_path}: {e}")
 

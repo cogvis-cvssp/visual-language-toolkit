@@ -88,14 +88,14 @@ DEFAULT_FEATURE_ROOT = _get_feature_pool_root() / "features2"
 
 # Dataset-specific paths on research network
 # BSLCP uses custom paths from scratch storage
-_BSLCP_ROOT = Path(os.environ.get(
-    "VLTK_BSLCP_ROOT",
-    "/mnt/fast/nobackup/scratch4weeks/ef0036/videos/bslcp/BSLCP"
-))
-_BSLCP2_ROOT = Path(os.environ.get(
-    "VLTK_BSLCP2_ROOT",
-    "/mnt/fast/nobackup/scratch4weeks/ef0036/videos/BSLCP2/BSLCP"
-))
+_BSLCP_ROOT = Path(
+    os.environ.get("VLTK_BSLCP_ROOT", "/mnt/fast/nobackup/scratch4weeks/ef0036/videos/bslcp/BSLCP")
+)
+_BSLCP2_ROOT = Path(
+    os.environ.get(
+        "VLTK_BSLCP2_ROOT", "/mnt/fast/nobackup/scratch4weeks/ef0036/videos/BSLCP2/BSLCP"
+    )
+)
 
 DATASET_PATHS: dict[str, dict[str, Any]] = {
     "bslcp": {

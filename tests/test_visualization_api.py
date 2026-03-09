@@ -150,9 +150,9 @@ class TestOverlayRequestValidation:
                 viz_type="openpose",
             )
         errors = exc_info.value.errors()
-        assert any("viz_type" in str(e) for e in errors), (
-            f"Expected viz_type validation error, got: {errors}"
-        )
+        assert any(
+            "viz_type" in str(e) for e in errors
+        ), f"Expected viz_type validation error, got: {errors}"
 
     def test_missing_video_path_rejected(self):
         """OverlayRequest should reject missing video_path."""
@@ -247,9 +247,7 @@ class TestOutputPathFor:
     def test_different_viz_types_produce_different_names(self):
         """Each viz_type should produce a distinct output filename."""
         h5 = Path("/data/features/mediapipe/video.h5")
-        paths = {
-            viz_module._output_path_for(h5, vt) for vt in ("mediapipe", "wilor", "nlf")
-        }
+        paths = {viz_module._output_path_for(h5, vt) for vt in ("mediapipe", "wilor", "nlf")}
         assert len(paths) == 3, "Each viz_type should produce a unique output path"
 
     def test_shallow_h5_path_stays_in_parent(self):
@@ -257,9 +255,9 @@ class TestOutputPathFor:
         h5 = Path("/tmp/video.h5")
         result = viz_module._output_path_for(h5, "mediapipe")
         # parent = /tmp -> overlays_dir = /tmp/overlays
-        assert result == Path("/tmp/overlays/video_mediapipe_skeleton.mp4"), (
-            f"Shallow H5 path produces unexpected output: {result}"
-        )
+        assert result == Path(
+            "/tmp/overlays/video_mediapipe_skeleton.mp4"
+        ), f"Shallow H5 path produces unexpected output: {result}"
 
     def test_deeply_nested_h5(self):
         """Deep H5 paths should stay within the parent directory."""
@@ -323,7 +321,11 @@ class TestGenerateOverlayEndpoint:
         assert resp.status_code == 422, f"Expected 422, got {resp.status_code}: {resp.text}"
 
     def test_cache_hit_returns_completed_immediately(
-        self, client, temp_video, temp_h5, temp_overlay,
+        self,
+        client,
+        temp_video,
+        temp_h5,
+        temp_overlay,
     ):
         """When a cached overlay exists and is fresh, return completed immediately."""
         resp = client.post(
@@ -354,9 +356,7 @@ class TestGenerateOverlayEndpoint:
             )
         assert resp.status_code == 200
         data = resp.json()
-        assert data["job_id"] != "cached", (
-            "force=True should not return a cached result"
-        )
+        assert data["job_id"] != "cached", "force=True should not return a cached result"
         assert data["status"] == "pending"
 
     def test_new_job_returns_pending_status(self, client, temp_video, temp_h5):
@@ -385,9 +385,9 @@ class TestGenerateOverlayEndpoint:
                 "viz_type": "mediapipe",
             },
         )
-        assert resp.status_code == 403, (
-            f"Path traversal should be blocked with 403, got {resp.status_code}: {resp.text}"
-        )
+        assert (
+            resp.status_code == 403
+        ), f"Path traversal should be blocked with 403, got {resp.status_code}: {resp.text}"
 
     def test_null_byte_in_path_blocked(self, client, temp_video, temp_h5):
         """Null bytes in paths should be rejected by validate_path."""
@@ -399,9 +399,9 @@ class TestGenerateOverlayEndpoint:
                 "viz_type": "mediapipe",
             },
         )
-        assert resp.status_code == 403, (
-            f"Null byte should be blocked with 403, got {resp.status_code}: {resp.text}"
-        )
+        assert (
+            resp.status_code == 403
+        ), f"Null byte should be blocked with 403, got {resp.status_code}: {resp.text}"
 
     def test_duplicate_job_detection_works(self, client, temp_video, temp_h5):
         """Duplicate job detection returns the same pending job for repeated requests.
@@ -428,9 +428,9 @@ class TestGenerateOverlayEndpoint:
             )
         data1 = resp1.json()
         data2 = resp2.json()
-        assert data1["job_id"] == data2["job_id"], (
-            "Two requests for the same file should return the same pending job."
-        )
+        assert (
+            data1["job_id"] == data2["job_id"]
+        ), "Two requests for the same file should return the same pending job."
 
     def test_force_true_ignores_running_job_dedup(self, client, temp_video, temp_h5):
         """
@@ -621,9 +621,9 @@ class TestCheckEndpoint:
         assert resp.status_code == 200
         data = resp.json()
         # This will be True because video_path is never checked
-        assert data["exists"] is True, (
-            "BUG CONFIRMED: video_path parameter is accepted but completely ignored by /check"
-        )
+        assert (
+            data["exists"] is True
+        ), "BUG CONFIRMED: video_path parameter is accepted but completely ignored by /check"
 
     def test_stale_overlay_returns_false(self, client, temp_video, temp_h5, temp_overlay):
         """When overlay is older than the H5 file, it should be considered stale."""
@@ -678,9 +678,9 @@ class TestRunOverlayJob:
                 "mediapipe",
             )
 
-        assert "running" in statuses_seen, (
-            f"Expected 'running' status during generation, saw: {statuses_seen}"
-        )
+        assert (
+            "running" in statuses_seen
+        ), f"Expected 'running' status during generation, saw: {statuses_seen}"
 
     def test_job_transitions_to_completed(self):
         """After successful generation, status should be 'completed'."""
@@ -867,9 +867,9 @@ class TestEdgeCases:
             },
         )
         # Should return 404 (files don't exist), not 500
-        assert resp.status_code == 404, (
-            f"Long paths should be handled gracefully, got {resp.status_code}: {resp.text}"
-        )
+        assert (
+            resp.status_code == 404
+        ), f"Long paths should be handled gracefully, got {resp.status_code}: {resp.text}"
 
     def test_job_id_format_is_short_uuid(self, client, temp_video, temp_h5):
         """Job IDs should be 8-char truncated UUIDs."""
@@ -909,9 +909,9 @@ class TestEdgeCases:
                 "viz_type": "mediapipe",
             },
         )
-        assert resp.status_code == 403, (
-            f"URL-encoded traversal should be blocked, got {resp.status_code}: {resp.text}"
-        )
+        assert (
+            resp.status_code == 403
+        ), f"URL-encoded traversal should be blocked, got {resp.status_code}: {resp.text}"
 
     def test_cached_job_has_zero_total_frames(self, client, temp_video, temp_h5, temp_overlay):
         """

@@ -133,11 +133,30 @@ include = ["vltk*"]
 [tool.black]
 line-length = 100
 target-version = ["py310"]
+extend-exclude = '''
+/(
+    wilor_deps
+  | smplfx_deps
+  | depth_anything_deps
+  | nlf_deps
+  | rtmpose_deps
+  | teaser_deps
+  | signrep_models/backbones
+)/
+'''
 
 [tool.ruff]
 line-length = 100
 # Exclude external vendored code
-exclude = ["vltk/extraction/wilor_deps", "vltk/extraction/smplfx_deps", "vltk/extraction/depth_anything_deps"]
+exclude = [
+    "vltk/extraction/wilor_deps",
+    "vltk/extraction/smplfx_deps",
+    "vltk/extraction/depth_anything_deps",
+    "vltk/extraction/nlf_deps",
+    "vltk/extraction/rtmpose_deps",
+    "vltk/extraction/teaser_deps",
+    "vltk/embedding/signrep_models/backbones",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP"]
@@ -146,8 +165,11 @@ ignore = [
     "N806",  # Variable in function should be lowercase (allow T, N, C, H, W, B for tensor shapes)
     "N812",  # Lowercase imported as non-lowercase (allow F = functional)
     "N817",  # CamelCase imported as acronym (allow CN = CfgNode)
+    "N801",  # Class name should use CapWords (allow legacy ML model names)
+    "N802",  # Function name should be lowercase (allow UPPER properties as constants)
     "N818",  # Exception name should end with Error (allow legacy names)
     "E402",  # Module level import not at top (intentional for optional/lazy imports)
+    "E501",  # Line too long (black handles what it can; remaining are strings/comments)
     "E741",  # Ambiguous variable name (allow I for identity matrix in math)
 ]
 
@@ -164,10 +186,18 @@ ignore = [
 [tool.mypy]
 python_version = "3.10"
 warn_return_any = false  # Too noisy with numpy/scipy
-warn_unused_ignores = true
+warn_unused_ignores = false
 ignore_missing_imports = true
 # Exclude external vendored code
-exclude = ["vltk/extraction/wilor_deps", "vltk/extraction/smplfx_deps", "vltk/extraction/depth_anything_deps"]
+exclude = [
+    "vltk/extraction/wilor_deps",
+    "vltk/extraction/smplfx_deps",
+    "vltk/extraction/depth_anything_deps",
+    "vltk/extraction/nlf_deps",
+    "vltk/extraction/rtmpose_deps",
+    "vltk/extraction/teaser_deps",
+    "vltk/embedding/signrep_models/backbones",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

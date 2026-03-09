@@ -46,6 +46,7 @@ FPS = 60.0
 # Segment merging
 # ---------------------------------------------------------------------------
 
+
 def merge_short_segments(segments, min_duration_ms=500, fps=60.0):
     """Merge segments shorter than min_duration_ms with nearest neighbor.
 
@@ -105,10 +106,16 @@ def merge_short_segments(segments, min_duration_ms=500, fps=60.0):
             logger.info(
                 "  Merge iter %d: [%s-%s] (%dms) + [%s-%s] (%dms) gap=%dms -> [%s-%s] (%dms)",
                 iteration,
-                _ts(old_a["start_ms"]), _ts(old_a["end_ms"]), dur_a,
-                _ts(old_b["start_ms"]), _ts(old_b["end_ms"]), dur_b,
+                _ts(old_a["start_ms"]),
+                _ts(old_a["end_ms"]),
+                dur_a,
+                _ts(old_b["start_ms"]),
+                _ts(old_b["end_ms"]),
+                dur_b,
                 best_gap,
-                _ts(new_seg["start_ms"]), _ts(new_seg["end_ms"]), new_dur,
+                _ts(new_seg["start_ms"]),
+                _ts(new_seg["end_ms"]),
+                new_dur,
             )
             merged[j_min] = new_seg
             merged.pop(j_max)
@@ -119,16 +126,18 @@ def merge_short_segments(segments, min_duration_ms=500, fps=60.0):
     result = []
     for i, seg in enumerate(merged):
         ms_s, ms_e = seg["start_ms"], seg["end_ms"]
-        result.append({
-            "segment_id": i,
-            "original_video_id": "SR000",
-            "start_frame": seg["start_frame"],
-            "end_frame": seg["end_frame"],
-            "start_ms": ms_s,
-            "end_ms": ms_e,
-            "start_timestamp": _ts(ms_s),
-            "end_timestamp": _ts(ms_e),
-        })
+        result.append(
+            {
+                "segment_id": i,
+                "original_video_id": "SR000",
+                "start_frame": seg["start_frame"],
+                "end_frame": seg["end_frame"],
+                "start_ms": ms_s,
+                "end_ms": ms_e,
+                "start_timestamp": _ts(ms_s),
+                "end_timestamp": _ts(ms_e),
+            }
+        )
     return result
 
 
@@ -140,6 +149,7 @@ def _ts(ms):
 # ---------------------------------------------------------------------------
 # Spotting helpers
 # ---------------------------------------------------------------------------
+
 
 def run_spotting_continuous(pipeline, continuous, segments, dictionary, method, top_k):
     """Run continuous feature spotting with given pooling method."""
@@ -167,10 +177,11 @@ def run_spotting_center(pipeline, video_path, segments, dictionary, top_k):
 # Report generation
 # ---------------------------------------------------------------------------
 
+
 def generate_comparison_report(results_dict, merged_segments, original_segments, output_path):
     """Generate method comparison report similar to previous format."""
     lines = []
-    lines.append(f"SR000.mp4 — Sign Spotting (Merged Segments) Comparison Report")
+    lines.append("SR000.mp4 — Sign Spotting (Merged Segments) Comparison Report")
     lines.append("=" * 80)
     lines.append("")
     lines.append(f"Video:      SR000.mp4 ({FPS:.0f}fps, 384 frames, 6.4s)")
@@ -179,7 +190,9 @@ def generate_comparison_report(results_dict, merged_segments, original_segments,
     lines.append(f"Top-K:      {TOP_K}")
     lines.append("")
     lines.append("Dictionaries:")
-    n_rsb = results_dict.get(("rachel+sb", "max"), results_dict[list(results_dict.keys())[0]]).metadata.get("dictionary_size", "?")
+    n_rsb = results_dict.get(
+        ("rachel+sb", "max"), results_dict[list(results_dict.keys())[0]]
+    ).metadata.get("dictionary_size", "?")
     n_sb = "?"
     for key in results_dict:
         if key[0] == "sb-only":
@@ -203,15 +216,19 @@ def generate_comparison_report(results_dict, merged_segments, original_segments,
     for i, seg in enumerate(original_segments):
         dur = seg["end_ms"] - seg["start_ms"]
         marker = " ***" if dur < 500 else ""
-        lines.append(f"  Original Seg {i:>2}: {seg['start_timestamp']}-{seg['end_timestamp']} "
-                      f"({dur:>4}ms, {seg['end_frame']-seg['start_frame']+1:>2}f){marker}")
+        lines.append(
+            f"  Original Seg {i:>2}: {seg['start_timestamp']}-{seg['end_timestamp']} "
+            f"({dur:>4}ms, {seg['end_frame']-seg['start_frame']+1:>2}f){marker}"
+        )
     lines.append("")
     lines.append("  After merging (< 500ms with nearest neighbor):")
     for i, seg in enumerate(merged_segments):
         dur = seg["end_ms"] - seg["start_ms"]
         nf = seg["end_frame"] - seg["start_frame"] + 1
-        lines.append(f"  Merged Seg {i:>2}: {seg['start_timestamp']}-{seg['end_timestamp']} "
-                      f"({dur:>4}ms, {nf:>2}f)")
+        lines.append(
+            f"  Merged Seg {i:>2}: {seg['start_timestamp']}-{seg['end_timestamp']} "
+            f"({dur:>4}ms, {nf:>2}f)"
+        )
     lines.append("")
     lines.append("")
 
@@ -252,13 +269,20 @@ def generate_comparison_report(results_dict, merged_segments, original_segments,
         seg = merged_segments[si]
         dur = seg["end_ms"] - seg["start_ms"]
         nf = seg["end_frame"] - seg["start_frame"] + 1
-        lines.append(f"  Seg {si:>2} | {seg['start_timestamp']}-{seg['end_timestamp']} | "
-                      f"{nf} frames ({dur}ms)")
+        lines.append(
+            f"  Seg {si:>2} | {seg['start_timestamp']}-{seg['end_timestamp']} | "
+            f"{nf} frames ({dur}ms)"
+        )
         lines.append(f"         |{'Rachel+SB':>42s}{'SB-only':>28s}")
         for method in ["max", "mean", "softmax_weighted", "center"]:
             rsb_key = ("rachel+sb", method)
             sb_key = ("sb-only", method)
-            method_name = {"max": "Max", "mean": "Mean", "softmax_weighted": "Softmax", "center": "Center"}[method]
+            method_name = {
+                "max": "Max",
+                "mean": "Mean",
+                "softmax_weighted": "Softmax",
+                "center": "Center",
+            }[method]
 
             rsb_gloss, rsb_score = "???", 0.0
             sb_gloss, sb_score = "???", 0.0
@@ -274,8 +298,10 @@ def generate_comparison_report(results_dict, merged_segments, original_segments,
                     sb_gloss = sb_seg.top_glosses[0]["gloss"]
                     sb_score = sb_seg.top_glosses[0]["similarity"]
 
-            lines.append(f"         |{method_name:>18s}  {rsb_gloss:<22s} {rsb_score:.4f}    "
-                          f"{sb_gloss:<22s} {sb_score:.4f}")
+            lines.append(
+                f"         |{method_name:>18s}  {rsb_gloss:<22s} {rsb_score:.4f}    "
+                f"{sb_gloss:<22s} {sb_score:.4f}"
+            )
         lines.append("")
 
     # --- Score statistics ---
@@ -293,8 +319,10 @@ def generate_comparison_report(results_dict, merged_segments, original_segments,
                 scores.append(seg.top_glosses[0]["similarity"])
         if scores:
             dict_size = result.metadata.get("dictionary_size", "?")
-            lines.append(f"  {label:<26s} (dict={dict_size:>5})  "
-                          f"mean={np.mean(scores):.4f}  min={min(scores):.4f}  max={max(scores):.4f}")
+            lines.append(
+                f"  {label:<26s} (dict={dict_size:>5})  "
+                f"mean={np.mean(scores):.4f}  min={min(scores):.4f}  max={max(scores):.4f}"
+            )
     lines.append("")
     lines.append("")
 
@@ -310,8 +338,10 @@ def generate_comparison_report(results_dict, merged_segments, original_segments,
             dur = seg["end_ms"] - seg["start_ms"]
             nf = seg["end_frame"] - seg["start_frame"] + 1
             lines.append(f"Segment {si}")
-            lines.append(f"  Time: {seg['start_timestamp']} - {seg['end_timestamp']}  |  "
-                          f"Frames: {seg['start_frame']}-{seg['end_frame']} ({nf}f, {dur}ms)")
+            lines.append(
+                f"  Time: {seg['start_timestamp']} - {seg['end_timestamp']}  |  "
+                f"Frames: {seg['start_frame']}-{seg['end_frame']} ({nf}f, {dur}ms)"
+            )
             lines.append(f"  {'─' * 88}")
             lines.append(f"  {'Rank':<6s}{'Rachel+SB':<42s}{'SignBank':<42s}")
             lines.append(f"  {'─' * 88}")
@@ -335,6 +365,7 @@ def generate_comparison_report(results_dict, merged_segments, original_segments,
 # Main
 # ---------------------------------------------------------------------------
 
+
 def main():
     t0 = time.time()
 
@@ -349,9 +380,14 @@ def main():
 
     for seg in original_segments:
         dur = seg["end_ms"] - seg["start_ms"]
-        logger.info("  Seg %2d: %s-%s  %4dms  %s",
-                     seg["segment_id"], seg["start_timestamp"], seg["end_timestamp"],
-                     dur, "SHORT" if dur < 500 else "OK")
+        logger.info(
+            "  Seg %2d: %s-%s  %4dms  %s",
+            seg["segment_id"],
+            seg["start_timestamp"],
+            seg["end_timestamp"],
+            dur,
+            "SHORT" if dur < 500 else "OK",
+        )
 
     logger.info("Merging segments shorter than 500ms...")
     merged_segments = merge_short_segments(original_segments, min_duration_ms=500, fps=FPS)
@@ -360,9 +396,14 @@ def main():
     for seg in merged_segments:
         dur = seg["end_ms"] - seg["start_ms"]
         nf = seg["end_frame"] - seg["start_frame"] + 1
-        logger.info("  Seg %2d: %s-%s  %4dms  %df",
-                     seg["segment_id"], seg["start_timestamp"], seg["end_timestamp"],
-                     dur, nf)
+        logger.info(
+            "  Seg %2d: %s-%s  %4dms  %df",
+            seg["segment_id"],
+            seg["start_timestamp"],
+            seg["end_timestamp"],
+            dur,
+            nf,
+        )
 
     # Save merged segments
     with open(OUTPUT_DIR / "SR000_segments_merged.json", "w") as f:
@@ -373,7 +414,7 @@ def main():
     # ------------------------------------------------------------------
     logger.info("=== Step 2: Load pipeline and dictionaries ===")
 
-    from vltk.embedding.pipeline import SignRepPipeline, ContinuousResult, SEGMENT_LENGTH
+    from vltk.embedding.pipeline import SEGMENT_LENGTH, ContinuousResult, SignRepPipeline
 
     pipeline = SignRepPipeline(device="cuda", batch_size=16)
 
@@ -398,14 +439,19 @@ def main():
     data = np.load(str(CONTINUOUS_NPZ), allow_pickle=True)
     continuous = ContinuousResult(
         features=data["features"].astype(np.float32),
-        active_probs=data["active_probs"].astype(np.float32) if "active_probs" in data else np.ones(len(data["features"]), dtype=np.float32),
+        active_probs=(
+            data["active_probs"].astype(np.float32)
+            if "active_probs" in data
+            else np.ones(len(data["features"]), dtype=np.float32)
+        ),
         frame_indices=data["frame_indices"].astype(np.int64),
         fps=float(data["fps"]),
         total_frames=int(data["total_frames"]),
         stride=int(data["stride"]),
     )
-    logger.info("Continuous features: %d windows, fps=%.0f",
-                continuous.features.shape[0], continuous.fps)
+    logger.info(
+        "Continuous features: %d windows, fps=%.0f", continuous.features.shape[0], continuous.fps
+    )
 
     # ------------------------------------------------------------------
     # Step 4: Run all spotting methods
@@ -431,12 +477,9 @@ def main():
         # Center frames
         key = (dict_name, "center")
         logger.info("  Running %s / center_frames ...", dict_name)
-        results[key] = run_spotting_center(
-            pipeline, VIDEO_PATH, merged_segments, dictionary, TOP_K
-        )
+        results[key] = run_spotting_center(pipeline, VIDEO_PATH, merged_segments, dictionary, TOP_K)
         top1 = " | ".join(
-            seg.top_glosses[0]["gloss"] if seg.top_glosses else "?"
-            for seg in results[key].segments
+            seg.top_glosses[0]["gloss"] if seg.top_glosses else "?" for seg in results[key].segments
         )
         logger.info("    Top-1: %s", top1)
 
@@ -456,8 +499,7 @@ def main():
     logger.info("=== Step 6: Generate report ===")
 
     generate_comparison_report(
-        results, merged_segments, original_segments,
-        OUTPUT_DIR / "SR000_merged_comparison.txt"
+        results, merged_segments, original_segments, OUTPUT_DIR / "SR000_merged_comparison.txt"
     )
 
     elapsed = time.time() - t0
@@ -465,7 +507,7 @@ def main():
 
     # Summary
     print(f"\n{'='*60}")
-    print(f"MERGED SEGMENTS SPOTTING COMPLETE")
+    print("MERGED SEGMENTS SPOTTING COMPLETE")
     print(f"{'='*60}")
     print(f"Original segments: {len(original_segments)}")
     print(f"Merged segments:   {len(merged_segments)} (min 500ms)")
@@ -474,24 +516,30 @@ def main():
     for seg in merged_segments:
         dur = seg["end_ms"] - seg["start_ms"]
         nf = seg["end_frame"] - seg["start_frame"] + 1
-        print(f"  Seg {seg['segment_id']:>2}: {seg['start_timestamp']}-{seg['end_timestamp']}  "
-              f"{dur:>4}ms  {nf:>3}f")
+        print(
+            f"  Seg {seg['segment_id']:>2}: {seg['start_timestamp']}-{seg['end_timestamp']}  "
+            f"{dur:>4}ms  {nf:>3}f"
+        )
     print()
     print("Top-1 (Rachel+SB Max):")
     rsb_max = results[("rachel+sb", "max")]
     for seg in rsb_max.segments:
         if seg.top_glosses:
             g = seg.top_glosses[0]
-            print(f"  Seg {seg.segment_id:>2}: {seg.start_timestamp}-{seg.end_timestamp}  "
-                  f"-> {g['gloss']:<25s} ({g['similarity']:.4f})")
+            print(
+                f"  Seg {seg.segment_id:>2}: {seg.start_timestamp}-{seg.end_timestamp}  "
+                f"-> {g['gloss']:<25s} ({g['similarity']:.4f})"
+            )
     print()
     print("Top-1 (SB-only Max):")
     sb_max = results[("sb-only", "max")]
     for seg in sb_max.segments:
         if seg.top_glosses:
             g = seg.top_glosses[0]
-            print(f"  Seg {seg.segment_id:>2}: {seg.start_timestamp}-{seg.end_timestamp}  "
-                  f"-> {g['gloss']:<25s} ({g['similarity']:.4f})")
+            print(
+                f"  Seg {seg.segment_id:>2}: {seg.start_timestamp}-{seg.end_timestamp}  "
+                f"-> {g['gloss']:<25s} ({g['similarity']:.4f})"
+            )
     print(f"{'='*60}")
 
 

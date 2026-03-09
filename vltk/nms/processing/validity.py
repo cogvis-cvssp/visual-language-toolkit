@@ -3,9 +3,9 @@
 import numpy as np
 
 
-def compute_validity_mask(eyelid, scores, pose, *, min_score=0.50,
-                          yaw_limit=0.8, require_eyelid=True,
-                          verbose=False):
+def compute_validity_mask(
+    eyelid, scores, pose, *, min_score=0.50, yaw_limit=0.8, require_eyelid=True, verbose=False
+):
     """Create per-frame validity mask combining eyelid presence, score, and yaw."""
     n = len(eyelid)
     valid = np.ones(n, dtype=bool)
@@ -14,8 +14,10 @@ def compute_validity_mask(eyelid, scores, pose, *, min_score=0.50,
         eyelid_present = eyelid > 0
         valid &= eyelid_present
         if verbose:
-            print(f"  Eyelid present: {eyelid_present.sum()}/{n} frames "
-                  f"({100 * eyelid_present.mean():.0f}%)")
+            print(
+                f"  Eyelid present: {eyelid_present.sum()}/{n} frames "
+                f"({100 * eyelid_present.mean():.0f}%)"
+            )
 
     if scores is not None:
         score_ok = scores >= min_score
@@ -53,8 +55,7 @@ def filter_by_side(boxes, side, frame_width=640, verbose=False):
         else:
             mask = cx >= midpoint
         if verbose:
-            print(f"  Side filter '{side}': {mask.sum()}/{n} frames "
-                  f"({100 * mask.mean():.0f}%)")
+            print(f"  Side filter '{side}': {mask.sum()}/{n} frames " f"({100 * mask.mean():.0f}%)")
 
     return mask
 

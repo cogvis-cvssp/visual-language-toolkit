@@ -345,8 +345,7 @@ def cohens_kappa(
     """
     if len(rater1_labels) != len(rater2_labels):
         raise ValueError(
-            f"Label lists must have same length: "
-            f"{len(rater1_labels)} vs {len(rater2_labels)}"
+            f"Label lists must have same length: " f"{len(rater1_labels)} vs {len(rater2_labels)}"
         )
 
     if len(rater1_labels) == 0:
@@ -453,9 +452,7 @@ def fleiss_kappa(
     # Validate all raters have same number of items
     for i, rater_labels in enumerate(ratings):
         if len(rater_labels) != n_items:
-            raise ValueError(
-                f"Rater {i} has {len(rater_labels)} items, expected {n_items}"
-            )
+            raise ValueError(f"Rater {i} has {len(rater_labels)} items, expected {n_items}")
 
     # Get all unique categories
     categories = sorted(set(label for rater_labels in ratings for label in rater_labels))
@@ -573,17 +570,10 @@ def krippendorff_alpha(
     # Validate all raters have same number of items
     for i, rater_labels in enumerate(ratings):
         if len(rater_labels) != n_items:
-            raise ValueError(
-                f"Rater {i} has {len(rater_labels)} items, expected {n_items}"
-            )
+            raise ValueError(f"Rater {i} has {len(rater_labels)} items, expected {n_items}")
 
     # Collect all non-None values to determine categories
-    all_values = [
-        label
-        for rater_labels in ratings
-        for label in rater_labels
-        if label is not None
-    ]
+    all_values = [label for rater_labels in ratings for label in rater_labels if label is not None]
 
     if len(all_values) == 0:
         raise ValueError("No valid (non-None) ratings found")
@@ -657,7 +647,7 @@ def krippendorff_alpha(
     # Calculate expected disagreement (De)
     # Based on marginal distribution of all ratings
     value_counts = Counter(all_values)
-    n_total = len(all_values)
+    len(all_values)
 
     expected_disagreement = 0.0
     total_expected_pairs = 0
@@ -1088,8 +1078,7 @@ def annotation_confusion_matrix(
     """
     if len(rater1_labels) != len(rater2_labels):
         raise ValueError(
-            f"Label lists must have same length: "
-            f"{len(rater1_labels)} vs {len(rater2_labels)}"
+            f"Label lists must have same length: " f"{len(rater1_labels)} vs {len(rater2_labels)}"
         )
 
     if len(rater1_labels) == 0:

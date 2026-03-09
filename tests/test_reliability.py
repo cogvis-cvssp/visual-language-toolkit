@@ -232,10 +232,12 @@ class TestBoundaryAgreement:
 
     def test_perfect_boundaries(self):
         """Test perfect boundary agreement."""
-        segs = SegmentList([
-            Segment(0, 1, "A"),
-            Segment(1.5, 2.5, "B"),
-        ])
+        segs = SegmentList(
+            [
+                Segment(0, 1, "A"),
+                Segment(1.5, 2.5, "B"),
+            ]
+        )
 
         result = boundary_agreement(segs, segs)
 
@@ -291,14 +293,18 @@ class TestBoundaryAgreement:
 
     def test_tier_filter(self):
         """Test filtering by tier."""
-        segs1 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(0, 5, "X", tier="sentence"),
-        ])
-        segs2 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(0, 6, "Y", tier="sentence"),
-        ])
+        segs1 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(0, 5, "X", tier="sentence"),
+            ]
+        )
+        segs2 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(0, 6, "Y", tier="sentence"),
+            ]
+        )
 
         # Filter to gloss tier only
         result = boundary_agreement(segs1, segs2, tier="gloss")
@@ -325,14 +331,18 @@ class TestTemporalLabelAgreement:
 
     def test_perfect_agreement(self):
         """Test perfect temporal and label agreement."""
-        segs1 = SegmentList([
-            Segment(0, 1, "HELLO"),
-            Segment(1.5, 2.5, "WORLD"),
-        ])
-        segs2 = SegmentList([
-            Segment(0, 1, "HELLO"),
-            Segment(1.5, 2.5, "WORLD"),
-        ])
+        segs1 = SegmentList(
+            [
+                Segment(0, 1, "HELLO"),
+                Segment(1.5, 2.5, "WORLD"),
+            ]
+        )
+        segs2 = SegmentList(
+            [
+                Segment(0, 1, "HELLO"),
+                Segment(1.5, 2.5, "WORLD"),
+            ]
+        )
 
         result = temporal_label_agreement(segs1, segs2)
 
@@ -378,14 +388,18 @@ class TestTemporalLabelAgreement:
 
     def test_tier_filter(self):
         """Test filtering by tier."""
-        segs1 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(0, 1, "X", tier="other"),
-        ])
-        segs2 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(0, 1, "Y", tier="other"),
-        ])
+        segs1 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(0, 1, "X", tier="other"),
+            ]
+        )
+        segs2 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(0, 1, "Y", tier="other"),
+            ]
+        )
 
         result = temporal_label_agreement(segs1, segs2, tier="gloss")
         assert result.n_aligned_pairs == 1
@@ -393,14 +407,18 @@ class TestTemporalLabelAgreement:
 
     def test_label_pairs_returned(self):
         """Test that label pairs are included in result."""
-        segs1 = SegmentList([
-            Segment(0, 1, "A"),
-            Segment(2, 3, "B"),
-        ])
-        segs2 = SegmentList([
-            Segment(0, 1, "A"),
-            Segment(2, 3, "C"),
-        ])
+        segs1 = SegmentList(
+            [
+                Segment(0, 1, "A"),
+                Segment(2, 3, "B"),
+            ]
+        )
+        segs2 = SegmentList(
+            [
+                Segment(0, 1, "A"),
+                Segment(2, 3, "C"),
+            ]
+        )
 
         result = temporal_label_agreement(segs1, segs2)
 
@@ -423,14 +441,18 @@ class TestAnalyzeReliabilityByTier:
 
     def test_single_tier(self):
         """Test analysis with single tier."""
-        ann1 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(1.5, 2.5, "B", tier="gloss"),
-        ])
-        ann2 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(1.5, 2.5, "B", tier="gloss"),
-        ])
+        ann1 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(1.5, 2.5, "B", tier="gloss"),
+            ]
+        )
+        ann2 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(1.5, 2.5, "B", tier="gloss"),
+            ]
+        )
 
         results = analyze_reliability_by_tier([ann1, ann2])
 
@@ -440,14 +462,18 @@ class TestAnalyzeReliabilityByTier:
 
     def test_multiple_tiers(self):
         """Test analysis with multiple tiers."""
-        ann1 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(0, 5, "declarative", tier="sentence"),
-        ])
-        ann2 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(0, 5, "declarative", tier="sentence"),
-        ])
+        ann1 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(0, 5, "declarative", tier="sentence"),
+            ]
+        )
+        ann2 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(0, 5, "declarative", tier="sentence"),
+            ]
+        )
 
         results = analyze_reliability_by_tier([ann1, ann2])
 
@@ -456,14 +482,18 @@ class TestAnalyzeReliabilityByTier:
 
     def test_tier_filter(self):
         """Test filtering to specific tiers."""
-        ann1 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(0, 5, "X", tier="other"),
-        ])
-        ann2 = SegmentList([
-            Segment(0, 1, "A", tier="gloss"),
-            Segment(0, 5, "Y", tier="other"),
-        ])
+        ann1 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(0, 5, "X", tier="other"),
+            ]
+        )
+        ann2 = SegmentList(
+            [
+                Segment(0, 1, "A", tier="gloss"),
+                Segment(0, 5, "Y", tier="other"),
+            ]
+        )
 
         results = analyze_reliability_by_tier([ann1, ann2], tiers=["gloss"])
 
@@ -646,14 +676,18 @@ class TestEdgeCases:
 
     def test_overlapping_segments_alignment(self):
         """Test segment alignment with overlapping segments."""
-        segs1 = SegmentList([
-            Segment(0, 2, "A"),
-            Segment(1, 3, "B"),  # Overlaps with A
-        ])
-        segs2 = SegmentList([
-            Segment(0.5, 2.5, "A"),
-            Segment(1.5, 3.5, "B"),
-        ])
+        segs1 = SegmentList(
+            [
+                Segment(0, 2, "A"),
+                Segment(1, 3, "B"),  # Overlaps with A
+            ]
+        )
+        segs2 = SegmentList(
+            [
+                Segment(0.5, 2.5, "A"),
+                Segment(1.5, 3.5, "B"),
+            ]
+        )
 
         result = temporal_label_agreement(segs1, segs2, tolerance_sec=0.5)
 

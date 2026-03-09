@@ -59,12 +59,14 @@ def parse_eaf_segments(eaf_path):
         end_ms = ts_map[ann.get("TIME_SLOT_REF2")]
         start_frame = int(round(start_ms / 1000 * FPS))
         end_frame = int(round(end_ms / 1000 * FPS))
-        segments.append({
-            "start_ms": start_ms,
-            "end_ms": end_ms,
-            "start_frame": start_frame,
-            "end_frame": end_frame,
-        })
+        segments.append(
+            {
+                "start_ms": start_ms,
+                "end_ms": end_ms,
+                "start_frame": start_frame,
+                "end_frame": end_frame,
+            }
+        )
 
     # Sort and number
     segments.sort(key=lambda s: s["start_ms"])
@@ -103,13 +105,21 @@ def merge_short_segments(segments, min_duration_ms):
         if best_j is not None:
             j_min, j_max = min(i, best_j), max(i, best_j)
             a, b = merged[j_min], merged[j_max]
-            logger.info("  Merge: [%s-%s] (%dms) + [%s-%s] (%dms) gap=%dms",
-                        _ts(a["start_ms"]), _ts(a["end_ms"]), a["end_ms"] - a["start_ms"],
-                        _ts(b["start_ms"]), _ts(b["end_ms"]), b["end_ms"] - b["start_ms"],
-                        best_gap)
+            logger.info(
+                "  Merge: [%s-%s] (%dms) + [%s-%s] (%dms) gap=%dms",
+                _ts(a["start_ms"]),
+                _ts(a["end_ms"]),
+                a["end_ms"] - a["start_ms"],
+                _ts(b["start_ms"]),
+                _ts(b["end_ms"]),
+                b["end_ms"] - b["start_ms"],
+                best_gap,
+            )
             merged[j_min] = {
-                "start_frame": a["start_frame"], "end_frame": b["end_frame"],
-                "start_ms": a["start_ms"], "end_ms": b["end_ms"],
+                "start_frame": a["start_frame"],
+                "end_frame": b["end_frame"],
+                "start_ms": a["start_ms"],
+                "end_ms": b["end_ms"],
             }
             merged.pop(j_max)
             changed = True
@@ -133,17 +143,29 @@ def main():
         dur = seg["end_ms"] - seg["start_ms"]
         nf = seg["end_frame"] - seg["start_frame"] + 1
         marker = " ***" if dur < MIN_DURATION_MS else ""
-        logger.info("  Seg %2d: %s-%s  %4dms  %2df%s",
-                     seg["segment_id"], seg["start_timestamp"], seg["end_timestamp"],
-                     dur, nf, marker)
+        logger.info(
+            "  Seg %2d: %s-%s  %4dms  %2df%s",
+            seg["segment_id"],
+            seg["start_timestamp"],
+            seg["end_timestamp"],
+            dur,
+            nf,
+            marker,
+        )
 
     segments = merge_short_segments(original, MIN_DURATION_MS)
     logger.info("After merge (<%dms): %d segments", MIN_DURATION_MS, len(segments))
     for seg in segments:
         dur = seg["end_ms"] - seg["start_ms"]
         nf = seg["end_frame"] - seg["start_frame"] + 1
-        logger.info("  Seg %2d: %s-%s  %4dms  %2df",
-                     seg["segment_id"], seg["start_timestamp"], seg["end_timestamp"], dur, nf)
+        logger.info(
+            "  Seg %2d: %s-%s  %4dms  %2df",
+            seg["segment_id"],
+            seg["start_timestamp"],
+            seg["end_timestamp"],
+            dur,
+            nf,
+        )
 
     # --- Load pipeline and dictionaries ---
     logger.info("=== Loading pipeline and dictionaries ===")
@@ -192,7 +214,9 @@ def main():
     # --- Save EAF with both dicts side by side ---
     # We'll build a custom EAF with Rachel+SB and SB-only tiers
     save_combined_eaf(
-        result_both, result_sb, segments,
+        result_both,
+        result_sb,
+        segments,
         FIXTURES / "BF06n_clip_spotted.eaf",
         VIDEO_PATH,
     )
@@ -200,12 +224,14 @@ def main():
 
     # --- Print report ---
     print()
-    print(f"BF06n_clip.mov — Spotting Results")
+    print("BF06n_clip.mov — Spotting Results")
     print("=" * 80)
     print(f"Video:       BF06n_clip.mov ({FPS:.0f}fps, 351 frames, 14.0s)")
     print(f"Rachel+SB:   {len(dict_both):,} glosses  |  SB-only: {len(dict_sb):,} glosses")
-    print(f"Method:      Center frames (16f window)")
-    print(f"Segments:    {len(original)} original -> {len(segments)} after merge (<{MIN_DURATION_MS}ms)")
+    print("Method:      Center frames (16f window)")
+    print(
+        f"Segments:    {len(original)} original -> {len(segments)} after merge (<{MIN_DURATION_MS}ms)"
+    )
     print(f"Top-K:       {TOP_K}")
     print()
 
@@ -214,8 +240,10 @@ def main():
         dur = seg["end_ms"] - seg["start_ms"]
         nf = seg["end_frame"] - seg["start_frame"] + 1
         print(f"Segment {si}")
-        print(f"  {seg['start_timestamp']} - {seg['end_timestamp']}  |  "
-              f"Frames {seg['start_frame']}-{seg['end_frame']} ({nf}f, {dur}ms)")
+        print(
+            f"  {seg['start_timestamp']} - {seg['end_timestamp']}  |  "
+            f"Frames {seg['start_frame']}-{seg['end_frame']} ({nf}f, {dur}ms)"
+        )
         print(f"  {'─' * 70}")
         print(f"  {'Rank':<6s}{'Rachel+SB':<38s}{'SignBank':<38s}")
         print(f"  {'─' * 70}")
@@ -236,7 +264,8 @@ def main():
 
 def save_combined_eaf(result_both, result_sb, segments, output_path, video_path):
     """Save a combined EAF with Rachel+SB and SB-only tiers."""
-    from xml.etree.ElementTree import Element, SubElement, ElementTree, indent as xml_indent
+    from xml.etree.ElementTree import Element, ElementTree, SubElement
+    from xml.etree.ElementTree import indent as xml_indent
 
     top_k = TOP_K
 

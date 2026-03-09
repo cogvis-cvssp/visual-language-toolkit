@@ -67,9 +67,7 @@ class TestSegmentSingle:
         h5_file.touch()
 
         fake_features = torch.randn(100, 192)
-        fake_labels = torch.tensor(
-            [0] * 10 + [2] + [1] * 20 + [0] * 10 + [2] + [1] * 15 + [0] * 43
-        )
+        fake_labels = torch.tensor([0] * 10 + [2] + [1] * 20 + [0] * 10 + [2] + [1] * 15 + [0] * 43)
 
         with (
             patch(

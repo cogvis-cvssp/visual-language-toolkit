@@ -9,10 +9,9 @@ from pathlib import Path
 
 import pytest
 
+from vltk.data.core import Segment, SegmentList
 from vltk.db.corpus import CorpusDB
 from vltk.io.elan import write_eaf
-from vltk.data.core import Segment, SegmentList
-
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -34,10 +33,7 @@ def _make_eaf(
             (0.5, 1.5, "GREET", "Translation"),
         ]
     seg_list = SegmentList(
-        [
-            Segment(start=s, end=e, label=label, tier=tier)
-            for s, e, label, tier in segments
-        ]
+        [Segment(start=s, end=e, label=label, tier=tier) for s, e, label, tier in segments]
     )
     out = directory / name
     write_eaf(seg_list, out, author=author)
@@ -90,17 +86,13 @@ class TestCorpusDBInit:
 
     def test_schema_version_stored(self, corpus):
         conn = corpus._get_conn()
-        row = conn.execute(
-            "SELECT value FROM meta WHERE key = 'schema_version'"
-        ).fetchone()
+        row = conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
         assert row is not None
         assert row["value"] == "2"
 
     def test_tables_exist(self, corpus):
         conn = corpus._get_conn()
-        tables = conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table'"
-        ).fetchall()
+        tables = conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
         names = {r["name"] for r in tables}
         assert "files" in names
         assert "tiers" in names
@@ -112,17 +104,13 @@ class TestCorpusDBInit:
 
     def test_fts_table_exists(self, corpus):
         conn = corpus._get_conn()
-        tables = conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table'"
-        ).fetchall()
+        tables = conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
         names = {r["name"] for r in tables}
         assert "segments_fts" in names
 
     def test_indexes_exist(self, corpus):
         conn = corpus._get_conn()
-        rows = conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='index'"
-        ).fetchall()
+        rows = conn.execute("SELECT name FROM sqlite_master WHERE type='index'").fetchall()
         names = {r["name"] for r in rows}
         expected = {
             "idx_seg_label",
@@ -131,9 +119,7 @@ class TestCorpusDBInit:
             "idx_seg_duration",
             "idx_tiers_participant",
         }
-        assert expected.issubset(names), (
-            f"Missing indexes: {expected - names}"
-        )
+        assert expected.issubset(names), f"Missing indexes: {expected - names}"
 
 
 # ---------------------------------------------------------------------------
@@ -156,9 +142,7 @@ class TestIngestion:
         assert corpus.ingest_eaf(sample_eaf) is True
         assert corpus.ingest_eaf(sample_eaf) is False
 
-    def test_ingest_re_ingests_changed(
-        self, corpus, eaf_dir
-    ):
+    def test_ingest_re_ingests_changed(self, corpus, eaf_dir):
         eaf = _make_eaf(eaf_dir)
         corpus.ingest_eaf(eaf)
 
@@ -189,14 +173,10 @@ class TestIngestion:
         assert "Gloss" in tier_names
         assert "Translation" in tier_names
 
-    def test_ingest_stores_segments(
-        self, corpus, sample_eaf
-    ):
+    def test_ingest_stores_segments(self, corpus, sample_eaf):
         corpus.ingest_eaf(sample_eaf)
         conn = corpus._get_conn()
-        segs = conn.execute(
-            "SELECT * FROM segments ORDER BY start_ms"
-        ).fetchall()
+        segs = conn.execute("SELECT * FROM segments ORDER BY start_ms").fetchall()
         assert len(segs) == 4
         assert segs[0]["label"] == "HELLO"
         assert segs[0]["start_ms"] == 0
@@ -205,15 +185,11 @@ class TestIngestion:
     def test_generated_columns(self, corpus, sample_eaf):
         corpus.ingest_eaf(sample_eaf)
         conn = corpus._get_conn()
-        seg = conn.execute(
-            "SELECT * FROM segments WHERE label = 'HELLO' LIMIT 1"
-        ).fetchone()
+        seg = conn.execute("SELECT * FROM segments WHERE label = 'HELLO' LIMIT 1").fetchone()
         assert seg["duration_ms"] == 1000
         assert seg["label_lower"] == "hello"
 
-    def test_ingest_stores_tier_attributes(
-        self, corpus, eaf_dir
-    ):
+    def test_ingest_stores_tier_attributes(self, corpus, eaf_dir):
         """Tier linguistic_type, participant, annotator are stored."""
         from vltk.io.elan_roundtrip import ElanDocument
 
@@ -230,22 +206,16 @@ class TestIngestion:
 
         corpus.ingest_eaf(eaf)
         conn = corpus._get_conn()
-        tier = conn.execute(
-            "SELECT * FROM tiers WHERE tier_id = 'Gloss_S1'"
-        ).fetchone()
+        tier = conn.execute("SELECT * FROM tiers WHERE tier_id = 'Gloss_S1'").fetchone()
         assert tier["linguistic_type"] == "default-lt"
         assert tier["participant"] == "Signer1"
         assert tier["annotator"] == "Ann1"
 
-    def test_ingest_stores_annotation_ids(
-        self, corpus, sample_eaf
-    ):
+    def test_ingest_stores_annotation_ids(self, corpus, sample_eaf):
         """Each segment has a non-empty annotation_id."""
         corpus.ingest_eaf(sample_eaf)
         conn = corpus._get_conn()
-        segs = conn.execute(
-            "SELECT annotation_id FROM segments"
-        ).fetchall()
+        segs = conn.execute("SELECT annotation_id FROM segments").fetchall()
         ids = [s["annotation_id"] for s in segs]
         assert all(
             aid and aid.startswith("a") for aid in ids
@@ -269,16 +239,8 @@ class TestRemoveAndRebuild:
     def test_remove_file(self, populated_corpus, sample_eaf):
         populated_corpus.remove_file(sample_eaf)
         conn = populated_corpus._get_conn()
-        assert (
-            conn.execute("SELECT count(*) FROM files")
-            .fetchone()[0]
-            == 0
-        )
-        assert (
-            conn.execute("SELECT count(*) FROM segments")
-            .fetchone()[0]
-            == 0
-        )
+        assert conn.execute("SELECT count(*) FROM files").fetchone()[0] == 0
+        assert conn.execute("SELECT count(*) FROM segments").fetchone()[0] == 0
 
     def test_rebuild(self, corpus, eaf_dir):
         _make_eaf(eaf_dir, "a.eaf")
@@ -286,58 +248,29 @@ class TestRemoveAndRebuild:
         count = corpus.rebuild(eaf_dir)
         assert count == 2
         conn = corpus._get_conn()
-        assert (
-            conn.execute("SELECT count(*) FROM files")
-            .fetchone()[0]
-            == 2
-        )
+        assert conn.execute("SELECT count(*) FROM files").fetchone()[0] == 2
 
-    def test_rebuild_clears_old_data(
-        self, populated_corpus, eaf_dir
-    ):
+    def test_rebuild_clears_old_data(self, populated_corpus, eaf_dir):
         # Rebuild should clear old data first
         _make_eaf(eaf_dir, "new.eaf")
         count = populated_corpus.rebuild(eaf_dir)
         # eaf_dir has test.eaf + new.eaf
         assert count == 2
 
-    def test_remove_cascades_to_all_children(
-        self, corpus, eaf_dir
-    ):
+    def test_remove_cascades_to_all_children(self, corpus, eaf_dir):
         """remove_file must cascade-delete tiers, segments, and media_refs."""
         eaf = _make_eaf(eaf_dir)
         corpus.ingest_eaf(eaf)
 
         conn = corpus._get_conn()
-        assert (
-            conn.execute("SELECT count(*) FROM tiers").fetchone()[0]
-            > 0
-        )
-        assert (
-            conn.execute(
-                "SELECT count(*) FROM segments"
-            ).fetchone()[0]
-            > 0
-        )
+        assert conn.execute("SELECT count(*) FROM tiers").fetchone()[0] > 0
+        assert conn.execute("SELECT count(*) FROM segments").fetchone()[0] > 0
 
         corpus.remove_file(eaf)
 
-        assert (
-            conn.execute("SELECT count(*) FROM tiers").fetchone()[0]
-            == 0
-        )
-        assert (
-            conn.execute(
-                "SELECT count(*) FROM segments"
-            ).fetchone()[0]
-            == 0
-        )
-        assert (
-            conn.execute(
-                "SELECT count(*) FROM media_refs"
-            ).fetchone()[0]
-            == 0
-        )
+        assert conn.execute("SELECT count(*) FROM tiers").fetchone()[0] == 0
+        assert conn.execute("SELECT count(*) FROM segments").fetchone()[0] == 0
+        assert conn.execute("SELECT count(*) FROM media_refs").fetchone()[0] == 0
 
     def test_rebuild_empty_directory(self, corpus, tmp_dir):
         """Rebuild on a directory with no .eaf files returns 0."""
@@ -369,9 +302,7 @@ class TestQueries:
         glosses = populated_corpus.top_glosses(10)
         assert len(glosses) > 0
         # HELLO appears twice
-        hello = next(
-            g for g in glosses if g["gloss"] == "hello"
-        )
+        hello = next(g for g in glosses if g["gloss"] == "hello")
         assert hello["frequency"] == 2
 
     def test_find_gloss(self, populated_corpus):
@@ -382,9 +313,7 @@ class TestQueries:
             assert "file_path" in r
             assert "tier" in r
 
-    def test_find_gloss_case_insensitive(
-        self, populated_corpus
-    ):
+    def test_find_gloss_case_insensitive(self, populated_corpus):
         r1 = populated_corpus.find_gloss("hello")
         r2 = populated_corpus.find_gloss("HELLO")
         assert len(r1) == len(r2) == 2
@@ -400,12 +329,8 @@ class TestQueries:
         assert stats["max_ms"] == 1500
         assert stats["mean_ms"] > 0
 
-    def test_gloss_duration_stats_empty(
-        self, populated_corpus
-    ):
-        stats = populated_corpus.gloss_duration_stats(
-            "NONEXISTENT"
-        )
+    def test_gloss_duration_stats_empty(self, populated_corpus):
+        stats = populated_corpus.gloss_duration_stats("NONEXISTENT")
         assert stats["count"] == 0
 
     def test_search_glosses(self, populated_corpus):
@@ -413,9 +338,7 @@ class TestQueries:
         assert len(results) == 2
 
     def test_concordance(self, populated_corpus):
-        results = populated_corpus.concordance(
-            "WORLD", context_window=5
-        )
+        results = populated_corpus.concordance("WORLD", context_window=5)
         assert len(results) == 1
         r = results[0]
         assert r["target"] == "WORLD"
@@ -430,9 +353,7 @@ class TestQueries:
             assert ng["frequency"] >= 1
 
     def test_cooccurrence(self, populated_corpus):
-        results = populated_corpus.cooccurrence(
-            "HELLO", window=3, limit=10
-        )
+        results = populated_corpus.cooccurrence("HELLO", window=3, limit=10)
         assert len(results) > 0
         labels = {r["label"] for r in results}
         assert "WORLD" in labels
@@ -472,14 +393,10 @@ class TestQueries:
         assert s2[0]["participant"] == "Signer2"
 
         # Non-existent signer
-        none = corpus.find_gloss(
-            "HELLO", signer_id="NoSuchSigner"
-        )
+        none = corpus.find_gloss("HELLO", signer_id="NoSuchSigner")
         assert len(none) == 0
 
-    def test_compare_gloss_duration_by_signer(
-        self, corpus, eaf_dir
-    ):
+    def test_compare_gloss_duration_by_signer(self, corpus, eaf_dir):
         """compare_gloss_duration_by_signer returns per-signer stats."""
         from vltk.io.elan_roundtrip import ElanDocument
 
@@ -502,17 +419,13 @@ class TestQueries:
         results = corpus.compare_gloss_duration_by_signer("HELLO")
         assert len(results) == 2
 
-        by_participant = {
-            r["participant"]: r for r in results
-        }
+        by_participant = {r["participant"]: r for r in results}
         assert by_participant["Signer1"]["count"] == 2
         assert by_participant["Signer1"]["mean_ms"] == 1000.0
         assert by_participant["Signer2"]["count"] == 1
         assert by_participant["Signer2"]["mean_ms"] == 2000.0
 
-    def test_gloss_duration_stats_by_signer(
-        self, corpus, eaf_dir
-    ):
+    def test_gloss_duration_stats_by_signer(self, corpus, eaf_dir):
         """gloss_duration_stats with signer_id param."""
         from vltk.io.elan_roundtrip import ElanDocument
 
@@ -526,26 +439,18 @@ class TestQueries:
         doc.save(eaf)
         corpus.ingest_eaf(eaf)
 
-        stats = corpus.gloss_duration_stats(
-            "TEST", signer_id="SignerA"
-        )
+        stats = corpus.gloss_duration_stats("TEST", signer_id="SignerA")
         assert stats["count"] == 2
         assert stats["min_ms"] == 1000
         assert stats["max_ms"] == 1500
 
         # Non-existent signer returns zero
-        stats2 = corpus.gloss_duration_stats(
-            "TEST", signer_id="NoOne"
-        )
+        stats2 = corpus.gloss_duration_stats("TEST", signer_id="NoOne")
         assert stats2["count"] == 0
 
-    def test_concordance_context_content(
-        self, populated_corpus
-    ):
+    def test_concordance_context_content(self, populated_corpus):
         """Concordance KWIC has correct left/right context words."""
-        results = populated_corpus.concordance(
-            "WORLD", context_window=5
-        )
+        results = populated_corpus.concordance("WORLD", context_window=5)
         assert len(results) >= 1
         r = results[0]
         assert r["target"] == "WORLD"
@@ -577,9 +482,7 @@ class TestCrossWorkspace:
         db1.close()
         db2.close()
 
-        results = CorpusDB.compare_gloss_across_dbs(
-            "HELLO", [db1_path, db2_path]
-        )
+        results = CorpusDB.compare_gloss_across_dbs("HELLO", [db1_path, db2_path])
         assert len(results) == 2
         for r in results:
             assert r["count"] == 2
@@ -632,9 +535,7 @@ class TestThreadSafety:
         def read_op():
             return populated_corpus.find_gloss("HELLO")
 
-        with concurrent.futures.ThreadPoolExecutor(
-            max_workers=4
-        ) as pool:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             futures = [pool.submit(read_op) for _ in range(10)]
             for f in futures:
                 result = f.result()
@@ -740,9 +641,7 @@ class TestEdgeCases:
 
         corpus.ingest_eaf(eaf)
         conn = corpus._get_conn()
-        seg = conn.execute(
-            "SELECT * FROM segments WHERE label = 'ZERO'"
-        ).fetchone()
+        seg = conn.execute("SELECT * FROM segments WHERE label = 'ZERO'").fetchone()
         assert seg is not None
         assert seg["duration_ms"] == 0
 
@@ -908,10 +807,7 @@ class TestMinimalPairs:
         assert result["similarity_threshold"] == 0.5
         # HOUSE and MOUSE are similar (differ by 1 char)
         pairs = result["pairs"]
-        pair_set = {
-            (p["gloss1"], p["gloss2"])
-            for p in pairs
-        }
+        pair_set = {(p["gloss1"], p["gloss2"]) for p in pairs}
         assert ("house", "mouse") in pair_set or ("mouse", "house") in pair_set
 
     def test_minimal_pairs_high_threshold(self, populated_corpus):
@@ -947,9 +843,7 @@ class TestIngestSynthetic:
         assert row[2] == "BOOK_signer1"
 
         # Check tier
-        tier = conn.execute(
-            "SELECT tier_id FROM tiers WHERE file_id = ?", (file_id,)
-        ).fetchone()
+        tier = conn.execute("SELECT tier_id FROM tiers WHERE file_id = ?", (file_id,)).fetchone()
         assert tier is not None
 
         # Check segment has gloss and source='filename'
@@ -968,8 +862,7 @@ class TestIngestSynthetic:
 
         conn = corpus._get_conn()
         segs = conn.execute(
-            "SELECT label FROM segments WHERE file_id = "
-            "(SELECT id FROM files WHERE path = ?)",
+            "SELECT label FROM segments WHERE file_id = " "(SELECT id FROM files WHERE path = ?)",
             ("synthetic://HELLO_cam1",),
         ).fetchall()
         assert len(segs) == 1

@@ -38,21 +38,24 @@ def nlf_path():
 
 class TestModels:
     def test_import_models(self):
-        from vltk.nms.models import TrackingQuality, BlinkEvent, NMSEvent, FrameState
+        from vltk.nms.models import BlinkEvent, FrameState, NMSEvent, TrackingQuality
+
         assert TrackingQuality is not None
         assert BlinkEvent is not None
         assert NMSEvent is not None
         assert FrameState is not None
 
     def test_constants(self):
-        from vltk.nms.constants import FPS, ALL_DETECTORS, THRESHOLD_DEFAULTS
+        from vltk.nms.constants import ALL_DETECTORS, FPS, THRESHOLD_DEFAULTS
+
         assert FPS == 25
         assert "nod" in ALL_DETECTORS
         assert "shake" in ALL_DETECTORS
         assert "prominence" in THRESHOLD_DEFAULTS
 
     def test_package_exports(self):
-        from vltk.nms import detect_nms, export_results, ALL_DETECTORS
+        from vltk.nms import ALL_DETECTORS, detect_nms, export_results
+
         assert callable(detect_nms)
         assert callable(export_results)
         assert isinstance(ALL_DETECTORS, set)
@@ -89,7 +92,7 @@ class TestLoaders:
         assert result.name == "M28n_clip_nlf.h5"
 
     def test_load_smpl_eye_data(self, h5_path, nlf_path):
-        from vltk.nms.io.loaders import load_teaser_data, load_smpl_eye_data
+        from vltk.nms.io.loaders import load_smpl_eye_data, load_teaser_data
 
         _, successful_frames, boxes, *_ = load_teaser_data(h5_path, "0")
 
@@ -139,17 +142,15 @@ class TestProcessing:
 
     def test_adaptive_thresholds(self, h5_path):
         from vltk.nms.io.loaders import load_teaser_data
-        from vltk.nms.processing.validity import compute_validity_mask
         from vltk.nms.processing.adaptive import compute_adaptive_thresholds
+        from vltk.nms.processing.validity import compute_validity_mask
 
         eyelid, _, _, pose, scores, expression, jaw_pose, _ = load_teaser_data(
             h5_path, "0", load_nms=True
         )
         valid = compute_validity_mask(eyelid, scores, pose)
 
-        thresholds = compute_adaptive_thresholds(
-            pose, jaw_pose, expression, valid, eyelid=eyelid
-        )
+        thresholds = compute_adaptive_thresholds(pose, jaw_pose, expression, valid, eyelid=eyelid)
         assert isinstance(thresholds, dict)
         assert "prominence" in thresholds
         assert all(isinstance(v, float) for v in thresholds.values())
@@ -157,9 +158,9 @@ class TestProcessing:
 
 class TestDetectors:
     def test_detect_blinks(self, h5_path):
+        from vltk.nms.detectors.blinks import detect_blinks
         from vltk.nms.io.loaders import load_teaser_data
         from vltk.nms.processing.validity import compute_validity_mask, segment_valid_regions
-        from vltk.nms.detectors.blinks import detect_blinks
 
         eyelid, successful_frames, _, pose, scores, *_ = load_teaser_data(h5_path, "0")
         valid = compute_validity_mask(eyelid, scores, pose)
@@ -178,9 +179,9 @@ class TestDetectors:
         assert b.width_ms > 0
 
     def test_detect_all_nms(self, h5_path):
+        from vltk.nms.detectors.pipeline import detect_all_nms
         from vltk.nms.io.loaders import load_teaser_data
         from vltk.nms.processing.validity import compute_validity_mask, segment_valid_regions
-        from vltk.nms.detectors.pipeline import detect_all_nms
 
         eyelid, successful_frames, _, pose, scores, expression, jaw_pose, _ = load_teaser_data(
             h5_path, "0", load_nms=True
@@ -189,7 +190,12 @@ class TestDetectors:
         segments = segment_valid_regions(valid)
 
         events = detect_all_nms(
-            pose, jaw_pose, expression, successful_frames, valid, segments,
+            pose,
+            jaw_pose,
+            expression,
+            successful_frames,
+            valid,
+            segments,
             detectors={"nod", "shake", "tilt"},
             eyelid=eyelid,
         )
@@ -216,9 +222,7 @@ class TestRunner:
     def test_detect_nms_all(self, h5_path):
         from vltk.nms.runner import detect_nms
 
-        blinks, nms_events, quality = detect_nms(
-            h5_path, detectors={"all"}
-        )
+        blinks, nms_events, quality = detect_nms(h5_path, detectors={"all"})
         assert isinstance(blinks, list)
         assert isinstance(nms_events, list)
         assert quality.total_data_frames > 0
@@ -233,9 +237,7 @@ class TestRunner:
     def test_detect_nms_specific_detectors(self, h5_path):
         from vltk.nms.runner import detect_nms
 
-        blinks, nms_events, quality = detect_nms(
-            h5_path, detectors={"blink", "nod"}
-        )
+        blinks, nms_events, quality = detect_nms(h5_path, detectors={"blink", "nod"})
         assert isinstance(blinks, list)
         # NMS events should only be HEAD-NOD
         for e in nms_events:
@@ -255,7 +257,9 @@ class TestExporters:
         blinks, nms_events, _ = detect_nms(h5_path, detectors={"all"})
 
         paths = export_results(
-            blinks, nms_events, h5_path,
+            blinks,
+            nms_events,
+            h5_path,
             output_dir=str(tmp_path),
             formats=["json"],
         )
@@ -274,7 +278,9 @@ class TestExporters:
         blinks, nms_events, _ = detect_nms(h5_path, detectors={"all"})
 
         paths = export_results(
-            blinks, nms_events, h5_path,
+            blinks,
+            nms_events,
+            h5_path,
             output_dir=str(tmp_path),
             formats=["csv"],
         )
@@ -289,7 +295,9 @@ class TestExporters:
         blinks, nms_events, _ = detect_nms(h5_path, detectors={"all"})
 
         paths = export_results(
-            blinks, nms_events, h5_path,
+            blinks,
+            nms_events,
+            h5_path,
             output_dir=str(tmp_path),
             formats=["elan"],
             participant_id="M28",
@@ -327,7 +335,9 @@ class TestNMSAPI:
     @pytest.fixture
     def client(self):
         from fastapi.testclient import TestClient
+
         from vltk.api.main import app
+
         return TestClient(app)
 
     def test_status_endpoint(self, client):
@@ -348,10 +358,13 @@ class TestNMSAPI:
         api_deps.ALLOWED_ROOTS.append(FIXTURES_DIR.resolve())
 
         try:
-            response = client.post("/api/nms/detect", json={
-                "h5_path": h5_path,
-                "detectors": ["blink"],
-            })
+            response = client.post(
+                "/api/nms/detect",
+                json={
+                    "h5_path": h5_path,
+                    "detectors": ["blink"],
+                },
+            )
             assert response.status_code == 200
             data = response.json()
             assert "video_name" in data
@@ -371,10 +384,13 @@ class TestNMSAPI:
         api_deps.ALLOWED_ROOTS.append(FIXTURES_DIR.resolve())
 
         try:
-            response = client.post("/api/nms/detect", json={
-                "h5_path": h5_path,
-                "detectors": ["all"],
-            })
+            response = client.post(
+                "/api/nms/detect",
+                json={
+                    "h5_path": h5_path,
+                    "detectors": ["all"],
+                },
+            )
             assert response.status_code == 200
             data = response.json()
             assert "tier_counts" in data
@@ -383,9 +399,12 @@ class TestNMSAPI:
             api_deps.ALLOWED_ROOTS.extend(original_roots)
 
     def test_detect_invalid_path(self, client):
-        response = client.post("/api/nms/detect", json={
-            "h5_path": "/nonexistent/file.h5",
-        })
+        response = client.post(
+            "/api/nms/detect",
+            json={
+                "h5_path": "/nonexistent/file.h5",
+            },
+        )
         assert response.status_code in (403, 404)
 
     def test_detect_non_h5(self, client):
@@ -395,9 +414,12 @@ class TestNMSAPI:
         api_deps.ALLOWED_ROOTS.append(FIXTURES_DIR.resolve())
 
         try:
-            response = client.post("/api/nms/detect", json={
-                "h5_path": str(VIDEO_PATH),
-            })
+            response = client.post(
+                "/api/nms/detect",
+                json={
+                    "h5_path": str(VIDEO_PATH),
+                },
+            )
             assert response.status_code == 400
         finally:
             api_deps.ALLOWED_ROOTS.clear()
@@ -411,12 +433,15 @@ class TestNMSAPI:
         api_deps.ALLOWED_ROOTS.append(tmp_path.resolve())
 
         try:
-            response = client.post("/api/nms/detect", json={
-                "h5_path": h5_path,
-                "detectors": ["blink"],
-                "format": ["json"],
-                "output_dir": str(tmp_path),
-            })
+            response = client.post(
+                "/api/nms/detect",
+                json={
+                    "h5_path": h5_path,
+                    "detectors": ["blink"],
+                    "format": ["json"],
+                    "output_dir": str(tmp_path),
+                },
+            )
             assert response.status_code == 200
             data = response.json()
             assert "export_paths" in data

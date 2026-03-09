@@ -9,11 +9,21 @@ from ..models import NMSEvent
 from ..processing.utils import build_idx_to_frame, mask_to_regions, merge_regions
 
 
-def detect_head_oscillations(signal, successful_frames, valid, segments, *,
-                             tier="HEAD-NOD", sigma=1.0, min_amplitude=0.03,
-                             window_frames=8, min_crossings=2,
-                             merge_gap=4, min_duration_frames=2,
-                             idx_to_frame=None):
+def detect_head_oscillations(
+    signal,
+    successful_frames,
+    valid,
+    segments,
+    *,
+    tier="HEAD-NOD",
+    sigma=1.0,
+    min_amplitude=0.03,
+    window_frames=8,
+    min_crossings=2,
+    merge_gap=4,
+    min_duration_frames=2,
+    idx_to_frame=None,
+):
     """Detect oscillatory head movements (nods or shakes) via zero-crossing analysis."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
@@ -43,10 +53,10 @@ def detect_head_oscillations(signal, successful_frames, valid, segments, *,
                 right_ptr += 1
             window_crossings = right_ptr - left_ptr
             if window_crossings >= min_crossings:
-                window_sig = smoothed[i:i + window_frames]
+                window_sig = smoothed[i : i + window_frames]
                 amplitude = window_sig.max() - window_sig.min()
                 if amplitude >= min_amplitude:
-                    osc_mask[i:i + window_frames] = True
+                    osc_mask[i : i + window_frames] = True
 
         regions = mask_to_regions(osc_mask)
         regions = merge_regions(regions, merge_gap)
@@ -64,31 +74,40 @@ def detect_head_oscillations(signal, successful_frames, valid, segments, *,
             global_end = seg_start + end - 1
             global_peak = seg_start + peak_idx
 
-            region_crossings = np.sum(
-                (crossings >= start) & (crossings < end)
-            )
+            region_crossings = np.sum((crossings >= start) & (crossings < end))
             crossing_density = region_crossings / (duration / window_frames)
             amp_score = float(np.clip((peak_val - min_amplitude) / (3 * min_amplitude), 0, 1))
             density_score = float(np.clip((crossing_density - min_crossings) / min_crossings, 0, 1))
             confidence = 0.5 * amp_score + 0.5 * density_score
 
-            events.append(NMSEvent(
-                tier=tier,
-                start_frame=idx_to_frame.get(global_start, global_start),
-                end_frame=idx_to_frame.get(global_end, global_end),
-                peak_frame=idx_to_frame.get(global_peak, global_peak),
-                peak_value=peak_val,
-                duration_ms=duration * (1000.0 / FPS),
-                confidence=float(np.clip(confidence, 0, 1)),
-                label=tier.lower().replace("-", " "),
-            ))
+            events.append(
+                NMSEvent(
+                    tier=tier,
+                    start_frame=idx_to_frame.get(global_start, global_start),
+                    end_frame=idx_to_frame.get(global_end, global_end),
+                    peak_frame=idx_to_frame.get(global_peak, global_peak),
+                    peak_value=peak_val,
+                    duration_ms=duration * (1000.0 / FPS),
+                    confidence=float(np.clip(confidence, 0, 1)),
+                    label=tier.lower().replace("-", " "),
+                )
+            )
 
     return events
 
 
-def detect_single_head_movements(signal, successful_frames, valid, segments, *,
-                                  tier="HEAD-NOD", sigma=1.0, min_amplitude=0.01,
-                                  existing_events=None, idx_to_frame=None):
+def detect_single_head_movements(
+    signal,
+    successful_frames,
+    valid,
+    segments,
+    *,
+    tier="HEAD-NOD",
+    sigma=1.0,
+    min_amplitude=0.01,
+    existing_events=None,
+    idx_to_frame=None,
+):
     """Detect isolated single head movements via velocity peaks."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
@@ -116,8 +135,7 @@ def detect_single_head_movements(signal, successful_frames, valid, segments, *,
         velocity = np.diff(smoothed)
 
         abs_vel = np.abs(velocity)
-        peaks, props = find_peaks(abs_vel, prominence=min_amplitude * 0.4,
-                                  distance=3)
+        peaks, props = find_peaks(abs_vel, prominence=min_amplitude * 0.4, distance=3)
 
         if len(peaks) == 0:
             continue
@@ -147,7 +165,7 @@ def detect_single_head_movements(signal, successful_frames, valid, segments, *,
             global_start = seg_start + start
             global_end = seg_start + end - 1
 
-            region_covered = covered[global_start:global_end + 1].mean()
+            region_covered = covered[global_start : global_end + 1].mean()
             if region_covered > 0.5:
                 continue
 
@@ -156,23 +174,34 @@ def detect_single_head_movements(signal, successful_frames, valid, segments, *,
             confidence = 0.7 * amp_score + 0.3 * 0.5
 
             label_prefix = tier.lower().replace("-", " ")
-            events.append(NMSEvent(
-                tier=tier,
-                start_frame=idx_to_frame.get(global_start, global_start),
-                end_frame=idx_to_frame.get(global_end, global_end),
-                peak_frame=idx_to_frame.get(global_pk, global_pk),
-                peak_value=peak_val,
-                duration_ms=duration * (1000.0 / FPS),
-                confidence=float(np.clip(confidence, 0, 1)),
-                label=f"single {label_prefix}",
-            ))
+            events.append(
+                NMSEvent(
+                    tier=tier,
+                    start_frame=idx_to_frame.get(global_start, global_start),
+                    end_frame=idx_to_frame.get(global_end, global_end),
+                    peak_frame=idx_to_frame.get(global_pk, global_pk),
+                    peak_value=peak_val,
+                    duration_ms=duration * (1000.0 / FPS),
+                    confidence=float(np.clip(confidence, 0, 1)),
+                    label=f"single {label_prefix}",
+                )
+            )
 
     return events
 
 
-def detect_head_tilts(signal, successful_frames, valid, segments, *,
-                      sigma=3.0, threshold=0.06, baseline_window=251,
-                      min_duration_frames=2, idx_to_frame=None):
+def detect_head_tilts(
+    signal,
+    successful_frames,
+    valid,
+    segments,
+    *,
+    sigma=3.0,
+    threshold=0.06,
+    baseline_window=251,
+    min_duration_frames=2,
+    idx_to_frame=None,
+):
     """Detect sustained head tilts from roll signal."""
     if idx_to_frame is None:
         idx_to_frame = build_idx_to_frame(successful_frames)
@@ -184,7 +213,7 @@ def detect_head_tilts(signal, successful_frames, valid, segments, *,
             continue
 
         smoothed = gaussian_filter1d(seg, sigma=sigma)
-        baseline = median_filter(smoothed, size=baseline_window, mode='reflect')
+        baseline = median_filter(smoothed, size=baseline_window, mode="reflect")
 
         deviation = smoothed - baseline
         tilt_mask = np.abs(deviation) > threshold
@@ -211,15 +240,17 @@ def detect_head_tilts(signal, successful_frames, valid, segments, *,
             dur_score = float(np.clip(duration / (FPS * 0.5), 0, 1))
             confidence = 0.6 * amp_score + 0.4 * dur_score
 
-            events.append(NMSEvent(
-                tier="HEAD-TILT",
-                start_frame=idx_to_frame.get(global_start, global_start),
-                end_frame=idx_to_frame.get(global_end, global_end),
-                peak_frame=idx_to_frame.get(global_peak, global_peak),
-                peak_value=peak_val,
-                duration_ms=duration * (1000.0 / FPS),
-                confidence=float(np.clip(confidence, 0, 1)),
-                label=direction,
-            ))
+            events.append(
+                NMSEvent(
+                    tier="HEAD-TILT",
+                    start_frame=idx_to_frame.get(global_start, global_start),
+                    end_frame=idx_to_frame.get(global_end, global_end),
+                    peak_frame=idx_to_frame.get(global_peak, global_peak),
+                    peak_value=peak_val,
+                    duration_ms=duration * (1000.0 / FPS),
+                    confidence=float(np.clip(confidence, 0, 1)),
+                    label=direction,
+                )
+            )
 
     return events

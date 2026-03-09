@@ -6,11 +6,9 @@ Adapted from segmenterv2/transformer/ with VLT-compatible imports.
 from __future__ import annotations
 
 import math
-from typing import Optional, Tuple
 
 import torch
 from torch import Tensor, nn
-
 
 # ---------------------------------------------------------------------------
 # Helpers (inlined from segmenterv2/helpers.py)
@@ -44,8 +42,7 @@ def build_activation(activation: str = "relu"):
         return nn.SiLU
     else:
         raise ConfigurationError(
-            "Invalid activation function. Valid options: "
-            "'relu', 'gelu', 'tanh', 'swish'."
+            "Invalid activation function. Valid options: " "'relu', 'gelu', 'tanh', 'swish'."
         )
 
 
@@ -78,8 +75,8 @@ class MultiHeadedAttention(nn.Module):
         k: Tensor,
         v: Tensor,
         q: Tensor,
-        mask: Optional[Tensor] = None,
-        return_weights: Optional[bool] = None,
+        mask: Tensor | None = None,
+        return_weights: bool | None = None,
     ):
         batch_size = k.size(0)
         key_len = k.size(1)
@@ -180,7 +177,7 @@ class PositionalEncoding(nn.Module):
         pe = torch.zeros(max_len, size)
         position = torch.arange(0, max_len).unsqueeze(1)
         div_term = torch.exp(
-            (torch.arange(0, size, 2, dtype=torch.float) * -(math.log(10000.0) / size))
+            torch.arange(0, size, 2, dtype=torch.float) * -(math.log(10000.0) / size)
         )
         pe[:, 0::2] = torch.sin(position.float() * div_term)
         pe[:, 1::2] = torch.cos(position.float() * div_term)
@@ -299,9 +296,7 @@ class TransformerEncoder(nn.Module):
     def output_size(self):
         return self._output_size
 
-    def forward(
-        self, src_embed: Tensor, src_length: Tensor, mask: Tensor = None
-    ) -> Tensor:
+    def forward(self, src_embed: Tensor, src_length: Tensor, mask: Tensor = None) -> Tensor:
         x = self.pe(src_embed)
         x = self.emb_dropout(x)
 

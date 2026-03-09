@@ -97,8 +97,8 @@ def __getattr__(name):
 
     elif name in ("DepthExtractor", "DepthExtractionConfig"):
         from vltk.extraction.depth_extraction import (
-            DepthExtractor,
             DepthExtractionConfig,
+            DepthExtractor,
         )
 
         return locals()[name]

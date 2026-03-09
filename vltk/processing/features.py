@@ -237,18 +237,18 @@ def compute_body_angles_from_smplx(joints2d: np.ndarray) -> np.ndarray:
 
     # SMPL-X equivalents of the MediaPipe angle triplets (parent, joint, child)
     smplx_angle_triplets = [
-        (3, 1, 4),    # left hip angle: spine1 -> L_hip -> L_knee
-        (3, 2, 5),    # right hip angle: spine1 -> R_hip -> R_knee
+        (3, 1, 4),  # left hip angle: spine1 -> L_hip -> L_knee
+        (3, 2, 5),  # right hip angle: spine1 -> R_hip -> R_knee
         (1, 16, 18),  # left shoulder angle: L_hip -> L_shoulder -> L_elbow
         (2, 17, 19),  # right shoulder angle: R_hip -> R_shoulder -> R_elbow
-        (16, 18, 20), # left elbow: L_shoulder -> L_elbow -> L_wrist
-        (17, 19, 21), # right elbow: R_shoulder -> R_elbow -> R_wrist
-        (18, 20, 25), # left wrist: L_elbow -> L_wrist -> L_index_MCP
-        (19, 21, 40), # right wrist: R_elbow -> R_wrist -> R_index_MCP
-        (1, 4, 7),    # left knee: L_hip -> L_knee -> L_ankle
-        (2, 5, 8),    # right knee: R_hip -> R_knee -> R_ankle
-        (4, 7, 10),   # left ankle: L_knee -> L_ankle -> L_foot
-        (5, 8, 11),   # right ankle: R_knee -> R_ankle -> R_foot
+        (16, 18, 20),  # left elbow: L_shoulder -> L_elbow -> L_wrist
+        (17, 19, 21),  # right elbow: R_shoulder -> R_elbow -> R_wrist
+        (18, 20, 25),  # left wrist: L_elbow -> L_wrist -> L_index_MCP
+        (19, 21, 40),  # right wrist: R_elbow -> R_wrist -> R_index_MCP
+        (1, 4, 7),  # left knee: L_hip -> L_knee -> L_ankle
+        (2, 5, 8),  # right knee: R_hip -> R_knee -> R_ankle
+        (4, 7, 10),  # left ankle: L_knee -> L_ankle -> L_foot
+        (5, 8, 11),  # right ankle: R_knee -> R_ankle -> R_foot
     ]
 
     angles = np.zeros((T, 22), dtype=np.float32)
@@ -331,6 +331,7 @@ def load_features_from_nlf_wilor(
         dense_joints = np.zeros((num_frames, 55, 2), dtype=np.float32)
         if frame_idx is not None:
             from vltk.io.h5 import get_frame_detections as _gfd
+
             for t in range(num_frames):
                 start, end = _gfd(f, t, frame_idx)
                 if start >= 0 and start < len(joints2d):
@@ -375,6 +376,7 @@ def load_features_from_nlf_wilor(
 
             if w_frame_idx is not None:
                 from vltk.io.h5 import get_frame_detections as _gfd
+
                 for t in range(num_frames):
                     start, end = _gfd(f, t, w_frame_idx)
                     if start >= 0:
@@ -388,14 +390,17 @@ def load_features_from_nlf_wilor(
 
     # Hand angles from MANO rotation matrices
     right_angles = mano_to_euler_angles(mano_hand_pose_right)  # (T, 41)
-    left_angles = mano_to_euler_angles(mano_hand_pose_left)    # (T, 41)
+    left_angles = mano_to_euler_angles(mano_hand_pose_left)  # (T, 41)
 
     angle_features = np.concatenate([body_angles, right_angles, left_angles], axis=-1)
     angle_features = angle_features.astype(np.float32)
 
     # HaMeR features from flattened rotation matrices
     hamer_features = compute_hamer_features(
-        mano_go_right, mano_hand_pose_right, mano_go_left, mano_hand_pose_left,
+        mano_go_right,
+        mano_hand_pose_right,
+        mano_go_left,
+        mano_hand_pose_left,
     )
 
     return angle_features, hamer_features
@@ -578,9 +583,7 @@ def load_features_from_h5(
         if "mano" in f:
             mano_group = f["mano"]
             hand_pose_data = (
-                mano_group["hand_pose"][:].astype(np.float32)
-                if "hand_pose" in mano_group
-                else None
+                mano_group["hand_pose"][:].astype(np.float32) if "hand_pose" in mano_group else None
             )
             global_orient_data = (
                 mano_group["global_orient"][:].astype(np.float32)
@@ -659,7 +662,6 @@ def extract_wilor_features_for_segmentor_v2(
         WiLoR features array (T, 192)
     """
     import h5py
-
     from scipy.spatial.transform import Rotation
 
     wilor_path = Path(wilor_path)
@@ -738,12 +740,8 @@ def extract_wilor_features_for_segmentor_v2(
 
     # Pad to 96 dims per hand (model expects 96, we have 48)
     # Duplicate the features to fill to 96 dims
-    hand_right_96 = np.concatenate(
-        [hand_right_flat, hand_right_flat], axis=-1
-    )  # (T, 96)
-    hand_left_96 = np.concatenate(
-        [hand_left_flat, hand_left_flat], axis=-1
-    )  # (T, 96)
+    hand_right_96 = np.concatenate([hand_right_flat, hand_right_flat], axis=-1)  # (T, 96)
+    hand_left_96 = np.concatenate([hand_left_flat, hand_left_flat], axis=-1)  # (T, 96)
 
     # Concatenate left + right → 192 total
     # Note: model reshapes as (batch, seq, 2, 96) with [:, :, 0, :] = left, [:, :, 1, :] = right

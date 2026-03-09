@@ -17,7 +17,6 @@ from vltk.api.dependencies import (
     get_cached_dataset,
     load_dataset_segments,
     rate_limit,
-    validate_path,
 )
 
 router = APIRouter(prefix="/api/linguistics", tags=["linguistics"])
@@ -72,7 +71,9 @@ class NeighborhoodRequest(BaseModel):
     forms: dict[str, PhonologicalFormRequest] = Field(
         ..., description="Dictionary of sign names to phonological forms"
     )
-    max_distance: int = Field(1, ge=1, le=5, description="Maximum distance to include in neighborhood")
+    max_distance: int = Field(
+        1, ge=1, le=5, description="Maximum distance to include in neighborhood"
+    )
 
 
 # ============================================================================
@@ -108,10 +109,10 @@ class BoundaryAgreementRequest(BaseModel):
     segments1: list[dict[str, Any]] = Field(
         ..., description="Segments from first rater (each with start, end, label)"
     )
-    segments2: list[dict[str, Any]] = Field(
-        ..., description="Segments from second rater"
+    segments2: list[dict[str, Any]] = Field(..., description="Segments from second rater")
+    tolerance_sec: float = Field(
+        0.1, ge=0, le=1.0, description="Time tolerance for boundary matching"
     )
-    tolerance_sec: float = Field(0.1, ge=0, le=1.0, description="Time tolerance for boundary matching")
     tier: str | None = Field(None, description="Optional tier filter")
 
 
@@ -120,7 +121,9 @@ class LabelAgreementRequest(BaseModel):
 
     segments1: list[dict[str, Any]] = Field(..., description="Segments from first rater")
     segments2: list[dict[str, Any]] = Field(..., description="Segments from second rater")
-    tolerance_sec: float = Field(0.1, ge=0, le=1.0, description="Time tolerance for segment alignment")
+    tolerance_sec: float = Field(
+        0.1, ge=0, le=1.0, description="Time tolerance for segment alignment"
+    )
     tier: str | None = Field(None, description="Optional tier filter")
 
 
@@ -150,9 +153,7 @@ class NMSCooccurrenceRequest(BaseModel):
     dataset: str = Field(..., description="Dataset name")
     sample_ids: list[str] | None = Field(None, description="Optional sample IDs to analyze")
     manual_tier: str = Field("gloss", description="Tier containing manual signs")
-    nms_tiers: list[str] | None = Field(
-        None, description="NMS tier names (auto-detected if None)"
-    )
+    nms_tiers: list[str] | None = Field(None, description="NMS tier names (auto-detected if None)")
     overlap_tolerance: float = Field(
         0.05, ge=0, le=1.0, description="Time tolerance for co-occurrence"
     )
@@ -310,13 +311,15 @@ async def calculate_phonological_distance(body: PhonologicalDistanceRequest):
     )
 
     distance = phonological_distance(
-        form1, form2,
+        form1,
+        form2,
         include_nondom=body.include_nondom,
         include_arrangement=body.include_arrangement,
     )
 
     differing = get_differing_parameters(
-        form1, form2,
+        form1,
+        form2,
         include_nondom=body.include_nondom,
         include_arrangement=body.include_arrangement,
     )
@@ -341,7 +344,8 @@ async def find_phonological_minimal_pairs(request: Request, body: PhonologicalMi
 
     Rate limited to 10 requests per minute.
     """
-    from vltk.linguistics import find_minimal_pairs as find_mp_phon, find_near_minimal_pairs
+    from vltk.linguistics import find_minimal_pairs as find_mp_phon
+    from vltk.linguistics import find_near_minimal_pairs
 
     # Get dataset and load samples with phonological annotations
     segments_by_file, _ = load_dataset_segments(body.dataset, body.max_samples)
@@ -359,10 +363,15 @@ async def find_phonological_minimal_pairs(request: Request, body: PhonologicalMi
                 phonology = metadata.get("phonological_form")
 
             if phonology is not None:
-                label = getattr(seg, "label", None) or seg.get("label") if isinstance(seg, dict) else None
+                label = (
+                    getattr(seg, "label", None) or seg.get("label")
+                    if isinstance(seg, dict)
+                    else None
+                )
                 if label:
                     # Store the phonological form
                     from vltk.linguistics import PhonologicalForm
+
                     if isinstance(phonology, dict):
                         forms[label] = PhonologicalForm.from_dict(phonology)
                     elif isinstance(phonology, PhonologicalForm):
@@ -390,7 +399,7 @@ async def find_phonological_minimal_pairs(request: Request, body: PhonologicalMi
                 "differing_parameter": p[2],
                 "distance": 1,
             }
-            for p in pairs[:body.max_pairs]
+            for p in pairs[: body.max_pairs]
         ]
     else:
         pairs = find_near_minimal_pairs(
@@ -406,7 +415,7 @@ async def find_phonological_minimal_pairs(request: Request, body: PhonologicalMi
                 "differing_parameters": p[2],
                 "distance": len(p[2]),
             }
-            for p in pairs[:body.max_pairs]
+            for p in pairs[: body.max_pairs]
         ]
 
     return {
@@ -541,9 +550,7 @@ async def calculate_kappa(body: ReliabilityKappaRequest):
 
     if body.method == "cohen":
         if len(body.ratings) != 2:
-            raise HTTPException(
-                400, "Cohen's Kappa requires exactly 2 raters"
-            )
+            raise HTTPException(400, "Cohen's Kappa requires exactly 2 raters")
         try:
             result = cohens_kappa(body.ratings[0], body.ratings[1])
         except ValueError as e:
@@ -603,24 +610,28 @@ async def calculate_boundary_agreement(body: BoundaryAgreementRequest):
 
     # Convert request data to SegmentList
     try:
-        segs1 = SegmentList([
-            Segment(
-                start=s["start"],
-                end=s["end"],
-                label=s.get("label"),
-                tier=s.get("tier", "default"),
-            )
-            for s in body.segments1
-        ])
-        segs2 = SegmentList([
-            Segment(
-                start=s["start"],
-                end=s["end"],
-                label=s.get("label"),
-                tier=s.get("tier", "default"),
-            )
-            for s in body.segments2
-        ])
+        segs1 = SegmentList(
+            [
+                Segment(
+                    start=s["start"],
+                    end=s["end"],
+                    label=s.get("label"),
+                    tier=s.get("tier", "default"),
+                )
+                for s in body.segments1
+            ]
+        )
+        segs2 = SegmentList(
+            [
+                Segment(
+                    start=s["start"],
+                    end=s["end"],
+                    label=s.get("label"),
+                    tier=s.get("tier", "default"),
+                )
+                for s in body.segments2
+            ]
+        )
     except (KeyError, TypeError) as e:
         raise HTTPException(400, f"Invalid segment format: {e}")
 
@@ -640,24 +651,28 @@ async def calculate_label_agreement(body: LabelAgreementRequest):
     from vltk.linguistics import temporal_label_agreement
 
     try:
-        segs1 = SegmentList([
-            Segment(
-                start=s["start"],
-                end=s["end"],
-                label=s.get("label"),
-                tier=s.get("tier", "default"),
-            )
-            for s in body.segments1
-        ])
-        segs2 = SegmentList([
-            Segment(
-                start=s["start"],
-                end=s["end"],
-                label=s.get("label"),
-                tier=s.get("tier", "default"),
-            )
-            for s in body.segments2
-        ])
+        segs1 = SegmentList(
+            [
+                Segment(
+                    start=s["start"],
+                    end=s["end"],
+                    label=s.get("label"),
+                    tier=s.get("tier", "default"),
+                )
+                for s in body.segments1
+            ]
+        )
+        segs2 = SegmentList(
+            [
+                Segment(
+                    start=s["start"],
+                    end=s["end"],
+                    label=s.get("label"),
+                    tier=s.get("tier", "default"),
+                )
+                for s in body.segments2
+            ]
+        )
     except (KeyError, TypeError) as e:
         raise HTTPException(400, f"Invalid segment format: {e}")
 
@@ -703,7 +718,7 @@ async def analyze_reliability(request: Request, body: ReliabilityAnalysisRequest
     # For this example, we'll check for signer_id variation or multiple annotation sources
     annotation_sets: list[SegmentList] = []
 
-    sample_ids = list(dataset._index[:body.max_samples])
+    sample_ids = list(dataset._index[: body.max_samples])
     for sample_id in sample_ids:
         try:
             sample = dataset._load_sample(sample_id)
@@ -755,9 +770,7 @@ async def analyze_nms_cooccurrence_endpoint(request: Request, body: NMSCooccurre
 
     # Filter to specific sample IDs if provided
     if body.sample_ids:
-        segments_by_file = {
-            k: v for k, v in segments_by_file.items() if k in body.sample_ids
-        }
+        segments_by_file = {k: v for k, v in segments_by_file.items() if k in body.sample_ids}
 
     if not segments_by_file:
         raise HTTPException(400, f"No segments found for dataset: {body.dataset}")
@@ -848,6 +861,7 @@ async def detect_grammatical_patterns_endpoint(request: Request, body: NMSPatter
 
     # Group by pattern type
     from collections import Counter
+
     pattern_counts = Counter(p.pattern_type for p in patterns)
 
     return {

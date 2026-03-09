@@ -2,36 +2,35 @@
 Tests for non-manual signal (NMS) analysis module.
 """
 
-import pytest
 import numpy as np
+import pytest
 
 from vltk.data.core import Segment, SegmentList
 from vltk.linguistics.nonmanual import (
+    GRAMMATICAL_MARKERS,
     # Constants
     NMS_TIERS,
-    GRAMMATICAL_MARKERS,
+    GrammaticalPattern,
+    NMSCooccurrenceResult,
+    NMSDurationStats,
+    NMSInventoryResult,
+    NMSScopeResult,
+    NMSTimingResult,
     # Result dataclasses
     ScopeExample,
-    NMSCooccurrenceResult,
-    NMSScopeResult,
-    GrammaticalPattern,
-    NMSDurationStats,
-    NMSTimingResult,
-    NMSInventoryResult,
+    _get_nms_tiers,
+    _normalize_tier_name,
     # Functions
     analyze_nms_cooccurrence,
-    analyze_nms_scope,
-    detect_grammatical_patterns,
-    nms_duration_stats,
-    analyze_nms_timing,
     analyze_nms_inventory,
-    get_standard_nms_tiers,
+    analyze_nms_scope,
+    analyze_nms_timing,
+    detect_grammatical_patterns,
     get_grammatical_markers,
+    get_standard_nms_tiers,
+    nms_duration_stats,
     summarize_nms,
-    _normalize_tier_name,
-    _get_nms_tiers,
 )
-
 
 # ============================================================================
 # Fixtures
@@ -41,46 +40,50 @@ from vltk.linguistics.nonmanual import (
 @pytest.fixture
 def simple_segments():
     """Create a simple SegmentList with gloss and NMS tiers."""
-    segments = SegmentList([
-        # Manual signs (gloss tier)
-        Segment(start=0.0, end=0.5, label="WHO", tier="gloss"),
-        Segment(start=0.5, end=1.0, label="YOUR", tier="gloss"),
-        Segment(start=1.0, end=1.5, label="NAME", tier="gloss"),
-        Segment(start=2.0, end=2.5, label="MY", tier="gloss"),
-        Segment(start=2.5, end=3.0, label="NAME", tier="gloss"),
-        Segment(start=3.0, end=3.8, label="JOHN", tier="gloss"),
-        # Eyebrow tier (question marking)
-        Segment(start=0.0, end=1.5, label="furrowed", tier="eyebrow"),
-        # Head tier
-        Segment(start=3.0, end=3.8, label="nod", tier="head"),
-        # Mouth tier
-        Segment(start=3.0, end=3.8, label="closed", tier="mouth"),
-    ])
+    segments = SegmentList(
+        [
+            # Manual signs (gloss tier)
+            Segment(start=0.0, end=0.5, label="WHO", tier="gloss"),
+            Segment(start=0.5, end=1.0, label="YOUR", tier="gloss"),
+            Segment(start=1.0, end=1.5, label="NAME", tier="gloss"),
+            Segment(start=2.0, end=2.5, label="MY", tier="gloss"),
+            Segment(start=2.5, end=3.0, label="NAME", tier="gloss"),
+            Segment(start=3.0, end=3.8, label="JOHN", tier="gloss"),
+            # Eyebrow tier (question marking)
+            Segment(start=0.0, end=1.5, label="furrowed", tier="eyebrow"),
+            # Head tier
+            Segment(start=3.0, end=3.8, label="nod", tier="head"),
+            # Mouth tier
+            Segment(start=3.0, end=3.8, label="closed", tier="mouth"),
+        ]
+    )
     return segments
 
 
 @pytest.fixture
 def complex_segments():
     """Create a more complex SegmentList with multiple NMS patterns."""
-    segments = SegmentList([
-        # Manual signs
-        Segment(start=0.0, end=0.3, label="YOU", tier="gloss"),
-        Segment(start=0.3, end=0.6, label="GO", tier="gloss"),
-        Segment(start=0.6, end=1.0, label="STORE", tier="gloss"),
-        Segment(start=1.5, end=2.0, label="NOT", tier="gloss"),
-        Segment(start=2.0, end=2.5, label="WANT", tier="gloss"),
-        Segment(start=3.0, end=3.3, label="IF", tier="gloss"),
-        Segment(start=3.3, end=3.8, label="RAIN", tier="gloss"),
-        Segment(start=4.0, end=4.5, label="STAY", tier="gloss"),
-        Segment(start=4.5, end=5.0, label="HOME", tier="gloss"),
-        # Y/N question (raised brows over clause)
-        Segment(start=0.0, end=1.0, label="raised", tier="eyebrow"),
-        # Negation (headshake)
-        Segment(start=1.5, end=2.5, label="shake", tier="head"),
-        # Conditional (raised brows + forward lean)
-        Segment(start=3.0, end=5.0, label="raised", tier="eyebrow"),
-        Segment(start=3.0, end=3.8, label="forward", tier="body"),
-    ])
+    segments = SegmentList(
+        [
+            # Manual signs
+            Segment(start=0.0, end=0.3, label="YOU", tier="gloss"),
+            Segment(start=0.3, end=0.6, label="GO", tier="gloss"),
+            Segment(start=0.6, end=1.0, label="STORE", tier="gloss"),
+            Segment(start=1.5, end=2.0, label="NOT", tier="gloss"),
+            Segment(start=2.0, end=2.5, label="WANT", tier="gloss"),
+            Segment(start=3.0, end=3.3, label="IF", tier="gloss"),
+            Segment(start=3.3, end=3.8, label="RAIN", tier="gloss"),
+            Segment(start=4.0, end=4.5, label="STAY", tier="gloss"),
+            Segment(start=4.5, end=5.0, label="HOME", tier="gloss"),
+            # Y/N question (raised brows over clause)
+            Segment(start=0.0, end=1.0, label="raised", tier="eyebrow"),
+            # Negation (headshake)
+            Segment(start=1.5, end=2.5, label="shake", tier="head"),
+            # Conditional (raised brows + forward lean)
+            Segment(start=3.0, end=5.0, label="raised", tier="eyebrow"),
+            Segment(start=3.0, end=3.8, label="forward", tier="body"),
+        ]
+    )
     return segments
 
 
@@ -93,10 +96,12 @@ def empty_segments():
 @pytest.fixture
 def no_nms_segments():
     """Create a SegmentList with only manual signs."""
-    return SegmentList([
-        Segment(start=0.0, end=0.5, label="HELLO", tier="gloss"),
-        Segment(start=0.5, end=1.0, label="WORLD", tier="gloss"),
-    ])
+    return SegmentList(
+        [
+            Segment(start=0.0, end=0.5, label="HELLO", tier="gloss"),
+            Segment(start=0.5, end=1.0, label="WORLD", tier="gloss"),
+        ]
+    )
 
 
 # ============================================================================
@@ -642,14 +647,14 @@ class TestIntegration:
             stats = nms_duration_stats(complex_segments, tier)
             assert stats.nms_tier == tier
 
-            scope = analyze_nms_scope(complex_segments, tier, "gloss")
-            timing = analyze_nms_timing(complex_segments, tier, "gloss")
+            analyze_nms_scope(complex_segments, tier, "gloss")
+            analyze_nms_timing(complex_segments, tier, "gloss")
 
         # Detect patterns
-        patterns = detect_grammatical_patterns(complex_segments)
+        detect_grammatical_patterns(complex_segments)
 
         # Get co-occurrence
-        cooc = analyze_nms_cooccurrence(complex_segments, "gloss")
+        analyze_nms_cooccurrence(complex_segments, "gloss")
 
         # All should succeed without errors
         assert True

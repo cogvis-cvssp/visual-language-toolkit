@@ -22,8 +22,8 @@ def derive_participant_id(h5_path: str, media_path: str = "") -> str:
         if not p:
             continue
         stem = Path(p).stem
-        stem = re.sub(r'_nlf$', '', stem)
-        m = re.match(r'^([A-Z]+\d+)', stem)
+        stem = re.sub(r"_nlf$", "", stem)
+        m = re.match(r"^([A-Z]+\d+)", stem)
         if m:
             return m.group(1)
     return Path(h5_path).stem
@@ -38,8 +38,14 @@ ELAN_CV_DEFS = {
     "CV_EYEBROW_RAISE": ["eyebrow raise"],
     "CV_EYEBROW_FURROW": ["eyebrow furrow"],
     "CV_GAZE": [
-        "gaze up", "gaze down", "gaze left", "gaze right",
-        "gaze up-left", "gaze up-right", "gaze down-left", "gaze down-right",
+        "gaze up",
+        "gaze down",
+        "gaze left",
+        "gaze right",
+        "gaze up-left",
+        "gaze up-right",
+        "gaze down-left",
+        "gaze down-right",
         "gaze shift",
     ],
     "CV_EYE_SQUINT": ["eye squint"],
@@ -63,29 +69,40 @@ def clean_label(tier: str, raw_label: str) -> str:
     label_lower = raw_label.lower().strip()
     _LABEL_MAP = {
         "blink": "blink",
-        "nod": "nod", "single nod": "single nod",
-        "shake": "shake", "single shake": "single shake",
-        "tilt-left": "tilt-left", "tilt-right": "tilt-right",
-        "tilt left": "tilt-left", "tilt right": "tilt-right",
-        "mouth open": "mouth movement", "mouth-open": "mouth movement",
-        "mouth movement": "mouth movement", "lip movement": "mouth movement",
-        "eyebrow raise": "eyebrow raise", "eyebrow-raise": "eyebrow raise",
-        "eyebrow furrow": "eyebrow furrow", "eyebrow-furrow": "eyebrow furrow",
-        "gaze up": "gaze up", "gaze down": "gaze down",
-        "gaze left": "gaze left", "gaze right": "gaze right",
-        "gaze up-left": "gaze up-left", "gaze up-right": "gaze up-right",
-        "gaze down-left": "gaze down-left", "gaze down-right": "gaze down-right",
+        "nod": "nod",
+        "single nod": "single nod",
+        "shake": "shake",
+        "single shake": "single shake",
+        "tilt-left": "tilt-left",
+        "tilt-right": "tilt-right",
+        "tilt left": "tilt-left",
+        "tilt right": "tilt-right",
+        "mouth open": "mouth movement",
+        "mouth-open": "mouth movement",
+        "mouth movement": "mouth movement",
+        "lip movement": "mouth movement",
+        "eyebrow raise": "eyebrow raise",
+        "eyebrow-raise": "eyebrow raise",
+        "eyebrow furrow": "eyebrow furrow",
+        "eyebrow-furrow": "eyebrow furrow",
+        "gaze up": "gaze up",
+        "gaze down": "gaze down",
+        "gaze left": "gaze left",
+        "gaze right": "gaze right",
+        "gaze up-left": "gaze up-left",
+        "gaze up-right": "gaze up-right",
+        "gaze down-left": "gaze down-left",
+        "gaze down-right": "gaze down-right",
         "gaze shift": "gaze shift",
         "eye squint": "eye squint",
     }
     if label_lower in _LABEL_MAP:
         return _LABEL_MAP[label_lower]
-    cleaned = re.sub(r'\s*(conf|prom|prominence|confidence)=\S*', '', raw_label).strip()
+    cleaned = re.sub(r"\s*(conf|prom|prominence|confidence)=\S*", "", raw_label).strip()
     return cleaned if cleaned else raw_label
 
 
-def export_csv(blinks: list[BlinkEvent], path: str,
-               nms_events: list[NMSEvent] | None = None):
+def export_csv(blinks: list[BlinkEvent], path: str, nms_events: list[NMSEvent] | None = None):
     """Write blink and NMS events to CSV."""
     if not blinks and not nms_events:
         return
@@ -112,8 +129,7 @@ def export_csv(blinks: list[BlinkEvent], path: str,
     logger.info("Exported %d events to %s", total, path)
 
 
-def export_json(blinks: list[BlinkEvent], path: str,
-                nms_events: list[NMSEvent] | None = None):
+def export_json(blinks: list[BlinkEvent], path: str, nms_events: list[NMSEvent] | None = None):
     """Write blink and NMS events to JSON."""
     data = {"blinks": [asdict(b) for b in blinks]}
     if nms_events:
@@ -124,40 +140,55 @@ def export_json(blinks: list[BlinkEvent], path: str,
     logger.info("Exported %d events to %s", total, path)
 
 
-def export_elan(blinks: list[BlinkEvent], path: str,
-                media_path: str = "", fps: float = FPS,
-                nms_events: list[NMSEvent] | None = None,
-                participant_id: str | None = None,
-                h5_path: str = ""):
+def export_elan(
+    blinks: list[BlinkEvent],
+    path: str,
+    media_path: str = "",
+    fps: float = FPS,
+    nms_events: list[NMSEvent] | None = None,
+    participant_id: str | None = None,
+    h5_path: str = "",
+):
     """Write annotations to an ELAN (.eaf) file with BSL corpus conventions."""
     if not blinks and not nms_events:
         return
 
     pid = participant_id or derive_participant_id(h5_path, media_path)
 
-    doc = ET.Element("ANNOTATION_DOCUMENT", {
-        "AUTHOR": "nms_annotator",
-        "DATE": datetime.datetime.now().isoformat(),
-        "FORMAT": "3.0",
-        "VERSION": "3.0",
-        "xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
-        "xsi:noNamespaceSchemaLocation":
-            "http://www.mpi.nl/tools/elan/EAFv3.0.xsd",
-    })
+    doc = ET.Element(
+        "ANNOTATION_DOCUMENT",
+        {
+            "AUTHOR": "nms_annotator",
+            "DATE": datetime.datetime.now().isoformat(),
+            "FORMAT": "3.0",
+            "VERSION": "3.0",
+            "xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+            "xsi:noNamespaceSchemaLocation": "http://www.mpi.nl/tools/elan/EAFv3.0.xsd",
+        },
+    )
 
-    header = ET.SubElement(doc, "HEADER", {
-        "MEDIA_FILE": "",
-        "TIME_UNITS": "milliseconds",
-    })
+    header = ET.SubElement(
+        doc,
+        "HEADER",
+        {
+            "MEDIA_FILE": "",
+            "TIME_UNITS": "milliseconds",
+        },
+    )
     if media_path:
         ext = Path(media_path).suffix.lower()
-        mime = {".mp4": "video/mp4", ".mov": "video/quicktime",
-                ".avi": "video/x-msvideo"}.get(ext, "video/mp4")
-        ET.SubElement(header, "MEDIA_DESCRIPTOR", {
-            "MEDIA_URL": f"file://{media_path}",
-            "MIME_TYPE": mime,
-            "RELATIVE_MEDIA_URL": "",
-        })
+        mime = {".mp4": "video/mp4", ".mov": "video/quicktime", ".avi": "video/x-msvideo"}.get(
+            ext, "video/mp4"
+        )
+        ET.SubElement(
+            header,
+            "MEDIA_DESCRIPTOR",
+            {
+                "MEDIA_URL": f"file://{media_path}",
+                "MIME_TYPE": mime,
+                "RELATIVE_MEDIA_URL": "",
+            },
+        )
 
     all_annotations = []
 
@@ -175,18 +206,34 @@ def export_elan(blinks: list[BlinkEvent], path: str,
 
     time_order = ET.SubElement(doc, "TIME_ORDER")
     for i, (_, start_ms, end_ms, _) in enumerate(all_annotations):
-        ET.SubElement(time_order, "TIME_SLOT", {
-            "TIME_SLOT_ID": f"ts{2 * i + 1}",
-            "TIME_VALUE": str(start_ms),
-        })
-        ET.SubElement(time_order, "TIME_SLOT", {
-            "TIME_SLOT_ID": f"ts{2 * i + 2}",
-            "TIME_VALUE": str(end_ms),
-        })
+        ET.SubElement(
+            time_order,
+            "TIME_SLOT",
+            {
+                "TIME_SLOT_ID": f"ts{2 * i + 1}",
+                "TIME_VALUE": str(start_ms),
+            },
+        )
+        ET.SubElement(
+            time_order,
+            "TIME_SLOT",
+            {
+                "TIME_SLOT_ID": f"ts{2 * i + 2}",
+                "TIME_VALUE": str(end_ms),
+            },
+        )
 
-    tier_order = ["BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT",
-                  "MOUTH-MOVEMENT", "EYEBROW-RAISE", "EYEBROW-FURROW", "EYE-GAZE",
-                  "EYE-SQUINT"]
+    tier_order = [
+        "BLINK",
+        "HEAD-NOD",
+        "HEAD-SHAKE",
+        "HEAD-TILT",
+        "MOUTH-MOVEMENT",
+        "EYEBROW-RAISE",
+        "EYEBROW-FURROW",
+        "EYE-GAZE",
+        "EYE-SQUINT",
+    ]
     tier_annotations: dict[str, list[int]] = {}
     for i, (tier_id, _, _, _) in enumerate(all_annotations):
         tier_annotations.setdefault(tier_id, []).append(i)
@@ -209,41 +256,63 @@ def export_elan(blinks: list[BlinkEvent], path: str,
             ann_counter += 1
             _, _, _, label = all_annotations[idx]
             ann = ET.SubElement(tier, "ANNOTATION")
-            alignable = ET.SubElement(ann, "ALIGNABLE_ANNOTATION", {
-                "ANNOTATION_ID": f"a{ann_counter}",
-                "CVE_REF": f"{cv_ref}_{label.replace(' ', '_').replace('-', '_')}" if cv_ref else "",
-                "TIME_SLOT_REF1": f"ts{2 * idx + 1}",
-                "TIME_SLOT_REF2": f"ts{2 * idx + 2}",
-            })
+            alignable = ET.SubElement(
+                ann,
+                "ALIGNABLE_ANNOTATION",
+                {
+                    "ANNOTATION_ID": f"a{ann_counter}",
+                    "CVE_REF": (
+                        f"{cv_ref}_{label.replace(' ', '_').replace('-', '_')}" if cv_ref else ""
+                    ),
+                    "TIME_SLOT_REF1": f"ts{2 * idx + 1}",
+                    "TIME_SLOT_REF2": f"ts{2 * idx + 2}",
+                },
+            )
             value = ET.SubElement(alignable, "ANNOTATION_VALUE")
             value.text = label
 
-    ET.SubElement(doc, "LINGUISTIC_TYPE", {
-        "GRAPHIC_REFERENCES": "false",
-        "LINGUISTIC_TYPE_ID": "nms_event_lt",
-        "TIME_ALIGNABLE": "true",
-    })
+    ET.SubElement(
+        doc,
+        "LINGUISTIC_TYPE",
+        {
+            "GRAPHIC_REFERENCES": "false",
+            "LINGUISTIC_TYPE_ID": "nms_event_lt",
+            "TIME_ALIGNABLE": "true",
+        },
+    )
 
-    ET.SubElement(doc, "LOCALE", {
-        "COUNTRY_CODE": "GB",
-        "LANGUAGE_CODE": "sgn",
-    })
+    ET.SubElement(
+        doc,
+        "LOCALE",
+        {
+            "COUNTRY_CODE": "GB",
+            "LANGUAGE_CODE": "sgn",
+        },
+    )
 
     for cv_id, entries in ELAN_CV_DEFS.items():
         tier_for_cv = [t for t, cv in TIER_CV_MAP.items() if cv == cv_id]
         if not any(t in tier_annotations for t in tier_for_cv):
             continue
         cv = ET.SubElement(doc, "CONTROLLED_VOCABULARY", {"CV_ID": cv_id})
-        ET.SubElement(cv, "DESCRIPTION", {
-            "LANG_REF": "sgn",
-        }).text = f"NMS labels for {cv_id.replace('CV_', '').replace('_', ' ').lower()}"
+        ET.SubElement(
+            cv,
+            "DESCRIPTION",
+            {
+                "LANG_REF": "sgn",
+            },
+        ).text = f"NMS labels for {cv_id.replace('CV_', '').replace('_', ' ').lower()}"
         for entry_val in entries:
             cve_id = f"{cv_id}_{entry_val.replace(' ', '_').replace('-', '_')}"
             cve = ET.SubElement(cv, "CV_ENTRY_ML", {"CVE_ID": cve_id})
-            ET.SubElement(cve, "CVE_VALUE", {
-                "DESCRIPTION": entry_val,
-                "LANG_REF": "sgn",
-            }).text = entry_val
+            ET.SubElement(
+                cve,
+                "CVE_VALUE",
+                {
+                    "DESCRIPTION": entry_val,
+                    "LANG_REF": "sgn",
+                },
+            ).text = entry_val
 
     rough = ET.tostring(doc, encoding="unicode", xml_declaration=False)
     parsed = minidom.parseString(rough)

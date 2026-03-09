@@ -119,9 +119,7 @@ async def chat_endpoint(req: ChatRequest) -> ChatResponse:
     try:
         db = _get_corpus_db()
     except HTTPException:
-        return ChatResponse(
-            error="No active workspace. Please select a workspace first."
-        )
+        return ChatResponse(error="No active workspace. Please select a workspace first.")
 
     # Gather all workspace DBs for cross-corpus awareness
     try:
@@ -134,8 +132,14 @@ async def chat_endpoint(req: ChatRequest) -> ChatResponse:
         from vltk.llm.agent import chat
 
         result = await asyncio.to_thread(
-            chat, db, messages, api_key, model, provider,
-            all_dbs, active_name,
+            chat,
+            db,
+            messages,
+            api_key,
+            model,
+            provider,
+            all_dbs,
+            active_name,
         )
 
         return ChatResponse(
@@ -157,7 +161,9 @@ async def chat_endpoint(req: ChatRequest) -> ChatResponse:
                 )
             return ChatResponse(error=f"{key_label} rate limit reached. Please wait and try again.")
         if "APIError" in err_type or "APIConnectionError" in err_type:
-            return ChatResponse(error=f"Could not connect to {key_label}. Check your internet connection.")
+            return ChatResponse(
+                error=f"Could not connect to {key_label}. Check your internet connection."
+            )
 
         logger.exception("Chat error")
         return ChatResponse(error=safe_error_detail("Chat failed", e))

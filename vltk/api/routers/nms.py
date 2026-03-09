@@ -12,7 +12,6 @@ from __future__ import annotations
 import asyncio
 import logging
 from dataclasses import asdict
-from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -225,7 +224,9 @@ async def detect_single(body: NMSDetectRequest):
         export_paths = {}
         if body.format:
             export_paths = export_results(
-                blinks, nms_events, str(h5_path),
+                blinks,
+                nms_events,
+                str(h5_path),
                 output_dir=body.output_dir,
                 formats=body.format,
                 participant_id=body.participant_id,
@@ -326,7 +327,9 @@ async def detect_batch(body: BatchNMSDetectRequest):
                 export_paths = {}
                 if body.format:
                     export_paths = export_results(
-                        blinks, nms_events, str(h5_file),
+                        blinks,
+                        nms_events,
+                        str(h5_file),
                         output_dir=body.output_dir,
                         formats=body.format,
                     )

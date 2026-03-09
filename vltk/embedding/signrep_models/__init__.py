@@ -7,15 +7,15 @@ This module contains the SignRep model architecture including:
 - Video augmentation transforms
 """
 
-from vltk.embedding.signrep_models.final_model import Model as SignRepModel
+from vltk.embedding.signrep_models.augmentation import Transformation
 from vltk.embedding.signrep_models.backbones import (
     Hiera,
     HieraClsToken,
     MaskedAutoencoderHiera,
     mae_hiera_base_16x224,
 )
+from vltk.embedding.signrep_models.final_model import Model as SignRepModel
 from vltk.embedding.signrep_models.heads import ProjectionModel
-from vltk.embedding.signrep_models.augmentation import Transformation
 
 __all__ = [
     "SignRepModel",

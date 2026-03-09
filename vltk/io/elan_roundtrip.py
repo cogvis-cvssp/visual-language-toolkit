@@ -44,6 +44,7 @@ except ImportError:
 # Return-type dataclasses
 # ---------------------------------------------------------------------------
 
+
 @dataclass(frozen=True)
 class TierInfo:
     """Metadata about a single ELAN tier."""
@@ -61,14 +62,15 @@ class SegmentInfo:
 
     annotation_id: str
     tier: str
-    start: float   # seconds
-    end: float      # seconds
+    start: float  # seconds
+    end: float  # seconds
     label: str
 
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _ms_to_sec(ms: int) -> float:
     return ms / 1000.0
@@ -96,6 +98,7 @@ def _get_mime_type(path: Path) -> str:
 # Main class
 # ---------------------------------------------------------------------------
 
+
 class ElanDocument:
     """XML-preserving ELAN .eaf document wrapper.
 
@@ -115,7 +118,7 @@ class ElanDocument:
         self._file_mtime = file_mtime
 
         # Build indices
-        self._time_slots: dict[str, int] = {}   # slot_id -> ms
+        self._time_slots: dict[str, int] = {}  # slot_id -> ms
         self._next_ts_id: int = 1
         self._next_ann_id: int = 1
         self._index_time_slots()
@@ -164,13 +167,9 @@ class ElanDocument:
         if video_path is not None:
             video_path = Path(video_path)
             media_desc = ET.SubElement(header, "MEDIA_DESCRIPTOR")
-            media_desc.set(
-                "MEDIA_URL", f"file:///{video_path.absolute()}"
-            )
+            media_desc.set("MEDIA_URL", f"file:///{video_path.absolute()}")
             media_desc.set("MIME_TYPE", _get_mime_type(video_path))
-            media_desc.set(
-                "RELATIVE_MEDIA_URL", f"./{video_path.name}"
-            )
+            media_desc.set("RELATIVE_MEDIA_URL", f"./{video_path.name}")
 
         ET.SubElement(root, "TIME_ORDER")
 
@@ -248,10 +247,7 @@ class ElanDocument:
     def _remove_ts_if_orphaned(self, slot_id: str) -> None:
         """Remove a time slot element if no annotation references it."""
         for ann in self._root.iter("ALIGNABLE_ANNOTATION"):
-            if (
-                ann.get("TIME_SLOT_REF1") == slot_id
-                or ann.get("TIME_SLOT_REF2") == slot_id
-            ):
+            if ann.get("TIME_SLOT_REF1") == slot_id or ann.get("TIME_SLOT_REF2") == slot_id:
                 return  # still referenced
         # Remove from XML
         time_order = self._time_order()
@@ -303,14 +299,10 @@ class ElanDocument:
             result.append(
                 TierInfo(
                     name=tid,
-                    linguistic_type=tier.get(
-                        "LINGUISTIC_TYPE_REF", ""
-                    ),
+                    linguistic_type=tier.get("LINGUISTIC_TYPE_REF", ""),
                     participant=tier.get("PARTICIPANT", ""),
                     annotator=tier.get("ANNOTATOR", ""),
-                    segment_count=len(
-                        tier.findall(".//ALIGNABLE_ANNOTATION")
-                    ),
+                    segment_count=len(tier.findall(".//ALIGNABLE_ANNOTATION")),
                 )
             )
         return result
@@ -465,9 +457,7 @@ class ElanDocument:
         Tier names not in *order* are appended at the end in their
         original order.
         """
-        existing = {
-            t.get("TIER_ID"): t for t in self._root.findall("TIER")
-        }
+        existing = {t.get("TIER_ID"): t for t in self._root.findall("TIER")}
         # Remove all tiers from root
         for t in list(self._root.findall("TIER")):
             self._root.remove(t)
@@ -527,8 +517,7 @@ class ElanDocument:
             dest = self._path
         else:
             raise ValueError(
-                "No path specified and document was created with new(). "
-                "Pass a path to save()."
+                "No path specified and document was created with new(). " "Pass a path to save()."
             )
 
         if auto_version:
@@ -539,9 +528,7 @@ class ElanDocument:
         # Use XML declaration
         ET.indent(self._tree, space="    ")
 
-        fd, tmp = tempfile.mkstemp(
-            dir=str(dest.parent), suffix=".eaf.tmp"
-        )
+        fd, tmp = tempfile.mkstemp(dir=str(dest.parent), suffix=".eaf.tmp")
         try:
             os.close(fd)
             self._tree.write(
@@ -578,10 +565,7 @@ class ElanDocument:
         for tier in self._root.findall("TIER"):
             for wrapper in tier.findall("ANNOTATION"):
                 align = wrapper.find("ALIGNABLE_ANNOTATION")
-                if (
-                    align is not None
-                    and align.get("ANNOTATION_ID") == ann_id
-                ):
+                if align is not None and align.get("ANNOTATION_ID") == ann_id:
                     return wrapper
         raise KeyError(f"Annotation wrapper not found: {ann_id!r}")
 
@@ -591,9 +575,7 @@ class ElanDocument:
             for ann in tier.findall(".//ALIGNABLE_ANNOTATION"):
                 if ann.get("ANNOTATION_ID") == ann_id:
                     return tier
-        raise KeyError(
-            f"No tier contains annotation: {ann_id!r}"
-        )
+        raise KeyError(f"No tier contains annotation: {ann_id!r}")
 
     def _ensure_linguistic_type(self, lt_id: str) -> None:
         """Add a LINGUISTIC_TYPE element if *lt_id* doesn't exist."""
@@ -619,6 +601,4 @@ class ElanDocument:
                 return candidate
             version += 1
             if version > 10000:
-                raise RuntimeError(
-                    f"Too many versions for {path}"
-                )
+                raise RuntimeError(f"Too many versions for {path}")

@@ -321,9 +321,7 @@ class TestMinimalPairs:
 
         # Should find MOTHER-FATHER as minimal pair
         assert len(pairs) >= 1
-        minimal_pair = next(
-            (p for p in pairs if {p.sign1, p.sign2} == {"FATHER", "MOTHER"}), None
-        )
+        minimal_pair = next((p for p in pairs if {p.sign1, p.sign2} == {"FATHER", "MOTHER"}), None)
         assert minimal_pair is not None
         assert minimal_pair.method == "phonological"
         assert minimal_pair.distance == 1

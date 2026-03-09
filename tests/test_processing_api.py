@@ -122,16 +122,12 @@ class TestProcessingStatus:
         assert data["type"] == "spots"
 
     def test_get_status_nonexistent_returns_404(self, client):
-        resp = client.get(
-            "/api/processing/status/nonexistent-id"
-        )
+        resp = client.get("/api/processing/status/nonexistent-id")
         assert resp.status_code == 404
 
     def test_get_status_unknown_uuid_returns_404(self, client):
         fake_id = str(uuid.uuid4())
-        resp = client.get(
-            f"/api/processing/status/{fake_id}"
-        )
+        resp = client.get(f"/api/processing/status/{fake_id}")
         assert resp.status_code == 404
 
 

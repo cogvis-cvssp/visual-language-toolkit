@@ -53,7 +53,7 @@ def sample_content():
 @pytest.fixture
 def sample_eaf_content():
     """Sample ELAN XML content."""
-    return '''<?xml version="1.0" encoding="UTF-8"?>
+    return """<?xml version="1.0" encoding="UTF-8"?>
 <ANNOTATION_DOCUMENT AUTHOR="Test" FORMAT="3.0">
     <HEADER MEDIA_FILE="" TIME_UNITS="milliseconds"/>
     <TIME_ORDER>
@@ -68,7 +68,7 @@ def sample_eaf_content():
         </ANNOTATION>
     </TIER>
     <LINGUISTIC_TYPE GRAPHIC_REFERENCES="false" LINGUISTIC_TYPE_ID="default-lt" TIME_ALIGNABLE="true"/>
-</ANNOTATION_DOCUMENT>'''
+</ANNOTATION_DOCUMENT>"""
 
 
 class TestAtomicWrite:
@@ -378,10 +378,12 @@ class TestFileLock:
 
         # Results should show no interleaving
         # Either start_1, end_1, start_2, end_2 or start_2, end_2, start_1, end_1
-        assert (
-            results == ["start_1", "end_1", "start_2", "end_2"]
-            or results == ["start_2", "end_2", "start_1", "end_1"]
-        )
+        assert results == ["start_1", "end_1", "start_2", "end_2"] or results == [
+            "start_2",
+            "end_2",
+            "start_1",
+            "end_1",
+        ]
 
 
 class TestCleanupOldVersions:
@@ -456,10 +458,12 @@ class TestSafeElanIntegration:
         from vltk.data.core import Segment, SegmentList
         from vltk.io.safe_write import safe_write_eaf
 
-        segments = SegmentList([
-            Segment(0.0, 1.5, "HELLO", tier="Gloss"),
-            Segment(1.5, 3.0, "WORLD", tier="Gloss"),
-        ])
+        segments = SegmentList(
+            [
+                Segment(0.0, 1.5, "HELLO", tier="Gloss"),
+                Segment(1.5, 3.0, "WORLD", tier="Gloss"),
+            ]
+        )
 
         path = temp_dir / "output.eaf"
         result = safe_write_eaf(segments, path)
@@ -474,9 +478,11 @@ class TestSafeElanIntegration:
         from vltk.data.core import Segment, SegmentList
         from vltk.io.safe_write import safe_write_eaf
 
-        segments = SegmentList([
-            Segment(0.0, 1.5, "TEST", tier="Gloss"),
-        ])
+        segments = SegmentList(
+            [
+                Segment(0.0, 1.5, "TEST", tier="Gloss"),
+            ]
+        )
 
         path = temp_dir / "output.eaf"
 
@@ -498,9 +504,11 @@ class TestSafeElanIntegration:
         source_path = temp_dir / "original.eaf"
         source_path.write_text(sample_eaf_content)
 
-        segments = SegmentList([
-            Segment(0.0, 0.5, "AI_SIGN", tier="AI_Tier"),
-        ])
+        segments = SegmentList(
+            [
+                Segment(0.0, 0.5, "AI_SIGN", tier="AI_Tier"),
+            ]
+        )
 
         result = safe_add_tier_to_eaf(
             source_path,

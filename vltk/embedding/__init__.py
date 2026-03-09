@@ -38,20 +38,20 @@ from vltk.embedding.pipeline import (
     get_pipeline,
 )
 from vltk.embedding.signrep import SignRepConfig, SignRepEmbedder
+
+# Also expose the model architecture for advanced usage
+from vltk.embedding.signrep_models import (
+    Hiera,
+    MaskedAutoencoderHiera,
+    ProjectionModel,
+    SignRepModel,
+    Transformation,
+)
 from vltk.embedding.similarity import (
     EmbeddingStore,
     SimilarityMatch,
     SimilaritySearch,
     compute_cosine_similarity,
-)
-
-# Also expose the model architecture for advanced usage
-from vltk.embedding.signrep_models import (
-    SignRepModel,
-    Hiera,
-    MaskedAutoencoderHiera,
-    ProjectionModel,
-    Transformation,
 )
 
 __all__ = [

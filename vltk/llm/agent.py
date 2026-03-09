@@ -151,8 +151,7 @@ def _build_metadata_context(db: CorpusDB) -> dict[str, Any] | None:
                     vals = db.get_metadata_values(key_name)
                     if isinstance(vals, list):
                         sample = [
-                            v.get("value", v) if isinstance(v, dict) else v
-                            for v in vals[:15]
+                            v.get("value", v) if isinstance(v, dict) else v for v in vals[:15]
                         ]
                         entry["sample_values"] = sample
                         entry["total_values"] = len(vals)
@@ -261,9 +260,7 @@ def _build_system_prompt(
                 total = key_info.get("total_values", len(values))
                 if total > 10:
                     more = f" ... ({total} total)"
-                parts.append(
-                    f"  - **{key}** ({count} files): {values_str}{more}"
-                )
+                parts.append(f"  - **{key}** ({count} files): {values_str}{more}")
 
     parts.append(
         "\n\n## Database schema\n\n"
@@ -350,14 +347,16 @@ def _dispatch_tool_call(
                 summary = ws_db.corpus_summary()
             except Exception:
                 summary = {}
-            result.append({
-                "name": ws_name,
-                "active": ws_name == active_name,
-                "total_files": summary.get("total_files", 0),
-                "total_segments": summary.get("total_segments", 0),
-                "vocabulary_size": summary.get("vocabulary_size", 0),
-                "signer_count": summary.get("signer_count", 0),
-            })
+            result.append(
+                {
+                    "name": ws_name,
+                    "active": ws_name == active_name,
+                    "total_files": summary.get("total_files", 0),
+                    "total_segments": summary.get("total_segments", 0),
+                    "vocabulary_size": summary.get("vocabulary_size", 0),
+                    "signer_count": summary.get("signer_count", 0),
+                }
+            )
         return {"workspaces": result, "active": active_name}
 
     if name == "query_other_workspace":
@@ -368,8 +367,11 @@ def _dispatch_tool_call(
             available = list(all_dbs.keys()) if all_dbs else []
             return {"error": f"Workspace '{ws_name}' not found. Available: {available}"}
         return _dispatch_tool_call(
-            all_dbs[ws_name], tool_name, tool_args,
-            all_dbs=all_dbs, active_name=active_name,
+            all_dbs[ws_name],
+            tool_name,
+            tool_args,
+            all_dbs=all_dbs,
+            active_name=active_name,
         )
 
     if name == "compare_cross_workspace":
@@ -405,43 +407,25 @@ def _dispatch_tool_call(
 
     dispatch = {
         "get_corpus_summary": lambda: db.corpus_summary(),
-        "search_glosses": lambda: db.search_glosses(
-            args["query"], args.get("limit", 100)
-        ),
+        "search_glosses": lambda: db.search_glosses(args["query"], args.get("limit", 100)),
         "get_top_glosses": lambda: db.top_glosses(args.get("limit", 50)),
-        "get_gloss_occurrences": lambda: db.find_gloss(
-            args["gloss"], args.get("signer_id")
-        ),
+        "get_gloss_occurrences": lambda: db.find_gloss(args["gloss"], args.get("signer_id")),
         "get_gloss_duration_stats": lambda: db.gloss_duration_stats(
             args["gloss"], args.get("signer_id")
         ),
-        "compare_signer_durations": lambda: db.compare_gloss_duration_by_signer(
-            args["gloss"]
-        ),
-        "get_concordance": lambda: db.concordance(
-            args["target"], args.get("window", 5)
-        ),
-        "get_ngrams": lambda: db.ngram_frequency(
-            args.get("n", 2), args.get("limit", 50)
-        ),
+        "compare_signer_durations": lambda: db.compare_gloss_duration_by_signer(args["gloss"]),
+        "get_concordance": lambda: db.concordance(args["target"], args.get("window", 5)),
+        "get_ngrams": lambda: db.ngram_frequency(args.get("n", 2), args.get("limit", 50)),
         "get_cooccurrence": lambda: db.cooccurrence(
             args["target"], args.get("window", 3), args.get("limit", 50)
         ),
-        "get_vocabulary_stats": lambda: db.vocabulary_stats(
-            args.get("limit", 500)
-        ),
-        "get_lexical_richness": lambda: db.lexical_richness(
-            args.get("mattr_window", 50)
-        ),
-        "get_transitions": lambda: db.sign_transitions(
-            args.get("top_n", 30)
-        ),
+        "get_vocabulary_stats": lambda: db.vocabulary_stats(args.get("limit", 500)),
+        "get_lexical_richness": lambda: db.lexical_richness(args.get("mattr_window", 50)),
+        "get_transitions": lambda: db.sign_transitions(args.get("top_n", 30)),
         "get_fluency_stats": lambda: db.fluency_stats(),
         "get_per_signer_fluency": lambda: db.per_signer_fluency(),
         "get_dashboard_stats": lambda: db.dashboard_stats(),
-        "get_frequency_distribution": lambda: db.frequency_distribution(
-            args.get("limit", 500)
-        ),
+        "get_frequency_distribution": lambda: db.frequency_distribution(args.get("limit", 500)),
         "get_duration_histogram": lambda: db.duration_histogram(
             args.get("bins", 30), args.get("max_ms", 3000)
         ),
@@ -454,9 +438,7 @@ def _dispatch_tool_call(
         "get_cooccurrence_matrix": lambda: db.cooccurrence_matrix(
             args.get("top_n", 30), args.get("window", 2)
         ),
-        "get_per_signer_richness": lambda: db.per_signer_richness(
-            args.get("mattr_window", 50)
-        ),
+        "get_per_signer_richness": lambda: db.per_signer_richness(args.get("mattr_window", 50)),
         "get_corpus_status": lambda: db.status(),
         "get_file_list": lambda: db.file_list(),
         "get_group_comparison": lambda: db.grouped_comparison(
@@ -479,7 +461,8 @@ def _dispatch_tool_call(
         ),
         "get_signers_per_file": lambda: db.signers_per_file(),
         "universal_search": lambda: db.universal_search(
-            args["query"], args.get("limit", 20),
+            args["query"],
+            args.get("limit", 20),
         ),
     }
 
@@ -557,23 +540,30 @@ def _chat_openai(
 
             _logger.info("Tool call: %s(%s)", fn_name, fn_args)
             result = _dispatch_tool_call(
-                db, fn_name, fn_args,
-                all_dbs=all_dbs, active_name=active_name,
+                db,
+                fn_name,
+                fn_args,
+                all_dbs=all_dbs,
+                active_name=active_name,
             )
             result_str = json.dumps(result, default=str)
 
-            all_tool_calls.append({
-                "name": fn_name,
-                "arguments": fn_args,
-                "result_preview": result_str[:200],
-                "result_data": result,
-            })
+            all_tool_calls.append(
+                {
+                    "name": fn_name,
+                    "arguments": fn_args,
+                    "result_preview": result_str[:200],
+                    "result_data": result,
+                }
+            )
 
-            full_messages.append({
-                "role": "tool",
-                "tool_call_id": tc.id,
-                "content": result_str,
-            })
+            full_messages.append(
+                {
+                    "role": "tool",
+                    "tool_call_id": tc.id,
+                    "content": result_str,
+                }
+            )
 
     reply = ""
     if assistant_msg and assistant_msg.content:
@@ -626,12 +616,14 @@ def _chat_anthropic(
                 assistant_content.append({"type": "text", "text": block.text})
             elif block.type == "tool_use":
                 tool_use_blocks.append(block)
-                assistant_content.append({
-                    "type": "tool_use",
-                    "id": block.id,
-                    "name": block.name,
-                    "input": block.input,
-                })
+                assistant_content.append(
+                    {
+                        "type": "tool_use",
+                        "id": block.id,
+                        "name": block.name,
+                        "input": block.input,
+                    }
+                )
 
         anth_messages.append({"role": "assistant", "content": assistant_content})
 
@@ -645,23 +637,30 @@ def _chat_anthropic(
 
             _logger.info("Tool call: %s(%s)", fn_name, fn_args)
             result = _dispatch_tool_call(
-                db, fn_name, fn_args,
-                all_dbs=all_dbs, active_name=active_name,
+                db,
+                fn_name,
+                fn_args,
+                all_dbs=all_dbs,
+                active_name=active_name,
             )
             result_str = json.dumps(result, default=str)
 
-            all_tool_calls.append({
-                "name": fn_name,
-                "arguments": fn_args,
-                "result_preview": result_str[:200],
-                "result_data": result,
-            })
+            all_tool_calls.append(
+                {
+                    "name": fn_name,
+                    "arguments": fn_args,
+                    "result_preview": result_str[:200],
+                    "result_data": result,
+                }
+            )
 
-            tool_results.append({
-                "type": "tool_result",
-                "tool_use_id": block.id,
-                "content": result_str,
-            })
+            tool_results.append(
+                {
+                    "type": "tool_result",
+                    "tool_use_id": block.id,
+                    "content": result_str,
+                }
+            )
 
         anth_messages.append({"role": "user", "content": tool_results})
 
@@ -773,14 +772,20 @@ def chat(
 
     if provider == "anthropic":
         return _chat_anthropic(
-            db, messages, api_key, model,
+            db,
+            messages,
+            api_key,
+            model,
             system_prompt=system_prompt,
             all_dbs=all_dbs,
             active_name=active_workspace,
             tools=anthropic_tools,
         )
     return _chat_openai(
-        db, messages, api_key, model,
+        db,
+        messages,
+        api_key,
+        model,
         system_prompt=system_prompt,
         all_dbs=all_dbs,
         active_name=active_workspace,

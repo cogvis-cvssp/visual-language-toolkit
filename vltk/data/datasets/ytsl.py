@@ -55,7 +55,9 @@ from vltk.data.datasets.base import BaseDataset
 _TIME_HMS_PATTERN = re.compile(r"(\d+):(\d+):(\d+)(?:\.(\d+))?")  # HH:MM:SS.mmm
 _TIME_MS_PATTERN = re.compile(r"(\d+):(\d+)(?:\.(\d+))?")  # MM:SS.mmm
 _TIME_CHECK_PATTERN = re.compile(r"\d+:\d+")  # Quick check for time line
-_VTT_TIME_PATTERN = re.compile(r"(\d+:\d+:\d+\.\d+|\d+:\d+\.\d+)\s*-->\s*(\d+:\d+:\d+\.\d+|\d+:\d+\.\d+)")
+_VTT_TIME_PATTERN = re.compile(
+    r"(\d+:\d+:\d+\.\d+|\d+:\d+\.\d+)\s*-->\s*(\d+:\d+:\d+\.\d+|\d+:\d+\.\d+)"
+)
 _SRT_TIME_PATTERN = re.compile(r"(\d+:\d+:\d+[,\.]\d+)\s*-->\s*(\d+:\d+:\d+[,\.]\d+)")
 
 

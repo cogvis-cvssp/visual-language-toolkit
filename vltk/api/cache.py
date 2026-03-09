@@ -15,9 +15,10 @@ import logging
 import threading
 import time
 from collections import OrderedDict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Generic, TypeVar
+from typing import Any, Generic, TypeVar
 
 logger = logging.getLogger(__name__)
 
@@ -305,7 +306,9 @@ class MetricCacheKey:
     params_hash: str
 
     def __hash__(self):
-        return hash((self.predictions_hash, self.references_hash, self.metric_name, self.params_hash))
+        return hash(
+            (self.predictions_hash, self.references_hash, self.metric_name, self.params_hash)
+        )
 
     def __eq__(self, other):
         if not isinstance(other, MetricCacheKey):

@@ -20,10 +20,11 @@ import os
 import re
 import shutil
 import tempfile
+from collections.abc import Callable
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -97,7 +98,7 @@ def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0):
         # Try to acquire lock with non-blocking first to check availability
         try:
             fcntl.flock(lock_file.fileno(), lock_type | fcntl.LOCK_NB)
-        except (IOError, OSError):
+        except OSError:
             # Lock not available, wait with timeout
             import time
 
@@ -106,7 +107,7 @@ def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0):
                 try:
                     fcntl.flock(lock_file.fileno(), lock_type | fcntl.LOCK_NB)
                     break
-                except (IOError, OSError):
+                except OSError:
                     time.sleep(0.1)
             else:
                 raise SafeWriteError(
@@ -121,14 +122,14 @@ def file_lock(path: Path, exclusive: bool = True, timeout: float = 10.0):
             try:
                 fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
                 lock_file.close()
-            except (IOError, OSError):
+            except OSError:
                 pass
 
             # Clean up lock file if we created it
             try:
                 if lock_path.exists():
                     lock_path.unlink()
-            except (IOError, OSError):
+            except OSError:
                 pass
 
 
@@ -486,7 +487,6 @@ def backup_file(
 
     # Ensure unique backup path (in case of rapid successive backups)
     counter = 1
-    original_backup_path = backup_path
     while backup_path.exists():
         backup_name = f"{path.stem}_backup_{timestamp}_{counter}{path.suffix}"
         backup_path = backup_dir / backup_name
@@ -828,9 +828,7 @@ def safe_add_tier_to_eaf(
                 suffix="_AI",
                 timestamp=True,
             )
-            logger.warning(
-                f"Output path same as source, auto-generating: {output_path}"
-            )
+            logger.warning(f"Output path same as source, auto-generating: {output_path}")
 
         # Check if output exists
         if output_path.exists():
@@ -937,7 +935,9 @@ def cleanup_old_backups(
     parent = base_path.parent
 
     # Find all backup files
-    backup_pattern = re.compile(rf"^{re.escape(stem)}_backup_\d{{8}}_\d{{6}}(_\d+)?{re.escape(suffix)}$")
+    backup_pattern = re.compile(
+        rf"^{re.escape(stem)}_backup_\d{{8}}_\d{{6}}(_\d+)?{re.escape(suffix)}$"
+    )
     to_delete: list[Path] = []
 
     cutoff_time = time.time() - (keep_days * 24 * 60 * 60)

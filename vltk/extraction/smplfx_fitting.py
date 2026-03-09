@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import logging
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple
 
@@ -38,7 +38,7 @@ def _align_smpl_translation(
         ``(N, 3)`` updated translation tensor.
     """
     fx1, fy1, cx1, cy1 = K_old[0, 0], K_old[1, 1], K_old[0, 2], K_old[1, 2]
-    fx2, fy2, cx2, cy2 = K_new[0, 0], K_new[1, 1], K_new[0, 2], K_new[1, 2]
+    fx2, _fy2, cx2, cy2 = K_new[0, 0], K_new[1, 1], K_new[0, 2], K_new[1, 2]
     t1x, t1y, t1z = transl[:, 0], transl[:, 1], transl[:, 2]
     t2z = t1z * (fx2 / fx1)
     t2x = t1x + (t1z / fx1) * (cx1 - cx2)
@@ -98,16 +98,8 @@ class SMPLFXFitter:
         expression = smplx_params.get("expression")
 
         num_betas = int(betas.shape[-1]) if isinstance(betas, torch.Tensor) else 10
-        num_betas_flame = (
-            int(shape.shape[-1])
-            if isinstance(shape, torch.Tensor)
-            else num_betas
-        )
-        num_expression = (
-            int(expression.shape[-1])
-            if isinstance(expression, torch.Tensor)
-            else 50
-        )
+        num_betas_flame = int(shape.shape[-1]) if isinstance(shape, torch.Tensor) else num_betas
+        num_expression = int(expression.shape[-1]) if isinstance(expression, torch.Tensor) else 50
 
         return convertSMPLX2SMPLFXKwargs(
             {
@@ -223,15 +215,15 @@ class SMPLFXFitter:
         h5_path = output_dir / "body_smplfx.h5"
 
         # -- 1. Load data through adapters --
+        from .smplfx_deps.extraction_utils import (
+            replaceKeypointsWeightsWithHandModelSuccess,
+        )
         from .smplfx_deps.h5_adapters import (
             load_depth_for_fitting,
             load_nlf_for_fitting,
             load_rtm_for_fitting,
             load_teaser_for_fitting,
             load_wilor_for_fitting,
-        )
-        from .smplfx_deps.extraction_utils import (
-            replaceKeypointsWeightsWithHandModelSuccess,
         )
         from .smplfx_deps.smplx_smoother_optimizer import SMPLXOptimizer
         from .smplfx_deps.utils import (
@@ -263,15 +255,11 @@ class SMPLFXFitter:
 
         # -- 2. Prepare 2D keypoints --
         if len(data_kpts["people"]) > 1:
-            logger.warning(
-                "Multiple people in RTM detections – using person_0 only."
-            )
-        kpts_2d = torch.from_numpy(
-            data_kpts["people"]["person_0"]["keypoints"]
-        ).float()
-        assert kpts_2d.shape[0] == num_frames, (
-            f"RTM frames ({kpts_2d.shape[0]}) != video frames ({num_frames})"
-        )
+            logger.warning("Multiple people in RTM detections – using person_0 only.")
+        kpts_2d = torch.from_numpy(data_kpts["people"]["person_0"]["keypoints"]).float()
+        assert (
+            kpts_2d.shape[0] == num_frames
+        ), f"RTM frames ({kpts_2d.shape[0]}) != video frames ({num_frames})"
 
         mapper = SMPLX2DJointMapper(
             with_hips=False,
@@ -302,9 +290,7 @@ class SMPLFXFitter:
         )
         for key in data_teaser["flame"]:
             if key != "shape":
-                smplx_init[key][data_teaser["successful_frames"]] = data_teaser[
-                    "flame"
-                ][key]
+                smplx_init[key][data_teaser["successful_frames"]] = data_teaser["flame"][key]
 
         smplx_init["body_pose"] = remapIndependentHandToBody(
             data_wilor.data["mano"]["global_orient_r"],
@@ -378,9 +364,7 @@ class SMPLFXFitter:
         else:
             resolution_hw = list(resolution_hw)
 
-        ks = intrinsic_matrix_from_field_of_view(
-            fov, resolution_hw, to_torch=True
-        )[None]
+        ks = intrinsic_matrix_from_field_of_view(fov, resolution_hw, to_torch=True)[None]
         rts = torch.eye(3, 4)[None]
 
         # -- 7. Fitting kwargs --
@@ -477,9 +461,7 @@ class SMPLFXFitter:
                 )
 
         elif cfg.depth_weight_loss > 0:
-            logger.warning(
-                "Depth weight > 0 but no depth H5 provided – depth loss disabled."
-            )
+            logger.warning("Depth weight > 0 but no depth H5 provided – depth loss disabled.")
 
         # -- 9. Run optimisation --
         logger.info("Starting SMPLFX optimisation (%d iters)...", cfg.max_iters)
@@ -539,15 +521,9 @@ class SMPLFXFitter:
         elif isinstance(payload, dict):
             smplx_params = payload
         else:
-            raise TypeError(
-                "Unsupported optimised SMPLFX payload type: "
-                f"{type(payload)}"
-            )
+            raise TypeError("Unsupported optimised SMPLFX payload type: " f"{type(payload)}")
         if not isinstance(smplx_params, dict):
-            raise TypeError(
-                "Expected dict for smplx params, got "
-                f"{type(smplx_params)}"
-            )
+            raise TypeError("Expected dict for smplx params, got " f"{type(smplx_params)}")
 
         smplx_kwargs = self._build_smplx_kwargs_from_params(smplx_params)
         location_features_pt = self._save_keypoints_h5(
@@ -643,8 +619,7 @@ class SMPLFXFitter:
             joints = out_body_centred.get("joints")
             if verts is None or joints is None:
                 logger.warning(
-                    "SMPLFX output missing vertices/joints; "
-                    "location_features.pt not generated."
+                    "SMPLFX output missing vertices/joints; " "location_features.pt not generated."
                 )
                 return None
 
@@ -691,8 +666,7 @@ class SMPLFXFitter:
             sampled_indices = [int(i) for i in sampled_indices if 0 <= int(i) < max_vert]
             if not sampled_indices:
                 logger.warning(
-                    "No valid sampled vertex indices found; "
-                    "location_features.pt not generated."
+                    "No valid sampled vertex indices found; " "location_features.pt not generated."
                 )
                 return None
 

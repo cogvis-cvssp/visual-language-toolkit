@@ -22,6 +22,4 @@ def find_video_path(h5_path: str, video_override: str | None = None) -> Path:
         if candidate.exists():
             return candidate
 
-    raise FileNotFoundError(
-        f"Cannot find video for {h5_path}. Use video_path to specify."
-    )
+    raise FileNotFoundError(f"Cannot find video for {h5_path}. Use video_path to specify.")

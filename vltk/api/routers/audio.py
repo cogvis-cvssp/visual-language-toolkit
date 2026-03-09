@@ -49,9 +49,12 @@ def _extract_audio_raw(video_path: Path) -> tuple[bytes, float]:
     # First get duration via ffprobe
     probe_cmd = [
         "ffprobe",
-        "-v", "error",
-        "-show_entries", "format=duration",
-        "-of", "default=noprint_wrappers=1:nokey=1",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
         str(video_path),
     ]
     try:
@@ -67,12 +70,18 @@ def _extract_audio_raw(video_path: Path) -> tuple[bytes, float]:
     # Extract raw audio
     cmd = [
         "ffmpeg",
-        "-i", str(video_path),
-        "-f", "f32le",
-        "-acodec", "pcm_f32le",
-        "-ac", "1",
-        "-ar", str(DEFAULT_SAMPLE_RATE),
-        "-v", "error",
+        "-i",
+        str(video_path),
+        "-f",
+        "f32le",
+        "-acodec",
+        "pcm_f32le",
+        "-ac",
+        "1",
+        "-ar",
+        str(DEFAULT_SAMPLE_RATE),
+        "-v",
+        "error",
         "-",
     ]
     try:
@@ -144,9 +153,7 @@ def _compute_peaks(raw_bytes: bytes, num_peaks: int) -> list[list[float]]:
 @router.get("/waveform", response_model=WaveformResponse)
 async def get_waveform(
     path: str = Query(..., description="Path to video file"),
-    samples: int = Query(
-        DEFAULT_NUM_PEAKS, ge=100, le=50000, description="Number of peak pairs"
-    ),
+    samples: int = Query(DEFAULT_NUM_PEAKS, ge=100, le=50000, description="Number of peak pairs"),
 ) -> WaveformResponse:
     """Extract audio waveform peaks from a video file.
 

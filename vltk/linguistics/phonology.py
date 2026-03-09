@@ -540,9 +540,7 @@ class PhonologicalForm:
         self.location = self._normalize_enum(self.location, Location)
         self.movement = self._normalize_enum(self.movement, Movement)
         self.orientation_palm = self._normalize_enum(self.orientation_palm, PalmOrientation)
-        self.orientation_fingers = self._normalize_enum(
-            self.orientation_fingers, FingerOrientation
-        )
+        self.orientation_fingers = self._normalize_enum(self.orientation_fingers, FingerOrientation)
 
         if self.handshape_nondom is not None:
             self.handshape_nondom = self._normalize_enum(self.handshape_nondom, Handshape)
@@ -600,7 +598,13 @@ class PhonologicalForm:
         Returns:
             List of parameter names (excluding None values and empty lists)
         """
-        params = ["handshape_dom", "location", "movement", "orientation_palm", "orientation_fingers"]
+        params = [
+            "handshape_dom",
+            "location",
+            "movement",
+            "orientation_palm",
+            "orientation_fingers",
+        ]
         if self.handshape_nondom is not None:
             params.append("handshape_nondom")
         if self.hand_arrangement is not None:
@@ -724,8 +728,7 @@ class PhonologicalForm:
         if not isinstance(other, PhonologicalForm):
             return NotImplemented
         return (
-            self._to_comparable(self.handshape_dom)
-            == self._to_comparable(other.handshape_dom)
+            self._to_comparable(self.handshape_dom) == self._to_comparable(other.handshape_dom)
             and self._to_comparable(self.handshape_nondom)
             == self._to_comparable(other.handshape_nondom)
             and self._to_comparable(self.location) == self._to_comparable(other.location)
@@ -829,9 +832,7 @@ class LinguisticSegment:
         if self.end < self.start:
             raise ValueError(f"end ({self.end}) must be >= start ({self.start})")
         if self.confidence is not None and not (0 <= self.confidence <= 1):
-            logger.warning(
-                "Confidence outside expected [0, 1] range: %.3f", self.confidence
-            )
+            logger.warning("Confidence outside expected [0, 1] range: %.3f", self.confidence)
 
     @property
     def duration(self) -> float:

@@ -1469,9 +1469,7 @@ class TestVideoManagement:
     def test_detach_video_hides_from_results(self, client, temp_dir):
         """Detaching a video should hide it from matches."""
         _create_files(temp_dir, ["v1.mp4", "v2.mp4"])
-        client.post(
-            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
-        )
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
 
         v1_path = str(temp_dir / "v1.mp4")
         resp = client.post("/api/workspace/detach-video", json={"video_path": v1_path})
@@ -1484,18 +1482,14 @@ class TestVideoManagement:
     def test_detach_video_does_not_delete_file(self, client, temp_dir):
         """Detaching should NOT delete the file from disk."""
         files = _create_files(temp_dir, ["v1.mp4"])
-        client.post(
-            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
-        )
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         client.post("/api/workspace/detach-video", json={"video_path": str(files[0])})
         assert files[0].exists()
 
     def test_reattach_video_shows_in_results(self, client, temp_dir):
         """Reattaching a video should make it visible again."""
         _create_files(temp_dir, ["v1.mp4", "v2.mp4"])
-        client.post(
-            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
-        )
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
 
         v1_path = str(temp_dir / "v1.mp4")
         client.post("/api/workspace/detach-video", json={"video_path": v1_path})
@@ -1516,13 +1510,9 @@ class TestVideoManagement:
         ext_video.touch()
         api_deps.ALLOWED_ROOTS.append(sub.resolve())
 
-        client.post(
-            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
-        )
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
 
-        resp = client.post(
-            "/api/workspace/add-video", json={"video_path": str(ext_video)}
-        )
+        resp = client.post("/api/workspace/add-video", json={"video_path": str(ext_video)})
         assert resp.status_code == 200
         data = resp.json()
         video_paths = [m["video"]["path"] for m in data["matches"]]
@@ -1531,9 +1521,7 @@ class TestVideoManagement:
     def test_scan_respects_detached_flag(self, client, temp_dir):
         """After detaching, rescan should still exclude the video."""
         _create_files(temp_dir, ["v1.mp4", "v2.mp4"])
-        client.post(
-            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
-        )
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
 
         v1_path = str(temp_dir / "v1.mp4")
         client.post("/api/workspace/detach-video", json={"video_path": v1_path})
@@ -1545,9 +1533,7 @@ class TestVideoManagement:
     def test_rescan_discovers_new_videos(self, client, temp_dir):
         """Rescan should pick up newly added files."""
         _create_files(temp_dir, ["v1.mp4"])
-        client.post(
-            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
-        )
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         assert client.get("/api/workspace/status").json()["counts"]["videos"] == 1
 
         _create_files(temp_dir, ["v2.mp4"])
@@ -1557,9 +1543,7 @@ class TestVideoManagement:
     def test_rescan_preserves_detached_state(self, client, temp_dir):
         """Detached state should persist across rescans."""
         _create_files(temp_dir, ["v1.mp4", "v2.mp4"])
-        client.post(
-            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
-        )
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         v1_path = str(temp_dir / "v1.mp4")
         client.post("/api/workspace/detach-video", json={"video_path": v1_path})
 
@@ -1572,15 +1556,11 @@ class TestVideoManagement:
     def test_add_video_ref_duplicate_ignored(self, client, temp_dir):
         """Adding an already-referenced video should not duplicate it."""
         _create_files(temp_dir, ["v1.mp4"])
-        client.post(
-            "/api/workspace/scan", json={"path": str(temp_dir), "recursive": False}
-        )
+        client.post("/api/workspace/scan", json={"path": str(temp_dir), "recursive": False})
         v1_path = str(temp_dir / "v1.mp4")
 
         # Add same video again
-        resp = client.post(
-            "/api/workspace/add-video", json={"video_path": v1_path}
-        )
+        resp = client.post("/api/workspace/add-video", json={"video_path": v1_path})
         assert resp.status_code == 200
         data = resp.json()
         assert data["counts"]["videos"] == 1  # not duplicated
@@ -1646,14 +1626,18 @@ class TestMigration:
         ws_module._VLTK_DIR.mkdir(parents=True, exist_ok=True)
         with open(ws_module.WORKSPACE_JSON, "w") as f:
             json.dump({"path": "/old"}, f)
-        new_data = {"version": 1, "active_workspace": "Custom", "workspaces": {
-            "Custom": {
-                "name": "Custom",
-                "folder_path": "/new",
-                "created_at": "2026-01-01",
-                "last_accessed": "2026-01-01",
-            }
-        }}
+        new_data = {
+            "version": 1,
+            "active_workspace": "Custom",
+            "workspaces": {
+                "Custom": {
+                    "name": "Custom",
+                    "folder_path": "/new",
+                    "created_at": "2026-01-01",
+                    "last_accessed": "2026-01-01",
+                }
+            },
+        }
         with open(ws_module.WORKSPACES_JSON, "w") as f:
             json.dump(new_data, f)
 

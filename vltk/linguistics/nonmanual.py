@@ -124,17 +124,13 @@ class NMSCooccurrenceResult:
             "pmi_results": self.pmi_results,
         }
 
-    def top_associations_for_sign(
-        self, sign: str, n: int = 10
-    ) -> list[tuple[str, float]]:
+    def top_associations_for_sign(self, sign: str, n: int = 10) -> list[tuple[str, float]]:
         """Get top NMS associations for a manual sign."""
         if sign not in self.manual_to_nms:
             return []
         return sorted(self.manual_to_nms[sign], key=lambda x: -x[1])[:n]
 
-    def top_associations_for_nms(
-        self, nms: str, n: int = 10
-    ) -> list[tuple[str, float]]:
+    def top_associations_for_nms(self, nms: str, n: int = 10) -> list[tuple[str, float]]:
         """Get top manual sign associations for an NMS."""
         if nms not in self.nms_to_manual:
             return []
@@ -162,9 +158,7 @@ class NMSScopeResult:
             "single_sign_count": self.single_sign_count,
             "multi_sign_count": self.multi_sign_count,
             "single_sign_ratio": (
-                self.single_sign_count / self.total_nms_spans
-                if self.total_nms_spans > 0
-                else 0.0
+                self.single_sign_count / self.total_nms_spans if self.total_nms_spans > 0 else 0.0
             ),
         }
 
@@ -269,9 +263,7 @@ class NMSTimingResult:
             "coincident_count": self.coincident_count,
             "total_comparisons": self.total_comparisons,
             "nms_leads_ratio": (
-                self.nms_leads_count / self.total_comparisons
-                if self.total_comparisons > 0
-                else 0.0
+                self.nms_leads_count / self.total_comparisons if self.total_comparisons > 0 else 0.0
             ),
         }
 
@@ -325,9 +317,7 @@ def _normalize_tier_name(tier: str) -> str | None:
     return None
 
 
-def _find_matching_tier(
-    available_tiers: list[str], tier_aliases: list[str]
-) -> str | None:
+def _find_matching_tier(available_tiers: list[str], tier_aliases: list[str]) -> str | None:
     """
     Find a tier from available_tiers that matches any of the aliases.
 
@@ -346,9 +336,7 @@ def _find_matching_tier(
     return None
 
 
-def _get_nms_tiers(
-    segments: SegmentList, nms_tiers: list[str] | None = None
-) -> list[str]:
+def _get_nms_tiers(segments: SegmentList, nms_tiers: list[str] | None = None) -> list[str]:
     """
     Get the NMS tiers to analyze.
 
@@ -426,9 +414,7 @@ def analyze_nms_cooccurrence(
 
     # Check manual tier exists
     if manual_tier not in available_tiers:
-        logger.warning(
-            f"Manual tier '{manual_tier}' not found. Available: {available_tiers}"
-        )
+        logger.warning(f"Manual tier '{manual_tier}' not found. Available: {available_tiers}")
         return NMSCooccurrenceResult(
             manual_to_nms={},
             nms_to_manual={},
@@ -592,9 +578,7 @@ def analyze_nms_scope(
         )
 
     if manual_tier not in available_tiers:
-        logger.warning(
-            f"Manual tier '{manual_tier}' not found. Available: {available_tiers}"
-        )
+        logger.warning(f"Manual tier '{manual_tier}' not found. Available: {available_tiers}")
         return NMSScopeResult(
             avg_scope=0.0,
             scope_distribution={},
@@ -753,9 +737,7 @@ def detect_grammatical_patterns(
                         break
 
                 if gloss_tier and gloss_tier in tier_segments:
-                    overlapping = _get_overlapping_segments(
-                        nms_seg, tier_segments[gloss_tier]
-                    )
+                    overlapping = _get_overlapping_segments(nms_seg, tier_segments[gloss_tier])
                     manual_signs = [s.label or "" for s in overlapping if s.label]
 
                 # Adjust confidence based on manual sign hints
@@ -817,9 +799,7 @@ def nms_duration_stats(
     available_tiers = segments.tiers
 
     if nms_tier not in available_tiers:
-        logger.warning(
-            f"NMS tier '{nms_tier}' not found. Available: {available_tiers}"
-        )
+        logger.warning(f"NMS tier '{nms_tier}' not found. Available: {available_tiers}")
         return NMSDurationStats(
             nms_tier=nms_tier,
             count=0,
@@ -1078,12 +1058,14 @@ def analyze_nms_inventory(
 
                 # Store examples
                 if len(examples_by_label[seg.label]) < max_examples_per_label:
-                    examples_by_label[seg.label].append({
-                        "tier": tier,
-                        "start": seg.start,
-                        "end": seg.end,
-                        "duration": seg.duration,
-                    })
+                    examples_by_label[seg.label].append(
+                        {
+                            "tier": tier,
+                            "start": seg.start,
+                            "end": seg.end,
+                            "duration": seg.duration,
+                        }
+                    )
 
         tier_inventories[tier] = dict(tier_counter)
 
@@ -1095,9 +1077,7 @@ def analyze_nms_inventory(
         combination_counts: Counter = Counter()
 
         # Get all segments with their tiers
-        tier_seg_lists = {
-            tier: list(segments.filter_by_tier(tier)) for tier in detected_nms_tiers
-        }
+        tier_seg_lists = {tier: list(segments.filter_by_tier(tier)) for tier in detected_nms_tiers}
 
         # For each segment in first tier, find overlapping segments in other tiers
         base_tier = detected_nms_tiers[0]
@@ -1108,9 +1088,7 @@ def analyze_nms_inventory(
             combo_parts = [(base_tier, base_seg.label)]
 
             for other_tier in detected_nms_tiers[1:]:
-                overlapping = _get_overlapping_segments(
-                    base_seg, tier_seg_lists[other_tier]
-                )
+                overlapping = _get_overlapping_segments(base_seg, tier_seg_lists[other_tier])
                 for other_seg in overlapping:
                     if other_seg.label:
                         combo_parts.append((other_tier, other_seg.label))
@@ -1122,10 +1100,12 @@ def analyze_nms_inventory(
 
         # Convert to list format
         for combo, count in combination_counts.most_common(20):
-            cross_tier_combinations.append({
-                "components": [{"tier": t, "label": l} for t, l in combo],
-                "count": count,
-            })
+            cross_tier_combinations.append(
+                {
+                    "components": [{"tier": t, "label": l} for t, l in combo],
+                    "count": count,
+                }
+            )
 
     total_tokens = sum(overall_freq.values())
     total_types = len(overall_freq)

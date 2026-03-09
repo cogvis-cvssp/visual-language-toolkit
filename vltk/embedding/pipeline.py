@@ -29,15 +29,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import albumentations as A
 import cv2
 import numpy as np
 import torch
 import torch.nn.functional as F
+from albumentations.pytorch.transforms import ToTensorV2
 from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
-
-import albumentations as A
-from albumentations.pytorch.transforms import ToTensorV2
 
 logger = logging.getLogger(__name__)
 
@@ -223,7 +222,8 @@ class SpottingResult:
         Returns:
             Path to the saved EAF file.
         """
-        from xml.etree.ElementTree import Element, SubElement, ElementTree, indent as xml_indent
+        from xml.etree.ElementTree import Element, ElementTree, SubElement
+        from xml.etree.ElementTree import indent as xml_indent
 
         path = Path(path)
         top_k = self.metadata.get("top_k", 0)
@@ -246,8 +246,10 @@ class SpottingResult:
             md.set("MEDIA_URL", media_path.as_uri())
             ext = media_path.suffix.lower()
             mime = {
-                ".mp4": "video/mp4", ".mov": "video/quicktime",
-                ".avi": "video/x-msvideo", ".mkv": "video/x-matroska",
+                ".mp4": "video/mp4",
+                ".mov": "video/quicktime",
+                ".avi": "video/x-msvideo",
+                ".mkv": "video/x-matroska",
             }.get(ext, "video/mp4")
             md.set("MIME_TYPE", mime)
             try:
@@ -381,9 +383,7 @@ class VideoSegmentDataset(Dataset):
 
     def _compute_start_indices(self):
         if self.total_frames >= self.segment_length:
-            indices = list(
-                range(0, self.total_frames - self.segment_length + 1, self.stride)
-            )
+            indices = list(range(0, self.total_frames - self.segment_length + 1, self.stride))
             last_valid = self.total_frames - self.segment_length
             if indices and indices[-1] != last_valid:
                 indices.append(last_valid)
@@ -409,9 +409,7 @@ class VideoSegmentDataset(Dataset):
         cap.release()
 
         if len(frames) == 0:
-            raise RuntimeError(
-                f"No frames read from {self.video_path} at pos {start}"
-            )
+            raise RuntimeError(f"No frames read from {self.video_path} at pos {start}")
 
         while len(frames) < self.segment_length:
             frames.append(frames[-1].clone())
@@ -504,9 +502,7 @@ class PreloadedVideoSegmentDataset(Dataset):
             ret, frame = cap.read()
             if not ret:
                 break
-            self.frames.append(
-                self.transform(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-            )
+            self.frames.append(self.transform(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
         cap.release()
 
         self.total_frames = len(self.frames)
@@ -518,9 +514,7 @@ class PreloadedVideoSegmentDataset(Dataset):
 
         effective_len = len(self.frames)
         if effective_len >= segment_length:
-            self.start_indices = list(
-                range(0, effective_len - segment_length + 1, stride)
-            )
+            self.start_indices = list(range(0, effective_len - segment_length + 1, stride))
             last_valid = effective_len - segment_length
             if self.start_indices and self.start_indices[-1] != last_valid:
                 self.start_indices.append(last_valid)
@@ -662,14 +656,10 @@ def load_model(checkpoint_path, device):
 
     logger.info("Loading checkpoint: %s", checkpoint_path)
     try:
-        checkpoint = torch.load(
-            checkpoint_path, map_location="cpu", weights_only=True
-        )
+        checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
     except Exception:
         logger.warning("weights_only=True failed, retrying with weights_only=False")
-        checkpoint = torch.load(
-            checkpoint_path, map_location="cpu", weights_only=False
-        )
+        checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
 
     if isinstance(checkpoint, dict) and "model" in checkpoint:
         state_dict = checkpoint["model"]
@@ -682,22 +672,17 @@ def load_model(checkpoint_path, device):
         fmt = "flat state dict"
 
     sample_keys = list(state_dict.keys())[:5]
-    is_classifier_ckpt = any(
-        k.startswith("backbone.backbone.") for k in sample_keys
-    )
+    is_classifier_ckpt = any(k.startswith("backbone.backbone.") for k in sample_keys)
 
     if is_classifier_ckpt:
         logger.info("Checkpoint format: %s (classifier model -- remapping keys)", fmt)
         state_dict = _remap_classifier_checkpoint(state_dict)
         has_trained_heads = any(
-            k.startswith(("fc.", "active_head.", "cls_head."))
-            for k in state_dict
+            k.startswith(("fc.", "active_head.", "cls_head.")) for k in state_dict
         )
     else:
         logger.info("Checkpoint format: %s", fmt)
-        has_trained_heads = any(
-            k.startswith(("fc.", "active_head.")) for k in state_dict
-        )
+        has_trained_heads = any(k.startswith(("fc.", "active_head.")) for k in state_dict)
 
     result = model.load_state_dict(state_dict, strict=False)
     if result.missing_keys:
@@ -714,9 +699,7 @@ def load_model(checkpoint_path, device):
         )
 
     if not has_trained_heads:
-        logger.warning(
-            "Trained heads not found. Dictionary mode will use center-window heuristic."
-        )
+        logger.warning("Trained heads not found. Dictionary mode will use center-window heuristic.")
 
     param_count = sum(p.numel() for p in model.parameters())
     logger.info("Parameters: %s", f"{param_count:,}")
@@ -788,9 +771,7 @@ class SignRepPipeline:
 
     def _extract_batched(self, video_path, stride, need_active=True):
         """Core batched extraction. Returns tensors on GPU."""
-        DatasetClass = (
-            PreloadedVideoSegmentDataset if self.preload else VideoSegmentDataset
-        )
+        DatasetClass = PreloadedVideoSegmentDataset if self.preload else VideoSegmentDataset
         dataset = DatasetClass(video_path=str(video_path), stride=stride)
 
         if len(dataset) == 0:
@@ -821,25 +802,17 @@ class SignRepPipeline:
                             batch_segments, need_active=need_active
                         )
                 else:
-                    outputs = self.model.inference_forward(
-                        batch_segments, need_active=need_active
-                    )
+                    outputs = self.model.inference_forward(batch_segments, need_active=need_active)
 
                 all_features.append(outputs["latent"])
                 if need_active and "cls_active" in outputs:
-                    probs = torch.softmax(outputs["cls_active"], dim=-1)[
-                        :, self.active_index
-                    ]
+                    probs = torch.softmax(outputs["cls_active"], dim=-1)[:, self.active_index]
                     all_active_probs.append(probs)
                 all_frame_indices.append(batch_starts)
 
         features = torch.cat(all_features, dim=0).float()  # ensure fp32 after AMP
         frame_indices = torch.cat(all_frame_indices, dim=0)
-        active_probs = (
-            torch.cat(all_active_probs, dim=0).float()
-            if all_active_probs
-            else None
-        )
+        active_probs = torch.cat(all_active_probs, dim=0).float() if all_active_probs else None
 
         return features, active_probs, frame_indices, dataset.fps, dataset.total_frames
 
@@ -909,9 +882,7 @@ class SignRepPipeline:
         """
         input_dir = Path(input_dir)
         video_paths = sorted(
-            p
-            for p in input_dir.rglob("*")
-            if p.suffix.lower() in VIDEO_EXTENSIONS and p.is_file()
+            p for p in input_dir.rglob("*") if p.suffix.lower() in VIDEO_EXTENSIONS and p.is_file()
         )
         logger.info("Found %d videos in %s", len(video_paths), input_dir)
 
@@ -924,22 +895,16 @@ class SignRepPipeline:
             stem = video_path.stem
 
             if resume and output_dir is not None:
-                out_path = output_dir / video_path.relative_to(input_dir).with_suffix(
-                    ".npz"
-                )
+                out_path = output_dir / video_path.relative_to(input_dir).with_suffix(".npz")
                 if out_path.exists():
                     continue
 
             try:
-                result = self.extract_dictionary(
-                    video_path, method=method, stride=stride
-                )
+                result = self.extract_dictionary(video_path, method=method, stride=stride)
                 results[stem] = result
 
                 if output_dir is not None:
-                    out_path = output_dir / video_path.relative_to(
-                        input_dir
-                    ).with_suffix(".npz")
+                    out_path = output_dir / video_path.relative_to(input_dir).with_suffix(".npz")
                     out_path.parent.mkdir(parents=True, exist_ok=True)
                     result.save_npz(out_path)
 
@@ -1043,9 +1008,7 @@ class SignRepPipeline:
                     continue
 
                 dir_features = []
-                for npz_path in tqdm(
-                    npz_files, desc=f"Loading dictionary ({p.name})"
-                ):
+                for npz_path in tqdm(npz_files, desc=f"Loading dictionary ({p.name})"):
                     data = np.load(npz_path, allow_pickle=True)
 
                     feat = None
@@ -1072,20 +1035,14 @@ class SignRepPipeline:
                     file_paths.append(str(npz_path))
 
                 if dir_features:
-                    all_features.append(
-                        torch.from_numpy(np.stack(dir_features)).float()
-                    )
-                    logger.info(
-                        "Loaded %s: %d entries (.npz)", p.name, len(dir_features)
-                    )
+                    all_features.append(torch.from_numpy(np.stack(dir_features)).float())
+                    logger.info("Loaded %s: %d entries (.npz)", p.name, len(dir_features))
 
             else:
                 logger.warning("Skipping %s (not a .pt file or directory)", p)
 
         if len(all_features) == 0:
-            raise FileNotFoundError(
-                f"No valid dictionary entries in: {[str(p) for p in paths]}"
-            )
+            raise FileNotFoundError(f"No valid dictionary entries in: {[str(p) for p in paths]}")
 
         features = torch.cat(all_features, dim=0)
         features = F.normalize(features, dim=1)
@@ -1130,8 +1087,15 @@ class SignRepPipeline:
     # ----- Mode 3: spotting -----
 
     def _match_segments(
-        self, all_sims, frame_indices_np, fps, video_id, segments, dictionary,
-        pool_fn, top_k,
+        self,
+        all_sims,
+        frame_indices_np,
+        fps,
+        video_id,
+        segments,
+        dictionary,
+        pool_fn,
+        top_k,
     ):
         """Match segments against dictionary using a pre-computed similarity matrix."""
         results = []
@@ -1139,9 +1103,7 @@ class SignRepPipeline:
             seg_start = seg["start_frame"]
             seg_end = seg["end_frame"]
 
-            win_idx = find_overlapping_windows(
-                frame_indices_np, SEGMENT_LENGTH, seg_start, seg_end
-            )
+            win_idx = find_overlapping_windows(frame_indices_np, SEGMENT_LENGTH, seg_start, seg_end)
 
             if len(win_idx) == 0:
                 results.append(
@@ -1347,13 +1309,9 @@ class SignRepPipeline:
                 batch_segments = batch_segments.to(self.device, non_blocking=True)
                 if self.amp:
                     with torch.amp.autocast("cuda"):
-                        outputs = self.model.inference_forward(
-                            batch_segments, need_active=False
-                        )
+                        outputs = self.model.inference_forward(batch_segments, need_active=False)
                 else:
-                    outputs = self.model.inference_forward(
-                        batch_segments, need_active=False
-                    )
+                    outputs = self.model.inference_forward(batch_segments, need_active=False)
                 all_features.append(outputs["latent"])
                 all_seg_indices.append(batch_indices)
 
@@ -1379,14 +1337,16 @@ class SignRepPipeline:
             top_glosses = []
             for r in range(k):
                 idx = int(top_indices_cpu[r])
-                top_glosses.append({
-                    "rank": r + 1,
-                    "gloss": dictionary.glosses[idx],
-                    "similarity": round(top_scores_cpu[r].item(), 4),
-                    "dict_file": dictionary.filenames[idx],
-                    "file_path": dictionary.file_paths[idx],
-                    "source_dir": dictionary.source_dirs[idx],
-                })
+                top_glosses.append(
+                    {
+                        "rank": r + 1,
+                        "gloss": dictionary.glosses[idx],
+                        "similarity": round(top_scores_cpu[r].item(), 4),
+                        "dict_file": dictionary.filenames[idx],
+                        "file_path": dictionary.file_paths[idx],
+                        "source_dir": dictionary.source_dirs[idx],
+                    }
+                )
 
             result_segments.append(
                 SegmentMatch(
@@ -1434,9 +1394,7 @@ class SignRepPipeline:
         Returns:
             SpottingResult with matches per segment.
         """
-        dictionary = self.load_dictionary(
-            dictionary_dirs, feature_key=dict_feature_key
-        )
+        dictionary = self.load_dictionary(dictionary_dirs, feature_key=dict_feature_key)
         continuous = self.extract_continuous(video_path, stride=stride)
 
         all_video_segments = load_segments(segments_json)
@@ -1473,9 +1431,7 @@ class SignRepPipeline:
         Loads pre-extracted continuous features from features_dir and
         matches against the dictionary for all segments.
         """
-        dictionary = self.load_dictionary(
-            dictionary_dirs, feature_key=dict_feature_key
-        )
+        dictionary = self.load_dictionary(dictionary_dirs, feature_key=dict_feature_key)
         all_video_segments = load_segments(segments_json)
 
         features_dir = Path(features_dir)

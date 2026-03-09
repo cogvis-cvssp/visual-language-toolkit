@@ -12,7 +12,6 @@ from vltk.api.main import app
 from vltk.data.core import Segment, SegmentList
 from vltk.io.elan import write_eaf
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -76,9 +75,7 @@ class TestCorpusAPI:
         resp = client.get("/api/corpus/status")
         assert resp.status_code == 400
 
-    def test_status_with_workspace(
-        self, client, tmp_workspace
-    ):
+    def test_status_with_workspace(self, client, tmp_workspace):
         _setup_workspace(client, tmp_workspace)
         try:
             resp = client.get("/api/corpus/status")
@@ -117,9 +114,7 @@ class TestCorpusAPI:
         _setup_workspace(client, tmp_workspace)
         try:
             client.post("/api/corpus/rebuild")
-            resp = client.get(
-                "/api/corpus/glosses", params={"top_n": 10}
-            )
+            resp = client.get("/api/corpus/glosses", params={"top_n": 10})
             assert resp.status_code == 200
             glosses = resp.json()
             assert len(glosses) > 0
@@ -483,10 +478,7 @@ class TestIngestFromFilenames:
                 json={"folder_path": str(ws_dir), "recursive": True},
             )
             videos = disc.json()["videos"]
-            entries = [
-                {"video_path": v["path"], "gloss": v["stem"][:4]}
-                for v in videos
-            ]
+            entries = [{"video_path": v["path"], "gloss": v["stem"][:4]} for v in videos]
 
             resp = client.post(
                 "/api/corpus/ingest-from-filenames",
@@ -572,9 +564,7 @@ class TestProcessingAPI:
         assert data["type"] == "both"
 
     def test_get_nonexistent_job(self, client):
-        resp = client.get(
-            "/api/processing/status/nonexistent-id"
-        )
+        resp = client.get("/api/processing/status/nonexistent-id")
         assert resp.status_code == 404
 
     def test_list_jobs(self, client):

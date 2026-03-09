@@ -1,15 +1,12 @@
 """Utility functions for signal processing."""
 
-import numpy as np
-
 from ..constants import FPS
 from ..models import NMSEvent
 
 
 def build_idx_to_frame(successful_frames):
     """Build mapping from data index to video frame number."""
-    return {i: int(successful_frames[i])
-            for i in range(len(successful_frames))}
+    return {i: int(successful_frames[i]) for i in range(len(successful_frames))}
 
 
 def mask_to_regions(mask):
@@ -70,15 +67,17 @@ def merge_mouth_events(events, successful_frames=None, max_gap_frames=8):
                     best_peak = e.peak_frame
                     best_peak_val = e.peak_value
 
-        result.append(NMSEvent(
-            tier="MOUTH-MOVEMENT",
-            start_frame=start,
-            end_frame=end,
-            peak_frame=best_peak,
-            peak_value=best_peak_val,
-            duration_ms=duration_frames * (1000.0 / FPS),
-            confidence=best_conf,
-            label="mouth movement",
-        ))
+        result.append(
+            NMSEvent(
+                tier="MOUTH-MOVEMENT",
+                start_frame=start,
+                end_frame=end,
+                peak_frame=best_peak,
+                peak_value=best_peak_val,
+                duration_ms=duration_frames * (1000.0 / FPS),
+                confidence=best_conf,
+                label="mouth movement",
+            )
+        )
 
     return result

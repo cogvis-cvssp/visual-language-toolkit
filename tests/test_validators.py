@@ -397,9 +397,7 @@ class TestExportPathValidation:
             path = f.name
 
         try:
-            result = validate_export_path(
-                path, allowed_extensions=[".eaf"], must_not_exist=True
-            )
+            result = validate_export_path(path, allowed_extensions=[".eaf"], must_not_exist=True)
             assert result.valid is False
             assert any("exists" in str(e).lower() for e in result.errors)
         finally:
@@ -467,9 +465,7 @@ class TestPydanticModelValidation:
 
         # Invalid format
         with pytest.raises(ValueError, match="must be one of"):
-            SegmentExportRequest(
-                segments=[segment], output_path="/tmp/out.txt", format="txt"
-            )
+            SegmentExportRequest(segments=[segment], output_path="/tmp/out.txt", format="txt")
 
 
 class TestValidationResult:
@@ -490,9 +486,7 @@ class TestValidationResult:
         """Test ValidationResult failure factory."""
         from vltk.api.validators import ValidationError, ValidationResult
 
-        errors = [
-            ValidationError(field="test", message="test error", code="test_code")
-        ]
+        errors = [ValidationError(field="test", message="test error", code="test_code")]
         result = ValidationResult.failure(errors, warnings=["warning"])
 
         assert result.valid is False
@@ -504,9 +498,7 @@ class TestValidationResult:
         """Test ValidationResult to_dict method."""
         from vltk.api.validators import ValidationError, ValidationResult
 
-        errors = [
-            ValidationError(field="start", message="invalid", code="invalid_time")
-        ]
+        errors = [ValidationError(field="start", message="invalid", code="invalid_time")]
         result = ValidationResult.failure(errors, warnings=["test warning"])
 
         d = result.to_dict()

@@ -61,13 +61,21 @@ def merge_short_segments(segments, min_duration_ms):
         if best_j is not None:
             j_min, j_max = min(i, best_j), max(i, best_j)
             a, b = merged[j_min], merged[j_max]
-            logger.info("  Merge: [%s-%s] (%dms) + [%s-%s] (%dms) gap=%dms",
-                        _ts(a["start_ms"]), _ts(a["end_ms"]), a["end_ms"]-a["start_ms"],
-                        _ts(b["start_ms"]), _ts(b["end_ms"]), b["end_ms"]-b["start_ms"],
-                        best_gap)
+            logger.info(
+                "  Merge: [%s-%s] (%dms) + [%s-%s] (%dms) gap=%dms",
+                _ts(a["start_ms"]),
+                _ts(a["end_ms"]),
+                a["end_ms"] - a["start_ms"],
+                _ts(b["start_ms"]),
+                _ts(b["end_ms"]),
+                b["end_ms"] - b["start_ms"],
+                best_gap,
+            )
             merged[j_min] = {
-                "start_frame": a["start_frame"], "end_frame": b["end_frame"],
-                "start_ms": a["start_ms"], "end_ms": b["end_ms"],
+                "start_frame": a["start_frame"],
+                "end_frame": b["end_frame"],
+                "start_ms": a["start_ms"],
+                "end_ms": b["end_ms"],
             }
             merged.pop(j_max)
             changed = True
@@ -75,12 +83,18 @@ def merge_short_segments(segments, min_duration_ms):
     result = []
     for i, seg in enumerate(merged):
         ms_s, ms_e = seg["start_ms"], seg["end_ms"]
-        result.append({
-            "segment_id": i, "original_video_id": "SR000",
-            "start_frame": seg["start_frame"], "end_frame": seg["end_frame"],
-            "start_ms": ms_s, "end_ms": ms_e,
-            "start_timestamp": _ts(ms_s), "end_timestamp": _ts(ms_e),
-        })
+        result.append(
+            {
+                "segment_id": i,
+                "original_video_id": "SR000",
+                "start_frame": seg["start_frame"],
+                "end_frame": seg["end_frame"],
+                "start_ms": ms_s,
+                "end_ms": ms_e,
+                "start_timestamp": _ts(ms_s),
+                "end_timestamp": _ts(ms_e),
+            }
+        )
     return result
 
 
@@ -97,8 +111,14 @@ def main():
     for seg in segments:
         dur = seg["end_ms"] - seg["start_ms"]
         nf = seg["end_frame"] - seg["start_frame"] + 1
-        logger.info("  Seg %2d: %s-%s  %4dms  %2df",
-                     seg["segment_id"], seg["start_timestamp"], seg["end_timestamp"], dur, nf)
+        logger.info(
+            "  Seg %2d: %s-%s  %4dms  %2df",
+            seg["segment_id"],
+            seg["start_timestamp"],
+            seg["end_timestamp"],
+            dur,
+            nf,
+        )
 
     with open(OUTPUT_DIR / "SR000_segments_merged100.json", "w") as f:
         json.dump(segments, f, indent=2)
@@ -128,12 +148,12 @@ def main():
 
     # --- Print and save report ---
     lines = []
-    lines.append(f"SR000.mp4 — Center-Frame Spotting (Rachel Dictionary)")
+    lines.append("SR000.mp4 — Center-Frame Spotting (Rachel Dictionary)")
     lines.append("=" * 80)
     lines.append("")
-    lines.append(f"Video:       SR000.mp4 (60fps, 384 frames, 6.4s)")
+    lines.append("Video:       SR000.mp4 (60fps, 384 frames, 6.4s)")
     lines.append(f"Dictionary:  Updated Rachel ({len(dictionary):,} glosses)")
-    lines.append(f"Method:      Center frames (16f window centered on segment)")
+    lines.append("Method:      Center frames (16f window centered on segment)")
     lines.append(f"Merge:       Segments < {MIN_DURATION_MS}ms merged with nearest neighbor")
     lines.append(f"Original:    {len(original)} segments -> {len(segments)} after merge")
     lines.append(f"Top-K:       {TOP_K}")
@@ -155,8 +175,10 @@ def main():
         ms_dur = seg.end_ms - seg.start_ms
         nf = seg.end_frame - seg.start_frame + 1
         lines.append(f"Segment {seg.segment_id}")
-        lines.append(f"  Time: {seg.start_timestamp} - {seg.end_timestamp}  |  "
-                      f"Frames: {seg.start_frame}-{seg.end_frame} ({nf}f, {ms_dur}ms)")
+        lines.append(
+            f"  Time: {seg.start_timestamp} - {seg.end_timestamp}  |  "
+            f"Frames: {seg.start_frame}-{seg.end_frame} ({nf}f, {ms_dur}ms)"
+        )
         lines.append(f"  {'─' * 60}")
         lines.append(f"  {'Rank':<6s}{'Gloss':<40s}{'Score':>8s}")
         lines.append(f"  {'─' * 60}")

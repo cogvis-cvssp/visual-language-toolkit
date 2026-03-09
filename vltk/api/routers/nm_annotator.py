@@ -27,6 +27,7 @@ router = APIRouter(prefix="/api/nm-annotator", tags=["nm-annotator"])
 # Helpers
 # ---------------------------------------------------------------------------
 
+
 def _get_corpus_db(workspace: str | None = None):
     """Return the CorpusDB for the given or active workspace."""
     from vltk.api.routers.corpus import _get_corpus_db as get_db
@@ -42,9 +43,7 @@ def _get_corpus_db(workspace: str | None = None):
 @router.get("/unannotated")
 async def unannotated_segments(
     gloss: str | None = Query(None, description="Filter by gloss substring"),
-    nm_tier_ids: str | None = Query(
-        None, description="JSON list of NM tier IDs"
-    ),
+    nm_tier_ids: str | None = Query(None, description="JSON list of NM tier IDs"),
     limit: int = Query(200, ge=1, le=2000),
     workspace: str | None = Query(None),
 ) -> list[dict[str, Any]]:
@@ -59,13 +58,9 @@ async def unannotated_segments(
             if not isinstance(parsed_tiers, list) or not all(
                 isinstance(t, str) for t in parsed_tiers
             ):
-                raise HTTPException(
-                    400, "nm_tier_ids must be a JSON array of strings"
-                )
+                raise HTTPException(400, "nm_tier_ids must be a JSON array of strings")
         except json.JSONDecodeError:
-            raise HTTPException(
-                400, "nm_tier_ids must be a JSON array of strings"
-            )
+            raise HTTPException(400, "nm_tier_ids must be a JSON array of strings")
 
     return db.unannotated_segments(
         nm_tier_ids=parsed_tiers,
@@ -76,9 +71,7 @@ async def unannotated_segments(
 
 @router.get("/labels", response_model=NMLabelVocabResponse)
 async def nm_label_vocabulary(
-    nm_tier_ids: str | None = Query(
-        None, description="JSON list of NM tier IDs"
-    ),
+    nm_tier_ids: str | None = Query(None, description="JSON list of NM tier IDs"),
     workspace: str | None = Query(None),
 ) -> NMLabelVocabResponse:
     """NM label vocabulary from corpus, grouped by tier."""
@@ -92,20 +85,13 @@ async def nm_label_vocabulary(
             if not isinstance(parsed_tiers, list) or not all(
                 isinstance(t, str) for t in parsed_tiers
             ):
-                raise HTTPException(
-                    400, "nm_tier_ids must be a JSON array of strings"
-                )
+                raise HTTPException(400, "nm_tier_ids must be a JSON array of strings")
         except json.JSONDecodeError:
-            raise HTTPException(
-                400, "nm_tier_ids must be a JSON array of strings"
-            )
+            raise HTTPException(400, "nm_tier_ids must be a JSON array of strings")
 
     raw = db.nm_label_vocabulary(nm_tier_ids=parsed_tiers)
     tiers = {
-        tier: [
-            NMLabelVocabEntry(label=e["label"], count=e["count"])
-            for e in entries
-        ]
+        tier: [NMLabelVocabEntry(label=e["label"], count=e["count"]) for e in entries]
         for tier, entries in raw.items()
     }
     return NMLabelVocabResponse(tiers=tiers)
@@ -127,9 +113,7 @@ async def face_bbox(
         try:
             import cv2
         except ImportError:
-            raise HTTPException(
-                501, "opencv-python (cv2) is required for face detection"
-            )
+            raise HTTPException(501, "opencv-python (cv2) is required for face detection")
 
         cap = cv2.VideoCapture(str(path))
         if not cap.isOpened():
@@ -147,16 +131,13 @@ async def face_bbox(
                 if time_sec > duration:
                     raise HTTPException(
                         400,
-                        f"Timestamp {time_sec}s exceeds video duration"
-                        f" {duration:.1f}s",
+                        f"Timestamp {time_sec}s exceeds video duration" f" {duration:.1f}s",
                     )
 
             cap.set(cv2.CAP_PROP_POS_MSEC, time_sec * 1000)
             ret, frame = cap.read()
             if not ret or frame is None:
-                raise HTTPException(
-                    400, f"Could not read frame at {time_sec}s"
-                )
+                raise HTTPException(400, f"Could not read frame at {time_sec}s")
         finally:
             cap.release()
 
@@ -167,9 +148,7 @@ async def face_bbox(
             import mediapipe as mp
 
             mp_face = mp.solutions.face_detection
-            with mp_face.FaceDetection(
-                model_selection=1, min_detection_confidence=0.5
-            ) as detector:
+            with mp_face.FaceDetection(model_selection=1, min_detection_confidence=0.5) as detector:
                 rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
                 results = detector.process(rgb)
                 if results.detections:
@@ -188,14 +167,10 @@ async def face_bbox(
                         confidence=round(det.score[0], 3),
                     )
         except ImportError:
-            logger.info(
-                "mediapipe not available, using Haar cascade fallback"
-            )
+            logger.info("mediapipe not available, using Haar cascade fallback")
 
         # Fallback: Haar cascade
-        cascade_path = (
-            cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
-        )
+        cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
         cascade = cv2.CascadeClassifier(cascade_path)
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         faces = cascade.detectMultiScale(gray, 1.1, 4, minSize=(30, 30))
@@ -215,9 +190,7 @@ async def face_bbox(
             )
 
         # No face detected — return centered default
-        return FaceBboxResponse(
-            x=0.2, y=0.1, width=0.6, height=0.6, confidence=0.0
-        )
+        return FaceBboxResponse(x=0.2, y=0.1, width=0.6, height=0.6, confidence=0.0)
 
     return await asyncio.to_thread(_detect)
 
@@ -238,12 +211,8 @@ async def save_nm_annotation(
 
     if request.save_mode == "save_as":
         if not request.save_as_path:
-            raise HTTPException(
-                400, "save_as_path is required for save_as mode"
-            )
-        save_path = validate_path(
-            request.save_as_path, must_exist=False, allow_creation=True
-        )
+            raise HTTPException(400, "save_as_path is required for save_as mode")
+        save_path = validate_path(request.save_as_path, must_exist=False, allow_creation=True)
     else:
         if not session.source_path:
             raise HTTPException(
@@ -254,14 +223,11 @@ async def save_nm_annotation(
 
     # Open ElanDocument, apply session state, and save
     try:
+        from vltk.api.routers.segments import _apply_session_to_doc
         from vltk.io.elan_roundtrip import ElanDocument
 
-        from vltk.api.routers.segments import _apply_session_to_doc
-
         if session.source_path:
-            doc = await asyncio.to_thread(
-                ElanDocument.open, session.source_path
-            )
+            doc = await asyncio.to_thread(ElanDocument.open, session.source_path)
         else:
             doc = ElanDocument.new(video_path=session.video_path)
 
@@ -271,9 +237,7 @@ async def save_nm_annotation(
         raise
     except Exception as exc:
         logger.exception("NM save failed for session %s", request.session_id)
-        raise HTTPException(
-            500, safe_error_detail("Failed to save NM annotations", exc)
-        )
+        raise HTTPException(500, safe_error_detail("Failed to save NM annotations", exc))
 
     # Re-ingest the saved file into corpus DB
     re_ingested = False

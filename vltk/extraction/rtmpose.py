@@ -49,6 +49,7 @@ def _to_numpy_batch(batch: Any) -> np.ndarray:
 # Config
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class RTMPoseConfig(ExtractionConfig):
     """RTMPose-specific configuration.
@@ -81,6 +82,7 @@ class RTMPoseConfig(ExtractionConfig):
 # ---------------------------------------------------------------------------
 # Extractor
 # ---------------------------------------------------------------------------
+
 
 class RTMPoseExtractor(PoseExtractor):
     """RTMPose whole-body keypoint extractor.
@@ -191,7 +193,8 @@ class RTMPoseExtractor(PoseExtractor):
                 frames_np = list(_to_numpy_batch(batch))
 
                 batch_result = self._processor.process_frames(
-                    frames_np, batch_indices,
+                    frames_np,
+                    batch_indices,
                 )
 
                 acc_kp.extend(batch_result["all_kp"])
@@ -200,9 +203,7 @@ class RTMPoseExtractor(PoseExtractor):
                 total_detections += batch_result["num_total_detections"]
 
                 # Merge successful_frames_per_person
-                for pid, fids in batch_result[
-                    "successful_frames_per_person"
-                ].items():
+                for pid, fids in batch_result["successful_frames_per_person"].items():
                     acc_sf.setdefault(pid, []).extend(fids)
 
                 logger.debug(
@@ -215,11 +216,17 @@ class RTMPoseExtractor(PoseExtractor):
             # Post-process
             if self.config.filter:
                 results = self._run_filtering(
-                    acc_kp, acc_bboxes, frame_shape, total_frames,
+                    acc_kp,
+                    acc_bboxes,
+                    frame_shape,
+                    total_frames,
                 )
             else:
                 results = self._collect_per_person(
-                    acc_kp, acc_bboxes, acc_bboxes_scores, acc_sf,
+                    acc_kp,
+                    acc_bboxes,
+                    acc_bboxes_scores,
+                    acc_sf,
                 )
 
             results["fps"] = fps
@@ -330,37 +337,39 @@ class RTMPoseExtractor(PoseExtractor):
             remove_bad_detections,
         )
 
-        aligned_kp, aligned_bboxes, person_masks = (
-            compute_person_correspondences(
-                all_kp,
-                all_bboxes,
-                max_distance=self.config.max_tracking_distance,
-            )
+        aligned_kp, aligned_bboxes, person_masks = compute_person_correspondences(
+            all_kp,
+            all_bboxes,
+            max_distance=self.config.max_tracking_distance,
         )
 
         if aligned_kp.size == 0:
             return {
                 "filtered": True,
                 "keypoints": np.full(
-                    (total_frames, 1, 133, 3), np.nan,
+                    (total_frames, 1, 133, 3),
+                    np.nan,
                     dtype=self.config.kp_dtype,
                 ),
                 "bboxes": np.full(
-                    (total_frames, 1, 2, 3), np.nan,
+                    (total_frames, 1, 2, 3),
+                    np.nan,
                     dtype=self.config.kp_dtype,
                 ),
                 "person_masks": np.zeros(
-                    (total_frames, 1), dtype=bool,
+                    (total_frames, 1),
+                    dtype=bool,
                 ),
             }
 
         clean_kp, clean_bboxes, clean_masks = remove_bad_detections(
-            aligned_kp, aligned_bboxes, person_masks, frame_shape,
+            aligned_kp,
+            aligned_bboxes,
+            person_masks,
+            frame_shape,
         )
 
-        assert len(clean_kp) == total_frames, (
-            f"Expected {total_frames} frames, got {len(clean_kp)}"
-        )
+        assert len(clean_kp) == total_frames, f"Expected {total_frames} frames, got {len(clean_kp)}"
 
         return {
             "filtered": True,
@@ -425,7 +434,9 @@ class RTMPoseExtractor(PoseExtractor):
             person_counts = masks.sum(axis=0)
             if person_counts.max() == 0:
                 data = np.full(
-                    (num_frames, 133, 3), np.nan, dtype=np.float32,
+                    (num_frames, 133, 3),
+                    np.nan,
+                    dtype=np.float32,
                 )
                 confidence = np.zeros((num_frames, 133), dtype=np.float32)
             else:
@@ -441,18 +452,23 @@ class RTMPoseExtractor(PoseExtractor):
             sf = results.get("successful_frames_per_person", {})
             if not sf:
                 data = np.full(
-                    (num_frames, 133, 3), np.nan, dtype=np.float32,
+                    (num_frames, 133, 3),
+                    np.nan,
+                    dtype=np.float32,
                 )
                 confidence = np.zeros((num_frames, 133), dtype=np.float32)
             else:
                 primary_id = max(sf, key=lambda pid: len(sf[pid]))
                 person_kp = np.array(
-                    results["per_person_kp"][primary_id], dtype=np.float32,
+                    results["per_person_kp"][primary_id],
+                    dtype=np.float32,
                 )
                 person_frames = sf[primary_id]
 
                 data = np.full(
-                    (num_frames, 133, 3), np.nan, dtype=np.float32,
+                    (num_frames, 133, 3),
+                    np.nan,
+                    dtype=np.float32,
                 )
                 confidence = np.zeros((num_frames, 133), dtype=np.float32)
                 for i, fid in enumerate(person_frames):
@@ -507,10 +523,14 @@ class RTMPoseExtractor(PoseExtractor):
 
             if results.get("filtered"):
                 hf.create_dataset(
-                    "keypoints", data=results["keypoints"], **ckw,
+                    "keypoints",
+                    data=results["keypoints"],
+                    **ckw,
                 )
                 hf.create_dataset(
-                    "bboxes", data=results["bboxes"], **ckw,
+                    "bboxes",
+                    data=results["bboxes"],
+                    **ckw,
                 )
             else:
                 kp_dtype = self.config.kp_dtype
@@ -519,14 +539,16 @@ class RTMPoseExtractor(PoseExtractor):
                     grp.create_dataset(
                         "keypoints",
                         data=np.array(
-                            results["per_person_kp"][pid], dtype=kp_dtype,
+                            results["per_person_kp"][pid],
+                            dtype=kp_dtype,
                         ),
                         **ckw,
                     )
                     grp.create_dataset(
                         "bboxes",
                         data=np.array(
-                            results["per_person_bboxes"][pid], dtype=kp_dtype,
+                            results["per_person_bboxes"][pid],
+                            dtype=kp_dtype,
                         ),
                         **ckw,
                     )
@@ -581,6 +603,7 @@ class RTMPoseExtractor(PoseExtractor):
 # ---------------------------------------------------------------------------
 # Convenience function
 # ---------------------------------------------------------------------------
+
 
 def extract_rtmpose(
     video_path: str | Path,

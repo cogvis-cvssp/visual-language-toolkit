@@ -43,22 +43,24 @@ ALLOWED_FEATURE_EXTENSIONS = frozenset({".h5", ".hdf5", ".pt", ".lzma", ".npy", 
 ALLOWED_OUTPUT_EXTENSIONS = frozenset({".csv", ".json", ".jsonl", ".parquet", ".eaf"})
 
 # Protected directories that should never be written to
-PROTECTED_DIRECTORIES = frozenset({
-    "/",
-    "/bin",
-    "/boot",
-    "/dev",
-    "/etc",
-    "/lib",
-    "/lib64",
-    "/opt",
-    "/proc",
-    "/root",
-    "/sbin",
-    "/sys",
-    "/usr",
-    "/var",
-})
+PROTECTED_DIRECTORIES = frozenset(
+    {
+        "/",
+        "/bin",
+        "/boot",
+        "/dev",
+        "/etc",
+        "/lib",
+        "/lib64",
+        "/opt",
+        "/proc",
+        "/root",
+        "/sbin",
+        "/sys",
+        "/usr",
+        "/var",
+    }
+)
 
 # Dangerous filename patterns
 DANGEROUS_FILENAME_PATTERNS = [
@@ -141,8 +143,7 @@ def validate_file_extension(
     if ext not in allowed_extensions:
         allowed_list = ", ".join(sorted(allowed_extensions))
         raise HTTPException(
-            400,
-            f"Invalid {category} file extension: {ext}. Allowed: {allowed_list}"
+            400, f"Invalid {category} file extension: {ext}. Allowed: {allowed_list}"
         )
 
     return path_obj
@@ -180,16 +181,12 @@ def validate_output_path(path: str | Path, allow_overwrite: bool = False) -> Pat
             # Allow subdirectories of /home, /tmp, etc.
             if protected in {"/home", "/tmp", "/var"}:
                 continue
-            raise HTTPException(
-                403,
-                f"Cannot write to protected directory: {protected}"
-            )
+            raise HTTPException(403, f"Cannot write to protected directory: {protected}")
 
     # Check if file exists
     if validated.exists() and not allow_overwrite:
         raise HTTPException(
-            409,
-            f"File already exists: {path}. Use allow_overwrite=True to overwrite."
+            409, f"File already exists: {path}. Use allow_overwrite=True to overwrite."
         )
 
     return validated
@@ -237,10 +234,7 @@ def validate_segment_count(segments: list, max_count: int = MAX_SEGMENT_COUNT) -
         HTTPException: If count exceeds limit
     """
     if len(segments) > max_count:
-        raise HTTPException(
-            400,
-            f"Segment count ({len(segments)}) exceeds maximum ({max_count})"
-        )
+        raise HTTPException(400, f"Segment count ({len(segments)}) exceeds maximum ({max_count})")
 
 
 def validate_segment_data(segment: dict | Any) -> dict:
@@ -283,22 +277,23 @@ def validate_segment_data(segment: dict | Any) -> dict:
     # Validate and truncate label
     label = segment.get("label", "")
     if label and len(str(label)) > MAX_LABEL_LENGTH:
-        logger.warning(f"Truncating segment label from {len(str(label))} to {MAX_LABEL_LENGTH} chars")
+        logger.warning(
+            f"Truncating segment label from {len(str(label))} to {MAX_LABEL_LENGTH} chars"
+        )
         label = str(label)[:MAX_LABEL_LENGTH]
 
     # Validate tier name
     tier = segment.get("tier", "default")
     if tier and len(str(tier)) > MAX_TIER_NAME_LENGTH:
-        raise HTTPException(
-            400,
-            f"Tier name exceeds maximum length ({MAX_TIER_NAME_LENGTH} chars)"
-        )
+        raise HTTPException(400, f"Tier name exceeds maximum length ({MAX_TIER_NAME_LENGTH} chars)")
 
     return {
         "start": float(start),
         "end": float(end),
         "label": str(label) if label else None,
-        "confidence": float(segment.get("confidence", 1.0)) if segment.get("confidence") is not None else None,
+        "confidence": (
+            float(segment.get("confidence", 1.0)) if segment.get("confidence") is not None else None
+        ),
         "tier": str(tier) if tier else "default",
     }
 
@@ -327,10 +322,7 @@ def validate_path_list(
     from vltk.api.dependencies import validate_path
 
     if len(paths) > max_count:
-        raise HTTPException(
-            400,
-            f"Too many {category} paths ({len(paths)}). Maximum: {max_count}"
-        )
+        raise HTTPException(400, f"Too many {category} paths ({len(paths)}). Maximum: {max_count}")
 
     validated_paths = []
     for path_str in paths:
@@ -386,7 +378,7 @@ def sanitize_filename(filename: str, max_length: int = 255) -> str:
         parts = filename.rsplit(".", 1)
         if len(parts) == 2 and len(parts[1]) < 10:
             ext = "." + parts[1]
-            base = parts[0][:max_length - len(ext)]
+            base = parts[0][: max_length - len(ext)]
             filename = base + ext
         else:
             filename = filename[:max_length]
@@ -427,7 +419,9 @@ def sanitize_error_message(error: Exception | str, include_type: bool = True) ->
     msg = re.sub(r"/[^\s:]+/([^/\s:]+)", r"\1", msg)
 
     # Remove potential credentials
-    msg = re.sub(r"(password|secret|key|token)[:=]\s*\S+", r"\1=[REDACTED]", msg, flags=re.IGNORECASE)
+    msg = re.sub(
+        r"(password|secret|key|token)[:=]\s*\S+", r"\1=[REDACTED]", msg, flags=re.IGNORECASE
+    )
 
     # Limit length
     max_length = 500
@@ -480,23 +474,24 @@ def validate_request_size(max_items: int, item_name: str = "items"):
         async def my_endpoint(paths: list[str]):
             ...
     """
+
     def decorator(func):
         async def wrapper(*args, **kwargs):
             # Find list arguments
             for arg in args:
                 if isinstance(arg, list) and len(arg) > max_items:
                     raise HTTPException(
-                        400,
-                        f"Too many {item_name} ({len(arg)}). Maximum: {max_items}"
+                        400, f"Too many {item_name} ({len(arg)}). Maximum: {max_items}"
                     )
             for value in kwargs.values():
                 if isinstance(value, list) and len(value) > max_items:
                     raise HTTPException(
-                        400,
-                        f"Too many {item_name} ({len(value)}). Maximum: {max_items}"
+                        400, f"Too many {item_name} ({len(value)}). Maximum: {max_items}"
                     )
             return await func(*args, **kwargs)
+
         return wrapper
+
     return decorator
 
 

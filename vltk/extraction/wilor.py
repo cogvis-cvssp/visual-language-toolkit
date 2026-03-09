@@ -187,6 +187,7 @@ class WiLoRExtractor(PoseExtractor):
 
         try:
             import torch
+
             from vltk.extraction.base import read_video_frames
 
             # Read all frames on CPU (numpy, ~2 GB for a typical video)
@@ -203,7 +204,8 @@ class WiLoRExtractor(PoseExtractor):
                 chunk_gpu = torch.from_numpy(chunk_np).to(self.config.device)
 
                 batch_result = self._processor.process_frames(
-                    chunk_gpu, base_frame_idx=start,
+                    chunk_gpu,
+                    base_frame_idx=start,
                 )
 
                 # Free GPU memory immediately

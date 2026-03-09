@@ -11,8 +11,8 @@ import sqlite3
 import threading
 import time
 from collections import Counter, defaultdict
-from difflib import SequenceMatcher
 from datetime import datetime, timezone
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -106,7 +106,7 @@ class _RWLock:
     def release_write(self) -> None:
         self._read_ready.release()
 
-    def __enter__(self) -> "_RWLock":
+    def __enter__(self) -> _RWLock:
         """Context manager for read access."""
         self.acquire_read()
         return self
@@ -121,7 +121,7 @@ class _WriteLock:
     def __init__(self, rwlock: _RWLock) -> None:
         self._rwlock = rwlock
 
-    def __enter__(self) -> "_WriteLock":
+    def __enter__(self) -> _WriteLock:
         self._rwlock.acquire_write()
         return self
 
@@ -186,9 +186,7 @@ class CorpusDB:
             conn.executescript(FTS_TRIGGERS)
             # Check for migration
             try:
-                row = conn.execute(
-                    "SELECT value FROM meta WHERE key = 'schema_version'"
-                ).fetchone()
+                row = conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
                 current_version = row["value"] if row else "0"
             except Exception:
                 current_version = "0"
@@ -234,9 +232,7 @@ class CorpusDB:
     # Ingestion
     # ------------------------------------------------------------------
 
-    def ingest_eaf(
-        self, path: str | Path, source: str = "file"
-    ) -> bool:
+    def ingest_eaf(self, path: str | Path, source: str = "file") -> bool:
         """Parse and store an .eaf file. Skips if mtime unchanged.
 
         Returns ``True`` if ingested, ``False`` if skipped.
@@ -263,8 +259,7 @@ class CorpusDB:
                             (fid, "participant", participants[0]["participant"], "elan"),
                         )
                 conn.execute(
-                    "INSERT OR REPLACE INTO meta (key, value) "
-                    "VALUES (?, ?)",
+                    "INSERT OR REPLACE INTO meta (key, value) " "VALUES (?, ?)",
                     (
                         "last_updated",
                         datetime.now(timezone.utc).isoformat(),
@@ -501,16 +496,17 @@ class CorpusDB:
             "GROUP BY s.label_lower ORDER BY freq DESC LIMIT ?"
         )
         with self._rlock:
-            rows = self._get_conn().execute(
-                query, file_params + tier_params + src_params + [top_n]
-            ).fetchall()
-        return [
-            {"gloss": r["gloss"], "frequency": r["freq"]}
-            for r in rows
-        ]
+            rows = (
+                self._get_conn()
+                .execute(query, file_params + tier_params + src_params + [top_n])
+                .fetchall()
+            )
+        return [{"gloss": r["gloss"], "frequency": r["freq"]} for r in rows]
 
     def find_gloss(
-        self, gloss: str, signer_id: str | None = None,
+        self,
+        gloss: str,
+        signer_id: str | None = None,
         tier_id: str | None = None,
     ) -> list[dict[str, Any]]:
         """All occurrences of *gloss* with file/tier info."""
@@ -555,7 +551,9 @@ class CorpusDB:
         ]
 
     def gloss_duration_stats(
-        self, gloss: str, signer_id: str | None = None,
+        self,
+        gloss: str,
+        signer_id: str | None = None,
         tier_id: str | None = None,
     ) -> dict[str, Any]:
         """Duration stats (avg/std/min/max/median) for *gloss*."""
@@ -570,7 +568,11 @@ class CorpusDB:
             if tier_id:
                 where += " AND t.tier_id = ?"
                 params.append(tier_id)
-            tier_join = "JOIN tiers t ON s.tier_rowid = t.id " if needs_tier_join else "JOIN tiers t ON s.tier_rowid = t.id "
+            tier_join = (
+                "JOIN tiers t ON s.tier_rowid = t.id "
+                if needs_tier_join
+                else "JOIN tiers t ON s.tier_rowid = t.id "
+            )
             row = conn.execute(
                 f"SELECT count(*) AS cnt, avg(s.duration_ms) AS mean_ms, "
                 f"min(s.duration_ms) AS min_ms, max(s.duration_ms) AS max_ms "
@@ -596,11 +598,7 @@ class CorpusDB:
 
         durations = [r["duration_ms"] for r in dur_rows]
         mean = row["mean_ms"]
-        variance = (
-            sum((d - mean) ** 2 for d in durations) / count
-            if count > 1
-            else 0
-        )
+        variance = sum((d - mean) ** 2 for d in durations) / count if count > 1 else 0
         std = math.sqrt(variance)
 
         mid = count // 2
@@ -619,7 +617,9 @@ class CorpusDB:
         }
 
     def compare_gloss_duration_by_signer(
-        self, gloss: str, tier_id: str | None = None,
+        self,
+        gloss: str,
+        tier_id: str | None = None,
     ) -> list[dict[str, Any]]:
         """Per-signer duration stats for *gloss*."""
         with self._rlock:
@@ -649,16 +649,10 @@ class CorpusDB:
             for r in rows
         ]
 
-    def search_glosses(
-        self, query: str, limit: int = 100
-    ) -> list[dict[str, Any]]:
+    def search_glosses(self, query: str, limit: int = 100) -> list[dict[str, Any]]:
         """Full-text search over segment labels."""
         with self._rlock:
-            rows = (
-                self._get_conn()
-                .execute(Q.FTS_SEARCH, (query, limit))
-                .fetchall()
-            )
+            rows = self._get_conn().execute(Q.FTS_SEARCH, (query, limit)).fetchall()
         return [
             {
                 "label": r["label"],
@@ -725,18 +719,20 @@ class CorpusDB:
             labels = [s["label"] for s in segs]
             for i, seg in enumerate(segs):
                 if seg["label"].lower() == target_lower:
-                    left = labels[max(0, i - context_window):i]
-                    right = labels[i + 1:i + 1 + context_window]
-                    results.append({
-                        "left": left,
-                        "target": seg["label"],
-                        "right": right,
-                        "start_ms": seg["start_ms"],
-                        "end_ms": seg["end_ms"],
-                        "tier": seg["tier_id"],
-                        "file_path": seg["path"],
-                        "file_name": seg["name"],
-                    })
+                    left = labels[max(0, i - context_window) : i]
+                    right = labels[i + 1 : i + 1 + context_window]
+                    results.append(
+                        {
+                            "left": left,
+                            "target": seg["label"],
+                            "right": right,
+                            "start_ms": seg["start_ms"],
+                            "end_ms": seg["end_ms"],
+                            "tier": seg["tier_id"],
+                            "file_path": seg["path"],
+                            "file_name": seg["name"],
+                        }
+                    )
 
         for row in rows:
             if row["file_id"] != current_file:
@@ -775,9 +771,7 @@ class CorpusDB:
             "ORDER BY s.file_id, t.tier_id, s.start_ms"
         )
         with self._rlock:
-            rows = self._get_conn().execute(
-                sql, file_params + tier_params + src_params
-            ).fetchall()
+            rows = self._get_conn().execute(sql, file_params + tier_params + src_params).fetchall()
 
         # Single pass: build n-grams per file boundary
         counter: Counter[tuple[str, ...]] = Counter()
@@ -788,18 +782,17 @@ class CorpusDB:
             if row["file_id"] != current_file:
                 # Process previous file's labels
                 for i in range(len(labels) - n + 1):
-                    counter[tuple(labels[i:i + n])] += 1
+                    counter[tuple(labels[i : i + n])] += 1
                 current_file = row["file_id"]
                 labels = []
             labels.append(row["label"])
 
         # Final file
         for i in range(len(labels) - n + 1):
-            counter[tuple(labels[i:i + n])] += 1
+            counter[tuple(labels[i : i + n])] += 1
 
         return [
-            {"ngram": list(gram), "frequency": freq}
-            for gram, freq in counter.most_common(limit)
+            {"ngram": list(gram), "frequency": freq} for gram, freq in counter.most_common(limit)
         ]
 
     def cooccurrence(
@@ -829,9 +822,11 @@ class CorpusDB:
             "ORDER BY s.file_id, s.start_ms"
         )
         with self._rlock:
-            rows = self._get_conn().execute(
-                sql, [target] + file_params + tier_params + src_params
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(sql, [target] + file_params + tier_params + src_params)
+                .fetchall()
+            )
 
         counter: Counter[str] = Counter()
         target_lower = target.lower()
@@ -859,10 +854,7 @@ class CorpusDB:
         if labels:
             _process_file(labels)
 
-        return [
-            {"label": lab, "count": cnt}
-            for lab, cnt in counter.most_common(limit)
-        ]
+        return [{"label": lab, "count": cnt} for lab, cnt in counter.most_common(limit)]
 
     def vocabulary_stats(
         self,
@@ -875,7 +867,9 @@ class CorpusDB:
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
         src_clause, src_params = self._build_source_filter_sql(source)
-        base_where = f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause} {src_clause}"
+        base_where = (
+            f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause} {src_clause}"
+        )
         limit_clause = "LIMIT ?" if limit else ""
         limit_params = [limit] if limit else []
         with self._rlock:
@@ -984,14 +978,18 @@ class CorpusDB:
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
         src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
-            rows = self._get_conn().execute(
-                f"SELECT s.label_lower AS gloss, s.duration_ms "
-                f"FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 "
-                f"{file_clause} {tier_clause} {src_clause} "
-                f"ORDER BY s.label_lower",
-                file_params + tier_params + src_params,
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    f"SELECT s.label_lower AS gloss, s.duration_ms "
+                    f"FROM segments s "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 "
+                    f"{file_clause} {tier_clause} {src_clause} "
+                    f"ORDER BY s.label_lower",
+                    file_params + tier_params + src_params,
+                )
+                .fetchall()
+            )
 
         # Group durations by gloss
         by_gloss: dict[str, list[int]] = defaultdict(list)
@@ -1012,50 +1010,58 @@ class CorpusDB:
                 median = (durations_sorted[mid - 1] + durations_sorted[mid]) / 2.0
             else:
                 median = durations_sorted[mid]
-            results.append({
-                "gloss": gloss,
-                "count": count,
-                "mean_ms": round(mean, 1),
-                "std_ms": round(std, 1),
-                "min_ms": min(durations),
-                "max_ms": max(durations),
-                "median_ms": round(median, 1),
-            })
+            results.append(
+                {
+                    "gloss": gloss,
+                    "count": count,
+                    "mean_ms": round(mean, 1),
+                    "std_ms": round(std, 1),
+                    "min_ms": min(durations),
+                    "max_ms": max(durations),
+                    "median_ms": round(median, 1),
+                }
+            )
 
         # Sort by count desc, take top `limit`
         results.sort(key=lambda x: x["count"], reverse=True)
         return results[:limit]
 
     def minimal_pairs(
-        self, threshold: float = 0.7, max_pairs: int = 50,
+        self,
+        threshold: float = 0.7,
+        max_pairs: int = 50,
         source: str | None = None,
     ) -> dict[str, Any]:
         """Find glosses that are similar in form (SequenceMatcher). Gloss tiers only."""
         gloss_filter = f"AND s.tier_rowid IN ({self._GLOSS_TIER_SUBQUERY})"
         src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
-            rows = self._get_conn().execute(
-                "SELECT s.label_lower AS gloss, COUNT(*) AS freq "
-                "FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} {src_clause} "
-                "GROUP BY s.label_lower ORDER BY freq DESC LIMIT ?",
-                src_params + [200],
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    "SELECT s.label_lower AS gloss, COUNT(*) AS freq "
+                    "FROM segments s "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} {src_clause} "
+                    "GROUP BY s.label_lower ORDER BY freq DESC LIMIT ?",
+                    src_params + [200],
+                )
+                .fetchall()
+            )
 
         glosses = [r["gloss"] for r in rows if len(r["gloss"]) > 1]
         pairs: list[dict[str, Any]] = []
 
         for i in range(len(glosses)):
             for j in range(i + 1, len(glosses)):
-                ratio = SequenceMatcher(
-                    None, glosses[i], glosses[j]
-                ).ratio()
+                ratio = SequenceMatcher(None, glosses[i], glosses[j]).ratio()
                 if ratio >= threshold and ratio < 1.0:
-                    pairs.append({
-                        "gloss1": glosses[i],
-                        "gloss2": glosses[j],
-                        "similarity": round(ratio, 3),
-                    })
+                    pairs.append(
+                        {
+                            "gloss1": glosses[i],
+                            "gloss2": glosses[j],
+                            "similarity": round(ratio, 3),
+                        }
+                    )
                     if len(pairs) >= max_pairs:
                         break
             if len(pairs) >= max_pairs:
@@ -1180,48 +1186,59 @@ class CorpusDB:
             "median_duration_ms": median_dur,
             "total_duration_sec": round(total_dur_ms / 1000, 1),
             "ttr": round(vocab_size / total_tokens, 4) if total_tokens else 0,
-            "top_signers": [
-                {"signer": r["signer"], "tokens": r["tokens"]}
-                for r in signer_rows
-            ],
+            "top_signers": [{"signer": r["signer"], "tokens": r["tokens"]} for r in signer_rows],
         }
 
     def frequency_distribution(
-        self, limit: int = 500, source: str | None = None,
+        self,
+        limit: int = 500,
+        source: str | None = None,
     ) -> list[dict[str, Any]]:
         """Ranked frequency distribution (for Zipf curve). Gloss tiers only."""
         gloss_filter = f"AND s.tier_rowid IN ({self._GLOSS_TIER_SUBQUERY})"
         src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
-            rows = self._get_conn().execute(
-                "SELECT s.label_lower AS gloss, COUNT(*) AS freq "
-                "FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} {src_clause} "
-                "GROUP BY s.label_lower ORDER BY freq DESC",
-                src_params,
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    "SELECT s.label_lower AS gloss, COUNT(*) AS freq "
+                    "FROM segments s "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' {gloss_filter} {src_clause} "
+                    "GROUP BY s.label_lower ORDER BY freq DESC",
+                    src_params,
+                )
+                .fetchall()
+            )
         result = []
         for rank, r in enumerate(rows[:limit], 1):
-            result.append({
-                "rank": rank,
-                "gloss": r["gloss"],
-                "frequency": r["freq"],
-            })
+            result.append(
+                {
+                    "rank": rank,
+                    "gloss": r["gloss"],
+                    "frequency": r["freq"],
+                }
+            )
         return result
 
     def duration_histogram(
-        self, bins: int = 30, max_ms: int = 3000,
+        self,
+        bins: int = 30,
+        max_ms: int = 3000,
         source: str | None = None,
     ) -> list[dict[str, Any]]:
         """Histogram bins for sign durations. Gloss tiers only."""
         gloss_filter = f"AND s.tier_rowid IN ({self._GLOSS_TIER_SUBQUERY})"
         src_clause, src_params = self._build_source_filter_sql(source)
         with self._rlock:
-            rows = self._get_conn().execute(
-                "SELECT s.duration_ms FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 {gloss_filter} {src_clause}",
-                src_params,
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    "SELECT s.duration_ms FROM segments s "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 {gloss_filter} {src_clause}",
+                    src_params,
+                )
+                .fetchall()
+            )
 
         durations = [r["duration_ms"] for r in rows if r["duration_ms"] <= max_ms]
         if not durations:
@@ -1233,11 +1250,13 @@ class CorpusDB:
             lo = int(i * bin_width)
             hi = int((i + 1) * bin_width)
             count = sum(1 for d in durations if lo <= d < hi)
-            histogram.append({
-                "bin_start": lo,
-                "bin_end": hi,
-                "count": count,
-            })
+            histogram.append(
+                {
+                    "bin_start": lo,
+                    "bin_end": hi,
+                    "count": count,
+                }
+            )
         return histogram
 
     # ------------------------------------------------------------------
@@ -1264,13 +1283,17 @@ class CorpusDB:
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
         with self._rlock:
-            rows = self._get_conn().execute(
-                f"SELECT s.label_lower AS label FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' "
-                f"{file_clause} {tier_clause} "
-                f"ORDER BY s.file_id, s.start_ms",
-                file_params + tier_params,
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    f"SELECT s.label_lower AS label FROM segments s "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' "
+                    f"{file_clause} {tier_clause} "
+                    f"ORDER BY s.file_id, s.start_ms",
+                    file_params + tier_params,
+                )
+                .fetchall()
+            )
 
         labels = [r["label"] for r in rows]
         n = len(labels)
@@ -1301,19 +1324,13 @@ class CorpusDB:
         # Yule's K
         freq_of_freq = Counter(freq.values())
         m2 = sum(i * i * vi for i, vi in freq_of_freq.items())
-        yules_k = (
-            10000 * (m2 - n) / (n * n) if n > 1 else 0
-        )
+        yules_k = 10000 * (m2 - n) / (n * n) if n > 1 else 0
 
         # Simpson's D
-        simpsons_d = (
-            1 - sum(f * (f - 1) for f in freq.values()) / (n * (n - 1))
-            if n > 1
-            else 0
-        )
+        simpsons_d = 1 - sum(f * (f - 1) for f in freq.values()) / (n * (n - 1)) if n > 1 else 0
 
         # Brunet's W: N^(V^-0.172)
-        brunets_w = n ** (v ** -0.172) if v > 0 else 0
+        brunets_w = n ** (v**-0.172) if v > 0 else 0
 
         # Honore's R: 100 * ln(N) / (1 - V1/V)
         if v > 0 and hapax < v:
@@ -1362,15 +1379,19 @@ class CorpusDB:
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
         with self._rlock:
-            rows = self._get_conn().execute(
-                f"SELECT t.participant, s.label_lower AS label "
-                f"FROM segments s "
-                f"JOIN tiers t ON s.tier_rowid = t.id "
-                f"WHERE s.label IS NOT NULL AND s.label != '' AND t.participant != '' "
-                f"{file_clause} {tier_clause} "
-                f"ORDER BY t.participant, s.file_id, s.start_ms",
-                file_params + tier_params,
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    f"SELECT t.participant, s.label_lower AS label "
+                    f"FROM segments s "
+                    f"JOIN tiers t ON s.tier_rowid = t.id "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' AND t.participant != '' "
+                    f"{file_clause} {tier_clause} "
+                    f"ORDER BY t.participant, s.file_id, s.start_ms",
+                    file_params + tier_params,
+                )
+                .fetchall()
+            )
 
         by_signer: dict[str, list[str]] = defaultdict(list)
         for r in rows:
@@ -1404,15 +1425,17 @@ class CorpusDB:
             m2 = sum(i * i * vi for i, vi in freq_of_freq.items())
             yules_k = 10000 * (m2 - n) / (n * n) if n > 1 else 0
 
-            results.append({
-                "participant": participant,
-                "total_tokens": n,
-                "vocabulary_size": v,
-                "ttr": round(ttr, 4),
-                "hapax_count": hapax,
-                "mattr": round(mattr, 4),
-                "yules_k": round(yules_k, 4),
-            })
+            results.append(
+                {
+                    "participant": participant,
+                    "total_tokens": n,
+                    "vocabulary_size": v,
+                    "ttr": round(ttr, 4),
+                    "hapax_count": hapax,
+                    "mattr": round(mattr, 4),
+                    "yules_k": round(yules_k, 4),
+                }
+            )
 
         return results
 
@@ -1434,14 +1457,18 @@ class CorpusDB:
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
         with self._rlock:
-            rows = self._get_conn().execute(
-                f"SELECT s.file_id, s.label_lower AS label "
-                f"FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' "
-                f"{file_clause} {tier_clause} "
-                f"ORDER BY s.file_id, s.start_ms",
-                file_params + tier_params,
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    f"SELECT s.file_id, s.label_lower AS label "
+                    f"FROM segments s "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' "
+                    f"{file_clause} {tier_clause} "
+                    f"ORDER BY s.file_id, s.start_ms",
+                    file_params + tier_params,
+                )
+                .fetchall()
+            )
 
         # Build file-grouped label sequences
         sequences: dict[int, list[str]] = defaultdict(list)
@@ -1489,11 +1516,13 @@ class CorpusDB:
             else:
                 entropy = 0
                 predictability = 1
-            entropy_scores.append({
-                "sign": sign,
-                "entropy": round(entropy, 4),
-                "predictability": round(predictability, 4),
-            })
+            entropy_scores.append(
+                {
+                    "sign": sign,
+                    "entropy": round(entropy, 4),
+                    "predictability": round(predictability, 4),
+                }
+            )
 
         return {
             "signs": top_signs,
@@ -1515,27 +1544,33 @@ class CorpusDB:
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
         with self._rlock:
-            rows = self._get_conn().execute(
-                f"SELECT s.file_id, f.name, f.stem, "
-                f"s.start_ms, s.end_ms, s.duration_ms, s.label "
-                f"FROM segments s "
-                f"JOIN files f ON s.file_id = f.id "
-                f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 "
-                f"{file_clause} {tier_clause} "
-                f"ORDER BY s.file_id, s.start_ms",
-                file_params + tier_params,
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    f"SELECT s.file_id, f.name, f.stem, "
+                    f"s.start_ms, s.end_ms, s.duration_ms, s.label "
+                    f"FROM segments s "
+                    f"JOIN files f ON s.file_id = f.id "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 "
+                    f"{file_clause} {tier_clause} "
+                    f"ORDER BY s.file_id, s.start_ms",
+                    file_params + tier_params,
+                )
+                .fetchall()
+            )
 
         # Group by file
         by_file: dict[int, list[dict]] = defaultdict(list)
         file_meta: dict[int, dict] = {}
         for r in rows:
             fid = r["file_id"]
-            by_file[fid].append({
-                "start_ms": r["start_ms"],
-                "end_ms": r["end_ms"],
-                "duration_ms": r["duration_ms"],
-            })
+            by_file[fid].append(
+                {
+                    "start_ms": r["start_ms"],
+                    "end_ms": r["end_ms"],
+                    "duration_ms": r["duration_ms"],
+                }
+            )
             if fid not in file_meta:
                 file_meta[fid] = {"name": r["name"], "stem": r["stem"]}
 
@@ -1569,19 +1604,19 @@ class CorpusDB:
 
             avg_pause = sum(pauses) / len(pauses) if pauses else 0
 
-            file_stats.append({
-                "file_name": file_meta[fid]["name"],
-                "file_stem": file_meta[fid]["stem"],
-                "sign_count": n_signs,
-                "span_sec": round(span_sec, 2),
-                "signs_per_min": round(signs_per_min, 1),
-                "avg_sign_duration_ms": round(avg_duration, 1),
-                "pause_count": len(pauses),
-                "avg_pause_ms": round(avg_pause, 1),
-                "median_pause_ms": round(
-                    sorted(pauses)[len(pauses) // 2], 1
-                ) if pauses else 0,
-            })
+            file_stats.append(
+                {
+                    "file_name": file_meta[fid]["name"],
+                    "file_stem": file_meta[fid]["stem"],
+                    "sign_count": n_signs,
+                    "span_sec": round(span_sec, 2),
+                    "signs_per_min": round(signs_per_min, 1),
+                    "avg_sign_duration_ms": round(avg_duration, 1),
+                    "pause_count": len(pauses),
+                    "avg_pause_ms": round(avg_pause, 1),
+                    "median_pause_ms": round(sorted(pauses)[len(pauses) // 2], 1) if pauses else 0,
+                }
+            )
 
         # Global pause distribution
         pause_histogram: list[dict[str, Any]] = []
@@ -1593,9 +1628,13 @@ class CorpusDB:
                 lo = int(i * bin_width)
                 hi = int((i + 1) * bin_width)
                 count = sum(1 for p in all_pauses if lo <= p < hi)
-                pause_histogram.append({
-                    "bin_start": lo, "bin_end": hi, "count": count,
-                })
+                pause_histogram.append(
+                    {
+                        "bin_start": lo,
+                        "bin_end": hi,
+                        "count": count,
+                    }
+                )
 
         # Duration vs frequency (for scatter plot)
         duration_freq: list[dict[str, Any]] = []
@@ -1623,22 +1662,22 @@ class CorpusDB:
             by_gloss[r["gloss"]].append(r["duration_ms"])
         for gloss, durs in by_gloss.items():
             if gloss in freq_map and len(durs) >= 3:
-                duration_freq.append({
-                    "gloss": gloss,
-                    "frequency": freq_map[gloss],
-                    "mean_duration_ms": round(sum(durs) / len(durs), 1),
-                })
+                duration_freq.append(
+                    {
+                        "gloss": gloss,
+                        "frequency": freq_map[gloss],
+                        "mean_duration_ms": round(sum(durs) / len(durs), 1),
+                    }
+                )
 
         return {
             "file_stats": sorted(file_stats, key=lambda x: x["signs_per_min"], reverse=True),
             "pause_histogram": pause_histogram,
             "duration_vs_frequency": duration_freq[:200],
-            "global_avg_pause_ms": round(
-                sum(all_pauses) / len(all_pauses), 1
-            ) if all_pauses else 0,
-            "global_median_pause_ms": round(
-                sorted(all_pauses)[len(all_pauses) // 2], 1
-            ) if all_pauses else 0,
+            "global_avg_pause_ms": round(sum(all_pauses) / len(all_pauses), 1) if all_pauses else 0,
+            "global_median_pause_ms": (
+                round(sorted(all_pauses)[len(all_pauses) // 2], 1) if all_pauses else 0
+            ),
         }
 
     def per_signer_fluency(
@@ -1650,26 +1689,32 @@ class CorpusDB:
         file_clause, file_params = self._build_file_filter_sql(metadata_filter)
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
         with self._rlock:
-            rows = self._get_conn().execute(
-                f"SELECT s.file_id, f.name, f.stem, t.participant, "
-                f"s.start_ms, s.end_ms, s.duration_ms, s.label "
-                f"FROM segments s "
-                f"JOIN tiers t ON s.tier_rowid = t.id "
-                f"JOIN files f ON s.file_id = f.id "
-                f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 "
-                f"{file_clause} {tier_clause} "
-                f"ORDER BY t.participant, s.file_id, s.start_ms",
-                file_params + tier_params,
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    f"SELECT s.file_id, f.name, f.stem, t.participant, "
+                    f"s.start_ms, s.end_ms, s.duration_ms, s.label "
+                    f"FROM segments s "
+                    f"JOIN tiers t ON s.tier_rowid = t.id "
+                    f"JOIN files f ON s.file_id = f.id "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' AND s.duration_ms > 0 "
+                    f"{file_clause} {tier_clause} "
+                    f"ORDER BY t.participant, s.file_id, s.start_ms",
+                    file_params + tier_params,
+                )
+                .fetchall()
+            )
 
         by_signer: dict[str, list[dict]] = defaultdict(list)
         for r in rows:
             if r["participant"]:
-                by_signer[r["participant"]].append({
-                    "start_ms": r["start_ms"],
-                    "end_ms": r["end_ms"],
-                    "duration_ms": r["duration_ms"],
-                })
+                by_signer[r["participant"]].append(
+                    {
+                        "start_ms": r["start_ms"],
+                        "end_ms": r["end_ms"],
+                        "duration_ms": r["duration_ms"],
+                    }
+                )
 
         results: list[dict[str, Any]] = []
         for participant, segs in sorted(by_signer.items()):
@@ -1688,15 +1733,15 @@ class CorpusDB:
                 if gap > 0:
                     pauses.append(gap)
 
-            results.append({
-                "participant": participant,
-                "sign_count": n,
-                "signs_per_min": round(spm, 1),
-                "avg_sign_duration_ms": round(avg_dur, 1),
-                "avg_pause_ms": round(
-                    sum(pauses) / len(pauses), 1
-                ) if pauses else 0,
-            })
+            results.append(
+                {
+                    "participant": participant,
+                    "sign_count": n,
+                    "signs_per_min": round(spm, 1),
+                    "avg_sign_duration_ms": round(avg_dur, 1),
+                    "avg_pause_ms": round(sum(pauses) / len(pauses), 1) if pauses else 0,
+                }
+            )
 
         return results
 
@@ -1720,9 +1765,7 @@ class CorpusDB:
             return None
         return parts[idx]
 
-    def preview_path_extraction(
-        self, segment_index: int
-    ) -> list[dict[str, Any]]:
+    def preview_path_extraction(self, segment_index: int) -> list[dict[str, Any]]:
         """Preview what value would be extracted from each file path."""
         with self._rlock:
             rows = self._get_conn().execute(Q.FILE_PATHS_WITH_IDS).fetchall()
@@ -1733,11 +1776,13 @@ class CorpusDB:
             if path.startswith("synthetic://"):
                 continue
             extracted = self._extract_path_segment(path, segment_index)
-            results.append({
-                "file_id": r["id"],
-                "path": path,
-                "extracted_value": extracted,
-            })
+            results.append(
+                {
+                    "file_id": r["id"],
+                    "path": path,
+                    "extracted_value": extracted,
+                }
+            )
         return results
 
     def apply_path_as_participant(
@@ -1767,9 +1812,7 @@ class CorpusDB:
             conn.commit()
         return {"updated_files": updated_files, "updated_tiers": updated_tiers}
 
-    def apply_path_as_tier(
-        self, segment_index: int, tier_name: str = "PathMeta"
-    ) -> dict[str, int]:
+    def apply_path_as_tier(self, segment_index: int, tier_name: str = "PathMeta") -> dict[str, int]:
         """Create a new tier per file with the extracted path value as label."""
         with self._wlock:
             conn = self._get_write_conn()
@@ -1810,7 +1853,16 @@ class CorpusDB:
                 # Create single segment spanning the file
                 conn.execute(
                     Q.INSERT_SEGMENT,
-                    (file_id, tier_rowid, f"path_{file_id}", 0, max_end, value, None, "path_extraction"),
+                    (
+                        file_id,
+                        tier_rowid,
+                        f"path_{file_id}",
+                        0,
+                        max_end,
+                        value,
+                        None,
+                        "path_extraction",
+                    ),
                 )
                 created_segments += 1
 
@@ -1832,9 +1884,7 @@ class CorpusDB:
     # File metadata
     # ------------------------------------------------------------------
 
-    def set_file_metadata(
-        self, file_id: int, key: str, value: str, source: str = "manual"
-    ) -> None:
+    def set_file_metadata(self, file_id: int, key: str, value: str, source: str = "manual") -> None:
         """Insert or replace a metadata key/value for a file."""
         with self._wlock:
             conn = self._get_write_conn()
@@ -1877,9 +1927,7 @@ class CorpusDB:
     def get_metadata_values(self, key: str) -> list[dict[str, Any]]:
         """Return distinct values for a metadata key with file counts."""
         with self._rlock:
-            rows = self._get_conn().execute(
-                Q.METADATA_VALUES_FOR_KEY, (key,)
-            ).fetchall()
+            rows = self._get_conn().execute(Q.METADATA_VALUES_FOR_KEY, (key,)).fetchall()
         return [{"value": r["value"], "file_count": r["file_count"]} for r in rows]
 
     def metadata_status(self) -> dict[str, Any]:
@@ -2092,9 +2140,7 @@ class CorpusDB:
                 right_stats = self._hand_stats_by_tier_ids(conn, rt)
                 left_vocab = self._hand_vocab_by_tier_ids(conn, lt)
                 right_vocab = self._hand_vocab_by_tier_ids(conn, rt)
-                simultaneous = self._simultaneous_by_tier_ids(
-                    conn, lt, rt, top_n
-                )
+                simultaneous = self._simultaneous_by_tier_ids(conn, lt, rt, top_n)
             else:
                 left_stats = conn.execute(Q.HAND_STATS_BY_ROLE, ("left_hand",)).fetchone()
                 right_stats = conn.execute(Q.HAND_STATS_BY_ROLE, ("right_hand",)).fetchone()
@@ -2110,7 +2156,12 @@ class CorpusDB:
 
         def _stats_dict(row: Any) -> dict:
             if row is None or row["total_tokens"] == 0:
-                return {"total_tokens": 0, "vocabulary_size": 0, "avg_duration_ms": 0, "file_count": 0}
+                return {
+                    "total_tokens": 0,
+                    "vocabulary_size": 0,
+                    "avg_duration_ms": 0,
+                    "file_count": 0,
+                }
             return {
                 "total_tokens": row["total_tokens"],
                 "vocabulary_size": row["vocabulary_size"],
@@ -2156,9 +2207,7 @@ class CorpusDB:
         ).fetchone()
 
     @staticmethod
-    def _hand_vocab_by_tier_ids(
-        conn: sqlite3.Connection, tier_ids: list[str]
-    ) -> list[sqlite3.Row]:
+    def _hand_vocab_by_tier_ids(conn: sqlite3.Connection, tier_ids: list[str]) -> list[sqlite3.Row]:
         if not tier_ids:
             return []
         ph = ", ".join("?" for _ in tier_ids)
@@ -2356,7 +2405,7 @@ class CorpusDB:
             any_empty = False
             for d in definitions:
                 if segment_val and d["start"] < len(segment_val) and d["end"] <= len(segment_val):
-                    extracted = segment_val[d["start"]:d["end"]]
+                    extracted = segment_val[d["start"] : d["end"]]
                     fields[d["key"]] = extracted
                     unique_per_key[d["key"]].add(extracted)
                 else:
@@ -2364,12 +2413,14 @@ class CorpusDB:
                     any_empty = True
             if any_empty:
                 empty_count += 1
-            files.append({
-                "file_id": r["id"],
-                "path": path,
-                "segment_value": segment_val,
-                "fields": fields,
-            })
+            files.append(
+                {
+                    "file_id": r["id"],
+                    "path": path,
+                    "segment_value": segment_val,
+                    "fields": fields,
+                }
+            )
 
         return {
             "files": files,
@@ -2405,7 +2456,7 @@ class CorpusDB:
                 file_had_data = False
                 for d in definitions:
                     if d["start"] < len(segment_val) and d["end"] <= len(segment_val):
-                        extracted = segment_val[d["start"]:d["end"]]
+                        extracted = segment_val[d["start"] : d["end"]]
                         conn.execute(
                             Q.INSERT_FILE_METADATA,
                             (file_id, d["key"], extracted, "path_extraction"),
@@ -2525,12 +2576,14 @@ class CorpusDB:
                     any_empty = True
             if any_empty:
                 empty_count += 1
-            files.append({
-                "file_id": r["id"],
-                "path": path,
-                "segment_value": segment_val,
-                "fields": fields,
-            })
+            files.append(
+                {
+                    "file_id": r["id"],
+                    "path": path,
+                    "segment_value": segment_val,
+                    "fields": fields,
+                }
+            )
 
         return {
             "files": files,
@@ -2604,7 +2657,9 @@ class CorpusDB:
     # ------------------------------------------------------------------
 
     def universal_search(
-        self, query: str, limit: int = 20,
+        self,
+        query: str,
+        limit: int = 20,
         tier_id: str | None = None,
     ) -> dict[str, Any]:
         """Search files, glosses, signers, and metadata in one call.
@@ -2625,18 +2680,18 @@ class CorpusDB:
             for r in file_rows:
                 signers_str = r["signers"]
                 signers_list = (
-                    [s.strip() for s in signers_str.split(",") if s.strip()]
-                    if signers_str
-                    else []
+                    [s.strip() for s in signers_str.split(",") if s.strip()] if signers_str else []
                 )
-                files.append({
-                    "file_id": r["id"],
-                    "path": r["path"],
-                    "name": r["name"],
-                    "stem": r["stem"],
-                    "segment_count": r["segment_count"],
-                    "signers": signers_list,
-                })
+                files.append(
+                    {
+                        "file_id": r["id"],
+                        "path": r["path"],
+                        "name": r["name"],
+                        "stem": r["stem"],
+                        "segment_count": r["segment_count"],
+                        "signers": signers_list,
+                    }
+                )
 
             # Build optional tier filter clause for gloss queries
             tier_join = ""
@@ -2700,14 +2755,10 @@ class CorpusDB:
                             "sample_file_name": r["sample_name"],
                         }
 
-            glosses = sorted(
-                gloss_map.values(), key=lambda x: x["count"], reverse=True
-            )[:limit]
+            glosses = sorted(gloss_map.values(), key=lambda x: x["count"], reverse=True)[:limit]
 
             # 3) Signers
-            signer_rows = conn.execute(
-                Q.SEARCH_SIGNERS, (like_pat, limit)
-            ).fetchall()
+            signer_rows = conn.execute(Q.SEARCH_SIGNERS, (like_pat, limit)).fetchall()
             signers = [
                 {
                     "participant": r["participant"],
@@ -2718,9 +2769,7 @@ class CorpusDB:
             ]
 
             # 4) Metadata
-            meta_rows = conn.execute(
-                Q.SEARCH_METADATA, (like_pat, limit)
-            ).fetchall()
+            meta_rows = conn.execute(Q.SEARCH_METADATA, (like_pat, limit)).fetchall()
             metadata = [
                 {
                     "key": r["key"],
@@ -2750,17 +2799,39 @@ class CorpusDB:
     _AUTO_DETECT_RULES: list[tuple[str, list[str], str]] = [
         ("gloss", ["gloss", "idgloss", "id-gloss"], "substring"),
         ("translation", ["transl", "free translation"], "substring"),
-        ("nonmanual", [
-            "mouth", "mouthgest", "mouthing", "head", "eye", "face",
-            "body", "gaze", "brow", "cheek", "n-manual", "n-nonmanual",
-        ], "substring"),
+        (
+            "nonmanual",
+            [
+                "mouth",
+                "mouthgest",
+                "mouthing",
+                "head",
+                "eye",
+                "face",
+                "body",
+                "gaze",
+                "brow",
+                "cheek",
+                "n-manual",
+                "n-nonmanual",
+            ],
+            "substring",
+        ),
         ("constructed_action", ["constructed action"], "substring"),
         ("constructed_action", ["ca"], "word"),
         ("clause", ["clause"], "substring"),
         ("clause", ["clu"], "word"),
-        ("discourse", [
-            "turn", "question", "backchannel", "back channel", "discourse",
-        ], "substring"),
+        (
+            "discourse",
+            [
+                "turn",
+                "question",
+                "backchannel",
+                "back channel",
+                "discourse",
+            ],
+            "substring",
+        ),
         ("left_hand", ["lh-", "left hand"], "substring"),
         ("left_hand", ["lh"], "word"),
         ("right_hand", ["rh-", "right hand"], "substring"),
@@ -2783,7 +2854,7 @@ class CorpusDB:
                     return role
             else:  # "word" — word-boundary match
                 for p in patterns:
-                    if re.search(rf'(?:^|[^a-z]){re.escape(p)}(?:$|[^a-z])', lower):
+                    if re.search(rf"(?:^|[^a-z]){re.escape(p)}(?:$|[^a-z])", lower):
                         return role
         return "other"
 
@@ -2794,17 +2865,21 @@ class CorpusDB:
         and ``current_role`` (from the tier_roles table, or ``None``).
         """
         with self._rlock:
-            rows = self._get_conn().execute(
-                "SELECT t.tier_id, t.linguistic_type, "
-                "COUNT(s.id) AS segment_count, "
-                "COUNT(DISTINCT t.file_id) AS file_count, "
-                "tr.role AS current_role "
-                "FROM tiers t "
-                "LEFT JOIN tier_roles tr ON t.tier_id = tr.tier_id_pattern "
-                "LEFT JOIN segments s ON s.tier_rowid = t.id "
-                "GROUP BY t.tier_id "
-                "ORDER BY segment_count DESC"
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    "SELECT t.tier_id, t.linguistic_type, "
+                    "COUNT(s.id) AS segment_count, "
+                    "COUNT(DISTINCT t.file_id) AS file_count, "
+                    "tr.role AS current_role "
+                    "FROM tiers t "
+                    "LEFT JOIN tier_roles tr ON t.tier_id = tr.tier_id_pattern "
+                    "LEFT JOIN segments s ON s.tier_rowid = t.id "
+                    "GROUP BY t.tier_id "
+                    "ORDER BY segment_count DESC"
+                )
+                .fetchall()
+            )
 
         return [
             {
@@ -2821,16 +2896,20 @@ class CorpusDB:
     def available_tiers(self) -> list[dict[str, Any]]:
         """Return non-empty tiers with suggested categories based on name patterns."""
         with self._rlock:
-            rows = self._get_conn().execute(
-                "SELECT t.tier_id, t.linguistic_type, "
-                "COUNT(s.id) AS segment_count, "
-                "COUNT(DISTINCT t.file_id) AS file_count "
-                "FROM tiers t "
-                "LEFT JOIN segments s ON s.tier_rowid = t.id "
-                "GROUP BY t.tier_id "
-                "HAVING segment_count > 0 "
-                "ORDER BY segment_count DESC"
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    "SELECT t.tier_id, t.linguistic_type, "
+                    "COUNT(s.id) AS segment_count, "
+                    "COUNT(DISTINCT t.file_id) AS file_count "
+                    "FROM tiers t "
+                    "LEFT JOIN segments s ON s.tier_rowid = t.id "
+                    "GROUP BY t.tier_id "
+                    "HAVING segment_count > 0 "
+                    "ORDER BY segment_count DESC"
+                )
+                .fetchall()
+            )
 
         return [
             {
@@ -2886,9 +2965,7 @@ class CorpusDB:
         overlap_clause = ""
         overlap_params: list[Any] = []
         if min_overlap_ms > 0:
-            overlap_clause = (
-                "AND (MIN(a.end_ms, tgt.end_ms) - MAX(a.start_ms, tgt.start_ms)) >= ?"
-            )
+            overlap_clause = "AND (MIN(a.end_ms, tgt.end_ms) - MAX(a.start_ms, tgt.start_ms)) >= ?"
             overlap_params = [min_overlap_ms]
 
         sql = (
@@ -2915,8 +2992,12 @@ class CorpusDB:
         )
 
         params = (
-            anchor_tier_ids + target_tier_ids
-            + label_params + file_params + overlap_params + [limit]
+            anchor_tier_ids
+            + target_tier_ids
+            + label_params
+            + file_params
+            + overlap_params
+            + [limit]
         )
 
         with self._rlock:
@@ -2942,8 +3023,7 @@ class CorpusDB:
         cached_tiers = self._cached_available_tiers()
         if anchor_tier_ids is None:
             anchor_tier_ids = [
-                t["tier_id"] for t in cached_tiers
-                if t["suggested_category"] == "gloss"
+                t["tier_id"] for t in cached_tiers if t["suggested_category"] == "gloss"
             ]
         if display_tier_ids is None:
             display_tier_ids = [t["tier_id"] for t in cached_tiers]
@@ -3031,13 +3111,15 @@ class CorpusDB:
                     if anchor_dur > 0 and ov_end > ov_start
                     else 0
                 )
-                current_result["overlapping"].append({
-                    "tier": row["ov_tier"],
-                    "label": row["ov_label"],
-                    "start_ms": row["ov_start"],
-                    "end_ms": row["ov_end"],
-                    "overlap_pct": overlap_pct,
-                })
+                current_result["overlapping"].append(
+                    {
+                        "tier": row["ov_tier"],
+                        "label": row["ov_label"],
+                        "start_ms": row["ov_start"],
+                        "end_ms": row["ov_end"],
+                        "overlap_pct": overlap_pct,
+                    }
+                )
 
         if current_result is not None:
             results.append(current_result)
@@ -3062,7 +3144,9 @@ class CorpusDB:
         if manual_tier_ids is None:
             manual_tier_ids = [t["tier_id"] for t in tiers if t["suggested_category"] == "gloss"]
         if nonmanual_tier_ids is None:
-            nonmanual_tier_ids = [t["tier_id"] for t in tiers if t["suggested_category"] == "nonmanual"]
+            nonmanual_tier_ids = [
+                t["tier_id"] for t in tiers if t["suggested_category"] == "nonmanual"
+            ]
 
         if not manual_tier_ids or not nonmanual_tier_ids:
             return {"signs": [], "total_signs_analyzed": 0, "overall_nm_rate": 0}
@@ -3111,7 +3195,6 @@ class CorpusDB:
             ).fetchall()
 
         # Aggregate
-        sign_data: dict[str, dict[str, Any]] = {}
         seen_sign_ids: dict[str, set[int]] = defaultdict(set)
         sign_with_nm: dict[str, set[int]] = defaultdict(set)
         nm_forms: dict[str, Counter[str]] = defaultdict(Counter)
@@ -3137,13 +3220,15 @@ class CorpusDB:
                 {"tier_label": k, "count": v}
                 for k, v in nm_forms.get(sign, Counter()).most_common(10)
             ]
-            results.append({
-                "sign": sign,
-                "total_count": total,
-                "with_nonmanual": with_nm,
-                "nonmanual_rate": round(nm_rate, 4),
-                "forms": forms,
-            })
+            results.append(
+                {
+                    "sign": sign,
+                    "total_count": total,
+                    "with_nonmanual": with_nm,
+                    "nonmanual_rate": round(nm_rate, 4),
+                    "forms": forms,
+                }
+            )
             total_analyzed += total
             total_with_nm += with_nm
 
@@ -3177,10 +3262,14 @@ class CorpusDB:
         """
         if not row_tier_ids or not col_tier_ids:
             return {
-                "row_labels": [], "col_labels": [], "matrix": [],
-                "row_frequencies": {}, "col_frequencies": {},
+                "row_labels": [],
+                "col_labels": [],
+                "matrix": [],
+                "row_frequencies": {},
+                "col_frequencies": {},
                 "total_overlaps": 0,
-                "row_tier_ids": row_tier_ids, "col_tier_ids": col_tier_ids,
+                "row_tier_ids": row_tier_ids,
+                "col_tier_ids": col_tier_ids,
             }
 
         # Build optional metadata file filter (uses alias ``r`` for row segs)
@@ -3219,10 +3308,14 @@ class CorpusDB:
 
         if not top_rows or not top_cols:
             return {
-                "row_labels": [], "col_labels": [], "matrix": [],
-                "row_frequencies": {}, "col_frequencies": {},
+                "row_labels": [],
+                "col_labels": [],
+                "matrix": [],
+                "row_frequencies": {},
+                "col_frequencies": {},
                 "total_overlaps": 0,
-                "row_tier_ids": row_tier_ids, "col_tier_ids": col_tier_ids,
+                "row_tier_ids": row_tier_ids,
+                "col_tier_ids": col_tier_ids,
             }
 
         row_labels = [r["label"] for r in top_rows]
@@ -3236,9 +3329,7 @@ class CorpusDB:
         # Minimum overlap constraint
         overlap_clause = ""
         if min_overlap_ms > 0:
-            overlap_clause = (
-                f" AND (MIN(r.end_ms, c.end_ms) - MAX(r.start_ms, c.start_ms)) >= {int(min_overlap_ms)}"
-            )
+            overlap_clause = f" AND (MIN(r.end_ms, c.end_ms) - MAX(r.start_ms, c.start_ms)) >= {int(min_overlap_ms)}"
 
         with self._rlock:
             conn = self._get_conn()
@@ -3255,11 +3346,7 @@ class CorpusDB:
                 f"  {overlap_clause} {file_clause} "
                 "GROUP BY r.label_lower, c.label_lower"
             )
-            params = (
-                row_tier_ids + col_tier_ids
-                + row_labels + col_labels
-                + file_params
-            )
+            params = row_tier_ids + col_tier_ids + row_labels + col_labels + file_params
             pair_rows = conn.execute(sql, params).fetchall()
 
         # Build matrix
@@ -3299,15 +3386,29 @@ class CorpusDB:
         """Compare vocabulary inside vs outside Constructed Action spans."""
         tiers = self._cached_available_tiers()
         if ca_tier_ids is None:
-            ca_tier_ids = [t["tier_id"] for t in tiers if t["suggested_category"] == "constructed_action"]
+            ca_tier_ids = [
+                t["tier_id"] for t in tiers if t["suggested_category"] == "constructed_action"
+            ]
         if gloss_tier_ids is None:
             gloss_tier_ids = [t["tier_id"] for t in tiers if t["suggested_category"] == "gloss"]
 
         if not ca_tier_ids or not gloss_tier_ids:
             return {
-                "ca_spans": 0, "files_with_ca": 0, "total_ca_duration_ms": 0,
-                "inside": {"total_tokens": 0, "vocabulary_size": 0, "top_signs": [], "avg_sign_duration_ms": 0},
-                "outside": {"total_tokens": 0, "vocabulary_size": 0, "top_signs": [], "avg_sign_duration_ms": 0},
+                "ca_spans": 0,
+                "files_with_ca": 0,
+                "total_ca_duration_ms": 0,
+                "inside": {
+                    "total_tokens": 0,
+                    "vocabulary_size": 0,
+                    "top_signs": [],
+                    "avg_sign_duration_ms": 0,
+                },
+                "outside": {
+                    "total_tokens": 0,
+                    "vocabulary_size": 0,
+                    "top_signs": [],
+                    "avg_sign_duration_ms": 0,
+                },
                 "distinctive_signs": [],
             }
 
@@ -3421,13 +3522,15 @@ class CorpusDB:
             else:
                 ratio = 0.1  # non-CA-only
             if ratio >= 2.0 or ratio <= 0.5:
-                distinctive.append({
-                    "sign": sign,
-                    "inside_freq": in_freq,
-                    "outside_freq": out_freq,
-                    "ratio": round(ratio, 3),
-                    "direction": "ca_preferred" if ratio >= 2.0 else "non_ca_preferred",
-                })
+                distinctive.append(
+                    {
+                        "sign": sign,
+                        "inside_freq": in_freq,
+                        "outside_freq": out_freq,
+                        "ratio": round(ratio, 3),
+                        "direction": "ca_preferred" if ratio >= 2.0 else "non_ca_preferred",
+                    }
+                )
         distinctive.sort(key=lambda x: abs(math.log(max(x["ratio"], 0.01))), reverse=True)
 
         return {
@@ -3488,9 +3591,7 @@ class CorpusDB:
                 f"GROUP BY TRIM(c.label), ct.tier_id "
                 f"ORDER BY cnt DESC"
             )
-            summary_rows = conn.execute(
-                summary_sql, clause_tier_ids + file_params
-            ).fetchall()
+            summary_rows = conn.execute(summary_sql, clause_tier_ids + file_params).fetchall()
 
             # Signs contained in clauses — SQL JOIN with containment
             contained_sql = (
@@ -3567,18 +3668,19 @@ class CorpusDB:
             total_spc = sum(spc_list)
             total_clauses += td["count"]
             total_signs_in_clauses += total_spc
-            clause_types.append({
-                "type": td["type"],
-                "tier": td["tier"],
-                "count": td["count"],
-                "avg_duration_ms": td["avg_duration_ms"],
-                "avg_signs_per_clause": round(total_spc / len(spc_list), 2) if spc_list else 0,
-                "vocabulary_size": len(td["sign_counter"]),
-                "top_signs": [
-                    {"sign": s, "freq": f}
-                    for s, f in td["sign_counter"].most_common(top_n)
-                ],
-            })
+            clause_types.append(
+                {
+                    "type": td["type"],
+                    "tier": td["tier"],
+                    "count": td["count"],
+                    "avg_duration_ms": td["avg_duration_ms"],
+                    "avg_signs_per_clause": round(total_spc / len(spc_list), 2) if spc_list else 0,
+                    "vocabulary_size": len(td["sign_counter"]),
+                    "top_signs": [
+                        {"sign": s, "freq": f} for s, f in td["sign_counter"].most_common(top_n)
+                    ],
+                }
+            )
         clause_types.sort(key=lambda x: x["count"], reverse=True)
 
         avg_spc = total_signs_in_clauses / total_clauses if total_clauses > 0 else 0
@@ -3605,14 +3707,18 @@ class CorpusDB:
         tier_clause, tier_params = self._build_tier_filter_sql(tier_roles)
 
         with self._rlock:
-            rows = self._get_conn().execute(
-                f"SELECT s.label_lower AS gloss, COUNT(*) AS freq "
-                f"FROM segments s "
-                f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause} "
-                f"GROUP BY s.label_lower HAVING freq >= ? "
-                f"ORDER BY freq DESC LIMIT ?",
-                file_params + tier_params + [min_count, top_n],
-            ).fetchall()
+            rows = (
+                self._get_conn()
+                .execute(
+                    f"SELECT s.label_lower AS gloss, COUNT(*) AS freq "
+                    f"FROM segments s "
+                    f"WHERE s.label IS NOT NULL AND s.label != '' {file_clause} {tier_clause} "
+                    f"GROUP BY s.label_lower HAVING freq >= ? "
+                    f"ORDER BY freq DESC LIMIT ?",
+                    file_params + tier_params + [min_count, top_n],
+                )
+                .fetchall()
+            )
 
         glosses = {r["gloss"]: r["freq"] for r in rows}
         if not glosses:
@@ -3626,6 +3732,7 @@ class CorpusDB:
         try:
             import nltk
             from nltk.corpus import wordnet as wn
+
             # Ensure WordNet data available
             try:
                 wn.synsets("test")
@@ -3650,11 +3757,13 @@ class CorpusDB:
 
             for hyp_name, members in hypernym_groups.items():
                 if len(members) >= 2:
-                    clusters.append({
-                        "category": hyp_name.split(".")[0].replace("_", " "),
-                        "glosses": sorted(set(members)),
-                        "synset_name": hyp_name,
-                    })
+                    clusters.append(
+                        {
+                            "category": hyp_name.split(".")[0].replace("_", " "),
+                            "glosses": sorted(set(members)),
+                            "synset_name": hyp_name,
+                        }
+                    )
 
             # Wu-Palmer similarity — primary sense only, cap at 60 glosses
             _WP_CAP = 60
@@ -3680,12 +3789,14 @@ class CorpusDB:
                             rel = "hypernym"
                         else:
                             rel = "co-hyponym"
-                        pairs.append({
-                            "gloss1": g1,
-                            "gloss2": g2,
-                            "similarity": round(sim, 3),
-                            "relation_type": rel,
-                        })
+                        pairs.append(
+                            {
+                                "gloss1": g1,
+                                "gloss2": g2,
+                                "similarity": round(sim, 3),
+                                "relation_type": rel,
+                            }
+                        )
 
         except ImportError:
             _logger.warning("nltk not available, falling back to distributional similarity only")
@@ -3723,7 +3834,7 @@ class CorpusDB:
             unmatched_list = [g for g in unmatched if g in cooc][:_DIST_CAP]
             for i in range(len(unmatched_list)):
                 v1 = cooc[unmatched_list[i]]
-                mag1 = math.sqrt(sum(v ** 2 for v in v1.values()))
+                mag1 = math.sqrt(sum(v**2 for v in v1.values()))
                 if mag1 == 0:
                     continue
                 for j in range(i + 1, len(unmatched_list)):
@@ -3732,16 +3843,18 @@ class CorpusDB:
                     if not shared_keys:
                         continue
                     dot = sum(v1[k] * v2[k] for k in shared_keys)
-                    mag2 = math.sqrt(sum(v ** 2 for v in v2.values()))
+                    mag2 = math.sqrt(sum(v**2 for v in v2.values()))
                     if mag2 > 0:
                         sim = dot / (mag1 * mag2)
                         if sim >= 0.3:
-                            pairs.append({
-                                "gloss1": unmatched_list[i],
-                                "gloss2": unmatched_list[j],
-                                "similarity": round(sim, 3),
-                                "relation_type": "distributional",
-                            })
+                            pairs.append(
+                                {
+                                    "gloss1": unmatched_list[i],
+                                    "gloss2": unmatched_list[j],
+                                    "similarity": round(sim, 3),
+                                    "relation_type": "distributional",
+                                }
+                            )
 
         pairs.sort(key=lambda x: x["similarity"], reverse=True)
 
@@ -3789,10 +3902,7 @@ class CorpusDB:
         """
         if nm_tier_ids is None:
             cached = self._cached_available_tiers()
-            nm_tier_ids = [
-                t["tier_id"] for t in cached
-                if t["suggested_category"] == "nonmanual"
-            ]
+            nm_tier_ids = [t["tier_id"] for t in cached if t["suggested_category"] == "nonmanual"]
         if not nm_tier_ids:
             # No NM tiers found — all gloss segments are "unannotated"
             nm_tier_ids = ["__no_nm_tiers__"]
@@ -3863,10 +3973,7 @@ class CorpusDB:
         """
         if nm_tier_ids is None:
             cached = self._cached_available_tiers()
-            nm_tier_ids = [
-                t["tier_id"] for t in cached
-                if t["suggested_category"] == "nonmanual"
-            ]
+            nm_tier_ids = [t["tier_id"] for t in cached if t["suggested_category"] == "nonmanual"]
         if not nm_tier_ids:
             return {}
 
@@ -3899,9 +4006,7 @@ class CorpusDB:
     def tag_file_source(self, file_id: int, source: str) -> None:
         """Tag a file's annotation source as human, model, or unknown."""
         if source not in ("human", "model", "unknown"):
-            raise ValueError(
-                f"Invalid source {source!r}. Must be human, model, or unknown."
-            )
+            raise ValueError(f"Invalid source {source!r}. Must be human, model, or unknown.")
         with self._wlock:
             conn = self._get_write_conn()
             conn.execute(
@@ -3949,9 +4054,7 @@ class CorpusDB:
         Uses the same heuristic fallback as :meth:`get_file_sources`.
         """
         if source not in ("human", "model", "unknown"):
-            raise ValueError(
-                f"Invalid source {source!r}. Must be human, model, or unknown."
-            )
+            raise ValueError(f"Invalid source {source!r}. Must be human, model, or unknown.")
         sql = (
             "SELECT f.id, f.path, f.name "
             "FROM files f "
@@ -4008,9 +4111,7 @@ class CorpusDB:
             "ORDER BY source"
         )
         with self._rlock:
-            rows = self._get_conn().execute(
-                sql, (base, base, base, base)
-            ).fetchall()
+            rows = self._get_conn().execute(sql, (base, base, base, base)).fetchall()
 
         result: dict[str, Any] = {"base_stem": base, "human": None, "model": None}
         for r in rows:
@@ -4028,9 +4129,7 @@ class CorpusDB:
                 result["model"] = info
         return result
 
-    def compare_sources(
-        self, file_stem: str, tolerance_ms: int = 100
-    ) -> dict[str, Any]:
+    def compare_sources(self, file_stem: str, tolerance_ms: int = 100) -> dict[str, Any]:
         """Compare AI segments against human annotations for a video.
 
         Uses greedy nearest-neighbour matching: each AI segment is
@@ -4113,38 +4212,16 @@ class CorpusDB:
         n_matched = len(matched_pairs)
         precision = n_matched / len(model_segs) if model_segs else 0.0
         recall = n_matched / len(human_segs) if human_segs else 0.0
-        f1 = (
-            2 * precision * recall / (precision + recall)
-            if (precision + recall) > 0
-            else 0.0
-        )
+        f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0.0
 
         mean_start = (
-            sum(p["start_error_ms"] for p in matched_pairs) / n_matched
-            if n_matched
-            else 0.0
+            sum(p["start_error_ms"] for p in matched_pairs) / n_matched if n_matched else 0.0
         )
-        mean_end = (
-            sum(p["end_error_ms"] for p in matched_pairs) / n_matched
-            if n_matched
-            else 0.0
-        )
-        over_seg = (
-            len(model_segs) / len(human_segs) if human_segs else 0.0
-        )
+        mean_end = sum(p["end_error_ms"] for p in matched_pairs) / n_matched if n_matched else 0.0
+        over_seg = len(model_segs) / len(human_segs) if human_segs else 0.0
 
-        unmatched_human = [
-            human_segs[i]
-            for i in range(len(human_segs))
-            if i not in human_matched
-        ]
-        unmatched_model = [
-            m
-            for m in model_segs
-            if not any(
-                p["model"] is m for p in matched_pairs
-            )
-        ]
+        unmatched_human = [human_segs[i] for i in range(len(human_segs)) if i not in human_matched]
+        unmatched_model = [m for m in model_segs if not any(p["model"] is m for p in matched_pairs)]
 
         return {
             "human_file": pair["human"],
@@ -4161,9 +4238,7 @@ class CorpusDB:
             "unmatched_model": unmatched_model,
         }
 
-    def batch_compare_sources(
-        self, tolerance_ms: int = 100
-    ) -> list[dict[str, Any]]:
+    def batch_compare_sources(self, tolerance_ms: int = 100) -> list[dict[str, Any]]:
         """Compare all AI vs human annotation pairs in the corpus.
 
         Finds video stems that have both human and model files, then
@@ -4213,9 +4288,7 @@ class CorpusDB:
                         "model_count": len(comp.get("matched_pairs", []))
                         + len(comp.get("unmatched_model", [])),
                         "mean_boundary_error_ms": round(
-                            (comp["mean_start_error_ms"]
-                             + comp["mean_end_error_ms"])
-                            / 2,
+                            (comp["mean_start_error_ms"] + comp["mean_end_error_ms"]) / 2,
                             1,
                         ),
                     }
@@ -4225,9 +4298,7 @@ class CorpusDB:
 
         return results
 
-    def spotting_accuracy(
-        self, file_stem: str, rank_threshold: int = 5
-    ) -> dict[str, Any]:
+    def spotting_accuracy(self, file_stem: str, rank_threshold: int = 5) -> dict[str, Any]:
         """Evaluate spotting accuracy against human labels.
 
         Compares the top-N spotted gloss tiers against human annotation
@@ -4250,9 +4321,7 @@ class CorpusDB:
         )
         with self._rlock:
             conn = self._get_conn()
-            human_rows = conn.execute(
-                sql_human, (pair["human"]["file_id"],)
-            ).fetchall()
+            human_rows = conn.execute(sql_human, (pair["human"]["file_id"],)).fetchall()
 
         # Load model segments (from spotted tiers)
         sql_model = (
@@ -4263,9 +4332,7 @@ class CorpusDB:
             "ORDER BY s.start_ms, t.tier_id"
         )
         with self._rlock:
-            model_rows = conn.execute(
-                sql_model, (pair["model"]["file_id"],)
-            ).fetchall()
+            model_rows = conn.execute(sql_model, (pair["model"]["file_id"],)).fetchall()
 
         if not human_rows or not model_rows:
             return {
@@ -4293,7 +4360,7 @@ class CorpusDB:
             # Find closest model time slot
             best_key = None
             best_dist = float("inf")
-            for (ms, me) in model_by_time:
+            for ms, me in model_by_time:
                 m_mid = (ms + me) / 2
                 d = abs(h_mid - m_mid)
                 if d < best_dist:
@@ -4344,9 +4411,7 @@ class CorpusDB:
     # ------------------------------------------------------------------
 
     @staticmethod
-    def compare_gloss_across_dbs(
-        gloss: str, db_paths: list[str | Path]
-    ) -> list[dict[str, Any]]:
+    def compare_gloss_across_dbs(gloss: str, db_paths: list[str | Path]) -> list[dict[str, Any]]:
         """Compare a gloss across multiple workspace databases.
 
         Opens each DB read-only, collects duration stats, returns

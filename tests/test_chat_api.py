@@ -10,9 +10,14 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from vltk.db.corpus import CorpusDB
+from vltk.llm.agent import (
+    _SYSTEM_PROMPT_BASE as SYSTEM_PROMPT,
+)
+from vltk.llm.agent import (
+    _dispatch_tool_call,
+    _truncate_result,
+)
 from vltk.llm.tools import CORPUS_TOOLS
-from vltk.llm.agent import _dispatch_tool_call, _truncate_result, _SYSTEM_PROMPT_BASE as SYSTEM_PROMPT
-
 
 # ------------------------------------------------------------------
 # Fixtures
@@ -125,7 +130,8 @@ def test_dispatch_get_gloss_occurrences(corpus_db):
 
 def test_dispatch_get_gloss_occurrences_with_signer(corpus_db):
     result = _dispatch_tool_call(
-        corpus_db, "get_gloss_occurrences",
+        corpus_db,
+        "get_gloss_occurrences",
         {"gloss": "HELLO", "signer_id": "signer1"},
     )
     assert isinstance(result, list)
@@ -157,7 +163,8 @@ def test_dispatch_get_ngrams(corpus_db):
 
 def test_dispatch_get_cooccurrence(corpus_db):
     result = _dispatch_tool_call(
-        corpus_db, "get_cooccurrence",
+        corpus_db,
+        "get_cooccurrence",
         {"target": "HELLO", "window": 3, "limit": 10},
     )
     assert isinstance(result, list)
@@ -211,7 +218,8 @@ def test_dispatch_unknown_tool(corpus_db):
 def test_dispatch_run_sql_query_select(corpus_db):
     """Valid SELECT query returns results as list of dicts."""
     result = _dispatch_tool_call(
-        corpus_db, "run_sql_query",
+        corpus_db,
+        "run_sql_query",
         {"sql": "SELECT label, count(*) AS cnt FROM segments GROUP BY label ORDER BY cnt DESC"},
     )
     assert isinstance(result, list)
@@ -223,7 +231,8 @@ def test_dispatch_run_sql_query_select(corpus_db):
 def test_dispatch_run_sql_query_with_limit(corpus_db):
     """LIMIT parameter caps the number of rows returned."""
     result = _dispatch_tool_call(
-        corpus_db, "run_sql_query",
+        corpus_db,
+        "run_sql_query",
         {"sql": "SELECT label FROM segments", "limit": 2},
     )
     assert isinstance(result, list)
@@ -233,8 +242,11 @@ def test_dispatch_run_sql_query_with_limit(corpus_db):
 def test_dispatch_run_sql_query_with_cte(corpus_db):
     """WITH (CTE) queries are allowed."""
     result = _dispatch_tool_call(
-        corpus_db, "run_sql_query",
-        {"sql": "WITH counts AS (SELECT label, count(*) AS n FROM segments GROUP BY label) SELECT * FROM counts WHERE n > 1"},
+        corpus_db,
+        "run_sql_query",
+        {
+            "sql": "WITH counts AS (SELECT label, count(*) AS n FROM segments GROUP BY label) SELECT * FROM counts WHERE n > 1"
+        },
     )
     assert isinstance(result, list)
     assert len(result) == 1  # Only HELLO has count > 1
@@ -244,7 +256,8 @@ def test_dispatch_run_sql_query_with_cte(corpus_db):
 def test_dispatch_run_sql_query_rejects_insert(corpus_db):
     """Non-SELECT statements return an error."""
     result = _dispatch_tool_call(
-        corpus_db, "run_sql_query",
+        corpus_db,
+        "run_sql_query",
         {"sql": "INSERT INTO segments (label) VALUES ('HACK')"},
     )
     assert isinstance(result, dict)
@@ -254,7 +267,8 @@ def test_dispatch_run_sql_query_rejects_insert(corpus_db):
 def test_dispatch_run_sql_query_rejects_drop(corpus_db):
     """DROP statements return an error."""
     result = _dispatch_tool_call(
-        corpus_db, "run_sql_query",
+        corpus_db,
+        "run_sql_query",
         {"sql": "DROP TABLE segments"},
     )
     assert isinstance(result, dict)
@@ -264,7 +278,8 @@ def test_dispatch_run_sql_query_rejects_drop(corpus_db):
 def test_dispatch_run_sql_query_invalid_sql(corpus_db):
     """Invalid SQL returns a friendly error."""
     result = _dispatch_tool_call(
-        corpus_db, "run_sql_query",
+        corpus_db,
+        "run_sql_query",
         {"sql": "SELECT FROM nonexistent_table WHERE"},
     )
     assert isinstance(result, dict)
@@ -309,6 +324,7 @@ def test_system_prompt_content():
 def client(corpus_db, tmp_path):
     """Create a test client with a real CorpusDB."""
     from fastapi.testclient import TestClient
+
     from vltk.api.main import app
 
     # Patch _get_corpus_db to return our test DB
@@ -345,10 +361,14 @@ def test_chat_success(client, tmp_path):
 
     try:
         settings_file.parent.mkdir(parents=True, exist_ok=True)
-        settings_file.write_text(json.dumps({
-            "openai_api_key": "sk-test-key-123",
-            "openai_model": "gpt-4o",
-        }))
+        settings_file.write_text(
+            json.dumps(
+                {
+                    "openai_api_key": "sk-test-key-123",
+                    "openai_model": "gpt-4o",
+                }
+            )
+        )
 
         # Mock the openai client
         mock_message = MagicMock()
@@ -366,10 +386,13 @@ def test_chat_success(client, tmp_path):
             mock_client.chat.completions.create.return_value = mock_response
             MockOpenAI.return_value = mock_client
 
-            resp = client.post("/api/chat", json={
-                "message": "How many segments?",
-                "history": [],
-            })
+            resp = client.post(
+                "/api/chat",
+                json={
+                    "message": "How many segments?",
+                    "history": [],
+                },
+            )
 
         assert resp.status_code == 200
         data = resp.json()
@@ -421,7 +444,9 @@ def test_mask_api_key():
 def test_get_settings_masks_api_key(tmp_path):
     """GET /api/settings masks the API key."""
     import json
+
     from fastapi.testclient import TestClient
+
     from vltk.api.main import app
 
     settings_file = Path.home() / ".vltk" / "settings.json"
@@ -429,10 +454,14 @@ def test_get_settings_masks_api_key(tmp_path):
 
     try:
         settings_file.parent.mkdir(parents=True, exist_ok=True)
-        settings_file.write_text(json.dumps({
-            "openai_api_key": "sk-proj-abc123xyz789secretkey",
-            "openai_model": "gpt-4o",
-        }))
+        settings_file.write_text(
+            json.dumps(
+                {
+                    "openai_api_key": "sk-proj-abc123xyz789secretkey",
+                    "openai_model": "gpt-4o",
+                }
+            )
+        )
 
         client = TestClient(app)
         resp = client.get("/api/settings")
@@ -455,7 +484,9 @@ def test_get_settings_masks_api_key(tmp_path):
 def test_save_settings_preserves_key_when_masked(tmp_path):
     """POST /api/settings with masked key preserves the real key on disk."""
     import json
+
     from fastapi.testclient import TestClient
+
     from vltk.api.main import app
 
     settings_file = Path.home() / ".vltk" / "settings.json"
@@ -464,18 +495,25 @@ def test_save_settings_preserves_key_when_masked(tmp_path):
 
     try:
         settings_file.parent.mkdir(parents=True, exist_ok=True)
-        settings_file.write_text(json.dumps({
-            "openai_api_key": real_key,
-            "openai_model": "gpt-4o",
-        }))
+        settings_file.write_text(
+            json.dumps(
+                {
+                    "openai_api_key": real_key,
+                    "openai_model": "gpt-4o",
+                }
+            )
+        )
 
         client = TestClient(app)
 
         # Save with masked key — should preserve the real key
-        resp = client.post("/api/settings", json={
-            "openai_api_key": "sk-proj...ekey",
-            "openai_model": "gpt-4o-mini",
-        })
+        resp = client.post(
+            "/api/settings",
+            json={
+                "openai_api_key": "sk-proj...ekey",
+                "openai_model": "gpt-4o-mini",
+            },
+        )
         assert resp.status_code == 200
 
         # Verify the real key is still on disk

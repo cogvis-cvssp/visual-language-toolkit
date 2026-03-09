@@ -274,9 +274,7 @@ class TestComprehensiveSegmentationMetrics:
             ]
         )
 
-        result = comprehensive_segmentation_metrics(
-            predictions, references, match_labels=False
-        )
+        result = comprehensive_segmentation_metrics(predictions, references, match_labels=False)
 
         # Both segments match by IoU, but only one has correct label
         assert result.num_matched == 2
@@ -352,9 +350,7 @@ class TestBoundaryF1MultiTolerance:
         """Test with custom tolerance values."""
         segments = SegmentList([Segment(start=0.0, end=1.0)])
 
-        scores = boundary_f1_multi_tolerance(
-            segments, segments, tolerances_sec=[0.01, 0.025, 0.5]
-        )
+        scores = boundary_f1_multi_tolerance(segments, segments, tolerances_sec=[0.01, 0.025, 0.5])
 
         assert "f1_10ms" in scores
         assert "f1_25ms" in scores
@@ -642,9 +638,7 @@ class TestSegmentationSummary:
         """Test summary with fps and duration."""
         segments = SegmentList([Segment(start=0.0, end=1.0, label="A")])
 
-        summary = segmentation_summary(
-            segments, segments, fps=25.0, total_duration=2.0
-        )
+        summary = segmentation_summary(segments, segments, fps=25.0, total_duration=2.0)
 
         assert "frame_accuracy" in summary
         assert summary["frame_accuracy"] == 1.0
@@ -688,12 +682,8 @@ class TestSegmentMatchingEdgeCases:
         references = SegmentList([Segment(start=0.9, end=1.9)])
 
         # IoU = 0.1 / 1.9 ~= 0.053
-        result_high = comprehensive_segmentation_metrics(
-            predictions, references, iou_threshold=0.1
-        )
-        result_low = comprehensive_segmentation_metrics(
-            predictions, references, iou_threshold=0.01
-        )
+        result_high = comprehensive_segmentation_metrics(predictions, references, iou_threshold=0.1)
+        result_low = comprehensive_segmentation_metrics(predictions, references, iou_threshold=0.01)
 
         assert result_high.num_matched == 0
         assert result_low.num_matched == 1
@@ -712,9 +702,7 @@ class TestSegmentMatchingEdgeCases:
             ]
         )
 
-        result = comprehensive_segmentation_metrics(
-            predictions, references, iou_threshold=0.3
-        )
+        result = comprehensive_segmentation_metrics(predictions, references, iou_threshold=0.3)
 
         # Should match with the perfect overlap
         assert result.num_matched == 1

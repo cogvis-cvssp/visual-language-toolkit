@@ -23,7 +23,6 @@ from pathlib import Path
 import h5py
 import numpy as np
 import torch
-from tqdm import tqdm
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +75,9 @@ class DepthExtractionConfig:
     device: str = "cuda:0"
     encoder: str = "vitl"  # 'vits', 'vitb', or 'vitl'
     checkpoint_path: str | None = None  # auto-resolved if None
-    input_size: int = 518  # must be multiple of 14; VDA upsamples output back to original resolution
+    input_size: int = (
+        518  # must be multiple of 14; VDA upsamples output back to original resolution
+    )
     fp32: bool = False
     use_moge: bool = True
     moge_intrinsic_frames: int = 10
@@ -110,9 +111,7 @@ def _sample_2d_depth(
     x = points_2d[..., 0]
     y = points_2d[..., 1]
 
-    valid_mask = (
-        (x >= 0) & (x < w - 0.5) & (y >= 0) & (y < h - 0.5)
-    ).astype(np.float32)
+    valid_mask = ((x >= 0) & (x < w - 0.5) & (y >= 0) & (y < h - 0.5)).astype(np.float32)
 
     x_clamped = np.clip(np.rint(x), 0, w - 1).astype(int)
     y_clamped = np.clip(np.rint(y), 0, h - 1).astype(int)
@@ -172,9 +171,7 @@ class DepthExtractor:
         from moge.model.v2 import MoGeModel
 
         cfg = self.config
-        self._moge_model = MoGeModel.from_pretrained("Ruicheng/moge-2-vitl-normal").to(
-            cfg.device
-        )
+        self._moge_model = MoGeModel.from_pretrained("Ruicheng/moge-2-vitl-normal").to(cfg.device)
         self._moge_model.eval()
         logger.info("Loaded MoGe-2 (moge-2-vitl-normal) on %s", cfg.device)
 
@@ -204,7 +201,9 @@ class DepthExtractor:
         frames_np = _to_numpy_batch(vid.get_batch(sampled_frame_ids))  # (B, H, W, 3)
         frames_tensor = torch.tensor(
             frames_np / 255.0, dtype=torch.float32, device=cfg.device
-        ).permute(0, 3, 1, 2)  # (B, 3, H, W)
+        ).permute(
+            0, 3, 1, 2
+        )  # (B, 3, H, W)
 
         with torch.inference_mode():
             moge_out = self._moge_model.infer(frames_tensor)
@@ -220,9 +219,7 @@ class DepthExtractor:
         fy = intrinsics_abs[1, 1].item()
         cx = intrinsics_abs[0, 2].item()
         cy = intrinsics_abs[1, 2].item()
-        logger.info(
-            "MoGe intrinsics: fx=%.2f fy=%.2f cx=%.2f cy=%.2f", fx, fy, cx, cy
-        )
+        logger.info("MoGe intrinsics: fx=%.2f fy=%.2f cx=%.2f cy=%.2f", fx, fy, cx, cy)
         return {
             "focal_x": fx,
             "focal_y": fy,
@@ -268,9 +265,7 @@ class DepthExtractor:
         original_h, original_w = vid.get_batch([0]).shape[1:3]
 
         # Re-open at native resolution
-        vid = VideoReader(
-            str(video_path), ctx=cpu(0), width=original_w, height=original_h
-        )
+        vid = VideoReader(str(video_path), ctx=cpu(0), width=original_w, height=original_h)
         fps = vid.get_avg_fps()
         total_frames = len(vid)
         frames_idx = list(range(total_frames))
@@ -282,19 +277,16 @@ class DepthExtractor:
             sf = data_kpts["people"][pid]["successful_frames"]
             person_inv_map[pid] = {int(fi): oi for oi, fi in enumerate(sf)}
 
-        depths_per_person: dict[str, list] = {
-            k: [] for k in data_kpts["people"]
-        }
-        masks_per_person: dict[str, list] = {
-            k: [] for k in data_kpts["people"]
-        }
+        depths_per_person: dict[str, list] = {k: [] for k in data_kpts["people"]}
+        masks_per_person: dict[str, list] = {k: [] for k in data_kpts["people"]}
 
         # -- Step 1: MoGe intrinsic estimation (optional) --
         if precomputed_intrinsics is not None:
             intrinsics = precomputed_intrinsics
             logger.info(
                 "Using precomputed intrinsics: fx=%.2f fy=%.2f",
-                intrinsics["focal_x"], intrinsics["focal_y"],
+                intrinsics["focal_x"],
+                intrinsics["focal_y"],
             )
         elif cfg.use_moge:
             if self._moge_model is None:
@@ -329,7 +321,9 @@ class DepthExtractor:
             input_size=cfg.input_size,
             device=cfg.device,
             fp32=cfg.fp32,
-        )[0]  # (T, H, W)
+        )[
+            0
+        ]  # (T, H, W)
 
         for pid in data_kpts["people"]:
             kp_idxs = []
@@ -364,12 +358,8 @@ class DepthExtractor:
                 m = np.concatenate(masks_per_person[pid]).astype(np.float32)
 
                 grp = hf.create_group(pid)
-                grp.create_dataset(
-                    "depths", data=d, compression="gzip", compression_opts=4
-                )
-                grp.create_dataset(
-                    "depths_mask", data=m, compression="gzip", compression_opts=4
-                )
+                grp.create_dataset("depths", data=d, compression="gzip", compression_opts=4)
+                grp.create_dataset("depths_mask", data=m, compression="gzip", compression_opts=4)
                 grp.create_dataset(
                     "successful_frames",
                     data=np.array(

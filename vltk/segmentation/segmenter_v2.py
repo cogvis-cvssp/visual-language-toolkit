@@ -7,7 +7,6 @@ potentially better calibrated for certain datasets.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 import numpy as np
 import torch
@@ -106,7 +105,9 @@ class SignSegmenterV2:
         # Load checkpoint (handle Lightning format)
         # weights_only=False needed: Lightning checkpoints contain PosixPath
         checkpoint = torch.load(
-            checkpoint_path, map_location=self.device, weights_only=False,
+            checkpoint_path,
+            map_location=self.device,
+            weights_only=False,
         )
 
         # Extract state dict (Lightning saves under "state_dict" key)
@@ -121,7 +122,7 @@ class SignSegmenterV2:
                 clean_key = key
                 for prefix in ["model.", "encoder."]:
                     if clean_key.startswith(prefix):
-                        clean_key = clean_key[len(prefix):]
+                        clean_key = clean_key[len(prefix) :]
 
                 # Map old keys to new model structure
                 # The original model has complex structure, we need to map to our simplified version

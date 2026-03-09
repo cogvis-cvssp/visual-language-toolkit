@@ -309,6 +309,7 @@ class TestVisualizationAPI:
     @pytest.fixture
     def temp_dir(self):
         from vltk.api import dependencies as api_deps
+
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
             original_roots = api_deps.ALLOWED_ROOTS.copy()
@@ -323,6 +324,7 @@ class TestVisualizationAPI:
         h5_path.parent.mkdir(parents=True, exist_ok=True)
 
         import h5py
+
         with h5py.File(h5_path, "w") as f:
             f.attrs["format"] = "mediapipe"
 
@@ -649,9 +651,7 @@ class TestPipelineEdgeCases:
             )
             f.create_dataset("right", data=rng.choice([True, False], n_dets))
             # frame_idx only covers 10 frames (1 detection per frame)
-            frame_idx = np.stack(
-                [np.arange(10), np.ones(10, dtype=np.int32)], axis=1
-            )
+            frame_idx = np.stack([np.arange(10), np.ones(10, dtype=np.int32)], axis=1)
             f.create_dataset("frame_idx", data=frame_idx)
 
         output = tmp_path / "overlays" / "test_wilor_overlay.mp4"
@@ -667,9 +667,9 @@ class TestPipelineEdgeCases:
 
         assert result.exists(), "Output video should be created"
         # Should have 20 progress callbacks (one per video frame)
-        assert len(progress_calls) == 20, (
-            f"Expected 20 progress callbacks for 20-frame video, got {len(progress_calls)}"
-        )
+        assert (
+            len(progress_calls) == 20
+        ), f"Expected 20 progress callbacks for 20-frame video, got {len(progress_calls)}"
 
     # ------------------------------------------------------------------
     # BUG 8: MediaPipe dense format ignores frame_idx (sparse data)
@@ -698,14 +698,10 @@ class TestPipelineEdgeCases:
         rng = np.random.default_rng(42)
         # Only 3 pose entries for a 10-frame video
         with h5py.File(h5_path, "w") as f:
-            f.create_dataset(
-                "poses", data=rng.uniform(0.2, 0.8, (3, 33, 3)).astype(np.float32)
-            )
+            f.create_dataset("poses", data=rng.uniform(0.2, 0.8, (3, 33, 3)).astype(np.float32))
             f.create_dataset("confidence", data=np.ones((3, 33), dtype=np.float32))
             # Sparse frame_idx: frames 0, 5, 9 have 1 detection each
-            frame_idx = np.array(
-                [[0, 1], [1, 1], [2, 1]], dtype=np.int32
-            )
+            frame_idx = np.array([[0, 1], [1, 1], [2, 1]], dtype=np.int32)
             # But this is wrong -- frame_idx should be indexed by frame number
             # The real issue: _render_mediapipe IGNORES frame_idx entirely
             # and uses poses[frame_num], so frame 1 gets poses[1] which is
@@ -748,14 +744,22 @@ class TestPipelineEdgeCases:
 
         rng = np.random.default_rng(42)
         with h5py.File(h5_path, "w") as f:
-            f.create_dataset(
-                "kpts_2d", data=rng.uniform(50, 270, (5, 21, 2)).astype(np.float32)
-            )
+            f.create_dataset("kpts_2d", data=rng.uniform(50, 270, (5, 21, 2)).astype(np.float32))
             f.create_dataset("right", data=rng.choice([True, False], 5))
             # Corrupt frame_idx with negative start indices
             frame_idx = np.array(
-                [[-1, 1], [0, 1], [-5, 2], [1, 1], [2, 1],
-                 [3, 1], [4, 0], [-1, 0], [4, 1], [-999, 3]],
+                [
+                    [-1, 1],
+                    [0, 1],
+                    [-5, 2],
+                    [1, 1],
+                    [2, 1],
+                    [3, 1],
+                    [4, 0],
+                    [-1, 0],
+                    [4, 1],
+                    [-999, 3],
+                ],
                 dtype=np.int32,
             )
             f.create_dataset("frame_idx", data=frame_idx)
@@ -813,9 +817,9 @@ class TestPipelineEdgeCases:
 
         # Original file should be untouched
         assert source.exists(), "Original file should remain after ffmpeg failure"
-        assert source.read_bytes() == original_content, (
-            "Original file content should be untouched after ffmpeg failure"
-        )
+        assert (
+            source.read_bytes() == original_content
+        ), "Original file content should be untouched after ffmpeg failure"
         # Temp file should be cleaned up
         tmp_file = source.with_suffix(".tmp.mp4")
         assert not tmp_file.exists(), "Temp file should be cleaned up after failure"
@@ -879,9 +883,7 @@ class TestPipelineEdgeCases:
         h5_path.parent.mkdir(parents=True, exist_ok=True)
         rng = np.random.default_rng(42)
         with h5py.File(h5_path, "w") as f:
-            f.create_dataset(
-                "poses", data=rng.uniform(0.2, 0.8, (5, 33, 3)).astype(np.float32)
-            )
+            f.create_dataset("poses", data=rng.uniform(0.2, 0.8, (5, 33, 3)).astype(np.float32))
 
         output = tmp_path / "overlays" / "short_overlay.mp4"
         progress_calls = []
@@ -1150,9 +1152,7 @@ class TestRound3EdgeCases:
             # Only 2 pose entries
             poses = rng.uniform(0.2, 0.8, (2, 33, 3)).astype(np.float32)
             f.create_dataset("poses", data=poses)
-            f.create_dataset(
-                "confidence", data=np.ones((2, 33), dtype=np.float32)
-            )
+            f.create_dataset("confidence", data=np.ones((2, 33), dtype=np.float32))
             # frame_idx: 10 entries (one per frame), most with count=0
             frame_idx = np.zeros((10, 2), dtype=np.int32)
             frame_idx[3] = [0, 1]  # Frame 3: pose at index 0
@@ -1185,9 +1185,7 @@ class TestRound3EdgeCases:
         # than codec-artifact-only frames. Use 10x the minimum as threshold.
         min_sum = min(frame_sums)
         threshold = max(min_sum * 10, 50000)
-        frames_with_overlay = [
-            i for i, s in enumerate(frame_sums) if s > threshold
-        ]
+        frames_with_overlay = [i for i, s in enumerate(frame_sums) if s > threshold]
 
         # With correct frame_idx usage, only frames 3 and 7 should have overlay.
         # With the bug, _render_mediapipe uses poses[frame_num] directly:
@@ -1244,9 +1242,7 @@ class TestRound3EdgeCases:
                 # Create a real cached overlay video (5 frames)
                 overlay_dir = tmpdir_path / "features" / "overlays"
                 overlay_dir.mkdir(parents=True, exist_ok=True)
-                overlay_path = (
-                    overlay_dir / "test_mp_mediapipe_skeleton.mp4"
-                )
+                overlay_path = overlay_dir / "test_mp_mediapipe_skeleton.mp4"
                 fourcc = cv2.VideoWriter_fourcc(*"mp4v")
                 vw = cv2.VideoWriter(str(overlay_path), fourcc, 25.0, (320, 240))
                 for _ in range(5):
@@ -1376,21 +1372,18 @@ class TestRound3EdgeCases:
                 def slow_set_job(job_id, job):
                     call_count["n"] += 1
                     import time
+
                     time.sleep(0.05)  # Widen the race window
                     original_set_job(job_id, job)
 
                 def send_request(idx):
                     client = TestClient(app)
                     barrier.wait()  # Synchronize start
-                    resp = client.post(
-                        "/api/visualization/generate", json=payload
-                    )
+                    resp = client.post("/api/visualization/generate", json=payload)
                     results[idx] = resp.json()
 
                 with patch.object(viz_router, "_run_overlay_job"):
-                    with patch.object(
-                        viz_router, "_set_job", side_effect=slow_set_job
-                    ):
+                    with patch.object(viz_router, "_set_job", side_effect=slow_set_job):
                         t1 = threading.Thread(target=send_request, args=(0,))
                         t2 = threading.Thread(target=send_request, args=(1,))
                         t1.start()
@@ -1398,9 +1391,9 @@ class TestRound3EdgeCases:
                         t1.join(timeout=10)
                         t2.join(timeout=10)
 
-                assert results[0] is not None and results[1] is not None, (
-                    "Both requests should complete"
-                )
+                assert (
+                    results[0] is not None and results[1] is not None
+                ), "Both requests should complete"
 
                 # Both should return the SAME job_id (dedup should work)
                 job_id_1 = results[0]["job_id"]
@@ -1436,9 +1429,9 @@ class TestRound3EdgeCases:
         kpts = np.zeros((33, 3), dtype=np.float32)
 
         draw_mediapipe_skeleton(frame, kpts)
-        assert frame.sum() == 0, (
-            "All-zero keypoints should produce no drawing (zero-check skips them)"
-        )
+        assert (
+            frame.sum() == 0
+        ), "All-zero keypoints should produce no drawing (zero-check skips them)"
 
     # ------------------------------------------------------------------
     # BUG R3-7: to_pixels negative normalized coords drawn off-screen
@@ -1474,9 +1467,7 @@ class TestRound3EdgeCases:
         # This is a semantic bug in the normalization heuristic.
         #
         # For now, we just verify no crash and some pixels drawn.
-        assert frame.sum() > 0, (
-            "Joints with positive normalized coords should be visible"
-        )
+        assert frame.sum() > 0, "Joints with positive normalized coords should be visible"
 
     # ------------------------------------------------------------------
     # BUG R3-8: Pipeline with zero-length video produces empty output

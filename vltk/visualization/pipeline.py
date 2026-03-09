@@ -123,9 +123,7 @@ def _render_mediapipe(
 
     # Detect dense vs sparse format
     is_sparse = (
-        frame_idx is not None
-        and len(poses) < total_frames
-        and len(frame_idx) >= total_frames
+        frame_idx is not None and len(poses) < total_frames and len(frame_idx) >= total_frames
     )
 
     for frame_num in range(total_frames):
@@ -348,10 +346,20 @@ def _render_teaser(
 
         if start >= 0:
             det_boxes = np.array(boxes[start:end], dtype=np.float32)
-            det_scores = np.array(scores[start:end], dtype=np.float32) if scores is not None else None
-            det_jaw = np.array(jaw_pose[start:end], dtype=np.float32) if jaw_pose is not None else None
-            det_expr = np.array(expression[start:end], dtype=np.float32) if expression is not None else None
-            det_eyelid = np.array(eyelid[start:end], dtype=np.float32) if eyelid is not None else None
+            det_scores = (
+                np.array(scores[start:end], dtype=np.float32) if scores is not None else None
+            )
+            det_jaw = (
+                np.array(jaw_pose[start:end], dtype=np.float32) if jaw_pose is not None else None
+            )
+            det_expr = (
+                np.array(expression[start:end], dtype=np.float32)
+                if expression is not None
+                else None
+            )
+            det_eyelid = (
+                np.array(eyelid[start:end], dtype=np.float32) if eyelid is not None else None
+            )
             draw_teaser_face(frame, det_boxes, det_scores, det_jaw, det_expr, det_eyelid)
             if landmarks_2d is not None:
                 det_lmk = np.array(landmarks_2d[start:end], dtype=np.float32)
@@ -429,12 +437,18 @@ def _reencode_h264(path: Path) -> None:
     try:
         subprocess.run(
             [
-                "ffmpeg", "-y",
-                "-i", str(path),
-                "-c:v", "libx264",
-                "-preset", "fast",
-                "-crf", "23",
-                "-movflags", "+faststart",
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(path),
+                "-c:v",
+                "libx264",
+                "-preset",
+                "fast",
+                "-crf",
+                "23",
+                "-movflags",
+                "+faststart",
                 "-an",  # No audio needed for overlay
                 str(tmp),
             ],

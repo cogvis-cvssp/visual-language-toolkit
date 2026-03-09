@@ -11,7 +11,6 @@ import pytest
 
 from vltk.io.elan_roundtrip import ElanDocument, SegmentInfo, TierInfo
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
@@ -150,17 +149,13 @@ class TestGetSegments:
 
 
 class TestRoundTrip:
-    def test_save_and_reopen_preserves_segments(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_save_and_reopen_preserves_segments(self, doc: ElanDocument, tmp_path: Path) -> None:
         out = tmp_path / "rt.eaf"
         doc.save(out)
         doc2 = ElanDocument.open(out)
         assert doc2.get_segments() == doc.get_segments()
 
-    def test_preserves_controlled_vocabulary(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_preserves_controlled_vocabulary(self, doc: ElanDocument, tmp_path: Path) -> None:
         out = tmp_path / "rt.eaf"
         doc.save(out)
         tree = ET.parse(out)
@@ -168,9 +163,7 @@ class TestRoundTrip:
         assert len(cvs) == 1
         assert cvs[0].get("CV_ID") == "test_cv"
 
-    def test_preserves_constraints(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_preserves_constraints(self, doc: ElanDocument, tmp_path: Path) -> None:
         out = tmp_path / "rt.eaf"
         doc.save(out)
         tree = ET.parse(out)
@@ -178,9 +171,7 @@ class TestRoundTrip:
         assert len(constraints) == 1
         assert constraints[0].get("STEREOTYPE") == "Symbolic_Association"
 
-    def test_preserves_header_media(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_preserves_header_media(self, doc: ElanDocument, tmp_path: Path) -> None:
         out = tmp_path / "rt.eaf"
         doc.save(out)
         tree = ET.parse(out)
@@ -188,9 +179,7 @@ class TestRoundTrip:
         assert len(md) == 1
         assert md[0].get("MEDIA_URL") == "file:///video.mp4"
 
-    def test_modify_and_roundtrip(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_modify_and_roundtrip(self, doc: ElanDocument, tmp_path: Path) -> None:
         """Modify a segment, save, reopen, verify change AND that
         everything else is still intact."""
         doc.update_segment("a1", label="HI")
@@ -206,9 +195,7 @@ class TestRoundTrip:
         tree = ET.parse(out)
         assert len(tree.findall(".//CONTROLLED_VOCABULARY")) == 1
 
-    def test_xml_declaration_present(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_xml_declaration_present(self, doc: ElanDocument, tmp_path: Path) -> None:
         out = tmp_path / "rt.eaf"
         doc.save(out)
         text = out.read_text(encoding="utf-8")
@@ -330,9 +317,7 @@ class TestDeleteSegment:
         ids = {s.annotation_id for s in segs}
         assert "a1" not in ids
 
-    def test_orphaned_time_slot_cleanup(
-        self, doc: ElanDocument
-    ) -> None:
+    def test_orphaned_time_slot_cleanup(self, doc: ElanDocument) -> None:
         """ts1 (0ms) is only used by a1 and a3.
         Deleting a1: ts1 still used by a3 -> keep.
         Deleting a3: ts1 now orphaned -> remove.
@@ -344,9 +329,7 @@ class TestDeleteSegment:
         # ts1 should remain (a1 still uses it)
         assert "ts1" in doc._time_slots
 
-    def test_shared_time_slot_not_removed(
-        self, doc: ElanDocument
-    ) -> None:
+    def test_shared_time_slot_not_removed(self, doc: ElanDocument) -> None:
         """ts2 (1500ms) is shared by a1 and a2. Deleting a1 keeps ts2."""
         doc.delete_segment("a1")
         assert "ts2" in doc._time_slots
@@ -371,17 +354,12 @@ class TestTierOperations:
         with pytest.raises(ValueError, match="already exists"):
             doc.add_tier("Gloss")
 
-    def test_add_tier_creates_linguistic_type(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_add_tier_creates_linguistic_type(self, doc: ElanDocument, tmp_path: Path) -> None:
         doc.add_tier("Custom", linguistic_type="custom-lt")
         out = tmp_path / "lt.eaf"
         doc.save(out)
         tree = ET.parse(out)
-        lt_ids = [
-            lt.get("LINGUISTIC_TYPE_ID")
-            for lt in tree.findall(".//LINGUISTIC_TYPE")
-        ]
+        lt_ids = [lt.get("LINGUISTIC_TYPE_ID") for lt in tree.findall(".//LINGUISTIC_TYPE")]
         assert "custom-lt" in lt_ids
 
     def test_rename_tier(self, doc: ElanDocument) -> None:
@@ -390,9 +368,7 @@ class TestTierOperations:
         assert "Signs" in names
         assert "Gloss" not in names
 
-    def test_rename_nonexistent_tier(
-        self, doc: ElanDocument
-    ) -> None:
+    def test_rename_nonexistent_tier(self, doc: ElanDocument) -> None:
         with pytest.raises(KeyError):
             doc.rename_tier("NoSuch", "X")
 
@@ -404,16 +380,12 @@ class TestTierOperations:
         segs = doc.get_segments()
         assert all(s.tier != "Translation" for s in segs)
 
-    def test_delete_tier_cleans_orphaned_slots(
-        self, doc: ElanDocument
-    ) -> None:
+    def test_delete_tier_cleans_orphaned_slots(self, doc: ElanDocument) -> None:
         """ts4 (4500ms) is only used by Translation tier's a3."""
         doc.delete_tier("Translation")
         assert "ts4" not in doc._time_slots
 
-    def test_delete_nonexistent_tier(
-        self, doc: ElanDocument
-    ) -> None:
+    def test_delete_nonexistent_tier(self, doc: ElanDocument) -> None:
         with pytest.raises(KeyError):
             doc.delete_tier("NoSuch")
 
@@ -423,9 +395,7 @@ class TestTierOperations:
         assert tiers[0].name == "Translation"
         assert tiers[1].name == "Gloss"
 
-    def test_reorder_preserves_unlisted(
-        self, doc: ElanDocument
-    ) -> None:
+    def test_reorder_preserves_unlisted(self, doc: ElanDocument) -> None:
         doc.add_tier("Extra")
         doc.reorder_tiers(["Translation"])
         names = [t.name for t in doc.get_tiers()]
@@ -440,14 +410,10 @@ class TestTierOperations:
 
 
 class TestConflictDetection:
-    def test_no_conflict_after_open(
-        self, doc: ElanDocument
-    ) -> None:
+    def test_no_conflict_after_open(self, doc: ElanDocument) -> None:
         assert doc.check_disk_conflict() is False
 
-    def test_conflict_after_external_modification(
-        self, sample_eaf: Path
-    ) -> None:
+    def test_conflict_after_external_modification(self, sample_eaf: Path) -> None:
         doc = ElanDocument.open(sample_eaf)
         # Ensure mtime changes (some filesystems have 1s granularity)
         time.sleep(0.05)
@@ -461,16 +427,12 @@ class TestConflictDetection:
         doc = ElanDocument.new()
         assert doc.check_disk_conflict() is False
 
-    def test_conflict_when_file_deleted(
-        self, sample_eaf: Path
-    ) -> None:
+    def test_conflict_when_file_deleted(self, sample_eaf: Path) -> None:
         doc = ElanDocument.open(sample_eaf)
         sample_eaf.unlink()
         assert doc.check_disk_conflict() is True
 
-    def test_no_conflict_after_own_save(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_no_conflict_after_own_save(self, doc: ElanDocument, tmp_path: Path) -> None:
         out = tmp_path / "saved.eaf"
         doc.save(out)
         assert doc.check_disk_conflict() is False
@@ -482,58 +444,42 @@ class TestConflictDetection:
 
 
 class TestSave:
-    def test_save_to_explicit_path(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_save_to_explicit_path(self, doc: ElanDocument, tmp_path: Path) -> None:
         out = tmp_path / "explicit.eaf"
         result = doc.save(out)
         assert result == out
         assert out.exists()
 
-    def test_save_overwrites_original(
-        self, sample_eaf: Path
-    ) -> None:
+    def test_save_overwrites_original(self, sample_eaf: Path) -> None:
         doc = ElanDocument.open(sample_eaf)
         doc.update_segment("a1", label="CHANGED")
         doc.save()
         doc2 = ElanDocument.open(sample_eaf)
-        s = [
-            x
-            for x in doc2.get_segments()
-            if x.annotation_id == "a1"
-        ][0]
+        s = [x for x in doc2.get_segments() if x.annotation_id == "a1"][0]
         assert s.label == "CHANGED"
 
-    def test_auto_version(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_auto_version(self, doc: ElanDocument, tmp_path: Path) -> None:
         base = tmp_path / "base.eaf"
         doc.save(base)
         # Save again with auto_version — should create base_v2.eaf
         doc.save(base, auto_version=True)
         assert (tmp_path / "base_v2.eaf").exists()
 
-    def test_auto_version_increments(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_auto_version_increments(self, doc: ElanDocument, tmp_path: Path) -> None:
         base = tmp_path / "base.eaf"
         doc.save(base)
         (tmp_path / "base_v2.eaf").touch()
         doc.save(base, auto_version=True)
         assert (tmp_path / "base_v3.eaf").exists()
 
-    def test_atomic_write_no_temp_on_success(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_atomic_write_no_temp_on_success(self, doc: ElanDocument, tmp_path: Path) -> None:
         out = tmp_path / "atomic.eaf"
         doc.save(out)
         # No .tmp files should remain
         tmps = list(tmp_path.glob("*.eaf.tmp"))
         assert tmps == []
 
-    def test_creates_parent_dirs(
-        self, doc: ElanDocument, tmp_path: Path
-    ) -> None:
+    def test_creates_parent_dirs(self, doc: ElanDocument, tmp_path: Path) -> None:
         out = tmp_path / "sub" / "dir" / "file.eaf"
         doc.save(out)
         assert out.exists()
@@ -605,15 +551,11 @@ class TestEdgeCases:
         doc.add_tier("T")
         ids = set()
         for i in range(100):
-            aid = doc.add_segment(
-                "T", float(i), float(i + 1), f"s{i}"
-            )
+            aid = doc.add_segment("T", float(i), float(i + 1), f"s{i}")
             ids.add(aid)
         assert len(ids) == 100  # All unique
 
-    def test_delete_all_segments_in_tier(
-        self, doc: ElanDocument
-    ) -> None:
+    def test_delete_all_segments_in_tier(self, doc: ElanDocument) -> None:
         """Delete every segment in Gloss; tier should remain."""
         doc.delete_segment("a1")
         doc.delete_segment("a2")
@@ -621,9 +563,7 @@ class TestEdgeCases:
         gloss = [t for t in tiers if t.name == "Gloss"][0]
         assert gloss.segment_count == 0
 
-    def test_update_time_cleans_old_orphan(
-        self, doc: ElanDocument
-    ) -> None:
+    def test_update_time_cleans_old_orphan(self, doc: ElanDocument) -> None:
         """Changing a1's start from 0ms to 500ms should orphan ts1
         only if a3 doesn't also reference it."""
         # a3 also refs ts1, so ts1 should survive

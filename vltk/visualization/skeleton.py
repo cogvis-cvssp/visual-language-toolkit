@@ -17,27 +17,68 @@ _INT32_MIN = -(2**31)
 
 # MediaPipe Pose 33-landmark body connections
 MEDIAPIPE_BODY_CONNECTIONS: list[tuple[int, int]] = [
-    (0, 1), (1, 2), (2, 3), (3, 7),    # Right eye
-    (0, 4), (4, 5), (5, 6), (6, 8),    # Left eye
-    (9, 10),                             # Mouth
-    (11, 12),                            # Shoulders
-    (11, 13), (13, 15),                  # Left arm
-    (12, 14), (14, 16),                  # Right arm
-    (15, 17), (15, 19), (15, 21), (17, 19),  # Left wrist
-    (16, 18), (16, 20), (16, 22), (18, 20),  # Right wrist
-    (11, 23), (12, 24), (23, 24),        # Torso
-    (23, 25), (25, 27), (27, 29), (27, 31), (29, 31),  # Left leg
-    (24, 26), (26, 28), (28, 30), (28, 32), (30, 32),  # Right leg
+    (0, 1),
+    (1, 2),
+    (2, 3),
+    (3, 7),  # Right eye
+    (0, 4),
+    (4, 5),
+    (5, 6),
+    (6, 8),  # Left eye
+    (9, 10),  # Mouth
+    (11, 12),  # Shoulders
+    (11, 13),
+    (13, 15),  # Left arm
+    (12, 14),
+    (14, 16),  # Right arm
+    (15, 17),
+    (15, 19),
+    (15, 21),
+    (17, 19),  # Left wrist
+    (16, 18),
+    (16, 20),
+    (16, 22),
+    (18, 20),  # Right wrist
+    (11, 23),
+    (12, 24),
+    (23, 24),  # Torso
+    (23, 25),
+    (25, 27),
+    (27, 29),
+    (27, 31),
+    (29, 31),  # Left leg
+    (24, 26),
+    (26, 28),
+    (28, 30),
+    (28, 32),
+    (30, 32),  # Right leg
 ]
 
 # 21-joint hand connections (shared by MediaPipe hands and WiLoR)
 HAND_CONNECTIONS: list[tuple[int, int]] = [
-    (0, 1), (1, 2), (2, 3), (3, 4),       # Thumb
-    (0, 5), (5, 6), (6, 7), (7, 8),       # Index
-    (0, 9), (9, 10), (10, 11), (11, 12),  # Middle
-    (0, 13), (13, 14), (14, 15), (15, 16),  # Ring
-    (0, 17), (17, 18), (18, 19), (19, 20),  # Pinky
-    (5, 9), (9, 13), (13, 17),             # Palm
+    (0, 1),
+    (1, 2),
+    (2, 3),
+    (3, 4),  # Thumb
+    (0, 5),
+    (5, 6),
+    (6, 7),
+    (7, 8),  # Index
+    (0, 9),
+    (9, 10),
+    (10, 11),
+    (11, 12),  # Middle
+    (0, 13),
+    (13, 14),
+    (14, 15),
+    (15, 16),  # Ring
+    (0, 17),
+    (17, 18),
+    (18, 19),
+    (19, 20),  # Pinky
+    (5, 9),
+    (9, 13),
+    (13, 17),  # Palm
 ]
 
 # COCO 17-body-joint connections
@@ -47,17 +88,26 @@ HAND_CONNECTIONS: list[tuple[int, int]] = [
 #   13=L_knee, 14=R_knee, 15=L_ankle, 16=R_ankle
 # COCO upper-body connections only (no legs 13-16, no feet 17-22)
 COCO_UPPER_BODY_CONNECTIONS: list[tuple[int, int]] = [
-    (0, 1), (0, 2), (1, 3), (2, 4),          # Head
-    (5, 6),                                    # Shoulders
-    (5, 7), (7, 9),                            # Left arm
-    (6, 8), (8, 10),                           # Right arm
-    (5, 11), (6, 12), (11, 12),                # Torso
+    (0, 1),
+    (0, 2),
+    (1, 3),
+    (2, 4),  # Head
+    (5, 6),  # Shoulders
+    (5, 7),
+    (7, 9),  # Left arm
+    (6, 8),
+    (8, 10),  # Right arm
+    (5, 11),
+    (6, 12),
+    (11, 12),  # Torso
 ]
 
 # Full COCO 17-body connections (upper body + legs)
 COCO_BODY_CONNECTIONS: list[tuple[int, int]] = COCO_UPPER_BODY_CONNECTIONS + [
-    (11, 13), (13, 15),                        # Left leg
-    (12, 14), (14, 16),                        # Right leg
+    (11, 13),
+    (13, 15),  # Left leg
+    (12, 14),
+    (14, 16),  # Right leg
 ]
 
 # SMPL-X 22-body-joint connections
@@ -68,17 +118,32 @@ COCO_BODY_CONNECTIONS: list[tuple[int, int]] = COCO_UPPER_BODY_CONNECTIONS + [
 #   20=L_wrist, 21=R_wrist
 SMPLX_BODY_CONNECTIONS: list[tuple[int, int]] = [
     # Spine: pelvis -> spine1 -> spine2 -> spine3 -> neck -> head
-    (0, 3), (3, 6), (6, 9), (9, 12), (12, 15),
+    (0, 3),
+    (3, 6),
+    (6, 9),
+    (9, 12),
+    (12, 15),
     # Hip bar: pelvis -> hips
-    (0, 1), (0, 2),
+    (0, 1),
+    (0, 2),
     # Left arm: spine3 -> L_collar -> L_shoulder -> L_elbow -> L_wrist
-    (9, 13), (13, 16), (16, 18), (18, 20),
+    (9, 13),
+    (13, 16),
+    (16, 18),
+    (18, 20),
     # Right arm: spine3 -> R_collar -> R_shoulder -> R_elbow -> R_wrist
-    (9, 14), (14, 17), (17, 19), (19, 21),
+    (9, 14),
+    (14, 17),
+    (17, 19),
+    (19, 21),
     # Left leg: L_hip -> L_knee -> L_ankle -> L_foot
-    (1, 4), (4, 7), (7, 10),
+    (1, 4),
+    (4, 7),
+    (7, 10),
     # Right leg: R_hip -> R_knee -> R_ankle -> R_foot
-    (2, 5), (5, 8), (8, 11),
+    (2, 5),
+    (5, 8),
+    (8, 11),
 ]
 
 # SMPL-X hand joints: 15 per hand, NO wrist (wrist is body joint 20/21).
@@ -86,11 +151,16 @@ SMPLX_BODY_CONNECTIONS: list[tuple[int, int]] = [
 # Each triplet is MCP -> PIP -> DIP.  Intra-finger chains only;
 # wrist-to-MCP connections are drawn separately using body wrist joint.
 SMPLX_HAND_CONNECTIONS: list[tuple[int, int]] = [
-    (0, 1), (1, 2),       # Index: MCP -> PIP -> DIP
-    (3, 4), (4, 5),       # Middle: MCP -> PIP -> DIP
-    (6, 7), (7, 8),       # Pinky: MCP -> PIP -> DIP
-    (9, 10), (10, 11),    # Ring: MCP -> PIP -> DIP
-    (12, 13), (13, 14),   # Thumb: CMC -> IP -> TIP
+    (0, 1),
+    (1, 2),  # Index: MCP -> PIP -> DIP
+    (3, 4),
+    (4, 5),  # Middle: MCP -> PIP -> DIP
+    (6, 7),
+    (7, 8),  # Pinky: MCP -> PIP -> DIP
+    (9, 10),
+    (10, 11),  # Ring: MCP -> PIP -> DIP
+    (12, 13),
+    (13, 14),  # Thumb: CMC -> IP -> TIP
 ]
 
 # MCP (base) joint local indices for connecting to wrist
@@ -100,11 +170,11 @@ SMPLX_HAND_MCP_INDICES: list[int] = [0, 3, 6, 9, 12]  # index, middle, pinky, ri
 # Color Scheme (BGR for OpenCV)
 # ============================================================================
 
-COLOR_BODY = (250, 165, 96)       # Blue-ish (matches PoseViewer2D #60a5fa)
+COLOR_BODY = (250, 165, 96)  # Blue-ish (matches PoseViewer2D #60a5fa)
 COLOR_LEFT_HAND = (74, 222, 128)  # Green (matches #4ade80)
 COLOR_RIGHT_HAND = (168, 85, 247)  # Purple (matches #f755a8 -> BGR)
-COLOR_JOINT = (255, 255, 255)     # White joint dots
-COLOR_FACE = (0, 200, 255)       # Orange/amber for face box
+COLOR_JOINT = (255, 255, 255)  # White joint dots
+COLOR_FACE = (0, 200, 255)  # Orange/amber for face box
 COLOR_FACE_LANDMARK = (0, 220, 255)  # Slightly brighter amber for landmarks
 
 
@@ -312,26 +382,36 @@ def draw_nlf_body(
             # Connect wrist (body joint 20) to each finger's MCP
             l_wrist = joints[20:21]  # (1, 2)
             for mcp_idx in SMPLX_HAND_MCP_INDICES:
-                mcp = left_hand[mcp_idx:mcp_idx + 1]  # (1, 2)
+                mcp = left_hand[mcp_idx : mcp_idx + 1]  # (1, 2)
                 _draw_connections(
-                    frame, np.concatenate([l_wrist, mcp], axis=0),
-                    [(0, 1)], COLOR_LEFT_HAND, thickness,
+                    frame,
+                    np.concatenate([l_wrist, mcp], axis=0),
+                    [(0, 1)],
+                    COLOR_LEFT_HAND,
+                    thickness,
                 )
 
         # Right hand (40-54, mapped to 0-14)
         right_hand = joints[40:55]
         if len(right_hand) == 15:
             _draw_connections(
-                frame, right_hand, SMPLX_HAND_CONNECTIONS, COLOR_RIGHT_HAND, thickness,
+                frame,
+                right_hand,
+                SMPLX_HAND_CONNECTIONS,
+                COLOR_RIGHT_HAND,
+                thickness,
             )
             _draw_joints(frame, right_hand, radius, COLOR_RIGHT_HAND)
             # Connect wrist (body joint 21) to each finger's MCP
             r_wrist = joints[21:22]  # (1, 2)
             for mcp_idx in SMPLX_HAND_MCP_INDICES:
-                mcp = right_hand[mcp_idx:mcp_idx + 1]  # (1, 2)
+                mcp = right_hand[mcp_idx : mcp_idx + 1]  # (1, 2)
                 _draw_connections(
-                    frame, np.concatenate([r_wrist, mcp], axis=0),
-                    [(0, 1)], COLOR_RIGHT_HAND, thickness,
+                    frame,
+                    np.concatenate([r_wrist, mcp], axis=0),
+                    [(0, 1)],
+                    COLOR_RIGHT_HAND,
+                    thickness,
                 )
 
 
@@ -473,27 +553,44 @@ def draw_rtmpose_wholebody(
         # Upper body only (0-12): head, arms, torso — skip legs (13-16) and feet (17-22)
         body_xy = kpts[:17, :2]
         _draw_connections(
-            frame, body_xy, COCO_UPPER_BODY_CONNECTIONS, COLOR_BODY, thickness, conf[:17],
+            frame,
+            body_xy,
+            COCO_UPPER_BODY_CONNECTIONS,
+            COLOR_BODY,
+            thickness,
+            conf[:17],
         )
         _draw_joints(frame, body_xy[:13], radius, COLOR_BODY, conf[:13])
 
         # Face (23-90, 68 points) — use FLAME connections (same 68-point layout)
         face_xy = kpts[23:91, :2]
         _draw_connections(
-            frame, face_xy, FLAME_FACE_CONNECTIONS, COLOR_FACE_LANDMARK, thickness,
+            frame,
+            face_xy,
+            FLAME_FACE_CONNECTIONS,
+            COLOR_FACE_LANDMARK,
+            thickness,
         )
         _draw_joints(frame, face_xy, face_radius, COLOR_FACE_LANDMARK)
 
         # Left hand (91-111, 21 points)
         left_hand = kpts[91:112, :2]
         _draw_connections(
-            frame, left_hand, HAND_CONNECTIONS, COLOR_LEFT_HAND, thickness,
+            frame,
+            left_hand,
+            HAND_CONNECTIONS,
+            COLOR_LEFT_HAND,
+            thickness,
         )
         _draw_joints(frame, left_hand, radius, COLOR_LEFT_HAND)
 
         # Right hand (112-132, 21 points)
         right_hand = kpts[112:133, :2]
         _draw_connections(
-            frame, right_hand, HAND_CONNECTIONS, COLOR_RIGHT_HAND, thickness,
+            frame,
+            right_hand,
+            HAND_CONNECTIONS,
+            COLOR_RIGHT_HAND,
+            thickness,
         )
         _draw_joints(frame, right_hand, radius, COLOR_RIGHT_HAND)

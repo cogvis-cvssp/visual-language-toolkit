@@ -15,8 +15,8 @@ import torch
 from torch.nn.utils.rnn import pad_sequence
 
 from vltk.segmentation.h5_loader import h5_to_features, load_h5_directory
-from vltk.segmentation.postprocess import extract_segments, label_fixes, merge_begin_tags
 from vltk.segmentation.output import OutputFormat, save_predictions
+from vltk.segmentation.postprocess import label_fixes, merge_begin_tags
 
 logger = logging.getLogger(__name__)
 
@@ -163,8 +163,10 @@ class InferenceRunner:
 
         max_src_len = src.shape[1] - 2 * temp_pad
         src_mask = (
-            torch.arange(max_src_len, device=self.device).unsqueeze(0) < src_len.unsqueeze(1)
-        ).bool().unsqueeze(1)
+            (torch.arange(max_src_len, device=self.device).unsqueeze(0) < src_len.unsqueeze(1))
+            .bool()
+            .unsqueeze(1)
+        )
 
         batch = {
             "src": src,
@@ -282,8 +284,11 @@ def segment_h5(
 
     if output_path is not None:
         save_predictions(
-            predictions, Path(output_path), output_format,
-            fps=fps, media_path=media_path,
+            predictions,
+            Path(output_path),
+            output_format,
+            fps=fps,
+            media_path=media_path,
         )
 
     return predictions

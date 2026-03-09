@@ -20,10 +20,10 @@ from pathlib import Path
 from typing import Any, Literal
 
 import numpy as np
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from vltk.api.dependencies import get_cached_dataset, rate_limit, validate_path
+from vltk.api.dependencies import get_cached_dataset, rate_limit
 
 router = APIRouter(tags=["embeddings"])
 logger = logging.getLogger(__name__)
@@ -73,13 +73,11 @@ def _get_signrep_embedder():
 
         # Check if we already failed to initialize
         if _signrep_init_error is not None:
-            raise HTTPException(
-                503,
-                f"SignRep embedder unavailable: {_signrep_init_error}"
-            )
+            raise HTTPException(503, f"SignRep embedder unavailable: {_signrep_init_error}")
 
         try:
             from vltk.embedding.signrep import SignRepEmbedder
+
             _signrep_embedder = SignRepEmbedder(lazy_load=True)
             logger.info("SignRep embedder initialized successfully")
             return _signrep_embedder
@@ -101,9 +99,7 @@ _embedding_cache: dict[str, tuple[np.ndarray, dict[str, Any], float]] = {}
 _embedding_cache_lock = threading.Lock()
 
 
-def _get_cached_embeddings(
-    dataset_name: str
-) -> tuple[np.ndarray, dict[str, Any]] | None:
+def _get_cached_embeddings(dataset_name: str) -> tuple[np.ndarray, dict[str, Any]] | None:
     """Get cached embeddings for a dataset if fresh."""
     with _embedding_cache_lock:
         if dataset_name in _embedding_cache:
@@ -115,11 +111,7 @@ def _get_cached_embeddings(
     return None
 
 
-def _cache_embeddings(
-    dataset_name: str,
-    embeddings: np.ndarray,
-    metadata: dict[str, Any]
-) -> None:
+def _cache_embeddings(dataset_name: str, embeddings: np.ndarray, metadata: dict[str, Any]) -> None:
     """Cache embeddings for a dataset."""
     with _embedding_cache_lock:
         _embedding_cache[dataset_name] = (embeddings, metadata, time.time())
@@ -152,16 +144,12 @@ class ComputeEmbeddingsRequest(BaseModel):
         default=MAX_SAMPLES_DEFAULT,
         ge=1,
         le=MAX_SAMPLES_LIMIT,
-        description="Maximum samples to embed"
+        description="Maximum samples to embed",
     )
     aggregation: Literal["mean", "max", "first", "last"] = Field(
-        default="mean",
-        description="How to aggregate segment embeddings"
+        default="mean", description="How to aggregate segment embeddings"
     )
-    force_recompute: bool = Field(
-        default=False,
-        description="Force recompute even if cached"
-    )
+    force_recompute: bool = Field(default=False, description="Force recompute even if cached")
 
 
 class ComputeEmbeddingsResponse(BaseModel):
@@ -180,49 +168,33 @@ class VisualizeEmbeddingsRequest(BaseModel):
 
     dataset_name: str = Field(..., description="Name of the dataset")
     projection_method: Literal["pca", "tsne", "umap"] = Field(
-        default="pca",
-        description="Dimensionality reduction method"
+        default="pca", description="Dimensionality reduction method"
     )
     n_components: Literal[2, 3] = Field(
-        default=2,
-        description="Number of dimensions for projection (2 or 3)"
+        default=2, description="Number of dimensions for projection (2 or 3)"
     )
     cluster_method: Literal["hdbscan", "kmeans", "none"] = Field(
-        default="none",
-        description="Clustering method"
+        default="none", description="Clustering method"
     )
     n_clusters: int | None = Field(
-        default=None,
-        ge=2,
-        le=100,
-        description="Number of clusters (for kmeans)"
+        default=None, ge=2, le=100, description="Number of clusters (for kmeans)"
     )
     max_samples: int = Field(
         default=MAX_SAMPLES_DEFAULT,
         ge=1,
         le=MAX_SAMPLES_LIMIT,
-        description="Maximum samples to visualize"
+        description="Maximum samples to visualize",
     )
     # t-SNE specific
     perplexity: int | None = Field(
         default=None,
         ge=TSNE_PERPLEXITY_MIN,
         le=TSNE_PERPLEXITY_MAX,
-        description="t-SNE perplexity (auto-adjusted if None)"
+        description="t-SNE perplexity (auto-adjusted if None)",
     )
     # UMAP specific
-    n_neighbors: int = Field(
-        default=15,
-        ge=2,
-        le=100,
-        description="UMAP n_neighbors parameter"
-    )
-    min_dist: float = Field(
-        default=0.1,
-        ge=0.0,
-        le=1.0,
-        description="UMAP min_dist parameter"
-    )
+    n_neighbors: int = Field(default=15, ge=2, le=100, description="UMAP n_neighbors parameter")
+    min_dist: float = Field(default=0.1, ge=0.0, le=1.0, description="UMAP min_dist parameter")
 
 
 class VisualizeEmbeddingsResponse(BaseModel):
@@ -318,11 +290,10 @@ class EmbeddingJobRequest(BaseModel):
         default=MAX_SAMPLES_DEFAULT,
         ge=1,
         le=MAX_SAMPLES_LIMIT,
-        description="Maximum samples to embed"
+        description="Maximum samples to embed",
     )
     aggregation: Literal["mean", "max", "first", "last"] = Field(
-        default="mean",
-        description="How to aggregate segment embeddings"
+        default="mean", description="How to aggregate segment embeddings"
     )
 
 
@@ -392,11 +363,11 @@ def _compute_embeddings_sync(
                     try:
                         # Create a new config with CPU
                         from vltk.embedding.signrep import SignRepConfig, SignRepEmbedder
+
                         cpu_config = SignRepConfig(device="cpu")
                         cpu_embedder = SignRepEmbedder(config=cpu_config, lazy_load=False)
                         embedding = cpu_embedder.embed_video(
-                            sample.video_path,
-                            aggregation=aggregation
+                            sample.video_path, aggregation=aggregation
                         )
                         logger.info(f"Successfully computed embedding on CPU for {sample_id}")
                     except Exception as cpu_e:
@@ -436,10 +407,7 @@ def _compute_embeddings_sync(
 
 
 def _reduce_dimensions_sync(
-    embeddings: np.ndarray,
-    method: str,
-    n_components: int,
-    **kwargs
+    embeddings: np.ndarray, method: str, n_components: int, **kwargs
 ) -> tuple[np.ndarray, list[float] | None]:
     """
     Synchronous dimensionality reduction (runs in thread pool).
@@ -486,7 +454,7 @@ def _reduce_dimensions_sync(
             raise HTTPException(
                 400,
                 f"t-SNE limited to {MAX_SAMPLES_ABSOLUTE} samples to prevent memory exhaustion. "
-                f"Got {n_samples} samples. Use PCA or UMAP for larger datasets."
+                f"Got {n_samples} samples. Use PCA or UMAP for larger datasets.",
             )
 
         tsne = TSNE(
@@ -517,7 +485,7 @@ def _reduce_dimensions_sync(
 
     # Handle any NaN/Inf values in projections (can happen with degenerate data)
     if np.any(~np.isfinite(projections)):
-        logger.warning(f"Dimensionality reduction produced non-finite values, cleaning up")
+        logger.warning("Dimensionality reduction produced non-finite values, cleaning up")
         projections = np.nan_to_num(projections, nan=0.0, posinf=0.0, neginf=0.0)
 
     return projections, explained_variance
@@ -634,7 +602,7 @@ async def visualize_embeddings(request: Request, body: VisualizeEmbeddingsReques
         raise HTTPException(
             400,
             f"No embeddings cached for {body.dataset_name}. "
-            "Call POST /api/embeddings/compute first."
+            "Call POST /api/embeddings/compute first.",
         )
 
     embeddings, metadata = cached
@@ -768,6 +736,7 @@ async def get_embedding_status(dataset_name: str):
 
                 # Format cached_at as ISO string
                 from datetime import datetime
+
                 cached_at_str = datetime.fromtimestamp(cached_at).isoformat()
                 expires_in = int(EMBEDDING_CACHE_TTL - age)
 
@@ -874,8 +843,11 @@ def _classify_sample(
     if has_video:
         try:
             from vltk.extraction.base import get_video_info
+
             info = get_video_info(video_path)
-            video_duration = info.get("duration_sec") or info.get("num_frames", 0) / info.get("fps", 25)
+            video_duration = info.get("duration_sec") or info.get("num_frames", 0) / info.get(
+                "fps", 25
+            )
         except Exception:
             pass
 
@@ -1074,7 +1046,9 @@ async def get_dataset_prerequisites(dataset_name: str):
     # Check for videos by sampling
     video_count = 0
     sample_limit = min(100, total)
-    sample_ids = dataset._index[:sample_limit] if hasattr(dataset, "_index") else list(range(sample_limit))
+    sample_ids = (
+        dataset._index[:sample_limit] if hasattr(dataset, "_index") else list(range(sample_limit))
+    )
 
     for sample_id in sample_ids:
         try:
@@ -1163,17 +1137,16 @@ async def start_embedding_job(
     # Import job system
     try:
         from vltk.api.routers.jobs import (
+            JobCancelledException,
             JobType,
             check_gpu_availability,
             create_gpu_job,
-            check_cancellation,
-            mark_job_started,
+            is_job_cancelled,
+            mark_job_cancelled,
             mark_job_completed,
             mark_job_failed,
-            mark_job_cancelled,
+            mark_job_started,
             update_job_progress,
-            is_job_cancelled,
-            JobCancelledException,
         )
     except ImportError:
         # Fallback if jobs router not available
@@ -1214,7 +1187,7 @@ async def start_embedding_job(
 
             # Get sample IDs
             if hasattr(dataset, "_index"):
-                all_sample_ids = dataset._index[:body.max_samples]
+                all_sample_ids = dataset._index[: body.max_samples]
             else:
                 all_sample_ids = list(range(min(len(dataset), body.max_samples)))
 
@@ -1258,6 +1231,7 @@ async def start_embedding_job(
                                 torch.cuda.empty_cache()
 
                             from vltk.embedding.signrep import SignRepConfig, SignRepEmbedder
+
                             cpu_embedder = SignRepEmbedder(
                                 config=SignRepConfig(device="cpu"),
                                 lazy_load=False,

@@ -6,12 +6,13 @@ import h5py
 import hdf5plugin  # noqa: F401 -- required for LZ4 decompression
 import numpy as np
 
-from ..constants import FPS, EXPR_BLINK_INDICES
+from ..constants import EXPR_BLINK_INDICES, FPS
 from ..models import TrackingQuality
 
 
-def load_teaser_data(h5_path: str, person: str = "0",
-                     load_expression: bool = False, load_nms: bool = False):
+def load_teaser_data(
+    h5_path: str, person: str = "0", load_expression: bool = False, load_nms: bool = False
+):
     """Load FLAME parameters and metadata from TEASER h5.
 
     Returns eyelid signal (from the active eye column), raw arrays, and
@@ -49,10 +50,11 @@ def load_teaser_data(h5_path: str, person: str = "0",
     has_right = (eyelid_both[:, 1] > 0) if eyelid_both.shape[1] > 1 else np.zeros(n, dtype=bool)
     both_eyes = has_left & has_right
 
-    eyelid = np.where(both_eyes,
-                      np.maximum(eyelid_both[:, 0], eyelid_both[:, 1]),
-                      np.where(has_left, eyelid_both[:, 0],
-                               np.where(has_right, eyelid_both[:, 1], 0.0)))
+    eyelid = np.where(
+        both_eyes,
+        np.maximum(eyelid_both[:, 0], eyelid_both[:, 1]),
+        np.where(has_left, eyelid_both[:, 0], np.where(has_right, eyelid_both[:, 1], 0.0)),
+    )
 
     nz_left = int(has_left.sum())
     nz_right = int(has_right.sum())
@@ -79,8 +81,7 @@ def load_teaser_data(h5_path: str, person: str = "0",
         usable_time_sec=eyelid_valid / FPS,
     )
 
-    return (eyelid, successful_frames, boxes, pose, scores, expression,
-            jaw_pose, quality)
+    return (eyelid, successful_frames, boxes, pose, scores, expression, jaw_pose, quality)
 
 
 def resolve_smpl_path(h5_path: str, smpl_root: Path | None = None) -> Path | None:
@@ -101,9 +102,12 @@ def resolve_smpl_path(h5_path: str, smpl_root: Path | None = None) -> Path | Non
     return None
 
 
-def load_smpl_eye_data(smpl_path: Path, teaser_successful_frames: np.ndarray,
-                       teaser_boxes: np.ndarray | None = None,
-                       verbose: bool = False):
+def load_smpl_eye_data(
+    smpl_path: Path,
+    teaser_successful_frames: np.ndarray,
+    teaser_boxes: np.ndarray | None = None,
+    verbose: bool = False,
+):
     """Load eye gaze data from an SMPL NLF file, aligned to TEASER frames."""
     n_teaser = len(teaser_successful_frames)
     leye_out = np.full((n_teaser, 3), np.nan, dtype=np.float64)
@@ -157,7 +161,9 @@ def load_smpl_eye_data(smpl_path: Path, teaser_successful_frames: np.ndarray,
         matched += 1
 
     if verbose and n_teaser > 0:
-        print(f"  SMPL eye data: {matched}/{n_teaser} frames matched "
-              f"({100 * matched / n_teaser:.0f}%)")
+        print(
+            f"  SMPL eye data: {matched}/{n_teaser} frames matched "
+            f"({100 * matched / n_teaser:.0f}%)"
+        )
 
     return leye_out, reye_out

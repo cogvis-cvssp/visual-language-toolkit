@@ -10,9 +10,8 @@ import asyncio
 import logging
 import re
 import time
-from collections import defaultdict
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, Query, Request
 
 from vltk.api.dependencies import get_cached_dataset, rate_limit
 
@@ -20,13 +19,13 @@ router = APIRouter(prefix="/api/search", tags=["search"])
 logger = logging.getLogger(__name__)
 
 # Pre-compiled patterns for text normalization
-_WORD_SPLIT_PATTERN = re.compile(r'[\s\-_/]+')
-_NON_ALPHA_PATTERN = re.compile(r'[^a-z0-9]')
+_WORD_SPLIT_PATTERN = re.compile(r"[\s\-_/]+")
+_NON_ALPHA_PATTERN = re.compile(r"[^a-z0-9]")
 
 
 def _normalize_text(text: str) -> str:
     """Normalize text for comparison."""
-    return _NON_ALPHA_PATTERN.sub('', text.lower())
+    return _NON_ALPHA_PATTERN.sub("", text.lower())
 
 
 def _levenshtein_distance(s1: str, s2: str) -> int:
@@ -156,10 +155,16 @@ async def search_glosses(
     request: Request,
     q: str = Query(..., min_length=1, max_length=100, description="Search query"),
     datasets: str | None = Query(None, description="Comma-separated dataset names (None = all)"),
-    include_transcriptions: bool = Query(True, description="Search transcriptions for similar words"),
-    min_similarity: float = Query(0.7, ge=0.5, le=1.0, description="Minimum similarity for fuzzy matching"),
+    include_transcriptions: bool = Query(
+        True, description="Search transcriptions for similar words"
+    ),
+    min_similarity: float = Query(
+        0.7, ge=0.5, le=1.0, description="Minimum similarity for fuzzy matching"
+    ),
     limit: int = Query(50, ge=1, le=200, description="Maximum results to return"),
-    max_samples_per_dataset: int = Query(200, ge=1, le=1000, description="Max samples to search per dataset"),
+    max_samples_per_dataset: int = Query(
+        200, ge=1, le=1000, description="Max samples to search per dataset"
+    ),
 ):
     """
     Search for glosses across all connected datasets.
@@ -180,12 +185,13 @@ async def search_glosses(
     query_lower = query.lower()
 
     # Determine which datasets to search
-    from vltk.data.datasets import DATASETS
-    from vltk.config import DATASET_PATHS
     from pathlib import Path
 
+    from vltk.config import DATASET_PATHS
+    from vltk.data.datasets import DATASETS
+
     if datasets:
-        dataset_names = [d.strip() for d in datasets.split(',') if d.strip()]
+        dataset_names = [d.strip() for d in datasets.split(",") if d.strip()]
     else:
         # Get all accessible datasets (quick check - only verify root exists)
         dataset_names = []
@@ -249,40 +255,44 @@ async def search_glosses(
 
                     # Exact match
                     if gloss_lower == query_lower:
-                        context_before = sample.glosses[max(0, i-2):i]
-                        context_after = sample.glosses[i+1:i+3]
+                        context_before = sample.glosses[max(0, i - 2) : i]
+                        context_after = sample.glosses[i + 1 : i + 3]
 
-                        results.append(SearchResult(
-                            dataset=name,
-                            sample_id=sample.id,
-                            match_type='exact_gloss',
-                            matched_text=gloss,
-                            similarity=1.0,
-                            start=0.0,  # Gloss-level doesn't have timing
-                            end=0.0,
-                            context=context_before + context_after,
-                            video_path=video_path,
-                            signer_id=signer_id,
-                        ))
-                    # Fuzzy match
-                    elif min_similarity < 1.0:
-                        score = _similarity_score(query, gloss)
-                        if score >= min_similarity and score < 1.0:
-                            context_before = sample.glosses[max(0, i-2):i]
-                            context_after = sample.glosses[i+1:i+3]
-
-                            results.append(SearchResult(
+                        results.append(
+                            SearchResult(
                                 dataset=name,
                                 sample_id=sample.id,
-                                match_type='fuzzy_gloss',
+                                match_type="exact_gloss",
                                 matched_text=gloss,
-                                similarity=score,
-                                start=0.0,
+                                similarity=1.0,
+                                start=0.0,  # Gloss-level doesn't have timing
                                 end=0.0,
                                 context=context_before + context_after,
                                 video_path=video_path,
                                 signer_id=signer_id,
-                            ))
+                            )
+                        )
+                    # Fuzzy match
+                    elif min_similarity < 1.0:
+                        score = _similarity_score(query, gloss)
+                        if score >= min_similarity and score < 1.0:
+                            context_before = sample.glosses[max(0, i - 2) : i]
+                            context_after = sample.glosses[i + 1 : i + 3]
+
+                            results.append(
+                                SearchResult(
+                                    dataset=name,
+                                    sample_id=sample.id,
+                                    match_type="fuzzy_gloss",
+                                    matched_text=gloss,
+                                    similarity=score,
+                                    start=0.0,
+                                    end=0.0,
+                                    context=context_before + context_after,
+                                    video_path=video_path,
+                                    signer_id=signer_id,
+                                )
+                            )
 
             # Search in segments (exact and fuzzy)
             if sample.segments:
@@ -296,90 +306,97 @@ async def search_glosses(
                     # Exact match
                     if label_lower == query_lower:
                         context = []
-                        for j in range(max(0, i-2), min(len(sample.segments), i+3)):
+                        for j in range(max(0, i - 2), min(len(sample.segments), i + 3)):
                             if j != i and sample.segments[j].label:
                                 context.append(sample.segments[j].label)
 
-                        results.append(SearchResult(
-                            dataset=name,
-                            sample_id=sample.id,
-                            match_type='exact_gloss',
-                            matched_text=label,
-                            similarity=1.0,
-                            start=seg.start,
-                            end=seg.end,
-                            context=context[:4],
-                            video_path=video_path,
-                            signer_id=signer_id,
-                            tier=seg.tier,
-                        ))
-                    # Fuzzy match
-                    elif min_similarity < 1.0:
-                        score = _similarity_score(query, label)
-                        if score >= min_similarity and score < 1.0:
-                            context = []
-                            for j in range(max(0, i-2), min(len(sample.segments), i+3)):
-                                if j != i and sample.segments[j].label:
-                                    context.append(sample.segments[j].label)
-
-                            results.append(SearchResult(
+                        results.append(
+                            SearchResult(
                                 dataset=name,
                                 sample_id=sample.id,
-                                match_type='fuzzy_gloss',
+                                match_type="exact_gloss",
                                 matched_text=label,
-                                similarity=score,
+                                similarity=1.0,
                                 start=seg.start,
                                 end=seg.end,
                                 context=context[:4],
                                 video_path=video_path,
                                 signer_id=signer_id,
                                 tier=seg.tier,
-                            ))
+                            )
+                        )
+                    # Fuzzy match
+                    elif min_similarity < 1.0:
+                        score = _similarity_score(query, label)
+                        if score >= min_similarity and score < 1.0:
+                            context = []
+                            for j in range(max(0, i - 2), min(len(sample.segments), i + 3)):
+                                if j != i and sample.segments[j].label:
+                                    context.append(sample.segments[j].label)
+
+                            results.append(
+                                SearchResult(
+                                    dataset=name,
+                                    sample_id=sample.id,
+                                    match_type="fuzzy_gloss",
+                                    matched_text=label,
+                                    similarity=score,
+                                    start=seg.start,
+                                    end=seg.end,
+                                    context=context[:4],
+                                    video_path=video_path,
+                                    signer_id=signer_id,
+                                    tier=seg.tier,
+                                )
+                            )
 
             # Search in transcriptions (text field)
-            if include_transcriptions and hasattr(sample, 'text') and sample.text:
+            if include_transcriptions and hasattr(sample, "text") and sample.text:
                 matches = _find_matches_in_text(query, sample.text, min_similarity)
                 for matched_word, score in matches:
-                    results.append(SearchResult(
-                        dataset=name,
-                        sample_id=sample.id,
-                        match_type='transcription',
-                        matched_text=matched_word,
-                        similarity=score,
-                        start=0.0,
-                        end=0.0,
-                        context=[sample.text[:100] + '...' if len(sample.text) > 100 else sample.text],
-                        video_path=video_path,
-                        signer_id=signer_id,
-                    ))
+                    results.append(
+                        SearchResult(
+                            dataset=name,
+                            sample_id=sample.id,
+                            match_type="transcription",
+                            matched_text=matched_word,
+                            similarity=score,
+                            start=0.0,
+                            end=0.0,
+                            context=[
+                                sample.text[:100] + "..." if len(sample.text) > 100 else sample.text
+                            ],
+                            video_path=video_path,
+                            signer_id=signer_id,
+                        )
+                    )
 
             # Also search in metadata if it contains transcription-like fields
             if include_transcriptions and sample.metadata:
-                for key in ['translation', 'transcription', 'subtitle', 'caption', 'english']:
+                for key in ["translation", "transcription", "subtitle", "caption", "english"]:
                     if key in sample.metadata and isinstance(sample.metadata[key], str):
                         text = sample.metadata[key]
                         matches = _find_matches_in_text(query, text, min_similarity)
                         for matched_word, score in matches:
-                            results.append(SearchResult(
-                                dataset=name,
-                                sample_id=sample.id,
-                                match_type='transcription',
-                                matched_text=matched_word,
-                                similarity=score,
-                                start=0.0,
-                                end=0.0,
-                                context=[text[:100] + '...' if len(text) > 100 else text],
-                                video_path=video_path,
-                                signer_id=signer_id,
-                            ))
+                            results.append(
+                                SearchResult(
+                                    dataset=name,
+                                    sample_id=sample.id,
+                                    match_type="transcription",
+                                    matched_text=matched_word,
+                                    similarity=score,
+                                    start=0.0,
+                                    end=0.0,
+                                    context=[text[:100] + "..." if len(text) > 100 else text],
+                                    video_path=video_path,
+                                    signer_id=signer_id,
+                                )
+                            )
 
         return results
 
     # Run searches in parallel
-    tasks = [
-        asyncio.to_thread(_search_dataset, name)
-        for name in dataset_names
-    ]
+    tasks = [asyncio.to_thread(_search_dataset, name) for name in dataset_names]
 
     all_results_nested = await asyncio.gather(*tasks, return_exceptions=True)
 
@@ -395,10 +412,8 @@ async def search_glosses(
         all_results.extend(result)
 
     # Sort by similarity (descending) and match type priority
-    type_priority = {'exact_gloss': 0, 'fuzzy_gloss': 1, 'transcription': 2}
-    all_results.sort(
-        key=lambda r: (type_priority.get(r.match_type, 3), -r.similarity)
-    )
+    type_priority = {"exact_gloss": 0, "fuzzy_gloss": 1, "transcription": 2}
+    all_results.sort(key=lambda r: (type_priority.get(r.match_type, 3), -r.similarity))
 
     # Deduplicate (same dataset + sample + matched_text)
     seen = set()

@@ -217,9 +217,7 @@ async def _run_spotting_job(
         pipeline = await asyncio.to_thread(SignRepPipeline)
 
         # Load dictionaries once
-        dictionary = await asyncio.to_thread(
-            pipeline.load_dictionary, dictionary_dirs
-        )
+        dictionary = await asyncio.to_thread(pipeline.load_dictionary, dictionary_dirs)
 
         for i, vpath in enumerate(video_paths):
             video_path = Path(vpath)
@@ -328,11 +326,7 @@ async def submit_processing(
     Returns a job ID immediately; processing runs in the background.
     """
     if len(_jobs) >= MAX_JOBS:
-        completed = [
-            jid
-            for jid, j in _jobs.items()
-            if j.status in ("completed", "failed")
-        ]
+        completed = [jid for jid, j in _jobs.items() if j.status in ("completed", "failed")]
         for jid in completed[:10]:
             _jobs.pop(jid, None)
 
@@ -373,9 +367,7 @@ async def submit_processing(
     return job
 
 
-@router.get(
-    "/status/{job_id}", response_model=ProcessingJobStatus
-)
+@router.get("/status/{job_id}", response_model=ProcessingJobStatus)
 async def processing_status(job_id: str):
     """Get the status of a processing job."""
     job = _jobs.get(job_id)
@@ -392,9 +384,7 @@ async def list_processing_jobs():
         key=lambda j: j.created_at,
         reverse=True,
     )
-    return ProcessingJobListResponse(
-        jobs=jobs, total=len(jobs)
-    )
+    return ProcessingJobListResponse(jobs=jobs, total=len(jobs))
 
 
 @router.get("/output/{job_id}/{filename}")

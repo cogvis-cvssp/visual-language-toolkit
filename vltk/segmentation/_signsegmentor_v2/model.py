@@ -6,7 +6,6 @@ Ported from /dev/4TB_SSD/segmentor_v2/models_Wilor.py
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 import torch
 import torch.nn as nn
@@ -45,22 +44,21 @@ class TemporalConv(nn.Module):
             )
         else:
             if self.conv_type == 3:
-                self.kernel_size = ['K3']
+                self.kernel_size = ["K3"]
             elif self.conv_type == 5:
-                self.kernel_size = ['K5']
+                self.kernel_size = ["K5"]
             else:
                 self.kernel_size = []
 
             modules = []
             for layer_idx, ks in enumerate(self.kernel_size):
                 input_sz = self.input_size if layer_idx == 0 else self.hidden_size
-                if ks[0] == 'P':
+                if ks[0] == "P":
                     modules.append(nn.MaxPool1d(kernel_size=int(ks[1]), ceil_mode=False))
-                elif ks[0] == 'K':
+                elif ks[0] == "K":
                     modules.append(
                         nn.Conv1d(
-                            input_sz, self.hidden_size, kernel_size=int(ks[1]),
-                            stride=1, padding=0
+                            input_sz, self.hidden_size, kernel_size=int(ks[1]), stride=1, padding=0
                         )
                     )
                     modules.append(nn.BatchNorm1d(self.hidden_size))
@@ -116,7 +114,7 @@ class PositionalEncoding(nn.Module):
         pe = torch.zeros(max_len, size)
         position = torch.arange(0, max_len).unsqueeze(1)
         div_term = torch.exp(
-            (torch.arange(0, size, 2, dtype=torch.float) * -(math.log(10000.0) / size))
+            torch.arange(0, size, 2, dtype=torch.float) * -(math.log(10000.0) / size)
         )
         pe[:, 0::2] = torch.sin(position.float() * div_term)
         pe[:, 1::2] = torch.cos(position.float() * div_term)
@@ -134,7 +132,7 @@ class PositionalEncoding(nn.Module):
         Returns:
             Positionally encoded embeddings
         """
-        return emb + self.pe[:, :emb.size(1)]
+        return emb + self.pe[:, : emb.size(1)]
 
 
 class TransformerEncoderV2(nn.Module):
@@ -181,8 +179,12 @@ class TransformerEncoderV2(nn.Module):
         two_stream_size = input_size // 2
 
         # Temporal convolutions for each hand
-        self.left_conv = TemporalConv(two_stream_size, self.adapter_size, conv_type=temp_conv_kernel)
-        self.right_conv = TemporalConv(two_stream_size, self.adapter_size, conv_type=temp_conv_kernel)
+        self.left_conv = TemporalConv(
+            two_stream_size, self.adapter_size, conv_type=temp_conv_kernel
+        )
+        self.right_conv = TemporalConv(
+            two_stream_size, self.adapter_size, conv_type=temp_conv_kernel
+        )
 
         # Hand-specific MLPs (3 linear layers with ReLU)
         self.left_hand = nn.Sequential(
@@ -223,7 +225,7 @@ class TransformerEncoderV2(nn.Module):
         self,
         src: Tensor,
         src_length: Tensor,
-        src_mask: Optional[Tensor] = None,
+        src_mask: Tensor | None = None,
     ) -> Tensor:
         """Forward pass through the model.
 
@@ -252,7 +254,7 @@ class TransformerEncoderV2(nn.Module):
             temp_rh = temp_rh[:, temp_pad:-temp_pad, :]
 
         # Apply hand-specific MLPs
-        lh = self.left_hand(temp_lh)   # (batch, seq_len, adapter_size)
+        lh = self.left_hand(temp_lh)  # (batch, seq_len, adapter_size)
         rh = self.right_hand(temp_rh)  # (batch, seq_len, adapter_size)
 
         # Add positional encoding to each hand separately

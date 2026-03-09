@@ -581,9 +581,7 @@ def find_minimal_pairs(
         examples_by_gloss = _build_example_lookup(segments_by_file, tier)
 
     # Determine which mode to use
-    use_phon_mode = (
-        use_phonology and phonological_forms is not None and len(phonological_forms) > 0
-    )
+    use_phon_mode = use_phonology and phonological_forms is not None and len(phonological_forms) > 0
 
     if use_phon_mode:
         return _find_phonological_minimal_pairs(
@@ -653,14 +651,8 @@ def _build_example_lookup(
                 continue
 
             if len(examples[label]) < max_examples:
-                start = (
-                    getattr(seg, "start", 0)
-                    if hasattr(seg, "start")
-                    else seg.get("start", 0)
-                )
-                end = (
-                    getattr(seg, "end", 0) if hasattr(seg, "end") else seg.get("end", 0)
-                )
+                start = getattr(seg, "start", 0) if hasattr(seg, "start") else seg.get("start", 0)
+                end = getattr(seg, "end", 0) if hasattr(seg, "end") else seg.get("end", 0)
                 examples[label].append(
                     SegmentReference(
                         file_id=file_id,
