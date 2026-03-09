@@ -109,7 +109,7 @@ docs = [
 ]
 
 # All optional deps (except dev)
-all = ["sltk[mediapipe,torch,data,metrics,analysis,vis,api,teaser,rtmpose,wilor,smplfx,nlf]"]
+all = ["signlangtk[mediapipe,torch,data,metrics,analysis,vis,api,teaser,rtmpose,wilor,smplfx,nlf]"]
 
 [project.scripts]
 sltk = "sltk.cli.main:main"

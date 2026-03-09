@@ -15,7 +15,7 @@ import click
 
 
 @click.group()
-@click.version_option(package_name="sltk")
+@click.version_option(package_name="signlangtk")
 def main():
     """Sign Language Toolkit - Tools for sign language research."""
     pass
