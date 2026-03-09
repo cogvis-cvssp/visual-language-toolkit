@@ -460,9 +460,7 @@ class ElanDocument:
         original order.
         """
         existing: dict[str, ET.Element] = {
-            tid: t
-            for t in self._root.findall("TIER")
-            if (tid := t.get("TIER_ID")) is not None
+            tid: t for t in self._root.findall("TIER") if (tid := t.get("TIER_ID")) is not None
         }
         # Remove all tiers from root
         for t in list(self._root.findall("TIER")):

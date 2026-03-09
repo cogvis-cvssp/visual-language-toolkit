@@ -1012,7 +1012,9 @@ async def find_minimal_pairs_endpoint(request: MinimalPairsRequest):
             {
                 "gloss1": pair.sign1,
                 "gloss2": pair.sign2,
-                "similarity": round(pair.distance, 3) if isinstance(pair.distance, float) else pair.distance,
+                "similarity": (
+                    round(pair.distance, 3) if isinstance(pair.distance, float) else pair.distance
+                ),
                 "freq1": gloss_counter[pair.sign1],
                 "freq2": gloss_counter[pair.sign2],
             }
@@ -1196,7 +1198,7 @@ async def index_dataset_for_similarity(
     dataset_name: str,
     dataset_root: str,
     max_samples: int | None = None,
-    background_tasks: BackgroundTasks | None = None,
+    background_tasks: BackgroundTasks = None,  # type: ignore[assignment]
 ):
     """
     Index an entire dataset for similarity search (background task).

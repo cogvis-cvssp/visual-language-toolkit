@@ -89,7 +89,7 @@ def detect_nms(
         run_nms = False
 
     # Load data
-    (eyelid, successful_frames, boxes, pose, scores, expression, jaw_pose, quality) = (
+    eyelid, successful_frames, boxes, pose, scores, expression, jaw_pose, quality = (
         load_teaser_data(
             h5_path,
             person,

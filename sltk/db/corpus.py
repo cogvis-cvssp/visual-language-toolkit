@@ -11,10 +11,10 @@ import sqlite3
 import threading
 import time
 from collections import Counter, defaultdict
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
-from collections.abc import Sequence
 from typing import Any
 
 from sltk.db import queries as Q
@@ -4414,7 +4414,9 @@ class CorpusDB:
     # ------------------------------------------------------------------
 
     @staticmethod
-    def compare_gloss_across_dbs(gloss: str, db_paths: Sequence[str | Path]) -> list[dict[str, Any]]:
+    def compare_gloss_across_dbs(
+        gloss: str, db_paths: Sequence[str | Path]
+    ) -> list[dict[str, Any]]:
         """Compare a gloss across multiple workspace databases.
 
         Opens each DB read-only, collects duration stats, returns

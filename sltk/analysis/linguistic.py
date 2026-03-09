@@ -442,7 +442,9 @@ def analyze_duration_patterns(
     """
     # Collect durations by gloss and signer
     durations_by_gloss = defaultdict(list)
-    durations_by_gloss_signer: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    durations_by_gloss_signer: dict[str, dict[str, list[float]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
 
     for file_id, segments in segments_by_file.items():
         signer = signer_ids.get(file_id, "unknown") if signer_ids else "unknown"
