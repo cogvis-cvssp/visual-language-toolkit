@@ -95,7 +95,7 @@ class RTMPoseExtractor(PoseExtractor):
     def __init__(self, config: RTMPoseConfig | None = None) -> None:
         super().__init__(config or RTMPoseConfig())
         self.config: RTMPoseConfig = self.config  # type: ignore[assignment]
-        self._processor = None
+        self._processor: Any = None
 
     @property
     def name(self) -> str:
@@ -594,10 +594,9 @@ class RTMPoseExtractor(PoseExtractor):
         """Context manager entry."""
         return self
 
-    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> bool:
+    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
         """Context manager exit — release resources."""
         self.close()
-        return False
 
 
 # ---------------------------------------------------------------------------

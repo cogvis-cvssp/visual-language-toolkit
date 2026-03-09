@@ -131,7 +131,7 @@ limiter: Limiter | None = None
 if RATE_LIMITING_AVAILABLE:
     limiter = Limiter(key_func=get_remote_address)
     app.state.limiter = limiter
-    app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+    app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)  # type: ignore[arg-type]
 
     # Set the global limiter in dependencies module
     from sltk.api.dependencies import set_limiter

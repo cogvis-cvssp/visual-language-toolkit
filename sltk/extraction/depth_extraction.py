@@ -19,6 +19,7 @@ import math
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import h5py
 import numpy as np
@@ -127,8 +128,8 @@ class DepthExtractor:
 
     def __init__(self, config: DepthExtractionConfig | None = None) -> None:
         self.config = config or DepthExtractionConfig()
-        self._model = None
-        self._moge_model = None
+        self._model: Any = None
+        self._moge_model: Any = None
         self._resolve_checkpoint()  # VDA always used for depth maps
 
     def _resolve_checkpoint(self) -> None:
@@ -161,6 +162,7 @@ class DepthExtractor:
 
         model_cfg = _MODEL_CONFIGS[cfg.encoder]
         self._model = VideoDepthAnything(**model_cfg, metric=False)
+        assert cfg.checkpoint_path is not None, "No checkpoint path configured"
         state = torch.load(cfg.checkpoint_path, map_location="cpu")
         self._model.load_state_dict(state, strict=True)
         self._model = self._model.to(cfg.device).eval()
@@ -177,7 +179,7 @@ class DepthExtractor:
 
     def _estimate_intrinsics_with_moge(
         self,
-        vid: object,
+        vid: Any,
         frames_idx: list[int],
         original_w: int,
         original_h: int,

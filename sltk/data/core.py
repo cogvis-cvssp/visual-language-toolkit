@@ -11,7 +11,7 @@ import logging
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, overload
 
 import numpy as np
 
@@ -363,6 +363,10 @@ class SegmentList:
     def __iter__(self) -> Iterator[Segment]:
         return iter(self.segments)
 
+    @overload
+    def __getitem__(self, idx: int) -> Segment: ...
+    @overload
+    def __getitem__(self, idx: slice) -> SegmentList: ...
     def __getitem__(self, idx: int | slice) -> Segment | SegmentList:
         if isinstance(idx, slice):
             return SegmentList(self.segments[idx])

@@ -67,7 +67,7 @@ def generate_overlay_video(
 
     # Prepare output
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+    fourcc = cv2.VideoWriter_fourcc(*"mp4v")  # type: ignore[attr-defined]
     writer = cv2.VideoWriter(str(output_path), fourcc, fps, (width, height))
 
     if not writer.isOpened():
@@ -132,6 +132,7 @@ def _render_mediapipe(
             break
 
         if is_sparse:
+            assert frame_idx is not None
             start, end = get_frame_detections(f, frame_num, frame_idx)
             if start >= 0 and start < len(poses):
                 for det_i in range(start, min(end, len(poses))):
@@ -218,6 +219,7 @@ def _render_wilor(
             break
 
         if use_sparse:
+            assert frame_idx is not None
             start, end = get_frame_detections(f, frame_num, frame_idx)
         else:
             mask = np.where(img_idx == frame_num)[0]
@@ -277,6 +279,7 @@ def _render_nlf(
             break
 
         if use_sparse:
+            assert frame_idx is not None
             start, end = get_frame_detections(f, frame_num, frame_idx)
         else:
             mask = np.where(img_idx == frame_num)[0]
@@ -340,6 +343,7 @@ def _render_teaser(
             break
 
         if use_sparse:
+            assert frame_idx is not None
             start, end = get_frame_detections(f, frame_num, frame_idx)
         else:
             start, end = -1, -1

@@ -93,7 +93,7 @@ class NLFExtractor(PoseExtractor):
     def __init__(self, config: NLFConfig | None = None):
         super().__init__(config or NLFConfig())
         self.config: NLFConfig = self.config
-        self._processor = None
+        self._processor: Any = None
 
     @property
     def name(self) -> str:
@@ -171,8 +171,8 @@ class NLFExtractor(PoseExtractor):
             else:
                 from sltk.extraction.base import read_video_frames
 
-                frames = read_video_frames(video_path)
-                frames = torch.from_numpy(frames).to(self.config.device)
+                raw_frames = read_video_frames(video_path)
+                frames = torch.from_numpy(raw_frames).to(self.config.device)
 
             # Process frames
             results = self._processor.process_frames(frames, base_frame_idx=0)
@@ -300,7 +300,7 @@ class NLFExtractor(PoseExtractor):
     def _save_nlf_results(
         self,
         results: dict[str, Any],
-        output_path: Path,
+        output_path: str | Path,
         video_info: dict[str, Any],
     ) -> None:
         """Save NLF results in native H5 format."""
@@ -387,8 +387,8 @@ class NLFExtractor(PoseExtractor):
         else:
             from sltk.extraction.base import read_video_frames
 
-            frames = read_video_frames(video_path)
-            frames = torch.from_numpy(frames).to(self.config.device)
+            raw_frames2 = read_video_frames(video_path)
+            frames = torch.from_numpy(raw_frames2).to(self.config.device)
 
         results = self._processor.process_frames(frames, base_frame_idx=0)
 

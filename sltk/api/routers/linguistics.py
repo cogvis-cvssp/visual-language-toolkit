@@ -402,7 +402,7 @@ async def find_phonological_minimal_pairs(request: Request, body: PhonologicalMi
             for p in pairs[: body.max_pairs]
         ]
     else:
-        pairs = find_near_minimal_pairs(
+        near_pairs = find_near_minimal_pairs(
             forms,
             max_distance=body.max_distance,
             include_nondom=body.include_nondom,
@@ -415,7 +415,7 @@ async def find_phonological_minimal_pairs(request: Request, body: PhonologicalMi
                 "differing_parameters": p[2],
                 "distance": len(p[2]),
             }
-            for p in pairs[: body.max_pairs]
+            for p in near_pairs[: body.max_pairs]
         ]
 
     return {

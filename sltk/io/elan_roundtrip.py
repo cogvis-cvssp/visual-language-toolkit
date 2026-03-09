@@ -113,7 +113,9 @@ class ElanDocument:
         file_mtime: float | None,
     ) -> None:
         self._tree = tree
-        self._root = tree.getroot()
+        root = tree.getroot()
+        assert root is not None, "ElementTree has no root element"
+        self._root = root
         self._path = path
         self._file_mtime = file_mtime
 
@@ -457,7 +459,11 @@ class ElanDocument:
         Tier names not in *order* are appended at the end in their
         original order.
         """
-        existing = {t.get("TIER_ID"): t for t in self._root.findall("TIER")}
+        existing: dict[str, ET.Element] = {
+            tid: t
+            for t in self._root.findall("TIER")
+            if (tid := t.get("TIER_ID")) is not None
+        }
         # Remove all tiers from root
         for t in list(self._root.findall("TIER")):
             self._root.remove(t)

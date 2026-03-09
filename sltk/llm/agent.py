@@ -120,8 +120,8 @@ def _build_metadata_context(db: CorpusDB) -> dict[str, Any] | None:
         # Flatten to unique participant list
         all_participants: set[str] = set()
         if isinstance(signers, list):
-            for entry in signers:
-                for p in entry.get("participants", []):
+            for signer_entry in signers:
+                for p in signer_entry.get("participants", []):
                     if p:
                         all_participants.add(p)
         elif isinstance(signers, dict):
@@ -341,7 +341,7 @@ def _dispatch_tool_call(
     if name == "list_workspaces":
         if not all_dbs:
             return {"workspaces": [active_name or "default"], "active": active_name}
-        result = []
+        result: list[dict[str, Any]] = []
         for ws_name, ws_db in all_dbs.items():
             try:
                 summary = ws_db.corpus_summary()
@@ -360,8 +360,8 @@ def _dispatch_tool_call(
         return {"workspaces": result, "active": active_name}
 
     if name == "query_other_workspace":
-        ws_name = args.get("workspace")
-        tool_name = args.get("tool_name")
+        ws_name = args.get("workspace", "")
+        tool_name: str = args.get("tool_name", "")
         tool_args = args.get("tool_args", {})
         if not all_dbs or ws_name not in all_dbs:
             available = list(all_dbs.keys()) if all_dbs else []
@@ -380,18 +380,18 @@ def _dispatch_tool_call(
         limit = args.get("limit_per_workspace", 5)
         if not all_dbs:
             return {"error": "No workspace databases available"}
-        result: dict[str, Any] = {}
+        compare_result: dict[str, Any] = {}
         for ws_name in workspaces:
-            ws_db = all_dbs.get(ws_name)
-            if ws_db is None:
-                result[ws_name] = {"error": f"Workspace '{ws_name}' not found"}
+            cmp_db = all_dbs.get(ws_name)
+            if cmp_db is None:
+                compare_result[ws_name] = {"error": f"Workspace '{ws_name}' not found"}
                 continue
             try:
-                occurrences = ws_db.find_gloss(gloss)
-                result[ws_name] = occurrences[:limit]
+                occurrences = cmp_db.find_gloss(gloss)
+                compare_result[ws_name] = occurrences[:limit]
             except Exception as e:
-                result[ws_name] = {"error": str(e)}
-        return result
+                compare_result[ws_name] = {"error": str(e)}
+        return compare_result
 
     # --- SQL query tool (bypasses truncation) ---
 
@@ -471,8 +471,8 @@ def _dispatch_tool_call(
         return {"error": f"Unknown tool: {name}"}
 
     try:
-        result = handler()
-        return _truncate_result(result)
+        handler_result = handler()
+        return _truncate_result(handler_result)
     except Exception as e:
         _logger.exception("Tool dispatch error for %s", name)
         return {"error": str(e)}
@@ -501,7 +501,7 @@ def _chat_openai(
 
     assistant_msg = None
     for _iteration in range(MAX_ITERATIONS):
-        response = client.chat.completions.create(
+        response = client.chat.completions.create(  # type: ignore[call-overload]
             model=model,
             messages=full_messages,
             tools=tools or CORPUS_TOOLS,
@@ -602,8 +602,8 @@ def _chat_anthropic(
             model=model,
             max_tokens=4096,
             system=system_prompt,
-            messages=anth_messages,
-            tools=tools or CORPUS_TOOLS_ANTHROPIC,
+            messages=anth_messages,  # type: ignore[arg-type]
+            tools=tools or CORPUS_TOOLS_ANTHROPIC,  # type: ignore[arg-type]
         )
 
         assistant_content = []
@@ -621,7 +621,7 @@ def _chat_anthropic(
                         "type": "tool_use",
                         "id": block.id,
                         "name": block.name,
-                        "input": block.input,
+                        "input": block.input,  # type: ignore[dict-item]
                     }
                 )
 

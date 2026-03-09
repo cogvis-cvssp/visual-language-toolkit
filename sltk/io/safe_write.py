@@ -775,7 +775,7 @@ def safe_add_tier_to_eaf(
     tier_name: str = "AI_Segmentation",
     linguistic_type: str = "default-lt",
     backup_original: bool = True,
-) -> dict[str, Path]:
+) -> dict[str, Path | None]:
     """
     Safely add a new tier to an existing ELAN file.
 

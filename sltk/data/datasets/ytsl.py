@@ -166,7 +166,7 @@ class YTSL25Dataset(BaseDataset):
 
     def _parse_tsv(self, tsv_path: Path) -> dict[str, list[dict[str, Any]]]:
         """Parse a caption TSV file."""
-        captions = {}
+        captions: dict[str, list[dict[str, Any]]] = {}
 
         with open(tsv_path, encoding="utf-8", errors="replace") as f:
             reader = csv.reader(f, delimiter="\t")
@@ -459,7 +459,7 @@ class YTASLDataset(BaseDataset):
 
     def _parse_vtt(self, vtt_path: Path) -> list[dict[str, Any]]:
         """Parse WebVTT subtitle file."""
-        cues = []
+        cues: list[dict[str, Any]] = []
 
         with open(vtt_path, encoding="utf-8", errors="replace") as f:
             content = f.read()
@@ -470,7 +470,7 @@ class YTASLDataset(BaseDataset):
         while i < len(lines) and not _TIME_CHECK_PATTERN.match(lines[i]):
             i += 1
 
-        current_cue = None
+        current_cue: dict[str, Any] | None = None
         while i < len(lines):
             line = lines[i].strip()
 

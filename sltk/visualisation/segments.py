@@ -49,14 +49,14 @@ def plot_segments(
     tier_y = {tier: i for i, tier in enumerate(tiers)}
 
     # Default colors
-    default_colors = plt.cm.Set3(np.linspace(0, 1, len(tiers)))
+    default_colors = plt.cm.Set3(np.linspace(0, 1, len(tiers)))  # type: ignore[attr-defined]
     if colors is None:
         colors = {tier: default_colors[i] for i, tier in enumerate(tiers)}
 
     # Plot each segment
     for seg in segments:
         y = tier_y[seg.tier]
-        color = colors.get(seg.tier, colors.get(seg.label, "steelblue"))
+        color = colors.get(seg.tier or "", colors.get(seg.label or "", "steelblue"))
 
         rect = patches.Rectangle(
             (seg.start, y - tier_height / 2),
@@ -219,7 +219,7 @@ def plot_segment_timeline(
         fig, ax = plt.subplots(1, 1, figsize=figsize)
 
     names = list(segments_dict.keys())
-    colors = plt.cm.tab10(np.linspace(0, 1, len(names)))
+    colors = plt.cm.tab10(np.linspace(0, 1, len(names)))  # type: ignore[attr-defined]
 
     for i, (name, segments) in enumerate(segments_dict.items()):
         for seg in segments:

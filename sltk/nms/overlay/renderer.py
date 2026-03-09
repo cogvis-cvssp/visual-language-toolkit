@@ -101,6 +101,7 @@ def create_annotated_video(
         total_frames = min(total_frames, max_frames)
 
     has_nms = nms_events is not None and len(nms_events) > 0
+    nms_events = nms_events or []
 
     states = precompute_frame_states(total_frames, blinks, eyelid, successful_frames, valid, scores)
 
@@ -159,17 +160,17 @@ def create_annotated_video(
         out_path = output_path + ".mp4"
     if out_path.endswith(".mp4"):
         for codec in ["avc1", "H264", "X264", "mp4v"]:
-            fourcc = cv2.VideoWriter_fourcc(*codec)
+            fourcc = cv2.VideoWriter_fourcc(*codec)  # type: ignore[attr-defined]
             out = cv2.VideoWriter(out_path, fourcc, fps, (w, h))
             if out.isOpened():
                 break
             out.release()
     else:
-        fourcc = cv2.VideoWriter_fourcc(*"XVID")
+        fourcc = cv2.VideoWriter_fourcc(*"XVID")  # type: ignore[attr-defined]
         out = cv2.VideoWriter(out_path, fourcc, fps, (w, h))
     if not out.isOpened():
         out_path = Path(output_path).with_suffix(".avi").as_posix()
-        fourcc = cv2.VideoWriter_fourcc(*"XVID")
+        fourcc = cv2.VideoWriter_fourcc(*"XVID")  # type: ignore[attr-defined]
         out = cv2.VideoWriter(out_path, fourcc, fps, (w, h))
     if not out.isOpened():
         cap.release()

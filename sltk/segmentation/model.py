@@ -43,7 +43,7 @@ class TemporalConv(nn.Module):
         elif self.conv_type == 5:
             self.kernel_size = ["K5"]
 
-        modules = []
+        modules: list[nn.Module] = []
         for layer_idx, ks in enumerate(self.kernel_size):
             input_sz = self.input_size if layer_idx == 0 else self.hidden_size
             if ks[0] == "P":

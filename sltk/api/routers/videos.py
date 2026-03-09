@@ -50,7 +50,7 @@ async def discover_videos(request: VideoDiscoveryRequest):
         raise HTTPException(400, f"Not a directory: {request.root_path}")
 
     videos = []
-    total_size = 0
+    total_size: float = 0
 
     # Build set of extensions for quick lookup
     extensions_set = set(ext.lower() for ext in request.extensions)

@@ -6,7 +6,9 @@ CORPUS_TOOLS_ANTHROPIC: Anthropic tool-use format (auto-generated).
 
 from __future__ import annotations
 
-CORPUS_TOOLS = [
+from typing import Any
+
+CORPUS_TOOLS: list[dict[str, Any]] = [
     {
         "type": "function",
         "function": {
@@ -623,7 +625,7 @@ CORPUS_TOOLS = [
 ]
 
 
-def _openai_to_anthropic(tools: list[dict]) -> list[dict]:
+def _openai_to_anthropic(tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Convert OpenAI tool definitions to Anthropic format."""
     result = []
     for tool in tools:

@@ -85,11 +85,11 @@ class BSLCPDataset(BaseDataset):
 
     # These are now computed dynamically to respect environment variables
     @property
-    def DEFAULT_VIDEO_ROOT(self) -> Path:
+    def DEFAULT_VIDEO_ROOT(self) -> Path:  # type: ignore[override]
         return _get_default_video_root()
 
     @property
-    def DEFAULT_FEATURE_ROOT(self) -> Path:
+    def DEFAULT_FEATURE_ROOT(self) -> Path:  # type: ignore[override]
         return _get_default_feature_root()
 
     # Common gloss tier names in BSLCP
@@ -102,9 +102,9 @@ class BSLCPDataset(BaseDataset):
 
     def __init__(
         self,
-        root: str | Path = None,
+        root: str | Path | None = None,
         split: str = "all",
-        feature_root: str | Path = None,
+        feature_root: str | Path | None = None,
         load_poses: bool = False,
         pose_format: str = "wilor",
         fps: float = 25.0,

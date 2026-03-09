@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
+from collections.abc import Sequence
 from typing import Any
 
 from sltk.db import queries as Q
@@ -393,6 +394,7 @@ class CorpusDB:
             raise ValueError(f"Only SELECT queries are allowed, got: {first_word}")
 
         # Reject any forbidden keywords anywhere in the query
+        assert self._FORBIDDEN_SQL_RE is not None
         match = self._FORBIDDEN_SQL_RE.search(stripped)
         if match:
             raise ValueError(f"Forbidden SQL keyword: {match.group(0)}")
@@ -3102,6 +3104,7 @@ class CorpusDB:
                 }
 
             # Add overlap if present (LEFT JOIN may produce NULLs)
+            assert current_result is not None
             if row["ov_label"] and row["ov_tier"]:
                 anchor_dur = row["anchor_end"] - row["anchor_start"]
                 ov_start = max(row["anchor_start"], row["ov_start"])
@@ -4411,7 +4414,7 @@ class CorpusDB:
     # ------------------------------------------------------------------
 
     @staticmethod
-    def compare_gloss_across_dbs(gloss: str, db_paths: list[str | Path]) -> list[dict[str, Any]]:
+    def compare_gloss_across_dbs(gloss: str, db_paths: Sequence[str | Path]) -> list[dict[str, Any]]:
         """Compare a gloss across multiple workspace databases.
 
         Opens each DB read-only, collects duration stats, returns

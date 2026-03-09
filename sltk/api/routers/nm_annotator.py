@@ -170,7 +170,7 @@ async def face_bbox(
             logger.info("mediapipe not available, using Haar cascade fallback")
 
         # Fallback: Haar cascade
-        cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+        cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"  # type: ignore[attr-defined]
         cascade = cv2.CascadeClassifier(cascade_path)
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         faces = cascade.detectMultiScale(gray, 1.1, 4, minSize=(30, 30))

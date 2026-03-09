@@ -218,10 +218,10 @@ def write_eaf(
             annotation_counter += 1
 
     # Add linguistic type
-    ling_type = ET.SubElement(root, "LINGUISTIC_TYPE")
-    ling_type.set("GRAPHIC_REFERENCES", "false")
-    ling_type.set("LINGUISTIC_TYPE_ID", "default-lt")
-    ling_type.set("TIME_ALIGNABLE", "true")
+    ling_type_elem = ET.SubElement(root, "LINGUISTIC_TYPE")
+    ling_type_elem.set("GRAPHIC_REFERENCES", "false")
+    ling_type_elem.set("LINGUISTIC_TYPE_ID", "default-lt")
+    ling_type_elem.set("TIME_ALIGNABLE", "true")
 
     # Write with pretty formatting
     xml_str = ET.tostring(root, encoding="unicode")

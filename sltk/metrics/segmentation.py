@@ -857,12 +857,14 @@ def confusion_matrix(
 
     # Add false positives
     for idx in unmatched_preds:
-        pred_label = predictions[idx].label if predictions[idx].label else "<NONE>"
+        pred_seg = predictions[idx]
+        pred_label = pred_seg.label if pred_seg.label else "<NONE>"
         matrix[pred_label]["<FN>"] += 1
 
     # Add false negatives
     for idx in unmatched_refs:
-        ref_label = references[idx].label if references[idx].label else "<NONE>"
+        ref_seg = references[idx]
+        ref_label = ref_seg.label if ref_seg.label else "<NONE>"
         matrix["<FP>"][ref_label] += 1
 
     return matrix
@@ -888,7 +890,7 @@ def segmentation_summary(
     """
     result = comprehensive_segmentation_metrics(predictions, references)
 
-    summary = {
+    summary: dict[str, Any] = {
         "overview": {
             "num_predictions": result.num_predictions,
             "num_references": result.num_references,
@@ -1102,7 +1104,7 @@ def _compute_per_class_metrics(
         result.per_class_recall[label] = m["recall"]
         result.per_class_f1[label] = m["f1"]
         result.per_class_iou[label] = m["iou"]
-        result.per_class_count[label] = m["count"]
+        result.per_class_count[label] = int(m["count"])
 
 
 def _build_confusion_matrix(

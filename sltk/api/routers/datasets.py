@@ -1132,7 +1132,7 @@ async def get_dataset_duration_analysis(
     ]
 
     # Sort by count
-    stats.sort(key=lambda x: -x["count"])
+    stats.sort(key=lambda x: -x["count"])  # type: ignore[operator]
 
     return {
         "dataset": name,

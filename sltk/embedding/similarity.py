@@ -209,7 +209,7 @@ class EmbeddingStore:
             return []
 
         query = np.asarray(query)
-        exclude_ids = set(exclude_ids or [])
+        exclude_set = set(exclude_ids or [])
 
         # Filter by dataset if specified
         if datasets:
@@ -217,14 +217,15 @@ class EmbeddingStore:
             valid_indices = [
                 i
                 for i, vid in enumerate(self._id_list)
-                if self._metadata[vid]["dataset"] in datasets_set and vid not in exclude_ids
+                if self._metadata[vid]["dataset"] in datasets_set and vid not in exclude_set
             ]
         else:
-            valid_indices = [i for i, vid in enumerate(self._id_list) if vid not in exclude_ids]
+            valid_indices = [i for i, vid in enumerate(self._id_list) if vid not in exclude_set]
 
         if not valid_indices:
             return []
 
+        assert self._embedding_matrix is not None
         # Compute similarities for valid indices
         valid_embeddings = self._embedding_matrix[valid_indices]
         distances = compute_cosine_distance_matrix(
@@ -288,7 +289,7 @@ class EmbeddingStore:
 
     def get_statistics(self) -> dict[str, Any]:
         """Get store statistics."""
-        datasets = {}
+        datasets: dict[str, int] = {}
         for meta in self._metadata.values():
             ds = meta["dataset"]
             datasets[ds] = datasets.get(ds, 0) + 1

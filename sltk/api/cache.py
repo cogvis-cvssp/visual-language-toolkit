@@ -223,9 +223,9 @@ class SegmentPredictionCache:
 
     max_size: int = 200
     ttl_seconds: float = 3600  # 1 hour
-    _cache: LRUCache | None = field(default=None, init=False, repr=False)
+    _cache: LRUCache[Any, Any] = field(init=False, repr=False)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         self._cache = LRUCache(max_size=self.max_size, ttl_seconds=self.ttl_seconds)
 
     def make_key(
@@ -344,9 +344,9 @@ class MetricCache:
 
     max_size: int = 500
     ttl_seconds: float = 1800  # 30 minutes
-    _cache: LRUCache | None = field(default=None, init=False, repr=False)
+    _cache: LRUCache[Any, Any] = field(init=False, repr=False)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         self._cache = LRUCache(max_size=self.max_size, ttl_seconds=self.ttl_seconds)
 
     def make_key(
@@ -441,7 +441,7 @@ class BatchUpdateResult:
     total: int
     successful: int
     failed: int
-    errors: list[dict[str, str]] = field(default_factory=list)
+    errors: list[dict[str, str | int]] = field(default_factory=list)
     duration_ms: float = 0.0
 
 
@@ -811,11 +811,11 @@ def clear_all_caches() -> dict[str, int]:
     sizes = {}
 
     with _cache_lock:
-        if _segment_prediction_cache:
+        if _segment_prediction_cache is not None:
             sizes["segment_predictions"] = len(_segment_prediction_cache._cache)
             _segment_prediction_cache._cache.clear()
 
-        if _metric_cache:
+        if _metric_cache is not None:
             sizes["metrics"] = len(_metric_cache._cache)
             _metric_cache._cache.clear()
 

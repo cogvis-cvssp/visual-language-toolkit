@@ -88,7 +88,7 @@ class TeaserExtractor(PoseExtractor):
     def __init__(self, config: TeaserConfig | None = None) -> None:
         super().__init__(config or TeaserConfig())
         self.config: TeaserConfig = self.config
-        self._processor = None
+        self._processor: Any = None
 
     @property
     def name(self) -> str:
@@ -469,10 +469,9 @@ class TeaserExtractor(PoseExtractor):
         """Context manager entry."""
         return self
 
-    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> bool:
+    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
         """Context manager exit — release resources."""
         self.close()
-        return False
 
 
 # ---------------------------------------------------------------------------

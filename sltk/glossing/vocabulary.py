@@ -128,7 +128,7 @@ class Vocabulary:
         Returns:
             New Vocabulary instance
         """
-        all_glosses = []
+        all_glosses: list[str] = []
         for sample in samples:
             if use_segments and sample.segments:
                 all_glosses.extend(s.label for s in sample.segments if s.label)

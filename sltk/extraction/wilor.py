@@ -110,7 +110,7 @@ class WiLoRExtractor(PoseExtractor):
     def __init__(self, config: WiLoRConfig | None = None):
         super().__init__(config or WiLoRConfig())
         self.config: WiLoRConfig = self.config
-        self._processor = None
+        self._processor: Any = None
 
     @property
     def name(self) -> str:
@@ -378,7 +378,7 @@ class WiLoRExtractor(PoseExtractor):
     def _save_wilor_results(
         self,
         results: dict[str, Any],
-        output_path: Path,
+        output_path: str | Path,
         video_info: dict[str, Any],
     ) -> None:
         """Save WiLoR results in native H5 format."""

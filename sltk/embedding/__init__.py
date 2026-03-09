@@ -26,34 +26,6 @@ Example:
     matches = search.find_similar("query_video.mp4", datasets=["wlasl", "bslcp"])
 """
 
-from sltk.embedding.pipeline import (
-    POOLING_METHODS,
-    SEGMENT_POOLING,
-    ContinuousResult,
-    DictionaryIndex,
-    DictionaryResult,
-    SegmentMatch,
-    SignRepPipeline,
-    SpottingResult,
-    get_pipeline,
-)
-from sltk.embedding.signrep import SignRepConfig, SignRepEmbedder
-
-# Also expose the model architecture for advanced usage
-from sltk.embedding.signrep_models import (
-    Hiera,
-    MaskedAutoencoderHiera,
-    ProjectionModel,
-    SignRepModel,
-    Transformation,
-)
-from sltk.embedding.similarity import (
-    EmbeddingStore,
-    SimilarityMatch,
-    SimilaritySearch,
-    compute_cosine_similarity,
-)
-
 __all__ = [
     # Full pipeline
     "SignRepPipeline",
@@ -79,3 +51,69 @@ __all__ = [
     "ProjectionModel",
     "Transformation",
 ]
+
+
+def __getattr__(name):
+    if name in (
+        "POOLING_METHODS",
+        "SEGMENT_POOLING",
+        "ContinuousResult",
+        "DictionaryIndex",
+        "DictionaryResult",
+        "SegmentMatch",
+        "SignRepPipeline",
+        "SpottingResult",
+        "get_pipeline",
+    ):
+        from sltk.embedding.pipeline import (
+            POOLING_METHODS,
+            SEGMENT_POOLING,
+            ContinuousResult,
+            DictionaryIndex,
+            DictionaryResult,
+            SegmentMatch,
+            SignRepPipeline,
+            SpottingResult,
+            get_pipeline,
+        )
+
+        return locals()[name]
+
+    if name in ("SignRepConfig", "SignRepEmbedder"):
+        from sltk.embedding.signrep import SignRepConfig, SignRepEmbedder
+
+        return locals()[name]
+
+    if name in (
+        "Hiera",
+        "MaskedAutoencoderHiera",
+        "ProjectionModel",
+        "SignRepModel",
+        "Transformation",
+    ):
+        from sltk.embedding.signrep_models import (
+            Hiera,
+            MaskedAutoencoderHiera,
+            ProjectionModel,
+            SignRepModel,
+            Transformation,
+        )
+
+        return locals()[name]
+
+    if name in (
+        "EmbeddingStore",
+        "SimilarityMatch",
+        "SimilaritySearch",
+        "compute_cosine_similarity",
+    ):
+        from sltk.embedding.similarity import (
+            EmbeddingStore,
+            SimilarityMatch,
+            SimilaritySearch,
+            compute_cosine_similarity,
+        )
+
+        return locals()[name]
+
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

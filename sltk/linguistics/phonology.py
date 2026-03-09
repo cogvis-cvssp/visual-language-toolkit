@@ -567,7 +567,7 @@ class PhonologicalForm:
             return value
         if isinstance(value, str):
             try:
-                return enum_class.from_string(value)
+                return enum_class.from_string(value)  # type: ignore[attr-defined]
             except (ValueError, AttributeError):
                 logger.debug(
                     "Could not convert '%s' to %s, keeping as string", value, enum_class.__name__

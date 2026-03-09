@@ -152,7 +152,7 @@ def plot_pose_2d(
     ax.scatter(x, y, s=point_size, c=color, zorder=3)
 
     # Plot connections
-    for i, j in connections:
+    for i, j in connections or []:
         if i < len(data) and j < len(data):
             ax.plot([x[i], x[j]], [y[i], y[j]], c=color, linewidth=line_width, zorder=2)
 
@@ -333,7 +333,7 @@ def create_pose_video(
 
     anim = FuncAnimation(fig, update, frames=poses.num_frames, blit=True)
 
-    writer = FFMpegWriter(fps=fps, bitrate=1800)
+    writer = FFMpegWriter(fps=int(fps), bitrate=1800)
     anim.save(str(output_path), writer=writer, dpi=dpi)
 
     plt.close(fig)

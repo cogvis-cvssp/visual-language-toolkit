@@ -265,6 +265,9 @@ def validate_annotation(
         except json.JSONDecodeError as e:
             return False, [f"Invalid JSON: {e}"]
 
+    if not isinstance(data, dict):
+        return False, [f"Expected dict, got {type(data).__name__}"]
+
     # Basic validation (always performed)
     required_fields = {"schema_version", "sample_id", "dataset"}
     missing = required_fields - set(data.keys())
@@ -410,7 +413,7 @@ def write_manifest(
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    manifest = {
+    manifest: dict[str, Any] = {
         "dataset": dataset,
         "version": SCHEMA_VERSION,
         "created_at": datetime.now(timezone.utc).isoformat() + "Z",

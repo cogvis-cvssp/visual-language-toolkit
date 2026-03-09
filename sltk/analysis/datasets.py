@@ -257,7 +257,7 @@ def pos_analysis(
         # Use simple heuristic POS tagging based on gloss patterns
         pos_mapping = _heuristic_pos_tagging(glosses)
 
-    pos_counts = Counter()
+    pos_counts: Counter[str] = Counter()
     for gloss in glosses:
         pos = pos_mapping.get(gloss, "UNKNOWN")
         pos_counts[pos] += 1
@@ -279,7 +279,7 @@ def pos_analysis(
 def vocabulary_growth(
     samples: list[Sample],
     window_size: int = 100,
-) -> dict[str, list[float]]:
+) -> dict[str, list[int]]:
     """
     Analyze vocabulary growth over samples.
 
@@ -293,7 +293,7 @@ def vocabulary_growth(
         Dictionary with growth curves
     """
     seen_vocab = set()
-    running_freq = Counter()
+    running_freq: Counter[str] = Counter()
     hapax_counts = []
     vocab_sizes = []
     sample_indices = []
@@ -437,7 +437,7 @@ def _compute_language_distribution(
     dataset: BaseDataset | list[Sample],
 ) -> dict[str, int]:
     """Compute sign language distribution in dataset."""
-    lang_counts = Counter()
+    lang_counts: Counter[str] = Counter()
 
     if isinstance(dataset, BaseDataset):
         if hasattr(dataset, "LANGUAGES"):

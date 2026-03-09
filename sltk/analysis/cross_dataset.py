@@ -605,12 +605,12 @@ def compare_dataset_vocabularies(
 
     for ds_name in datasets:
         ann_path = annotation_paths.get(ds_name)
-        vocab = cache.get_vocabulary(ds_name, tier=tier, annotation_path=ann_path)
+        raw_vocab = cache.get_vocabulary(ds_name, tier=tier, annotation_path=ann_path)
 
         # Filter by minimum frequency
-        filtered_vocab = {g for g, freq in vocab.items() if freq >= min_frequency}
+        filtered_vocab = {g for g, freq in raw_vocab.items() if freq >= min_frequency}
         vocabularies[ds_name] = filtered_vocab
-        frequencies[ds_name] = {g: f for g, f in vocab.items() if f >= min_frequency}
+        frequencies[ds_name] = {g: f for g, f in raw_vocab.items() if f >= min_frequency}
         vocabulary_sizes[ds_name] = len(filtered_vocab)
 
     # Compute shared glosses (present in ALL datasets)
@@ -825,29 +825,29 @@ def analyze_gloss_contexts(
             if context_size == 1:
                 # Bigram patterns
                 for ctx_gloss in match.context_before[-1:]:
-                    pattern = (ctx_gloss, placeholder)
-                    pattern_counts[pattern] += 1
-                    pattern_datasets[pattern].add(ds_name)
-                    if len(pattern_examples[pattern]) < 3:
-                        pattern_examples[pattern].append(match)
+                    pat: tuple[str, ...] = (ctx_gloss, placeholder)
+                    pattern_counts[pat] += 1
+                    pattern_datasets[pat].add(ds_name)
+                    if len(pattern_examples[pat]) < 3:
+                        pattern_examples[pat].append(match)
 
                 for ctx_gloss in match.context_after[:1]:
-                    pattern = (placeholder, ctx_gloss)
-                    pattern_counts[pattern] += 1
-                    pattern_datasets[pattern].add(ds_name)
-                    if len(pattern_examples[pattern]) < 3:
-                        pattern_examples[pattern].append(match)
+                    pat = (placeholder, ctx_gloss)
+                    pattern_counts[pat] += 1
+                    pattern_datasets[pat].add(ds_name)
+                    if len(pattern_examples[pat]) < 3:
+                        pattern_examples[pat].append(match)
             else:
                 # N-gram patterns with gloss in context
                 before = match.context_before[-context_size:]
                 after = match.context_after[:context_size]
-                pattern = tuple(before) + (placeholder,) + tuple(after)
+                pat = tuple(before) + (placeholder,) + tuple(after)
 
-                if len(pattern) >= 2:  # At least one context word
-                    pattern_counts[pattern] += 1
-                    pattern_datasets[pattern].add(ds_name)
-                    if len(pattern_examples[pattern]) < 3:
-                        pattern_examples[pattern].append(match)
+                if len(pat) >= 2:  # At least one context word
+                    pattern_counts[pat] += 1
+                    pattern_datasets[pat].add(ds_name)
+                    if len(pattern_examples[pat]) < 3:
+                        pattern_examples[pat].append(match)
 
     # Filter and sort
     patterns: list[ContextPattern] = []

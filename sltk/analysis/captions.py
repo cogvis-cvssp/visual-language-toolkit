@@ -134,7 +134,7 @@ def analyze_caption_corpus(
     elif stopwords is None:
         stopwords = set()
 
-    word_freq = Counter()
+    word_freq: Counter[str] = Counter()
     total_captions = 0
     total_words = 0
     durations = []
@@ -441,7 +441,7 @@ def extract_caption_ngrams(
         else set()
     )
 
-    ngram_counts = Counter()
+    ngram_counts: Counter[tuple[str, ...]] = Counter()
 
     for captions in captions_by_file.values():
         for cap in captions:

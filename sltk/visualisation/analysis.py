@@ -158,7 +158,7 @@ def plot_embedding_clusters(
 
     # Get unique clusters
     unique_clusters = np.unique(cluster_ids)
-    colors = plt.cm.tab20(np.linspace(0, 1, len(unique_clusters)))
+    colors = plt.cm.tab20(np.linspace(0, 1, len(unique_clusters)))  # type: ignore[attr-defined]
 
     for i, cluster_id in enumerate(unique_clusters):
         mask = cluster_ids == cluster_id

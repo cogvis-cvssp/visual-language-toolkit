@@ -30,7 +30,7 @@ import shutil
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
@@ -128,7 +128,7 @@ UPLOAD_DIR = _SLTK_DIR / "uploads"
 # ---------------------------------------------------------------------------
 
 
-def _file_info(path: Path, file_type: str) -> WorkspaceFileInfo:
+def _file_info(path: Path, file_type: Literal["video", "elan", "features"]) -> WorkspaceFileInfo:
     """Build a ``WorkspaceFileInfo`` from a path on disk."""
     try:
         size_mb = path.stat().st_size / (1024 * 1024)

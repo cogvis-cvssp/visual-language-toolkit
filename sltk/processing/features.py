@@ -592,7 +592,8 @@ def load_features_from_h5(
             )
 
             # Get handedness
-            right_mask = f["right"][:] if "right" in f else np.ones(len(hand_pose_data), dtype=bool)
+            n_dets = len(hand_pose_data) if hand_pose_data is not None else num_frames
+            right_mask = f["right"][:] if "right" in f else np.ones(n_dets, dtype=np.bool_)
 
             def _assign_detection(det_idx):
                 """Assign a single detection to the appropriate hand array."""

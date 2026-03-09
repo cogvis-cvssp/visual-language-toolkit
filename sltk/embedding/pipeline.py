@@ -27,6 +27,7 @@ import threading
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+from collections.abc import Sequence
 from typing import Any
 
 import albumentations as A
@@ -956,7 +957,7 @@ class SignRepPipeline:
 
     def load_dictionary(
         self,
-        paths: list[str | Path],
+        paths: Sequence[str | Path],
         feature_key: str = "best_latent",
         deduplicate: bool = True,
     ) -> DictionaryIndex:

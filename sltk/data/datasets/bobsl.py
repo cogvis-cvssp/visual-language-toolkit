@@ -90,7 +90,7 @@ class BOBSLDataset(BaseDataset):
 
     # Computed dynamically to respect environment variables
     @property
-    def DEFAULT_VIDEO_ROOT(self) -> Path:
+    def DEFAULT_VIDEO_ROOT(self) -> Path:  # type: ignore[override]
         return _get_default_video_root()
 
     # Estimated mouthing duration in seconds
@@ -98,9 +98,9 @@ class BOBSLDataset(BaseDataset):
 
     def __init__(
         self,
-        root: str | Path = None,
+        root: str | Path | None = None,
         split: str = "train",
-        feature_root: str | Path = None,
+        feature_root: str | Path | None = None,
         load_poses: bool = False,
         pose_format: str = "mediapipe",
         fps: float = 25.0,
@@ -271,9 +271,8 @@ class BOBSLDataset(BaseDataset):
     def _load_video_sample(self, video_id: str) -> Sample:
         """Load a video-based sample (all mouthings in a video)."""
         # Video path
-        video_path = self.root / "videos" / f"{video_id}.mp4"
-        if not video_path.exists():
-            video_path = None
+        video_path_candidate = self.root / "videos" / f"{video_id}.mp4"
+        video_path: Path | None = video_path_candidate if video_path_candidate.exists() else None
 
         # Get mouthings for this video
         mouthings = self._video_index.get(video_id, [])
@@ -319,9 +318,8 @@ class BOBSLDataset(BaseDataset):
 
     def _load_subtitle_sample(self, video_id: str) -> Sample:
         """Load a subtitle-based sample."""
-        video_path = self.root / "videos" / f"{video_id}.mp4"
-        if not video_path.exists():
-            video_path = None
+        video_path_candidate = self.root / "videos" / f"{video_id}.mp4"
+        video_path: Path | None = video_path_candidate if video_path_candidate.exists() else None
 
         segments = self._load_subtitles(video_id)
         glosses = list(set(s.label for s in segments if s.label))

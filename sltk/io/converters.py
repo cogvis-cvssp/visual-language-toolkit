@@ -136,7 +136,7 @@ def convert_elan(
     if gloss_segments:
         # Sort by start time and extract labels
         gloss_segments.sort(key=lambda s: s.start)
-        glosses = [s.label for s in gloss_segments]
+        glosses = [s.label for s in gloss_segments if s.label is not None]
 
     # Calculate duration from segments
     duration_sec = None
@@ -470,10 +470,10 @@ def convert_how2sign_csv(
 
     with open(csv_path, encoding="utf-8") as f:
         # Detect delimiter
-        sample = f.read(4096)
+        csv_sample = f.read(4096)
         f.seek(0)
 
-        dialect = csv.Sniffer().sniff(sample, delimiters="\t,")
+        dialect = csv.Sniffer().sniff(csv_sample, delimiters="\t,")
         reader = csv.DictReader(f, dialect=dialect)
 
         for row in reader:
@@ -908,7 +908,7 @@ def convert_csl_daily_json(
 
     for key, entry in items:
         if isinstance(entry, dict):
-            sample_id = entry.get("video_id", entry.get("id", str(key)))
+            sample_id = str(entry.get("video_id", entry.get("id", str(key))))
             gloss_list = entry.get("gloss", entry.get("glosses", []))
             text = entry.get("text", entry.get("translation", ""))
             split = entry.get("split")
@@ -1584,12 +1584,21 @@ def convert_dataset(
     # Auto-detect format if not specified
     if source_format is None:
         source_format = _detect_format(source_dir)
+    if source_format is None:
+        return ConversionResult(
+            dataset=dataset,
+            source_format="unknown",
+            files_created=0,
+            output_dir=output_dir,
+            errors=["Could not detect source format"],
+            duration_sec=0,
+        )
 
     converter = get_converter(source_format)
     if converter is None:
         return ConversionResult(
             dataset=dataset,
-            source_format=source_format or "unknown",
+            source_format=source_format,
             files_created=0,
             output_dir=output_dir,
             errors=[f"No converter found for format: {source_format}"],

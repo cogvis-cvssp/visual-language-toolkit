@@ -7,6 +7,7 @@ potentially better calibrated for certain datasets.
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import torch
@@ -51,7 +52,7 @@ class SignSegmenterV2:
             device: Device for inference ('cuda' or 'cpu')
         """
         self.device = device
-        self.model = None
+        self.model: Any = None
 
         # Default config
         self.config = {
@@ -194,7 +195,7 @@ class SignSegmenterV2:
 
         # Subsample features to match training resolution
         # (model was trained on subsampled data)
-        subsample = self.config["subsample"]
+        subsample: int = int(self.config["subsample"])
         if subsample > 1:
             features = features[::subsample]
 

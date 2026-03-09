@@ -67,8 +67,8 @@ class PoseUplifter:
 
     def __init__(self, config: UpliftConfig | None = None):
         self.config = config or UpliftConfig()
-        self._mlp_model = None
-        self._skeleton = None
+        self._mlp_model: Any = None
+        self._skeleton: Any = None
 
     def uplift_sequence(
         self,

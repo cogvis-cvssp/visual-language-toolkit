@@ -33,7 +33,7 @@ from __future__ import annotations
 import logging
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
 
@@ -203,9 +203,9 @@ class ReliabilityResult:
     detailed_boundary: BoundaryAgreementResult | None = None
     detailed_label: LabelAgreementResult | None = None
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         """Convert to JSON-serializable dictionary."""
-        result = {
+        result: dict[str, Any] = {
             "kappa": float(self.kappa),
             "boundary_f1": float(self.boundary_f1),
             "n_segments": self.n_segments,
@@ -581,7 +581,7 @@ def krippendorff_alpha(
     # Get unique categories and create mapping
     if level == "nominal":
         categories = sorted(set(all_values))
-        cat_to_val = {cat: i for i, cat in enumerate(categories)}
+        cat_to_val: dict[str, float] = {cat: float(i) for i, cat in enumerate(categories)}
     else:
         # For ordinal/interval/ratio, try to use numeric values
         # If strings, convert to ranks
@@ -591,7 +591,7 @@ def krippendorff_alpha(
         except (ValueError, TypeError):
             # Fall back to rank-based ordering
             categories = sorted(set(all_values))
-            cat_to_val = {cat: i for i, cat in enumerate(categories)}
+            cat_to_val = {cat: float(i) for i, cat in enumerate(categories)}
 
     n_categories = len(categories)
 
@@ -652,12 +652,12 @@ def krippendorff_alpha(
     expected_disagreement = 0.0
     total_expected_pairs = 0
 
-    for c in categories:
-        for k in categories:
-            if c != k:  # Only count disagreements
-                n_c = value_counts[c]
-                n_k = value_counts[k]
-                expected_disagreement += n_c * n_k * distance(c, k)
+    for cat_c in categories:
+        for cat_k in categories:
+            if cat_c != cat_k:  # Only count disagreements
+                n_c = value_counts[cat_c]
+                n_k = value_counts[cat_k]
+                expected_disagreement += n_c * n_k * distance(cat_c, cat_k)
                 total_expected_pairs += n_c * n_k
 
     if total_expected_pairs > 0:

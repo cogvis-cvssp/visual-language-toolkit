@@ -257,7 +257,7 @@ async def get_weights_status() -> dict[str, WeightStatus]:
     """
     from sltk.extraction.weights import get_all_weights_status
 
-    return get_all_weights_status()
+    return get_all_weights_status()  # type: ignore[return-value]
 
 
 # ============================================================================

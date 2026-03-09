@@ -124,8 +124,8 @@ class SignRepEmbedder:
         lazy_load: bool = True,
     ):
         self.config = config or SignRepConfig()
-        self._pipeline = None
-        self._transform = None
+        self._pipeline: Any = None
+        self._transform: Any = None
 
         if not lazy_load:
             self._load_pipeline()
@@ -217,10 +217,10 @@ class SignRepEmbedder:
             self._transform = FrameTransform()
 
         # Transform each frame
-        transformed = []
+        transformed_list: list[Any] = []
         for frame in frames:
-            transformed.append(self._transform(frame))
-        transformed = torch.stack(transformed)  # (T, C, H, W)
+            transformed_list.append(self._transform(frame))
+        transformed = torch.stack(transformed_list)  # (T, C, H, W)
 
         segment_features = []
         stride = self.config.stride
@@ -282,7 +282,7 @@ class SignRepEmbedder:
         video_paths: list[str | Path],
         aggregation: str = "mean",
         show_progress: bool = True,
-    ) -> dict[str, np.ndarray]:
+    ) -> dict[str, np.ndarray | dict[str, np.ndarray] | None]:
         """
         Compute embeddings for multiple videos.
 
@@ -294,7 +294,7 @@ class SignRepEmbedder:
         Returns:
             Dictionary mapping video path to embedding
         """
-        results = {}
+        results: dict[str, np.ndarray | dict[str, np.ndarray] | None] = {}
 
         if show_progress:
             try:

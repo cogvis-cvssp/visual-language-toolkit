@@ -72,14 +72,14 @@ class ASLDictDataset(BaseDataset):
 
     # Computed dynamically to respect environment variables
     @property
-    def DEFAULT_VIDEO_ROOT(self) -> Path:
+    def DEFAULT_VIDEO_ROOT(self) -> Path:  # type: ignore[override]
         return _get_default_video_root()
 
     def __init__(
         self,
-        root: str | Path = None,
+        root: str | Path | None = None,
         split: str = "all",
-        feature_root: str | Path = None,
+        feature_root: str | Path | None = None,
         load_poses: bool = False,
         pose_format: str = "mediapipe",
         fps: float = 30.0,

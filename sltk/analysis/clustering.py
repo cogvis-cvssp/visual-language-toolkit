@@ -3,7 +3,7 @@ Clustering and embedding analysis tools.
 """
 
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 
 import numpy as np
 
@@ -255,7 +255,7 @@ class PoseClusterer:
         self.n_clusters = n_clusters
         self.method = method
         self.kwargs = kwargs
-        self._clusterer = None
+        self._clusterer: Any = None
         self._fitted = False
 
     def fit(self, poses) -> "PoseClusterer":

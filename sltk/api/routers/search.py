@@ -10,6 +10,7 @@ import asyncio
 import logging
 import re
 import time
+from typing import Any
 
 from fastapi import APIRouter, Query, Request
 
@@ -219,7 +220,7 @@ async def search_glosses(
     # Search function for a single dataset
     def _search_dataset(name: str) -> list[SearchResult]:
         """Search a single dataset for matches."""
-        results = []
+        results: list[SearchResult] = []
         max_results_per_dataset = limit  # Stop searching once we have enough
 
         try:
@@ -405,7 +406,7 @@ async def search_glosses(
     datasets_searched = 0
 
     for result in all_results_nested:
-        if isinstance(result, Exception):
+        if isinstance(result, BaseException):
             logger.debug(f"Search error: {result}")
             continue
         datasets_searched += 1
@@ -451,7 +452,7 @@ async def get_search_suggestions(
     from sltk.api.dependencies import get_vocabulary_cache
 
     query_lower = q.lower().strip()
-    suggestions = set()
+    suggestions: set[tuple[str, Any]] = set()
 
     _vocabulary_cache, _vocabulary_cache_lock, _ = get_vocabulary_cache()
 

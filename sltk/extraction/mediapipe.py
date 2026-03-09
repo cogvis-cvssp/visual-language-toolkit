@@ -192,10 +192,10 @@ class MediaPipeExtractor(PoseExtractor):
         self.config: MediaPipeConfig = self.config
         self._holistic = None
         self._hands = None
-        self._pose = None
+        self._pose: Any = None
         self._use_legacy_api = True  # Will be set in load_model
-        self._mp = None
-        self._vision = None  # Store vision module reference
+        self._mp: Any = None
+        self._vision: Any = None  # Store vision module reference
 
     @property
     def name(self) -> str:
@@ -298,7 +298,7 @@ class MediaPipeExtractor(PoseExtractor):
 
     def _process_frame_legacy(self, frame: np.ndarray) -> dict[str, Any]:
         """Process a single frame using legacy API."""
-        result = {
+        result: dict[str, Any] = {
             "body": None,
             "left_hand": None,
             "right_hand": None,
@@ -343,7 +343,7 @@ class MediaPipeExtractor(PoseExtractor):
 
     def _process_frame_video_mode(self, frame: np.ndarray, timestamp_ms: int) -> dict[str, Any]:
         """Process a single frame using new task API with VIDEO mode."""
-        result = {
+        result: dict[str, Any] = {
             "body": None,
             "left_hand": None,
             "right_hand": None,
@@ -374,7 +374,7 @@ class MediaPipeExtractor(PoseExtractor):
 
     def _process_frame_image_mode(self, frame: np.ndarray) -> dict[str, Any]:
         """Process a single frame using new task API with IMAGE mode."""
-        result = {
+        result: dict[str, Any] = {
             "body": None,
             "left_hand": None,
             "right_hand": None,
@@ -523,12 +523,12 @@ class MediaPipeExtractor(PoseExtractor):
                 right_hand_conf.append(np.zeros(21, dtype=np.float32))
 
         # Convert to arrays
-        body_data = np.array(body_data, dtype=np.float32)
-        left_hand_data = np.array(left_hand_data, dtype=np.float32)
-        right_hand_data = np.array(right_hand_data, dtype=np.float32)
+        body_arr = np.array(body_data, dtype=np.float32)
+        left_hand_arr = np.array(left_hand_data, dtype=np.float32)
+        right_hand_arr = np.array(right_hand_data, dtype=np.float32)
 
         # Combine body and hands (total: 33 + 21 + 21 = 75 keypoints)
-        combined_data = np.concatenate([body_data, left_hand_data, right_hand_data], axis=1)
+        combined_data = np.concatenate([body_arr, left_hand_arr, right_hand_arr], axis=1)
         combined_conf = np.concatenate(
             [np.array(body_conf), np.array(left_hand_conf), np.array(right_hand_conf)], axis=1
         )

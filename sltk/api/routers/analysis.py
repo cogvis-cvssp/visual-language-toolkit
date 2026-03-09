@@ -395,7 +395,7 @@ async def compute_batch_statistics(elan_paths: list[str]):
     total_segments = 0
     total_duration = 0.0
     all_glosses = []
-    tier_counts = Counter()
+    tier_counts: Counter[str] = Counter()
     num_samples = 0
 
     for elan_path in elan_paths:
@@ -408,7 +408,8 @@ async def compute_batch_statistics(elan_paths: list[str]):
                 total_duration += seg.duration
                 if seg.label:
                     all_glosses.append(seg.label)
-                tier_counts[seg.tier] += 1
+                if seg.tier:
+                    tier_counts[seg.tier] += 1
 
         except (OSError, ValueError, RuntimeError) as e:
             logger.debug(f"Failed to read ELAN file {elan_path}: {e}")
@@ -983,7 +984,7 @@ async def find_minimal_pairs_endpoint(request: MinimalPairsRequest):
     from sltk.io.elan import read_eaf
 
     # Collect vocabulary
-    gloss_counter = Counter()
+    gloss_counter: Counter[str] = Counter()
     for path in request.elan_paths:
         try:
             segments = read_eaf(path)
@@ -1000,7 +1001,7 @@ async def find_minimal_pairs_endpoint(request: MinimalPairsRequest):
     vocabulary = list(gloss_counter.keys())
     pairs = find_minimal_pairs(
         vocabulary=vocabulary,
-        similarity_threshold=request.similarity_threshold,
+        legacy_threshold=request.similarity_threshold,
         max_pairs=request.max_pairs,
     )
 
@@ -1009,13 +1010,13 @@ async def find_minimal_pairs_endpoint(request: MinimalPairsRequest):
         "pairs_found": len(pairs),
         "pairs": [
             {
-                "gloss1": g1,
-                "gloss2": g2,
-                "similarity": round(sim, 3),
-                "freq1": gloss_counter[g1],
-                "freq2": gloss_counter[g2],
+                "gloss1": pair.sign1,
+                "gloss2": pair.sign2,
+                "similarity": round(pair.distance, 3) if isinstance(pair.distance, float) else pair.distance,
+                "freq1": gloss_counter[pair.sign1],
+                "freq2": gloss_counter[pair.sign2],
             }
-            for g1, g2, sim in pairs
+            for pair in pairs
         ],
     }
 
@@ -1195,7 +1196,7 @@ async def index_dataset_for_similarity(
     dataset_name: str,
     dataset_root: str,
     max_samples: int | None = None,
-    background_tasks: BackgroundTasks = None,
+    background_tasks: BackgroundTasks | None = None,
 ):
     """
     Index an entire dataset for similarity search (background task).

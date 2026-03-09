@@ -321,9 +321,9 @@ def analyze_cooccurrence(
     Returns:
         CooccurrenceResult with collocate frequencies
     """
-    collocates = Counter()
-    left_collocates = Counter()
-    right_collocates = Counter()
+    collocates: Counter[str] = Counter()
+    left_collocates: Counter[str] = Counter()
+    right_collocates: Counter[str] = Counter()
     total_occurrences = 0
 
     target = target_gloss if case_sensitive else target_gloss.lower()
@@ -381,8 +381,8 @@ def extract_ngrams(
     Returns:
         List of NGram objects sorted by frequency
     """
-    ngram_counts = Counter()
-    ngram_examples = defaultdict(list)
+    ngram_counts: Counter[tuple[str, ...]] = Counter()
+    ngram_examples: dict[tuple[str, ...], list[dict[str, Any]]] = defaultdict(list)
 
     for file_id, segments in segments_by_file.items():
         glosses = []
@@ -442,7 +442,7 @@ def analyze_duration_patterns(
     """
     # Collect durations by gloss and signer
     durations_by_gloss = defaultdict(list)
-    durations_by_gloss_signer = defaultdict(lambda: defaultdict(list))
+    durations_by_gloss_signer: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
 
     for file_id, segments in segments_by_file.items():
         signer = signer_ids.get(file_id, "unknown") if signer_ids else "unknown"
@@ -838,7 +838,7 @@ def analyze_signer_variation(
     Returns:
         Dictionary with per-signer statistics and examples
     """
-    signer_data = defaultdict(
+    signer_data: dict[str, dict[str, list[Any]]] = defaultdict(
         lambda: {
             "occurrences": [],
             "durations": [],
@@ -881,7 +881,7 @@ def analyze_signer_variation(
                 )
 
     # Compute statistics
-    results = {
+    results: dict[str, Any] = {
         "gloss": gloss,
         "signers": {},
         "summary": {
@@ -929,7 +929,7 @@ def compute_cooccurrence_matrix(
         Dictionary with matrix, glosses, and raw counts
     """
     # Count glosses
-    gloss_counts = Counter()
+    gloss_counts: Counter[str] = Counter()
     for segments in segments_by_file.values():
         for seg in segments:
             label = getattr(seg, "label", None) or (

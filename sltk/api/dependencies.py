@@ -289,7 +289,7 @@ def _get_user_connected_dataset(name: str, split: str = "all") -> Any:
     if not eaf_files:
         # Try video files if no annotations
         video_exts = [".mov", ".mp4", ".avi", ".mkv"]
-        video_files = []
+        video_files: list[Path] = []
         for ext in video_exts:
             video_files.extend(video_root.glob(f"*{ext}"))
         sample_ids = [f.stem for f in sorted(video_files)]
@@ -577,8 +577,8 @@ def load_dataset_segments(
     # Load fresh data
     dataset = get_cached_dataset(name, split="all")
 
-    segments_by_file: dict[str, list[Any]] = {}
-    signer_ids: dict[str, str] = {}
+    segments_by_file: dict[str, list[Any]] = {}  # type: ignore[no-redef]
+    signer_ids: dict[str, str] = {}  # type: ignore[no-redef]
 
     for sample_id in dataset._index[:max_samples]:
         try:

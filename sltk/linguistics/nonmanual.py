@@ -435,7 +435,7 @@ def analyze_nms_cooccurrence(
 
     # Get segments by tier
     manual_segs = list(segments.filter_by_tier(manual_tier))
-    nms_segs = []
+    nms_segs: list[Segment] = []
     for tier in detected_nms_tiers:
         nms_segs.extend(segments.filter_by_tier(tier))
 
@@ -450,8 +450,8 @@ def analyze_nms_cooccurrence(
     # Count co-occurrences
     manual_nms_counts: dict[str, Counter] = defaultdict(Counter)
     nms_manual_counts: dict[str, Counter] = defaultdict(Counter)
-    manual_counts = Counter()
-    nms_counts = Counter()
+    manual_counts: Counter[str] = Counter()
+    nms_counts: Counter[str] = Counter()
 
     for manual_seg in manual_segs:
         if not manual_seg.label:

@@ -868,7 +868,7 @@ def get_job_stats() -> dict:
     """Get job statistics for admin endpoints."""
     with _jobs_lock:
         total_jobs = len(jobs)
-        status_counts = {}
+        status_counts: dict[str, int] = {}
         for job in jobs.values():
             status_counts[job.status] = status_counts.get(job.status, 0) + 1
 

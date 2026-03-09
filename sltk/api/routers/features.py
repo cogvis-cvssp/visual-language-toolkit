@@ -72,8 +72,8 @@ async def detect_features(video_paths: list[str], feature_root: str | None = Non
 
     results = []
 
-    for video_path in video_paths:
-        video_path = Path(video_path)
+    for vpath in video_paths:
+        video_path = Path(vpath)
         video_stem = video_path.stem
         video_name = video_path.name
 
@@ -191,9 +191,9 @@ async def detect_naming_patterns(
 
     return [
         NamingPatternDetectionModel(
-            pattern=p["pattern"],
-            example=p["example"],
-            count=p["count"],
+            pattern=str(p["pattern"]),
+            example=str(p["example"]),
+            count=int(p["count"]),
         )
         for p in patterns
     ]

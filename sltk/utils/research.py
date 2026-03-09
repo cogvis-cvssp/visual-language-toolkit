@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -62,7 +62,7 @@ class DatasetStats:
 
 
 def compute_dataset_statistics(
-    elan_files: list[str | Path],
+    elan_files: Sequence[str | Path],
     name: str = "dataset",
     include_gloss_frequencies: bool = True,
     top_k_glosses: int = 100,
@@ -83,7 +83,7 @@ def compute_dataset_statistics(
 
     all_durations = []
     all_glosses = []
-    tier_counts = Counter()
+    tier_counts: Counter[str] = Counter()
     glosses_per_sample = []
     signers = set()
 
@@ -95,7 +95,8 @@ def compute_dataset_statistics(
             for seg in segments:
                 duration = seg.end - seg.start
                 all_durations.append(duration)
-                tier_counts[seg.tier] += 1
+                if seg.tier:
+                    tier_counts[seg.tier] += 1
 
                 if seg.label:
                     all_glosses.append(seg.label)
@@ -175,7 +176,7 @@ def compare_vocabularies(
 
 def find_gloss_examples(
     gloss: str,
-    elan_files: list[str | Path],
+    elan_files: Sequence[str | Path],
     max_examples: int = 20,
     context_window: int = 2,
 ) -> list[dict[str, Any]]:
@@ -193,7 +194,7 @@ def find_gloss_examples(
     """
     from sltk.io.elan import read_eaf
 
-    examples = []
+    examples: list[dict[str, Any]] = []
     gloss_lower = gloss.lower()
 
     for elan_path in elan_files:
@@ -239,7 +240,7 @@ def find_gloss_examples(
 
 
 def export_segments_for_training(
-    elan_files: list[str | Path],
+    elan_files: Sequence[str | Path],
     output_path: str | Path,
     format: str = "csv",
     include_context: bool = True,
@@ -295,8 +296,8 @@ def export_segments_for_training(
                         if segments[j].label:
                             context_after.append(segments[j].label)
 
-                    record["context_before"] = "|".join(context_before)
-                    record["context_after"] = "|".join(context_after)
+                    record["context_before"] = "|".join(g for g in context_before if g)
+                    record["context_after"] = "|".join(g for g in context_after if g)
 
                 all_records.append(record)
         except Exception:
@@ -326,7 +327,7 @@ def export_segments_for_training(
 
 
 def create_vocabulary_mapping(
-    elan_files: list[str | Path],
+    elan_files: Sequence[str | Path],
     min_frequency: int = 1,
     special_tokens: list[str] | None = None,
 ) -> dict[str, Any]:
@@ -343,7 +344,7 @@ def create_vocabulary_mapping(
     """
     from sltk.io.elan import read_eaf
 
-    gloss_counter = Counter()
+    gloss_counter: Counter[str] = Counter()
 
     for elan_path in elan_files:
         try:
@@ -359,8 +360,8 @@ def create_vocabulary_mapping(
     filtered_glosses.sort()  # Deterministic ordering
 
     # Build mapping
-    gloss_to_id = {}
-    id_to_gloss = {}
+    gloss_to_id: dict[str, int] = {}
+    id_to_gloss: dict[int, str] = {}
 
     # Add special tokens first
     if special_tokens:
@@ -408,12 +409,9 @@ def batch_extract_poses(
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    results = {
-        "total": len(video_paths),
-        "successful": [],
-        "failed": [],
-        "skipped": [],
-    }
+    successful: list[str] = []
+    failed: list[dict[str, Any]] = []
+    skipped: list[str] = []
 
     # Initialize extractor
     if extractor == "mediapipe":
@@ -437,22 +435,22 @@ def batch_extract_poses(
             output_path = output_dir / f"{video_path.stem}_{extractor}.h5"
 
             if skip_existing and output_path.exists():
-                results["skipped"].append(str(video_path))
+                skipped.append(str(video_path))
                 continue
 
             try:
                 result = ext.extract_from_video(video_path, output_path)
                 if result.success:
-                    results["successful"].append(str(video_path))
+                    successful.append(str(video_path))
                 else:
-                    results["failed"].append(
+                    failed.append(
                         {
                             "path": str(video_path),
                             "errors": result.errors,
                         }
                     )
             except Exception as e:
-                results["failed"].append(
+                failed.append(
                     {
                         "path": str(video_path),
                         "errors": [str(e)],
@@ -462,8 +460,13 @@ def batch_extract_poses(
         if hasattr(ext, "close"):
             ext.close()
 
-    results["success_rate"] = len(results["successful"]) / max(len(video_paths), 1)
-    return results
+    return {
+        "total": len(video_paths),
+        "successful": successful,
+        "failed": failed,
+        "skipped": skipped,
+        "success_rate": len(successful) / max(len(video_paths), 1),
+    }
 
 
 def compute_pose_coverage(
