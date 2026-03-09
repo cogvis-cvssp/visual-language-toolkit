@@ -203,6 +203,204 @@ def compute_hand_angles(hand_poses: np.ndarray) -> np.ndarray:
     return angles
 
 
+def compute_body_angles_from_smplx(joints2d: np.ndarray) -> np.ndarray:
+    """
+    Compute body joint angles from SMPL-X 55-joint positions (2D or 3D).
+
+    Maps SMPL-X body joint indices to the same angle features that
+    ``compute_body_angles`` produces from MediaPipe landmarks.
+
+    SMPL-X body joint order (first 22):
+        0=pelvis, 1=L_hip, 2=R_hip, 3=spine1, 4=L_knee, 5=R_knee,
+        6=spine2, 7=L_ankle, 8=R_ankle, 9=spine3, 10=L_foot, 11=R_foot,
+        12=neck, 13=L_collar, 14=R_collar, 15=head,
+        16=L_shoulder, 17=R_shoulder, 18=L_elbow, 19=R_elbow,
+        20=L_wrist, 21=R_wrist
+
+    Args:
+        joints2d: SMPL-X joint positions (T, 55, 2) or (T, 55, 3).
+            Only the first 22 body joints are used, plus hand joint 25
+            (left index MCP) and 40 (right index MCP) as wrist targets.
+
+    Returns:
+        Body angle features (T, 22), matching ``compute_body_angles`` output.
+    """
+    T = len(joints2d)
+    ndim = joints2d.shape[-1]  # 2 or 3
+
+    # Pad to 3D if needed (set z=0)
+    if ndim == 2:
+        joints3d = np.zeros((T, joints2d.shape[1], 3), dtype=np.float32)
+        joints3d[:, :, :2] = joints2d
+    else:
+        joints3d = joints2d.astype(np.float32)
+
+    # SMPL-X equivalents of the MediaPipe angle triplets (parent, joint, child)
+    smplx_angle_triplets = [
+        (3, 1, 4),    # left hip angle: spine1 -> L_hip -> L_knee
+        (3, 2, 5),    # right hip angle: spine1 -> R_hip -> R_knee
+        (1, 16, 18),  # left shoulder angle: L_hip -> L_shoulder -> L_elbow
+        (2, 17, 19),  # right shoulder angle: R_hip -> R_shoulder -> R_elbow
+        (16, 18, 20), # left elbow: L_shoulder -> L_elbow -> L_wrist
+        (17, 19, 21), # right elbow: R_shoulder -> R_elbow -> R_wrist
+        (18, 20, 25), # left wrist: L_elbow -> L_wrist -> L_index_MCP
+        (19, 21, 40), # right wrist: R_elbow -> R_wrist -> R_index_MCP
+        (1, 4, 7),    # left knee: L_hip -> L_knee -> L_ankle
+        (2, 5, 8),    # right knee: R_hip -> R_knee -> R_ankle
+        (4, 7, 10),   # left ankle: L_knee -> L_ankle -> L_foot
+        (5, 8, 11),   # right ankle: R_knee -> R_ankle -> R_foot
+    ]
+
+    angles = np.zeros((T, 22), dtype=np.float32)
+
+    for i, (parent, joint, child) in enumerate(smplx_angle_triplets):
+        if parent >= joints3d.shape[1] or joint >= joints3d.shape[1] or child >= joints3d.shape[1]:
+            continue
+        v1 = joints3d[:, parent, :] - joints3d[:, joint, :]
+        v2 = joints3d[:, child, :] - joints3d[:, joint, :]
+
+        cos_angle = np.sum(v1 * v2, axis=-1) / (
+            np.linalg.norm(v1, axis=-1) * np.linalg.norm(v2, axis=-1) + 1e-8
+        )
+        cos_angle = np.clip(cos_angle, -1, 1)
+        angles[:, i] = np.arccos(cos_angle)
+
+    # Orientation features (same dims 12-21 as MediaPipe version)
+    left_shoulder = joints3d[:, 16, :]
+    right_shoulder = joints3d[:, 17, :]
+    shoulder_vec = right_shoulder - left_shoulder
+    shoulder_norm = np.linalg.norm(shoulder_vec, axis=-1, keepdims=True) + 1e-8
+    shoulder_unit = shoulder_vec / shoulder_norm
+    angles[:, 12:15] = shoulder_unit
+
+    left_hip = joints3d[:, 1, :]
+    right_hip = joints3d[:, 2, :]
+    hip_vec = right_hip - left_hip
+    hip_norm = np.linalg.norm(hip_vec, axis=-1, keepdims=True) + 1e-8
+    hip_unit = hip_vec / hip_norm
+    angles[:, 15:18] = hip_unit
+
+    left_wrist = joints3d[:, 20, :]
+    right_wrist = joints3d[:, 21, :]
+    angles[:, 18:20] = (left_wrist[:, :2] - left_shoulder[:, :2]) / shoulder_norm
+    angles[:, 20:22] = (right_wrist[:, :2] - right_shoulder[:, :2]) / shoulder_norm
+
+    return angles
+
+
+def load_features_from_nlf_wilor(
+    nlf_path: str | Path,
+    wilor_path: str | Path,
+    num_frames: int | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Load and compute segmentation features from NLF body + WiLoR hand H5 files.
+
+    This is the equivalent of ``load_features_from_h5`` but for BT2's
+    NLF (SMPL-X body) + WiLoR (MANO hands) extraction pipeline instead of
+    the MediaPipe + WiLoR pipeline.
+
+    Args:
+        nlf_path: Path to NLF body H5 file (contains ``joints2d``).
+        wilor_path: Path to WiLoR hand H5 file (contains ``mano/`` group).
+        num_frames: Expected number of video frames (for alignment).
+
+    Returns:
+        Tuple of (angle_features, hamer_features) ready for ``SignSegmenter``.
+    """
+    import h5py
+
+    nlf_path = Path(nlf_path)
+    wilor_path = Path(wilor_path)
+
+    # --- Load NLF body joints ---
+    with h5py.File(nlf_path, "r") as f:
+        joints2d = f["joints2d"][:].astype(np.float32)  # (N_det, 55, 2)
+        frame_idx = f["frame_idx"][:] if "frame_idx" in f else None
+        img_idx = f["img_idx"][:] if "img_idx" in f else None
+
+        if num_frames is None:
+            if frame_idx is not None:
+                num_frames = len(frame_idx)
+            elif img_idx is not None:
+                num_frames = int(img_idx.max()) + 1
+            else:
+                num_frames = len(joints2d)
+
+        # Build dense (T, 55, 2) array — take first detection per frame
+        dense_joints = np.zeros((num_frames, 55, 2), dtype=np.float32)
+        if frame_idx is not None:
+            from vltk.io.h5 import get_frame_detections as _gfd
+            for t in range(num_frames):
+                start, end = _gfd(f, t, frame_idx)
+                if start >= 0 and start < len(joints2d):
+                    dense_joints[t] = joints2d[start]
+        elif img_idx is not None:
+            for det_idx in range(len(img_idx)):
+                t = int(img_idx[det_idx])
+                if t < num_frames and np.all(dense_joints[t] == 0):
+                    dense_joints[t] = joints2d[det_idx]
+
+    # Compute body angles from SMPL-X joints
+    body_angles = compute_body_angles_from_smplx(dense_joints)  # (T, 22)
+
+    # --- Load WiLoR MANO parameters ---
+    with h5py.File(wilor_path, "r") as f:
+        w_frame_idx = f["frame_idx"][:] if "frame_idx" in f else None
+        w_img_idx = f["img_idx"][:] if "img_idx" in f else None
+        right_mask = f["right"][:] if "right" in f else None
+
+        # Initialize per-frame MANO arrays
+        mano_hand_pose_right = np.zeros((num_frames, 15, 3, 3), dtype=np.float32)
+        mano_hand_pose_left = np.zeros((num_frames, 15, 3, 3), dtype=np.float32)
+        mano_go_right = np.tile(
+            np.eye(3, dtype=np.float32)[np.newaxis, np.newaxis], (num_frames, 1, 1, 1)
+        )
+        mano_go_left = np.tile(
+            np.eye(3, dtype=np.float32)[np.newaxis, np.newaxis], (num_frames, 1, 1, 1)
+        )
+
+        if "mano" in f:
+            hp_data = f["mano/hand_pose"][:].astype(np.float32)
+            go_data = f["mano/global_orient"][:].astype(np.float32)
+
+            def _assign(det_idx: int, frame: int) -> None:
+                is_right = right_mask[det_idx] if right_mask is not None else True
+                if is_right:
+                    mano_hand_pose_right[frame] = hp_data[det_idx]
+                    mano_go_right[frame] = go_data[det_idx]
+                else:
+                    mano_hand_pose_left[frame] = hp_data[det_idx]
+                    mano_go_left[frame] = go_data[det_idx]
+
+            if w_frame_idx is not None:
+                from vltk.io.h5 import get_frame_detections as _gfd
+                for t in range(num_frames):
+                    start, end = _gfd(f, t, w_frame_idx)
+                    if start >= 0:
+                        for i in range(start, min(end, len(hp_data))):
+                            _assign(i, t)
+            elif w_img_idx is not None:
+                for det_idx in range(len(w_img_idx)):
+                    t = int(w_img_idx[det_idx])
+                    if t < num_frames and det_idx < len(hp_data):
+                        _assign(det_idx, t)
+
+    # Hand angles from MANO rotation matrices
+    right_angles = mano_to_euler_angles(mano_hand_pose_right)  # (T, 41)
+    left_angles = mano_to_euler_angles(mano_hand_pose_left)    # (T, 41)
+
+    angle_features = np.concatenate([body_angles, right_angles, left_angles], axis=-1)
+    angle_features = angle_features.astype(np.float32)
+
+    # HaMeR features from flattened rotation matrices
+    hamer_features = compute_hamer_features(
+        mano_go_right, mano_hand_pose_right, mano_go_left, mano_hand_pose_left,
+    )
+
+    return angle_features, hamer_features
+
+
 def mano_to_euler_angles(hand_pose: np.ndarray) -> np.ndarray:
     """
     Convert MANO hand pose rotation matrices to Euler angles.
@@ -439,6 +637,119 @@ def load_features_from_h5(
     )
 
     return angle_features, hamer_features
+
+
+def extract_wilor_features_for_segmentor_v2(
+    wilor_path: str | Path,
+    num_frames: int | None = None,
+) -> np.ndarray:
+    """
+    Extract WiLoR features for SignSegmenterV2 (192 dimensions).
+
+    SignSegmenterV2 expects (T, 192) where:
+    - 192 = 2 hands × 96 dims per hand
+    - 96 dims = hand_pose (45) + global_orient (3) = 48 dims axis-angle,
+      then duplicated/padded to 96
+
+    Args:
+        wilor_path: Path to WiLoR hand H5 file (contains mano/ group)
+        num_frames: Expected number of frames (auto-detected if None)
+
+    Returns:
+        WiLoR features array (T, 192)
+    """
+    import h5py
+
+    from scipy.spatial.transform import Rotation
+
+    wilor_path = Path(wilor_path)
+
+    with h5py.File(wilor_path, "r") as f:
+        w_frame_idx = f["frame_idx"][:] if "frame_idx" in f else None
+        w_img_idx = f["img_idx"][:] if "img_idx" in f else None
+        right_mask = f["right"][:] if "right" in f else None
+
+        # Get number of frames
+        if num_frames is None:
+            if w_frame_idx is not None:
+                num_frames = len(w_frame_idx)
+            elif w_img_idx is not None:
+                num_frames = int(w_img_idx.max()) + 1
+            else:
+                num_frames = 100  # fallback
+
+        # Initialize axis-angle arrays (not rotation matrices)
+        hand_pose_right = np.zeros((num_frames, 15, 3), dtype=np.float32)  # 45 dims
+        hand_pose_left = np.zeros((num_frames, 15, 3), dtype=np.float32)  # 45 dims
+        global_orient_right = np.zeros((num_frames, 3), dtype=np.float32)  # 3 dims
+        global_orient_left = np.zeros((num_frames, 3), dtype=np.float32)  # 3 dims
+
+        if "mano" in f:
+            hp_data = f["mano/hand_pose"][:].astype(np.float32)  # (N, 15, 3, 3)
+            go_data = f["mano/global_orient"][:].astype(np.float32)  # (N, 1, 3, 3)
+
+            # Convert rotation matrices to axis-angle
+            def rotmat_to_aa(R):
+                """Convert 3x3 rotation matrix to axis-angle (3,)."""
+                rot = Rotation.from_matrix(R)
+                return rot.as_rotvec()
+
+            def _assign(det_idx: int, frame: int) -> None:
+                is_right = right_mask[det_idx] if right_mask is not None else True
+
+                # Convert hand_pose rotation matrices to axis-angle
+                for j in range(15):
+                    aa = rotmat_to_aa(hp_data[det_idx, j])
+                    if is_right:
+                        hand_pose_right[frame, j] = aa
+                    else:
+                        hand_pose_left[frame, j] = aa
+
+                # Convert global_orient rotation matrix to axis-angle
+                go_aa = rotmat_to_aa(go_data[det_idx, 0])
+                if is_right:
+                    global_orient_right[frame] = go_aa
+                else:
+                    global_orient_left[frame] = go_aa
+
+            if w_frame_idx is not None:
+                from vltk.io.h5 import get_frame_detections as _gfd
+
+                for t in range(num_frames):
+                    start, end = _gfd(f, t, w_frame_idx)
+                    if start >= 0:
+                        for i in range(start, min(end, len(hp_data))):
+                            _assign(i, t)
+            elif w_img_idx is not None:
+                for det_idx in range(len(w_img_idx)):
+                    t = int(w_img_idx[det_idx])
+                    if t < num_frames and det_idx < len(hp_data):
+                        _assign(det_idx, t)
+
+    # Flatten to per-frame vectors
+    # Each hand: 15 joints × 3 (axis-angle) + 1 global × 3 = 48 dims
+    # Need to pad to 96 dims per hand
+    hand_right_flat = np.concatenate(
+        [hand_pose_right.reshape(num_frames, 45), global_orient_right], axis=-1
+    )  # (T, 48)
+    hand_left_flat = np.concatenate(
+        [hand_pose_left.reshape(num_frames, 45), global_orient_left], axis=-1
+    )  # (T, 48)
+
+    # Pad to 96 dims per hand (model expects 96, we have 48)
+    # Duplicate the features to fill to 96 dims
+    hand_right_96 = np.concatenate(
+        [hand_right_flat, hand_right_flat], axis=-1
+    )  # (T, 96)
+    hand_left_96 = np.concatenate(
+        [hand_left_flat, hand_left_flat], axis=-1
+    )  # (T, 96)
+
+    # Concatenate left + right → 192 total
+    # Note: model reshapes as (batch, seq, 2, 96) with [:, :, 0, :] = left, [:, :, 1, :] = right
+    features = np.concatenate([hand_left_96, hand_right_96], axis=-1)  # (T, 192)
+
+    return features
 
 
 def save_features(

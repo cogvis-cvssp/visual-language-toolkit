@@ -49,9 +49,10 @@ def generate_overlay_video(
         raise FileNotFoundError(f"Video not found: {video_path}")
     if not h5_path.exists():
         raise FileNotFoundError(f"H5 file not found: {h5_path}")
-    if viz_type not in ("mediapipe", "wilor", "nlf"):
+    if viz_type not in ("mediapipe", "wilor", "nlf", "teaser", "rtmpose"):
         raise ValueError(
-            f"Unknown viz_type: {viz_type!r}. Expected 'mediapipe', 'wilor', or 'nlf'."
+            f"Unknown viz_type: {viz_type!r}. "
+            f"Expected 'mediapipe', 'wilor', 'nlf', 'teaser', or 'rtmpose'."
         )
 
     # Open video
@@ -83,6 +84,10 @@ def generate_overlay_video(
                 _render_wilor(cap, writer, f, frame_idx, total_frames, progress_callback)
             elif viz_type == "nlf":
                 _render_nlf(cap, writer, f, frame_idx, total_frames, progress_callback)
+            elif viz_type == "teaser":
+                _render_teaser(cap, writer, f, frame_idx, total_frames, progress_callback)
+            elif viz_type == "rtmpose":
+                _render_rtmpose(cap, writer, f, total_frames, progress_callback)
     finally:
         cap.release()
         writer.release()
@@ -181,26 +186,50 @@ def _render_wilor(
     total_frames: int,
     progress_callback: Callable[[int, int], None] | None,
 ) -> None:
-    """Render WiLoR hand overlay."""
-    from vltk.io.h5 import get_frame_detections
+    """Render WiLoR hand overlay.
+
+    Supports two H5 storage formats:
+    - Sparse: ``frame_idx (T, 2)`` with ``[start_idx, count]`` per frame.
+    - Flat: ``img_idx (N,)`` with per-detection absolute frame number.
+    """
     from vltk.visualization.skeleton import draw_wilor_hands
 
     kpts_2d = f["kpts_2d"][:] if "kpts_2d" in f else None
     right_flags = f["right"][:] if "right" in f else None
 
-    if kpts_2d is None or frame_idx is None:
-        logger.warning("No 'kpts_2d' or 'frame_idx' in H5 file for WiLoR")
+    if kpts_2d is None:
+        logger.warning("No 'kpts_2d' in H5 file for WiLoR")
         _copy_video(cap, writer, total_frames, progress_callback)
         return
+
+    # Determine storage format
+    use_sparse = frame_idx is not None
+    img_idx = f["img_idx"][:] if (not use_sparse and "img_idx" in f) else None
+
+    if not use_sparse and img_idx is None:
+        logger.warning("No 'frame_idx' or 'img_idx' in H5 file for WiLoR")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    if use_sparse:
+        from vltk.io.h5 import get_frame_detections
 
     for frame_num in range(total_frames):
         ret, frame = cap.read()
         if not ret:
             break
 
-        start, end = get_frame_detections(f, frame_num, frame_idx)
+        if use_sparse:
+            start, end = get_frame_detections(f, frame_num, frame_idx)
+        else:
+            mask = np.where(img_idx == frame_num)[0]
+            if len(mask) > 0:
+                start, end = int(mask[0]), int(mask[-1]) + 1
+            else:
+                start, end = -1, -1
+
         if start >= 0:
-            det_kpts = kpts_2d[start:end]  # (N, 21, 2)
+            det_kpts = np.array(kpts_2d[start:end], dtype=np.float32)
             det_right = right_flags[start:end] if right_flags is not None else None
             draw_wilor_hands(frame, det_kpts, det_right)
 
@@ -217,14 +246,140 @@ def _render_nlf(
     total_frames: int,
     progress_callback: Callable[[int, int], None] | None,
 ) -> None:
-    """Render NLF/SMPL-X body overlay."""
-    from vltk.io.h5 import get_frame_detections
+    """Render NLF/SMPL-X body overlay.
+
+    Supports two H5 storage formats:
+    - Sparse: ``frame_idx (T, 2)`` with ``[start_idx, count]`` per frame.
+    - Flat: ``img_idx (N,)`` with per-detection absolute frame number.
+    """
     from vltk.visualization.skeleton import draw_nlf_body
 
     joints2d = f["joints2d"][:] if "joints2d" in f else None
 
-    if joints2d is None or frame_idx is None:
-        logger.warning("No 'joints2d' or 'frame_idx' in H5 file for NLF")
+    if joints2d is None:
+        logger.warning("No 'joints2d' in H5 file for NLF")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    # Determine storage format
+    use_sparse = frame_idx is not None
+    img_idx = f["img_idx"][:] if (not use_sparse and "img_idx" in f) else None
+
+    if not use_sparse and img_idx is None:
+        logger.warning("No 'frame_idx' or 'img_idx' in H5 file for NLF")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    if use_sparse:
+        from vltk.io.h5 import get_frame_detections
+
+    for frame_num in range(total_frames):
+        ret, frame = cap.read()
+        if not ret:
+            break
+
+        if use_sparse:
+            start, end = get_frame_detections(f, frame_num, frame_idx)
+        else:
+            mask = np.where(img_idx == frame_num)[0]
+            if len(mask) > 0:
+                start, end = int(mask[0]), int(mask[-1]) + 1
+            else:
+                start, end = -1, -1
+
+        if start >= 0:
+            det_joints = joints2d[start:end]  # (N, 55, 2)
+            draw_nlf_body(frame, det_joints)
+
+        writer.write(frame)
+        if progress_callback:
+            progress_callback(frame_num + 1, total_frames)
+
+
+def _render_teaser(
+    cap,
+    writer,
+    f,
+    frame_idx: np.ndarray | None,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Render TEASER face detection + FLAME parameter overlay.
+
+    H5 layout expected:
+    - ``boxes (M, 4)`` xyxy bounding boxes
+    - ``boxes_scores (M,)`` detection confidences
+    - ``flame/jaw_pose (M, 3)``
+    - ``flame/expression (M, 50)``
+    - ``flame/eyelid_params (M, 2)``
+    - ``frame_idx (T, 2)`` sparse index
+    """
+    from vltk.visualization.skeleton import draw_teaser_face, draw_teaser_landmarks
+
+    boxes = f["boxes"][:] if "boxes" in f else None
+    scores = f["boxes_scores"][:] if "boxes_scores" in f else None
+
+    # FLAME params (in group)
+    jaw_pose = f["flame/jaw_pose"][:] if "flame/jaw_pose" in f else None
+    expression = f["flame/expression"][:] if "flame/expression" in f else None
+    eyelid = f["flame/eyelid_params"][:] if "flame/eyelid_params" in f else None
+
+    # Optional FLAME landmarks (computed by FLAMEProcessor)
+    landmarks_2d = f["landmarks_2d"][:] if "landmarks_2d" in f else None
+
+    if boxes is None:
+        logger.warning("No 'boxes' dataset in H5 file for TEASER")
+        _copy_video(cap, writer, total_frames, progress_callback)
+        return
+
+    use_sparse = frame_idx is not None
+    if use_sparse:
+        from vltk.io.h5 import get_frame_detections
+
+    for frame_num in range(total_frames):
+        ret, frame = cap.read()
+        if not ret:
+            break
+
+        if use_sparse:
+            start, end = get_frame_detections(f, frame_num, frame_idx)
+        else:
+            start, end = -1, -1
+
+        if start >= 0:
+            det_boxes = np.array(boxes[start:end], dtype=np.float32)
+            det_scores = np.array(scores[start:end], dtype=np.float32) if scores is not None else None
+            det_jaw = np.array(jaw_pose[start:end], dtype=np.float32) if jaw_pose is not None else None
+            det_expr = np.array(expression[start:end], dtype=np.float32) if expression is not None else None
+            det_eyelid = np.array(eyelid[start:end], dtype=np.float32) if eyelid is not None else None
+            draw_teaser_face(frame, det_boxes, det_scores, det_jaw, det_expr, det_eyelid)
+            if landmarks_2d is not None:
+                det_lmk = np.array(landmarks_2d[start:end], dtype=np.float32)
+                draw_teaser_landmarks(frame, det_lmk)
+
+        writer.write(frame)
+        if progress_callback:
+            progress_callback(frame_num + 1, total_frames)
+
+
+def _render_rtmpose(
+    cap,
+    writer,
+    f,
+    total_frames: int,
+    progress_callback: Callable[[int, int], None] | None,
+) -> None:
+    """Render RTMPose whole-body skeleton overlay.
+
+    RTMPose H5 stores dense aligned arrays (filtered mode):
+    ``keypoints (T, N, 133, 3)`` where N = number of people.
+    """
+    from vltk.visualization.skeleton import draw_rtmpose_wholebody
+
+    keypoints = f["keypoints"][:] if "keypoints" in f else None
+
+    if keypoints is None:
+        logger.warning("No 'keypoints' dataset in H5 file for RTMPose")
         _copy_video(cap, writer, total_frames, progress_callback)
         return
 
@@ -233,10 +388,12 @@ def _render_nlf(
         if not ret:
             break
 
-        start, end = get_frame_detections(f, frame_num, frame_idx)
-        if start >= 0:
-            det_joints = joints2d[start:end]  # (N, 55, 2)
-            draw_nlf_body(frame, det_joints)
+        if frame_num < len(keypoints):
+            frame_kpts = np.array(keypoints[frame_num], dtype=np.float32)
+            # Filter out all-NaN persons
+            valid = ~np.isnan(frame_kpts[:, :, 0]).all(axis=1)
+            if valid.any():
+                draw_rtmpose_wholebody(frame, frame_kpts[valid])
 
         writer.write(frame)
         if progress_callback:

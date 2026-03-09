@@ -175,10 +175,6 @@ class WiLORProcessorOptimized:
         self.detector.to(self.device)
 
         # Warmup detector
-        # YOLO torch.Tensor requirements:
-        #   - Format: BCHW (Batch, Channels, Height, Width)
-        #   - Dtype: float32 (or float16)
-        #   - Range: [0, 1] normalized
         dummy = torch.zeros(
             1,
             3,
@@ -521,22 +517,59 @@ class WiLORProcessorOptimized:
             dim=-1,
         )
 
-        # Perspective projection
+        # Perspective projection (in normalized model crop space)
         pred_kpts_2d = self._perspective_projection(
             pred_kpts_3d,
             pred_cam_t,
             focal_length / self.img_size,
         )
 
+        # Convert from normalized crop space to pixel coordinates.
+        # The model sees all hands as right hands (left hand crops are
+        # horizontally flipped).  The perspective projection above uses
+        # a camera-flip for correct 3D positioning, but the resulting
+        # 2D points are in flipped-crop space for left hands.
+        #
+        # To get pixel coords we need a SEPARATE 2D x-flip for left hands
+        # that mirrors within the crop, then scale+translate.  However,
+        # the camera flip already shifted x, producing a double effect.
+        # So we undo the camera-flip effect on 2D by reflecting about 0,
+        # apply the correct crop-to-pixel flip, then scale+translate.
+        #
+        # Net effect: for left hands, negate x; for right hands, no-op.
+        # Reference: wilor/utils/pose_utils.py line 354
+        is_right = batch["right"]  # (B,) 1.0=right, 0.0=left
+        box_size = batch["box_size"]    # (B,) pixels
+        box_center = batch["box_center"]  # (B, 2) pixels
+
+        # Re-project WITHOUT camera flip for correct 2D mapping
+        # Use original (un-flipped) camera for projection
+        pred_cam_orig = model_out["pred_cam"].clone()
+        pred_cam_t_orig = torch.stack(
+            [
+                pred_cam_orig[:, 1],
+                pred_cam_orig[:, 2],
+                2 * focal_length[:, 0] / (self.img_size * pred_cam_orig[:, 0] + 1e-9),
+            ],
+            dim=-1,
+        )
+        pred_kpts_2d = self._perspective_projection(
+            pred_kpts_3d, pred_cam_t_orig, focal_length / self.img_size,
+        )
+        # Flip x for left hands (mirrors from flipped crop to original image)
+        pred_kpts_2d[:, :, 0] = (2 * is_right[:, None] - 1) * pred_kpts_2d[:, :, 0]
+        # Scale and translate to pixel coordinates
+        pred_kpts_2d = pred_kpts_2d * box_size[:, None, None] + box_center[:, None]
+
         # Convert to numpy (CPU transfer happens here)
         return {
-            "right": batch["right"].cpu().numpy().astype(bool),
+            "right": is_right.cpu().numpy().astype(bool),
             "img_idx": batch["img_idx"].cpu().numpy().astype(np.int32),
             "cam": pred_cam.cpu().numpy().astype(np.float16),
             "global_orient": mano_params["global_orient"].cpu().numpy().astype(np.float16),
             "hand_pose": mano_params["hand_pose"].cpu().numpy().astype(np.float16),
             "betas": mano_params["betas"].cpu().numpy().astype(np.float16),
-            "kpts_2d": pred_kpts_2d.cpu().numpy().astype(np.float16),
+            "kpts_2d": pred_kpts_2d.cpu().numpy().astype(np.float32),
             "kpts_3d": pred_kpts_3d.cpu().numpy().astype(np.float16),
         }
 

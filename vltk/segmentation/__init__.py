@@ -24,6 +24,7 @@ from vltk.segmentation.runner import (
     segment_features,
     segment_h5,
 )
+from vltk.segmentation.segmenter_v2 import SignSegmenterV2
 
 __all__ = [
     "InferenceRunner",

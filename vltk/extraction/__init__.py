@@ -5,6 +5,8 @@ Provides consistent interfaces for different extraction backends:
 - MediaPipe: Body, hand, and face landmarks
 - WiLoR: High-quality 3D hand poses with MANO parameters
 - NLF: Full-body SMPLX poses
+- TEASER: FLAME 3D face parameters (jaw, expression, shape, eyelid, head pose)
+- RTMPose: 133 COCO-WholeBody keypoints (body, foot, face, hands)
 - Uplift: 2D to 3D pose conversion
 
 Example usage:
@@ -58,11 +60,45 @@ def __getattr__(name):
 
         return locals()[name]
 
+    elif name in ("TeaserExtractor", "TeaserConfig", "extract_teaser"):
+        from vltk.extraction.teaser import (
+            TeaserConfig,
+            TeaserExtractor,
+            extract_teaser,
+        )
+
+        return locals()[name]
+
+    elif name in ("RTMPoseExtractor", "RTMPoseConfig", "extract_rtmpose"):
+        from vltk.extraction.rtmpose import (
+            RTMPoseConfig,
+            RTMPoseExtractor,
+            extract_rtmpose,
+        )
+
+        return locals()[name]
+
     elif name in ("PoseUplifter", "UpliftConfig", "uplift_poses"):
         from vltk.extraction.uplift import (
             PoseUplifter,
             UpliftConfig,
             uplift_poses,
+        )
+
+        return locals()[name]
+
+    elif name in ("SMPLFXFitter", "SMPLFXFittingConfig"):
+        from vltk.extraction.smplfx_fitting import (
+            SMPLFXFitter,
+            SMPLFXFittingConfig,
+        )
+
+        return locals()[name]
+
+    elif name in ("DepthExtractor", "DepthExtractionConfig"):
+        from vltk.extraction.depth_extraction import (
+            DepthExtractor,
+            DepthExtractionConfig,
         )
 
         return locals()[name]
@@ -89,8 +125,22 @@ __all__ = [
     "NLFExtractor",
     "NLFConfig",
     "extract_nlf",
+    # TEASER
+    "TeaserExtractor",
+    "TeaserConfig",
+    "extract_teaser",
+    # RTMPose
+    "RTMPoseExtractor",
+    "RTMPoseConfig",
+    "extract_rtmpose",
     # Uplift
     "PoseUplifter",
     "UpliftConfig",
     "uplift_poses",
+    # SMPLFX Fitting
+    "SMPLFXFitter",
+    "SMPLFXFittingConfig",
+    # Depth Extraction
+    "DepthExtractor",
+    "DepthExtractionConfig",
 ]
