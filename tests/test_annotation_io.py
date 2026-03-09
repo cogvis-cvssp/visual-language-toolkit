@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from vltk.data.core import Sample, Segment, SegmentList
-from vltk.exceptions import VLTKFileNotFoundError
-from vltk.io.annotations import (
+from sltk.data.core import Sample, Segment, SegmentList
+from sltk.exceptions import SLTKFileNotFoundError
+from sltk.io.annotations import (
     SCHEMA_VERSION,
     TIER_GLOSS,
     TIER_GLOSS_RH,
@@ -201,7 +201,7 @@ class TestReadUnifiedAnnotation:
 
     def test_read_file_not_found(self, temp_dir):
         """Test error handling for missing file."""
-        with pytest.raises(VLTKFileNotFoundError):
+        with pytest.raises(SLTKFileNotFoundError):
             read_unified_annotation(temp_dir / "nonexistent.json")
 
 

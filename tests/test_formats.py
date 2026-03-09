@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from vltk.data.core import PoseSequence
-from vltk.data.formats import (
+from sltk.data.core import PoseSequence
+from sltk.data.formats import (
     list_formats,
     load_poses,
     save_poses,

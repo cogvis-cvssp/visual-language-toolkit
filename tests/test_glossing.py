@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from vltk.data.core import Segment, SegmentList
-from vltk.glossing import (
+from sltk.data.core import Segment, SegmentList
+from sltk.glossing import (
     Vocabulary,
     gloss_category,
     is_fingerspelling,
@@ -194,7 +194,7 @@ class TestVocabularyWithRealData:
         if not bslcp_root.exists():
             pytest.skip("BSLCP data not available")
 
-        from vltk.data.datasets import BSLCPDataset
+        from sltk.data.datasets import BSLCPDataset
 
         return BSLCPDataset(root=bslcp_root)
 

@@ -16,8 +16,8 @@ import uuid
 import pytest
 from fastapi.testclient import TestClient
 
-from vltk.api.main import app
-from vltk.api.routers import processing as proc_mod
+from sltk.api.main import app
+from sltk.api.routers import processing as proc_mod
 
 pytestmark = pytest.mark.api
 
@@ -188,7 +188,7 @@ class TestJobEviction:
     def test_eviction_when_max_reached(self, client):
         """Oldest completed jobs are evicted when MAX_JOBS is reached."""
         # Pre-fill with MAX_JOBS completed jobs via internal store
-        from vltk.api.models import ProcessingJobStatus
+        from sltk.api.models import ProcessingJobStatus
 
         for i in range(proc_mod.MAX_JOBS):
             jid = f"old-{i}"

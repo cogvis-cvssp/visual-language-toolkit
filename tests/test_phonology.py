@@ -9,7 +9,7 @@ from collections import Counter
 
 import pytest
 
-from vltk.linguistics import (
+from sltk.linguistics import (
     CORE_PARAMETERS,
     EXTENDED_PARAMETERS,
     FingerOrientation,

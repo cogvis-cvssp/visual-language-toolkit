@@ -1,5 +1,5 @@
 /**
- * Comprehensive logging system for VLTK Frontend
+ * Comprehensive logging system for SLTK Frontend
  *
  * Provides structured logging with different levels, context, and optional
  * persistence to help with debugging and development.
@@ -45,7 +45,7 @@ const DEFAULT_CONFIG: LoggerConfig = {
   maxEntries: 500,
   persist: true,
   consoleOutput: true,
-  storageKey: 'vltk_logs',
+  storageKey: 'sltk_logs',
 }
 
 class Logger {
@@ -230,7 +230,7 @@ class Logger {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `vltk_logs_${new Date().toISOString().split('T')[0]}.json`
+    a.download = `sltk_logs_${new Date().toISOString().split('T')[0]}.json`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -294,7 +294,7 @@ export const navigationLogger = {
 
 // Add to window for debugging in development
 if (isDev) {
-  (window as Window & { vltkLogger?: Logger }).vltkLogger = logger
+  (window as Window & { sltkLogger?: Logger }).sltkLogger = logger
 }
 
 export default logger

@@ -1,10 +1,10 @@
 # Working with Datasets
 
-This tutorial covers loading and analyzing sign language datasets with VLTK.
+This tutorial covers loading and analyzing sign language datasets with SLTK.
 
 ## Supported Datasets
 
-VLTK provides loaders for common sign language datasets:
+SLTK provides loaders for common sign language datasets:
 
 | Dataset | Languages | Tasks |
 |---------|-----------|-------|
@@ -22,7 +22,7 @@ VLTK provides loaders for common sign language datasets:
 ### Basic Loading
 
 ```python
-from vltk.data.datasets import WLASLDataset
+from sltk.data.datasets import WLASLDataset
 
 # Load training split
 dataset = WLASLDataset(
@@ -55,7 +55,7 @@ all_data = WLASLDataset(root="/path/to/wlasl", split="all")
 ### Using Dataset Registry
 
 ```python
-from vltk.data.datasets import get_dataset, list_datasets
+from sltk.data.datasets import get_dataset, list_datasets
 
 # List available datasets
 print(list_datasets())
@@ -178,7 +178,7 @@ for sample in dataset:
 ### Vocabulary Analysis
 
 ```python
-from vltk.analysis import analyze_vocabulary
+from sltk.analysis import analyze_vocabulary
 
 stats = analyze_vocabulary(dataset)
 
@@ -212,8 +212,8 @@ print(f"Min: {durations.min():.2f}s, Max: {durations.max():.2f}s")
 ## Cross-Dataset Comparison
 
 ```python
-from vltk.data.datasets import WLASLDataset, ASLCitizenDataset
-from vltk.utils import compute_dataset_statistics, compare_vocabularies
+from sltk.data.datasets import WLASLDataset, ASLCitizenDataset
+from sltk.utils import compute_dataset_statistics, compare_vocabularies
 
 # Load datasets
 wlasl = WLASLDataset(root="/path/to/wlasl")
@@ -254,7 +254,7 @@ if sample.poses is not None:
 ### Manual Pose Loading
 
 ```python
-from vltk.io import load_poses_h5
+from sltk.io import load_poses_h5
 
 for sample in dataset:
     pose_path = pose_root / f"{sample.id}_mediapipe.h5"
@@ -267,7 +267,7 @@ for sample in dataset:
 
 ```python
 import random
-from vltk.data.datasets import WLASLDataset
+from sltk.data.datasets import WLASLDataset
 
 # Load full dataset
 dataset = WLASLDataset(root="/path/to/wlasl", split="all")

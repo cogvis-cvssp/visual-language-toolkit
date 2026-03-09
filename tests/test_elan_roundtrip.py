@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from vltk.io.elan_roundtrip import ElanDocument, SegmentInfo, TierInfo
+from sltk.io.elan_roundtrip import ElanDocument, SegmentInfo, TierInfo
 
 # ---------------------------------------------------------------------------
 # Fixtures

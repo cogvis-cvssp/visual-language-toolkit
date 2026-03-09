@@ -38,7 +38,7 @@ def nlf_path():
 
 class TestModels:
     def test_import_models(self):
-        from vltk.nms.models import BlinkEvent, FrameState, NMSEvent, TrackingQuality
+        from sltk.nms.models import BlinkEvent, FrameState, NMSEvent, TrackingQuality
 
         assert TrackingQuality is not None
         assert BlinkEvent is not None
@@ -46,7 +46,7 @@ class TestModels:
         assert FrameState is not None
 
     def test_constants(self):
-        from vltk.nms.constants import ALL_DETECTORS, FPS, THRESHOLD_DEFAULTS
+        from sltk.nms.constants import ALL_DETECTORS, FPS, THRESHOLD_DEFAULTS
 
         assert FPS == 25
         assert "nod" in ALL_DETECTORS
@@ -54,7 +54,7 @@ class TestModels:
         assert "prominence" in THRESHOLD_DEFAULTS
 
     def test_package_exports(self):
-        from vltk.nms import ALL_DETECTORS, detect_nms, export_results
+        from sltk.nms import ALL_DETECTORS, detect_nms, export_results
 
         assert callable(detect_nms)
         assert callable(export_results)
@@ -63,7 +63,7 @@ class TestModels:
 
 class TestLoaders:
     def test_load_teaser_data(self, h5_path):
-        from vltk.nms.io.loaders import load_teaser_data
+        from sltk.nms.io.loaders import load_teaser_data
 
         result = load_teaser_data(h5_path, person="0", load_nms=True)
         assert len(result) == 8
@@ -77,13 +77,13 @@ class TestLoaders:
         assert quality.total_video_frames > 0
 
     def test_load_teaser_data_invalid_person(self, h5_path):
-        from vltk.nms.io.loaders import load_teaser_data
+        from sltk.nms.io.loaders import load_teaser_data
 
         with pytest.raises(KeyError, match="Person"):
             load_teaser_data(h5_path, person="999")
 
     def test_resolve_smpl_path(self, h5_path):
-        from vltk.nms.io.loaders import resolve_smpl_path
+        from sltk.nms.io.loaders import resolve_smpl_path
 
         # Should find NLF file in same directory
         result = resolve_smpl_path(h5_path)
@@ -92,7 +92,7 @@ class TestLoaders:
         assert result.name == "M28n_clip_nlf.h5"
 
     def test_load_smpl_eye_data(self, h5_path, nlf_path):
-        from vltk.nms.io.loaders import load_smpl_eye_data, load_teaser_data
+        from sltk.nms.io.loaders import load_smpl_eye_data, load_teaser_data
 
         _, successful_frames, boxes, *_ = load_teaser_data(h5_path, "0")
 
@@ -105,8 +105,8 @@ class TestLoaders:
 
 class TestProcessing:
     def test_validity_mask(self, h5_path):
-        from vltk.nms.io.loaders import load_teaser_data
-        from vltk.nms.processing.validity import compute_validity_mask
+        from sltk.nms.io.loaders import load_teaser_data
+        from sltk.nms.processing.validity import compute_validity_mask
 
         eyelid, _, _, pose, scores, *_ = load_teaser_data(h5_path, "0")
 
@@ -117,7 +117,7 @@ class TestProcessing:
         assert valid.sum() > 0
 
     def test_segment_valid_regions(self):
-        from vltk.nms.processing.validity import segment_valid_regions
+        from sltk.nms.processing.validity import segment_valid_regions
 
         valid = np.array([False, True, True, True, False, False, True, True, False])
         segments = segment_valid_regions(valid, min_segment=2)
@@ -127,23 +127,23 @@ class TestProcessing:
             assert end - start >= 2
 
     def test_mask_to_regions(self):
-        from vltk.nms.processing.utils import mask_to_regions
+        from sltk.nms.processing.utils import mask_to_regions
 
         mask = np.array([False, True, True, False, True])
         regions = mask_to_regions(mask)
         assert regions == [(1, 3), (4, 5)]
 
     def test_merge_regions(self):
-        from vltk.nms.processing.utils import merge_regions
+        from sltk.nms.processing.utils import merge_regions
 
         regions = [(0, 5), (7, 10), (20, 25)]
         merged = merge_regions(regions, gap=3)
         assert merged == [(0, 10), (20, 25)]
 
     def test_adaptive_thresholds(self, h5_path):
-        from vltk.nms.io.loaders import load_teaser_data
-        from vltk.nms.processing.adaptive import compute_adaptive_thresholds
-        from vltk.nms.processing.validity import compute_validity_mask
+        from sltk.nms.io.loaders import load_teaser_data
+        from sltk.nms.processing.adaptive import compute_adaptive_thresholds
+        from sltk.nms.processing.validity import compute_validity_mask
 
         eyelid, _, _, pose, scores, expression, jaw_pose, _ = load_teaser_data(
             h5_path, "0", load_nms=True
@@ -158,9 +158,9 @@ class TestProcessing:
 
 class TestDetectors:
     def test_detect_blinks(self, h5_path):
-        from vltk.nms.detectors.blinks import detect_blinks
-        from vltk.nms.io.loaders import load_teaser_data
-        from vltk.nms.processing.validity import compute_validity_mask, segment_valid_regions
+        from sltk.nms.detectors.blinks import detect_blinks
+        from sltk.nms.io.loaders import load_teaser_data
+        from sltk.nms.processing.validity import compute_validity_mask, segment_valid_regions
 
         eyelid, successful_frames, _, pose, scores, *_ = load_teaser_data(h5_path, "0")
         valid = compute_validity_mask(eyelid, scores, pose)
@@ -179,9 +179,9 @@ class TestDetectors:
         assert b.width_ms > 0
 
     def test_detect_all_nms(self, h5_path):
-        from vltk.nms.detectors.pipeline import detect_all_nms
-        from vltk.nms.io.loaders import load_teaser_data
-        from vltk.nms.processing.validity import compute_validity_mask, segment_valid_regions
+        from sltk.nms.detectors.pipeline import detect_all_nms
+        from sltk.nms.io.loaders import load_teaser_data
+        from sltk.nms.processing.validity import compute_validity_mask, segment_valid_regions
 
         eyelid, successful_frames, _, pose, scores, expression, jaw_pose, _ = load_teaser_data(
             h5_path, "0", load_nms=True
@@ -211,7 +211,7 @@ class TestDetectors:
 
 class TestRunner:
     def test_detect_nms_blinks_only(self, h5_path):
-        from vltk.nms.runner import detect_nms
+        from sltk.nms.runner import detect_nms
 
         blinks, nms_events, quality = detect_nms(h5_path)
         assert isinstance(blinks, list)
@@ -220,7 +220,7 @@ class TestRunner:
         assert quality.total_data_frames > 0
 
     def test_detect_nms_all(self, h5_path):
-        from vltk.nms.runner import detect_nms
+        from sltk.nms.runner import detect_nms
 
         blinks, nms_events, quality = detect_nms(h5_path, detectors={"all"})
         assert isinstance(blinks, list)
@@ -235,7 +235,7 @@ class TestRunner:
             assert hasattr(e, "label")
 
     def test_detect_nms_specific_detectors(self, h5_path):
-        from vltk.nms.runner import detect_nms
+        from sltk.nms.runner import detect_nms
 
         blinks, nms_events, quality = detect_nms(h5_path, detectors={"blink", "nod"})
         assert isinstance(blinks, list)
@@ -244,7 +244,7 @@ class TestRunner:
             assert e.tier == "HEAD-NOD"
 
     def test_detect_nms_file_not_found(self):
-        from vltk.nms.runner import detect_nms
+        from sltk.nms.runner import detect_nms
 
         with pytest.raises(FileNotFoundError):
             detect_nms("/nonexistent/file.h5")
@@ -252,7 +252,7 @@ class TestRunner:
 
 class TestExporters:
     def test_export_json(self, h5_path, tmp_path):
-        from vltk.nms.runner import detect_nms, export_results
+        from sltk.nms.runner import detect_nms, export_results
 
         blinks, nms_events, _ = detect_nms(h5_path, detectors={"all"})
 
@@ -273,7 +273,7 @@ class TestExporters:
         assert isinstance(data["blinks"], list)
 
     def test_export_csv(self, h5_path, tmp_path):
-        from vltk.nms.runner import detect_nms, export_results
+        from sltk.nms.runner import detect_nms, export_results
 
         blinks, nms_events, _ = detect_nms(h5_path, detectors={"all"})
 
@@ -290,7 +290,7 @@ class TestExporters:
         assert "start_frame" in content
 
     def test_export_elan(self, h5_path, tmp_path):
-        from vltk.nms.runner import detect_nms, export_results
+        from sltk.nms.runner import detect_nms, export_results
 
         blinks, nms_events, _ = detect_nms(h5_path, detectors={"all"})
 
@@ -320,7 +320,7 @@ class TestExporters:
             assert any("M28_" in tid for tid in tier_ids)
 
     def test_export_no_formats(self, h5_path):
-        from vltk.nms.runner import export_results
+        from sltk.nms.runner import export_results
 
         paths = export_results([], [], h5_path, formats=None)
         assert paths == {}
@@ -336,7 +336,7 @@ class TestNMSAPI:
     def client(self):
         from fastapi.testclient import TestClient
 
-        from vltk.api.main import app
+        from sltk.api.main import app
 
         return TestClient(app)
 
@@ -351,7 +351,7 @@ class TestNMSAPI:
         assert "h5py" in data["dependencies"]
 
     def test_detect_endpoint(self, client, h5_path):
-        import vltk.api.dependencies as api_deps
+        import sltk.api.dependencies as api_deps
 
         # Temporarily add fixture dir to allowed roots
         original_roots = api_deps.ALLOWED_ROOTS.copy()
@@ -378,7 +378,7 @@ class TestNMSAPI:
             api_deps.ALLOWED_ROOTS.extend(original_roots)
 
     def test_detect_all_endpoint(self, client, h5_path):
-        import vltk.api.dependencies as api_deps
+        import sltk.api.dependencies as api_deps
 
         original_roots = api_deps.ALLOWED_ROOTS.copy()
         api_deps.ALLOWED_ROOTS.append(FIXTURES_DIR.resolve())
@@ -408,7 +408,7 @@ class TestNMSAPI:
         assert response.status_code in (403, 404)
 
     def test_detect_non_h5(self, client):
-        import vltk.api.dependencies as api_deps
+        import sltk.api.dependencies as api_deps
 
         original_roots = api_deps.ALLOWED_ROOTS.copy()
         api_deps.ALLOWED_ROOTS.append(FIXTURES_DIR.resolve())
@@ -426,7 +426,7 @@ class TestNMSAPI:
             api_deps.ALLOWED_ROOTS.extend(original_roots)
 
     def test_detect_with_export(self, client, h5_path, tmp_path):
-        import vltk.api.dependencies as api_deps
+        import sltk.api.dependencies as api_deps
 
         original_roots = api_deps.ALLOWED_ROOTS.copy()
         api_deps.ALLOWED_ROOTS.append(FIXTURES_DIR.resolve())

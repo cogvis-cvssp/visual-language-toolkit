@@ -1,10 +1,10 @@
 # Pose Extraction Tutorial
 
-This tutorial covers extracting pose data from sign language videos using VLTK's extraction module.
+This tutorial covers extracting pose data from sign language videos using SLTK's extraction module.
 
 ## Overview
 
-VLTK provides wrappers for multiple pose estimation models:
+SLTK provides wrappers for multiple pose estimation models:
 
 - **MediaPipe**: Fast 2D/3D body, hand, and face landmarks
 - **WiLoR**: High-quality 3D hand mesh with MANO parameters
@@ -13,8 +13,8 @@ VLTK provides wrappers for multiple pose estimation models:
 ## Prerequisites
 
 ```bash
-# Install VLTK with extraction support
-pip install vltk[extraction]
+# Install SLTK with extraction support
+pip install sltk[extraction]
 
 # For GPU acceleration
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
@@ -27,7 +27,7 @@ MediaPipe provides fast, lightweight pose estimation suitable for most use cases
 ### Basic Usage
 
 ```python
-from vltk.extraction import MediaPipeExtractor
+from sltk.extraction import MediaPipeExtractor
 
 # Initialize extractor
 extractor = MediaPipeExtractor()
@@ -64,7 +64,7 @@ Hand keypoints: 42
 ### Configuration Options
 
 ```python
-from vltk.extraction import MediaPipeExtractor, MediaPipeConfig
+from sltk.extraction import MediaPipeExtractor, MediaPipeConfig
 
 config = MediaPipeConfig(
     # Detection thresholds (0.0 - 1.0)
@@ -111,7 +111,7 @@ WiLoR provides high-quality 3D hand reconstruction with MANO mesh parameters.
 ### Basic Usage
 
 ```python
-from vltk.extraction import WiLoRExtractor
+from sltk.extraction import WiLoRExtractor
 
 extractor = WiLoRExtractor()
 extractor.load_model()
@@ -129,7 +129,7 @@ if result.success:
 ### Configuration
 
 ```python
-from vltk.extraction import WiLoRExtractor, WiLoRConfig
+from sltk.extraction import WiLoRExtractor, WiLoRConfig
 
 config = WiLoRConfig(
     # Model paths (optional, uses defaults)
@@ -178,7 +178,7 @@ Process multiple videos efficiently:
 
 ```python
 from pathlib import Path
-from vltk.extraction import MediaPipeExtractor
+from sltk.extraction import MediaPipeExtractor
 
 extractor = MediaPipeExtractor()
 extractor.load_model()
@@ -219,7 +219,7 @@ Processing videos: 100%|██████████| 25/25 [01:42<00:00,  4.1
 Combine multiple extractors for comprehensive pose data:
 
 ```python
-from vltk.extraction import MediaPipeExtractor, WiLoRExtractor
+from sltk.extraction import MediaPipeExtractor, WiLoRExtractor
 import torch
 
 def extract_full_pipeline(video_path, output_dir):
@@ -257,7 +257,7 @@ success = extract_full_pipeline("video.mp4", "output/")
 ## Error Handling
 
 ```python
-from vltk.extraction import MediaPipeExtractor
+from sltk.extraction import MediaPipeExtractor
 
 extractor = MediaPipeExtractor()
 extractor.load_model()
@@ -285,7 +285,7 @@ For large videos or limited GPU memory:
 
 ```python
 import torch
-from vltk.extraction import WiLoRExtractor, WiLoRConfig
+from sltk.extraction import WiLoRExtractor, WiLoRConfig
 
 # Use smaller batch size
 config = WiLoRConfig(

@@ -2,8 +2,8 @@
 
 import pytest
 
-from vltk.data.core import Segment, SegmentList
-from vltk.linguistics.reliability import (
+from sltk.data.core import Segment, SegmentList
+from sltk.linguistics.reliability import (
     BoundaryAgreementResult,
     ConfusionMatrixResult,
     KappaResult,
@@ -627,7 +627,7 @@ class TestKappaInterpretation:
 
     def test_interpretation_thresholds(self):
         """Test that interpretation follows Landis & Koch thresholds."""
-        from vltk.linguistics.reliability import _interpret_kappa
+        from sltk.linguistics.reliability import _interpret_kappa
 
         assert _interpret_kappa(-0.1) == "poor"
         assert _interpret_kappa(0.05) == "slight"

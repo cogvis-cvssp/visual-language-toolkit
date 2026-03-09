@@ -1,10 +1,10 @@
 # Working with ELAN Files
 
-This tutorial covers reading, writing, and manipulating ELAN annotation files (.eaf) with VLTK.
+This tutorial covers reading, writing, and manipulating ELAN annotation files (.eaf) with SLTK.
 
 ## Overview
 
-ELAN is a standard tool for sign language annotation. VLTK provides full support for:
+ELAN is a standard tool for sign language annotation. SLTK provides full support for:
 
 - Reading ELAN files and extracting segments
 - Writing segments to ELAN format
@@ -16,7 +16,7 @@ ELAN is a standard tool for sign language annotation. VLTK provides full support
 ### Basic Reading
 
 ```python
-from vltk.io import read_eaf
+from sltk.io import read_eaf
 
 # Read all annotations
 segments = read_eaf("annotations.eaf")
@@ -56,7 +56,7 @@ all_segments = read_eaf(
 ### Getting Metadata
 
 ```python
-from vltk.io import get_eaf_tiers, get_eaf_metadata
+from sltk.io import get_eaf_tiers, get_eaf_metadata
 
 # List tiers without loading all data
 tiers = get_eaf_tiers("annotations.eaf")
@@ -111,7 +111,7 @@ if seg1.contains(seg2):
 SegmentList provides collection operations:
 
 ```python
-from vltk.data import SegmentList
+from sltk.data import SegmentList
 
 # Create from list
 segments = SegmentList([seg1, seg2, seg3])
@@ -137,8 +137,8 @@ tiers = segments.tiers
 ### Basic Writing
 
 ```python
-from vltk.io import write_eaf
-from vltk.data import Segment, SegmentList
+from sltk.io import write_eaf
+from sltk.data import Segment, SegmentList
 
 # Create segments
 segments = SegmentList([
@@ -152,7 +152,7 @@ write_eaf(
     segments,
     "output.eaf",
     video_path="source.mp4",  # Link to video
-    author="VLTK",
+    author="SLTK",
 )
 ```
 
@@ -169,7 +169,7 @@ segments.to_elan(
 ### From Automatic Segmentation
 
 ```python
-from vltk.segmentation import segment_video
+from sltk.segmentation import segment_video
 
 # Get predicted segments
 segments = segment_video(
@@ -189,7 +189,7 @@ segments.to_elan(
 Load, modify, and save:
 
 ```python
-from vltk.io import read_eaf, write_eaf
+from sltk.io import read_eaf, write_eaf
 
 # Load
 segments = read_eaf("input.eaf")
@@ -211,7 +211,7 @@ write_eaf(gloss_only, "output.eaf")
 
 ```python
 from pathlib import Path
-from vltk.io import read_eaf
+from sltk.io import read_eaf
 
 eaf_dir = Path("annotations/")
 output_dir = Path("processed/")
@@ -234,8 +234,8 @@ for eaf_file in eaf_dir.glob("*.eaf"):
 ### Merge Annotations
 
 ```python
-from vltk.io import read_eaf, write_eaf
-from vltk.data import SegmentList
+from sltk.io import read_eaf, write_eaf
+from sltk.data import SegmentList
 
 # Load from multiple files
 all_segments = SegmentList()
@@ -258,7 +258,7 @@ write_eaf(all_segments, "merged.eaf")
 
 ```python
 import csv
-from vltk.io import read_eaf
+from sltk.io import read_eaf
 
 with open("segments.csv", "w", newline="") as f:
     writer = csv.writer(f)
@@ -282,7 +282,7 @@ with open("segments.csv", "w", newline="") as f:
 ### Align Poses with Segments
 
 ```python
-from vltk.io import read_eaf, load_poses_h5
+from sltk.io import read_eaf, load_poses_h5
 
 segments = read_eaf("annotations.eaf")
 poses = load_poses_h5("poses.h5")
@@ -329,7 +329,7 @@ for seg in segments:
 ### View File Info
 
 ```bash
-vltk info annotations.eaf
+sltk info annotations.eaf
 ```
 
 Output:
@@ -346,17 +346,17 @@ ELAN File: annotations.eaf
 
 ```bash
 # ELAN to JSON
-vltk from-elan annotations.eaf -o segments.json
+sltk from-elan annotations.eaf -o segments.json
 
 # JSON to ELAN
-vltk to-elan segments.json -o output.eaf --video source.mp4
+sltk to-elan segments.json -o output.eaf --video source.mp4
 ```
 
 ### Filter Tiers
 
 ```bash
 # Extract specific tiers
-vltk from-elan annotations.eaf --tier Gloss --tier Translation -o filtered.json
+sltk from-elan annotations.eaf --tier Gloss --tier Translation -o filtered.json
 ```
 
 ## Common Patterns
@@ -365,7 +365,7 @@ vltk from-elan annotations.eaf --tier Gloss --tier Translation -o filtered.json
 
 ```python
 from collections import Counter
-from vltk.io import read_eaf
+from sltk.io import read_eaf
 
 vocab = Counter()
 
@@ -387,7 +387,7 @@ for gloss, count in vocab.most_common(10):
 
 ```python
 import numpy as np
-from vltk.io import read_eaf
+from sltk.io import read_eaf
 
 durations = []
 

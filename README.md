@@ -1,4 +1,4 @@
-# Visual Language Toolkit (VLTK)
+# Sign Language Toolkit (SLTK)
 
 A research toolkit for sign language video analysis: workspace management, pose extraction, automatic segmentation, ELAN annotation editing, and a REST API serving a React annotation workstation.
 
@@ -32,7 +32,7 @@ Requires Python 3.10+.
 bash scripts/run_dev.sh
 
 # Or run the backend only
-uvicorn vltk.api.main:app --host 0.0.0.0 --port 8000
+uvicorn sltk.api.main:app --host 0.0.0.0 --port 8000
 ```
 
 Interactive docs at `http://localhost:8000/docs` (Swagger UI).
@@ -40,8 +40,8 @@ Interactive docs at `http://localhost:8000/docs` (Swagger UI).
 ### Python Library
 
 ```python
-from vltk.data import PoseSequence, Segment, SegmentList
-from vltk.io import read_eaf, write_eaf
+from sltk.data import PoseSequence, Segment, SegmentList
+from sltk.io import read_eaf, write_eaf
 
 # Load poses from H5 file
 poses = PoseSequence.load("video_wilor.h5", format="wilor", fps=25)
@@ -60,17 +60,17 @@ write_eaf(new_segments, "output.eaf", video_path="source.mp4")
 ### CLI
 
 ```bash
-vltk convert input.npy output.h5 --from mediapipe --to wilor --fps 25
-vltk evaluate predictions.txt references.txt --task translation
-vltk to-elan segments.json --video source.mp4 --output annotations.eaf
-vltk from-elan annotations.eaf --output segments.json --tier Gloss
+sltk convert input.npy output.h5 --from mediapipe --to wilor --fps 25
+sltk evaluate predictions.txt references.txt --task translation
+sltk to-elan segments.json --video source.mp4 --output annotations.eaf
+sltk from-elan annotations.eaf --output segments.json --tier Gloss
 ```
 
 ---
 
 ## Processing Pipeline
 
-VLTK provides a three-stage pipeline for processing sign language videos: **pose extraction** (video → H5), **segmentation** (H5 → sign boundaries), and **spotting** (segments → gloss labels). Each stage can be run independently.
+SLTK provides a three-stage pipeline for processing sign language videos: **pose extraction** (video → H5), **segmentation** (H5 → sign boundaries), and **spotting** (segments → gloss labels). Each stage can be run independently.
 
 ### Overview
 
@@ -94,7 +94,7 @@ Extract hand poses from video using WiLoR. This produces an H5 file containing M
 **Python:**
 
 ```python
-from vltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
 
 config = WiLoRConfig(
     checkpoint_path="path/to/wilor_final.ckpt",
@@ -138,10 +138,10 @@ video_wilor.h5
 **Weight resolution** — model checkpoints are found in this priority order:
 
 1. Explicit path argument
-2. Environment variable (`VLTK_WILOR_CHECKPOINT`, `VLTK_WILOR_DETECTOR`)
-3. Bundled at `vltk/weights/wilor/`
+2. Environment variable (`SLTK_WILOR_CHECKPOINT`, `SLTK_WILOR_DETECTOR`)
+3. Bundled at `sltk/weights/wilor/`
 
-MediaPipe and NLF extractors are also available for body/face poses — see `vltk/extraction/`.
+MediaPipe and NLF extractors are also available for body/face poses — see `sltk/extraction/`.
 
 ### Stage 2: Segmentation (H5 → Segments)
 
@@ -152,8 +152,8 @@ The segmenter v2 is a Transformer that reads WiLoR H5 files and predicts per-fra
 **Python:**
 
 ```python
-from vltk.segmentation.runner import segment_h5
-from vltk.segmentation.output import OutputFormat
+from sltk.segmentation.runner import segment_h5
+from sltk.segmentation.output import OutputFormat
 
 # Segment a single H5 file → JSON output
 segment_h5(
@@ -184,9 +184,9 @@ segment_h5(
 **Lower-level control:**
 
 ```python
-from vltk.segmentation.runner import get_runner
-from vltk.segmentation.h5_loader import h5_to_features
-from vltk.segmentation.postprocess import extract_segments
+from sltk.segmentation.runner import get_runner
+from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation.postprocess import extract_segments
 
 # Load features from H5 (converts MANO rotations → 192-dim features)
 features = h5_to_features("video_wilor.h5")  # shape: (num_frames, 192)
@@ -238,7 +238,7 @@ curl -X POST http://localhost:8000/api/segmentation/segment/batch \
 
 **ELAN output:** creates a tier `{video_name}_segmentation` with each segment labelled `"SIGN"`, authored by `segmenter_v2`.
 
-**Checkpoint resolution:** set `VLTK_SEGMENTOR_CHECKPOINT` or place `segmentor_v2.ckpt` in `vltk/weights/segmentor/`.
+**Checkpoint resolution:** set `SLTK_SEGMENTOR_CHECKPOINT` or place `segmentor_v2.ckpt` in `sltk/weights/segmentor/`.
 
 ### Stage 3: Spotting (Segments → Gloss Labels)
 
@@ -252,7 +252,7 @@ Spotting uses SignRep to extract 768-dim visual features from video frames, then
 **Python — full pipeline:**
 
 ```python
-from vltk.embedding.pipeline import SignRepPipeline
+from sltk.embedding.pipeline import SignRepPipeline
 
 pipeline = SignRepPipeline()
 
@@ -291,7 +291,7 @@ for seg in result.segments:
 **Python — one-shot from video:**
 
 ```python
-from vltk.embedding.pipeline import SignRepPipeline
+from sltk.embedding.pipeline import SignRepPipeline
 
 pipeline = SignRepPipeline()
 result = pipeline.spot_from_video(
@@ -306,7 +306,7 @@ result = pipeline.spot_from_video(
 **Save results as ELAN:**
 
 ```python
-from vltk.segmentation.output import save_spotted_elan
+from sltk.segmentation.output import save_spotted_elan
 
 save_spotted_elan(
     result,
@@ -338,7 +338,7 @@ curl -X POST http://localhost:8000/api/signrep/spot \
   }'
 ```
 
-**Checkpoint:** set `VLTK_SIGNREP_CHECKPOINT` or place `ckpt.pt` in `vltk/weights/signrep/`.
+**Checkpoint:** set `SLTK_SIGNREP_CHECKPOINT` or place `ckpt.pt` in `sltk/weights/signrep/`.
 
 ### End-to-End: Processing API
 
@@ -391,7 +391,7 @@ When a `workspace` is specified, output EAF files are auto-ingested into the cor
 Before spotting, you need a dictionary of sign features. Extract one feature per isolated sign video:
 
 ```python
-from vltk.embedding.pipeline import SignRepPipeline
+from sltk.embedding.pipeline import SignRepPipeline
 
 pipeline = SignRepPipeline()
 
@@ -419,7 +419,7 @@ Each `.npz` file is named after the gloss (e.g., `HELLO.npz`) and contains a `be
 ## Architecture
 
 ```
-vltk/
+sltk/
 ├── api/                  # FastAPI REST API (16 routers, 88+ endpoints)
 │   ├── main.py           # App init, middleware, router registration
 │   ├── models.py         # Pydantic request/response schemas
@@ -452,7 +452,7 @@ Base URL: `http://localhost:8000`
 
 ### Workspace Management — `/api/workspace`
 
-Multi-workspace system for organizing videos and annotation files. Persists to `~/.vltk/workspaces.json`.
+Multi-workspace system for organizing videos and annotation files. Persists to `~/.sltk/workspaces.json`.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -594,8 +594,8 @@ The API applies the following middleware (in order):
 
 1. **GZip** — compresses responses >500 bytes
 2. **Security headers** — `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, CSP, Permissions-Policy
-3. **CORS** — configurable via `VLTK_CORS_ORIGINS` env var (default: `localhost:5173,localhost:3000`)
-4. **Path validation** — whitelist check against `VLTK_ALLOWED_PATHS`, directory traversal prevention
+3. **CORS** — configurable via `SLTK_CORS_ORIGINS` env var (default: `localhost:5173,localhost:3000`)
+4. **Path validation** — whitelist check against `SLTK_ALLOWED_PATHS`, directory traversal prevention
 
 ## Configuration
 
@@ -603,15 +603,15 @@ Environment variables (set in `.env` or shell):
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `VLTK_CORS_ORIGINS` | Allowed CORS origins (comma-separated) | `http://localhost:5173,http://localhost:3000` |
-| `VLTK_ALLOWED_PATHS` | Allowed filesystem paths for API access | `/vol/research,/home` |
-| `VLTK_RESEARCH_DATA_ROOT` | Root for research data | `/vol/research` |
-| `VLTK_DATASETS_ROOT` | Root for raw datasets | `/vol/research/datasets` |
-| `VLTK_FEATURE_ROOT` | Root for extracted features | `/vol/research/SignFeaturePool/features2` |
-| `VLTK_NLF_MODEL_PATH` | Path to NLF model weights | — |
-| `VLTK_WILOR_MODEL_PATH` | Path to WiLoR model weights | — |
-| `VLTK_SIGNREP_CHECKPOINT` | Path to SignRep checkpoint | — |
-| `VLTK_SEGMENTOR_PATH` | Path to segmentor checkpoint | — |
+| `SLTK_CORS_ORIGINS` | Allowed CORS origins (comma-separated) | `http://localhost:5173,http://localhost:3000` |
+| `SLTK_ALLOWED_PATHS` | Allowed filesystem paths for API access | `/vol/research,/home` |
+| `SLTK_RESEARCH_DATA_ROOT` | Root for research data | `/vol/research` |
+| `SLTK_DATASETS_ROOT` | Root for raw datasets | `/vol/research/datasets` |
+| `SLTK_FEATURE_ROOT` | Root for extracted features | `/vol/research/SignFeaturePool/features2` |
+| `SLTK_NLF_MODEL_PATH` | Path to NLF model weights | — |
+| `SLTK_WILOR_MODEL_PATH` | Path to WiLoR model weights | — |
+| `SLTK_SIGNREP_CHECKPOINT` | Path to SignRep checkpoint | — |
+| `SLTK_SEGMENTOR_PATH` | Path to segmentor checkpoint | — |
 
 ## Supported Pose Formats
 
@@ -630,7 +630,7 @@ All stored as HDF5 (`.h5`) files.
 pytest
 
 # With coverage
-pytest --cov=vltk --cov-report=html
+pytest --cov=sltk --cov-report=html
 
 # Specific markers
 pytest -m api          # API tests only

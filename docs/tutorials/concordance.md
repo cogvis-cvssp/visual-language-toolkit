@@ -11,8 +11,8 @@ Concordance analysis shows each occurrence of a target gloss with its surroundin
 ### Build a Concordance
 
 ```python
-from vltk.analysis import build_concordance
-from vltk.io import read_eaf
+from sltk.analysis import build_concordance
+from sltk.io import read_eaf
 
 # Load annotations from multiple files
 segments_by_file = {}

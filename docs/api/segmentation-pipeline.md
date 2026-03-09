@@ -1,6 +1,6 @@
 # Segmentation Pipeline Documentation
 
-This document provides a comprehensive guide to the sign language video segmentation pipeline in VLTK.
+This document provides a comprehensive guide to the sign language video segmentation pipeline in SLTK.
 
 ## Overview
 
@@ -168,7 +168,7 @@ Run automatic segmentation on pre-extracted features.
 ### Basic Usage
 
 ```python
-from vltk.segmentation import SignSegmenter, segment_video
+from sltk.segmentation import SignSegmenter, segment_video
 
 # One-line segmentation
 segments = segment_video(
@@ -187,7 +187,7 @@ for seg in segments:
 
 ```python
 import numpy as np
-from vltk.segmentation import SignSegmenter
+from sltk.segmentation import SignSegmenter
 
 # Initialize segmenter
 segmenter = SignSegmenter(device="cuda")
@@ -264,8 +264,8 @@ data:
 
 The segmenter looks for model weights in these locations (in order):
 
-1. Bundled weights via `vltk.extraction.weights.get_weight_path("segmentor")`
-2. `~/.vltk/weights/segmentor/*.ckpt`
+1. Bundled weights via `sltk.extraction.weights.get_weight_path("segmentor")`
+2. `~/.sltk/weights/segmentor/*.ckpt`
 3. `~/Projects/SignSegmentor/checkpoints/*.ckpt`
 
 ## Post-Processing
@@ -273,7 +273,7 @@ The segmenter looks for model weights in these locations (in order):
 ### Merging Adjacent Segments
 
 ```python
-from vltk.segmentation import postprocess_segments
+from sltk.segmentation import postprocess_segments
 
 # Merge segments with gaps smaller than 150ms
 processed = postprocess_segments(
@@ -325,7 +325,7 @@ Use boundary uncertainty to identify segments that may need manual review:
 Use the segmentation metrics module to evaluate predictions:
 
 ```python
-from vltk.metrics.segmentation import segmentation_metrics, boundary_f1
+from sltk.metrics.segmentation import segmentation_metrics, boundary_f1
 
 # Compare predicted and ground truth segments
 metrics = segmentation_metrics(

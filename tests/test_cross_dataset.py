@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from vltk.analysis.cross_dataset import (
+from sltk.analysis.cross_dataset import (
     ContextPattern,
     CrossDatasetResult,
     DatasetCache,
@@ -25,7 +25,7 @@ from vltk.analysis.cross_dataset import (
     find_parallel_examples,
     get_dataset_vocabulary_summary,
 )
-from vltk.data.core import Sample, Segment, SegmentList
+from sltk.data.core import Sample, Segment, SegmentList
 
 # Suppress unused import warnings - these are used by fixtures
 _ = Sample, Segment, SegmentList
@@ -463,10 +463,10 @@ class TestFindGlossAcrossDatasets:
         dataset1 = mock_dataset_class(mock_samples_dataset1)
         dataset2 = mock_dataset_class(mock_samples_dataset2)
 
-        with patch("vltk.analysis.cross_dataset._get_available_datasets") as mock_list:
+        with patch("sltk.analysis.cross_dataset._get_available_datasets") as mock_list:
             mock_list.return_value = ["dataset1", "dataset2"]
 
-            with patch("vltk.analysis.cross_dataset.DatasetCache.get_dataset") as mock_get:
+            with patch("sltk.analysis.cross_dataset.DatasetCache.get_dataset") as mock_get:
 
                 def side_effect(name, **kwargs):
                     if name == "dataset1":
@@ -504,7 +504,7 @@ class TestFindGlossAcrossDatasets:
         """Test case-insensitive gloss search."""
         dataset = mock_dataset_class(mock_samples_dataset1)
 
-        with patch("vltk.analysis.cross_dataset.DatasetCache.get_dataset") as mock_get:
+        with patch("sltk.analysis.cross_dataset.DatasetCache.get_dataset") as mock_get:
             mock_get.return_value = dataset
 
             cache = DatasetCache.get_instance()
@@ -530,7 +530,7 @@ class TestCompareDatasetVocabularies:
         cache._vocabularies["ds1_gloss_None"] = {"hello": 10, "world": 5, "unique1": 2}
         cache._vocabularies["ds2_gloss_None"] = {"hello": 8, "world": 3, "unique2": 4}
 
-        with patch("vltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
+        with patch("sltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
 
             def side_effect(name, **kwargs):
                 key = f"{name}_gloss_None"
@@ -551,7 +551,7 @@ class TestCompareDatasetVocabularies:
         cache._vocabularies["ds1_gloss_None"] = {"a": 1, "b": 1, "c": 1}  # 3 items
         cache._vocabularies["ds2_gloss_None"] = {"b": 1, "c": 1, "d": 1}  # 3 items
 
-        with patch("vltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
+        with patch("sltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
 
             def side_effect(name, **kwargs):
                 key = f"{name}_gloss_None"
@@ -574,7 +574,7 @@ class TestFindParallelExamples:
         # Create mock dataset (used indirectly via patch)
         _ = mock_dataset_class(mock_samples_dataset1)
 
-        with patch("vltk.analysis.cross_dataset.find_gloss_across_datasets") as mock_find:
+        with patch("sltk.analysis.cross_dataset.find_gloss_across_datasets") as mock_find:
             mock_find.return_value = CrossDatasetResult(
                 gloss="HELLO",
                 total_matches=2,
@@ -621,7 +621,7 @@ class TestCompareGlossDurations:
 
     def test_duration_comparison(self):
         """Test comparing gloss durations."""
-        with patch("vltk.analysis.cross_dataset.find_gloss_across_datasets") as mock_find:
+        with patch("sltk.analysis.cross_dataset.find_gloss_across_datasets") as mock_find:
             mock_find.return_value = CrossDatasetResult(
                 gloss="HELLO",
                 total_matches=2,
@@ -662,7 +662,7 @@ class TestAnalyzeGlossContexts:
 
     def test_context_analysis(self):
         """Test analyzing gloss contexts."""
-        with patch("vltk.analysis.cross_dataset.find_gloss_across_datasets") as mock_find:
+        with patch("sltk.analysis.cross_dataset.find_gloss_across_datasets") as mock_find:
             mock_find.return_value = CrossDatasetResult(
                 gloss="HELLO",
                 total_matches=4,
@@ -711,7 +711,7 @@ class TestBatchFindGlosses:
 
     def test_batch_search(self):
         """Test batch gloss search."""
-        with patch("vltk.analysis.cross_dataset.find_gloss_across_datasets") as mock_find:
+        with patch("sltk.analysis.cross_dataset.find_gloss_across_datasets") as mock_find:
 
             def side_effect(gloss, **kwargs):
                 return CrossDatasetResult(
@@ -748,7 +748,7 @@ class TestFindCommonGlosses:
             "unique2": 4,
         }
 
-        with patch("vltk.analysis.cross_dataset.compare_dataset_vocabularies") as mock_compare:
+        with patch("sltk.analysis.cross_dataset.compare_dataset_vocabularies") as mock_compare:
             mock_compare.return_value = VocabularyComparison(
                 datasets=["ds1", "ds2"],
                 shared_glosses={"hello", "world"},
@@ -759,7 +759,7 @@ class TestFindCommonGlosses:
                 total_vocabulary=set(),
             )
 
-            with patch("vltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
+            with patch("sltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
 
                 def side_effect(name, **kwargs):
                     key = f"{name}_gloss_None"
@@ -787,10 +787,10 @@ class TestGetDatasetVocabularySummary:
         cache = DatasetCache.get_instance()
         cache._vocabularies["ds1_gloss_None"] = {"a": 10, "b": 5, "c": 1}
 
-        with patch("vltk.analysis.cross_dataset._get_available_datasets") as mock_list:
+        with patch("sltk.analysis.cross_dataset._get_available_datasets") as mock_list:
             mock_list.return_value = ["ds1"]
 
-            with patch("vltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
+            with patch("sltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
 
                 def side_effect(name, **kwargs):
                     key = f"{name}_gloss_None"
@@ -859,7 +859,7 @@ class TestEdgeCases:
         """Test searching for non-existent gloss."""
         dataset = mock_dataset_class(mock_samples_dataset1)
 
-        with patch("vltk.analysis.cross_dataset.DatasetCache.get_dataset") as mock_get:
+        with patch("sltk.analysis.cross_dataset.DatasetCache.get_dataset") as mock_get:
             mock_get.return_value = dataset
 
             cache = DatasetCache.get_instance()
@@ -876,7 +876,7 @@ class TestEdgeCases:
         cache = DatasetCache.get_instance()
         cache._vocabularies["ds1_gloss_None"] = {"a": 1, "b": 2}
 
-        with patch("vltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
+        with patch("sltk.analysis.cross_dataset.DatasetCache.get_vocabulary") as mock_vocab:
 
             def side_effect(name, **kwargs):
                 key = f"{name}_gloss_None"
@@ -919,8 +919,8 @@ class TestImportExport:
     """Tests for import and export from module."""
 
     def test_all_exports_accessible(self):
-        """Test that all exports are accessible from vltk.analysis."""
-        from vltk.analysis import (
+        """Test that all exports are accessible from sltk.analysis."""
+        from sltk.analysis import (
             ContextPattern,
             CrossDatasetResult,
             DatasetCache,

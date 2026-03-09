@@ -414,7 +414,7 @@ def main():
     # ------------------------------------------------------------------
     logger.info("=== Step 2: Load pipeline and dictionaries ===")
 
-    from vltk.embedding.pipeline import SEGMENT_LENGTH, ContinuousResult, SignRepPipeline
+    from sltk.embedding.pipeline import SEGMENT_LENGTH, ContinuousResult, SignRepPipeline
 
     pipeline = SignRepPipeline(device="cuda", batch_size=16)
 

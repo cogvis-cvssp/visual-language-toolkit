@@ -20,7 +20,7 @@ Normalize poses for model training or comparison.
 ### Basic Usage
 
 ```python
-from vltk.processing import normalize
+from sltk.processing import normalize
 
 # Normalize with defaults
 normalized = normalize(poses)
@@ -44,7 +44,7 @@ normalized = normalize(
 ### Resampling
 
 ```python
-from vltk.processing import resample
+from sltk.processing import resample
 
 # Change frame rate
 poses_30fps = resample(poses, target_fps=30.0)
@@ -59,7 +59,7 @@ poses_cubic = resample(poses, target_fps=30.0, method="cubic")
 ### Smoothing
 
 ```python
-from vltk.processing import smooth_poses
+from sltk.processing import smooth_poses
 
 # Gaussian smoothing
 smoothed = smooth_poses(poses, method="gaussian", sigma=1.0)
@@ -82,7 +82,7 @@ Extract features from poses for machine learning.
 Extract joint angles from poses:
 
 ```python
-from vltk.processing import compute_joint_angles, compute_hand_angles
+from sltk.processing import compute_joint_angles, compute_hand_angles
 
 # Body joint angles
 body_angles = compute_joint_angles(body_poses)
@@ -101,7 +101,7 @@ features = np.concatenate([body_angles, hand_angles], axis=1)
 Extract HaMeR-compatible features:
 
 ```python
-from vltk.processing import compute_hamer_features
+from sltk.processing import compute_hamer_features
 
 features = compute_hamer_features(poses)
 print(f"Shape: {features.shape}")  # (T, 288)
@@ -110,7 +110,7 @@ print(f"Shape: {features.shape}")  # (T, 288)
 ### Combined Features
 
 ```python
-from vltk.processing import compute_features, save_features
+from sltk.processing import compute_features, save_features
 
 # Compute all features
 angle_features, hamer_features = compute_features(
@@ -130,7 +130,7 @@ save_features(
 ### Loading Features
 
 ```python
-from vltk.processing import load_features_from_h5
+from sltk.processing import load_features_from_h5
 
 # Load from H5 file
 features = load_features_from_h5(
@@ -149,7 +149,7 @@ hamer = features["hamer"]
 ### Rotation
 
 ```python
-from vltk.processing import rotate_poses
+from sltk.processing import rotate_poses
 
 # Rotate around Y axis (vertical)
 rotated = rotate_poses(poses, angle=45, axis="y")
@@ -161,7 +161,7 @@ rotated = rotate_poses(poses, target_direction=[0, 0, 1])
 ### Mirroring
 
 ```python
-from vltk.processing import mirror_poses
+from sltk.processing import mirror_poses
 
 # Horizontal flip (swap left/right)
 mirrored = mirror_poses(poses, axis="x")
@@ -170,7 +170,7 @@ mirrored = mirror_poses(poses, axis="x")
 ### Alignment
 
 ```python
-from vltk.processing import align_poses
+from sltk.processing import align_poses
 
 # Align to reference pose
 aligned = align_poses(poses, reference=reference_poses[0])
@@ -186,8 +186,8 @@ aligned = align_poses(poses, reference=reference, method="procrustes")
 ### Training Data Preprocessing
 
 ```python
-from vltk.processing import normalize, resample, smooth_poses
-from vltk.data import PoseSequence
+from sltk.processing import normalize, resample, smooth_poses
+from sltk.data import PoseSequence
 
 def preprocess_for_training(poses: PoseSequence) -> PoseSequence:
     """Standard preprocessing pipeline."""
@@ -213,7 +213,7 @@ processed = [preprocess_for_training(sample.poses) for sample in dataset]
 ### Feature Pipeline
 
 ```python
-from vltk.processing import (
+from sltk.processing import (
     normalize,
     compute_joint_angles,
     compute_hand_angles,
@@ -242,7 +242,7 @@ def extract_training_features(body_poses, hand_poses):
 ### Batch Processing
 
 ```python
-from vltk.processing import normalize, resample
+from sltk.processing import normalize, resample
 from pathlib import Path
 
 def process_directory(input_dir, output_dir, target_fps=25.0):

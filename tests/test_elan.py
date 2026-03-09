@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from vltk.data.core import Segment, SegmentList
-from vltk.io.elan import add_tier_to_eaf, get_eaf_metadata, get_eaf_tiers, read_eaf, write_eaf
+from sltk.data.core import Segment, SegmentList
+from sltk.io.elan import add_tier_to_eaf, get_eaf_metadata, get_eaf_tiers, read_eaf, write_eaf
 
 
 class TestELANWriteRead:
@@ -320,11 +320,11 @@ class TestAddTierToEAF:
 
     def test_add_tier_file_not_found(self):
         """Test error handling for non-existent source file."""
-        from vltk.exceptions import VLTKFileNotFoundError
+        from sltk.exceptions import SLTKFileNotFoundError
 
         new_segments = SegmentList([Segment(start=0.0, end=1.0, label="A", tier="T1")])
 
-        with pytest.raises(VLTKFileNotFoundError):
+        with pytest.raises(SLTKFileNotFoundError):
             add_tier_to_eaf(
                 source_path="/nonexistent/path.eaf",
                 segments=new_segments,
@@ -338,13 +338,13 @@ class TestTierManagement:
 
     def test_list_elan_tiers_alias(self):
         """Test that list_elan_tiers is an alias for get_eaf_tiers."""
-        from vltk.io.elan import get_eaf_tiers, list_elan_tiers
+        from sltk.io.elan import get_eaf_tiers, list_elan_tiers
 
         assert list_elan_tiers is get_eaf_tiers
 
     def test_get_eaf_tier_info(self):
         """Test getting detailed tier information."""
-        from vltk.io.elan import get_eaf_tier_info
+        from sltk.io.elan import get_eaf_tier_info
 
         segments = SegmentList(
             [
@@ -373,7 +373,7 @@ class TestTierManagement:
 
     def test_generate_safe_output_path(self):
         """Test safe output path generation with versioning."""
-        from vltk.io.elan import _generate_safe_output_path
+        from sltk.io.elan import _generate_safe_output_path
 
         with tempfile.TemporaryDirectory() as tmpdir:
             # Create a source file
@@ -397,7 +397,7 @@ class TestTierManagement:
 
     def test_generate_default_tier_name(self):
         """Test default tier name generation."""
-        from vltk.io.elan import _generate_default_tier_name
+        from sltk.io.elan import _generate_default_tier_name
 
         tier_name = _generate_default_tier_name()
         assert tier_name.startswith("AI_Segmentation_")
@@ -406,7 +406,7 @@ class TestTierManagement:
 
     def test_validate_eaf_xml(self):
         """Test EAF XML validation."""
-        from vltk.io.elan import _validate_eaf_xml
+        from sltk.io.elan import _validate_eaf_xml
 
         segments = SegmentList([Segment(start=0.0, end=1.0, label="A", tier="T1")])
 
@@ -428,7 +428,7 @@ class TestTierManagement:
 
     def test_merge_tiers(self):
         """Test merge_tiers function."""
-        from vltk.io.elan import merge_tiers
+        from sltk.io.elan import merge_tiers
 
         # Create initial file
         original_segments = SegmentList(
@@ -474,7 +474,7 @@ class TestTierManagement:
 
     def test_merge_tiers_auto_generated_path(self):
         """Test that merge_tiers generates versioned output path."""
-        from vltk.io.elan import merge_tiers
+        from sltk.io.elan import merge_tiers
 
         original = SegmentList([Segment(start=0.0, end=1.0, label="A", tier="T1")])
         new_segs = SegmentList([Segment(start=1.0, end=2.0, label="B", tier="T2")])
@@ -499,7 +499,7 @@ class TestTierManagement:
 
     def test_merge_tiers_auto_generated_tier_name(self):
         """Test that merge_tiers generates default tier name."""
-        from vltk.io.elan import merge_tiers
+        from sltk.io.elan import merge_tiers
 
         original = SegmentList([Segment(start=0.0, end=1.0, label="A", tier="T1")])
         new_segs = SegmentList([Segment(start=1.0, end=2.0, label="B", tier="T2")])
@@ -525,7 +525,7 @@ class TestTierManagement:
 
     def test_safe_add_tier(self):
         """Test safe_add_tier function with XML validation."""
-        from vltk.io.elan import safe_add_tier
+        from sltk.io.elan import safe_add_tier
 
         original = SegmentList([Segment(start=0.0, end=1.0, label="A", tier="T1")])
         new_segs = SegmentList([Segment(start=1.0, end=2.0, label="B", tier="T2")])
@@ -555,7 +555,7 @@ class TestTierManagement:
 
     def test_safe_add_tier_prevents_existing_output(self):
         """Test that safe_add_tier rejects explicit paths that exist."""
-        from vltk.io.elan import safe_add_tier
+        from sltk.io.elan import safe_add_tier
 
         original = SegmentList([Segment(start=0.0, end=1.0, label="A", tier="T1")])
         new_segs = SegmentList([Segment(start=1.0, end=2.0, label="B", tier="T2")])

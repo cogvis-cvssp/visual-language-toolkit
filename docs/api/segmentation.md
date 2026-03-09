@@ -20,7 +20,7 @@ The segmentation module provides transformer-based sign boundary detection for c
 ### Initialization
 
 ```python
-from vltk.segmentation import SignSegmenter
+from sltk.segmentation import SignSegmenter
 
 # Initialize with model path
 segmenter = SignSegmenter(
@@ -38,7 +38,7 @@ segmenter.load_model("/path/to/checkpoint.ckpt")
 
 ```python
 import numpy as np
-from vltk.segmentation import SignSegmenter
+from sltk.segmentation import SignSegmenter
 
 # Load or compute features
 angle_features = np.load("angles.npy")   # (T, 104)
@@ -81,7 +81,7 @@ segments.to_elan("output.eaf", video_path="video.mp4")
 One-line segmentation from feature files:
 
 ```python
-from vltk.segmentation import segment_video
+from sltk.segmentation import segment_video
 
 segments = segment_video(
     angle_path="features/angles/video.pt",
@@ -98,7 +98,7 @@ segments = segment_video(
 Merge close segments and clean up predictions:
 
 ```python
-from vltk.segmentation import segment_video, postprocess_segments
+from sltk.segmentation import segment_video, postprocess_segments
 
 # Get raw segments
 raw_segments = segment_video(angle_path, hamer_path)
@@ -118,9 +118,9 @@ print(f"Reduced from {len(raw_segments)} to {len(clean_segments)} segments")
 ## Full Pipeline Example
 
 ```python
-from vltk.extraction import MediaPipeExtractor, WiLoRExtractor
-from vltk.processing import compute_angle_features, compute_hamer_features
-from vltk.segmentation import SignSegmenter, postprocess_segments
+from sltk.extraction import MediaPipeExtractor, WiLoRExtractor
+from sltk.processing import compute_angle_features, compute_hamer_features
+from sltk.segmentation import SignSegmenter, postprocess_segments
 
 # Extract poses
 mp_extractor = MediaPipeExtractor()

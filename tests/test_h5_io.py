@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from vltk.data.core import PoseSequence
-from vltk.io.h5 import get_h5_metadata, load_poses_h5, save_poses_h5
+from sltk.data.core import PoseSequence
+from sltk.io.h5 import get_h5_metadata, load_poses_h5, save_poses_h5
 
 
 @pytest.fixture

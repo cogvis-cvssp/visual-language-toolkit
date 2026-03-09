@@ -1,5 +1,5 @@
 """
-Unit tests for the SignRep inference pipeline (vltk.embedding.pipeline).
+Unit tests for the SignRep inference pipeline (sltk.embedding.pipeline).
 
 Covers:
 - Data classes: DictionaryResult, ContinuousResult, DictionaryIndex,
@@ -39,7 +39,7 @@ class TestDictionaryResult:
     """Test DictionaryResult data class, save/load, and field constraints."""
 
     def _make_result(self, n_windows=10, dim=768, fps=25.0, total_frames=100):
-        from vltk.embedding.pipeline import DictionaryResult
+        from sltk.embedding.pipeline import DictionaryResult
 
         rng = np.random.default_rng(42)
         feature = rng.standard_normal(dim).astype(np.float32)
@@ -93,7 +93,7 @@ class TestDictionaryResult:
             result.save_npz(deep_path)
 
     def test_save_npz_segment_length_constant(self, tmp_path):
-        from vltk.embedding.pipeline import SEGMENT_LENGTH
+        from sltk.embedding.pipeline import SEGMENT_LENGTH
 
         result = self._make_result()
         out = tmp_path / "test.npz"
@@ -106,7 +106,7 @@ class TestContinuousResult:
     """Test ContinuousResult data class and save/load."""
 
     def _make_result(self, n_windows=20, dim=768, stride=4):
-        from vltk.embedding.pipeline import ContinuousResult
+        from sltk.embedding.pipeline import ContinuousResult
 
         rng = np.random.default_rng(42)
         features = rng.standard_normal((n_windows, dim)).astype(np.float32)
@@ -149,7 +149,7 @@ class TestDictionaryIndex:
     """Test DictionaryIndex data class."""
 
     def _make_index(self, n=100, dim=768):
-        from vltk.embedding.pipeline import DictionaryIndex
+        from sltk.embedding.pipeline import DictionaryIndex
 
         features = torch.randn(n, dim)
         glosses = [f"GLOSS_{i}" for i in range(n)]
@@ -191,7 +191,7 @@ class TestSegmentMatch:
     """Test SegmentMatch data class serialization."""
 
     def _make_match(self):
-        from vltk.embedding.pipeline import SegmentMatch
+        from sltk.embedding.pipeline import SegmentMatch
 
         return SegmentMatch(
             segment_id=1,
@@ -238,7 +238,7 @@ class TestSegmentMatch:
         assert d["top_glosses"][0]["rank"] == 1
 
     def test_to_dict_empty_top_glosses(self):
-        from vltk.embedding.pipeline import SegmentMatch
+        from sltk.embedding.pipeline import SegmentMatch
 
         match = SegmentMatch(
             segment_id=99,
@@ -261,7 +261,7 @@ class TestSpottingResult:
     """Test SpottingResult serialization to JSON and dict."""
 
     def _make_result(self):
-        from vltk.embedding.pipeline import SegmentMatch, SpottingResult
+        from sltk.embedding.pipeline import SegmentMatch, SpottingResult
 
         seg = SegmentMatch(
             segment_id=1,
@@ -312,7 +312,7 @@ class TestSpottingResult:
         assert d["segments"][0]["segment_id"] == 1
 
     def test_empty_segments(self, tmp_path):
-        from vltk.embedding.pipeline import SpottingResult
+        from sltk.embedding.pipeline import SpottingResult
 
         result = SpottingResult(segments=[], metadata={"top_k": 10})
         out = tmp_path / "empty.json"
@@ -343,20 +343,20 @@ class TestPoolingMethods:
         return torch.rand(10)
 
     def test_pool_middle_shape(self, features_10x768):
-        from vltk.embedding.pipeline import pool_middle
+        from sltk.embedding.pipeline import pool_middle
 
         result = pool_middle(features_10x768)
         assert result.shape == (768,), f"Expected (768,), got {result.shape}"
 
     def test_pool_middle_selects_center(self, features_10x768):
-        from vltk.embedding.pipeline import pool_middle
+        from sltk.embedding.pipeline import pool_middle
 
         result = pool_middle(features_10x768)
         expected = features_10x768[5]  # 10 // 2 = 5
         assert torch.equal(result, expected), "pool_middle did not select index 5"
 
     def test_pool_middle_odd_count(self):
-        from vltk.embedding.pipeline import pool_middle
+        from sltk.embedding.pipeline import pool_middle
 
         features = torch.randn(7, 768)
         result = pool_middle(features)
@@ -364,40 +364,40 @@ class TestPoolingMethods:
         assert torch.equal(result, expected)
 
     def test_pool_middle_single_window(self):
-        from vltk.embedding.pipeline import pool_middle
+        from sltk.embedding.pipeline import pool_middle
 
         features = torch.randn(1, 768)
         result = pool_middle(features)
         assert torch.equal(result, features[0])
 
     def test_pool_max_shape(self, features_10x768):
-        from vltk.embedding.pipeline import pool_max
+        from sltk.embedding.pipeline import pool_max
 
         result = pool_max(features_10x768)
         assert result.shape == (768,)
 
     def test_pool_max_values(self, features_10x768):
-        from vltk.embedding.pipeline import pool_max
+        from sltk.embedding.pipeline import pool_max
 
         result = pool_max(features_10x768)
         expected = features_10x768.max(dim=0).values
         assert torch.allclose(result, expected)
 
     def test_pool_mean_shape(self, features_10x768):
-        from vltk.embedding.pipeline import pool_mean
+        from sltk.embedding.pipeline import pool_mean
 
         result = pool_mean(features_10x768)
         assert result.shape == (768,)
 
     def test_pool_mean_values(self, features_10x768):
-        from vltk.embedding.pipeline import pool_mean
+        from sltk.embedding.pipeline import pool_mean
 
         result = pool_mean(features_10x768)
         expected = features_10x768.mean(dim=0)
         assert torch.allclose(result, expected)
 
     def test_all_pooling_methods_registered(self):
-        from vltk.embedding.pipeline import POOLING_METHODS
+        from sltk.embedding.pipeline import POOLING_METHODS
 
         expected = {
             "middle",
@@ -419,39 +419,39 @@ class TestSegmentPooling:
         return torch.randn(5, 100)
 
     def test_segment_pool_max_shape(self, sims_5x100):
-        from vltk.embedding.pipeline import segment_pool_max
+        from sltk.embedding.pipeline import segment_pool_max
 
         result = segment_pool_max(sims_5x100)
         assert result.shape == (100,)
 
     def test_segment_pool_max_values(self, sims_5x100):
-        from vltk.embedding.pipeline import segment_pool_max
+        from sltk.embedding.pipeline import segment_pool_max
 
         result = segment_pool_max(sims_5x100)
         expected = sims_5x100.max(dim=0).values
         assert torch.allclose(result, expected)
 
     def test_segment_pool_mean_shape(self, sims_5x100):
-        from vltk.embedding.pipeline import segment_pool_mean
+        from sltk.embedding.pipeline import segment_pool_mean
 
         result = segment_pool_mean(sims_5x100)
         assert result.shape == (100,)
 
     def test_segment_pool_mean_values(self, sims_5x100):
-        from vltk.embedding.pipeline import segment_pool_mean
+        from sltk.embedding.pipeline import segment_pool_mean
 
         result = segment_pool_mean(sims_5x100)
         expected = sims_5x100.mean(dim=0)
         assert torch.allclose(result, expected)
 
     def test_segment_pool_softmax_shape(self, sims_5x100):
-        from vltk.embedding.pipeline import segment_pool_softmax
+        from sltk.embedding.pipeline import segment_pool_softmax
 
         result = segment_pool_softmax(sims_5x100)
         assert result.shape == (100,)
 
     def test_segment_pool_softmax_single_window(self):
-        from vltk.embedding.pipeline import segment_pool_softmax
+        from sltk.embedding.pipeline import segment_pool_softmax
 
         sims = torch.randn(1, 50)
         result = segment_pool_softmax(sims)
@@ -459,7 +459,7 @@ class TestSegmentPooling:
         assert torch.allclose(result, sims[0])
 
     def test_all_segment_pooling_registered(self):
-        from vltk.embedding.pipeline import SEGMENT_POOLING
+        from sltk.embedding.pipeline import SEGMENT_POOLING
 
         expected = {"max", "mean", "softmax_weighted"}
         assert set(SEGMENT_POOLING.keys()) == expected
@@ -474,47 +474,47 @@ class TestParseGlossName:
     """Test the parse_gloss_name utility."""
 
     def test_with_numeric_suffix(self):
-        from vltk.embedding.pipeline import parse_gloss_name
+        from sltk.embedding.pipeline import parse_gloss_name
 
         assert parse_gloss_name("ADDRESS2-5675") == "ADDRESS2"
 
     def test_without_suffix(self):
-        from vltk.embedding.pipeline import parse_gloss_name
+        from sltk.embedding.pipeline import parse_gloss_name
 
         assert parse_gloss_name("SIMPLE") == "SIMPLE"
 
     def test_all_numeric(self):
-        from vltk.embedding.pipeline import parse_gloss_name
+        from sltk.embedding.pipeline import parse_gloss_name
 
         assert parse_gloss_name("100") == "100"
 
     def test_hyphenated_gloss_with_suffix(self):
-        from vltk.embedding.pipeline import parse_gloss_name
+        from sltk.embedding.pipeline import parse_gloss_name
 
         assert parse_gloss_name("LOOK-AT-1234") == "LOOK-AT"
 
     def test_single_char_gloss(self):
-        from vltk.embedding.pipeline import parse_gloss_name
+        from sltk.embedding.pipeline import parse_gloss_name
 
         assert parse_gloss_name("A-99") == "A"
 
     def test_empty_string(self):
-        from vltk.embedding.pipeline import parse_gloss_name
+        from sltk.embedding.pipeline import parse_gloss_name
 
         assert parse_gloss_name("") == ""
 
     def test_suffix_is_zero(self):
-        from vltk.embedding.pipeline import parse_gloss_name
+        from sltk.embedding.pipeline import parse_gloss_name
 
         assert parse_gloss_name("HELLO-0") == "HELLO"
 
     def test_no_digits_after_hyphen(self):
-        from vltk.embedding.pipeline import parse_gloss_name
+        from sltk.embedding.pipeline import parse_gloss_name
 
         assert parse_gloss_name("HELLO-WORLD") == "HELLO-WORLD"
 
     def test_mixed_letters_digits_after_hyphen(self):
-        from vltk.embedding.pipeline import parse_gloss_name
+        from sltk.embedding.pipeline import parse_gloss_name
 
         # "X2" is not all digits -> no strip
         assert parse_gloss_name("FOO-X2") == "FOO-X2"
@@ -524,7 +524,7 @@ class TestFindOverlappingWindows:
     """Test vectorized window overlap detection."""
 
     def test_full_overlap(self):
-        from vltk.embedding.pipeline import find_overlapping_windows
+        from sltk.embedding.pipeline import find_overlapping_windows
 
         frame_indices = np.array([0, 4, 8, 12, 16])
         segment_length = 16
@@ -533,7 +533,7 @@ class TestFindOverlappingWindows:
         np.testing.assert_array_equal(result, np.array([0, 1, 2, 3, 4]))
 
     def test_no_overlap(self):
-        from vltk.embedding.pipeline import find_overlapping_windows
+        from sltk.embedding.pipeline import find_overlapping_windows
 
         frame_indices = np.array([0, 4, 8, 12])
         segment_length = 16
@@ -542,7 +542,7 @@ class TestFindOverlappingWindows:
         assert len(result) == 0
 
     def test_partial_overlap(self):
-        from vltk.embedding.pipeline import find_overlapping_windows
+        from sltk.embedding.pipeline import find_overlapping_windows
 
         frame_indices = np.array([0, 4, 8, 12, 16, 20])
         segment_length = 16
@@ -558,7 +558,7 @@ class TestFindOverlappingWindows:
         np.testing.assert_array_equal(result, expected)
 
     def test_single_frame_segment(self):
-        from vltk.embedding.pipeline import find_overlapping_windows
+        from sltk.embedding.pipeline import find_overlapping_windows
 
         frame_indices = np.array([0, 4, 8])
         segment_length = 16
@@ -570,7 +570,7 @@ class TestFindOverlappingWindows:
         np.testing.assert_array_equal(result, np.array([0, 1]))
 
     def test_empty_frame_indices(self):
-        from vltk.embedding.pipeline import find_overlapping_windows
+        from sltk.embedding.pipeline import find_overlapping_windows
 
         frame_indices = np.array([], dtype=np.int64)
         result = find_overlapping_windows(frame_indices, 16, 0, 100)
@@ -581,28 +581,28 @@ class TestFrameToMs:
     """Test frame index to milliseconds conversion."""
 
     def test_zero_frame(self):
-        from vltk.embedding.pipeline import frame_to_ms
+        from sltk.embedding.pipeline import frame_to_ms
 
         assert frame_to_ms(0, 25.0) == 0
 
     def test_one_second_at_25fps(self):
-        from vltk.embedding.pipeline import frame_to_ms
+        from sltk.embedding.pipeline import frame_to_ms
 
         assert frame_to_ms(25, 25.0) == 1000
 
     def test_one_second_at_30fps(self):
-        from vltk.embedding.pipeline import frame_to_ms
+        from sltk.embedding.pipeline import frame_to_ms
 
         assert frame_to_ms(30, 30.0) == 1000
 
     def test_fractional_result_rounds(self):
-        from vltk.embedding.pipeline import frame_to_ms
+        from sltk.embedding.pipeline import frame_to_ms
 
         # frame 1 at 30fps = 33.33... ms -> rounds to 33
         assert frame_to_ms(1, 30.0) == 33
 
     def test_large_frame_index(self):
-        from vltk.embedding.pipeline import frame_to_ms
+        from sltk.embedding.pipeline import frame_to_ms
 
         # 90000 frames at 25 fps = 3600000 ms (1 hour)
         assert frame_to_ms(90000, 25.0) == 3600000
@@ -612,7 +612,7 @@ class TestLoadSegments:
     """Test load_segments JSON loader and grouping."""
 
     def test_load_and_group_by_video_id(self, tmp_path):
-        from vltk.embedding.pipeline import load_segments
+        from sltk.embedding.pipeline import load_segments
 
         segments = [
             {
@@ -644,7 +644,7 @@ class TestLoadSegments:
         assert len(result["video_B"]) == 1
 
     def test_segments_sorted_by_id(self, tmp_path):
-        from vltk.embedding.pipeline import load_segments
+        from sltk.embedding.pipeline import load_segments
 
         segments = [
             {
@@ -669,7 +669,7 @@ class TestLoadSegments:
         assert result["v"][1]["segment_id"] == 3
 
     def test_empty_segments_file(self, tmp_path):
-        from vltk.embedding.pipeline import load_segments
+        from sltk.embedding.pipeline import load_segments
 
         path = tmp_path / "empty.json"
         with open(path, "w") as f:
@@ -688,7 +688,7 @@ class TestFrameTransform:
     """Test FrameTransform preprocessing."""
 
     def test_output_shape_standard(self):
-        from vltk.embedding.pipeline import FrameTransform
+        from sltk.embedding.pipeline import FrameTransform
 
         ft = FrameTransform()
         frame = np.random.default_rng(42).integers(0, 255, (480, 640, 3), dtype=np.uint8)
@@ -696,7 +696,7 @@ class TestFrameTransform:
         assert result.shape == (3, 224, 224), f"Expected (3, 224, 224), got {result.shape}"
 
     def test_output_dtype_float32(self):
-        from vltk.embedding.pipeline import FrameTransform
+        from sltk.embedding.pipeline import FrameTransform
 
         ft = FrameTransform()
         frame = np.random.default_rng(42).integers(0, 255, (480, 640, 3), dtype=np.uint8)
@@ -704,7 +704,7 @@ class TestFrameTransform:
         assert result.dtype == torch.float32
 
     def test_output_normalized_range(self):
-        from vltk.embedding.pipeline import FrameTransform
+        from sltk.embedding.pipeline import FrameTransform
 
         ft = FrameTransform()
         # All-white frame -> after ImageNet norm, values should be finite
@@ -713,7 +713,7 @@ class TestFrameTransform:
         assert torch.isfinite(result).all()
 
     def test_square_input(self):
-        from vltk.embedding.pipeline import FrameTransform
+        from sltk.embedding.pipeline import FrameTransform
 
         ft = FrameTransform()
         frame = np.zeros((224, 224, 3), dtype=np.uint8)
@@ -721,7 +721,7 @@ class TestFrameTransform:
         assert result.shape == (3, 224, 224)
 
     def test_small_input_upscaled(self):
-        from vltk.embedding.pipeline import FrameTransform
+        from sltk.embedding.pipeline import FrameTransform
 
         ft = FrameTransform()
         frame = np.zeros((32, 32, 3), dtype=np.uint8)
@@ -739,7 +739,7 @@ class TestVideoSegmentDatasetStartIndices:
 
     def test_normal_video(self):
         """100 frames, stride=4, segment_length=16: indices from 0 to 84."""
-        from vltk.embedding.pipeline import VideoSegmentDataset
+        from sltk.embedding.pipeline import VideoSegmentDataset
 
         with patch.object(VideoSegmentDataset, "__init__", lambda self: None):
             ds = VideoSegmentDataset.__new__(VideoSegmentDataset)
@@ -757,7 +757,7 @@ class TestVideoSegmentDatasetStartIndices:
 
     def test_short_video_padded(self):
         """Video shorter than segment_length with pad_short=True."""
-        from vltk.embedding.pipeline import VideoSegmentDataset
+        from sltk.embedding.pipeline import VideoSegmentDataset
 
         with patch.object(VideoSegmentDataset, "__init__", lambda self: None):
             ds = VideoSegmentDataset.__new__(VideoSegmentDataset)
@@ -771,7 +771,7 @@ class TestVideoSegmentDatasetStartIndices:
 
     def test_short_video_no_pad(self):
         """Video shorter than segment_length with pad_short=False."""
-        from vltk.embedding.pipeline import VideoSegmentDataset
+        from sltk.embedding.pipeline import VideoSegmentDataset
 
         with patch.object(VideoSegmentDataset, "__init__", lambda self: None):
             ds = VideoSegmentDataset.__new__(VideoSegmentDataset)
@@ -784,7 +784,7 @@ class TestVideoSegmentDatasetStartIndices:
         assert indices == [], f"Expected [], got {indices}"
 
     def test_zero_frames(self):
-        from vltk.embedding.pipeline import VideoSegmentDataset
+        from sltk.embedding.pipeline import VideoSegmentDataset
 
         with patch.object(VideoSegmentDataset, "__init__", lambda self: None):
             ds = VideoSegmentDataset.__new__(VideoSegmentDataset)
@@ -798,7 +798,7 @@ class TestVideoSegmentDatasetStartIndices:
 
     def test_exact_segment_length(self):
         """Video exactly segment_length frames."""
-        from vltk.embedding.pipeline import VideoSegmentDataset
+        from sltk.embedding.pipeline import VideoSegmentDataset
 
         with patch.object(VideoSegmentDataset, "__init__", lambda self: None):
             ds = VideoSegmentDataset.__new__(VideoSegmentDataset)
@@ -812,7 +812,7 @@ class TestVideoSegmentDatasetStartIndices:
 
     def test_stride1_includes_last(self):
         """Stride=1, 20 frames: should include index 4 as last_valid."""
-        from vltk.embedding.pipeline import VideoSegmentDataset
+        from sltk.embedding.pipeline import VideoSegmentDataset
 
         with patch.object(VideoSegmentDataset, "__init__", lambda self: None):
             ds = VideoSegmentDataset.__new__(VideoSegmentDataset)
@@ -835,37 +835,37 @@ class TestVideoSegmentDatasetStartIndices:
 class TestSignRepPipelineInit:
     """Test pipeline initialization with mocked model loading."""
 
-    @patch("vltk.embedding.pipeline.load_model")
+    @patch("sltk.embedding.pipeline.load_model")
     def test_cuda_fallback_to_cpu(self, mock_load_model):
         """When CUDA unavailable, should fall back to CPU."""
         mock_model = MagicMock()
         mock_load_model.return_value = mock_model
 
         with patch("torch.cuda.is_available", return_value=False):
-            from vltk.embedding.pipeline import SignRepPipeline
+            from sltk.embedding.pipeline import SignRepPipeline
 
             pipe = SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cuda")
 
         assert str(pipe.device) == "cpu"
         assert pipe.amp is False  # AMP disabled on CPU
 
-    @patch("vltk.embedding.pipeline.load_model")
+    @patch("sltk.embedding.pipeline.load_model")
     def test_explicit_cpu(self, mock_load_model):
         mock_model = MagicMock()
         mock_load_model.return_value = mock_model
 
-        from vltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepPipeline
 
         pipe = SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
         assert str(pipe.device) == "cpu"
         assert pipe.amp is False
 
-    @patch("vltk.embedding.pipeline.load_model")
+    @patch("sltk.embedding.pipeline.load_model")
     def test_default_params(self, mock_load_model):
         mock_model = MagicMock()
         mock_load_model.return_value = mock_model
 
-        from vltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepPipeline
 
         pipe = SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
         assert pipe.batch_size == 8
@@ -873,25 +873,25 @@ class TestSignRepPipelineInit:
         assert pipe.preload is False
         assert pipe.active_index == 1
 
-    @patch("vltk.embedding.pipeline.load_model")
+    @patch("sltk.embedding.pipeline.load_model")
     def test_checkpoint_none_requires_weights(self, mock_load_model):
         """When checkpoint=None, should use get_weight_path; FileNotFoundError if missing."""
-        from vltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepPipeline
 
-        with patch("vltk.extraction.weights.get_weight_path", return_value=None):
+        with patch("sltk.extraction.weights.get_weight_path", return_value=None):
             with pytest.raises(FileNotFoundError, match="SignRep checkpoint not found"):
                 SignRepPipeline(checkpoint=None, device="cpu")
 
-    @patch("vltk.embedding.pipeline.load_model")
+    @patch("sltk.embedding.pipeline.load_model")
     def test_checkpoint_none_resolves_from_weights(self, mock_load_model):
         """When checkpoint=None, should use path from get_weight_path."""
         mock_model = MagicMock()
         mock_load_model.return_value = mock_model
 
-        from vltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepPipeline
 
         fake_path = Path("/resolved/ckpt.pt")
-        with patch("vltk.extraction.weights.get_weight_path", return_value=fake_path):
+        with patch("sltk.extraction.weights.get_weight_path", return_value=fake_path):
             pipe = SignRepPipeline(checkpoint=None, device="cpu")
 
         mock_load_model.assert_called_once_with(str(fake_path), pipe.device)
@@ -907,18 +907,18 @@ class TestGetPipeline:
 
     def _reset_singleton(self):
         """Reset the module-level singleton state."""
-        import vltk.embedding.pipeline as mod
+        import sltk.embedding.pipeline as mod
 
         mod._pipeline = None
         mod._pipeline_error = None
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_returns_same_instance(self, mock_cls):
         self._reset_singleton()
         mock_instance = MagicMock()
         mock_cls.return_value = mock_instance
 
-        from vltk.embedding.pipeline import get_pipeline
+        from sltk.embedding.pipeline import get_pipeline
 
         try:
             p1 = get_pipeline(device="cpu")
@@ -927,12 +927,12 @@ class TestGetPipeline:
         finally:
             self._reset_singleton()
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_construction_failure_cached(self, mock_cls):
         self._reset_singleton()
         mock_cls.side_effect = RuntimeError("GPU on fire")
 
-        from vltk.embedding.pipeline import get_pipeline
+        from sltk.embedding.pipeline import get_pipeline
 
         try:
             with pytest.raises(RuntimeError, match="GPU on fire"):
@@ -943,14 +943,14 @@ class TestGetPipeline:
         finally:
             self._reset_singleton()
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_thread_safety(self, mock_cls):
         """Verify only one pipeline instance is created from multiple threads."""
         self._reset_singleton()
         mock_instance = MagicMock()
         mock_cls.return_value = mock_instance
 
-        from vltk.embedding.pipeline import get_pipeline
+        from sltk.embedding.pipeline import get_pipeline
 
         results = []
         errors = []
@@ -986,7 +986,7 @@ class TestRemapClassifierCheckpoint:
     """Test _remap_classifier_checkpoint key remapping."""
 
     def test_strips_backbone_prefix(self):
-        from vltk.embedding.pipeline import _remap_classifier_checkpoint
+        from sltk.embedding.pipeline import _remap_classifier_checkpoint
 
         state = {
             "backbone.backbone.layer1.weight": torch.tensor([1.0]),
@@ -999,7 +999,7 @@ class TestRemapClassifierCheckpoint:
         assert "classifier.weight" not in remapped
 
     def test_skips_non_backbone_keys(self):
-        from vltk.embedding.pipeline import _remap_classifier_checkpoint
+        from sltk.embedding.pipeline import _remap_classifier_checkpoint
 
         state = {
             "head.weight": torch.tensor([1.0]),
@@ -1017,12 +1017,12 @@ class TestRemapClassifierCheckpoint:
 class TestLoadDictionary:
     """Test SignRepPipeline.load_dictionary with synthetic data."""
 
-    @patch("vltk.embedding.pipeline.load_model")
+    @patch("sltk.embedding.pipeline.load_model")
     def _make_pipeline(self, mock_load_model):
         mock_model = MagicMock()
         mock_load_model.return_value = mock_model
 
-        from vltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepPipeline
 
         return SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
 
@@ -1142,17 +1142,17 @@ class TestLoadDictionary:
 class TestSpotMethod:
     """Test spot() with in-memory features and dictionary."""
 
-    @patch("vltk.embedding.pipeline.load_model")
+    @patch("sltk.embedding.pipeline.load_model")
     def _make_pipeline(self, mock_load_model):
         mock_model = MagicMock()
         mock_load_model.return_value = mock_model
 
-        from vltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepPipeline
 
         return SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
 
     def _make_continuous(self, n_windows=20, fps=25.0, stride=4):
-        from vltk.embedding.pipeline import ContinuousResult
+        from sltk.embedding.pipeline import ContinuousResult
 
         rng = np.random.default_rng(42)
         features = rng.standard_normal((n_windows, 768)).astype(np.float32)
@@ -1169,7 +1169,7 @@ class TestSpotMethod:
         )
 
     def _make_dictionary(self, n_dict=50, dim=768):
-        from vltk.embedding.pipeline import DictionaryIndex
+        from sltk.embedding.pipeline import DictionaryIndex
 
         feats = torch.randn(n_dict, dim)
         feats = torch.nn.functional.normalize(feats, dim=1)
@@ -1302,7 +1302,7 @@ class TestSpotMethod:
 
     def test_spot_all_segment_pooling_methods(self):
         """All registered segment pooling methods should produce valid results."""
-        from vltk.embedding.pipeline import SEGMENT_POOLING
+        from sltk.embedding.pipeline import SEGMENT_POOLING
 
         pipe = self._make_pipeline()
         continuous = self._make_continuous()
@@ -1331,12 +1331,12 @@ class TestSpotMethod:
 class TestExtractDictionaryErrors:
     """Test error handling in extract_dictionary with mocked internals."""
 
-    @patch("vltk.embedding.pipeline.load_model")
+    @patch("sltk.embedding.pipeline.load_model")
     def _make_pipeline(self, mock_load_model):
         mock_model = MagicMock()
         mock_load_model.return_value = mock_model
 
-        from vltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepPipeline
 
         return SignRepPipeline(checkpoint="/fake/ckpt.pt", device="cpu")
 
@@ -1386,7 +1386,7 @@ class TestBuildMetadata:
     """Test metadata builder for spotting results."""
 
     def test_metadata_structure(self):
-        from vltk.embedding.pipeline import DictionaryIndex, SignRepPipeline
+        from sltk.embedding.pipeline import DictionaryIndex, SignRepPipeline
 
         idx = DictionaryIndex(
             features=torch.randn(10, 768),
@@ -1418,19 +1418,19 @@ class TestSignRepEmbedderBackwardCompat:
 
     def test_lazy_load_default(self):
         """Pipeline should not be loaded until first use."""
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.signrep import SignRepEmbedder
 
         embedder = SignRepEmbedder(lazy_load=True)
         assert not embedder.is_loaded()
 
     def test_embedding_dim(self):
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.signrep import SignRepEmbedder
 
         embedder = SignRepEmbedder(lazy_load=True)
         assert embedder.embedding_dim == 768
 
     def test_config_defaults(self):
-        from vltk.embedding.signrep import SignRepConfig
+        from sltk.embedding.signrep import SignRepConfig
 
         config = SignRepConfig()
         assert config.out_dim == 768
@@ -1443,10 +1443,10 @@ class TestSignRepEmbedderBackwardCompat:
         assert config.amp is True
         assert config.preload is False
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_embed_video_returns_768_array(self, mock_pipeline_cls):
-        from vltk.embedding.pipeline import DictionaryResult
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.pipeline import DictionaryResult
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline_cls.return_value = mock_pipeline
@@ -1469,10 +1469,10 @@ class TestSignRepEmbedderBackwardCompat:
         assert result.shape == (768,)
         np.testing.assert_array_equal(result, feature)
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_aggregation_mapping(self, mock_pipeline_cls):
-        from vltk.embedding.pipeline import DictionaryResult
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.pipeline import DictionaryResult
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline_cls.return_value = mock_pipeline
@@ -1505,10 +1505,10 @@ class TestSignRepEmbedderBackwardCompat:
                 f"got '{actual_method}'"
             )
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_embed_video_return_all_segments(self, mock_pipeline_cls):
-        from vltk.embedding.pipeline import DictionaryResult
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.pipeline import DictionaryResult
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline_cls.return_value = mock_pipeline
@@ -1535,9 +1535,9 @@ class TestSignRepEmbedderBackwardCompat:
         assert result["num_segments"] == 5
         np.testing.assert_array_equal(result["segments"], all_feats)
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_pipeline_property(self, mock_pipeline_cls):
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline_cls.return_value = mock_pipeline
@@ -1549,10 +1549,10 @@ class TestSignRepEmbedderBackwardCompat:
         assert p is mock_pipeline
         assert embedder.is_loaded()
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_embed_videos_batch(self, mock_pipeline_cls):
-        from vltk.embedding.pipeline import DictionaryResult
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.pipeline import DictionaryResult
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline_cls.return_value = mock_pipeline
@@ -1574,9 +1574,9 @@ class TestSignRepEmbedderBackwardCompat:
         assert "/a.mp4" in results
         assert "/b.mp4" in results
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_embed_videos_handles_failure(self, mock_pipeline_cls):
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline_cls.return_value = mock_pipeline
@@ -1586,10 +1586,10 @@ class TestSignRepEmbedderBackwardCompat:
         results = embedder.embed_videos(["/bad.mp4"], show_progress=False)
         assert results["/bad.mp4"] is None
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_embed_frames_with_mock_pipeline(self, mock_pipeline_cls):
         """Test embed_frames by injecting mock pipeline and model."""
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline.device = torch.device("cpu")
@@ -1612,10 +1612,10 @@ class TestSignRepEmbedderBackwardCompat:
         assert isinstance(result, np.ndarray)
         assert result.shape == (768,)
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_embed_frames_too_short_raises(self, mock_pipeline_cls):
         """Frames fewer than segment_length should raise ValueError."""
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline.device = torch.device("cpu")
@@ -1630,10 +1630,10 @@ class TestSignRepEmbedderBackwardCompat:
         with pytest.raises(ValueError, match="Video too short"):
             embedder.embed_frames(frames)
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_embed_frames_return_all_segments(self, mock_pipeline_cls):
         """return_all_segments=True returns dict with expected keys."""
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline.device = torch.device("cpu")
@@ -1659,10 +1659,10 @@ class TestSignRepEmbedderBackwardCompat:
         assert result["embedding"].shape == (768,)
         assert result["num_segments"] > 0
 
-    @patch("vltk.embedding.pipeline.SignRepPipeline")
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
     def test_embed_frames_invalid_aggregation(self, mock_pipeline_cls):
         """Invalid aggregation should raise ValueError."""
-        from vltk.embedding.signrep import SignRepEmbedder
+        from sltk.embedding.signrep import SignRepEmbedder
 
         mock_pipeline = MagicMock()
         mock_pipeline.device = torch.device("cpu")
@@ -1692,17 +1692,17 @@ class TestConstants:
     """Verify public constants have expected values."""
 
     def test_feature_dim(self):
-        from vltk.embedding.pipeline import FEATURE_DIM
+        from sltk.embedding.pipeline import FEATURE_DIM
 
         assert FEATURE_DIM == 768
 
     def test_segment_length(self):
-        from vltk.embedding.pipeline import SEGMENT_LENGTH
+        from sltk.embedding.pipeline import SEGMENT_LENGTH
 
         assert SEGMENT_LENGTH == 16
 
     def test_video_extensions(self):
-        from vltk.embedding.pipeline import VIDEO_EXTENSIONS
+        from sltk.embedding.pipeline import VIDEO_EXTENSIONS
 
         assert ".mp4" in VIDEO_EXTENSIONS
         assert ".avi" in VIDEO_EXTENSIONS

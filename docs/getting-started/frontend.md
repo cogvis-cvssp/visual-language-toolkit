@@ -1,12 +1,12 @@
 # Frontend Application
 
-VLTK includes a web-based frontend for interactive visualization and analysis. This guide covers installation, configuration, and usage.
+SLTK includes a web-based frontend for interactive visualization and analysis. This guide covers installation, configuration, and usage.
 
 ## Prerequisites
 
 - **Node.js** 18.0 or higher
 - **npm** or **yarn** package manager
-- **VLTK API server** running (see [API Setup](#starting-the-backend))
+- **SLTK API server** running (see [API Setup](#starting-the-backend))
 
 Verify your Node.js installation:
 
@@ -40,20 +40,20 @@ This installs all required packages including:
 
 ### Starting the Backend
 
-The frontend requires the VLTK API server. Start it first:
+The frontend requires the SLTK API server. Start it first:
 
 ```bash
 # Using uvicorn (recommended)
-uvicorn vltk.api.main:app --host 0.0.0.0 --port 8000
+uvicorn sltk.api.main:app --host 0.0.0.0 --port 8000
 
 # With auto-reload for development
-uvicorn vltk.api.main:app --reload --port 8000
+uvicorn sltk.api.main:app --reload --port 8000
 ```
 
 Make sure you have the API dependencies installed:
 
 ```bash
-pip install vltk[api]
+pip install sltk[api]
 # or
 pip install fastapi uvicorn
 ```

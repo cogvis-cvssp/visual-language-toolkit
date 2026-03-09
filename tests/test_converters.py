@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from vltk.io.annotations import SCHEMA_VERSION, read_unified_annotation
-from vltk.io.converters import (
+from sltk.io.annotations import SCHEMA_VERSION, read_unified_annotation
+from sltk.io.converters import (
     _parse_timecode,
     _parse_vtt,
     _sanitize_filename,

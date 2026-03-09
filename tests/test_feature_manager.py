@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import pytest
 
-from vltk.data.feature_manager import (
+from sltk.data.feature_manager import (
     FEATURE_DEPENDENCIES,
     ExtractionPlan,
     ExtractionStep,
@@ -78,7 +78,7 @@ class TestFeatureConnectionConfig:
     def test_save_and_load(self, tmp_path):
         """Test saving and loading config."""
         # Patch config dir to use temp directory
-        with patch("vltk.data.feature_manager.get_config_dir", return_value=tmp_path):
+        with patch("sltk.data.feature_manager.get_config_dir", return_value=tmp_path):
             source = FeatureSource(path="/path", feature_types=["wilor"])
             config = FeatureConnectionConfig(
                 dataset_name="test_dataset",
@@ -93,7 +93,7 @@ class TestFeatureConnectionConfig:
 
     def test_load_nonexistent(self, tmp_path):
         """Test loading nonexistent config."""
-        with patch("vltk.data.feature_manager.get_config_dir", return_value=tmp_path):
+        with patch("sltk.data.feature_manager.get_config_dir", return_value=tmp_path):
             loaded = FeatureConnectionConfig.load("nonexistent")
             assert loaded is None
 
@@ -177,8 +177,8 @@ class TestFeatureConnectionManager:
     @pytest.fixture
     def manager(self, tmp_path):
         """Create a manager with temp directories."""
-        with patch("vltk.data.feature_manager.get_config_dir", return_value=tmp_path / "configs"):
-            with patch("vltk.data.feature_manager.get_cache_dir", return_value=tmp_path / "cache"):
+        with patch("sltk.data.feature_manager.get_config_dir", return_value=tmp_path / "configs"):
+            with patch("sltk.data.feature_manager.get_cache_dir", return_value=tmp_path / "cache"):
                 (tmp_path / "configs").mkdir()
                 (tmp_path / "cache").mkdir()
                 yield FeatureConnectionManager()

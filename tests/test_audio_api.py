@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from vltk.api.main import app
+from sltk.api.main import app
 
 client = TestClient(app)
 
@@ -310,7 +310,7 @@ class TestComputePeaks:
 
     def test_simple_peaks(self):
         """Known input produces expected peak values."""
-        from vltk.api.routers.audio import _compute_peaks
+        from sltk.api.routers.audio import _compute_peaks
 
         # 8 samples -> 2 peaks (window=4)
         samples = np.array([-1.0, 0.5, 0.0, 0.8, -0.3, 0.2, -0.9, 1.0], dtype=np.float32)
@@ -326,14 +326,14 @@ class TestComputePeaks:
 
     def test_empty_bytes(self):
         """Empty input returns empty peaks."""
-        from vltk.api.routers.audio import _compute_peaks
+        from sltk.api.routers.audio import _compute_peaks
 
         peaks = _compute_peaks(b"", 100)
         assert peaks == []
 
     def test_more_peaks_than_samples(self):
         """Requesting more peaks than samples clamps to sample count."""
-        from vltk.api.routers.audio import _compute_peaks
+        from sltk.api.routers.audio import _compute_peaks
 
         samples = np.array([0.5, -0.5], dtype=np.float32)
         peaks = _compute_peaks(samples.tobytes(), 1000)
@@ -342,7 +342,7 @@ class TestComputePeaks:
 
     def test_single_peak(self):
         """Single peak covers all samples."""
-        from vltk.api.routers.audio import _compute_peaks
+        from sltk.api.routers.audio import _compute_peaks
 
         samples = np.array([0.1, -0.2, 0.3, -0.4], dtype=np.float32)
         peaks = _compute_peaks(samples.tobytes(), 1)
@@ -352,7 +352,7 @@ class TestComputePeaks:
 
     def test_silence_produces_zero_peaks(self):
         """All-zero audio produces zero peaks."""
-        from vltk.api.routers.audio import _compute_peaks
+        from sltk.api.routers.audio import _compute_peaks
 
         samples = np.zeros(1000, dtype=np.float32)
         peaks = _compute_peaks(samples.tobytes(), 10)

@@ -1,6 +1,6 @@
 # Installation
 
-This guide covers how to install VLTK and its dependencies.
+This guide covers how to install SLTK and its dependencies.
 
 ## Requirements
 
@@ -12,25 +12,25 @@ This guide covers how to install VLTK and its dependencies.
 ### From PyPI (Recommended)
 
 ```bash
-pip install vltk
+pip install sltk
 ```
 
 ### From Source
 
 ```bash
-git clone https://github.com/YOUR-ORG/vltk.git  # TODO: Update when published
-cd vltk
+git clone https://github.com/YOUR-ORG/sltk.git  # TODO: Update when published
+cd sltk
 pip install -e .
 ```
 
 ## Installation Options
 
-VLTK supports optional dependencies for different use cases:
+SLTK supports optional dependencies for different use cases:
 
 ### Core Only (Minimal)
 
 ```bash
-pip install vltk
+pip install sltk
 ```
 
 This installs:
@@ -42,7 +42,7 @@ This installs:
 ### With Pose Extraction
 
 ```bash
-pip install vltk[extraction]
+pip install sltk[extraction]
 ```
 
 Adds:
@@ -54,7 +54,7 @@ Adds:
 ### With ML Tools
 
 ```bash
-pip install vltk[ml]
+pip install sltk[ml]
 ```
 
 Adds:
@@ -66,7 +66,7 @@ Adds:
 ### Full Installation
 
 ```bash
-pip install vltk[all]
+pip install sltk[all]
 ```
 
 Installs all optional dependencies.
@@ -74,7 +74,7 @@ Installs all optional dependencies.
 ### Development Installation
 
 ```bash
-pip install vltk[dev]
+pip install sltk[dev]
 ```
 
 Adds:
@@ -91,31 +91,31 @@ For GPU-accelerated pose extraction:
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-pip install vltk[extraction]
+pip install sltk[extraction]
 ```
 
 ### ROCm (AMD)
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm5.4.2
-pip install vltk[extraction]
+pip install sltk[extraction]
 ```
 
 ## Verify Installation
 
 ```python
-import vltk
+import sltk
 
 # Check version
-print(f"VLTK version: {vltk.__version__}")
+print(f"SLTK version: {sltk.__version__}")
 
 # Check available modules
-from vltk.data.datasets import list_datasets
+from sltk.data.datasets import list_datasets
 print(f"Available datasets: {list_datasets()}")
 
 # Test extraction (if installed)
 try:
-    from vltk.extraction import MediaPipeExtractor
+    from sltk.extraction import MediaPipeExtractor
     print("MediaPipe extraction: Available")
 except ImportError:
     print("MediaPipe extraction: Not installed")
@@ -123,7 +123,7 @@ except ImportError:
 
 **Expected output:**
 ```
-VLTK version: 0.1.0
+SLTK version: 0.1.0
 Available datasets: ['wlasl', 'asl_citizen', 'how2sign', 'bslcp', 'bobsl', 'phoenix', 'csl_daily', 'ytsl', 'asldict']
 MediaPipe extraction: Available
 ```
@@ -147,7 +147,7 @@ brew install opencv
 WiLoR models are downloaded automatically on first use. If you're behind a firewall:
 
 ```python
-from vltk.extraction import WiLoRExtractor
+from sltk.extraction import WiLoRExtractor
 
 # Set custom model path
 extractor = WiLoRExtractor(model_path="/path/to/models")
@@ -158,7 +158,7 @@ extractor = WiLoRExtractor(model_path="/path/to/models")
 For processing large videos:
 
 ```python
-from vltk.extraction import MediaPipeExtractor
+from sltk.extraction import MediaPipeExtractor
 
 # Process in batches
 extractor = MediaPipeExtractor(batch_size=32)
@@ -167,4 +167,4 @@ extractor = MediaPipeExtractor(batch_size=32)
 ## Next Steps
 
 - [Quick Start Guide](quickstart.md) - Load your first dataset
-- [Configuration](configuration.md) - Configure VLTK settings
+- [Configuration](configuration.md) - Configure SLTK settings

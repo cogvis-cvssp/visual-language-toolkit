@@ -1,1 +1,1 @@
-"""Tests for VLTK."""
+"""Tests for SLTK."""

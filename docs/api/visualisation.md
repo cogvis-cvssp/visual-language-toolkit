@@ -4,7 +4,7 @@ Visualization tools for poses, segments, and analysis results.
 
 ## Overview
 
-VLTK provides visualization functions for:
+SLTK provides visualization functions for:
 
 | Category | Functions | Description |
 |----------|-----------|-------------|
@@ -19,8 +19,8 @@ VLTK provides visualization functions for:
 ### Single Frame
 
 ```python
-from vltk.visualisation import plot_pose_2d
-from vltk.io import load_poses_h5
+from sltk.visualisation import plot_pose_2d
+from sltk.io import load_poses_h5
 
 poses = load_poses_h5("video.h5")
 
@@ -37,7 +37,7 @@ fig.savefig("pose_frame.png")
 ### Pose Sequence
 
 ```python
-from vltk.visualisation import plot_pose_sequence
+from sltk.visualisation import plot_pose_sequence
 
 # Plot multiple frames as grid
 fig = plot_pose_sequence(
@@ -52,7 +52,7 @@ fig.savefig("pose_sequence.png")
 ### Hand Keypoints
 
 ```python
-from vltk.visualisation import plot_hand_keypoints
+from sltk.visualisation import plot_hand_keypoints
 
 # Visualize hand landmarks
 fig = plot_hand_keypoints(
@@ -68,7 +68,7 @@ fig = plot_hand_keypoints(
 Overlay skeleton on video:
 
 ```python
-from vltk.visualisation import create_pose_video
+from sltk.visualisation import create_pose_video
 
 create_pose_video(
     video_path="input.mp4",
@@ -88,8 +88,8 @@ create_pose_video(
 ### Timeline View
 
 ```python
-from vltk.visualisation import plot_segments
-from vltk.io import read_eaf
+from sltk.visualisation import plot_segments
+from sltk.io import read_eaf
 
 segments = read_eaf("annotations.eaf")
 
@@ -107,7 +107,7 @@ fig.savefig("timeline.png")
 ### Compare Predictions to Ground Truth
 
 ```python
-from vltk.visualisation import plot_segment_comparison
+from sltk.visualisation import plot_segment_comparison
 
 predictions = read_eaf("predicted.eaf")
 references = read_eaf("ground_truth.eaf")
@@ -129,8 +129,8 @@ fig.savefig("comparison.png")
 ### Vocabulary Distribution
 
 ```python
-from vltk.visualisation import plot_vocabulary_distribution
-from vltk.analysis import lexical_statistics
+from sltk.visualisation import plot_vocabulary_distribution
+from sltk.analysis import lexical_statistics
 
 stats = lexical_statistics(segments_by_file)
 
@@ -146,8 +146,8 @@ fig.savefig("vocabulary.png")
 ### Embedding Clusters
 
 ```python
-from vltk.visualisation import plot_embedding_clusters
-from vltk.analysis import cluster_embeddings, reduce_dimensions
+from sltk.visualisation import plot_embedding_clusters
+from sltk.analysis import cluster_embeddings, reduce_dimensions
 
 # Cluster embeddings
 result = cluster_embeddings(embeddings, sample_ids, method="hdbscan")
@@ -168,8 +168,8 @@ fig.savefig("clusters.png")
 ### Duration Histogram
 
 ```python
-from vltk.visualisation import plot_duration_histogram
-from vltk.analysis import analyze_duration_patterns
+from sltk.visualisation import plot_duration_histogram
+from sltk.analysis import analyze_duration_patterns
 
 durations = analyze_duration_patterns(segments_by_file)
 
@@ -190,8 +190,8 @@ fig.savefig("durations.png")
 
 ```python
 from pathlib import Path
-from vltk.visualisation import plot_segments, plot_pose_sequence
-from vltk.io import read_eaf, load_poses_h5
+from sltk.visualisation import plot_segments, plot_pose_sequence
+from sltk.io import read_eaf, load_poses_h5
 
 output_dir = Path("figures/")
 output_dir.mkdir(exist_ok=True)
@@ -216,8 +216,8 @@ for eaf_file in Path("annotations/").glob("*.eaf"):
 ```python
 # In Jupyter notebook
 import matplotlib.pyplot as plt
-from vltk.visualisation import plot_pose_2d
-from vltk.io import load_poses_h5
+from sltk.visualisation import plot_pose_2d
+from sltk.io import load_poses_h5
 
 poses = load_poses_h5("video.h5")
 
@@ -238,7 +238,7 @@ def show_frame(frame):
 ### Color Schemes
 
 ```python
-from vltk.visualisation import plot_segments
+from sltk.visualisation import plot_segments
 
 # Custom colors per tier
 colors = {

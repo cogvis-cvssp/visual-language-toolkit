@@ -8,9 +8,9 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from vltk.api.main import app
-from vltk.data.core import Segment, SegmentList
-from vltk.io.elan import write_eaf
+from sltk.api.main import app
+from sltk.data.core import Segment, SegmentList
+from sltk.io.elan import write_eaf
 
 # ---------------------------------------------------------------------------
 # Fixtures

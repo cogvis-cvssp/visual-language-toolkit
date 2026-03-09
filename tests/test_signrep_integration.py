@@ -3,7 +3,7 @@ GPU integration tests for the SignRep inference pipeline.
 
 These tests require:
 - A CUDA-capable GPU
-- The SignRep checkpoint at vltk/weights/signrep/ckpt.pt
+- The SignRep checkpoint at sltk/weights/signrep/ckpt.pt
 - Example video at /home/ef0036/Projects/SignRepID/example_video.mp4
 - (Some tests) pre-built dictionary .pt files
 
@@ -23,7 +23,7 @@ import pytest
 torch = pytest.importorskip("torch")
 
 EXAMPLE_VIDEO = Path("/home/ef0036/Projects/SignRepID/example_video.mp4")
-CHECKPOINT = Path("/home/ef0036/Projects/VLT/vltk/weights/signrep/ckpt.pt")
+CHECKPOINT = Path("/home/ef0036/Projects/VLT/sltk/weights/signrep/ckpt.pt")
 DICT_PT_RACHEL = Path("/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/rachel.pt")
 DICT_PT_SIGNBANK = Path("/mnt/fast/nobackup/scratch4weeks/ef0036/SignRepID/bsl_dicts/signbank.pt")
 
@@ -57,7 +57,7 @@ pytestmark = [
 @pytest.fixture(scope="module")
 def pipeline():
     """Load the real SignRep pipeline on GPU (once per module)."""
-    from vltk.embedding.pipeline import SignRepPipeline
+    from sltk.embedding.pipeline import SignRepPipeline
 
     return SignRepPipeline(
         checkpoint=str(CHECKPOINT),
@@ -93,7 +93,7 @@ class TestDictionaryExtraction:
         assert abs(norm - 1.0) < 1e-5, f"Feature norm should be ~1.0, got {norm}"
 
     def test_all_pooling_methods(self, pipeline):
-        from vltk.embedding.pipeline import POOLING_METHODS
+        from sltk.embedding.pipeline import POOLING_METHODS
 
         for method in POOLING_METHODS:
             result = pipeline.extract_dictionary(str(EXAMPLE_VIDEO), method=method, stride=1)
@@ -282,7 +282,7 @@ class TestSpotting:
         reason=f"Signbank dictionary not found: {DICT_PT_SIGNBANK}",
     )
     def test_spot_all_segment_pooling_methods(self, pipeline):
-        from vltk.embedding.pipeline import SEGMENT_POOLING
+        from sltk.embedding.pipeline import SEGMENT_POOLING
 
         continuous = pipeline.extract_continuous(str(EXAMPLE_VIDEO), stride=4)
         dictionary = pipeline.load_dictionary([str(DICT_PT_SIGNBANK)])
@@ -430,7 +430,7 @@ class TestSignRepEmbedderIntegration:
 
     @pytest.fixture(scope="class")
     def embedder(self):
-        from vltk.embedding.signrep import SignRepConfig, SignRepEmbedder
+        from sltk.embedding.signrep import SignRepConfig, SignRepEmbedder
 
         config = SignRepConfig(
             checkpoint_path=str(CHECKPOINT),
@@ -470,7 +470,7 @@ class TestSignRepEmbedderIntegration:
         assert result["num_segments"] > 0
 
     def test_pipeline_property(self, embedder):
-        from vltk.embedding.pipeline import SignRepPipeline
+        from sltk.embedding.pipeline import SignRepPipeline
 
         p = embedder.pipeline
         assert isinstance(p, SignRepPipeline)
@@ -541,7 +541,7 @@ class TestEndToEnd:
         cont = pipeline.extract_continuous(str(EXAMPLE_VIDEO), stride=4)
 
         # Build a small synthetic dictionary (no external files needed)
-        from vltk.embedding.pipeline import DictionaryIndex
+        from sltk.embedding.pipeline import DictionaryIndex
 
         rng = np.random.default_rng(42)
         feats = torch.from_numpy(rng.standard_normal((20, 768)).astype(np.float32))

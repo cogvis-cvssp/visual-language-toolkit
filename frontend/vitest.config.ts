@@ -1,5 +1,5 @@
 /**
- * Vitest Configuration for VLTK Frontend
+ * Vitest Configuration for SLTK Frontend
  *
  * This configuration sets up the test environment for React component testing.
  * It uses jsdom to simulate a browser environment and integrates with

@@ -1,4 +1,4 @@
-# VLTK Segmentation Tool - UX Design Document
+# SLTK Segmentation Tool - UX Design Document
 
 **Author:** Lead UX Designer (FE-1)
 **Version:** 1.0
@@ -137,7 +137,7 @@ Main Flow:
 │      ├─→ ELAN (.eaf) - for annotation workflows                 │
 │      ├─→ JSON - for ML training pipelines                       │
 │      ├─→ CSV - for spreadsheet analysis                         │
-│      └─→ HDF5 - for VLTK integration                            │
+│      └─→ HDF5 - for SLTK integration                            │
 │                                                                 │
 │  4.3 Configure export options                                   │
 │      ├─→ Include/exclude specific tiers                         │
@@ -242,7 +242,7 @@ Main Flow:
 
 #### Header Bar (48px height)
 - **Back button**: Returns to previous page (Viewer or Dashboard)
-- **Title**: "SEGMENTATION TOOL" in mono font (consistent with VLTK style)
+- **Title**: "SEGMENTATION TOOL" in mono font (consistent with SLTK style)
 - **File indicator**: Shows current video/sample name
 - **Utility icons**: Settings, Help, Keyboard shortcuts
 
@@ -491,7 +491,7 @@ Method 3 - Context Menu:
 
 ### 4.2 Visual Design Guidelines
 
-#### Color Palette (extending VLTK theme)
+#### Color Palette (extending SLTK theme)
 
 ```
 Ground Truth Track:
@@ -535,7 +535,7 @@ Metrics:
 
 #### Iconography
 
-- Use Lucide icons (consistent with existing VLTK)
+- Use Lucide icons (consistent with existing SLTK)
 - Segment operations: Scissors (split), Link (merge), Plus (add), Trash (delete)
 - Navigation: ChevronLeft/Right, Home, ChevronsLeft/Right
 - State: Check (saved), AlertCircle (error), Clock (pending)

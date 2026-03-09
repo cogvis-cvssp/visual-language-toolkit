@@ -5,7 +5,7 @@ import path from 'path'
 export default defineConfig({
   plugins: [react()],
   build: {
-    outDir: path.resolve(__dirname, '../vltk/api/static'),
+    outDir: path.resolve(__dirname, '../sltk/api/static'),
     emptyOutDir: true,
   },
   resolve: {

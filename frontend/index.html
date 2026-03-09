@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VLTK - Visual Language Toolkit</title>
+    <title>VLTK - Sign Language Toolkit</title>
     <!-- Fonts: DM Sans (UI) + IBM Plex Mono (data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,8 +14,8 @@
     <div id="root"></div>
     <script>
       // Apply accessibility classes before React mount to prevent FOUC
-      if(localStorage.getItem('vltk-high-contrast-segments')==='true')document.documentElement.classList.add('high-contrast-segments');
-      if(localStorage.getItem('vltk-reduced-motion')==='true')document.documentElement.classList.add('reduce-motion');
+      if(localStorage.getItem('sltk-high-contrast-segments')==='true')document.documentElement.classList.add('high-contrast-segments');
+      if(localStorage.getItem('sltk-reduced-motion')==='true')document.documentElement.classList.add('reduce-motion');
     </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>

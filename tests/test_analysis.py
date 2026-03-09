@@ -2,13 +2,13 @@
 
 import numpy as np
 
-from vltk.analysis.datasets import (
+from sltk.analysis.datasets import (
     compare_datasets,
     lexical_statistics,
     pos_analysis,
     vocabulary_growth,
 )
-from vltk.data.core import Sample
+from sltk.data.core import Sample
 
 
 class TestLexicalStatistics:
@@ -188,7 +188,7 @@ class TestClusteringResult:
 
     def test_cluster_extraction(self):
         """Test extracting samples from a specific cluster."""
-        from vltk.analysis.clustering import ClusteringResult
+        from sltk.analysis.clustering import ClusteringResult
 
         embeddings = np.random.randn(100, 32)
         projections = np.random.randn(100, 2)
@@ -212,7 +212,7 @@ class TestClusteringResult:
 
     def test_cluster_sizes(self):
         """Test cluster size reporting."""
-        from vltk.analysis.clustering import ClusteringResult
+        from sltk.analysis.clustering import ClusteringResult
 
         embeddings = np.random.randn(100, 32)
         projections = np.random.randn(100, 2)

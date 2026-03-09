@@ -33,9 +33,9 @@ pytestmark = pytest.mark.api
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from vltk.api import dependencies as api_deps  # noqa: E402
-from vltk.api.main import app  # noqa: E402
-from vltk.api.routers import visualization as viz_module  # noqa: E402
+from sltk.api import dependencies as api_deps  # noqa: E402
+from sltk.api.main import app  # noqa: E402
+from sltk.api.routers import visualization as viz_module  # noqa: E402
 
 # ============================================================================
 # Fixtures
@@ -115,7 +115,7 @@ class TestOverlayRequestValidation:
 
     def test_valid_request(self):
         """Valid request with all required fields should construct successfully."""
-        from vltk.api.models import OverlayRequest
+        from sltk.api.models import OverlayRequest
 
         req = OverlayRequest(
             video_path="/tmp/video.mp4",
@@ -128,7 +128,7 @@ class TestOverlayRequestValidation:
 
     def test_force_flag_default_false(self):
         """The force field should default to False when not provided."""
-        from vltk.api.models import OverlayRequest
+        from sltk.api.models import OverlayRequest
 
         req = OverlayRequest(
             video_path="/tmp/video.mp4",
@@ -141,7 +141,7 @@ class TestOverlayRequestValidation:
         """OverlayRequest should reject viz_type values not in the Literal."""
         from pydantic import ValidationError
 
-        from vltk.api.models import OverlayRequest
+        from sltk.api.models import OverlayRequest
 
         with pytest.raises(ValidationError) as exc_info:
             OverlayRequest(
@@ -158,7 +158,7 @@ class TestOverlayRequestValidation:
         """OverlayRequest should reject missing video_path."""
         from pydantic import ValidationError
 
-        from vltk.api.models import OverlayRequest
+        from sltk.api.models import OverlayRequest
 
         with pytest.raises(ValidationError):
             OverlayRequest(h5_path="/tmp/data.h5", viz_type="mediapipe")
@@ -167,14 +167,14 @@ class TestOverlayRequestValidation:
         """OverlayRequest should reject missing h5_path."""
         from pydantic import ValidationError
 
-        from vltk.api.models import OverlayRequest
+        from sltk.api.models import OverlayRequest
 
         with pytest.raises(ValidationError):
             OverlayRequest(video_path="/tmp/video.mp4", viz_type="mediapipe")
 
     def test_all_valid_viz_types_accepted(self):
         """All three valid viz_type values should be accepted."""
-        from vltk.api.models import OverlayRequest
+        from sltk.api.models import OverlayRequest
 
         for vt in ("mediapipe", "wilor", "nlf"):
             req = OverlayRequest(
@@ -190,7 +190,7 @@ class TestVizJobModel:
 
     def test_defaults(self):
         """VizJob should have sensible defaults for optional fields."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(job_id="abc123", status="pending")
         assert job.current_frame == 0
@@ -200,7 +200,7 @@ class TestVizJobModel:
 
     def test_completed_job_with_output(self):
         """A completed VizJob should carry an output_path."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(
             job_id="abc123",
@@ -214,7 +214,7 @@ class TestVizJobModel:
 
     def test_failed_job_with_error(self):
         """A failed VizJob should carry an error message."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(job_id="abc123", status="failed", error="out of memory")
         assert job.error == "out of memory"
@@ -223,7 +223,7 @@ class TestVizJobModel:
         """VizJob should reject status values not in the Literal."""
         from pydantic import ValidationError
 
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         with pytest.raises(ValidationError):
             VizJob(job_id="abc123", status="cancelled")
@@ -438,7 +438,7 @@ class TestGenerateOverlayEndpoint:
         running-job dedup check. However, since pending jobs have output_path=None,
         force=True will ALWAYS create a new job even if one is running.
         """
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         # Pre-populate a "running" job with the correct output_path
         output_path = viz_module._output_path_for(temp_h5, "mediapipe")
@@ -485,7 +485,7 @@ class TestStatusEndpoint:
 
     def test_pending_job_status(self, client):
         """A pending job should return status=pending with zero progress."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(job_id="test-1", status="pending")
         viz_module._set_job("test-1", job)
@@ -499,7 +499,7 @@ class TestStatusEndpoint:
 
     def test_running_job_with_progress(self, client):
         """A running job should report current progress."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(
             job_id="test-2",
@@ -518,7 +518,7 @@ class TestStatusEndpoint:
 
     def test_completed_job_has_output_path(self, client):
         """A completed job should carry the output_path."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(
             job_id="test-3",
@@ -535,7 +535,7 @@ class TestStatusEndpoint:
 
     def test_failed_job_has_error(self, client):
         """A failed job should report the error message."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(
             job_id="test-4",
@@ -654,7 +654,7 @@ class TestRunOverlayJob:
 
     def test_job_transitions_to_running(self):
         """The worker should set status to 'running' before calling generate."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(job_id="w-1", status="pending")
         viz_module._set_job("w-1", job)
@@ -667,7 +667,7 @@ class TestRunOverlayJob:
                 statuses_seen.append(viz_module._jobs["w-1"].status)
 
         with patch(
-            "vltk.visualization.pipeline.generate_overlay_video",
+            "sltk.visualization.pipeline.generate_overlay_video",
             side_effect=mock_generate,
         ):
             viz_module._run_overlay_job(
@@ -684,13 +684,13 @@ class TestRunOverlayJob:
 
     def test_job_transitions_to_completed(self):
         """After successful generation, status should be 'completed'."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(job_id="w-2", status="pending")
         viz_module._set_job("w-2", job)
 
         with patch(
-            "vltk.visualization.pipeline.generate_overlay_video",
+            "sltk.visualization.pipeline.generate_overlay_video",
             return_value=Path("/tmp/out.mp4"),
         ):
             viz_module._run_overlay_job(
@@ -707,13 +707,13 @@ class TestRunOverlayJob:
 
     def test_job_transitions_to_failed_on_exception(self):
         """If generation raises, the job should be marked 'failed' with error details."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(job_id="w-3", status="pending")
         viz_module._set_job("w-3", job)
 
         with patch(
-            "vltk.visualization.pipeline.generate_overlay_video",
+            "sltk.visualization.pipeline.generate_overlay_video",
             side_effect=RuntimeError("GPU exploded"),
         ):
             viz_module._run_overlay_job(
@@ -730,7 +730,7 @@ class TestRunOverlayJob:
 
     def test_progress_callback_updates_job(self):
         """The progress callback should update current_frame and total_frames on the job."""
-        from vltk.api.models import VizJob
+        from sltk.api.models import VizJob
 
         job = VizJob(job_id="w-4", status="pending")
         viz_module._set_job("w-4", job)
@@ -742,7 +742,7 @@ class TestRunOverlayJob:
                 progress_callback(100, 100)
 
         with patch(
-            "vltk.visualization.pipeline.generate_overlay_video",
+            "sltk.visualization.pipeline.generate_overlay_video",
             side_effect=mock_generate,
         ):
             viz_module._run_overlay_job(
@@ -771,7 +771,7 @@ class TestPipelineValidation:
         The pipeline should raise ValueError for unknown viz_type when both
         files exist and the viz_type check is actually reached.
         """
-        from vltk.visualization.pipeline import generate_overlay_video
+        from sltk.visualization.pipeline import generate_overlay_video
 
         with pytest.raises(ValueError, match="Unknown viz_type"):
             generate_overlay_video(
@@ -788,7 +788,7 @@ class TestPipelineValidation:
         instead of ValueError. The viz_type check should arguably come first since
         it's a cheaper, parameter-level validation.
         """
-        from vltk.visualization.pipeline import generate_overlay_video
+        from sltk.visualization.pipeline import generate_overlay_video
 
         # With a missing video AND an invalid viz_type, we get FileNotFoundError
         # (not ValueError) because file checks come first.
@@ -802,7 +802,7 @@ class TestPipelineValidation:
 
     def test_pipeline_raises_for_missing_video(self, temp_h5):
         """The pipeline should raise FileNotFoundError for missing video."""
-        from vltk.visualization.pipeline import generate_overlay_video
+        from sltk.visualization.pipeline import generate_overlay_video
 
         with pytest.raises(FileNotFoundError, match="Video not found"):
             generate_overlay_video(
@@ -814,7 +814,7 @@ class TestPipelineValidation:
 
     def test_pipeline_raises_for_missing_h5(self, temp_video):
         """The pipeline should raise FileNotFoundError for missing H5."""
-        from vltk.visualization.pipeline import generate_overlay_video
+        from sltk.visualization.pipeline import generate_overlay_video
 
         with pytest.raises(FileNotFoundError, match="H5 file not found"):
             generate_overlay_video(

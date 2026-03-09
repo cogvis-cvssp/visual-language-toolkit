@@ -44,7 +44,7 @@ All endpoints follow REST conventions and return JSON responses.
 Base URL: http://localhost:8000/api/segments
 ```
 
-Currently no authentication is required. Path validation ensures only allowed directories can be accessed (configured via `VLTK_ALLOWED_PATHS` environment variable).
+Currently no authentication is required. Path validation ensures only allowed directories can be accessed (configured via `SLTK_ALLOWED_PATHS` environment variable).
 
 ---
 
@@ -143,7 +143,7 @@ Load segments from an ELAN file.
 ```json
 {
   "metadata": {
-    "author": "VLTK",
+    "author": "SLTK",
     "date": "2025-01-27T10:30:00+00:00",
     "format": "3.0",
     "version": "3.0",
@@ -474,7 +474,7 @@ Export segments to ELAN format with enhanced tier control.
   ],
   "output_path": "/path/to/output.eaf",
   "video_path": "/path/to/video.mp4",
-  "author": "VLTK",
+  "author": "SLTK",
   "tier_config": {
     "Gloss": {
       "linguistic_type": "gloss-lt",
@@ -493,7 +493,7 @@ Export segments to ELAN format with enhanced tier control.
 | `segments` | SegmentData[] | Yes | Segments to export |
 | `output_path` | string | Yes | Output .eaf file path |
 | `video_path` | string | No | Video file to link |
-| `author` | string | No | Author metadata (default: "VLTK") |
+| `author` | string | No | Author metadata (default: "SLTK") |
 | `tier_config` | object | No | Per-tier configuration |
 | `include_empty_tiers` | boolean | No | Create tiers even if no segments (default: false) |
 
@@ -690,7 +690,7 @@ Breaking changes will increment the major version. New endpoints or optional par
 
 API version can be specified via header (future):
 ```
-Accept: application/vnd.vltk.v2+json
+Accept: application/vnd.sltk.v2+json
 ```
 
 ---
@@ -699,7 +699,7 @@ Accept: application/vnd.vltk.v2+json
 
 ### Python Pydantic Models
 
-These models should be added to `/home/ef0036/Projects/VLT/vltk/api/models.py`:
+These models should be added to `/home/ef0036/Projects/VLT/sltk/api/models.py`:
 
 ```python
 from pydantic import BaseModel, Field
@@ -798,7 +798,7 @@ class ExportElanRequest(BaseModel):
     segments: list[SegmentDataWithId]
     output_path: str
     video_path: str | None = None
-    author: str = "VLTK"
+    author: str = "SLTK"
     tier_config: dict[str, TierConfig] | None = None
     include_empty_tiers: bool = False
 

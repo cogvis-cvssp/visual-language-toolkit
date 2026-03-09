@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from vltk.data.core import Segment, SegmentList
-from vltk.metrics.segmentation import (
+from sltk.data.core import Segment, SegmentList
+from sltk.metrics.segmentation import (
     SegmentationResult,
     boundary_f1,
     boundary_f1_multi_tolerance,
@@ -196,7 +196,7 @@ class TestTranslationMetrics:
 
     def test_wer_perfect(self):
         """Test WER with perfect match."""
-        from vltk.metrics.translation import wer
+        from sltk.metrics.translation import wer
 
         predictions = ["hello world", "how are you"]
         references = ["hello world", "how are you"]
@@ -207,7 +207,7 @@ class TestTranslationMetrics:
 
     def test_wer_all_wrong(self):
         """Test WER with completely wrong predictions."""
-        from vltk.metrics.translation import wer
+        from sltk.metrics.translation import wer
 
         predictions = ["foo bar baz"]
         references = ["hello world"]

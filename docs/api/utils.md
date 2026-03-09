@@ -24,7 +24,7 @@ The utils module provides tools for:
 ### Compute Statistics
 
 ```python
-from vltk.utils import compute_dataset_statistics
+from sltk.utils import compute_dataset_statistics
 from pathlib import Path
 
 elan_files = list(Path("annotations/").glob("*.eaf"))
@@ -41,7 +41,7 @@ print(f"Type-token ratio: {stats.type_token_ratio:.3f}")
 ### Compare Datasets
 
 ```python
-from vltk.utils import compute_dataset_statistics, compare_vocabularies
+from sltk.utils import compute_dataset_statistics, compare_vocabularies
 
 stats1 = compute_dataset_statistics(dataset1_files, name="BSLCP")
 stats2 = compute_dataset_statistics(dataset2_files, name="BOBSL")
@@ -61,7 +61,7 @@ print(f"Only in {stats2.name}: {comparison['only_in_second']}")
 ### Search for Glosses
 
 ```python
-from vltk.utils import find_gloss_examples
+from sltk.utils import find_gloss_examples
 
 examples = find_gloss_examples(
     gloss="HELLO",
@@ -84,7 +84,7 @@ for ex in examples:
 ### Export Segments for Training
 
 ```python
-from vltk.utils import export_segments_for_training
+from sltk.utils import export_segments_for_training
 
 output_path = export_segments_for_training(
     elan_files=elan_files,
@@ -107,7 +107,7 @@ video1,1.5,3.0,1.5,WORLD,HELLO,HOW
 ### Create Vocabulary Mapping
 
 ```python
-from vltk.utils import create_vocabulary_mapping
+from sltk.utils import create_vocabulary_mapping
 
 mapping = create_vocabulary_mapping(
     elan_files=elan_files,
@@ -131,7 +131,7 @@ with open("vocab.json", "w") as f:
 ### Batch Extraction
 
 ```python
-from vltk.utils import batch_extract_poses
+from sltk.utils import batch_extract_poses
 from pathlib import Path
 
 video_dir = Path("videos/")
@@ -154,7 +154,7 @@ print(f"Failed: {results['failed']}")
 Analyze detection quality:
 
 ```python
-from vltk.utils import compute_pose_coverage
+from sltk.utils import compute_pose_coverage
 
 coverage = compute_pose_coverage("poses/video.h5")
 
@@ -168,8 +168,8 @@ print(f"Max gap: {coverage['max_gap_frames']} frames")
 ### Align Poses to Segments
 
 ```python
-from vltk.utils import align_poses_to_segments
-from vltk.io import load_poses_h5, read_eaf
+from sltk.utils import align_poses_to_segments
+from sltk.io import load_poses_h5, read_eaf
 
 poses = load_poses_h5("video.h5")
 segments = read_eaf("annotations.eaf")
@@ -191,7 +191,7 @@ for seg_id, seg_poses in aligned.items():
 The `DatasetStats` class holds comprehensive statistics:
 
 ```python
-from vltk.utils import DatasetStats
+from sltk.utils import DatasetStats
 
 stats = DatasetStats(
     name="MyDataset",
@@ -219,7 +219,7 @@ data = stats.to_dict()
 ### Prepare Training Split
 
 ```python
-from vltk.utils import compute_dataset_statistics, export_segments_for_training
+from sltk.utils import compute_dataset_statistics, export_segments_for_training
 from pathlib import Path
 import random
 
@@ -246,7 +246,7 @@ for split_name, files in [("train", train_files), ("val", val_files), ("test", t
 ### Quality Check Pipeline
 
 ```python
-from vltk.utils import compute_pose_coverage, compute_dataset_statistics
+from sltk.utils import compute_pose_coverage, compute_dataset_statistics
 from pathlib import Path
 
 pose_dir = Path("poses/")

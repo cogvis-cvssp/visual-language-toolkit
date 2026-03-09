@@ -216,7 +216,7 @@ export default function App() {
 
   // Log app initialization
   useEffect(() => {
-    logger.info('App', 'VLTK Frontend initialized', {
+    logger.info('App', 'SLTK Frontend initialized', {
       theme,
       userAgent: navigator.userAgent,
       url: window.location.href,

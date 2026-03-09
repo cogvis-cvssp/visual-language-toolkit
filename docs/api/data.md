@@ -1,6 +1,6 @@
 # Data Module
 
-Core data structures and dataset loaders for VLTK.
+Core data structures and dataset loaders for SLTK.
 
 ## Core Data Structures
 
@@ -9,7 +9,7 @@ Core data structures and dataset loaders for VLTK.
 Container for pose data with temporal information.
 
 ```python
-from vltk.data import PoseSequence
+from sltk.data import PoseSequence
 import numpy as np
 
 # Create from numpy array
@@ -48,7 +48,7 @@ arr = poses.numpy()
 A temporal segment with optional label.
 
 ```python
-from vltk.data import Segment
+from sltk.data import Segment
 
 seg = Segment(
     start=1.5,           # Start time in seconds
@@ -79,7 +79,7 @@ seg = Segment.from_frames(38, 58, fps=25.0, label="HELLO")
 Collection of segments with filtering and export methods.
 
 ```python
-from vltk.data import SegmentList, Segment
+from sltk.data import SegmentList, Segment
 
 segments = SegmentList([
     Segment(0.0, 1.0, "HELLO", tier="Gloss"),
@@ -124,7 +124,7 @@ segments = SegmentList.from_elan("annotations.eaf")
 A single sample from a dataset.
 
 ```python
-from vltk.data import Sample
+from sltk.data import Sample
 
 sample = Sample(
     id="video_001",
@@ -171,7 +171,7 @@ sample.duration  # From poses or segments
 ### Loading Datasets
 
 ```python
-from vltk.data.datasets import get_dataset, list_datasets
+from sltk.data.datasets import get_dataset, list_datasets
 
 # List available datasets
 print(list_datasets())
@@ -181,7 +181,7 @@ print(list_datasets())
 dataset = get_dataset("wlasl", root="/path/to/wlasl", split="train")
 
 # Or import directly
-from vltk.data.datasets import WLASLDataset
+from sltk.data.datasets import WLASLDataset
 
 dataset = WLASLDataset(
     root="/path/to/wlasl",
@@ -314,7 +314,7 @@ WiLoR extracts 3D hand meshes with 21 keypoints per hand in MANO format:
 ### Loading Poses
 
 ```python
-from vltk.data.formats import load_poses, save_poses
+from sltk.data.formats import load_poses, save_poses
 
 # Load from file
 poses = load_poses("video.h5", format="wilor", fps=25.0)
@@ -329,7 +329,7 @@ save_poses(poses, "output.h5")
 ### Format Conversion
 
 ```python
-from vltk.data.formats import convert_poses
+from sltk.data.formats import convert_poses
 
 # Convert between formats
 poses_mp = load_poses("mediapipe.h5", format="mediapipe", fps=25.0)

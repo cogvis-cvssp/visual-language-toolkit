@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from vltk.data.core import Sample
-from vltk.data.datasets.base import BaseDataset
-from vltk.exceptions import DatasetNotFoundError
+from sltk.data.core import Sample
+from sltk.data.datasets.base import BaseDataset
+from sltk.exceptions import DatasetNotFoundError
 
 # Skip tests if data directories don't exist
 BSLCP_ROOT = Path("/vol/research/datasets/multiview/BSLCP")
@@ -21,7 +21,7 @@ class TestBSLCPDataset:
     @pytest.mark.skipif(not BSLCP_ROOT.exists(), reason="BSLCP data not available")
     def test_load_dataset(self):
         """Test loading BSLCP dataset."""
-        from vltk.data.datasets import BSLCPDataset
+        from sltk.data.datasets import BSLCPDataset
 
         dataset = BSLCPDataset(root=BSLCP_ROOT)
 
@@ -32,7 +32,7 @@ class TestBSLCPDataset:
     @pytest.mark.skipif(not BSLCP_ROOT.exists(), reason="BSLCP data not available")
     def test_load_sample(self):
         """Test loading a single BSLCP sample."""
-        from vltk.data.datasets import BSLCPDataset
+        from sltk.data.datasets import BSLCPDataset
 
         dataset = BSLCPDataset(root=BSLCP_ROOT)
 
@@ -54,7 +54,7 @@ class TestBSLCPDataset:
     @pytest.mark.skipif(not BSLCP_ROOT.exists(), reason="BSLCP data not available")
     def test_segment_content(self):
         """Test that segments have valid content."""
-        from vltk.data.datasets import BSLCPDataset
+        from sltk.data.datasets import BSLCPDataset
 
         dataset = BSLCPDataset(root=BSLCP_ROOT)
 
@@ -70,7 +70,7 @@ class TestBSLCPDataset:
     @pytest.mark.skipif(not BSLCP_ROOT.exists(), reason="BSLCP data not available")
     def test_get_signers(self):
         """Test getting list of signers."""
-        from vltk.data.datasets import BSLCPDataset
+        from sltk.data.datasets import BSLCPDataset
 
         dataset = BSLCPDataset(root=BSLCP_ROOT)
         signers = dataset.get_signers()
@@ -84,7 +84,7 @@ class TestBSLCPDataset:
     )
     def test_load_with_poses(self):
         """Test loading BSLCP with pose features."""
-        from vltk.data.datasets import BSLCPDataset
+        from sltk.data.datasets import BSLCPDataset
 
         dataset = BSLCPDataset(
             root=BSLCP_ROOT,
@@ -108,7 +108,7 @@ class TestBOBSLDataset:
     @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
     def test_load_dataset_mouthings(self):
         """Test loading BOBSL with mouthings."""
-        from vltk.data.datasets import BOBSLDataset
+        from sltk.data.datasets import BOBSLDataset
 
         dataset = BOBSLDataset(
             root=BOBSL_ROOT,
@@ -123,7 +123,7 @@ class TestBOBSLDataset:
     @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
     def test_load_sample_mouthings(self):
         """Test loading a BOBSL sample with mouthings."""
-        from vltk.data.datasets import BOBSLDataset
+        from sltk.data.datasets import BOBSLDataset
 
         dataset = BOBSLDataset(
             root=BOBSL_ROOT,
@@ -151,7 +151,7 @@ class TestBOBSLDataset:
     @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
     def test_load_subtitles(self):
         """Test loading BOBSL with subtitles."""
-        from vltk.data.datasets import BOBSLDataset
+        from sltk.data.datasets import BOBSLDataset
 
         dataset = BOBSLDataset(
             root=BOBSL_ROOT,
@@ -168,7 +168,7 @@ class TestBOBSLDataset:
     @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
     def test_vocabulary(self):
         """Test getting vocabulary from mouthings."""
-        from vltk.data.datasets import BOBSLDataset
+        from sltk.data.datasets import BOBSLDataset
 
         dataset = BOBSLDataset(
             root=BOBSL_ROOT,
@@ -184,7 +184,7 @@ class TestBOBSLDataset:
     @pytest.mark.skipif(not BOBSL_ROOT.exists(), reason="BOBSL data not available")
     def test_split_stats(self):
         """Test getting split statistics."""
-        from vltk.data.datasets import BOBSLDataset
+        from sltk.data.datasets import BOBSLDataset
 
         dataset = BOBSLDataset(
             root=BOBSL_ROOT,
@@ -202,7 +202,7 @@ class TestASLDictDataset:
     @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
     def test_load_dataset(self):
         """Test loading ASLDict dataset."""
-        from vltk.data.datasets import ASLDictDataset
+        from sltk.data.datasets import ASLDictDataset
 
         dataset = ASLDictDataset(root=ASLDICT_ROOT)
 
@@ -213,7 +213,7 @@ class TestASLDictDataset:
     @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
     def test_load_sample(self):
         """Test loading a single ASLDict sample."""
-        from vltk.data.datasets import ASLDictDataset
+        from sltk.data.datasets import ASLDictDataset
 
         dataset = ASLDictDataset(root=ASLDICT_ROOT)
 
@@ -232,7 +232,7 @@ class TestASLDictDataset:
     @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
     def test_vocabulary(self):
         """Test getting vocabulary."""
-        from vltk.data.datasets import ASLDictDataset
+        from sltk.data.datasets import ASLDictDataset
 
         dataset = ASLDictDataset(root=ASLDICT_ROOT)
         vocab = dataset.get_vocabulary()
@@ -244,7 +244,7 @@ class TestASLDictDataset:
     @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
     def test_sources(self):
         """Test getting data sources."""
-        from vltk.data.datasets import ASLDictDataset
+        from sltk.data.datasets import ASLDictDataset
 
         dataset = ASLDictDataset(root=ASLDICT_ROOT)
         sources = dataset.get_sources()
@@ -254,7 +254,7 @@ class TestASLDictDataset:
     @pytest.mark.skipif(not ASLDICT_ROOT.exists(), reason="ASLDict data not available")
     def test_filter_by_word(self):
         """Test filtering by word."""
-        from vltk.data.datasets import ASLDictDataset
+        from sltk.data.datasets import ASLDictDataset
 
         dataset = ASLDictDataset(root=ASLDICT_ROOT)
 
@@ -274,7 +274,7 @@ class TestDatasetIntegration:
 
     def test_base_dataset_interface(self):
         """Test that all datasets implement base interface."""
-        from vltk.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
+        from sltk.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
 
         datasets = [BSLCPDataset, BOBSLDataset, ASLDictDataset]
 
@@ -286,7 +286,7 @@ class TestDatasetIntegration:
 
     def test_sample_unified_format(self):
         """Test that all samples follow unified format."""
-        from vltk.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
+        from sltk.data.datasets import ASLDictDataset, BOBSLDataset, BSLCPDataset
 
         # Test with each dataset that's available
         datasets_to_test = []
@@ -327,7 +327,7 @@ class TestDatasetRegistry:
 
     def test_list_datasets(self):
         """Test listing available datasets."""
-        from vltk.data.datasets import list_datasets
+        from sltk.data.datasets import list_datasets
 
         datasets = list_datasets()
         assert isinstance(datasets, list)
@@ -338,7 +338,7 @@ class TestDatasetRegistry:
 
     def test_list_datasets_for_language(self):
         """Test listing datasets for specific languages."""
-        from vltk.data.datasets import list_datasets_for_language
+        from sltk.data.datasets import list_datasets_for_language
 
         asl_datasets = list_datasets_for_language("asl")
         assert "wlasl" in asl_datasets
@@ -349,7 +349,7 @@ class TestDatasetRegistry:
 
     def test_unknown_dataset(self):
         """Test error for unknown dataset."""
-        from vltk.data.datasets import get_dataset
+        from sltk.data.datasets import get_dataset
 
         with pytest.raises(DatasetNotFoundError):
             get_dataset("nonexistent_dataset", root="/tmp")
@@ -403,7 +403,7 @@ class TestWLASLDatasetMock:
 
     def test_wlasl_loading(self, mock_wlasl_dir):
         """Test WLASL dataset loading."""
-        from vltk.data.datasets import WLASLDataset
+        from sltk.data.datasets import WLASLDataset
 
         dataset = WLASLDataset(
             root=mock_wlasl_dir,
@@ -416,7 +416,7 @@ class TestWLASLDatasetMock:
 
     def test_wlasl_vocabulary(self, mock_wlasl_dir):
         """Test WLASL vocabulary extraction."""
-        from vltk.data.datasets import WLASLDataset
+        from sltk.data.datasets import WLASLDataset
 
         dataset = WLASLDataset(root=mock_wlasl_dir, split="all", num_classes=2)
         vocab = dataset.get_vocabulary()
@@ -443,7 +443,7 @@ class TestPhoenix2014TDatasetMock:
 
     def test_phoenix_loading(self, mock_phoenix_dir):
         """Test Phoenix-2014T dataset loading."""
-        from vltk.data.datasets import Phoenix2014TDataset
+        from sltk.data.datasets import Phoenix2014TDataset
 
         dataset = Phoenix2014TDataset(root=mock_phoenix_dir, split="train")
 
@@ -474,7 +474,7 @@ class TestYTSL25DatasetMock:
 
     def test_ytsl_loading(self, mock_ytsl_dir):
         """Test YTSL-25 dataset loading."""
-        from vltk.data.datasets import YTSL25Dataset
+        from sltk.data.datasets import YTSL25Dataset
 
         dataset = YTSL25Dataset(root=mock_ytsl_dir, split="train", language="asl")
 
@@ -484,7 +484,7 @@ class TestYTSL25DatasetMock:
 
     def test_ytsl_annotation_type(self, mock_ytsl_dir):
         """Test YTSL-25 uses captions not glosses."""
-        from vltk.data.datasets import YTSL25Dataset
+        from sltk.data.datasets import YTSL25Dataset
 
         dataset = YTSL25Dataset(root=mock_ytsl_dir, split="all", language="asl")
         summary = dataset.summary()
@@ -519,7 +519,7 @@ Welcome to the show
 
     def test_ytasl_loading(self, mock_ytasl_dir):
         """Test YT-ASL dataset loading."""
-        from vltk.data.datasets import YTASLDataset
+        from sltk.data.datasets import YTASLDataset
 
         dataset = YTASLDataset(root=mock_ytasl_dir, split="train")
 
@@ -528,7 +528,7 @@ Welcome to the show
 
     def test_ytasl_vtt_parsing(self, mock_ytasl_dir):
         """Test VTT subtitle parsing."""
-        from vltk.data.datasets import YTASLDataset
+        from sltk.data.datasets import YTASLDataset
 
         dataset = YTASLDataset(root=mock_ytasl_dir, split="all")
 
@@ -543,7 +543,7 @@ class TestAllDatasetsInterface:
 
     def test_all_datasets_have_required_attributes(self):
         """Test that all datasets have required class attributes."""
-        from vltk.data.datasets import DATASETS
+        from sltk.data.datasets import DATASETS
 
         for name, ds_class in DATASETS.items():
             assert hasattr(ds_class, "NAME"), f"{name} missing NAME"

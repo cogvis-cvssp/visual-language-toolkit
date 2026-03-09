@@ -80,7 +80,7 @@ export function Settings() {
   const [defaultDevice, setDefaultDevice] = useState('cuda:0')
   const [compressOutput, setCompressOutput] = useState(true)
   const [autoDetectFeatures, setAutoDetectFeatures] = useState(true)
-  const [cacheDir, setCacheDir] = useState('~/.cache/vltk')
+  const [cacheDir, setCacheDir] = useState('~/.cache/sltk')
   const [maxCacheSize, setMaxCacheSize] = useState(10)
 
   // AI settings
@@ -143,10 +143,10 @@ export function Settings() {
 
   // Accessibility settings
   const [highContrastSegments, setHighContrastSegments] = useState(
-    () => localStorage.getItem('vltk-high-contrast-segments') === 'true'
+    () => localStorage.getItem('sltk-high-contrast-segments') === 'true'
   )
   const [reducedMotion, setReducedMotion] = useState(
-    () => localStorage.getItem('vltk-reduced-motion') === 'true'
+    () => localStorage.getItem('sltk-reduced-motion') === 'true'
   )
 
   // API health check
@@ -364,7 +364,7 @@ export function Settings() {
             {/* Info */}
             <div className="technical-panel p-3">
               <p className="text-[10px] text-muted-foreground leading-relaxed">
-                Your API key is stored locally at <code className="font-mono">~/.vltk/settings.json</code>.
+                Your API key is stored locally at <code className="font-mono">~/.sltk/settings.json</code>.
                 It is sent only to {aiProvider === 'anthropic' ? "Anthropic's" : "OpenAI's"} API and never to any other server.
                 {aiProvider === 'openai' ? (
                   <> Get a key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">platform.openai.com</a>.</>
@@ -567,7 +567,7 @@ export function Settings() {
                   checked={highContrastSegments}
                   onCheckedChange={(checked) => {
                     setHighContrastSegments(checked)
-                    localStorage.setItem('vltk-high-contrast-segments', String(checked))
+                    localStorage.setItem('sltk-high-contrast-segments', String(checked))
                     document.documentElement.classList.toggle('high-contrast-segments', checked)
                   }}
                   label="HIGH_CONTRAST_SEGMENTS"
@@ -577,7 +577,7 @@ export function Settings() {
                   checked={reducedMotion}
                   onCheckedChange={(checked) => {
                     setReducedMotion(checked)
-                    localStorage.setItem('vltk-reduced-motion', String(checked))
+                    localStorage.setItem('sltk-reduced-motion', String(checked))
                     document.documentElement.classList.toggle('reduce-motion', checked)
                   }}
                   label="REDUCE_MOTION"
@@ -610,7 +610,7 @@ export function Settings() {
               <Input
                 value={cacheDir}
                 onChange={(e) => setCacheDir(e.target.value)}
-                placeholder="~/.cache/vltk"
+                placeholder="~/.cache/sltk"
                 className="font-mono text-xs"
               />
             </div>
@@ -733,7 +733,7 @@ export function Settings() {
             {/* Description */}
             <div className="technical-panel p-3">
               <p className="text-[10px] text-muted-foreground leading-relaxed">
-                Visual Language Toolkit (VLTK) - Tools for sign language video processing
+                Sign Language Toolkit (SLTK) - Tools for sign language video processing
                 and analysis. Built for researchers and linguists working with sign language
                 corpora.
               </p>

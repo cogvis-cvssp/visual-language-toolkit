@@ -5,9 +5,9 @@ import json
 import numpy as np
 import pytest
 
-from vltk.data.core import Segment, SegmentList
-from vltk.exceptions import ConfigurationError
-from vltk.utils.research import (
+from sltk.data.core import Segment, SegmentList
+from sltk.exceptions import ConfigurationError
+from sltk.utils.research import (
     DatasetStats,
     compare_vocabularies,
     compute_pose_coverage,
@@ -125,7 +125,7 @@ class TestCreateVocabularyMapping:
 
     def test_with_elan_files(self, tmp_path):
         """Test vocabulary mapping from ELAN files."""
-        from vltk.io.elan import write_eaf
+        from sltk.io.elan import write_eaf
 
         # Create test ELAN files
         segments1 = SegmentList(
@@ -161,7 +161,7 @@ class TestCreateVocabularyMapping:
 
     def test_min_frequency_filter(self, tmp_path):
         """Test minimum frequency filtering."""
-        from vltk.io.elan import write_eaf
+        from sltk.io.elan import write_eaf
 
         # Create test file with varying frequencies
         segments = SegmentList(
@@ -193,7 +193,7 @@ class TestExportSegmentsForTraining:
         """Test CSV export."""
         import csv
 
-        from vltk.io.elan import write_eaf
+        from sltk.io.elan import write_eaf
 
         segments = SegmentList(
             [
@@ -224,7 +224,7 @@ class TestExportSegmentsForTraining:
 
     def test_json_export(self, tmp_path):
         """Test JSON export."""
-        from vltk.io.elan import write_eaf
+        from sltk.io.elan import write_eaf
 
         segments = SegmentList(
             [
@@ -252,7 +252,7 @@ class TestExportSegmentsForTraining:
         """Test context window inclusion."""
         import csv
 
-        from vltk.io.elan import write_eaf
+        from sltk.io.elan import write_eaf
 
         segments = SegmentList(
             [
@@ -290,7 +290,7 @@ class TestFindGlossExamples:
 
     def test_find_examples(self, tmp_path):
         """Test finding gloss examples."""
-        from vltk.io.elan import write_eaf
+        from sltk.io.elan import write_eaf
 
         segments = SegmentList(
             [
@@ -315,7 +315,7 @@ class TestFindGlossExamples:
 
     def test_case_insensitive(self, tmp_path):
         """Test case-insensitive search."""
-        from vltk.io.elan import write_eaf
+        from sltk.io.elan import write_eaf
 
         segments = SegmentList(
             [
@@ -339,8 +339,8 @@ class TestComputePoseCoverage:
 
     def test_full_coverage(self, tmp_path):
         """Test with full coverage (all frames valid)."""
-        from vltk.data.core import PoseSequence
-        from vltk.io.h5 import save_poses_h5
+        from sltk.data.core import PoseSequence
+        from sltk.io.h5 import save_poses_h5
 
         poses = PoseSequence(
             data=np.ones((100, 21, 3), dtype=np.float32),  # All non-zero
@@ -360,8 +360,8 @@ class TestComputePoseCoverage:
 
     def test_partial_coverage(self, tmp_path):
         """Test with partial coverage (some zero frames)."""
-        from vltk.data.core import PoseSequence
-        from vltk.io.h5 import save_poses_h5
+        from sltk.data.core import PoseSequence
+        from sltk.io.h5 import save_poses_h5
 
         data = np.ones((100, 21, 3), dtype=np.float32)
         data[20:30] = 0  # Gap of 10 frames
@@ -388,8 +388,8 @@ class TestComputeDatasetStatistics:
 
     def test_basic_statistics(self, tmp_path):
         """Test basic statistics computation from ELAN files."""
-        from vltk.io.elan import write_eaf
-        from vltk.utils.research import compute_dataset_statistics
+        from sltk.io.elan import write_eaf
+        from sltk.utils.research import compute_dataset_statistics
 
         # Create test ELAN files
         segments1 = SegmentList(
@@ -420,7 +420,7 @@ class TestComputeDatasetStatistics:
 
     def test_empty_files_list(self):
         """Test with empty files list."""
-        from vltk.utils.research import compute_dataset_statistics
+        from sltk.utils.research import compute_dataset_statistics
 
         stats = compute_dataset_statistics([], name="empty")
 
@@ -430,8 +430,8 @@ class TestComputeDatasetStatistics:
 
     def test_tier_counts(self, tmp_path):
         """Test tier counting."""
-        from vltk.io.elan import write_eaf
-        from vltk.utils.research import compute_dataset_statistics
+        from sltk.io.elan import write_eaf
+        from sltk.utils.research import compute_dataset_statistics
 
         segments = SegmentList(
             [
@@ -453,8 +453,8 @@ class TestComputeDatasetStatistics:
 
     def test_gloss_frequency_limit(self, tmp_path):
         """Test top_k_glosses parameter."""
-        from vltk.io.elan import write_eaf
-        from vltk.utils.research import compute_dataset_statistics
+        from sltk.io.elan import write_eaf
+        from sltk.utils.research import compute_dataset_statistics
 
         # Create many different glosses
         segments = SegmentList(
@@ -475,7 +475,7 @@ class TestBatchExtractPoses:
 
     def test_skip_existing(self, tmp_path):
         """Test that existing files are skipped."""
-        from vltk.utils.research import batch_extract_poses
+        from sltk.utils.research import batch_extract_poses
 
         # Create some video files
         videos = [tmp_path / f"video_{i}.mp4" for i in range(3)]
@@ -505,7 +505,7 @@ class TestBatchExtractPoses:
 
     def test_unknown_extractor_raises(self, tmp_path):
         """Test that unknown extractor raises ConfigurationError."""
-        from vltk.utils.research import batch_extract_poses
+        from sltk.utils.research import batch_extract_poses
 
         videos = [tmp_path / "video.mp4"]
         videos[0].touch()
@@ -523,8 +523,8 @@ class TestAlignPosesToSegments:
 
     def test_basic_alignment(self):
         """Test basic pose-segment alignment."""
-        from vltk.data.core import PoseSequence
-        from vltk.utils.research import align_poses_to_segments
+        from sltk.data.core import PoseSequence
+        from sltk.utils.research import align_poses_to_segments
 
         data = np.random.randn(100, 21, 3).astype(np.float32)
         poses = PoseSequence(data=data, fps=25.0, format="test")
@@ -550,8 +550,8 @@ class TestAlignPosesToSegments:
 
     def test_with_padding(self):
         """Test alignment with padding frames."""
-        from vltk.data.core import PoseSequence
-        from vltk.utils.research import align_poses_to_segments
+        from sltk.data.core import PoseSequence
+        from sltk.utils.research import align_poses_to_segments
 
         data = np.random.randn(100, 21, 3).astype(np.float32)
         poses = PoseSequence(data=data, fps=25.0, format="test")
@@ -572,8 +572,8 @@ class TestAlignPosesToSegments:
 
     def test_segment_at_boundary(self):
         """Test alignment when segment is at start boundary."""
-        from vltk.data.core import PoseSequence
-        from vltk.utils.research import align_poses_to_segments
+        from sltk.data.core import PoseSequence
+        from sltk.utils.research import align_poses_to_segments
 
         data = np.random.randn(50, 21, 3).astype(np.float32)
         poses = PoseSequence(data=data, fps=25.0, format="test")
@@ -594,8 +594,8 @@ class TestAlignPosesToSegments:
 
     def test_empty_segments(self):
         """Test alignment with empty segment list."""
-        from vltk.data.core import PoseSequence
-        from vltk.utils.research import align_poses_to_segments
+        from sltk.data.core import PoseSequence
+        from sltk.utils.research import align_poses_to_segments
 
         data = np.random.randn(100, 21, 3).astype(np.float32)
         poses = PoseSequence(data=data, fps=25.0, format="test")
@@ -612,7 +612,7 @@ class TestExportFormats:
 
     def test_jsonl_export(self, tmp_path):
         """Test JSONL export format."""
-        from vltk.io.elan import write_eaf
+        from sltk.io.elan import write_eaf
 
         segments = SegmentList(
             [
@@ -644,13 +644,13 @@ class TestExportFormats:
 
     def test_invalid_format_raises(self, tmp_path):
         """Test that invalid format raises error."""
-        from vltk.io.elan import write_eaf
+        from sltk.io.elan import write_eaf
 
         segments = SegmentList([Segment(0, 1, "A")])
         eaf = tmp_path / "test.eaf"
         write_eaf(segments, eaf)
 
-        from vltk.exceptions import UnsupportedFormatError
+        from sltk.exceptions import UnsupportedFormatError
 
         with pytest.raises(UnsupportedFormatError, match="invalid_format"):
             export_segments_for_training(

@@ -46,15 +46,15 @@ def main():
     logger.info("=== Step 1: Segmentation ===")
     logger.info("Loading WiLoR H5: %s", H5_PATH)
 
-    from vltk.segmentation.h5_loader import h5_to_features
-    from vltk.segmentation.output import (
+    from sltk.segmentation.h5_loader import h5_to_features
+    from sltk.segmentation.output import (
         save_as_elan as save_seg_elan,
     )
-    from vltk.segmentation.output import (
+    from sltk.segmentation.output import (
         save_as_json as save_seg_json,
     )
-    from vltk.segmentation.postprocess import extract_segments
-    from vltk.segmentation.runner import get_runner
+    from sltk.segmentation.postprocess import extract_segments
+    from sltk.segmentation.runner import get_runner
 
     features = h5_to_features(H5_PATH)
     logger.info("Features shape: %s", features.shape)
@@ -122,7 +122,7 @@ def main():
     # ------------------------------------------------------------------
     logger.info("=== Step 2: Loading Dictionaries ===")
 
-    from vltk.embedding.pipeline import SignRepPipeline
+    from sltk.embedding.pipeline import SignRepPipeline
 
     pipeline = SignRepPipeline(device="cuda", batch_size=16)
 

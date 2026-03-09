@@ -1,19 +1,19 @@
 # Command Line Interface
 
-VLTK provides a command-line interface for common operations.
+SLTK provides a command-line interface for common operations.
 
 ## Installation
 
-The CLI is installed automatically with VLTK:
+The CLI is installed automatically with SLTK:
 
 ```bash
-pip install vltk
+pip install sltk
 ```
 
 Verify installation:
 
 ```bash
-vltk --version
+sltk --version
 ```
 
 ---
@@ -26,10 +26,10 @@ Convert poses between formats.
 
 ```bash
 # Convert MediaPipe to WiLoR format
-vltk convert input.h5 output.h5 --from mediapipe --to wilor
+sltk convert input.h5 output.h5 --from mediapipe --to wilor
 
 # Specify frame rate
-vltk convert input.npy output.h5 --from mediapipe --to h5 --fps 30.0
+sltk convert input.npy output.h5 --from mediapipe --to h5 --fps 30.0
 ```
 
 **Options:**
@@ -47,16 +47,16 @@ Evaluate predictions against ground truth.
 
 ```bash
 # Evaluate segmentation
-vltk evaluate predictions.eaf references.eaf --task segmentation
+sltk evaluate predictions.eaf references.eaf --task segmentation
 
 # Evaluate translation
-vltk evaluate predictions.txt references.txt --task translation
+sltk evaluate predictions.txt references.txt --task translation
 
 # Save results to file
-vltk evaluate preds.eaf refs.eaf --task segmentation -o results.json
+sltk evaluate preds.eaf refs.eaf --task segmentation -o results.json
 
 # Adjust boundary tolerance
-vltk evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.2
+sltk evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.2
 ```
 
 **Options:**
@@ -83,13 +83,13 @@ Export segments to ELAN format.
 
 ```bash
 # Basic export
-vltk to-elan segments.json -o output.eaf
+sltk to-elan segments.json -o output.eaf
 
 # Link to video
-vltk to-elan segments.json -o output.eaf --video source.mp4
+sltk to-elan segments.json -o output.eaf --video source.mp4
 
 # Specify tier name
-vltk to-elan segments.json -o output.eaf --tier Gloss
+sltk to-elan segments.json -o output.eaf --tier Gloss
 ```
 
 **Input format (JSON):**
@@ -115,13 +115,13 @@ Import segments from ELAN format.
 
 ```bash
 # View tiers and counts
-vltk from-elan annotations.eaf
+sltk from-elan annotations.eaf
 
 # Export to JSON
-vltk from-elan annotations.eaf -o segments.json
+sltk from-elan annotations.eaf -o segments.json
 
 # Filter specific tiers
-vltk from-elan annotations.eaf --tier Gloss --tier Translation -o output.json
+sltk from-elan annotations.eaf --tier Gloss --tier Translation -o output.json
 ```
 
 **Output example:**
@@ -146,10 +146,10 @@ Show information about a file.
 
 ```bash
 # H5 pose file
-vltk info poses.h5
+sltk info poses.h5
 
 # ELAN file
-vltk info annotations.eaf
+sltk info annotations.eaf
 ```
 
 **Output example (H5):**
@@ -177,7 +177,7 @@ ELAN File: annotations.eaf
 List supported pose formats.
 
 ```bash
-vltk formats
+sltk formats
 ```
 
 **Output:**
@@ -209,19 +209,19 @@ Supported pose formats:
 
 ```bash
 # 1. Check input file
-vltk info source_video.h5
+sltk info source_video.h5
 
 # 2. Convert format if needed
-vltk convert source_video.h5 converted.h5 --from openpose --to mediapipe
+sltk convert source_video.h5 converted.h5 --from openpose --to mediapipe
 
 # 3. Run segmentation (via Python, not CLI)
 # ...
 
 # 4. Export to ELAN
-vltk to-elan segments.json -o output.eaf --video source.mp4
+sltk to-elan segments.json -o output.eaf --video source.mp4
 
 # 5. Evaluate results
-vltk evaluate output.eaf ground_truth.eaf --task segmentation -o results.json
+sltk evaluate output.eaf ground_truth.eaf --task segmentation -o results.json
 ```
 
 ### Batch Processing
@@ -229,13 +229,13 @@ vltk evaluate output.eaf ground_truth.eaf --task segmentation -o results.json
 ```bash
 # Convert multiple files
 for f in poses/*.npy; do
-    vltk convert "$f" "converted/$(basename ${f%.npy}.h5)" --from mediapipe --to h5
+    sltk convert "$f" "converted/$(basename ${f%.npy}.h5)" --from mediapipe --to h5
 done
 
 # Evaluate multiple predictions
 for f in predictions/*.eaf; do
     name=$(basename "$f")
-    vltk evaluate "$f" "references/$name" --task segmentation -o "results/${name%.eaf}.json"
+    sltk evaluate "$f" "references/$name" --task segmentation -o "results/${name%.eaf}.json"
 done
 ```
 
@@ -256,7 +256,7 @@ done
 Get help for any command:
 
 ```bash
-vltk --help
-vltk convert --help
-vltk evaluate --help
+sltk --help
+sltk convert --help
+sltk evaluate --help
 ```

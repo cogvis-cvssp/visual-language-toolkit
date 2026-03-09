@@ -9,8 +9,8 @@ Linguistic analysis and corpus tools for sign language data.
 Build Key Word In Context views:
 
 ```python
-from vltk.analysis import build_concordance
-from vltk.io import read_eaf
+from sltk.analysis import build_concordance
+from sltk.io import read_eaf
 
 # Load segments from files
 segments_by_file = {}
@@ -43,7 +43,7 @@ for line in concordance:
 Find collocates (words that appear near target):
 
 ```python
-from vltk.analysis import analyze_cooccurrence
+from sltk.analysis import analyze_cooccurrence
 
 result = analyze_cooccurrence(
     segments_by_file,
@@ -72,7 +72,7 @@ for gloss in result.collocates:
 Extract frequently occurring sequences:
 
 ```python
-from vltk.analysis import extract_ngrams
+from sltk.analysis import extract_ngrams
 
 # Extract bigrams
 bigrams = extract_ngrams(
@@ -94,7 +94,7 @@ trigrams = extract_ngrams(segments_by_file, n=3, min_frequency=3)
 Compute vocabulary statistics:
 
 ```python
-from vltk.analysis import lexical_statistics
+from sltk.analysis import lexical_statistics
 
 stats = lexical_statistics(segments_by_file)
 
@@ -123,7 +123,7 @@ Cluster poses or embeddings.
 ### Pose Clustering
 
 ```python
-from vltk.analysis import PoseClusterer
+from sltk.analysis import PoseClusterer
 
 # Initialize clusterer
 clusterer = PoseClusterer(
@@ -146,7 +146,7 @@ centers = clusterer.get_cluster_centers()
 ### Embedding Clustering
 
 ```python
-from vltk.analysis import cluster_embeddings, reduce_dimensions
+from sltk.analysis import cluster_embeddings, reduce_dimensions
 
 # Cluster embeddings
 result = cluster_embeddings(
@@ -181,7 +181,7 @@ Compare and analyze datasets.
 ### Vocabulary Analysis
 
 ```python
-from vltk.analysis import analyze_vocabulary
+from sltk.analysis import analyze_vocabulary
 
 # Analyze single dataset
 stats = analyze_vocabulary(dataset)
@@ -199,7 +199,7 @@ for point in growth:
 ### Duration Analysis
 
 ```python
-from vltk.analysis import analyze_duration_patterns
+from sltk.analysis import analyze_duration_patterns
 
 # Get duration statistics per gloss
 result = analyze_duration_patterns(segments_by_file, gloss="HELLO")
@@ -212,7 +212,7 @@ print(f"Min: {result.min:.3f}s, Max: {result.max:.3f}s")
 ### Signer Analysis
 
 ```python
-from vltk.analysis import analyze_signer_variation
+from sltk.analysis import analyze_signer_variation
 
 # Analyze variation across signers
 result = analyze_signer_variation(
@@ -231,7 +231,7 @@ for signer, stats in result.items():
 Analyze subtitle/caption data.
 
 ```python
-from vltk.analysis import analyze_caption_corpus
+from sltk.analysis import analyze_caption_corpus
 
 # Analyze captions
 result = analyze_caption_corpus(

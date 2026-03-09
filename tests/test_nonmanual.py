@@ -5,8 +5,8 @@ Tests for non-manual signal (NMS) analysis module.
 import numpy as np
 import pytest
 
-from vltk.data.core import Segment, SegmentList
-from vltk.linguistics.nonmanual import (
+from sltk.data.core import Segment, SegmentList
+from sltk.linguistics.nonmanual import (
     GRAMMATICAL_MARKERS,
     # Constants
     NMS_TIERS,

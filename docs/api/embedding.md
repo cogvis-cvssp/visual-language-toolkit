@@ -9,7 +9,7 @@ Generate fixed-size embeddings from sign language videos.
 ### Configuration
 
 ```python
-from vltk.embedding import SignRepEmbedder, SignRepConfig
+from sltk.embedding import SignRepEmbedder, SignRepConfig
 
 config = SignRepConfig(
     checkpoint_path="/path/to/signrep.pt",
@@ -23,7 +23,7 @@ embedder = SignRepEmbedder(config)
 ### Basic Usage
 
 ```python
-from vltk.embedding import SignRepEmbedder
+from sltk.embedding import SignRepEmbedder
 
 # Initialize with default config
 embedder = SignRepEmbedder()
@@ -33,7 +33,7 @@ embedding = embedder.embed_video("video.mp4")
 print(f"Embedding shape: {embedding.shape}")  # (512,)
 
 # Generate from poses
-from vltk.data import PoseSequence
+from sltk.data import PoseSequence
 poses = PoseSequence.load("poses.h5", format="mediapipe", fps=25.0)
 embedding = embedder.embed_poses(poses)
 
@@ -47,7 +47,7 @@ print(f"Batch shape: {embeddings.shape}")  # (N, 512)
 Persist embeddings for later use:
 
 ```python
-from vltk.embedding import EmbeddingStore
+from sltk.embedding import EmbeddingStore
 
 # Create store
 store = EmbeddingStore("embeddings.h5")
@@ -77,14 +77,14 @@ Find similar signs across datasets.
 ### Basic Search
 
 ```python
-from vltk.embedding import SignRepEmbedder, SimilaritySearch
+from sltk.embedding import SignRepEmbedder, SimilaritySearch
 
 # Initialize
 embedder = SignRepEmbedder()
 search = SimilaritySearch(embedder)
 
 # Index a dataset
-from vltk.data.datasets import WLASLDataset
+from sltk.data.datasets import WLASLDataset
 dataset = WLASLDataset(root="/path/to/wlasl", split="train")
 search.index_dataset(dataset, show_progress=True)
 
@@ -100,7 +100,7 @@ for match in matches:
 ### Cross-Dataset Search
 
 ```python
-from vltk.embedding import SimilaritySearch
+from sltk.embedding import SimilaritySearch
 
 # Index multiple datasets
 search = SimilaritySearch(embedder)
@@ -123,7 +123,7 @@ wlasl_matches = [m for m in matches if m.sample_id.startswith("wlasl")]
 ### Similarity Matrix
 
 ```python
-from vltk.embedding import compute_cosine_similarity
+from sltk.embedding import compute_cosine_similarity
 
 # Compute pairwise similarities
 similarity_matrix = compute_cosine_similarity(embeddings_a, embeddings_b)
@@ -136,7 +136,7 @@ self_sim = compute_cosine_similarity(embeddings, embeddings)
 ### Nearest Neighbors
 
 ```python
-from vltk.embedding import SimilaritySearch
+from sltk.embedding import SimilaritySearch
 
 # Configure number of neighbors
 search = SimilaritySearch(embedder)
@@ -164,7 +164,7 @@ all_neighbors = search.find_neighbors_batch(query_embeddings, k=5)
 ### Usage
 
 ```python
-from vltk.embedding import (
+from sltk.embedding import (
     compute_cosine_similarity,
     compute_euclidean_distance,
     compute_dtw_distance,
@@ -187,7 +187,7 @@ dtw_dist = compute_dtw_distance(seq_a, seq_b)
 ### Building a Search Index
 
 ```python
-from vltk.embedding import SignRepEmbedder, SimilaritySearch, EmbeddingStore
+from sltk.embedding import SignRepEmbedder, SimilaritySearch, EmbeddingStore
 
 # Initialize
 embedder = SignRepEmbedder()
@@ -213,8 +213,8 @@ matches = search.find_similar("query.mp4", top_k=10)
 ### Clustering Similar Signs
 
 ```python
-from vltk.embedding import SignRepEmbedder, EmbeddingStore
-from vltk.analysis import cluster_embeddings
+from sltk.embedding import SignRepEmbedder, EmbeddingStore
+from sltk.analysis import cluster_embeddings
 
 # Load embeddings
 store = EmbeddingStore.load("embeddings.h5")

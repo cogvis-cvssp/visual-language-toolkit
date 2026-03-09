@@ -519,7 +519,7 @@ export function Layout() {
             </div>
             {!sidebarCollapsed && (
               <div className="flex flex-col">
-                <span className="font-semibold text-sm leading-tight">VLTK</span>
+                <span className="font-semibold text-sm leading-tight">SLTK</span>
                 <span className="text-[10px] text-muted-foreground leading-tight">Research Observatory</span>
               </div>
             )}

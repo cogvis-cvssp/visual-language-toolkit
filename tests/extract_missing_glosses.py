@@ -107,7 +107,7 @@ def copy_to_local(missing_mp4s):
 
 def extract_missing(missing_mp4s):
     """Extract SignRep features from locally cached mp4s."""
-    from vltk.embedding.pipeline import SignRepPipeline
+    from sltk.embedding.pipeline import SignRepPipeline
 
     pipeline = SignRepPipeline(device="cuda", batch_size=16)
 
@@ -165,7 +165,7 @@ def extract_missing(missing_mp4s):
 
 def build_consolidated_pt():
     """Load ALL .npz files in UPDATE_RACH_DICT, deduplicate, build .pt."""
-    from vltk.embedding.pipeline import parse_gloss_name
+    from sltk.embedding.pipeline import parse_gloss_name
 
     npz_files = sorted(UPDATE_RACH_DICT.glob("*.npz"))
     logger.info("Total .npz files: %d", len(npz_files))

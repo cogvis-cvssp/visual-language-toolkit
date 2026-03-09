@@ -4,7 +4,7 @@ Evaluation metrics for sign language tasks.
 
 ## Overview
 
-VLTK provides metrics for two main tasks:
+SLTK provides metrics for two main tasks:
 
 | Task | Metrics | Use Case |
 |------|---------|----------|
@@ -18,8 +18,8 @@ VLTK provides metrics for two main tasks:
 ### Full Evaluation
 
 ```python
-from vltk.metrics import segmentation_metrics
-from vltk.io import read_eaf
+from sltk.metrics import segmentation_metrics
+from sltk.io import read_eaf
 
 # Load predictions and references
 predictions = read_eaf("predicted.eaf")
@@ -56,7 +56,7 @@ Mean IoU: 0.723
 Evaluate boundary detection accuracy:
 
 ```python
-from vltk.metrics import boundary_f1
+from sltk.metrics import boundary_f1
 
 # F1 score for boundary detection
 f1 = boundary_f1(
@@ -72,7 +72,7 @@ print(f"Boundary F1: {f1:.3f}")
 Measure overlap between predicted and ground truth segments:
 
 ```python
-from vltk.metrics import segment_iou
+from sltk.metrics import segment_iou
 
 # Mean IoU of matched segments
 iou = segment_iou(
@@ -88,7 +88,7 @@ print(f"Mean IoU: {iou:.3f}")
 Evaluate frame-level classification:
 
 ```python
-from vltk.metrics.segmentation import frame_accuracy
+from sltk.metrics.segmentation import frame_accuracy
 
 accuracy = frame_accuracy(
     predictions,
@@ -106,7 +106,7 @@ print(f"Frame Accuracy: {accuracy:.3f}")
 ### Full Evaluation
 
 ```python
-from vltk.metrics import translation_metrics
+from sltk.metrics import translation_metrics
 
 predictions = ["hello world", "how are you"]
 references = ["hello there", "how are you doing"]
@@ -138,7 +138,7 @@ ROUGE-L: 0.571
 ### BLEU Score
 
 ```python
-from vltk.metrics import bleu_score
+from sltk.metrics import bleu_score
 
 # BLEU-4 (default)
 score = bleu_score(predictions, references, n=4)
@@ -152,7 +152,7 @@ print(f"BLEU-1: {score:.1f}")
 ### ROUGE Score
 
 ```python
-from vltk.metrics import rouge_score
+from sltk.metrics import rouge_score
 
 # ROUGE-L (longest common subsequence)
 score = rouge_score(predictions, references, variant="rougeL")
@@ -162,7 +162,7 @@ print(f"ROUGE-L: {score:.3f}")
 ### Word Error Rate
 
 ```python
-from vltk.metrics.translation import wer
+from sltk.metrics.translation import wer
 
 error_rate = wer(predictions, references)
 print(f"WER: {error_rate:.3f}")  # Lower is better
@@ -176,8 +176,8 @@ print(f"WER: {error_rate:.3f}")  # Lower is better
 
 ```python
 from pathlib import Path
-from vltk.metrics import segmentation_metrics
-from vltk.io import read_eaf
+from sltk.metrics import segmentation_metrics
+from sltk.io import read_eaf
 
 pred_dir = Path("predictions/")
 ref_dir = Path("references/")
@@ -240,11 +240,11 @@ A boundary is considered correct (TP) if it falls within `tolerance_sec` of a re
 
 ```bash
 # Evaluate segmentation
-vltk evaluate predictions.eaf references.eaf --task segmentation --tolerance 0.1
+sltk evaluate predictions.eaf references.eaf --task segmentation --tolerance 0.1
 
 # Evaluate translation
-vltk evaluate predictions.txt references.txt --task translation
+sltk evaluate predictions.txt references.txt --task translation
 
 # Save results to file
-vltk evaluate preds.eaf refs.eaf --task segmentation -o results.json
+sltk evaluate preds.eaf refs.eaf --task segmentation -o results.json
 ```

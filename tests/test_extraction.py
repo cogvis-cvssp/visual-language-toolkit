@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from vltk.data.core import PoseSequence
-from vltk.exceptions import ConfigurationError
+from sltk.data.core import PoseSequence
+from sltk.exceptions import ConfigurationError
 
 
 def _check_mediapipe_available():
@@ -22,7 +22,7 @@ class TestExtractionBase:
 
     def test_extraction_config(self):
         """Test ExtractionConfig creation."""
-        from vltk.extraction import ExtractionConfig
+        from sltk.extraction import ExtractionConfig
 
         config = ExtractionConfig(
             device="cuda:0",
@@ -36,7 +36,7 @@ class TestExtractionBase:
 
     def test_extraction_result(self):
         """Test ExtractionResult creation."""
-        from vltk.extraction import ExtractionResult
+        from sltk.extraction import ExtractionResult
 
         # Successful result
         data = np.random.randn(100, 21, 3).astype(np.float32)
@@ -55,7 +55,7 @@ class TestExtractionBase:
 
     def test_extraction_result_failure(self):
         """Test ExtractionResult with errors."""
-        from vltk.extraction import ExtractionResult
+        from sltk.extraction import ExtractionResult
 
         result = ExtractionResult(
             errors=["Model not found"],
@@ -72,7 +72,7 @@ class TestMediaPipeExtractor:
 
     def test_config_creation(self):
         """Test MediaPipeConfig creation."""
-        from vltk.extraction.mediapipe import MediaPipeConfig
+        from sltk.extraction.mediapipe import MediaPipeConfig
 
         config = MediaPipeConfig(
             enable_body=True,
@@ -87,7 +87,7 @@ class TestMediaPipeExtractor:
 
     def test_extractor_initialization(self):
         """Test MediaPipeExtractor initialization."""
-        from vltk.extraction.mediapipe import MediaPipeExtractor
+        from sltk.extraction.mediapipe import MediaPipeExtractor
 
         extractor = MediaPipeExtractor()
 
@@ -99,7 +99,7 @@ class TestMediaPipeExtractor:
     @pytest.mark.skipif(not _check_mediapipe_available(), reason="MediaPipe not installed")
     def test_extractor_load_model(self):
         """Test loading MediaPipe model."""
-        from vltk.extraction.mediapipe import MediaPipeExtractor
+        from sltk.extraction.mediapipe import MediaPipeExtractor
 
         extractor = MediaPipeExtractor()
         extractor.load_model()
@@ -111,7 +111,7 @@ class TestMediaPipeExtractor:
     @pytest.mark.skipif(not _check_mediapipe_available(), reason="MediaPipe not installed")
     def test_extract_from_frames(self):
         """Test extraction from numpy frames."""
-        from vltk.extraction.mediapipe import MediaPipeConfig, MediaPipeExtractor
+        from sltk.extraction.mediapipe import MediaPipeConfig, MediaPipeExtractor
 
         # Create dummy frames
         frames = np.random.randint(0, 255, (10, 480, 640, 3), dtype=np.uint8)
@@ -138,7 +138,7 @@ class TestWiLoRExtractor:
 
     def test_config_creation(self):
         """Test WiLoRConfig creation."""
-        from vltk.extraction.wilor import WiLoRConfig
+        from sltk.extraction.wilor import WiLoRConfig
 
         config = WiLoRConfig(
             checkpoint_path="/path/to/model.pth",
@@ -151,7 +151,7 @@ class TestWiLoRExtractor:
 
     def test_extractor_initialization(self):
         """Test WiLoRExtractor initialization."""
-        from vltk.extraction.wilor import WiLoRExtractor
+        from sltk.extraction.wilor import WiLoRExtractor
 
         extractor = WiLoRExtractor()
 
@@ -161,8 +161,8 @@ class TestWiLoRExtractor:
 
     def test_bundled_weights_resolved(self):
         """Test that bundled weights are automatically resolved."""
-        from vltk.extraction.weights import get_weight_path
-        from vltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
+        from sltk.extraction.weights import get_weight_path
+        from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
 
         # Config should auto-resolve bundled weights
         config = WiLoRConfig()
@@ -180,7 +180,7 @@ class TestNLFExtractor:
 
     def test_config_creation(self):
         """Test NLFConfig creation."""
-        from vltk.extraction.nlf import NLFConfig
+        from sltk.extraction.nlf import NLFConfig
 
         config = NLFConfig(
             model_path="/path/to/model.pt",
@@ -193,7 +193,7 @@ class TestNLFExtractor:
 
     def test_extractor_initialization(self):
         """Test NLFExtractor initialization."""
-        from vltk.extraction.nlf import NLFExtractor
+        from sltk.extraction.nlf import NLFExtractor
 
         extractor = NLFExtractor()
 
@@ -208,7 +208,7 @@ class TestNLFExtractor:
         on disk, so we must explicitly set model_path=None after construction
         to simulate missing weights and test the error path.
         """
-        from vltk.extraction.nlf import NLFConfig, NLFExtractor
+        from sltk.extraction.nlf import NLFConfig, NLFExtractor
 
         config = NLFConfig()
         # Override auto-resolved path to simulate missing weights
@@ -224,7 +224,7 @@ class TestPoseUplifter:
 
     def test_config_creation(self):
         """Test UpliftConfig creation."""
-        from vltk.extraction.uplift import UpliftConfig
+        from sltk.extraction.uplift import UpliftConfig
 
         config = UpliftConfig(
             method="mlp",
@@ -236,7 +236,7 @@ class TestPoseUplifter:
 
     def test_uplifter_initialization(self):
         """Test PoseUplifter initialization."""
-        from vltk.extraction.uplift import PoseUplifter
+        from sltk.extraction.uplift import PoseUplifter
 
         uplifter = PoseUplifter()
 
@@ -244,7 +244,7 @@ class TestPoseUplifter:
 
     def test_triangulation(self):
         """Test multi-view triangulation."""
-        from vltk.extraction.uplift import PoseUplifter, UpliftConfig
+        from sltk.extraction.uplift import PoseUplifter, UpliftConfig
 
         # Create simple 2D observations from 2 cameras
         # Camera 1: looking down Z axis
@@ -295,7 +295,7 @@ class TestPoseUplifter:
 
     def test_normalize_poses_2d(self):
         """Test 2D pose normalization."""
-        from vltk.extraction.uplift import PoseUplifter
+        from sltk.extraction.uplift import PoseUplifter
 
         uplifter = PoseUplifter()
 
@@ -321,7 +321,7 @@ class TestExtractionIntegration:
 
     def test_lazy_import(self):
         """Test lazy import of extraction modules."""
-        from vltk import extraction
+        from sltk import extraction
 
         # These should not raise
         _ = extraction.PoseExtractor
@@ -330,7 +330,7 @@ class TestExtractionIntegration:
 
     def test_extraction_result_to_posesequence(self):
         """Test converting ExtractionResult to PoseSequence."""
-        from vltk.extraction import ExtractionResult
+        from sltk.extraction import ExtractionResult
 
         data = np.random.randn(50, 33, 3).astype(np.float32)
         poses = PoseSequence(data=data, fps=30.0, format="mediapipe")

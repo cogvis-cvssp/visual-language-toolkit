@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from vltk.data.core import PoseSequence, Segment, SegmentList
+from sltk.data.core import PoseSequence, Segment, SegmentList
 
 
 class TestPoseVisualization:
@@ -11,7 +11,7 @@ class TestPoseVisualization:
 
     def test_skeleton_connections_defined(self):
         """Test that skeleton connections are defined for formats."""
-        from vltk.visualisation.poses import SKELETON_CONNECTIONS
+        from sltk.visualisation.poses import SKELETON_CONNECTIONS
 
         assert "smplx" in SKELETON_CONNECTIONS
         assert "mediapipe" in SKELETON_CONNECTIONS
@@ -25,7 +25,7 @@ class TestPoseVisualization:
 
     def test_color_schemes_defined(self):
         """Test that color schemes are available."""
-        from vltk.visualisation.poses import COLOR_SCHEMES
+        from sltk.visualisation.poses import COLOR_SCHEMES
 
         assert "default" in COLOR_SCHEMES
         assert isinstance(COLOR_SCHEMES["default"], dict)
@@ -38,7 +38,7 @@ class TestPoseVisualization:
         matplotlib.use("Agg")  # Non-interactive backend
         import matplotlib.pyplot as plt
 
-        from vltk.visualisation.poses import plot_pose_2d
+        from sltk.visualisation.poses import plot_pose_2d
 
         data = np.random.randn(1, 21, 3).astype(np.float32)
         poses = PoseSequence(data=data, fps=25.0, format="wilor")
@@ -56,7 +56,7 @@ class TestPoseVisualization:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
-        from vltk.visualisation.poses import plot_pose_sequence
+        from sltk.visualisation.poses import plot_pose_sequence
 
         data = np.random.randn(50, 21, 3).astype(np.float32)
         poses = PoseSequence(data=data, fps=25.0, format="wilor")
@@ -78,7 +78,7 @@ class TestSegmentVisualization:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
-        from vltk.visualisation.segments import plot_timeline
+        from sltk.visualisation.segments import plot_timeline
 
         segments = SegmentList(
             [
@@ -101,7 +101,7 @@ class TestSegmentVisualization:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
-        from vltk.visualisation.segments import plot_timeline
+        from sltk.visualisation.segments import plot_timeline
 
         segments = SegmentList(
             [
@@ -118,7 +118,7 @@ class TestSegmentVisualization:
 
     def test_segment_to_color(self):
         """Test segment color assignment."""
-        from vltk.visualisation.segments import get_tier_colors
+        from sltk.visualisation.segments import get_tier_colors
 
         tiers = ["Gloss", "Translation", "Mouthing"]
         colors = get_tier_colors(tiers)
@@ -138,7 +138,7 @@ class TestAnalysisVisualization:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
-        from vltk.visualisation.analysis import plot_frequency_distribution
+        from sltk.visualisation.analysis import plot_frequency_distribution
 
         freq = {"A": 100, "B": 50, "C": 25, "D": 10}
 
@@ -155,7 +155,7 @@ class TestAnalysisVisualization:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
-        from vltk.visualisation.analysis import plot_vocabulary_growth
+        from sltk.visualisation.analysis import plot_vocabulary_growth
 
         growth_data = {
             "sample_counts": [10, 20, 30, 40, 50],
@@ -175,7 +175,7 @@ class TestAnalysisVisualization:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
-        from vltk.visualisation.analysis import plot_confusion_matrix
+        from sltk.visualisation.analysis import plot_confusion_matrix
 
         matrix = np.array(
             [
@@ -197,7 +197,7 @@ class TestAnimationUtilities:
 
     def test_create_animation_frames(self):
         """Test animation frame data preparation."""
-        from vltk.visualisation.poses import prepare_animation_data
+        from sltk.visualisation.poses import prepare_animation_data
 
         data = np.random.randn(100, 21, 3).astype(np.float32)
         poses = PoseSequence(data=data, fps=25.0, format="wilor")
@@ -221,7 +221,7 @@ class TestSegmentComparison:
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
-        from vltk.visualisation.segments import plot_segment_comparison
+        from sltk.visualisation.segments import plot_segment_comparison
 
         reference = SegmentList(
             [

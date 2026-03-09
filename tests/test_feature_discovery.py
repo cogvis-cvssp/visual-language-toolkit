@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from vltk.data.feature_discovery import (
+from sltk.data.feature_discovery import (
     detect_naming_pattern,
     discover_features,
     extract_sample_id,

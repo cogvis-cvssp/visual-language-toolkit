@@ -29,8 +29,8 @@ pytestmark = pytest.mark.api
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from vltk.api import dependencies as api_deps
-from vltk.api.main import app
+from sltk.api import dependencies as api_deps
+from sltk.api.main import app
 
 # ============================================================================
 # Fixtures
@@ -99,7 +99,7 @@ def mock_dataset():
 @pytest.fixture
 def patched_cache(mock_embeddings, mock_metadata):
     """Patch the embedding cache with test data."""
-    from vltk.api.routers import embeddings as emb_router
+    from sltk.api.routers import embeddings as emb_router
 
     # Save original cache state
     original_cache = emb_router._embedding_cache.copy()
@@ -121,7 +121,7 @@ def patched_cache(mock_embeddings, mock_metadata):
 @pytest.fixture
 def clear_signrep_state():
     """Clear SignRep embedder state before and after test."""
-    from vltk.api.routers import embeddings as emb_router
+    from sltk.api.routers import embeddings as emb_router
 
     # Save original state
     original_embedder = emb_router._signrep_embedder
@@ -141,7 +141,7 @@ def clear_signrep_state():
 @pytest.fixture
 def force_signrep_unavailable():
     """Force SignRep to be unavailable for testing error handling."""
-    from vltk.api.routers import embeddings as emb_router
+    from sltk.api.routers import embeddings as emb_router
 
     # Save original state
     original_embedder = emb_router._signrep_embedder
@@ -161,7 +161,7 @@ def force_signrep_unavailable():
 @pytest.fixture
 def clear_embedding_cache():
     """Clear embedding cache before and after test."""
-    from vltk.api.routers import embeddings as emb_router
+    from sltk.api.routers import embeddings as emb_router
 
     original_cache = emb_router._embedding_cache.copy()
     emb_router._embedding_cache.clear()
@@ -182,14 +182,14 @@ class TestSignRepInitialization:
 
     def test_signrep_lazy_initialization_with_forced_error(self, clear_signrep_state):
         """Test that SignRep is lazily initialized on first access and errors are handled."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Clear state
         assert emb_router._signrep_embedder is None
 
         # Force an import error by patching the import
         with patch(
-            "vltk.embedding.signrep.SignRepEmbedder",
+            "sltk.embedding.signrep.SignRepEmbedder",
             side_effect=ImportError("SignRep not installed (test)"),
         ):
             # Also need to clear cached modules to force re-import
@@ -207,7 +207,7 @@ class TestSignRepInitialization:
 
     def test_signrep_init_error_cached_behavior(self, clear_signrep_state):
         """Test that initialization errors are cached and reused."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Manually set an error to test caching behavior
         emb_router._signrep_init_error = "Test error message"
@@ -222,7 +222,7 @@ class TestSignRepInitialization:
 
     def test_signrep_double_check_locking_pattern(self, clear_signrep_state, mock_signrep_embedder):
         """Test the double-check locking pattern for thread safety."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Set up the embedder directly to test caching
         emb_router._signrep_embedder = mock_signrep_embedder
@@ -237,7 +237,7 @@ class TestSignRepMocked:
 
     def test_get_signrep_embedder_cached(self, clear_signrep_state, mock_signrep_embedder):
         """Test that embedder is cached after first access."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Set up cache directly
         emb_router._signrep_embedder = mock_signrep_embedder
@@ -248,7 +248,7 @@ class TestSignRepMocked:
 
     def test_get_signrep_embedder_properties(self, clear_signrep_state, mock_signrep_embedder):
         """Test that cached embedder has expected properties."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         emb_router._signrep_embedder = mock_signrep_embedder
 
@@ -267,7 +267,7 @@ class TestEmbeddingCache:
 
     def test_cache_embeddings(self, clear_embedding_cache, mock_embeddings, mock_metadata):
         """Test caching embeddings."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         emb_router._cache_embeddings("test_ds", mock_embeddings, mock_metadata)
 
@@ -279,7 +279,7 @@ class TestEmbeddingCache:
 
     def test_get_cached_embeddings(self, clear_embedding_cache, mock_embeddings, mock_metadata):
         """Test retrieving cached embeddings."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Cache embeddings
         emb_router._cache_embeddings("test_ds", mock_embeddings, mock_metadata)
@@ -294,7 +294,7 @@ class TestEmbeddingCache:
         self, clear_embedding_cache, mock_embeddings, mock_metadata
     ):
         """Test that expired cache entries are removed."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Cache with expired timestamp
         expired_time = time.time() - emb_router.EMBEDDING_CACHE_TTL - 100
@@ -313,14 +313,14 @@ class TestEmbeddingCache:
 
     def test_get_cached_embeddings_not_found(self, clear_embedding_cache):
         """Test retrieving non-existent cache entry."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         result = emb_router._get_cached_embeddings("nonexistent")
         assert result is None
 
     def test_cache_thread_safety(self, clear_embedding_cache, mock_embeddings, mock_metadata):
         """Test that cache operations are thread-safe."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         results = []
 
@@ -484,7 +484,7 @@ class TestVisualizeEmbeddingsEndpoint:
 
     def test_visualize_tsne_perplexity_auto_adjusted(self, client):
         """Test that t-SNE perplexity is auto-adjusted when > n_samples."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Create small dataset (less than default perplexity of 30)
         np.random.seed(42)
@@ -518,7 +518,7 @@ class TestVisualizeEmbeddingsEndpoint:
 
     def test_visualize_max_samples_limit(self, client):
         """Test that max_samples limit is enforced."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Create larger dataset
         np.random.seed(42)
@@ -689,7 +689,7 @@ class TestClearCacheEndpoint:
     def test_clear_all_cache(self, client, patched_cache):
         """Test clearing all cache entries."""
         # First verify cache has entries
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         assert len(emb_router._embedding_cache) > 0
 
@@ -716,7 +716,7 @@ class TestSignRepStatusEndpoint:
 
     def test_signrep_status_available(self, client, clear_signrep_state, mock_signrep_embedder):
         """Test SignRep status when available."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Set up mocked embedder
         emb_router._signrep_embedder = mock_signrep_embedder
@@ -815,7 +815,7 @@ class TestDimensionalityReduction:
 
     def test_pca_reduction(self, mock_embeddings):
         """Test PCA dimensionality reduction."""
-        from vltk.api.routers.embeddings import _reduce_dimensions_sync
+        from sltk.api.routers.embeddings import _reduce_dimensions_sync
 
         projections, explained_variance = _reduce_dimensions_sync(mock_embeddings, "pca", 2)
 
@@ -826,7 +826,7 @@ class TestDimensionalityReduction:
 
     def test_tsne_reduction(self, mock_embeddings):
         """Test t-SNE dimensionality reduction."""
-        from vltk.api.routers.embeddings import _reduce_dimensions_sync
+        from sltk.api.routers.embeddings import _reduce_dimensions_sync
 
         projections, explained_variance = _reduce_dimensions_sync(
             mock_embeddings[:30], "tsne", 2, perplexity=10
@@ -842,7 +842,7 @@ class TestDimensionalityReduction:
         except ImportError:
             pytest.skip("umap-learn not installed")
 
-        from vltk.api.routers.embeddings import _reduce_dimensions_sync
+        from sltk.api.routers.embeddings import _reduce_dimensions_sync
 
         projections, explained_variance = _reduce_dimensions_sync(
             mock_embeddings, "umap", 2, n_neighbors=10
@@ -857,7 +857,7 @@ class TestClustering:
 
     def test_kmeans_clustering_sync(self, mock_embeddings):
         """Test k-means clustering."""
-        from vltk.api.routers.embeddings import _cluster_sync
+        from sltk.api.routers.embeddings import _cluster_sync
 
         cluster_ids = _cluster_sync(mock_embeddings, "kmeans", n_clusters=5)
 
@@ -871,7 +871,7 @@ class TestClustering:
         except ImportError:
             pytest.skip("hdbscan not installed")
 
-        from vltk.api.routers.embeddings import _cluster_sync
+        from sltk.api.routers.embeddings import _cluster_sync
 
         cluster_ids = _cluster_sync(mock_embeddings, "hdbscan")
 
@@ -880,7 +880,7 @@ class TestClustering:
 
     def test_no_clustering_sync(self, mock_embeddings):
         """Test no clustering."""
-        from vltk.api.routers.embeddings import _cluster_sync
+        from sltk.api.routers.embeddings import _cluster_sync
 
         cluster_ids = _cluster_sync(mock_embeddings, "none")
 
@@ -898,7 +898,7 @@ class TestPydanticModels:
 
     def test_compute_embeddings_request_defaults(self):
         """Test ComputeEmbeddingsRequest defaults."""
-        from vltk.api.routers.embeddings import ComputeEmbeddingsRequest
+        from sltk.api.routers.embeddings import ComputeEmbeddingsRequest
 
         req = ComputeEmbeddingsRequest(dataset_name="test")
         assert req.max_samples == 500
@@ -907,7 +907,7 @@ class TestPydanticModels:
 
     def test_visualize_embeddings_request_defaults(self):
         """Test VisualizeEmbeddingsRequest defaults."""
-        from vltk.api.routers.embeddings import VisualizeEmbeddingsRequest
+        from sltk.api.routers.embeddings import VisualizeEmbeddingsRequest
 
         req = VisualizeEmbeddingsRequest(dataset_name="test")
         assert req.projection_method == "pca"
@@ -919,7 +919,7 @@ class TestPydanticModels:
 
     def test_embedding_point_model(self):
         """Test EmbeddingPoint model."""
-        from vltk.api.routers.embeddings import EmbeddingPoint
+        from sltk.api.routers.embeddings import EmbeddingPoint
 
         point = EmbeddingPoint(
             sample_id="test_001",
@@ -936,7 +936,7 @@ class TestPydanticModels:
 
     def test_embedding_status_response_model(self):
         """Test EmbeddingStatusResponse model."""
-        from vltk.api.routers.embeddings import EmbeddingStatusResponse
+        from sltk.api.routers.embeddings import EmbeddingStatusResponse
 
         resp = EmbeddingStatusResponse(
             dataset_name="test",
@@ -958,7 +958,7 @@ class TestIntegration:
 
     def test_full_workflow_with_mock(self, client, clear_embedding_cache):
         """Test the full embedding workflow with mocked components."""
-        from vltk.api.routers import embeddings as emb_router
+        from sltk.api.routers import embeddings as emb_router
 
         # Step 1: Check status (should be empty)
         response = client.get("/api/embeddings/status/workflow_test")

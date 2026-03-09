@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from vltk.embedding.similarity import (
+from sltk.embedding.similarity import (
     EmbeddingStore,
     SimilarityMatch,
     compute_cosine_distance_matrix,
@@ -335,7 +335,7 @@ def _get_signrep_root() -> Path:
     """Get SignRep root for tests."""
     import os
 
-    env_root = os.environ.get("VLTK_SIGNREP_ROOT")
+    env_root = os.environ.get("SLTK_SIGNREP_ROOT")
     if env_root:
         return Path(env_root)
     return Path.home() / "Projects" / "SignRep"
@@ -359,7 +359,7 @@ class TestSignRepIntegration:
     @pytest.mark.skipif(not _signrep_available(), reason="SignRep not available")
     def test_signrep_config(self):
         """Test SignRepConfig creation."""
-        from vltk.embedding import SignRepConfig
+        from sltk.embedding import SignRepConfig
 
         config = SignRepConfig()
         assert config.segment_length == 16
@@ -369,7 +369,7 @@ class TestSignRepIntegration:
     @pytest.mark.skipif(not _signrep_available(), reason="SignRep not available")
     def test_signrep_lazy_load(self):
         """Test SignRepEmbedder with lazy loading."""
-        from vltk.embedding import SignRepEmbedder
+        from sltk.embedding import SignRepEmbedder
 
         embedder = SignRepEmbedder(lazy_load=True)
         assert not embedder.is_loaded()
@@ -404,7 +404,7 @@ class TestSimilaritySearchMock:
     @pytest.fixture
     def mock_search(self):
         """Create SimilaritySearch with mock embedder."""
-        from vltk.embedding.similarity import EmbeddingStore, SimilaritySearch
+        from sltk.embedding.similarity import EmbeddingStore, SimilaritySearch
 
         embedder = self.MockEmbedder()
         store = EmbeddingStore()

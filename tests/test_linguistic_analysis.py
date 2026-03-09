@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import pytest
 
-from vltk.analysis.captions import (
+from sltk.analysis.captions import (
     CaptionStatistics,
     analyze_caption_corpus,
     build_caption_concordance,
@@ -13,7 +13,7 @@ from vltk.analysis.captions import (
     extract_caption_ngrams,
     search_captions,
 )
-from vltk.analysis.linguistic import (
+from sltk.analysis.linguistic import (
     ConcordanceLine,
     CooccurrenceResult,
     DurationAnalysis,
@@ -28,7 +28,7 @@ from vltk.analysis.linguistic import (
     extract_ngrams,
     find_minimal_pairs,
 )
-from vltk.linguistics.phonology import (
+from sltk.linguistics.phonology import (
     FingerOrientation,
     Handshape,
     Location,

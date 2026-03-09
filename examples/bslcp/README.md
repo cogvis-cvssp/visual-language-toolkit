@@ -21,10 +21,10 @@ features/
 
 ## Usage
 
-### Load with VLTK
+### Load with SLTK
 
 ```python
-from vltk.data.formats import load_poses
+from sltk.data.formats import load_poses
 
 # Load SMPL body poses
 body_poses = load_poses(

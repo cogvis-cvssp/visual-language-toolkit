@@ -1,10 +1,10 @@
 # Automatic Segmentation Tutorial
 
-This tutorial covers automatic sign boundary detection using VLTK's segmentation module.
+This tutorial covers automatic sign boundary detection using SLTK's segmentation module.
 
 ## Overview
 
-Sign segmentation identifies where individual signs begin and end within continuous signing. VLTK provides a transformer-based segmenter trained on sign language corpora.
+Sign segmentation identifies where individual signs begin and end within continuous signing. SLTK provides a transformer-based segmenter trained on sign language corpora.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ Sign segmentation identifies where individual signs begin and end within continu
 ## Quick Start
 
 ```python
-from vltk.segmentation import segment_video
+from sltk.segmentation import segment_video
 
 # Segment from pre-computed features
 segments = segment_video(
@@ -37,7 +37,7 @@ segments.to_elan("video_segments.eaf", video_path="video.mp4")
 ### 1. Extract Poses
 
 ```python
-from vltk.extraction import MediaPipeExtractor, WiLoRExtractor
+from sltk.extraction import MediaPipeExtractor, WiLoRExtractor
 
 # MediaPipe for body
 mp_extractor = MediaPipeExtractor()
@@ -56,7 +56,7 @@ wilor_result.save("poses/video_wilor.h5")
 ### 2. Compute Features
 
 ```python
-from vltk.processing import load_features_from_h5, save_features
+from sltk.processing import load_features_from_h5, save_features
 
 # Load poses and compute features
 angle_features, hamer_features = load_features_from_h5(
@@ -79,7 +79,7 @@ print(f"HaMeR features: {hamer_features.shape}")   # (T, 288)
 ### 3. Run Segmentation
 
 ```python
-from vltk.segmentation import SignSegmenter
+from sltk.segmentation import SignSegmenter
 
 # Initialize segmenter
 segmenter = SignSegmenter(device="cuda")
@@ -99,7 +99,7 @@ print(f"Detected {len(segments)} sign boundaries")
 ### 4. Post-Process Results
 
 ```python
-from vltk.segmentation import postprocess_segments
+from sltk.segmentation import postprocess_segments
 
 # Merge close segments
 clean_segments = postprocess_segments(
@@ -138,7 +138,7 @@ with open("output/video_segments.json", "w") as f:
 For more control, use the `SignSegmenter` class directly:
 
 ```python
-from vltk.segmentation import SignSegmenter
+from sltk.segmentation import SignSegmenter
 
 # Initialize
 segmenter = SignSegmenter(
@@ -170,7 +170,7 @@ Process multiple videos:
 
 ```python
 from pathlib import Path
-from vltk.segmentation import SignSegmenter, postprocess_segments
+from sltk.segmentation import SignSegmenter, postprocess_segments
 
 # Initialize once
 segmenter = SignSegmenter(device="cuda")
@@ -209,8 +209,8 @@ for angle_file in angles_dir.glob("*.pt"):
 Evaluate against ground truth annotations:
 
 ```python
-from vltk.metrics import segmentation_metrics
-from vltk.io import read_eaf
+from sltk.metrics import segmentation_metrics
+from sltk.io import read_eaf
 
 # Load predictions and references
 predictions = read_eaf("output/video_segments.eaf")
@@ -234,7 +234,7 @@ print(f"Mean IoU: {results['mean_iou']:.3f}")
 View segmentation results:
 
 ```python
-from vltk.visualisation import plot_segments, plot_segment_comparison
+from sltk.visualisation import plot_segments, plot_segment_comparison
 
 # Plot predictions
 fig = plot_segments(

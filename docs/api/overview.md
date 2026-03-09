@@ -1,10 +1,10 @@
 # API Reference
 
-Complete API reference for the Visual Language Toolkit (VLTK).
+Complete API reference for the Sign Language Toolkit (SLTK).
 
 ## Architecture Overview
 
-VLTK is organized into modules that can be used independently or chained together:
+SLTK is organized into modules that can be used independently or chained together:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -71,76 +71,76 @@ VLTK is organized into modules that can be used independently or chained togethe
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.data.core`](data.md#core-data-structures) | Core data structures (PoseSequence, Segment, Sample) |
-| [`vltk.data.datasets`](data.md#datasets) | Dataset loaders for 10+ sign language datasets |
-| [`vltk.data.formats`](data.md#formats) | Pose format converters (MediaPipe, WiLoR, SMPLX) |
+| [`sltk.data.core`](data.md#core-data-structures) | Core data structures (PoseSequence, Segment, Sample) |
+| [`sltk.data.datasets`](data.md#datasets) | Dataset loaders for 10+ sign language datasets |
+| [`sltk.data.formats`](data.md#formats) | Pose format converters (MediaPipe, WiLoR, SMPLX) |
 
 ### Pose Extraction
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.extraction.mediapipe`](extraction.md#mediapipe) | MediaPipe holistic (body, hands, face) |
-| [`vltk.extraction.wilor`](extraction.md#wilor) | WiLoR 3D hand mesh with MANO parameters |
-| [`vltk.extraction.nlf`](extraction.md#nlf) | Neural Lifting Field SMPLX extraction |
-| [`vltk.extraction.uplift`](extraction.md#uplift) | 2D to 3D pose lifting |
+| [`sltk.extraction.mediapipe`](extraction.md#mediapipe) | MediaPipe holistic (body, hands, face) |
+| [`sltk.extraction.wilor`](extraction.md#wilor) | WiLoR 3D hand mesh with MANO parameters |
+| [`sltk.extraction.nlf`](extraction.md#nlf) | Neural Lifting Field SMPLX extraction |
+| [`sltk.extraction.uplift`](extraction.md#uplift) | 2D to 3D pose lifting |
 
 ### Analysis
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.analysis.linguistic`](analysis.md#linguistic-analysis) | Concordance, n-grams, co-occurrence |
-| [`vltk.analysis.clustering`](analysis.md#clustering) | Pose clustering (K-means, HDBSCAN) |
-| [`vltk.analysis.datasets`](analysis.md#dataset-analysis) | Dataset statistics and comparison |
-| [`vltk.analysis.captions`](analysis.md#caption-analysis) | Caption/subtitle analysis |
+| [`sltk.analysis.linguistic`](analysis.md#linguistic-analysis) | Concordance, n-grams, co-occurrence |
+| [`sltk.analysis.clustering`](analysis.md#clustering) | Pose clustering (K-means, HDBSCAN) |
+| [`sltk.analysis.datasets`](analysis.md#dataset-analysis) | Dataset statistics and comparison |
+| [`sltk.analysis.captions`](analysis.md#caption-analysis) | Caption/subtitle analysis |
 
 ### Embedding & Similarity
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.embedding.signrep`](embedding.md#signrep) | SignRep video embeddings |
-| [`vltk.embedding.similarity`](embedding.md#similarity-search) | Cross-dataset similarity search |
+| [`sltk.embedding.signrep`](embedding.md#signrep) | SignRep video embeddings |
+| [`sltk.embedding.similarity`](embedding.md#similarity-search) | Cross-dataset similarity search |
 
 ### Processing
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.processing.normalization`](processing.md#normalization) | Pose normalization methods |
-| [`vltk.processing.features`](processing.md#features) | Feature extraction (angles, HaMeR) |
+| [`sltk.processing.normalization`](processing.md#normalization) | Pose normalization methods |
+| [`sltk.processing.features`](processing.md#features) | Feature extraction (angles, HaMeR) |
 
 ### I/O
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.io.elan`](io.md#elan) | ELAN (.eaf) file reading and writing |
-| [`vltk.io.h5`](io.md#hdf5) | HDF5 pose file handling |
+| [`sltk.io.elan`](io.md#elan) | ELAN (.eaf) file reading and writing |
+| [`sltk.io.h5`](io.md#hdf5) | HDF5 pose file handling |
 
 ### Segmentation
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.segmentation`](segmentation.md) | Automatic sign segmentation |
+| [`sltk.segmentation`](segmentation.md) | Automatic sign segmentation |
 
 ### Metrics
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.metrics.segmentation`](metrics.md#segmentation) | Segmentation evaluation (IoU, F1) |
-| [`vltk.metrics.translation`](metrics.md#translation) | Translation metrics (BLEU, WER) |
+| [`sltk.metrics.segmentation`](metrics.md#segmentation) | Segmentation evaluation (IoU, F1) |
+| [`sltk.metrics.translation`](metrics.md#translation) | Translation metrics (BLEU, WER) |
 
 ### Visualization
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.visualisation.poses`](visualisation.md#poses) | Pose visualization |
-| [`vltk.visualisation.segments`](visualisation.md#segments) | Timeline visualization |
+| [`sltk.visualisation.poses`](visualisation.md#poses) | Pose visualization |
+| [`sltk.visualisation.segments`](visualisation.md#segments) | Timeline visualization |
 
 ### Utilities
 
 | Module | Description |
 |--------|-------------|
-| [`vltk.utils.research`](utils.md) | Batch processing, export utilities |
-| [`vltk.cli`](cli.md) | Command line interface |
-| [`vltk.api`](rest-api.md) | REST API server |
+| [`sltk.utils.research`](utils.md) | Batch processing, export utilities |
+| [`sltk.cli`](cli.md) | Command line interface |
+| [`sltk.api`](rest-api.md) | REST API server |
 
 ---
 
@@ -148,34 +148,34 @@ VLTK is organized into modules that can be used independently or chained togethe
 
 ```python
 # Core data structures
-from vltk.data import PoseSequence, Segment, SegmentList, Sample
+from sltk.data import PoseSequence, Segment, SegmentList, Sample
 
 # Dataset loading
-from vltk.data.datasets import get_dataset, list_datasets, WLASLDataset
+from sltk.data.datasets import get_dataset, list_datasets, WLASLDataset
 
 # Pose extraction
-from vltk.extraction import MediaPipeExtractor, WiLoRExtractor
+from sltk.extraction import MediaPipeExtractor, WiLoRExtractor
 
 # Analysis
-from vltk.analysis import build_concordance, analyze_cooccurrence, lexical_statistics
+from sltk.analysis import build_concordance, analyze_cooccurrence, lexical_statistics
 
 # Embedding
-from vltk.embedding import SignRepEmbedder, SimilaritySearch
+from sltk.embedding import SignRepEmbedder, SimilaritySearch
 
 # I/O
-from vltk.io import read_eaf, write_eaf, load_poses_h5, save_poses_h5
+from sltk.io import read_eaf, write_eaf, load_poses_h5, save_poses_h5
 
 # Processing
-from vltk.processing import normalize, resample
+from sltk.processing import normalize, resample
 
 # Segmentation
-from vltk.segmentation import SignSegmenter, segment_video
+from sltk.segmentation import SignSegmenter, segment_video
 
 # Metrics
-from vltk.metrics import segment_iou, compute_wer
+from sltk.metrics import segment_iou, compute_wer
 
 # Visualization
-from vltk.visualisation import plot_poses, plot_timeline
+from sltk.visualisation import plot_poses, plot_timeline
 ```
 
 ---
@@ -185,7 +185,7 @@ from vltk.visualisation import plot_poses, plot_timeline
 ### Loading a Dataset
 
 ```python
-from vltk.data.datasets import get_dataset, list_datasets
+from sltk.data.datasets import get_dataset, list_datasets
 
 # List available datasets
 print(list_datasets())
@@ -202,7 +202,7 @@ for sample in dataset:
 ### Extracting Poses
 
 ```python
-from vltk.extraction import MediaPipeExtractor
+from sltk.extraction import MediaPipeExtractor
 
 # Initialize and load model
 extractor = MediaPipeExtractor()
@@ -219,8 +219,8 @@ poses.save("output.h5")
 ### Running Linguistic Analysis
 
 ```python
-from vltk.analysis import build_concordance, lexical_statistics
-from vltk.io import read_eaf
+from sltk.analysis import build_concordance, lexical_statistics
+from sltk.io import read_eaf
 
 # Load annotations
 segments_by_file = {}
@@ -238,7 +238,7 @@ print(f"Vocabulary: {stats.vocabulary_size} types, {stats.total_tokens} tokens")
 ### Similarity Search
 
 ```python
-from vltk.embedding import SignRepEmbedder, SimilaritySearch
+from sltk.embedding import SignRepEmbedder, SimilaritySearch
 
 # Initialize
 embedder = SignRepEmbedder()
@@ -260,7 +260,7 @@ for match in matches:
 Start the API server:
 
 ```bash
-uvicorn vltk.api.main:app --port 8000
+uvicorn sltk.api.main:app --port 8000
 ```
 
 Access interactive documentation at `http://localhost:8000/docs`.
@@ -273,17 +273,17 @@ See [REST API Reference](rest-api.md) for endpoint details.
 
 ```bash
 # Convert formats
-vltk convert input.npy output.h5 --from mediapipe --to h5
+sltk convert input.npy output.h5 --from mediapipe --to h5
 
 # Evaluate predictions
-vltk evaluate predictions.eaf references.eaf --task segmentation
+sltk evaluate predictions.eaf references.eaf --task segmentation
 
 # File info
-vltk info poses.h5
+sltk info poses.h5
 
 # ELAN conversion
-vltk to-elan segments.json -o output.eaf
-vltk from-elan annotations.eaf -o segments.json
+sltk to-elan segments.json -o output.eaf
+sltk from-elan annotations.eaf -o segments.json
 ```
 
 See [CLI Reference](cli.md) for all commands

@@ -1,6 +1,6 @@
 # Quick Start
 
-Get up and running with VLTK in 5 minutes.
+Get up and running with SLTK in 5 minutes.
 
 ## Your First Dataset
 
@@ -9,7 +9,7 @@ Let's load a sign language dataset and explore its contents.
 ### Loading WLASL (Isolated Signs)
 
 ```python
-from vltk.data.datasets import WLASLDataset
+from sltk.data.datasets import WLASLDataset
 
 # Load WLASL-100 (100 most common signs)
 dataset = WLASLDataset(
@@ -77,7 +77,7 @@ print(f"Languages: {summary['languages']}")
 For continuous signing datasets with timed annotations:
 
 ```python
-from vltk.data.datasets import BSLCPDataset
+from sltk.data.datasets import BSLCPDataset
 
 # Load BSLCP
 dataset = BSLCPDataset(
@@ -117,7 +117,7 @@ Segments: 47
 ### Extract Vocabulary Statistics
 
 ```python
-from vltk.analysis import lexical_statistics
+from sltk.analysis import lexical_statistics
 
 # Load segments from multiple files
 segments_by_file = {}
@@ -140,7 +140,7 @@ for gloss, count in stats.top_glosses(10):
 A concordance shows each occurrence of a sign with its surrounding context (KWIC = Key Word In Context):
 
 ```python
-from vltk.analysis import build_concordance
+from sltk.analysis import build_concordance
 
 # Build KWIC (Key Word In Context) view
 concordance = build_concordance(
@@ -170,7 +170,7 @@ Found 23 occurrences of HELLO:
 Find which signs frequently appear together (collocates):
 
 ```python
-from vltk.analysis import analyze_cooccurrence
+from sltk.analysis import analyze_cooccurrence
 
 # Find collocates (words that appear near target)
 result = analyze_cooccurrence(
@@ -207,7 +207,7 @@ Top collocates:
 Extract pose features from videos:
 
 ```python
-from vltk.extraction import MediaPipeExtractor
+from sltk.extraction import MediaPipeExtractor
 
 # Create extractor
 extractor = MediaPipeExtractor()
@@ -249,7 +249,7 @@ FPS: 25.0
 Start the API server:
 
 ```bash
-uvicorn vltk.api.main:app --host 0.0.0.0 --port 8000
+uvicorn sltk.api.main:app --host 0.0.0.0 --port 8000
 ```
 
 Query from Python:

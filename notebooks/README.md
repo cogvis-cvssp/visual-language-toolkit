@@ -1,6 +1,6 @@
-# VLTK Notebooks
+# SLTK Notebooks
 
-Interactive tutorials for the Visual Language Toolkit.
+Interactive tutorials for the Sign Language Toolkit.
 
 ## Notebooks
 

@@ -1,8 +1,8 @@
-site_name: VLTK
-site_description: Visual Language Toolkit for sign language video processing
-site_author: VLTK Contributors
-repo_url: https://github.com/YOUR-ORG/vltk  # TODO: Update when published
-repo_name: vltk
+site_name: SLTK
+site_description: Sign Language Toolkit for sign language video processing
+site_author: SLTK Contributors
+repo_url: https://github.com/YOUR-ORG/sltk  # TODO: Update when published
+repo_name: sltk
 
 theme:
   name: material
@@ -91,4 +91,4 @@ nav:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/your-org/vltk
+      link: https://github.com/your-org/sltk

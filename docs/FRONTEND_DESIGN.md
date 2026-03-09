@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-The Visual Language Toolkit (VLT) frontend should be a professional research tool for sign language linguists and computational researchers. This document outlines a complete redesign based on user journeys, toolkit capabilities, and best practices.
+The Sign Language Toolkit (VLT) frontend should be a professional research tool for sign language linguists and computational researchers. This document outlines a complete redesign based on user journeys, toolkit capabilities, and best practices.
 
 ---
 
@@ -141,7 +141,7 @@ Select Samples → Configure Export → Generate ML Training Data
 **Layout:**
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│ [Logo] Visual Language Toolkit          [API: ●] [?] [⚙]  │
+│ [Logo] Sign Language Toolkit          [API: ●] [?] [⚙]  │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
 │  Welcome back! Your research workspace.                     │
@@ -253,7 +253,7 @@ Select Samples → Configure Export → Generate ML Training Data
 │ │ Angles+HaMeR  │ │ Auto-segment  │                        │
 │ └───────────────┘ └───────────────┘                        │
 │                                                             │
-│ Output: /data/vltk/output/                                  │
+│ Output: /data/sltk/output/                                  │
 │ Device: [CUDA:0 ▼]  Batch: [32]  ☑ Skip existing           │
 │                                                             │
 │                            [Cancel]  [Start Extraction →]   │

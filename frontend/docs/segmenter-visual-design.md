@@ -1,6 +1,6 @@
 # Segmentation Tool Visual Design System
 
-This document defines the visual design tokens, color schemes, and component states for the VLTK Segmentation Tool. All designs follow the existing VLTK technical design language: sharp corners, high contrast, and minimal visual noise.
+This document defines the visual design tokens, color schemes, and component states for the SLTK Segmentation Tool. All designs follow the existing SLTK technical design language: sharp corners, high contrast, and minimal visual noise.
 
 ---
 
@@ -319,7 +319,7 @@ className="bg-segment-pred bg-[radial-gradient(circle,rgba(0,0,0,0.15)_1px,trans
 className={cn(
   "relative h-8 bg-muted border border-border",
   "overflow-hidden",
-  // Sharp corners per VLTK design
+  // Sharp corners per SLTK design
   "rounded-none"
 )}
 ```
@@ -772,6 +772,6 @@ This design system provides:
 4. **WCAG AA compliance** for color contrast ratios
 5. **Full keyboard navigation support** with visible focus indicators
 6. **Confidence visualization** through opacity and badges
-7. **Consistent integration** with existing VLTK design tokens
+7. **Consistent integration** with existing SLTK design tokens
 
 All implementations should follow the Tailwind class recommendations and CSS custom properties defined above for consistency across the application.

@@ -9,15 +9,15 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from vltk.db.corpus import CorpusDB
-from vltk.llm.agent import (
+from sltk.db.corpus import CorpusDB
+from sltk.llm.agent import (
     _SYSTEM_PROMPT_BASE as SYSTEM_PROMPT,
 )
-from vltk.llm.agent import (
+from sltk.llm.agent import (
     _dispatch_tool_call,
     _truncate_result,
 )
-from vltk.llm.tools import CORPUS_TOOLS
+from sltk.llm.tools import CORPUS_TOOLS
 
 # ------------------------------------------------------------------
 # Fixtures
@@ -325,16 +325,16 @@ def client(corpus_db, tmp_path):
     """Create a test client with a real CorpusDB."""
     from fastapi.testclient import TestClient
 
-    from vltk.api.main import app
+    from sltk.api.main import app
 
     # Patch _get_corpus_db to return our test DB
-    with patch("vltk.api.routers.chat._get_corpus_db", return_value=corpus_db):
+    with patch("sltk.api.routers.chat._get_corpus_db", return_value=corpus_db):
         yield TestClient(app)
 
 
 def test_chat_missing_api_key(client, tmp_path):
     """Chat without API key returns helpful error."""
-    settings_file = Path.home() / ".vltk" / "settings.json"
+    settings_file = Path.home() / ".sltk" / "settings.json"
     original = settings_file.read_text() if settings_file.exists() else None
 
     try:
@@ -356,7 +356,7 @@ def test_chat_missing_api_key(client, tmp_path):
 
 def test_chat_success(client, tmp_path):
     """Chat with mocked OpenAI returns a reply."""
-    settings_file = Path.home() / ".vltk" / "settings.json"
+    settings_file = Path.home() / ".sltk" / "settings.json"
     original = settings_file.read_text() if settings_file.exists() else None
 
     try:
@@ -407,7 +407,7 @@ def test_chat_success(client, tmp_path):
 
 def test_settings_includes_ai_fields():
     """UserSettings model includes AI fields."""
-    from vltk.api.models import UserSettings
+    from sltk.api.models import UserSettings
 
     s = UserSettings()
     assert s.openai_api_key is None
@@ -432,7 +432,7 @@ def test_settings_includes_ai_fields():
 
 def test_mask_api_key():
     """API keys are properly masked."""
-    from vltk.api.routers.settings import _mask_api_key
+    from sltk.api.routers.settings import _mask_api_key
 
     assert _mask_api_key(None) is None
     assert _mask_api_key("") is None
@@ -447,9 +447,9 @@ def test_get_settings_masks_api_key(tmp_path):
 
     from fastapi.testclient import TestClient
 
-    from vltk.api.main import app
+    from sltk.api.main import app
 
-    settings_file = Path.home() / ".vltk" / "settings.json"
+    settings_file = Path.home() / ".sltk" / "settings.json"
     original = settings_file.read_text() if settings_file.exists() else None
 
     try:
@@ -487,9 +487,9 @@ def test_save_settings_preserves_key_when_masked(tmp_path):
 
     from fastapi.testclient import TestClient
 
-    from vltk.api.main import app
+    from sltk.api.main import app
 
-    settings_file = Path.home() / ".vltk" / "settings.json"
+    settings_file = Path.home() / ".sltk" / "settings.json"
     original = settings_file.read_text() if settings_file.exists() else None
     real_key = "sk-proj-abc123xyz789secretkey"
 

@@ -1,5 +1,5 @@
 """
-Tests for the workspace API router (vltk/api/routers/workspace.py).
+Tests for the workspace API router (sltk/api/routers/workspace.py).
 
 Covers:
 - Directory scanning and file discovery (videos, ELAN, features)
@@ -33,9 +33,9 @@ pytestmark = pytest.mark.api
 
 from fastapi.testclient import TestClient
 
-from vltk.api import dependencies as api_deps
-from vltk.api.main import app
-from vltk.api.routers import workspace as ws_module
+from sltk.api import dependencies as api_deps
+from sltk.api.main import app
+from sltk.api.routers import workspace as ws_module
 
 # ============================================================================
 # Fixtures
@@ -723,7 +723,7 @@ class TestAutoMatchInternal:
     """Unit tests for the internal _auto_match function."""
 
     def _make_file_info(self, path: str, file_type: str) -> ws_module.WorkspaceFileInfo:
-        from vltk.api.models import WorkspaceFileInfo
+        from sltk.api.models import WorkspaceFileInfo
 
         p = Path(path)
         return WorkspaceFileInfo(
@@ -836,7 +836,7 @@ class TestSerialiseList:
     """Tests for the _serialise_list helper."""
 
     def test_serialise_pydantic_models(self):
-        from vltk.api.models import WorkspaceFileInfo
+        from sltk.api.models import WorkspaceFileInfo
 
         items = [
             WorkspaceFileInfo(
@@ -1231,7 +1231,7 @@ class TestFeaturePrefixMatching:
     """Tests for prefix-based feature matching in _auto_match."""
 
     def _make_file_info(self, path: str, file_type: str, feature_type: str | None = None):
-        from vltk.api.models import WorkspaceFileInfo
+        from sltk.api.models import WorkspaceFileInfo
 
         p = Path(path)
         return WorkspaceFileInfo(
@@ -1586,7 +1586,7 @@ class TestMigration:
             "upload_dir": None,
             "annotator_id": "test_annotator",
         }
-        ws_module._VLTK_DIR.mkdir(parents=True, exist_ok=True)
+        ws_module._SLTK_DIR.mkdir(parents=True, exist_ok=True)
         with open(ws_module.WORKSPACE_JSON, "w") as f:
             json.dump(old_data, f)
 
@@ -1608,7 +1608,7 @@ class TestMigration:
             "path": str(temp_dir),
             "manual_overrides": {"/a.mp4": "/b.eaf"},
         }
-        ws_module._VLTK_DIR.mkdir(parents=True, exist_ok=True)
+        ws_module._SLTK_DIR.mkdir(parents=True, exist_ok=True)
         with open(ws_module.WORKSPACE_JSON, "w") as f:
             json.dump(old_data, f)
 
@@ -1623,7 +1623,7 @@ class TestMigration:
     def test_migrate_v0_to_v1_noop_if_already_migrated(self, temp_dir):
         """If workspaces.json already exists, migration should be a no-op."""
         # Create both files
-        ws_module._VLTK_DIR.mkdir(parents=True, exist_ok=True)
+        ws_module._SLTK_DIR.mkdir(parents=True, exist_ok=True)
         with open(ws_module.WORKSPACE_JSON, "w") as f:
             json.dump({"path": "/old"}, f)
         new_data = {

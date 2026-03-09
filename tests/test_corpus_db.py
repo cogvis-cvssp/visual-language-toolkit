@@ -1,4 +1,4 @@
-"""Tests for vltk.db.corpus — CorpusDB and ingestion."""
+"""Tests for sltk.db.corpus — CorpusDB and ingestion."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from vltk.data.core import Segment, SegmentList
-from vltk.db.corpus import CorpusDB
-from vltk.io.elan import write_eaf
+from sltk.data.core import Segment, SegmentList
+from sltk.db.corpus import CorpusDB
+from sltk.io.elan import write_eaf
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -191,7 +191,7 @@ class TestIngestion:
 
     def test_ingest_stores_tier_attributes(self, corpus, eaf_dir):
         """Tier linguistic_type, participant, annotator are stored."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("Gloss_S1")
@@ -360,7 +360,7 @@ class TestQueries:
 
     def test_find_gloss_by_signer(self, corpus, eaf_dir):
         """find_gloss with signer_id filters by participant."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("Gloss_S1")
@@ -398,7 +398,7 @@ class TestQueries:
 
     def test_compare_gloss_duration_by_signer(self, corpus, eaf_dir):
         """compare_gloss_duration_by_signer returns per-signer stats."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("S1")
@@ -427,7 +427,7 @@ class TestQueries:
 
     def test_gloss_duration_stats_by_signer(self, corpus, eaf_dir):
         """gloss_duration_stats with signer_id param."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("G")
@@ -591,7 +591,7 @@ class TestEdgeCases:
 
     def test_unicode_labels(self, corpus, eaf_dir):
         """Unicode characters in labels are stored and queried correctly."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("Gloss")
@@ -615,7 +615,7 @@ class TestEdgeCases:
 
     def test_long_labels(self, corpus, eaf_dir):
         """Very long label strings are stored without truncation."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         long_label = "A" * 5000
         doc = ElanDocument.new()
@@ -631,7 +631,7 @@ class TestEdgeCases:
 
     def test_zero_duration_segments(self, corpus, eaf_dir):
         """Segments with start == end (zero duration) are stored."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("G")
@@ -673,7 +673,7 @@ class TestVocabularyStats:
 
     def test_vocabulary_stats_limit(self, corpus, eaf_dir):
         """Limit parameter restricts the number of glosses returned."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("Gloss")
@@ -713,7 +713,7 @@ class TestCooccurrenceMatrix:
 
     def test_cooccurrence_matrix_values(self, corpus, eaf_dir):
         """Adjacent glosses should have non-zero co-occurrence."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("Gloss")
@@ -744,7 +744,7 @@ class TestCooccurrenceMatrix:
 class TestAllDurationStats:
     def test_all_duration_stats(self, corpus, eaf_dir):
         """Returns per-gloss duration aggregates."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("Gloss")
@@ -787,7 +787,7 @@ class TestAllDurationStats:
 class TestMinimalPairs:
     def test_minimal_pairs(self, corpus, eaf_dir):
         """Similar glosses are detected."""
-        from vltk.io.elan_roundtrip import ElanDocument
+        from sltk.io.elan_roundtrip import ElanDocument
 
         doc = ElanDocument.new()
         doc.add_tier("Gloss")

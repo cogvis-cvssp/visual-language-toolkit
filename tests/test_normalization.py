@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from vltk.data.core import PoseSequence
-from vltk.processing.normalization import (
+from sltk.data.core import PoseSequence
+from sltk.processing.normalization import (
     KEYPOINT_INDICES,
     compute_acceleration,
     compute_velocity,

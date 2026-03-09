@@ -1,6 +1,6 @@
 # Segmenter Performance Guide
 
-This guide covers performance optimization strategies for the VLTK Segmentation Tool backend, focusing on handling large sign language datasets with thousands of segments.
+This guide covers performance optimization strategies for the SLTK Segmentation Tool backend, focusing on handling large sign language datasets with thousands of segments.
 
 ## Overview
 
@@ -17,7 +17,7 @@ The segmentation backend is optimized for:
 The caching system uses a content-addressable approach with LRU eviction:
 
 ```
-vltk/api/cache.py
+sltk/api/cache.py
 ├── LRUCache          # Thread-safe LRU cache with TTL
 ├── SegmentPredictionCache  # Cache predictions by feature file hash
 ├── MetricCache       # Cache metrics by file pair hash
@@ -29,7 +29,7 @@ vltk/api/cache.py
 Predictions are cached by feature file hash to avoid recomputation:
 
 ```python
-from vltk.api.cache import get_segment_prediction_cache
+from sltk.api.cache import get_segment_prediction_cache
 
 cache = get_segment_prediction_cache()
 
@@ -60,7 +60,7 @@ cache.set(cache_key, predictions)
 Evaluation metrics are cached by prediction/reference file pair:
 
 ```python
-from vltk.api.cache import get_metric_cache
+from sltk.api.cache import get_metric_cache
 
 cache = get_metric_cache()
 
@@ -94,7 +94,7 @@ Caches are invalidated automatically when:
 Manual invalidation:
 
 ```python
-from vltk.api.cache import clear_all_caches
+from sltk.api.cache import clear_all_caches
 
 # Clear all caches
 cleared = clear_all_caches()
@@ -111,7 +111,7 @@ cache.invalidate_by_file("/path/to/modified.eaf")
 For updating many segments efficiently:
 
 ```python
-from vltk.api.cache import batch_update_segments
+from sltk.api.cache import batch_update_segments
 
 segments = [
     {"start": 0.0, "end": 1.0, "label": "HELLO", "tier": "gloss"},
@@ -148,7 +148,7 @@ Content-Type: application/json
 For evaluating multiple file pairs:
 
 ```python
-from vltk.api.cache import batch_compute_metrics, get_metric_cache
+from sltk.api.cache import batch_compute_metrics, get_metric_cache
 
 pairs = [
     ("/preds/file1.eaf", "/refs/file1.eaf"),
@@ -190,7 +190,7 @@ Content-Type: application/json
 For large segment collections that don't fit in memory:
 
 ```python
-from vltk.api.cache import LazySegmentLoader
+from sltk.api.cache import LazySegmentLoader
 
 # Create loader with file paths
 loader = LazySegmentLoader(segment_paths=[
@@ -246,14 +246,14 @@ For datasets on network mounts:
 
 1. **Use quick hash** (file metadata) instead of content hash:
    ```python
-   from vltk.api.cache import compute_quick_hash
+   from sltk.api.cache import compute_quick_hash
    hash = compute_quick_hash("/network/file.h5")
    ```
 
 2. **Increase cache TTL** to reduce network calls
 3. **Use bounded directory scanning**:
    ```python
-   from vltk.api.dependencies import scan_videos_bounded
+   from sltk.api.dependencies import scan_videos_bounded
    videos = scan_videos_bounded(
        root=Path("/network/videos"),
        extensions={".mp4"},

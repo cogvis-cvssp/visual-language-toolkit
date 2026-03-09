@@ -124,7 +124,7 @@ def main():
         json.dump(segments, f, indent=2)
 
     # --- Load pipeline and Rachel dictionary ---
-    from vltk.embedding.pipeline import SignRepPipeline
+    from sltk.embedding.pipeline import SignRepPipeline
 
     pipeline = SignRepPipeline(device="cuda", batch_size=16)
     dictionary = pipeline.load_dictionary(

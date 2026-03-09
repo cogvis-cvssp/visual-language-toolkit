@@ -1,19 +1,19 @@
 # REST API
 
-FastAPI-based REST API for VLTK functionality.
+FastAPI-based REST API for SLTK functionality.
 
 ## Overview
 
-The VLTK REST API provides HTTP endpoints for all toolkit functionality, designed for integration with web applications and the VLTK frontend.
+The SLTK REST API provides HTTP endpoints for all toolkit functionality, designed for integration with web applications and the SLTK frontend.
 
 ## Starting the Server
 
 ```bash
 # Using uvicorn directly
-uvicorn vltk.api.main:app --host 0.0.0.0 --port 8000
+uvicorn sltk.api.main:app --host 0.0.0.0 --port 8000
 
 # With auto-reload for development
-uvicorn vltk.api.main:app --reload --port 8000
+uvicorn sltk.api.main:app --reload --port 8000
 ```
 
 ## Configuration
@@ -22,8 +22,8 @@ Configure via environment variables:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `VLTK_CORS_ORIGINS` | `http://localhost:5173,http://localhost:3000` | Allowed CORS origins |
-| `VLTK_ALLOWED_PATHS` | `/vol/research,/home` | Directories accessible via API |
+| `SLTK_CORS_ORIGINS` | `http://localhost:5173,http://localhost:3000` | Allowed CORS origins |
+| `SLTK_ALLOWED_PATHS` | `/vol/research,/home` | Directories accessible via API |
 
 ---
 

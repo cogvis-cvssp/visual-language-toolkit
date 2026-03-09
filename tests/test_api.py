@@ -1,5 +1,5 @@
 """
-Tests for the VLTK FastAPI backend.
+Tests for the SLTK FastAPI backend.
 """
 
 import tempfile
@@ -16,8 +16,8 @@ pytestmark = pytest.mark.api
 
 from fastapi.testclient import TestClient
 
-from vltk.api import dependencies as api_deps
-from vltk.api.main import app
+from sltk.api import dependencies as api_deps
+from sltk.api.main import app
 
 
 @pytest.fixture
@@ -56,7 +56,7 @@ class TestHealthEndpoints:
         response = client.get("/api/info")
         assert response.status_code == 200
         data = response.json()
-        assert data["name"] == "VLTK API"
+        assert data["name"] == "SLTK API"
         assert "endpoints" in data
 
 
@@ -143,7 +143,7 @@ class TestAPIModels:
 
     def test_extraction_config_defaults(self):
         """Test ExtractionConfig has sensible defaults."""
-        from vltk.api.models import ExtractionConfig
+        from sltk.api.models import ExtractionConfig
 
         config = ExtractionConfig()
         assert config.enable_mediapipe is True
@@ -152,7 +152,7 @@ class TestAPIModels:
 
     def test_video_discovery_request(self):
         """Test VideoDiscoveryRequest model."""
-        from vltk.api.models import VideoDiscoveryRequest
+        from sltk.api.models import VideoDiscoveryRequest
 
         req = VideoDiscoveryRequest(root_path="/some/path")
         assert req.recursive is True
@@ -160,7 +160,7 @@ class TestAPIModels:
 
     def test_segment_data(self):
         """Test SegmentData model."""
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         seg = SegmentData(start=1.0, end=2.0, tier="test")
         assert seg.start == 1.0
@@ -330,7 +330,7 @@ class TestFeatureConnectionModels:
 
     def test_feature_source_model(self):
         """Test FeatureSourceModel validation."""
-        from vltk.api.models import FeatureSourceModel
+        from sltk.api.models import FeatureSourceModel
 
         source = FeatureSourceModel(
             path="/some/path",
@@ -342,7 +342,7 @@ class TestFeatureConnectionModels:
 
     def test_feature_connection_config_model(self):
         """Test FeatureConnectionConfigModel validation."""
-        from vltk.api.models import FeatureConnectionConfigModel, FeatureSourceModel
+        from sltk.api.models import FeatureConnectionConfigModel, FeatureSourceModel
 
         config = FeatureConnectionConfigModel(
             dataset_name="test",
@@ -360,7 +360,7 @@ class TestFeatureConnectionModels:
 
     def test_feature_scan_job_model(self):
         """Test FeatureScanJobModel validation."""
-        from vltk.api.models import FeatureScanJobModel
+        from sltk.api.models import FeatureScanJobModel
 
         job = FeatureScanJobModel(
             job_id="test-job",
@@ -375,7 +375,7 @@ class TestFeatureConnectionModels:
 
     def test_extraction_plan_model(self):
         """Test ExtractionPlanModel validation."""
-        from vltk.api.models import ExtractionPlanModel, ExtractionStepModel
+        from sltk.api.models import ExtractionPlanModel, ExtractionStepModel
 
         plan = ExtractionPlanModel(
             target_features=["segments"],

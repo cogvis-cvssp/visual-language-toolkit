@@ -4,7 +4,7 @@ Pose extraction from video using various models.
 
 ## Overview
 
-VLTK provides wrappers for multiple pose estimation models:
+SLTK provides wrappers for multiple pose estimation models:
 
 | Extractor | Output | GPU Required | Description |
 |-----------|--------|--------------|-------------|
@@ -22,7 +22,7 @@ Extract 2D/3D landmarks for body, hands, and face.
 ### Configuration
 
 ```python
-from vltk.extraction import MediaPipeExtractor, MediaPipeConfig
+from sltk.extraction import MediaPipeExtractor, MediaPipeConfig
 
 config = MediaPipeConfig(
     # Detection thresholds
@@ -45,7 +45,7 @@ extractor = MediaPipeExtractor(config)
 ### Basic Usage
 
 ```python
-from vltk.extraction import MediaPipeExtractor
+from sltk.extraction import MediaPipeExtractor
 
 # Initialize
 extractor = MediaPipeExtractor()
@@ -96,7 +96,7 @@ Extract 3D hand mesh with MANO parameters.
 ### Configuration
 
 ```python
-from vltk.extraction import WiLoRExtractor, WiLoRConfig
+from sltk.extraction import WiLoRExtractor, WiLoRConfig
 
 config = WiLoRConfig(
     # Model paths
@@ -118,7 +118,7 @@ extractor = WiLoRExtractor(config)
 ### Usage
 
 ```python
-from vltk.extraction import WiLoRExtractor
+from sltk.extraction import WiLoRExtractor
 
 extractor = WiLoRExtractor()
 extractor.load_model()
@@ -165,7 +165,7 @@ Extract full-body SMPL-X parameters using Neural Lifting Fields.
 ### Configuration
 
 ```python
-from vltk.extraction import NLFExtractor, NLFConfig
+from sltk.extraction import NLFExtractor, NLFConfig
 
 config = NLFConfig(
     model_path="/path/to/nlf_model.torchscript",
@@ -180,7 +180,7 @@ extractor = NLFExtractor(config)
 ### Usage
 
 ```python
-from vltk.extraction import NLFExtractor
+from sltk.extraction import NLFExtractor
 
 extractor = NLFExtractor()
 extractor.load_model()
@@ -214,7 +214,7 @@ Convert 2D poses to 3D using depth estimation.
 ### Usage
 
 ```python
-from vltk.extraction import PoseUplifter, UpliftConfig
+from sltk.extraction import PoseUplifter, UpliftConfig
 
 config = UpliftConfig(
     method="mlp",
@@ -236,7 +236,7 @@ poses_3d = uplifter.uplift_sequence(poses_2d)
 ### Pipeline with Multiple Extractors
 
 ```python
-from vltk.extraction import MediaPipeExtractor, WiLoRExtractor
+from sltk.extraction import MediaPipeExtractor, WiLoRExtractor
 
 # Initialize extractors
 mp_extractor = MediaPipeExtractor()
@@ -266,7 +266,7 @@ wilor_extractor.close()
 ### Error Handling
 
 ```python
-from vltk.extraction import MediaPipeExtractor
+from sltk.extraction import MediaPipeExtractor
 
 extractor = MediaPipeExtractor()
 extractor.load_model()
@@ -291,7 +291,7 @@ finally:
 
 ```python
 import torch
-from vltk.extraction import WiLoRExtractor
+from sltk.extraction import WiLoRExtractor
 
 # Clear GPU memory before extraction
 torch.cuda.empty_cache()

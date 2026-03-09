@@ -471,7 +471,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
     }),
     {
-      name: 'vltk-workspace',
+      name: 'sltk-workspace',
       partialize: (state) => ({
         sourcePath: state.sourcePath,
         sourceType: state.sourceType,

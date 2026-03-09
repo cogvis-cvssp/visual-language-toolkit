@@ -17,7 +17,7 @@ class TestComputeBodyAngles:
 
     def test_compute_body_angles_shape(self, sample_body_poses):
         """Test that body angles have correct output shape."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         result = compute_body_angles(sample_body_poses)
 
@@ -26,7 +26,7 @@ class TestComputeBodyAngles:
 
     def test_compute_body_angles_zero_input(self):
         """Test with zero input data."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         zeros = np.zeros((50, 33, 3), dtype=np.float32)
         result = compute_body_angles(zeros)
@@ -36,7 +36,7 @@ class TestComputeBodyAngles:
 
     def test_compute_body_angles_single_frame(self):
         """Test with single frame."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         single = np.random.randn(1, 33, 3).astype(np.float32)
         result = compute_body_angles(single)
@@ -45,7 +45,7 @@ class TestComputeBodyAngles:
 
     def test_compute_body_angles_values_range(self, sample_body_poses):
         """Test that angle values are in valid range."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         result = compute_body_angles(sample_body_poses)
 
@@ -62,7 +62,7 @@ class TestComputeHandAngles:
 
     def test_compute_hand_angles_shape(self, sample_hand_poses):
         """Test that hand angles have correct output shape."""
-        from vltk.processing.features import compute_hand_angles
+        from sltk.processing.features import compute_hand_angles
 
         result = compute_hand_angles(sample_hand_poses)
 
@@ -71,7 +71,7 @@ class TestComputeHandAngles:
 
     def test_compute_hand_angles_zero_input(self):
         """Test with zero input data."""
-        from vltk.processing.features import compute_hand_angles
+        from sltk.processing.features import compute_hand_angles
 
         zeros = np.zeros((50, 21, 3), dtype=np.float32)
         result = compute_hand_angles(zeros)
@@ -80,7 +80,7 @@ class TestComputeHandAngles:
 
     def test_compute_hand_angles_single_frame(self):
         """Test with single frame."""
-        from vltk.processing.features import compute_hand_angles
+        from sltk.processing.features import compute_hand_angles
 
         single = np.random.randn(1, 21, 3).astype(np.float32)
         result = compute_hand_angles(single)
@@ -93,7 +93,7 @@ class TestManoToEulerAngles:
 
     def test_mano_to_euler_4d_input(self):
         """Test with 4D MANO input (T, 15, 3, 3)."""
-        from vltk.processing.features import mano_to_euler_angles
+        from sltk.processing.features import mano_to_euler_angles
 
         mano_pose = np.random.randn(100, 15, 3, 3).astype(np.float32)
         result = mano_to_euler_angles(mano_pose)
@@ -103,7 +103,7 @@ class TestManoToEulerAngles:
 
     def test_mano_to_euler_3d_input(self):
         """Test with 3D MANO input (15, 3, 3) - single frame."""
-        from vltk.processing.features import mano_to_euler_angles
+        from sltk.processing.features import mano_to_euler_angles
 
         mano_pose = np.random.randn(15, 3, 3).astype(np.float32)
         result = mano_to_euler_angles(mano_pose)
@@ -112,7 +112,7 @@ class TestManoToEulerAngles:
 
     def test_mano_to_euler_identity_matrices(self):
         """Test with identity rotation matrices."""
-        from vltk.processing.features import mano_to_euler_angles
+        from sltk.processing.features import mano_to_euler_angles
 
         # Identity matrices should give zero angles
         identity = np.eye(3).reshape(1, 1, 3, 3).astype(np.float32)
@@ -126,7 +126,7 @@ class TestManoToEulerAngles:
 
     def test_mano_to_euler_values_range(self):
         """Test that Euler angles are in valid range (-pi, pi)."""
-        from vltk.processing.features import mano_to_euler_angles
+        from sltk.processing.features import mano_to_euler_angles
 
         mano_pose = np.random.randn(50, 15, 3, 3).astype(np.float32)
         result = mano_to_euler_angles(mano_pose)
@@ -140,7 +140,7 @@ class TestComputeAngleFeatures:
 
     def test_compute_angle_features_shape(self, sample_body_poses, sample_hand_poses):
         """Test that combined angle features have correct shape."""
-        from vltk.processing.features import compute_angle_features
+        from sltk.processing.features import compute_angle_features
 
         result = compute_angle_features(
             body_poses=sample_body_poses[:100],
@@ -155,7 +155,7 @@ class TestComputeAngleFeatures:
         self, sample_body_poses, sample_hand_poses, sample_mano_params
     ):
         """Test with MANO parameters for hand angles."""
-        from vltk.processing.features import compute_angle_features
+        from sltk.processing.features import compute_angle_features
 
         result = compute_angle_features(
             body_poses=sample_body_poses[:100],
@@ -169,7 +169,7 @@ class TestComputeAngleFeatures:
 
     def test_compute_angle_features_length_mismatch(self):
         """Test with mismatched input lengths."""
-        from vltk.processing.features import compute_angle_features
+        from sltk.processing.features import compute_angle_features
 
         body = np.random.randn(100, 33, 3).astype(np.float32)
         right = np.random.randn(80, 21, 3).astype(np.float32)
@@ -182,7 +182,7 @@ class TestComputeAngleFeatures:
 
     def test_compute_angle_features_empty_input(self):
         """Test with empty input arrays."""
-        from vltk.processing.features import compute_angle_features
+        from sltk.processing.features import compute_angle_features
 
         body = np.random.randn(0, 33, 3).astype(np.float32)
         right = np.random.randn(0, 21, 3).astype(np.float32)
@@ -198,7 +198,7 @@ class TestComputeHamerFeatures:
 
     def test_compute_hamer_features_shape(self):
         """Test that HaMeR features have correct shape."""
-        from vltk.processing.features import compute_hamer_features
+        from sltk.processing.features import compute_hamer_features
 
         T = 100
         result = compute_hamer_features(
@@ -213,7 +213,7 @@ class TestComputeHamerFeatures:
 
     def test_compute_hamer_features_identity(self):
         """Test with identity rotation matrices."""
-        from vltk.processing.features import compute_hamer_features
+        from sltk.processing.features import compute_hamer_features
 
         T = 10
         eye = np.eye(3).reshape(1, 1, 3, 3).astype(np.float32)
@@ -229,7 +229,7 @@ class TestComputeHamerFeatures:
 
     def test_compute_hamer_features_single_frame(self):
         """Test with single frame."""
-        from vltk.processing.features import compute_hamer_features
+        from sltk.processing.features import compute_hamer_features
 
         result = compute_hamer_features(
             mano_global_orient_right=np.random.randn(1, 1, 3, 3).astype(np.float32),
@@ -248,7 +248,7 @@ class TestLoadFeaturesFromH5:
         """Test loading features from H5 files."""
         import h5py
 
-        from vltk.processing.features import load_features_from_h5
+        from sltk.processing.features import load_features_from_h5
 
         # Create mock MediaPipe H5
         mp_path = tmp_path / "mediapipe.h5"
@@ -283,7 +283,7 @@ class TestLoadFeaturesFromH5:
         """Test fallback to 'body' key in H5 file."""
         import h5py
 
-        from vltk.processing.features import load_features_from_h5
+        from sltk.processing.features import load_features_from_h5
 
         # Create H5 with 'body' key instead of 'poses'
         mp_path = tmp_path / "mediapipe.h5"
@@ -311,7 +311,7 @@ class TestLoadFeaturesFromH5:
         """Test that missing body poses raises error."""
         import h5py
 
-        from vltk.processing.features import load_features_from_h5
+        from sltk.processing.features import load_features_from_h5
 
         # Create H5 without body poses
         mp_path = tmp_path / "mediapipe.h5"
@@ -339,7 +339,7 @@ class TestSaveFeatures:
 
     def test_save_features_pt_format(self, tmp_path):
         """Test saving angle features as .pt file."""
-        from vltk.processing.features import save_features
+        from sltk.processing.features import save_features
 
         angle_features = np.random.randn(100, 104).astype(np.float32)
         hamer_features = np.random.randn(100, 288).astype(np.float32)
@@ -356,7 +356,7 @@ class TestSaveFeatures:
 
     def test_save_features_npy_format(self, tmp_path):
         """Test saving features as .npy files."""
-        from vltk.processing.features import save_features
+        from sltk.processing.features import save_features
 
         angle_features = np.random.randn(100, 104).astype(np.float32)
         hamer_features = np.random.randn(100, 288).astype(np.float32)
@@ -375,7 +375,7 @@ class TestSaveFeatures:
 
     def test_save_features_creates_directories(self, tmp_path):
         """Test that save_features creates parent directories."""
-        from vltk.processing.features import save_features
+        from sltk.processing.features import save_features
 
         angle_features = np.random.randn(50, 104).astype(np.float32)
         hamer_features = np.random.randn(50, 288).astype(np.float32)
@@ -394,7 +394,7 @@ class TestNumericalEdgeCases:
 
     def test_nan_in_poses(self):
         """Test handling of NaN values in pose data."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         data = np.random.randn(50, 33, 3).astype(np.float32)
         data[10:15] = np.nan
@@ -406,7 +406,7 @@ class TestNumericalEdgeCases:
 
     def test_inf_in_poses(self):
         """Test handling of Inf values in pose data."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         data = np.random.randn(50, 33, 3).astype(np.float32)
         data[10:15] = np.inf
@@ -418,7 +418,7 @@ class TestNumericalEdgeCases:
 
     def test_very_small_vectors(self):
         """Test handling of very small (near-zero) vectors."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         data = np.random.randn(50, 33, 3).astype(np.float32) * 1e-10
 
@@ -429,7 +429,7 @@ class TestNumericalEdgeCases:
 
     def test_very_large_values(self):
         """Test handling of very large values."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         data = np.random.randn(50, 33, 3).astype(np.float32) * 1e10
 
@@ -439,7 +439,7 @@ class TestNumericalEdgeCases:
 
     def test_mixed_nan_inf(self):
         """Test handling of mixed NaN and Inf."""
-        from vltk.processing.features import compute_hand_angles
+        from sltk.processing.features import compute_hand_angles
 
         data = np.random.randn(50, 21, 3).astype(np.float32)
         data[5:10] = np.nan
@@ -451,7 +451,7 @@ class TestNumericalEdgeCases:
 
     def test_negative_zero_vectors(self):
         """Test handling of negative zero (-0.0)."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         data = np.zeros((50, 33, 3), dtype=np.float32)
         data = -data  # Create negative zeros
@@ -462,7 +462,7 @@ class TestNumericalEdgeCases:
 
     def test_orthogonal_vectors(self):
         """Test angle computation for orthogonal vectors (90 degrees)."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         # Create poses where connected joints form 90-degree angles
         data = np.zeros((10, 33, 3), dtype=np.float32)
@@ -482,7 +482,7 @@ class TestNumericalEdgeCases:
 
     def test_collinear_vectors(self):
         """Test angle computation for collinear vectors (0 or 180 degrees)."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         data = np.zeros((10, 33, 3), dtype=np.float32)
 
@@ -503,7 +503,7 @@ class TestFeatureConsistency:
 
     def test_deterministic_output(self, sample_body_poses, sample_hand_poses):
         """Test that output is deterministic for same input."""
-        from vltk.processing.features import compute_angle_features
+        from sltk.processing.features import compute_angle_features
 
         result1 = compute_angle_features(
             sample_body_poses,
@@ -521,7 +521,7 @@ class TestFeatureConsistency:
 
     def test_feature_dimension_breakdown(self, sample_body_poses, sample_hand_poses):
         """Test that feature dimensions add up correctly."""
-        from vltk.processing.features import (
+        from sltk.processing.features import (
             compute_angle_features,
             compute_body_angles,
             compute_hand_angles,
@@ -545,7 +545,7 @@ class TestFeatureConsistency:
 
     def test_different_dtype_handling(self):
         """Test handling of different input dtypes."""
-        from vltk.processing.features import compute_body_angles
+        from sltk.processing.features import compute_body_angles
 
         # Test float64 input
         data_f64 = np.random.randn(50, 33, 3).astype(np.float64)

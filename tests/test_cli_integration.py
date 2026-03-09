@@ -1,5 +1,5 @@
 """
-CLI integration tests for VLTK.
+CLI integration tests for SLTK.
 
 Tests all CLI commands, argument parsing, and error handling.
 """
@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 from click.testing import CliRunner
 
-from vltk.cli.main import main
+from sltk.cli.main import main
 
 
 @pytest.fixture
@@ -28,7 +28,7 @@ class TestMainGroup:
         """Test --help flag."""
         result = runner.invoke(main, ["--help"])
         assert result.exit_code == 0
-        assert "Visual Language Toolkit" in result.output
+        assert "Sign Language Toolkit" in result.output
 
     def test_version(self, runner):
         """Test --version flag."""
@@ -89,7 +89,7 @@ class TestConvertCommand:
         )
         assert result.exit_code != 0
 
-    @patch("vltk.data.core.PoseSequence")
+    @patch("sltk.data.core.PoseSequence")
     def test_convert_success(self, mock_pose_seq, runner, tmp_path):
         """Test successful convert command with mocked PoseSequence."""
         input_file = tmp_path / "input.h5"
@@ -216,7 +216,7 @@ class TestEvaluateCommand:
         )
         assert result.exit_code != 0
 
-    @patch("vltk.metrics.translation.translation_metrics")
+    @patch("sltk.metrics.translation.translation_metrics")
     def test_evaluate_translation_success(
         self, mock_metrics, runner, temp_predictions_file, temp_references_file
     ):
@@ -241,7 +241,7 @@ class TestEvaluateCommand:
         assert result.exit_code == 0
         assert "Results" in result.output
 
-    @patch("vltk.metrics.translation.translation_metrics")
+    @patch("sltk.metrics.translation.translation_metrics")
     def test_evaluate_with_output_file(
         self, mock_metrics, runner, temp_predictions_file, temp_references_file, tmp_path
     ):
@@ -456,8 +456,8 @@ class TestFromElanCommand:
     def test_from_elan_warns_non_eaf_extension(self, runner, tmp_path):
         """Test from-elan warns about non-.eaf extension."""
         # Create a file with wrong extension but valid content
-        from vltk.data.core import Segment, SegmentList
-        from vltk.io.elan import write_eaf
+        from sltk.data.core import Segment, SegmentList
+        from sltk.io.elan import write_eaf
 
         segments = SegmentList([Segment(0.0, 1.0, "TEST")])
         eaf_content = tmp_path / "test.xml"  # Wrong extension
@@ -761,7 +761,7 @@ class TestAnnotationInfoCommand:
 
     def test_annotation_info_manifest(self, runner, tmp_path, sample_unified_annotation):
         """Test annotation-info for manifest.json."""
-        from vltk.io.annotations import generate_manifest
+        from sltk.io.annotations import generate_manifest
 
         # Create annotation files
         for i in range(3):

@@ -1,4 +1,4 @@
-# VLTK Segmenter Tool - Component Architecture
+# SLTK Segmenter Tool - Component Architecture
 
 **Author:** FE-2 (Senior React Component Architect)
 **Date:** 2026-02-02

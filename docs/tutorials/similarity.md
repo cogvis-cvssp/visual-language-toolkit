@@ -1,6 +1,6 @@
 # Similarity Search Tutorial
 
-This tutorial covers using VLTK's embedding and similarity search functionality to find similar signs across datasets.
+This tutorial covers using SLTK's embedding and similarity search functionality to find similar signs across datasets.
 
 ## Overview
 
@@ -15,13 +15,13 @@ The similarity search module enables:
 
 ```bash
 # Install with embedding support
-pip install vltk[embedding]
+pip install sltk[embedding]
 ```
 
 ## Quick Start
 
 ```python
-from vltk.embedding import SignRepEmbedder, SimilaritySearch
+from sltk.embedding import SignRepEmbedder, SimilaritySearch
 
 # Initialize embedder
 embedder = SignRepEmbedder()
@@ -30,7 +30,7 @@ embedder = SignRepEmbedder()
 search = SimilaritySearch(embedder)
 
 # Index a dataset
-from vltk.data.datasets import WLASLDataset
+from sltk.data.datasets import WLASLDataset
 dataset = WLASLDataset(root="/path/to/wlasl", split="train")
 search.index_dataset(dataset, show_progress=True)
 
@@ -46,7 +46,7 @@ for match in matches:
 ### Single Video
 
 ```python
-from vltk.embedding import SignRepEmbedder
+from sltk.embedding import SignRepEmbedder
 
 embedder = SignRepEmbedder()
 
@@ -55,7 +55,7 @@ embedding = embedder.embed_video("video.mp4")
 print(f"Embedding shape: {embedding.shape}")  # (512,)
 
 # From pose data
-from vltk.io import load_poses_h5
+from sltk.io import load_poses_h5
 poses = load_poses_h5("poses.h5")
 embedding = embedder.embed_poses(poses)
 ```
@@ -78,7 +78,7 @@ print(f"Batch embeddings: {embeddings.shape}")  # (N, 512)
 ### Configuration
 
 ```python
-from vltk.embedding import SignRepEmbedder, SignRepConfig
+from sltk.embedding import SignRepEmbedder, SignRepConfig
 
 config = SignRepConfig(
     checkpoint_path="/path/to/signrep.pt",
@@ -94,7 +94,7 @@ embedder = SignRepEmbedder(config)
 Store embeddings for later retrieval:
 
 ```python
-from vltk.embedding import EmbeddingStore
+from sltk.embedding import EmbeddingStore
 
 # Create store
 store = EmbeddingStore("embeddings.h5")
@@ -139,8 +139,8 @@ print(f"Store contains {len(all_ids)} embeddings")
 ### Building the Index
 
 ```python
-from vltk.embedding import SignRepEmbedder, SimilaritySearch
-from vltk.data.datasets import WLASLDataset
+from sltk.embedding import SignRepEmbedder, SimilaritySearch
+from sltk.data.datasets import WLASLDataset
 
 embedder = SignRepEmbedder()
 search = SimilaritySearch(embedder)
@@ -191,8 +191,8 @@ matches = search.find_similar(
 Find similar signs across multiple datasets:
 
 ```python
-from vltk.embedding import SimilaritySearch
-from vltk.data.datasets import WLASLDataset, ASLCitizenDataset
+from sltk.embedding import SimilaritySearch
+from sltk.data.datasets import WLASLDataset, ASLCitizenDataset
 
 # Initialize
 embedder = SignRepEmbedder()
@@ -224,7 +224,7 @@ print(f"ASL Citizen matches: {len(citizen_matches)}")
 ### Cosine Similarity
 
 ```python
-from vltk.embedding import compute_cosine_similarity
+from sltk.embedding import compute_cosine_similarity
 
 # Pairwise similarity
 similarity = compute_cosine_similarity(embedding_a, embedding_b)
@@ -241,7 +241,7 @@ print(f"Matrix shape: {similarity_matrix.shape}")  # (N, M)
 ### Other Metrics
 
 ```python
-from vltk.embedding import (
+from sltk.embedding import (
     compute_euclidean_distance,
     compute_dtw_distance,
 )
@@ -256,8 +256,8 @@ dtw_dist = compute_dtw_distance(seq_a, seq_b)
 ## Clustering Similar Signs
 
 ```python
-from vltk.embedding import EmbeddingStore
-from vltk.analysis import cluster_embeddings, reduce_dimensions
+from sltk.embedding import EmbeddingStore
+from sltk.analysis import cluster_embeddings, reduce_dimensions
 import numpy as np
 
 # Load embeddings
@@ -285,7 +285,7 @@ for cluster_id in range(result.n_clusters):
 ### Visualization
 
 ```python
-from vltk.visualisation import plot_embedding_clusters
+from sltk.visualisation import plot_embedding_clusters
 
 # Reduce to 2D
 reduced = reduce_dimensions(
@@ -329,7 +329,7 @@ matches = search.find_similar("new_query.mp4", top_k=10)
 Create a searchable sign dictionary:
 
 ```python
-from vltk.embedding import SignRepEmbedder, EmbeddingStore, SimilaritySearch
+from sltk.embedding import SignRepEmbedder, EmbeddingStore, SimilaritySearch
 from pathlib import Path
 
 class SignDictionary:

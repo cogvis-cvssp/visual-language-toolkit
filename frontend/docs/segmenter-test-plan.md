@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines the comprehensive testing strategy for the VLTK Segmentation Tool frontend components. The testing approach covers unit tests, integration tests, end-to-end (E2E) tests, and accessibility testing.
+This document outlines the comprehensive testing strategy for the SLTK Segmentation Tool frontend components. The testing approach covers unit tests, integration tests, end-to-end (E2E) tests, and accessibility testing.
 
 ## Test Stack
 

@@ -19,7 +19,7 @@ jobs:
         working-directory: frontend
         run: npm install && npm run build
 
-      # Build Python package (frontend is now in vltk/api/static/)
+      # Build Python package (frontend is now in sltk/api/static/)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

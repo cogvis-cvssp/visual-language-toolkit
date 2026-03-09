@@ -1,5 +1,5 @@
 """
-Shared pytest fixtures for VLTK tests.
+Shared pytest fixtures for SLTK tests.
 
 Provides common test data and utilities used across multiple test modules.
 """
@@ -43,7 +43,7 @@ def sample_poses_with_zeros():
 @pytest.fixture
 def sample_segments():
     """Create test segments."""
-    from vltk.data.core import Segment, SegmentList
+    from sltk.data.core import Segment, SegmentList
 
     return SegmentList(
         [
@@ -57,7 +57,7 @@ def sample_segments():
 @pytest.fixture
 def sample_segments_multi_tier():
     """Create test segments with multiple tiers."""
-    from vltk.data.core import Segment, SegmentList
+    from sltk.data.core import Segment, SegmentList
 
     return SegmentList(
         [
@@ -100,7 +100,7 @@ def temp_h5_file(tmp_path, sample_poses):
 @pytest.fixture
 def temp_elan_file(tmp_path, sample_segments):
     """Create a temporary ELAN .eaf file for testing."""
-    from vltk.io.elan import write_eaf
+    from sltk.io.elan import write_eaf
 
     path = tmp_path / "test.eaf"
     write_eaf(sample_segments, path)
@@ -272,7 +272,7 @@ This is a test
 @pytest.fixture
 def sample_pose_sequence():
     """Create a PoseSequence instance for testing."""
-    from vltk.data.core import PoseSequence
+    from sltk.data.core import PoseSequence
 
     data = np.random.default_rng(42).standard_normal((100, 21, 3)).astype(np.float32)
     return PoseSequence(data=data, fps=25.0, format="test")
@@ -281,7 +281,7 @@ def sample_pose_sequence():
 @pytest.fixture
 def sample_sample():
     """Create a Sample instance for testing."""
-    from vltk.data.core import PoseSequence, Sample, Segment, SegmentList
+    from sltk.data.core import PoseSequence, Sample, Segment, SegmentList
 
     data = np.random.default_rng(42).standard_normal((100, 21, 3)).astype(np.float32)
     poses = PoseSequence(data=data, fps=25.0, format="test")

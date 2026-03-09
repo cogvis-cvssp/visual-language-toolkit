@@ -1,22 +1,22 @@
-# VLTK
+# SLTK
 
-**Visual Language Toolkit** - A Python library for sign language video processing and analysis.
+**Sign Language Toolkit** - A Python library for sign language video processing and analysis.
 
 ## Overview
 
-VLTK provides a unified interface for working with sign language datasets, extracting pose features, and performing linguistic analysis. It supports 10+ datasets across multiple sign languages with consistent APIs.
+SLTK provides a unified interface for working with sign language datasets, extracting pose features, and performing linguistic analysis. It supports 10+ datasets across multiple sign languages with consistent APIs.
 
 ## Installation
 
 ```bash
-pip install vltk
+pip install sltk
 ```
 
 For development:
 
 ```bash
-git clone https://github.com/YOUR-ORG/vltk.git  # TODO: Update when published
-cd vltk
+git clone https://github.com/YOUR-ORG/sltk.git  # TODO: Update when published
+cd sltk
 pip install -e ".[dev]"
 ```
 
@@ -25,9 +25,9 @@ See the [Installation Guide](getting-started/installation.md) for detailed instr
 ## Quick Example
 
 ```python
-from vltk.data.datasets import WLASLDataset
-from vltk.extraction import MediaPipeExtractor
-from vltk.analysis import build_concordance
+from sltk.data.datasets import WLASLDataset
+from sltk.extraction import MediaPipeExtractor
+from sltk.analysis import build_concordance
 
 # Load a dataset
 dataset = WLASLDataset(root="/path/to/wlasl", split="train")
@@ -51,7 +51,7 @@ concordance = build_concordance(segments, "HELLO", context_window=3)
 Unified interface for sign language datasets:
 
 ```python
-from vltk.data.datasets import get_dataset, list_datasets
+from sltk.data.datasets import get_dataset, list_datasets
 
 # Available datasets
 print(list_datasets())
@@ -78,7 +78,7 @@ dataset = get_dataset("bslcp", root="/path/to/data", split="train")
 Extract 2D and 3D pose features from video:
 
 ```python
-from vltk.extraction import MediaPipeExtractor, WiLoRExtractor
+from sltk.extraction import MediaPipeExtractor, WiLoRExtractor
 
 # 2D landmarks (face, hands, body)
 mp = MediaPipeExtractor()
@@ -94,7 +94,7 @@ poses_3d = wilor.extract("video.mp4")
 Tools for corpus analysis:
 
 ```python
-from vltk.analysis import (
+from sltk.analysis import (
     build_concordance,
     analyze_cooccurrence,
     extract_ngrams,
@@ -121,7 +121,7 @@ HTTP API for programmatic access:
 
 ```bash
 # Start server
-uvicorn vltk.api.main:app --port 8000
+uvicorn sltk.api.main:app --port 8000
 
 # Query endpoints
 curl -X POST http://localhost:8000/api/linguistic/concordance \
@@ -160,9 +160,9 @@ MIT License.
 ## Citation
 
 ```bibtex
-@software{vltk2025,
-  title = {VLTK: Visual Language Toolkit},
+@software{sltk2025,
+  title = {SLTK: Sign Language Toolkit},
   year = {2025},
-  url = {https://github.com/YOUR-ORG/vltk}  % TODO: Update when published
+  url = {https://github.com/YOUR-ORG/sltk}  % TODO: Update when published
 }
 ```

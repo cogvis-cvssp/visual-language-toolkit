@@ -33,14 +33,14 @@ class TestLabelFixes:
     """Test label_fixes two-pass BIO correction."""
 
     def test_empty_tensor(self):
-        from vltk.segmentation.postprocess import label_fixes
+        from sltk.segmentation.postprocess import label_fixes
 
         labels = torch.tensor([], dtype=torch.long)
         result = label_fixes(labels)
         assert len(result) == 0
 
     def test_all_out(self):
-        from vltk.segmentation.postprocess import label_fixes
+        from sltk.segmentation.postprocess import label_fixes
 
         labels = torch.tensor([0, 0, 0, 0, 0])
         result = label_fixes(labels)
@@ -48,7 +48,7 @@ class TestLabelFixes:
 
     def test_inserts_begin_for_long_in_run(self):
         """An IN-run of length >= min_segment_len should get a BEGIN at start."""
-        from vltk.segmentation.postprocess import label_fixes
+        from sltk.segmentation.postprocess import label_fixes
 
         # 5 consecutive INs after an OUT -- should trigger BEGIN insertion
         labels = torch.tensor([0, 1, 1, 1, 1, 1, 0])
@@ -56,7 +56,7 @@ class TestLabelFixes:
         assert result[1].item() == 2  # BEGIN inserted
 
     def test_does_not_modify_input(self):
-        from vltk.segmentation.postprocess import label_fixes
+        from sltk.segmentation.postprocess import label_fixes
 
         labels = torch.tensor([0, 1, 1, 1, 0])
         original = labels.clone()
@@ -65,7 +65,7 @@ class TestLabelFixes:
 
     def test_collapses_consecutive_begins(self):
         """Pass 2: consecutive BEGINs should collapse (first stays, rest become IN)."""
-        from vltk.segmentation.postprocess import label_fixes
+        from sltk.segmentation.postprocess import label_fixes
 
         labels = torch.tensor([2, 2, 2, 1, 0])
         result = label_fixes(labels)
@@ -75,7 +75,7 @@ class TestLabelFixes:
 
     def test_single_in(self):
         """A single IN should not get a BEGIN (below min_segment_len)."""
-        from vltk.segmentation.postprocess import label_fixes
+        from sltk.segmentation.postprocess import label_fixes
 
         labels = torch.tensor([0, 1, 0])
         result = label_fixes(labels, min_segment_len=2)
@@ -87,14 +87,14 @@ class TestExtractSegments:
     """Test segment boundary extraction from BIO labels."""
 
     def test_no_segments(self):
-        from vltk.segmentation.postprocess import extract_segments
+        from sltk.segmentation.postprocess import extract_segments
 
         labels = torch.tensor([0, 0, 0, 0])
         result = extract_segments(labels)
         assert result == []
 
     def test_single_segment(self):
-        from vltk.segmentation.postprocess import extract_segments
+        from sltk.segmentation.postprocess import extract_segments
 
         labels = torch.tensor([0, 2, 1, 1, 0])
         result = extract_segments(labels)
@@ -102,7 +102,7 @@ class TestExtractSegments:
         assert result[0] == (1, 3)
 
     def test_two_segments_with_begin(self):
-        from vltk.segmentation.postprocess import extract_segments
+        from sltk.segmentation.postprocess import extract_segments
 
         labels = torch.tensor([2, 1, 1, 0, 2, 1, 0])
         result = extract_segments(labels)
@@ -111,7 +111,7 @@ class TestExtractSegments:
         assert result[1] == (4, 5)
 
     def test_segment_at_end(self):
-        from vltk.segmentation.postprocess import extract_segments
+        from sltk.segmentation.postprocess import extract_segments
 
         labels = torch.tensor([0, 0, 1, 1, 1])
         result = extract_segments(labels)
@@ -119,7 +119,7 @@ class TestExtractSegments:
         assert result[0] == (2, 4)
 
     def test_all_in(self):
-        from vltk.segmentation.postprocess import extract_segments
+        from sltk.segmentation.postprocess import extract_segments
 
         labels = torch.tensor([1, 1, 1])
         result = extract_segments(labels)
@@ -131,7 +131,7 @@ class TestMergeBeginTags:
     """Test BEGIN -> IN merging."""
 
     def test_basic_merge(self):
-        from vltk.segmentation.postprocess import merge_begin_tags
+        from sltk.segmentation.postprocess import merge_begin_tags
 
         labels = torch.tensor([0, 2, 1, 0, 2, 1])
         result = merge_begin_tags(labels)
@@ -139,7 +139,7 @@ class TestMergeBeginTags:
         assert result.tolist() == [0, 1, 1, 0, 1, 1]
 
     def test_does_not_modify_input(self):
-        from vltk.segmentation.postprocess import merge_begin_tags
+        from sltk.segmentation.postprocess import merge_begin_tags
 
         labels = torch.tensor([2, 1, 0])
         original = labels.clone()
@@ -156,7 +156,7 @@ class TestMatrixToRotation6d:
     """Test rotation matrix to 6D conversion."""
 
     def test_identity_matrix(self):
-        from vltk.segmentation.h5_loader import matrix_to_rotation_6d
+        from sltk.segmentation.h5_loader import matrix_to_rotation_6d
 
         eye = np.eye(3, dtype=np.float32).reshape(1, 3, 3)
         result = matrix_to_rotation_6d(eye)
@@ -166,14 +166,14 @@ class TestMatrixToRotation6d:
         np.testing.assert_allclose(result[0], expected, atol=1e-6)
 
     def test_batch_shape(self):
-        from vltk.segmentation.h5_loader import matrix_to_rotation_6d
+        from sltk.segmentation.h5_loader import matrix_to_rotation_6d
 
         matrices = np.random.randn(5, 3, 3, 3).astype(np.float32)
         result = matrix_to_rotation_6d(matrices)
         assert result.shape == (5, 3, 6)
 
     def test_single_matrix(self):
-        from vltk.segmentation.h5_loader import matrix_to_rotation_6d
+        from sltk.segmentation.h5_loader import matrix_to_rotation_6d
 
         mat = np.random.randn(3, 3).astype(np.float32)
         result = matrix_to_rotation_6d(mat)
@@ -189,7 +189,7 @@ class TestSaveAsJson:
     """Test JSON output format."""
 
     def test_saves_valid_json(self, tmp_path):
-        from vltk.segmentation.output import save_as_json
+        from sltk.segmentation.output import save_as_json
 
         predictions = {
             "video1": torch.tensor([0, 2, 1, 1, 0, 0, 2, 1, 0]),
@@ -207,7 +207,7 @@ class TestSaveAsJson:
         assert len(v1["segments"]) == 2
 
     def test_timestamps_are_correct(self, tmp_path):
-        from vltk.segmentation.output import save_as_json
+        from sltk.segmentation.output import save_as_json
 
         predictions = {"test": torch.tensor([0, 1, 1, 0])}
         out = save_as_json(predictions, tmp_path / "out.json", fps=10.0)
@@ -226,7 +226,7 @@ class TestSaveAsElan:
     """Test ELAN EAF XML output."""
 
     def test_valid_xml(self, tmp_path):
-        from vltk.segmentation.output import save_as_elan
+        from sltk.segmentation.output import save_as_elan
 
         predictions = {"vid": torch.tensor([0, 2, 1, 1, 0])}
         out = save_as_elan(predictions, tmp_path / "out.eaf", fps=25.0)
@@ -239,7 +239,7 @@ class TestSaveAsElan:
         assert tiers[0].get("TIER_ID") == "vid_segmentation"
 
     def test_time_slots_exist(self, tmp_path):
-        from vltk.segmentation.output import save_as_elan
+        from sltk.segmentation.output import save_as_elan
 
         predictions = {"vid": torch.tensor([2, 1, 0, 2, 1])}
         out = save_as_elan(predictions, tmp_path / "out.eaf", fps=25.0)
@@ -256,7 +256,7 @@ class TestSaveAsPt:
     """Test PyTorch output format."""
 
     def test_saves_and_loads(self, tmp_path):
-        from vltk.segmentation.output import save_as_pt
+        from sltk.segmentation.output import save_as_pt
 
         predictions = {"a": torch.tensor([0, 1, 2]), "b": torch.tensor([1, 0])}
         out = save_as_pt(predictions, tmp_path / "out.pt")
@@ -271,7 +271,7 @@ class TestSavePredictions:
     """Test the save_predictions dispatcher."""
 
     def test_dispatches_json(self, tmp_path):
-        from vltk.segmentation.output import OutputFormat, save_predictions
+        from sltk.segmentation.output import OutputFormat, save_predictions
 
         predictions = {"x": torch.tensor([0, 1, 0])}
         out = save_predictions(predictions, tmp_path / "out.json", OutputFormat.JSON)
@@ -281,14 +281,14 @@ class TestSavePredictions:
         assert "x" in data
 
     def test_dispatches_elan(self, tmp_path):
-        from vltk.segmentation.output import OutputFormat, save_predictions
+        from sltk.segmentation.output import OutputFormat, save_predictions
 
         predictions = {"y": torch.tensor([2, 1, 0])}
         out = save_predictions(predictions, tmp_path / "out.eaf", OutputFormat.ELAN)
         assert out.exists()
 
     def test_dispatches_pt(self, tmp_path):
-        from vltk.segmentation.output import OutputFormat, save_predictions
+        from sltk.segmentation.output import OutputFormat, save_predictions
 
         predictions = {"z": torch.tensor([0])}
         out = save_predictions(predictions, tmp_path / "out.pt", OutputFormat.PT)
@@ -304,14 +304,14 @@ class TestInferenceRunnerConstruction:
     """Test InferenceRunner constructor and checkpoint resolution."""
 
     def test_raises_when_no_checkpoint(self):
-        from vltk.segmentation.runner import InferenceRunner
+        from sltk.segmentation.runner import InferenceRunner
 
-        with patch("vltk.extraction.weights.get_weight_path", return_value=None):
+        with patch("sltk.extraction.weights.get_weight_path", return_value=None):
             with pytest.raises(FileNotFoundError, match="Segmentation checkpoint"):
                 InferenceRunner()
 
     def test_raises_for_missing_path(self, tmp_path):
-        from vltk.segmentation.runner import InferenceRunner
+        from sltk.segmentation.runner import InferenceRunner
 
         with pytest.raises(FileNotFoundError, match="Checkpoint not found"):
             InferenceRunner(checkpoint_path=tmp_path / "nonexistent.ckpt")
@@ -321,7 +321,7 @@ class TestGetRunner:
     """Test thread-safe singleton."""
 
     def test_singleton_returns_same_instance(self):
-        import vltk.segmentation.runner as runner_mod
+        import sltk.segmentation.runner as runner_mod
 
         mock_runner = MagicMock()
         original = runner_mod._runner

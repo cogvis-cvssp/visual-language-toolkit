@@ -25,21 +25,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Copy source and install
 COPY pyproject.toml .
-COPY vltk ./vltk
+COPY sltk ./sltk
 
 # Copy built frontend into the package
-COPY --from=frontend /app/frontend/dist ./vltk/api/static
+COPY --from=frontend /app/frontend/dist ./sltk/api/static
 
 RUN pip install --no-cache-dir -e ".[api]"
 
 # Create non-root user and ensure config dir is writable
-RUN useradd --create-home --shell /bin/bash vltk \
-    && mkdir -p /home/vltk/.vltk \
-    && chown -R vltk:vltk /home/vltk/.vltk
+RUN useradd --create-home --shell /bin/bash sltk \
+    && mkdir -p /home/sltk/.sltk \
+    && chown -R sltk:sltk /home/sltk/.sltk
 
-USER vltk
+USER sltk
 
-ENV VLTK_ALLOWED_PATHS="/data,/home,/tmp"
+ENV SLTK_ALLOWED_PATHS="/data,/home,/tmp"
 
 EXPOSE 8000
-CMD ["uvicorn", "vltk.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "sltk.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

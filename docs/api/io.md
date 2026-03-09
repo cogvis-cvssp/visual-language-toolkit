@@ -9,7 +9,7 @@ Read and write ELAN annotation files (.eaf format).
 ### Reading ELAN Files
 
 ```python
-from vltk.io import read_eaf, get_eaf_tiers, get_eaf_metadata
+from sltk.io import read_eaf, get_eaf_tiers, get_eaf_metadata
 
 # Read all annotations
 segments = read_eaf("annotations.eaf")
@@ -38,8 +38,8 @@ print(f"Media files: {metadata['media_files']}")
 ### Writing ELAN Files
 
 ```python
-from vltk.io import write_eaf
-from vltk.data import Segment, SegmentList
+from sltk.io import write_eaf
+from sltk.data import Segment, SegmentList
 
 # Create segments
 segments = SegmentList([
@@ -53,7 +53,7 @@ write_eaf(
     segments,
     "output.eaf",
     video_path="source.mp4",  # Link to video
-    author="VLTK",
+    author="SLTK",
 )
 
 # Or use SegmentList method
@@ -63,7 +63,7 @@ segments.to_elan("output.eaf", video_path="source.mp4")
 ### Round-trip Conversion
 
 ```python
-from vltk.io import read_eaf, write_eaf
+from sltk.io import read_eaf, write_eaf
 
 # Load, modify, save
 segments = read_eaf("input.eaf")
@@ -88,7 +88,7 @@ Read and write pose data in HDF5 format.
 ### Loading Poses
 
 ```python
-from vltk.io import load_poses_h5, load_h5_features, get_h5_metadata
+from sltk.io import load_poses_h5, load_h5_features, get_h5_metadata
 
 # Load as PoseSequence
 poses = load_poses_h5("video.h5")
@@ -116,8 +116,8 @@ print(f"Features: {metadata.get('features')}")
 ### Saving Poses
 
 ```python
-from vltk.io import save_poses_h5
-from vltk.data import PoseSequence
+from sltk.io import save_poses_h5
+from sltk.data import PoseSequence
 import numpy as np
 
 # Create PoseSequence
@@ -133,7 +133,7 @@ poses = PoseSequence(
 save_poses_h5(
     poses,
     "output.h5",
-    metadata={"processed_by": "vltk"},
+    metadata={"processed_by": "sltk"},
     compress=True,  # LZ4 compression if available
 )
 
@@ -146,7 +146,7 @@ poses.save("output.h5")
 WiLoR/NLF outputs use sparse indexing for variable detections per frame:
 
 ```python
-from vltk.io import get_frame_detections
+from sltk.io import get_frame_detections
 import h5py
 
 with h5py.File("video_wilor.h5", "r") as f:
@@ -172,7 +172,7 @@ with h5py.File("video_wilor.h5", "r") as f:
 ### Between Pose Formats
 
 ```python
-from vltk.data.formats import load_poses, save_poses, convert_poses
+from sltk.data.formats import load_poses, save_poses, convert_poses
 
 # Load from any supported format
 poses = load_poses("input.npy", format="mediapipe", fps=25.0)
@@ -200,7 +200,7 @@ save_poses(poses, "output.h5")
 ### Processing Multiple Files
 
 ```python
-from vltk.io import read_eaf, save_poses_h5
+from sltk.io import read_eaf, save_poses_h5
 from pathlib import Path
 
 eaf_dir = Path("annotations/")
@@ -221,8 +221,8 @@ for eaf_file in eaf_dir.glob("*.eaf"):
 ### Merging Annotations
 
 ```python
-from vltk.io import read_eaf, write_eaf
-from vltk.data import SegmentList
+from sltk.io import read_eaf, write_eaf
+from sltk.data import SegmentList
 
 # Load from multiple files
 all_segments = SegmentList()
@@ -242,7 +242,7 @@ write_eaf(all_segments, "merged.eaf")
 ### Extracting Clips
 
 ```python
-from vltk.io import load_poses_h5
+from sltk.io import load_poses_h5
 
 # Load full pose sequence
 poses = load_poses_h5("video.h5")

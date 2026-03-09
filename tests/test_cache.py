@@ -14,7 +14,7 @@ class TestLRUCache:
 
     def test_basic_get_set(self):
         """Test basic get/set operations."""
-        from vltk.api.cache import LRUCache
+        from sltk.api.cache import LRUCache
 
         cache = LRUCache[str, int](max_size=10, ttl_seconds=60)
 
@@ -23,7 +23,7 @@ class TestLRUCache:
 
     def test_missing_key_returns_none(self):
         """Test that missing keys return None."""
-        from vltk.api.cache import LRUCache
+        from sltk.api.cache import LRUCache
 
         cache = LRUCache[str, int](max_size=10, ttl_seconds=60)
 
@@ -31,7 +31,7 @@ class TestLRUCache:
 
     def test_ttl_expiration(self):
         """Test that entries expire after TTL."""
-        from vltk.api.cache import LRUCache
+        from sltk.api.cache import LRUCache
 
         cache = LRUCache[str, int](max_size=10, ttl_seconds=0.1)
 
@@ -43,7 +43,7 @@ class TestLRUCache:
 
     def test_lru_eviction(self):
         """Test that least recently used entries are evicted."""
-        from vltk.api.cache import LRUCache
+        from sltk.api.cache import LRUCache
 
         cache = LRUCache[str, int](max_size=3, ttl_seconds=60)
 
@@ -64,7 +64,7 @@ class TestLRUCache:
 
     def test_cache_stats(self):
         """Test cache statistics tracking."""
-        from vltk.api.cache import LRUCache
+        from sltk.api.cache import LRUCache
 
         cache = LRUCache[str, int](max_size=10, ttl_seconds=60)
 
@@ -80,7 +80,7 @@ class TestLRUCache:
 
     def test_thread_safety(self):
         """Test that cache is thread-safe."""
-        from vltk.api.cache import LRUCache
+        from sltk.api.cache import LRUCache
 
         cache = LRUCache[str, int](max_size=100, ttl_seconds=60)
         errors = []
@@ -116,7 +116,7 @@ class TestLRUCache:
 
     def test_delete(self):
         """Test delete operation."""
-        from vltk.api.cache import LRUCache
+        from sltk.api.cache import LRUCache
 
         cache = LRUCache[str, int](max_size=10, ttl_seconds=60)
 
@@ -127,7 +127,7 @@ class TestLRUCache:
 
     def test_clear(self):
         """Test clear operation."""
-        from vltk.api.cache import LRUCache
+        from sltk.api.cache import LRUCache
 
         cache = LRUCache[str, int](max_size=10, ttl_seconds=60)
 
@@ -144,7 +144,7 @@ class TestFileHashing:
 
     def test_compute_quick_hash(self, tmp_path):
         """Test quick hash computation."""
-        from vltk.api.cache import compute_quick_hash
+        from sltk.api.cache import compute_quick_hash
 
         # Create a test file
         test_file = tmp_path / "test.txt"
@@ -166,7 +166,7 @@ class TestFileHashing:
 
     def test_compute_file_hash(self, tmp_path):
         """Test full content hash computation."""
-        from vltk.api.cache import compute_file_hash
+        from sltk.api.cache import compute_file_hash
 
         test_file = tmp_path / "test.txt"
         test_file.write_text("test content")
@@ -183,7 +183,7 @@ class TestFileHashing:
 
     def test_file_not_found(self, tmp_path):
         """Test error on missing file."""
-        from vltk.api.cache import compute_quick_hash
+        from sltk.api.cache import compute_quick_hash
 
         with pytest.raises(FileNotFoundError):
             compute_quick_hash(tmp_path / "nonexistent.txt")
@@ -194,7 +194,7 @@ class TestSegmentPredictionCache:
 
     def test_make_key(self, tmp_path):
         """Test cache key generation."""
-        from vltk.api.cache import SegmentPredictionCache
+        from sltk.api.cache import SegmentPredictionCache
 
         cache = SegmentPredictionCache()
 
@@ -211,7 +211,7 @@ class TestSegmentPredictionCache:
 
     def test_cache_predictions(self, tmp_path):
         """Test caching and retrieving predictions."""
-        from vltk.api.cache import SegmentPredictionCache
+        from sltk.api.cache import SegmentPredictionCache
 
         cache = SegmentPredictionCache()
 
@@ -230,7 +230,7 @@ class TestMetricCache:
 
     def test_make_key(self, tmp_path):
         """Test metric cache key generation."""
-        from vltk.api.cache import MetricCache
+        from sltk.api.cache import MetricCache
 
         cache = MetricCache()
 
@@ -251,7 +251,7 @@ class TestMetricCache:
 
     def test_cache_metrics(self, tmp_path):
         """Test caching and retrieving metrics."""
-        from vltk.api.cache import MetricCache
+        from sltk.api.cache import MetricCache
 
         cache = MetricCache()
 
@@ -272,7 +272,7 @@ class TestBatchUpdateSegments:
 
     def test_batch_update_empty(self, tmp_path):
         """Test batch update with empty list."""
-        from vltk.api.cache import batch_update_segments
+        from sltk.api.cache import batch_update_segments
 
         result = batch_update_segments(
             segments=[],
@@ -285,7 +285,7 @@ class TestBatchUpdateSegments:
 
     def test_batch_update_success(self, tmp_path):
         """Test successful batch update."""
-        from vltk.api.cache import batch_update_segments
+        from sltk.api.cache import batch_update_segments
 
         segments = [
             {"start": 0.0, "end": 1.0, "label": "A", "tier": "gloss"},
@@ -309,7 +309,7 @@ class TestBatchUpdateSegments:
 
     def test_batch_update_with_errors(self, tmp_path):
         """Test batch update with invalid segments."""
-        from vltk.api.cache import batch_update_segments
+        from sltk.api.cache import batch_update_segments
 
         segments = [
             {"start": 0.0, "end": 1.0, "label": "A"},
@@ -329,7 +329,7 @@ class TestBatchUpdateSegments:
 
     def test_batch_update_with_progress(self, tmp_path):
         """Test batch update with progress callback."""
-        from vltk.api.cache import batch_update_segments
+        from sltk.api.cache import batch_update_segments
 
         progress_calls = []
 
@@ -354,7 +354,7 @@ class TestGlobalCaches:
 
     def test_get_segment_prediction_cache(self):
         """Test getting global segment prediction cache."""
-        from vltk.api.cache import get_segment_prediction_cache
+        from sltk.api.cache import get_segment_prediction_cache
 
         cache1 = get_segment_prediction_cache()
         cache2 = get_segment_prediction_cache()
@@ -363,7 +363,7 @@ class TestGlobalCaches:
 
     def test_get_metric_cache(self):
         """Test getting global metric cache."""
-        from vltk.api.cache import get_metric_cache
+        from sltk.api.cache import get_metric_cache
 
         cache1 = get_metric_cache()
         cache2 = get_metric_cache()
@@ -372,7 +372,7 @@ class TestGlobalCaches:
 
     def test_clear_all_caches(self):
         """Test clearing all global caches."""
-        from vltk.api.cache import (
+        from sltk.api.cache import (
             clear_all_caches,
             get_metric_cache,
             get_segment_prediction_cache,
@@ -392,7 +392,7 @@ class TestGlobalCaches:
 
     def test_get_cache_stats(self):
         """Test getting cache statistics."""
-        from vltk.api.cache import get_cache_stats
+        from sltk.api.cache import get_cache_stats
 
         stats = get_cache_stats()
 
@@ -405,7 +405,7 @@ class TestLazySegmentLoader:
 
     def test_lazy_loading(self, tmp_path):
         """Test that segments are loaded lazily."""
-        from vltk.api.cache import LazySegmentLoader
+        from sltk.api.cache import LazySegmentLoader
 
         # Create test ELAN files
         elan_content = """<?xml version="1.0" encoding="UTF-8"?>
@@ -443,7 +443,7 @@ class TestLazySegmentLoader:
 
     def test_unload(self, tmp_path):
         """Test unloading segments."""
-        from vltk.api.cache import LazySegmentLoader
+        from sltk.api.cache import LazySegmentLoader
 
         elan_content = """<?xml version="1.0" encoding="UTF-8"?>
 <ANNOTATION_DOCUMENT>

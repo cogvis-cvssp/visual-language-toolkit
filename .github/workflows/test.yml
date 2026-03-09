@@ -17,9 +17,9 @@ jobs:
       - name: Install dependencies
         run: pip install black ruff
       - name: Check formatting
-        run: black --check vltk tests --exclude "(wilor_deps|smplfx_deps|depth_anything_deps|nlf_deps|rtmpose_deps|teaser_deps|signrep_models/backbones)"
+        run: black --check sltk tests --exclude "(wilor_deps|smplfx_deps|depth_anything_deps|nlf_deps|rtmpose_deps|teaser_deps|signrep_models/backbones)"
       - name: Lint
-        run: ruff check vltk tests
+        run: ruff check sltk tests
 
   typecheck:
     runs-on: ubuntu-latest
@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: pip install -e ".[dev,api,analysis,metrics,data]"
       - name: Type check
-        run: mypy vltk
+        run: mypy sltk
 
   test:
     runs-on: ubuntu-latest
@@ -47,7 +47,7 @@ jobs:
       - name: Install dependencies
         run: pip install -e ".[dev,api,analysis,metrics,data]"
       - name: Run tests
-        run: pytest --cov=vltk --cov-report=xml --cov-fail-under=40 -m "not gpu"
+        run: pytest --cov=sltk --cov-report=xml --cov-fail-under=40 -m "not gpu"
       - name: Upload coverage
         uses: codecov/codecov-action@v4
         if: matrix.python-version == '3.11'

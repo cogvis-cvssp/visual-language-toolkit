@@ -21,8 +21,8 @@ pytestmark = pytest.mark.api
 
 from fastapi.testclient import TestClient
 
-from vltk.api.main import app
-from vltk.api.routers.jobs import (
+from sltk.api.main import app
+from sltk.api.routers.jobs import (
     Job,
     JobCancelledException,
     JobRegistry,

@@ -24,8 +24,8 @@ from fastapi.testclient import TestClient
 
 @pytest.fixture()
 def client():
-    """Create a test client for the VLTK API."""
-    from vltk.api.main import app
+    """Create a test client for the SLTK API."""
+    from sltk.api.main import app
 
     return TestClient(app)
 
@@ -71,15 +71,15 @@ class TestSegmentSingle:
 
         with (
             patch(
-                "vltk.api.routers.segmentation.validate_path",
+                "sltk.api.routers.segmentation.validate_path",
                 return_value=h5_file,
             ),
             patch(
-                "vltk.segmentation.h5_loader.h5_to_features",
+                "sltk.segmentation.h5_loader.h5_to_features",
                 return_value=fake_features,
             ),
             patch(
-                "vltk.segmentation.runner.get_runner",
+                "sltk.segmentation.runner.get_runner",
             ) as mock_get_runner,
         ):
             mock_runner = MagicMock()
@@ -104,7 +104,7 @@ class TestSegmentSingle:
         bad_file.touch()
 
         with patch(
-            "vltk.api.routers.segmentation.validate_path",
+            "sltk.api.routers.segmentation.validate_path",
             return_value=bad_file,
         ):
             resp = client.post(
@@ -122,15 +122,15 @@ class TestSegmentSingle:
 
         with (
             patch(
-                "vltk.api.routers.segmentation.validate_path",
+                "sltk.api.routers.segmentation.validate_path",
                 return_value=h5_file,
             ),
             patch(
-                "vltk.segmentation.h5_loader.h5_to_features",
+                "sltk.segmentation.h5_loader.h5_to_features",
                 return_value=torch.randn(50, 192),
             ),
             patch(
-                "vltk.segmentation.runner.get_runner",
+                "sltk.segmentation.runner.get_runner",
                 side_effect=FileNotFoundError("No checkpoint"),
             ),
         ):
@@ -165,11 +165,11 @@ class TestSegmentBatch:
 
         with (
             patch(
-                "vltk.api.routers.segmentation.validate_path",
+                "sltk.api.routers.segmentation.validate_path",
                 return_value=h5_dir,
             ),
             patch(
-                "vltk.segmentation.runner.get_runner",
+                "sltk.segmentation.runner.get_runner",
             ) as mock_get_runner,
         ):
             mock_runner = MagicMock()
@@ -193,7 +193,7 @@ class TestSegmentBatch:
         regular_file.touch()
 
         with patch(
-            "vltk.api.routers.segmentation.validate_path",
+            "sltk.api.routers.segmentation.validate_path",
             return_value=regular_file,
         ):
             resp = client.post(
@@ -210,7 +210,7 @@ class TestSegmentBatch:
         h5_dir.mkdir()
 
         with patch(
-            "vltk.api.routers.segmentation.validate_path",
+            "sltk.api.routers.segmentation.validate_path",
             return_value=h5_dir,
         ):
             resp = client.post(

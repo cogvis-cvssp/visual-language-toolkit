@@ -1,5 +1,5 @@
 """
-Tests for VLTK API validators.
+Tests for SLTK API validators.
 
 Tests comprehensive validation for Segmentation Tool inputs including:
 - Segment validation (timing, labels, confidence)
@@ -22,8 +22,8 @@ class TestSegmentValidation:
 
     def test_valid_segment(self):
         """Test validation of a valid segment."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_segment
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_segment
 
         segment = SegmentData(start=1.0, end=2.0, label="HELLO", tier="default")
         result = validate_segment(segment)
@@ -33,7 +33,7 @@ class TestSegmentValidation:
 
     def test_negative_start_time(self):
         """Test that negative start time fails validation."""
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         # Pydantic should reject this with ge=0 constraint
         with pytest.raises(ValueError, match="greater than or equal to 0"):
@@ -41,7 +41,7 @@ class TestSegmentValidation:
 
     def test_end_before_start(self):
         """Test that end <= start fails validation."""
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         # Pydantic model validator should reject this
         with pytest.raises(ValueError, match="must be greater than start"):
@@ -49,29 +49,29 @@ class TestSegmentValidation:
 
     def test_end_equals_start(self):
         """Test that end == start fails validation (zero duration)."""
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         with pytest.raises(ValueError, match="must be greater than start"):
             SegmentData(start=1.0, end=1.0, tier="default")
 
     def test_empty_label(self):
         """Test that empty label fails validation."""
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         with pytest.raises(ValueError, match="empty or whitespace"):
             SegmentData(start=1.0, end=2.0, label="", tier="default")
 
     def test_whitespace_only_label(self):
         """Test that whitespace-only label fails validation."""
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         with pytest.raises(ValueError, match="empty or whitespace"):
             SegmentData(start=1.0, end=2.0, label="   ", tier="default")
 
     def test_none_label_is_valid(self):
         """Test that None label is valid."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_segment
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_segment
 
         segment = SegmentData(start=1.0, end=2.0, label=None, tier="default")
         result = validate_segment(segment)
@@ -80,7 +80,7 @@ class TestSegmentValidation:
 
     def test_confidence_out_of_range(self):
         """Test that confidence outside [0, 1] triggers warning."""
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         # Pydantic should reject confidence > 1
         with pytest.raises(ValueError, match="less than or equal to 1"):
@@ -92,7 +92,7 @@ class TestSegmentValidation:
 
     def test_empty_tier(self):
         """Test that empty tier fails validation."""
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         # Pydantic min_length=1 should reject empty tier
         with pytest.raises(ValueError):
@@ -102,7 +102,7 @@ class TestSegmentValidation:
         """Test that inf start time fails validation."""
         import math
 
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         with pytest.raises(ValueError, match="finite"):
             SegmentData(start=math.inf, end=2.0, tier="default")
@@ -111,15 +111,15 @@ class TestSegmentValidation:
         """Test that NaN end time fails validation."""
         import math
 
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         with pytest.raises(ValueError, match="NaN"):
             SegmentData(start=1.0, end=math.nan, tier="default")
 
     def test_max_duration_warning(self):
         """Test that exceeding max_duration produces warning."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_segment
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_segment
 
         segment = SegmentData(start=0.0, end=100.0, tier="default")
         result = validate_segment(segment, max_duration=10.0)
@@ -134,8 +134,8 @@ class TestSegmentListValidation:
 
     def test_valid_list(self):
         """Test validation of a valid segment list."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_segment_list
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_segment_list
 
         segments = [
             SegmentData(start=0.0, end=1.0, label="A", tier="default"),
@@ -147,7 +147,7 @@ class TestSegmentListValidation:
 
     def test_empty_list(self):
         """Test that empty list produces warning."""
-        from vltk.api.validators import validate_segment_list
+        from sltk.api.validators import validate_segment_list
 
         result = validate_segment_list([])
 
@@ -156,8 +156,8 @@ class TestSegmentListValidation:
 
     def test_unsorted_segments_warning(self):
         """Test that unsorted segments produce warning when check_sorted=True."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_segment_list
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_segment_list
 
         segments = [
             SegmentData(start=2.0, end=3.0, tier="default"),
@@ -170,8 +170,8 @@ class TestSegmentListValidation:
 
     def test_overlapping_segments_warning(self):
         """Test that overlapping segments produce warning when check_overlaps=True."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_segment_list
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_segment_list
 
         segments = [
             SegmentData(start=0.0, end=2.0, tier="default"),
@@ -188,8 +188,8 @@ class TestMergeValidation:
 
     def test_valid_merge(self):
         """Test validation of valid merge candidates."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_merge_candidates
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_merge_candidates
 
         segments = [
             SegmentData(start=0.0, end=1.0, label="A", tier="default"),
@@ -201,8 +201,8 @@ class TestMergeValidation:
 
     def test_single_segment_fails(self):
         """Test that single segment fails merge validation."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_merge_candidates
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_merge_candidates
 
         segments = [SegmentData(start=0.0, end=1.0, tier="default")]
         result = validate_merge_candidates(segments)
@@ -212,8 +212,8 @@ class TestMergeValidation:
 
     def test_non_adjacent_segments_fail(self):
         """Test that non-adjacent segments fail merge validation."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_merge_candidates
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_merge_candidates
 
         segments = [
             SegmentData(start=0.0, end=1.0, tier="default"),
@@ -226,8 +226,8 @@ class TestMergeValidation:
 
     def test_different_tiers_fail(self):
         """Test that segments on different tiers fail when same_tier_required=True."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_merge_candidates
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_merge_candidates
 
         segments = [
             SegmentData(start=0.0, end=1.0, tier="tier1"),
@@ -240,8 +240,8 @@ class TestMergeValidation:
 
     def test_overlapping_segments_warning(self):
         """Test that overlapping segments produce warning but still valid."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_merge_candidates
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_merge_candidates
 
         segments = [
             SegmentData(start=0.0, end=1.5, tier="default"),
@@ -258,8 +258,8 @@ class TestSplitValidation:
 
     def test_valid_split(self):
         """Test validation of valid split point."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_split_point
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_split_point
 
         segment = SegmentData(start=0.0, end=2.0, tier="default")
         result = validate_split_point(segment, split_time=1.0)
@@ -268,8 +268,8 @@ class TestSplitValidation:
 
     def test_split_before_start_fails(self):
         """Test that split before segment start fails."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_split_point
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_split_point
 
         segment = SegmentData(start=1.0, end=2.0, tier="default")
         result = validate_split_point(segment, split_time=0.5)
@@ -279,8 +279,8 @@ class TestSplitValidation:
 
     def test_split_after_end_fails(self):
         """Test that split after segment end fails."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_split_point
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_split_point
 
         segment = SegmentData(start=0.0, end=1.0, tier="default")
         result = validate_split_point(segment, split_time=1.5)
@@ -290,8 +290,8 @@ class TestSplitValidation:
 
     def test_split_at_boundary_fails(self):
         """Test that split at segment boundary fails."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_split_point
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_split_point
 
         segment = SegmentData(start=0.0, end=1.0, tier="default")
 
@@ -305,8 +305,8 @@ class TestSplitValidation:
 
     def test_resulting_segment_too_short_fails(self):
         """Test that split resulting in too-short segments fails."""
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import validate_split_point
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import validate_split_point
 
         segment = SegmentData(start=0.0, end=0.1, tier="default")
         result = validate_split_point(segment, split_time=0.05, min_duration=0.1)
@@ -321,7 +321,7 @@ class TestExportPathValidation:
 
     def test_valid_path(self):
         """Test validation of valid export path."""
-        from vltk.api.validators import validate_export_path
+        from sltk.api.validators import validate_export_path
 
         with tempfile.TemporaryDirectory() as tmpdir:
             path = f"{tmpdir}/output.eaf"
@@ -331,7 +331,7 @@ class TestExportPathValidation:
 
     def test_empty_path_fails(self):
         """Test that empty path fails validation."""
-        from vltk.api.validators import validate_export_path
+        from sltk.api.validators import validate_export_path
 
         result = validate_export_path("")
         assert result.valid is False
@@ -339,7 +339,7 @@ class TestExportPathValidation:
 
     def test_invalid_extension_fails(self):
         """Test that invalid extension fails validation."""
-        from vltk.api.validators import validate_export_path
+        from sltk.api.validators import validate_export_path
 
         with tempfile.TemporaryDirectory() as tmpdir:
             path = f"{tmpdir}/output.txt"
@@ -350,7 +350,7 @@ class TestExportPathValidation:
 
     def test_nonexistent_parent_fails(self):
         """Test that nonexistent parent directory fails validation."""
-        from vltk.api.validators import validate_export_path
+        from sltk.api.validators import validate_export_path
 
         result = validate_export_path("/nonexistent/directory/output.eaf")
         assert result.valid is False
@@ -358,7 +358,7 @@ class TestExportPathValidation:
 
     def test_path_traversal_fails(self):
         """Test that path traversal attempt fails validation."""
-        from vltk.api.validators import validate_export_path
+        from sltk.api.validators import validate_export_path
 
         with tempfile.TemporaryDirectory() as tmpdir:
             path = f"{tmpdir}/../../../etc/output.eaf"
@@ -369,7 +369,7 @@ class TestExportPathValidation:
 
     def test_null_byte_fails(self):
         """Test that null byte in path fails validation."""
-        from vltk.api.validators import validate_export_path
+        from sltk.api.validators import validate_export_path
 
         result = validate_export_path("/tmp/output\x00.eaf")
         assert result.valid is False
@@ -377,7 +377,7 @@ class TestExportPathValidation:
 
     def test_existing_file_warning(self):
         """Test that existing file produces warning."""
-        from vltk.api.validators import validate_export_path
+        from sltk.api.validators import validate_export_path
 
         with tempfile.NamedTemporaryFile(suffix=".eaf", delete=False) as f:
             path = f.name
@@ -391,7 +391,7 @@ class TestExportPathValidation:
 
     def test_existing_file_fails_when_must_not_exist(self):
         """Test that existing file fails when must_not_exist=True."""
-        from vltk.api.validators import validate_export_path
+        from sltk.api.validators import validate_export_path
 
         with tempfile.NamedTemporaryFile(suffix=".eaf", delete=False) as f:
             path = f.name
@@ -409,7 +409,7 @@ class TestPydanticModelValidation:
 
     def test_segment_data_valid(self):
         """Test SegmentData with valid data."""
-        from vltk.api.models import SegmentData
+        from sltk.api.models import SegmentData
 
         segment = SegmentData(
             start=1.0,
@@ -424,7 +424,7 @@ class TestPydanticModelValidation:
 
     def test_segment_split_request_validates_bounds(self):
         """Test SegmentSplitRequest validates split within bounds."""
-        from vltk.api.models import SegmentData, SegmentSplitRequest
+        from sltk.api.models import SegmentData, SegmentSplitRequest
 
         segment = SegmentData(start=1.0, end=3.0, tier="default")
 
@@ -442,7 +442,7 @@ class TestPydanticModelValidation:
 
     def test_segment_merge_request_requires_two_segments(self):
         """Test SegmentMergeRequest requires at least 2 segments."""
-        from vltk.api.models import SegmentData, SegmentMergeRequest
+        from sltk.api.models import SegmentData, SegmentMergeRequest
 
         segment = SegmentData(start=0.0, end=1.0, tier="default")
 
@@ -452,7 +452,7 @@ class TestPydanticModelValidation:
 
     def test_segment_export_request_validates_format(self):
         """Test SegmentExportRequest validates format."""
-        from vltk.api.models import SegmentData, SegmentExportRequest
+        from sltk.api.models import SegmentData, SegmentExportRequest
 
         segment = SegmentData(start=0.0, end=1.0, tier="default")
 
@@ -473,7 +473,7 @@ class TestValidationResult:
 
     def test_validation_result_success(self):
         """Test ValidationResult success factory."""
-        from vltk.api.validators import ValidationResult
+        from sltk.api.validators import ValidationResult
 
         result = ValidationResult.success(warnings=["test warning"])
 
@@ -484,7 +484,7 @@ class TestValidationResult:
 
     def test_validation_result_failure(self):
         """Test ValidationResult failure factory."""
-        from vltk.api.validators import ValidationError, ValidationResult
+        from sltk.api.validators import ValidationError, ValidationResult
 
         errors = [ValidationError(field="test", message="test error", code="test_code")]
         result = ValidationResult.failure(errors, warnings=["warning"])
@@ -496,7 +496,7 @@ class TestValidationResult:
 
     def test_validation_result_to_dict(self):
         """Test ValidationResult to_dict method."""
-        from vltk.api.validators import ValidationError, ValidationResult
+        from sltk.api.validators import ValidationError, ValidationResult
 
         errors = [ValidationError(field="start", message="invalid", code="invalid_time")]
         result = ValidationResult.failure(errors, warnings=["test warning"])
@@ -516,8 +516,8 @@ class TestConvenienceFunctions:
         """Test require_valid_segment raises HTTPException on invalid."""
         from fastapi import HTTPException
 
-        from vltk.api.models import SegmentData
-        from vltk.api.validators import require_valid_segment
+        from sltk.api.models import SegmentData
+        from sltk.api.validators import require_valid_segment
 
         # Valid segment should not raise
         segment = SegmentData(start=0.0, end=1.0, tier="default")
@@ -527,7 +527,7 @@ class TestConvenienceFunctions:
         """Test require_valid_export_path raises HTTPException on invalid."""
         from fastapi import HTTPException
 
-        from vltk.api.validators import require_valid_export_path
+        from sltk.api.validators import require_valid_export_path
 
         # Invalid path should raise
         with pytest.raises(HTTPException) as exc_info:

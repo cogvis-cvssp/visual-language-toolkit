@@ -1,5 +1,5 @@
 """
-Tests for the VLTK API security module.
+Tests for the SLTK API security module.
 
 Covers path validation, input sanitization, and error message handling.
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from fastapi import HTTPException
 
-from vltk.api import security
+from sltk.api import security
 
 
 class TestPathSafety:

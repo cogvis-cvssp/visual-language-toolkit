@@ -7,7 +7,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
-echo "Starting VLTK Development Servers..."
+echo "Starting SLTK Development Servers..."
 echo "Project root: $PROJECT_ROOT"
 
 # Create a function to cleanup on exit
@@ -34,8 +34,8 @@ export TORCHDYNAMO_VERBOSE=0
 export TORCHINDUCTOR_AUTOTUNE_VERBOSE=0
 
 # Run uvicorn without hot-reload to avoid inotify watch limit issues
-# To enable hot-reload, add: --reload --reload-dir vltk --reload-exclude '.venv/*'
-python -m uvicorn vltk.api.main:app --host 0.0.0.0 --port 8000 --log-level warning &
+# To enable hot-reload, add: --reload --reload-dir sltk --reload-exclude '.venv/*'
+python -m uvicorn sltk.api.main:app --host 0.0.0.0 --port 8000 --log-level warning &
 BACKEND_PID=$!
 
 # Wait for backend to start
@@ -56,7 +56,7 @@ fi
 
 echo ""
 echo "============================================"
-echo "VLTK Development Servers Running!"
+echo "SLTK Development Servers Running!"
 echo "============================================"
 echo "Backend API:  http://localhost:8000"
 echo "API Docs:     http://localhost:8000/docs"

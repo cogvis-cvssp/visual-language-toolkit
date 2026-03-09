@@ -1,13 +1,13 @@
 services:
-  vltk:
+  sltk:
     build: .
     ports:
       - "8000:8000"
     volumes:
-      - ${VLTK_DATA_PATH:-./data}:/data
-      - vltk-config:/home/vltk/.vltk
+      - ${SLTK_DATA_PATH:-./data}:/data
+      - sltk-config:/home/sltk/.sltk
     environment:
-      - VLTK_LOG_LEVEL=INFO
+      - SLTK_LOG_LEVEL=INFO
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
@@ -16,4 +16,4 @@ services:
       retries: 3
 
 volumes:
-  vltk-config:
+  sltk-config:

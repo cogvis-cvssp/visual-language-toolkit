@@ -16,8 +16,8 @@ Processing typically involves:
 ### Center on Body Part
 
 ```python
-from vltk.processing import shoulder_center, hip_center, wrist_center
-from vltk.io import load_poses_h5
+from sltk.processing import shoulder_center, hip_center, wrist_center
+from sltk.io import load_poses_h5
 
 # Load poses
 poses = load_poses_h5("video_mediapipe.h5")
@@ -33,7 +33,7 @@ centered = wrist_center(poses)      # Center on wrist (for hands)
 ### Scale Normalization
 
 ```python
-from vltk.processing import scale_to_unit_torso, scale_to_unit_shoulders
+from sltk.processing import scale_to_unit_torso, scale_to_unit_shoulders
 
 # Scale so torso length = 1
 scaled = scale_to_unit_torso(poses)
@@ -42,14 +42,14 @@ scaled = scale_to_unit_torso(poses)
 scaled = scale_to_unit_shoulders(poses)
 
 # For hand poses
-from vltk.processing import scale_to_unit_palm
+from sltk.processing import scale_to_unit_palm
 hand_scaled = scale_to_unit_palm(hand_poses)
 ```
 
 ### Full Normalization
 
 ```python
-from vltk.processing import normalize_poses
+from sltk.processing import normalize_poses
 
 # Apply multiple normalizations
 normalized = normalize_poses(
@@ -63,7 +63,7 @@ normalized = normalize_poses(
 ### Face Direction Alignment
 
 ```python
-from vltk.processing import align_facing_direction
+from sltk.processing import align_facing_direction
 
 # Rotate all frames to face forward
 aligned = align_facing_direction(poses)
@@ -74,7 +74,7 @@ aligned = align_facing_direction(poses)
 ### Change Frame Rate
 
 ```python
-from vltk.io import load_poses_h5
+from sltk.io import load_poses_h5
 
 poses = load_poses_h5("video.h5")  # 30 FPS
 print(f"Original: {poses.num_frames} frames at {poses.fps} FPS")
@@ -107,7 +107,7 @@ resampled = poses.resample(target_fps=25.0, method="cubic")
 ### Gaussian Smoothing
 
 ```python
-from vltk.io import load_poses_h5
+from sltk.io import load_poses_h5
 
 poses = load_poses_h5("noisy_poses.h5")
 
@@ -134,7 +134,7 @@ smoothed = poses.smooth(method="savgol", window_size=7, order=3)
 ### Velocity
 
 ```python
-from vltk.processing import compute_velocity
+from sltk.processing import compute_velocity
 
 # Compute frame-to-frame velocity
 velocity = compute_velocity(poses)
@@ -144,7 +144,7 @@ print(f"Velocity shape: {velocity.shape}")  # (T-1, num_keypoints, 3)
 ### Acceleration
 
 ```python
-from vltk.processing import compute_acceleration
+from sltk.processing import compute_acceleration
 
 acceleration = compute_acceleration(poses)
 print(f"Acceleration shape: {acceleration.shape}")  # (T-2, num_keypoints, 3)
@@ -157,7 +157,7 @@ print(f"Acceleration shape: {acceleration.shape}")  # (T-2, num_keypoints, 3)
 Extract angles between joints:
 
 ```python
-from vltk.processing import compute_body_angles, compute_hand_angles
+from sltk.processing import compute_body_angles, compute_hand_angles
 
 # Body angles (22 angles)
 body_angles = compute_body_angles(body_poses)
@@ -171,7 +171,7 @@ print(f"Hand angles: {hand_angles.shape}")  # (T, 41)
 ### Combined Angle Features
 
 ```python
-from vltk.processing import compute_angle_features
+from sltk.processing import compute_angle_features
 import numpy as np
 
 # Full angle feature vector
@@ -188,7 +188,7 @@ print(f"Angle features: {angle_features.shape}")  # (T, 104)
 Extract HaMeR-compatible features for segmentation:
 
 ```python
-from vltk.processing import compute_hamer_features
+from sltk.processing import compute_hamer_features
 
 # Requires WiLoR poses
 hamer_features = compute_hamer_features(wilor_poses)
@@ -198,7 +198,7 @@ print(f"HaMeR features: {hamer_features.shape}")  # (T, 288)
 ### Saving Features
 
 ```python
-from vltk.processing import save_features
+from sltk.processing import save_features
 
 save_features(
     angle_features=angle_features,
@@ -211,7 +211,7 @@ save_features(
 ### Loading Features
 
 ```python
-from vltk.processing import load_features_from_h5
+from sltk.processing import load_features_from_h5
 
 # Load features computed from H5 files
 angle_features, hamer_features = load_features_from_h5(
@@ -223,8 +223,8 @@ angle_features, hamer_features = load_features_from_h5(
 ## Complete Processing Pipeline
 
 ```python
-from vltk.io import load_poses_h5
-from vltk.processing import (
+from sltk.io import load_poses_h5
+from sltk.processing import (
     normalize_poses,
     compute_angle_features,
     compute_hamer_features,
@@ -291,8 +291,8 @@ angle_feat, hamer_feat = process_video_features(
 ## Training Data Preparation
 
 ```python
-from vltk.io import load_poses_h5
-from vltk.processing import normalize_poses
+from sltk.io import load_poses_h5
+from sltk.processing import normalize_poses
 import numpy as np
 
 def prepare_training_sample(poses, target_frames=64):

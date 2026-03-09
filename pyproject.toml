@@ -1,7 +1,7 @@
 [project]
-name = "vltk"
+name = "sltk"
 version = "0.1.0"
-description = "Visual Language Toolkit for sign language research"
+description = "Sign Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "CC-BY-NC-4.0"}
@@ -110,25 +110,25 @@ docs = [
 ]
 
 # All optional deps (except dev)
-all = ["vltk[mediapipe,torch,data,metrics,analysis,vis,api,teaser,rtmpose,wilor,smplfx,nlf]"]
+all = ["sltk[mediapipe,torch,data,metrics,analysis,vis,api,teaser,rtmpose,wilor,smplfx,nlf]"]
 
 [project.scripts]
-vltk = "vltk.cli.main:main"
+sltk = "sltk.cli.main:main"
 
 [project.urls]
-Repository = "https://github.com/ed-fish/Visual-Language-Toolkit"
-Documentation = "https://github.com/ed-fish/Visual-Language-Toolkit#readme"
-Issues = "https://github.com/ed-fish/Visual-Language-Toolkit/issues"
+Repository = "https://github.com/ed-fish/sign-language-toolkit"
+Documentation = "https://github.com/ed-fish/sign-language-toolkit#readme"
+Issues = "https://github.com/ed-fish/sign-language-toolkit/issues"
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["vltk*"]
+include = ["sltk*"]
 
 [tool.setuptools.package-data]
-"vltk.api" = ["static/**/*"]
+"sltk.api" = ["static/**/*"]
 
 [tool.black]
 line-length = 100
@@ -149,13 +149,13 @@ extend-exclude = '''
 line-length = 100
 # Exclude external vendored code
 exclude = [
-    "vltk/extraction/wilor_deps",
-    "vltk/extraction/smplfx_deps",
-    "vltk/extraction/depth_anything_deps",
-    "vltk/extraction/nlf_deps",
-    "vltk/extraction/rtmpose_deps",
-    "vltk/extraction/teaser_deps",
-    "vltk/embedding/signrep_models/backbones",
+    "sltk/extraction/wilor_deps",
+    "sltk/extraction/smplfx_deps",
+    "sltk/extraction/depth_anything_deps",
+    "sltk/extraction/nlf_deps",
+    "sltk/extraction/rtmpose_deps",
+    "sltk/extraction/teaser_deps",
+    "sltk/embedding/signrep_models/backbones",
 ]
 
 [tool.ruff.lint]
@@ -179,9 +179,9 @@ ignore = [
 # Allow unused imports in test files for availability checks
 "tests/*.py" = ["F401"]
 # Allow unused imports for feature detection
-"vltk/data/formats.py" = ["F401"]
+"sltk/data/formats.py" = ["F401"]
 # Allow long lines for citation strings in dataset loaders
-"vltk/data/datasets/*.py" = ["E501"]
+"sltk/data/datasets/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.10"
@@ -190,18 +190,18 @@ warn_unused_ignores = false
 ignore_missing_imports = true
 # Exclude external vendored code
 exclude = [
-    "vltk/extraction/wilor_deps",
-    "vltk/extraction/smplfx_deps",
-    "vltk/extraction/depth_anything_deps",
-    "vltk/extraction/nlf_deps",
-    "vltk/extraction/rtmpose_deps",
-    "vltk/extraction/teaser_deps",
-    "vltk/embedding/signrep_models/backbones",
+    "sltk/extraction/wilor_deps",
+    "sltk/extraction/smplfx_deps",
+    "sltk/extraction/depth_anything_deps",
+    "sltk/extraction/nlf_deps",
+    "sltk/extraction/rtmpose_deps",
+    "sltk/extraction/teaser_deps",
+    "sltk/embedding/signrep_models/backbones",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-v --cov=vltk --cov-config=pyproject.toml"
+addopts = "-v --cov=sltk --cov-config=pyproject.toml"
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "api: marks tests that test API endpoints",
@@ -211,12 +211,12 @@ markers = [
 
 [tool.coverage.run]
 omit = [
-    "vltk/extraction/wilor_deps/*",
-    "vltk/extraction/wilor_deps/**/*",
-    "vltk/extraction/smplfx_deps/*",
-    "vltk/extraction/smplfx_deps/**/*",
-    "vltk/extraction/depth_anything_deps/*",
-    "vltk/extraction/depth_anything_deps/**/*",
+    "sltk/extraction/wilor_deps/*",
+    "sltk/extraction/wilor_deps/**/*",
+    "sltk/extraction/smplfx_deps/*",
+    "sltk/extraction/smplfx_deps/**/*",
+    "sltk/extraction/depth_anything_deps/*",
+    "sltk/extraction/depth_anything_deps/**/*",
 ]
 
 [tool.coverage.report]
@@ -226,10 +226,10 @@ exclude_lines = [
     "raise NotImplementedError",
 ]
 omit = [
-    "vltk/extraction/wilor_deps/*",
-    "vltk/extraction/wilor_deps/**/*",
-    "vltk/extraction/smplfx_deps/*",
-    "vltk/extraction/smplfx_deps/**/*",
-    "vltk/extraction/depth_anything_deps/*",
-    "vltk/extraction/depth_anything_deps/**/*",
+    "sltk/extraction/wilor_deps/*",
+    "sltk/extraction/wilor_deps/**/*",
+    "sltk/extraction/smplfx_deps/*",
+    "sltk/extraction/smplfx_deps/**/*",
+    "sltk/extraction/depth_anything_deps/*",
+    "sltk/extraction/depth_anything_deps/**/*",
 ]

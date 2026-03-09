@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from vltk.data.rotations import (
+from sltk.data.rotations import (
     RotationConverter,
     axis_angle_to_matrix,
     matrix_to_6d,

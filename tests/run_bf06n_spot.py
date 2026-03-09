@@ -169,7 +169,7 @@ def main():
 
     # --- Load pipeline and dictionaries ---
     logger.info("=== Loading pipeline and dictionaries ===")
-    from vltk.embedding.pipeline import SignRepPipeline
+    from sltk.embedding.pipeline import SignRepPipeline
 
     pipeline = SignRepPipeline(device="cuda", batch_size=16)
 
@@ -272,7 +272,7 @@ def save_combined_eaf(result_both, result_sb, segments, output_path, video_path)
     root = Element("ANNOTATION_DOCUMENT")
     root.set("xmlns:xsi", "http://www.w3.org/2001/XMLSchema-instance")
     root.set("xsi:noNamespaceSchemaLocation", "http://www.mpi.nl/tools/elan/EAFv3.0.xsd")
-    root.set("AUTHOR", "vltk_spotter")
+    root.set("AUTHOR", "sltk_spotter")
     root.set("FORMAT", "3.0")
 
     header = SubElement(root, "HEADER")

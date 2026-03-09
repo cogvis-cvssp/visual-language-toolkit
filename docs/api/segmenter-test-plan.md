@@ -1,6 +1,6 @@
 # Segmentation Tool API Test Plan
 
-This document outlines the comprehensive test plan for the VLTK Segmentation Tool API endpoints.
+This document outlines the comprehensive test plan for the SLTK Segmentation Tool API endpoints.
 
 ## Overview
 
@@ -273,7 +273,7 @@ pytest tests/api/test_segments.py::TestLoadSegments::test_load_segments_success 
 
 ### With Coverage
 ```bash
-pytest tests/api/test_segments.py --cov=vltk/api/routers/segments --cov-report=html
+pytest tests/api/test_segments.py --cov=sltk/api/routers/segments --cov-report=html
 ```
 
 ### Run Only Security Tests

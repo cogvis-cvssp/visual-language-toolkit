@@ -367,7 +367,7 @@ export const useAppStore = create<AppState>()(
       },
     }),
     {
-      name: 'vltk-storage',
+      name: 'sltk-storage',
       partialize: (state) => ({
         theme: state.theme,
         sidebarCollapsed: state.sidebarCollapsed,

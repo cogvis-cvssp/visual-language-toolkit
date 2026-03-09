@@ -12,7 +12,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from vltk.extraction.smplfx_fitting import SMPLFXFitter
+from sltk.extraction.smplfx_fitting import SMPLFXFitter
 
 
 def _mock_params() -> dict[str, torch.Tensor]:
@@ -30,11 +30,11 @@ def _install_fake_utils_module(
     fake_get_smplx_out,
 ) -> None:
     """Inject a lightweight ``utils_smplx`` module used by the exporter."""
-    fake_module = ModuleType("vltk.extraction.smplfx_deps.utils_smplx")
+    fake_module = ModuleType("sltk.extraction.smplfx_deps.utils_smplx")
     setattr(fake_module, "getSMPLXOut", fake_get_smplx_out)
     monkeypatch.setitem(
         sys.modules,
-        "vltk.extraction.smplfx_deps.utils_smplx",
+        "sltk.extraction.smplfx_deps.utils_smplx",
         fake_module,
     )
 

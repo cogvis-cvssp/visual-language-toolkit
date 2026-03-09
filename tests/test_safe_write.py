@@ -1,5 +1,5 @@
 """
-Tests for safe file operations in vltk/io/safe_write.py.
+Tests for safe file operations in sltk/io/safe_write.py.
 
 Tests cover:
 - Atomic write operations
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from vltk.io.safe_write import (
+from sltk.io.safe_write import (
     AtomicWriteError,
     BackupError,
     FileExistsError,
@@ -455,8 +455,8 @@ class TestSafeElanIntegration:
 
     def test_safe_write_eaf(self, temp_dir):
         """Test safe_write_eaf function."""
-        from vltk.data.core import Segment, SegmentList
-        from vltk.io.safe_write import safe_write_eaf
+        from sltk.data.core import Segment, SegmentList
+        from sltk.io.safe_write import safe_write_eaf
 
         segments = SegmentList(
             [
@@ -475,8 +475,8 @@ class TestSafeElanIntegration:
 
     def test_safe_write_eaf_auto_version(self, temp_dir):
         """Test safe_write_eaf with auto versioning."""
-        from vltk.data.core import Segment, SegmentList
-        from vltk.io.safe_write import safe_write_eaf
+        from sltk.data.core import Segment, SegmentList
+        from sltk.io.safe_write import safe_write_eaf
 
         segments = SegmentList(
             [
@@ -497,8 +497,8 @@ class TestSafeElanIntegration:
 
     def test_safe_add_tier_to_eaf(self, temp_dir, sample_eaf_content):
         """Test safe_add_tier_to_eaf function."""
-        from vltk.data.core import Segment, SegmentList
-        from vltk.io.safe_write import safe_add_tier_to_eaf
+        from sltk.data.core import Segment, SegmentList
+        from sltk.io.safe_write import safe_add_tier_to_eaf
 
         # Create source file
         source_path = temp_dir / "original.eaf"
