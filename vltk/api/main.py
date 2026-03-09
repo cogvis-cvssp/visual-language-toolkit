@@ -154,6 +154,7 @@ from vltk.api.routers import (
     jobs_router,
     linguistics_router,
     nm_annotator_router,
+    nms_router,
     poses_router,
     processing_router,
     search_router,
@@ -187,6 +188,7 @@ app.include_router(chat_router)
 app.include_router(nm_annotator_router)
 app.include_router(signrep_router)
 app.include_router(segmentation_router)
+app.include_router(nms_router)
 
 # ============================================================================
 # Startup Events

@@ -16,6 +16,7 @@ from vltk.api.routers.features import router as features_router
 from vltk.api.routers.jobs import router as jobs_router
 from vltk.api.routers.linguistics import router as linguistics_router
 from vltk.api.routers.nm_annotator import router as nm_annotator_router
+from vltk.api.routers.nms import router as nms_router
 from vltk.api.routers.poses import router as poses_router
 from vltk.api.routers.processing import router as processing_router
 from vltk.api.routers.search import router as search_router
@@ -39,6 +40,7 @@ __all__ = [
     "jobs_router",
     "linguistics_router",
     "nm_annotator_router",
+    "nms_router",
     "poses_router",
     "processing_router",
     "search_router",
