@@ -16,7 +16,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-import torch
+
+torch = pytest.importorskip("torch")
 
 CHECKPOINT = Path("/home/ef0036/Projects/VLT/vltk/weights/segmentor/segmentor_v2.ckpt")
 EXAMPLE_H5 = Path("/home/ef0036/Projects/VLT/tests/fixtures/example_wilor.h5")

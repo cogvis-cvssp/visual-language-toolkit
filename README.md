@@ -481,60 +481,6 @@ Multi-workspace system for organizing videos and annotation files. Persists to `
 |--------|----------|-------------|
 | `GET` | `/waveform` | Extract waveform peaks. Params: `path`, `samples` (default 8000) |
 
-### Segments & Annotations — `/api/segments`
-
-ELAN annotation editing with session-based undo, batch operations, and AI-assisted segmentation.
-
-**Sessions:**
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/session` | Create annotation session |
-| `GET` | `/session` | List all sessions |
-| `GET` | `/session/{id}` | Get session details |
-| `PATCH` | `/session/{id}/{segment_id}` | Update segment |
-| `DELETE` | `/session/{id}/{segment_id}` | Delete segment |
-| `POST` | `/session/{id}/add` | Add segment |
-| `POST` | `/session/{id}/batch` | Batch operations (max 500) |
-| `DELETE` | `/session/{id}` | Delete session |
-
-**ELAN I/O:**
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/load` | Load segments from `.eaf`. Params: `path`, `tiers` (optional filter) |
-| `GET` | `/elan-info` | ELAN file metadata |
-| `GET` | `/tiers` | List tiers in file |
-| `POST` | `/new-annotation` | Create new ELAN document |
-| `POST` | `/export` | Export segments to `.eaf` |
-| `POST` | `/safe-add-tier` | Add tier (never overwrites, versioned output) |
-| `POST` | `/merge-tiers` | Merge segments into new tier |
-
-**Save & Conflict:**
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/save` | Save session to file |
-| `POST` | `/save-as` | Save session to new file |
-| `GET` | `/conflict` | Check for external file modifications |
-
-**Tier Management:**
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/session/{id}/tiers` | Create tier |
-| `PUT` | `/session/{id}/tiers/{name}` | Rename tier |
-| `DELETE` | `/session/{id}/tiers/{name}` | Delete tier |
-
-**Evaluation:**
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/evaluate` | Evaluate predictions vs references (boundary/IoU/label) |
-| `POST` | `/validate` | Validate segment data |
-| `POST` | `/detect` | Auto-segment using AI model |
-| `GET` | `/detect/job/{id}` | Poll segmentation job |
-
 ### Extraction — `/api/extraction`
 
 Pose extraction jobs (MediaPipe, WiLoR, NLF/SMPL-X).

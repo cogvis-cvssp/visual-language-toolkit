@@ -17,7 +17,8 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
-import torch
+
+torch = pytest.importorskip("torch")
 from fastapi.testclient import TestClient
 
 

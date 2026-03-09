@@ -44,9 +44,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
-        run: pip install -e ".[dev]"
+        run: pip install -e ".[dev,api,analysis,metrics,data]"
       - name: Run tests
-        run: pytest --cov=vltk --cov-report=xml --cov-fail-under=40
+        run: pytest --cov=vltk --cov-report=xml --cov-fail-under=40 -m "not gpu"
       - name: Upload coverage
         uses: codecov/codecov-action@v4
         if: matrix.python-version == '3.11'
@@ -65,7 +65,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Install dependencies
         working-directory: frontend
-        run: npm ci
+        run: npm install
       - name: Build
         working-directory: frontend
         run: npm run build

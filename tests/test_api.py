@@ -124,16 +124,6 @@ class TestPoseEndpoints:
         assert response.status_code in [403, 404]
 
 
-class TestSegmentEndpoints:
-    """Tests for segment endpoints."""
-
-    def test_load_segments_missing_file(self, client):
-        """Test loading segments from missing file (or outside allowed dirs)."""
-        response = client.get("/api/segments/load?path=/nonexistent/file.eaf")
-        # 404 = file not found, 403 = outside allowed directories (security)
-        assert response.status_code in [403, 404]
-
-
 class TestDatasetEndpoints:
     """Tests for dataset browsing endpoints."""
 

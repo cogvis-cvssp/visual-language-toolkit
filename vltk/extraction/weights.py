@@ -2,12 +2,20 @@
 Weight path resolver for bundled model weights.
 
 This module provides a centralized way to access bundled model weights,
-with fallback support for environment variables and custom paths.
+with fallback support for environment variables, HF Hub auto-download,
+and custom paths.
+
+Resolution order:
+1. Custom path (if provided)
+2. Environment variable override
+3. Bundled weights (vltk/weights/)
+4. HF Hub cache (~/.cache/vltk/weights/)
+5. Auto-download from HF Hub
 
 Usage:
     from vltk.extraction.weights import get_weight_path, get_all_weights_status
 
-    # Get path to a specific weight
+    # Get path to a specific weight (auto-downloads if needed)
     wilor_path = get_weight_path("wilor_checkpoint")
 
     # Get status of all weights
@@ -16,11 +24,14 @@ Usage:
 
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
 from typing import TypedDict
 
 from vltk.exceptions import ModelNotFoundError
+
+logger = logging.getLogger(__name__)
 
 # Weights directory relative to this module
 WEIGHTS_DIR = Path(__file__).parent.parent / "weights"
@@ -49,16 +60,23 @@ ENV_OVERRIDES = {
     "depth_anything_vitl": "VLTK_DEPTH_ANYTHING_VITL",
 }
 
-# Default paths within the weights directory
+# Relative paths within any weights directory (bundled or cache)
+WEIGHT_PATHS_RELATIVE = {
+    "wilor_checkpoint": "wilor/wilor_final.ckpt",
+    "wilor_detector": "wilor/detector.pt",
+    "wilor_config": "wilor/model_config.yaml",
+    "nlf_model": "nlf/nlf_l_multi_0.3.2.torchscript",
+    "nlf_smplx": "nlf/SMPLX_NEUTRAL.npz",
+    "nlf_detector": "nlf/yolov8x.pt",
+    "signrep_checkpoint": "signrep/ckpt.pt",
+    "segmentor": "segmentor/segmentor_v2.ckpt",
+    "segmentor_v2": "segmentor/segmentor_v2.ckpt",
+}
+
+# Default paths within the bundled weights directory
 WEIGHT_PATHS = {
-    "wilor_checkpoint": WEIGHTS_DIR / "wilor" / "wilor_final.ckpt",
-    "wilor_detector": WEIGHTS_DIR / "wilor" / "detector.pt",
-    "wilor_config": WEIGHTS_DIR / "wilor" / "model_config.yaml",
-    "nlf_model": WEIGHTS_DIR / "nlf" / "nlf_l_multi_0.3.2.torchscript",
-    "nlf_smplx": WEIGHTS_DIR / "nlf" / "SMPLX_NEUTRAL.npz",
-    "nlf_detector": WEIGHTS_DIR / "nlf" / "yolov8x.pt",
-    "signrep_checkpoint": WEIGHTS_DIR / "signrep" / "ckpt.pt",
-    "segmentor": WEIGHTS_DIR / "segmentor" / "segmentor_v2.ckpt",
+    name: WEIGHTS_DIR / rel_path
+    for name, rel_path in WEIGHT_PATHS_RELATIVE.items()
 }
 
 # Descriptions for UI display
@@ -138,6 +156,28 @@ def get_weight_path(name: str, custom_path: str | None = None) -> Path | None:
     bundled = WEIGHT_PATHS.get(name)
     if bundled and bundled.exists():
         return bundled
+
+    # Check HF cache directory
+    from vltk.weights.hub import get_cache_dir, WEIGHT_TO_MODEL
+
+    rel_path = WEIGHT_PATHS_RELATIVE.get(name)
+    if rel_path:
+        cached = get_cache_dir() / rel_path
+        if cached.exists():
+            return cached
+
+    # Auto-download from HF Hub if this is a known model weight
+    model = WEIGHT_TO_MODEL.get(name)
+    if model and rel_path:
+        try:
+            from vltk.weights.hub import ensure_weights
+
+            logger.info("Weight '%s' not found locally, downloading from HF Hub...", name)
+            paths = ensure_weights(model)
+            if rel_path in paths:
+                return paths[rel_path]
+        except Exception as e:
+            logger.warning("Failed to download weight '%s': %s", name, e)
 
     return None
 

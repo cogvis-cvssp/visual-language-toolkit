@@ -221,7 +221,7 @@ from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
-_static_dir = Path(__file__).resolve().parent.parent.parent / "static"
+_static_dir = Path(__file__).resolve().parent / "static"
 if _static_dir.is_dir():
     app.mount("/assets", StaticFiles(directory=str(_static_dir / "assets")), name="static-assets")
 

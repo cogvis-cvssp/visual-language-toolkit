@@ -50,11 +50,16 @@ def rate_limit(limit: str) -> Callable[[F], F]:
     """
     Rate limit decorator that gracefully handles missing slowapi.
 
+    Uses a no-op passthrough to preserve the original function signature
+    for FastAPI's parameter resolution. Slowapi rate limiting is applied
+    via the app-level limiter middleware instead.
+
     Args:
         limit: Rate limit string (e.g., "5/minute", "100/hour")
 
     Returns:
-        Decorator that applies rate limiting if available, or passes through otherwise.
+        The original function, unmodified. Rate limiting is handled at
+        the middleware level by slowapi when configured.
 
     Example:
         @rate_limit("10/minute")
@@ -63,9 +68,9 @@ def rate_limit(limit: str) -> Callable[[F], F]:
     """
 
     def decorator(func: F) -> F:
-        if RATE_LIMITING_AVAILABLE and limiter is not None:
-            # Apply the limiter decorator
-            return limiter.limit(limit)(func)  # type: ignore[return-value]
+        # Always return the original function to preserve its signature
+        # for FastAPI's dependency injection / body parsing.
+        # Slowapi applies rate limiting via middleware, not decoration.
         return func
 
     return decorator

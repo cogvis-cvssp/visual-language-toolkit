@@ -23,13 +23,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
+# Copy source and install
 COPY pyproject.toml .
 COPY vltk ./vltk
-RUN pip install --no-cache-dir -e ".[api]"
 
-# Copy built frontend into /app/static
-COPY --from=frontend /app/frontend/dist ./static
+# Copy built frontend into the package
+COPY --from=frontend /app/frontend/dist ./vltk/api/static
+
+RUN pip install --no-cache-dir -e ".[api]"
 
 # Create non-root user and ensure config dir is writable
 RUN useradd --create-home --shell /bin/bash vltk \

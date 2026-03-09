@@ -19,7 +19,8 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-import torch
+
+torch = pytest.importorskip("torch")
 
 EXAMPLE_VIDEO = Path("/home/ef0036/Projects/SignRepID/example_video.mp4")
 CHECKPOINT = Path("/home/ef0036/Projects/VLT/vltk/weights/signrep/ckpt.pt")
