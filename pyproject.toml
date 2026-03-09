@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Sign Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "CC-BY-NC-4.0"}
+license = "CC-BY-NC-4.0"
 authors = [
     {name = "Sign Language Research Team"}
 ]
@@ -13,7 +13,6 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
-    "License :: Other/Proprietary License",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
