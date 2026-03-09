@@ -326,6 +326,7 @@ def _compute_embeddings_sync(
     embedder = _get_signrep_embedder()
 
     import torch
+
     dataset = get_cached_dataset(dataset_name, split="all")
 
     embeddings_list = []

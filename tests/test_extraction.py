@@ -162,17 +162,16 @@ class TestWiLoRExtractor:
     def test_bundled_weights_resolved(self):
         """Test that bundled weights are automatically resolved."""
         from sltk.extraction.weights import get_weight_path
-        from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
+        from sltk.extraction.wilor import WiLoRConfig
 
-        # Config should auto-resolve bundled weights
+        bundled_checkpoint = get_weight_path("wilor_checkpoint")
+        if not bundled_checkpoint:
+            pytest.skip("WiLoR bundled weights not available")
+
         config = WiLoRConfig()
         assert config.checkpoint_path is not None, "Checkpoint should be auto-resolved"
         assert config.detector_path is not None, "Detector should be auto-resolved"
-
-        # Verify paths match bundled weights
-        bundled_checkpoint = get_weight_path("wilor_checkpoint")
-        if bundled_checkpoint:
-            assert config.checkpoint_path == str(bundled_checkpoint)
+        assert config.checkpoint_path == str(bundled_checkpoint)
 
 
 class TestNLFExtractor:
