@@ -1,6 +1,6 @@
 [project]
 name = "signlangtk"
-version = "0.1.1"
+version = "0.1.3"
 description = "Sign Language Toolkit for sign language research"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -109,7 +109,8 @@ docs = [
 ]
 
 # All optional deps (except dev)
-all = ["signlangtk[mediapipe,torch,data,metrics,analysis,vis,api,teaser,rtmpose,wilor,smplfx,nlf]"]
+# rtmpose and smplfx excluded: mmcv requires special install via `mim install mmcv mmdet`
+all = ["signlangtk[mediapipe,torch,data,metrics,analysis,vis,api,teaser,wilor,nlf]"]
 
 [project.scripts]
 sltk = "sltk.cli.main:main"
