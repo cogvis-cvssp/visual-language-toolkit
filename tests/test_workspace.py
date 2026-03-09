@@ -690,7 +690,7 @@ class TestScanDirectoryInternal:
 
     def test_scan_directory_depth_limit(self, temp_dir):
         # MAX_SCAN_DEPTH is 10, so build levels 0..10 and verify level 11 is excluded
-        files = [f"level0.mp4"] + [
+        files = ["level0.mp4"] + [
             "/".join(f"d{i}" for i in range(1, depth + 1)) + f"/level{depth}.mp4"
             for depth in range(1, 12)
         ]
