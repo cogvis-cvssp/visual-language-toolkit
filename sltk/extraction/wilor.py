@@ -21,6 +21,7 @@ from __future__ import annotations
 
 # Note: MANO model files should be pre-converted to remove chumpy dependencies
 # See scripts in sltk/extraction/wilor_deps/ for conversion if needed
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -29,6 +30,8 @@ if TYPE_CHECKING:
     import torch
 
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 from sltk.data.core import PoseSequence
 from sltk.exceptions import ConfigurationError

@@ -140,6 +140,17 @@ with WiLoRExtractor(config) as ext:
     result = ext.extract_from_video("video.mp4", "video_wilor.h5")
 ```
 
+> **Citation required.** If you use WiLoR hand extraction you must cite:
+>
+> ```bibtex
+> @inproceedings{potamias2024wilor,
+>     title     = {{WiLoR}: End-to-end 3D Hand Localization and Reconstruction in-the-wild},
+>     author    = {Potamias, Rolandos Alexandros and Ploumpis, Stylianos and Moschoglou, Stylianos and Triantafyllou, Vasileios and Zafeiriou, Stefanos},
+>     booktitle = {European Conference on Computer Vision (ECCV)},
+>     year      = {2024}
+> }
+> ```
+
 **Output H5 structure:**
 ```
 video_wilor.h5
@@ -175,6 +186,17 @@ with TeaserExtractor(TeaserConfig(device="cuda:0")) as ext:
     ext.load_model()
     result = ext.extract_from_video("video.mp4", "video_teaser.h5")
 ```
+
+> **Citation required.** If you use TEASER face extraction you must cite:
+>
+> ```bibtex
+> @article{liu2025teaser,
+>     title   = {Teaser: Token Enhanced Spatial Modeling for Expressions Reconstruction},
+>     author  = {Liu, Yunfei and Zhu, Lei and Lin, Lijian and Zhu, Ye and Zhang, Ailing and Li, Yu},
+>     journal = {arXiv preprint arXiv:2502.10982},
+>     year    = {2025}
+> }
+> ```
 
 ### Batch Processing
 
@@ -213,6 +235,17 @@ All weights are auto-downloaded from [HuggingFace Hub](https://huggingface.co/fi
 
 The segmenter is a 4-layer Transformer that reads WiLoR hand features and predicts per-frame BIO labels (`0`=OUT, `1`=IN_SIGN, `2`=BEGIN).
 
+> **Citation required.** If you use the sign segmentation model you must cite:
+>
+> ```bibtex
+> @inproceedings{he2025improving,
+>     title     = {Improving Continuous Sign Language Recognition with Adapted Image Models},
+>     author    = {He, Lianyu and Tian, Haocong and Fan, Shujing and Woll, Bencie and Bowden, Richard},
+>     booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+>     year      = {2025}
+> }
+> ```
+
 ### From WiLoR H5
 
 ```python
@@ -242,6 +275,17 @@ segments = extract_segments(labels)           # [(start_frame, end_frame), ...]
 ## Gloss Spotting: Matching Signs to a Dictionary
 
 SignRep extracts 768-dim visual features from 16-frame sliding windows, then matches each detected segment against a dictionary of known sign features using cosine similarity.
+
+> **Citation required.** If you use SignRep gloss spotting you must cite:
+>
+> ```bibtex
+> @inproceedings{wong2025signrep,
+>     title     = {SignRep: Enhancing Self-supervised Sign Representations},
+>     author    = {Wong, Mathew and Fish, Ed and Sherrah, Jamie and Sherwood, Thomas and Sherwood, Nathan},
+>     booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+>     year      = {2025}
+> }
+> ```
 
 ```python
 from sltk.embedding.pipeline import SignRepPipeline
@@ -486,4 +530,19 @@ pytest -m api                # API tests only
 
 ## License
 
-CC-BY-NC-4.0
+This project is licensed under **CC-BY-NC-ND-4.0** (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International).
+
+### Third-Party Licenses
+
+SLTK bundles or depends on models that have their own license terms. By using SLTK you agree to comply with all applicable licenses:
+
+| Component | License | Link |
+|-----------|---------|------|
+| **MANO** (hand model) | MANO License (non-commercial) | https://mano.is.tue.mpg.de/license.html |
+| **SMPL / SMPL-X** (body model) | SMPL License (non-commercial) | https://smpl.is.tue.mpg.de/license.html |
+| **FLAME** (face model) | FLAME License (non-commercial) | https://flame.is.tue.mpg.de/license.html |
+| **WiLoR** | Apache 2.0 | [Potamias et al., 2024] |
+| **TEASER** | See paper | [Liu et al., 2025] |
+| **NLF** | See repository | [Sarandi et al.] |
+
+Please refer to each project's license before using their models in your work.

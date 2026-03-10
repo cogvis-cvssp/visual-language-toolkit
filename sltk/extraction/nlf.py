@@ -14,6 +14,7 @@ Usage::
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -22,6 +23,8 @@ if TYPE_CHECKING:
     import torch
 
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 from sltk.data.core import PoseSequence
 from sltk.exceptions import ConfigurationError
