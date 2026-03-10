@@ -19,6 +19,16 @@ def _check_mediapipe_available():
         return False
 
 
+def _check_torch_available():
+    """Check if PyTorch is installed."""
+    try:
+        import torch
+
+        return True
+    except ImportError:
+        return False
+
+
 class TestExtractionBase:
     """Tests for base extraction utilities."""
 
@@ -387,6 +397,7 @@ class TestTeaserExtractor:
         with pytest.raises(ConfigurationError, match="TEASER checkpoint"):
             extractor.load_model()
 
+    @pytest.mark.skipif(not _check_torch_available(), reason="torch not installed")
     def test_face_detector_fallback_to_ultralytics(self):
         """Test that missing face_detector_path falls back to yolov8n-face.pt."""
         from sltk.extraction.teaser import TeaserConfig, TeaserExtractor
@@ -395,20 +406,26 @@ class TestTeaserExtractor:
         config.face_detector_path = None
         extractor = TeaserExtractor(config)
 
-        # Mock the processor import and torch to avoid loading real models
+        # Mock teaser_deps module in sys.modules to avoid importing torch
+        mock_cfg_cls = MagicMock()
+        mock_proc_cls = MagicMock()
+        fake_deps = MagicMock()
+        fake_deps.TeaserProcessorConfig = mock_cfg_cls
+        fake_deps.TeaserProcessorOptimized = mock_proc_cls
+
         with (
-            patch("sltk.extraction.teaser_deps.TeaserProcessorOptimized"),
-            patch("sltk.extraction.teaser_deps.TeaserProcessorConfig") as mock_cfg,
+            patch.dict(
+                "sys.modules",
+                {"sltk.extraction.teaser_deps": fake_deps},
+            ),
             patch("torch.device"),
         ):
             extractor.load_model()
 
             # The config passed to TeaserProcessorConfig should have the fallback
-            call_kwargs = mock_cfg.call_args
+            call_kwargs = mock_cfg_cls.call_args
             assert call_kwargs is not None
-            assert call_kwargs.kwargs.get("face_detector_path") == "yolov8n-face.pt" or (
-                call_kwargs.args and "yolov8n-face.pt" in str(call_kwargs)
-            )
+            assert call_kwargs.kwargs.get("face_detector_path") == "yolov8n-face.pt"
 
     def test_bundled_weights_resolved(self):
         """Test that bundled/cached weights are automatically resolved."""
