@@ -121,17 +121,17 @@ def _prompt_download(model: str) -> bool:
     print(f"  Download size:  ~{size_str}", file=sys.stderr)
     print(f"  Source:         huggingface.co/{HF_REPO_ID}", file=sys.stderr)
     print(f"  Cache location: {cache_dir}/{model}/", file=sys.stderr)
-    print(f"", file=sys.stderr)
-    print(f"  To skip this prompt, set one of:", file=sys.stderr)
-    print(f"    export SLTK_AUTO_DOWNLOAD=1", file=sys.stderr)
+    print("", file=sys.stderr)
+    print("  To skip this prompt, set one of:", file=sys.stderr)
+    print("    export SLTK_AUTO_DOWNLOAD=1", file=sys.stderr)
     print(f"    export {env_var}=/path/to/your/weights", file=sys.stderr)
-    print(f"    export SLTK_WEIGHTS_DIR=/path/to/all/weights", file=sys.stderr)
+    print("    export SLTK_WEIGHTS_DIR=/path/to/all/weights", file=sys.stderr)
     print(f"{'=' * 60}", file=sys.stderr)
 
     # Check if we're in an interactive terminal
     if not sys.stdin.isatty():
         print("  Non-interactive session detected. Skipping download.", file=sys.stderr)
-        print(f"  Set SLTK_AUTO_DOWNLOAD=1 to enable automatic downloads.\n", file=sys.stderr)
+        print("  Set SLTK_AUTO_DOWNLOAD=1 to enable automatic downloads.\n", file=sys.stderr)
         return False
 
     try:
