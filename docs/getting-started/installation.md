@@ -4,22 +4,22 @@ This guide covers how to install SLTK and its dependencies.
 
 ## Requirements
 
-- Python 3.9 or higher
-- pip or conda package manager
+- Python 3.10 or higher
+- pip package manager
 
 ## Basic Installation
 
-### From PyPI (Recommended)
+### From PyPI
 
 ```bash
-pip install sltk
+pip install signlangtk
 ```
 
 ### From Source
 
 ```bash
-git clone https://github.com/YOUR-ORG/sltk.git  # TODO: Update when published
-cd sltk
+git clone https://github.com/ed-fish/Sign-Language-Toolkit.git
+cd Sign-Language-Toolkit
 pip install -e .
 ```
 
@@ -30,58 +30,71 @@ SLTK supports optional dependencies for different use cases:
 ### Core Only (Minimal)
 
 ```bash
-pip install sltk
+pip install signlangtk
 ```
 
 This installs:
 
 - Dataset loaders
-- ELAN file support
+- ELAN file support (read/write)
 - Basic analysis tools
+- CLI (`sltk` command)
 
-### With Pose Extraction
-
-```bash
-pip install sltk[extraction]
-```
-
-Adds:
-
-- MediaPipe for 2D pose estimation
-- WiLoR for 3D hand reconstruction
-- NLF for full-body SMPL-X
-
-### With ML Tools
+### With Web Interface
 
 ```bash
-pip install sltk[ml]
+pip install "signlangtk[api]"
 ```
 
-Adds:
+Adds: FastAPI, uvicorn, pydantic, rate limiting.
 
-- PyTorch support
-- Training utilities
-- Evaluation metrics
+### With Hand Extraction (WiLoR)
+
+```bash
+pip install "signlangtk[wilor]"
+```
+
+Adds: PyTorch, MANO hand model dependencies. Requires CUDA GPU.
+
+### With Body Extraction (NLF)
+
+```bash
+pip install "signlangtk[nlf]"
+```
+
+Adds: PyTorch, SMPL-X body model.
+
+### With Face Extraction (TEASER)
+
+```bash
+pip install "signlangtk[teaser]"
+```
+
+Adds: PyTorch, FLAME face model, YOLOv8 face detector.
+
+### With Analysis Tools
+
+```bash
+pip install "signlangtk[analysis]"
+```
+
+Adds: scikit-learn, UMAP, HDBSCAN, albumentations.
 
 ### Full Installation
 
 ```bash
-pip install sltk[all]
+pip install "signlangtk[all]"
 ```
 
-Installs all optional dependencies.
+Installs everything except `rtmpose` and `smplfx` (which require mmcv, installed separately via `mim install mmcv mmdet`).
 
 ### Development Installation
 
 ```bash
-pip install sltk[dev]
+pip install "signlangtk[dev]"
 ```
 
-Adds:
-
-- pytest for testing
-- black, ruff for linting
-- mkdocs for documentation
+Adds: pytest, black, ruff, mypy.
 
 ## GPU Support
 
@@ -90,15 +103,18 @@ For GPU-accelerated pose extraction:
 ### CUDA (NVIDIA)
 
 ```bash
+# Install PyTorch with CUDA first
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
-pip install sltk[extraction]
+
+# Then install SLTK with extraction support
+pip install "signlangtk[wilor,nlf,teaser]"
 ```
 
 ### ROCm (AMD)
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/rocm5.4.2
-pip install sltk[extraction]
+pip install "signlangtk[wilor,nlf,teaser]"
 ```
 
 ## Verify Installation
@@ -109,23 +125,25 @@ import sltk
 # Check version
 print(f"SLTK version: {sltk.__version__}")
 
-# Check available modules
+# Check available datasets
 from sltk.data.datasets import list_datasets
 print(f"Available datasets: {list_datasets()}")
 
 # Test extraction (if installed)
 try:
-    from sltk.extraction import MediaPipeExtractor
-    print("MediaPipe extraction: Available")
+    from sltk.extraction.wilor import WiLoRExtractor
+    print("WiLoR extraction: Available")
 except ImportError:
-    print("MediaPipe extraction: Not installed")
+    print("WiLoR extraction: Not installed (pip install signlangtk[wilor])")
 ```
 
-**Expected output:**
-```
-SLTK version: 0.1.0
-Available datasets: ['wlasl', 'asl_citizen', 'how2sign', 'bslcp', 'bobsl', 'phoenix', 'csl_daily', 'ytsl', 'asldict']
-MediaPipe extraction: Available
+## Model Weights
+
+All model weights are **automatically downloaded** from HuggingFace Hub on first use and cached at `~/.cache/sltk/weights/`. No manual download needed.
+
+Override the cache location with:
+```bash
+export SLTK_WEIGHTS_DIR=/path/to/weights
 ```
 
 ## Troubleshooting
@@ -144,27 +162,31 @@ brew install opencv
 
 ### WiLoR Model Downloads
 
-WiLoR models are downloaded automatically on first use. If you're behind a firewall:
+WiLoR models are downloaded automatically on first use. If you're behind a firewall, set an explicit path:
 
 ```python
-from sltk.extraction import WiLoRExtractor
+from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
 
-# Set custom model path
-extractor = WiLoRExtractor(model_path="/path/to/models")
+config = WiLoRConfig(checkpoint_path="/path/to/wilor_final.ckpt")
+with WiLoRExtractor(config) as ext:
+    ext.load_model()
 ```
 
 ### Memory Issues with Large Videos
 
-For processing large videos:
+For processing large videos, reduce the batch size:
 
 ```python
-from sltk.extraction import MediaPipeExtractor
+from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
 
-# Process in batches
-extractor = MediaPipeExtractor(batch_size=32)
+config = WiLoRConfig(img_batch_size=32)  # default is 128
+with WiLoRExtractor(config) as ext:
+    ext.load_model()
+    result = ext.extract_from_video("large_video.mp4")
 ```
 
 ## Next Steps
 
-- [Quick Start Guide](quickstart.md) - Load your first dataset
-- [Configuration](configuration.md) - Configure SLTK settings
+- [Quick Start Guide](quickstart.md) — Load your first dataset and extract poses
+- [Configuration](configuration.md) — Configure SLTK settings
+- [End-to-End Pipeline](../tutorials/full_pipeline.md) — Video to multi-tier ELAN

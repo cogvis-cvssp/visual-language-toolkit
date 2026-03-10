@@ -1,67 +1,116 @@
 # SLTK
 
-**Sign Language Toolkit** - A Python library for sign language video processing and analysis.
+**Sign Language Toolkit** — A Python library for sign language video processing. Complete pipeline from raw video to rich, multi-tier ELAN annotation files.
 
-## Overview
+## What SLTK Does
 
-SLTK provides a unified interface for working with sign language datasets, extracting pose features, and performing linguistic analysis. It supports 10+ datasets across multiple sign languages with consistent APIs.
+```
+Video (.mp4)
+    │
+    ├─ WiLoR ──────► 3D hand keypoints + MANO rotations
+    ├─ NLF ────────► Full-body SMPL-X pose
+    ├─ TEASER ─────► FLAME face parameters
+    │
+    ├─ Segmenter ──► Sign boundaries
+    ├─ SignRep ────► Gloss spotting (dictionary matching)
+    ├─ NMS ────────► Blinks, nods, shakes, mouth, gaze
+    │
+    └─ All results ► Multi-tier ELAN file (.eaf)
+```
 
 ## Installation
 
 ```bash
-pip install sltk
+pip install signlangtk                    # Core library
+pip install "signlangtk[wilor,nlf,teaser]"  # With GPU extraction
+pip install "signlangtk[all]"             # Everything
 ```
 
-For development:
-
-```bash
-git clone https://github.com/YOUR-ORG/sltk.git  # TODO: Update when published
-cd sltk
-pip install -e ".[dev]"
-```
-
-See the [Installation Guide](getting-started/installation.md) for detailed instructions including GPU setup.
+See the [Installation Guide](getting-started/installation.md) for GPU setup and detailed instructions.
 
 ## Quick Example
 
 ```python
-from sltk.data.datasets import WLASLDataset
-from sltk.extraction import MediaPipeExtractor
-from sltk.analysis import build_concordance
+from sltk.extraction.wilor import WiLoRExtractor
+from sltk.extraction.teaser import TeaserExtractor
+from sltk.segmentation.runner import get_runner
+from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation.postprocess import extract_segments
+from sltk.nms.runner import detect_nms, export_results
+from sltk.io.elan_roundtrip import ElanDocument
 
-# Load a dataset
-dataset = WLASLDataset(root="/path/to/wlasl", split="train")
-sample = dataset[0]
-print(f"Sign: {sample.glosses[0]}, Video: {sample.video_path}")
+# Extract hand poses
+with WiLoRExtractor() as ext:
+    ext.load_model()
+    ext.extract_from_video("video.mp4", "video_wilor.h5")
 
-# Extract pose features
-extractor = MediaPipeExtractor()
-poses = extractor.extract(sample.video_path)
-poses.save("poses.h5")
+# Extract face parameters
+with TeaserExtractor() as ext:
+    ext.load_model()
+    ext.extract_from_video("video.mp4", "video_teaser.h5")
 
-# Analyze annotations
-segments = {s.id: list(s.segments) for s in dataset}
-concordance = build_concordance(segments, "HELLO", context_window=3)
+# Segment signs
+features = h5_to_features("video_wilor.h5")
+labels = get_runner().predict(features)
+segments = extract_segments(labels)
+
+# Detect non-manual signals
+blinks, nms_events, quality = detect_nms("video_teaser.h5", detectors={"all"})
+
+# Build multi-tier ELAN file
+doc = ElanDocument.new(video_path="video.mp4")
+doc.add_tier("Segmentation")
+for s, e in segments:
+    doc.add_segment("Segmentation", s / 25.0, e / 25.0, "SIGN")
+for tier in ["BLINK", "HEAD-NOD", "HEAD-SHAKE"]:
+    doc.add_tier(tier)
+for b in blinks:
+    doc.add_segment("BLINK", b.start_frame / 25.0, b.end_frame / 25.0, "blink")
+for ev in nms_events:
+    doc.add_segment(ev.tier, ev.start_frame / 25.0, ev.end_frame / 25.0, ev.label)
+doc.save("video_annotated.eaf")
 ```
 
-## Features
+## Tutorials
 
-### Dataset Loading
+- **[End-to-End Pipeline](tutorials/full_pipeline.md)** — Video to multi-tier ELAN file
+- **[Pose Extraction](tutorials/extraction.md)** — WiLoR hands, NLF body, TEASER face
+- **[Sign Segmentation](tutorials/segmentation.md)** — Automatic sign boundary detection
+- **[Gloss Spotting](tutorials/similarity.md)** — Dictionary matching with SignRep
+- **[Non-Manual Signals](tutorials/nms.md)** — Blinks, nods, mouth, gaze detection
+- **[Feature Processing](tutorials/processing.md)** — Pose features and normalization
+- **[ELAN Files](tutorials/elan.md)** — Reading, writing, and merging annotations
 
-Unified interface for sign language datasets:
+## Getting Started
 
-```python
-from sltk.data.datasets import get_dataset, list_datasets
+- [Installation](getting-started/installation.md)
+- [Quick Start](getting-started/quickstart.md)
+- [Configuration](getting-started/configuration.md)
+- [Frontend Setup](getting-started/frontend.md)
 
-# Available datasets
-print(list_datasets())
-# ['wlasl', 'asl_citizen', 'how2sign', 'bslcp', 'bobsl', 'phoenix2014t', ...]
+## API Reference
 
-# Load any dataset
-dataset = get_dataset("bslcp", root="/path/to/data", split="train")
-```
+- [Overview](api/overview.md)
+- [Extraction](api/extraction.md)
+- [Segmentation](api/segmentation.md)
+- [Embedding](api/embedding.md)
+- [I/O](api/io.md)
+- [Processing](api/processing.md)
+- [Analysis](api/analysis.md)
+- [Datasets](datasets/overview.md)
+- [REST API](api/rest-api.md)
 
-**Supported Datasets:**
+## Supported Pose Formats
+
+| Format | Extractor | Output |
+|--------|-----------|--------|
+| WiLoR | `WiLoRExtractor` | 21 keypoints/hand + MANO rotations |
+| NLF/SMPL-X | `NLFExtractor` | 55 body joints + parameters |
+| TEASER/FLAME | `TeaserExtractor` | Face parameters (jaw, expression, eyelid) |
+| MediaPipe | `MediaPipeExtractor` | 33 body + 42 hands + 468 face |
+| RTMPose | `RTMPoseExtractor` | 133 COCO-WholeBody, multi-person |
+
+## Supported Datasets
 
 | Dataset | Language | Type | Size |
 |---------|----------|------|------|
@@ -73,96 +122,6 @@ dataset = get_dataset("bslcp", root="/path/to/data", split="train")
 | Phoenix-2014T | DGS | Continuous | Weather broadcasts |
 | CSL-Daily | CSL | Continuous | Daily conversations |
 
-### Pose Extraction
-
-Extract 2D and 3D pose features from video:
-
-```python
-from sltk.extraction import MediaPipeExtractor, WiLoRExtractor
-
-# 2D landmarks (face, hands, body)
-mp = MediaPipeExtractor()
-poses_2d = mp.extract("video.mp4")
-
-# 3D hand reconstruction (MANO format)
-wilor = WiLoRExtractor()
-poses_3d = wilor.extract("video.mp4")
-```
-
-### Linguistic Analysis
-
-Tools for corpus analysis:
-
-```python
-from sltk.analysis import (
-    build_concordance,
-    analyze_cooccurrence,
-    extract_ngrams,
-    lexical_statistics,
-)
-
-# Concordance (KWIC)
-concordance = build_concordance(segments, "TARGET", context_window=3)
-
-# Co-occurrence analysis
-collocates = analyze_cooccurrence(segments, "TARGET", window_size=2)
-
-# N-gram extraction
-bigrams = extract_ngrams(segments, n=2, min_frequency=5)
-
-# Vocabulary statistics
-stats = lexical_statistics(segments)
-print(f"TTR: {stats.type_token_ratio:.3f}")
-```
-
-### REST API
-
-HTTP API for programmatic access:
-
-```bash
-# Start server
-uvicorn sltk.api.main:app --port 8000
-
-# Query endpoints
-curl -X POST http://localhost:8000/api/linguistic/concordance \
-  -H "Content-Type: application/json" \
-  -d '{"gloss": "HELLO", "context_window": 3}'
-```
-
-### Web Interface
-
-Interactive frontend for visualization and analysis:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-See the [Frontend Guide](getting-started/frontend.md) for setup instructions.
-
-## Documentation
-
-- **Getting Started**
-    - [Installation](getting-started/installation.md)
-    - [Quick Start](getting-started/quickstart.md)
-    - [Configuration](getting-started/configuration.md)
-    - [Frontend Setup](getting-started/frontend.md)
-
-- **API Reference**
-    - [Overview](api/overview.md)
-    - [Datasets](datasets/overview.md)
-
 ## License
 
-MIT License.
-
-## Citation
-
-```bibtex
-@software{sltk2025,
-  title = {SLTK: Sign Language Toolkit},
-  year = {2025},
-  url = {https://github.com/YOUR-ORG/sltk}  % TODO: Update when published
-}
-```
+CC-BY-NC-4.0

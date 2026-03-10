@@ -2,7 +2,7 @@
 
 Automatic sign boundary detection in continuous videos.
 
-> **See also:** [Segmentation Pipeline Documentation](segmentation-pipeline.md) for detailed information on confidence scores, boundary uncertainties, and multi-threshold segmentation.
+> **See also:** [Segmentation Tutorial](../tutorials/segmentation.md) for usage examples and configuration.
 
 ## Overview
 
@@ -252,4 +252,4 @@ The `/api/segments/detect` endpoint supports enhanced parameters:
 }
 ```
 
-See [Segmentation Pipeline](segmentation-pipeline.md) for full API documentation.
+See the [Segmentation Tutorial](../tutorials/segmentation.md) for usage examples.

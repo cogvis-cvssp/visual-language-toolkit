@@ -1,420 +1,261 @@
-# Similarity Search Tutorial
+# Gloss Spotting and Similarity Search
 
-This tutorial covers using SLTK's embedding and similarity search functionality to find similar signs across datasets.
+This tutorial covers using SignRep to extract visual features from sign language videos, match detected segments to a dictionary of known signs (gloss spotting), and search for similar signs across datasets.
 
-## Overview
+## How Spotting Works
 
-The similarity search module enables:
-
-- **Video embedding**: Generate fixed-size representations of sign videos
-- **Cross-dataset search**: Find similar signs across different datasets
-- **Clustering**: Group similar signs together
-- **Retrieval**: Build searchable sign dictionaries
+```
+Video → 16-frame sliding windows → SignRep ViT → 768-dim features (L2-normalized)
+                                                        │
+Detected segments ─────────────────────────────────────►│
+                                                        │
+Dictionary (.npz files, one per gloss) ────────────────►│
+                                                        │
+                                              cosine similarity
+                                                        │
+                                              ranked gloss matches
+```
 
 ## Prerequisites
 
 ```bash
-# Install with embedding support
-pip install sltk[embedding]
+pip install "signlangtk[all]"
 ```
 
-## Quick Start
+You need:
+1. WiLoR H5 files for segmentation
+2. A dictionary of sign features (folder of `.npz` files) for spotting
+
+## Quick Start: Spot Glosses in a Video
 
 ```python
-from sltk.embedding import SignRepEmbedder, SimilaritySearch
+from sltk.embedding.pipeline import SignRepPipeline
+from sltk.segmentation.runner import get_runner
+from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation.postprocess import extract_segments
 
-# Initialize embedder
-embedder = SignRepEmbedder()
+# 1. Segment the video
+features = h5_to_features("video_wilor.h5")
+runner = get_runner()
+labels = runner.predict(features)
+segments = extract_segments(labels)
 
-# Create search index
-search = SimilaritySearch(embedder)
+# 2. Spot glosses
+pipeline = SignRepPipeline()
+continuous = pipeline.extract_continuous("video.mp4", stride=4)
+dictionary = pipeline.load_dictionary(["/data/dictionaries/bsldict/signrep/"])
 
-# Index a dataset
-from sltk.data.datasets import WLASLDataset
-dataset = WLASLDataset(root="/path/to/wlasl", split="train")
-search.index_dataset(dataset, show_progress=True)
+result = pipeline.spot(
+    features=continuous,
+    segments=[
+        {"segment_id": i, "start_frame": s, "end_frame": e}
+        for i, (s, e) in enumerate(segments)
+    ],
+    dictionary=dictionary,
+    top_k=10,
+)
 
-# Search for similar videos
-matches = search.find_similar("query_video.mp4", top_k=10)
-
-for match in matches:
-    print(f"ID: {match.sample_id}, Score: {match.score:.3f}")
+# 3. Print results — each SegmentMatch has .start_ms, .end_ms, .top_glosses
+for seg in result.segments:
+    print(f"\nSegment {seg.start_ms}ms - {seg.end_ms}ms:")
+    for gl in seg.top_glosses[:3]:
+        print(f"  {gl['rank']}. {gl['gloss']} ({gl['similarity']:.3f})")
 ```
 
-## Generating Embeddings
+## Building a Dictionary
 
-### Single Video
-
-```python
-from sltk.embedding import SignRepEmbedder
-
-embedder = SignRepEmbedder()
-
-# From video file
-embedding = embedder.embed_video("video.mp4")
-print(f"Embedding shape: {embedding.shape}")  # (512,)
-
-# From pose data
-from sltk.io import load_poses_h5
-poses = load_poses_h5("poses.h5")
-embedding = embedder.embed_poses(poses)
-```
-
-### Batch Processing
+Before spotting, you need a dictionary. Extract one feature per isolated sign video:
 
 ```python
+from sltk.embedding.pipeline import SignRepPipeline
 from pathlib import Path
 
-video_paths = list(Path("videos/").glob("*.mp4"))
+pipeline = SignRepPipeline()
+dict_dir = Path("data/dictionary/")
+dict_dir.mkdir(parents=True, exist_ok=True)
 
-# Embed batch
-embeddings = embedder.embed_batch(
-    video_paths,
-    show_progress=True,
-)
-print(f"Batch embeddings: {embeddings.shape}")  # (N, 512)
+for video_path in Path("data/isolated_signs/").glob("*.mp4"):
+    gloss = video_path.stem.upper()
+    result = pipeline.extract_dictionary(str(video_path), method="middle")
+    result.save_npz(str(dict_dir / f"{gloss}.npz"))
+    print(f"{gloss}: feature shape {result.feature.shape}")
 ```
 
-### Configuration
+Each `.npz` file contains a `best_latent` key with a 768-dim feature vector.
+
+### Dictionary Extraction Methods
+
+| Method | Description |
+|--------|-------------|
+| `"middle"` | Feature from the middle window of the video |
+| `"max"` | Window with highest activation probability |
+| `"mean"` | Mean of all window features |
+
+## The SignRep Pipeline in Detail
+
+### Continuous Feature Extraction
+
+Extract dense features across an entire video using sliding windows:
 
 ```python
-from sltk.embedding import SignRepEmbedder, SignRepConfig
+pipeline = SignRepPipeline()
+
+continuous = pipeline.extract_continuous(
+    "video.mp4",
+    stride=4,            # hop between windows (frames)
+)
+
+print(f"Features: {continuous.features.shape}")         # (num_windows, 768)
+print(f"Active probs: {continuous.active_probs.shape}")  # (num_windows,)
+print(f"Frame indices: {continuous.frame_indices.shape}")
+print(f"FPS: {continuous.fps}")
+print(f"Total frames: {continuous.total_frames}")
+```
+
+### Dictionary Feature Extraction
+
+Extract a single representative feature for an isolated sign:
+
+```python
+result = pipeline.extract_dictionary(
+    "isolated_sign.mp4",
+    method="middle",
+    stride=1,
+)
+
+print(f"Feature: {result.feature.shape}")           # (768,)
+print(f"All features: {result.all_features.shape}") # (N_windows, 768)
+print(f"Pooling: {result.pooling_method}")
+print(f"Source: {result.source_path}")
+
+result.save_npz("dictionary/HELLO.npz")
+```
+
+### Spotting
+
+Match segments to dictionary entries:
+
+```python
+result = pipeline.spot(
+    features=continuous,
+    segments=[
+        {"segment_id": 0, "start_frame": 12, "end_frame": 45},
+        {"segment_id": 1, "start_frame": 50, "end_frame": 82},
+    ],
+    dictionary=dictionary,
+    top_k=10,
+    segment_pooling="max",  # or "mean", "softmax_weighted"
+)
+```
+
+Each `result.segments` entry is a `SegmentMatch` with:
+- `.segment_id`, `.video_id`, `.start_frame`, `.end_frame`
+- `.start_ms`, `.end_ms` (milliseconds)
+- `.top_glosses` — list of dicts with `"gloss"`, `"similarity"`, `"rank"` keys
+
+### One-Shot Spotting
+
+Combine continuous extraction + segment loading + spotting in one call:
+
+```python
+result = pipeline.spot_from_video(
+    video_path="video.mp4",
+    segments_json="video_segments.json",
+    dictionary_dirs=["/data/dictionaries/bsldict/signrep/"],
+    top_k=20,
+    stride=4,
+)
+```
+
+## Saving Spotted Results as ELAN
+
+```python
+# Built-in ELAN export
+result.save_eaf("video_spotted.eaf", media_path="video.mp4")
+```
+
+This creates tiers `Rank-1` through `Rank-N` and `Score-1` through `Score-N`.
+
+### Custom ELAN Output
+
+For more control, build the ELAN file manually:
+
+```python
+from sltk.io.elan_roundtrip import ElanDocument
+
+doc = ElanDocument.new(video_path="video.mp4")
+
+# Top-3 gloss tiers
+for rank in range(1, 4):
+    doc.add_tier(f"Gloss-Rank{rank}")
+    doc.add_tier(f"Score-Rank{rank}")
+
+for seg in result.segments:
+    start = seg.start_ms / 1000
+    end = seg.end_ms / 1000
+    for gl in seg.top_glosses[:3]:
+        rank = gl["rank"]
+        doc.add_segment(f"Gloss-Rank{rank}", start, end, gl["gloss"])
+        doc.add_segment(f"Score-Rank{rank}", start, end, f"{gl['similarity']:.3f}")
+
+doc.save("video_spotted_custom.eaf")
+```
+
+## Video Embedding
+
+For similarity search rather than spotting:
+
+```python
+from sltk.embedding.signrep import SignRepEmbedder
+
+embedder = SignRepEmbedder()
+
+# Single video → 768-dim embedding
+embedding = embedder.embed_video("video.mp4")
+print(f"Embedding: {embedding.shape}")  # (768,)
+
+# Multiple videos
+embeddings = embedder.embed_videos(["v1.mp4", "v2.mp4"])
+# Returns dict mapping path to embedding (or None on error)
+```
+
+## Similarity Search
+
+```python
+from sltk.embedding.similarity import SimilaritySearch
+
+search = SimilaritySearch(embedder)
+matches = search.find_similar(
+    "query_video.mp4",
+    datasets=["wlasl", "bslcp"],
+    top_k=10,
+)
+
+for match in matches:
+    print(f"{match.video_path}: {match.similarity_score:.3f}")
+```
+
+## SignRep Configuration
+
+```python
+from sltk.embedding.signrep import SignRepEmbedder, SignRepConfig
 
 config = SignRepConfig(
-    checkpoint_path="/path/to/signrep.pt",
-    device="cuda:0",
-    embedding_dim=512,
+    device="cuda",
+    segment_length=16,    # frames per window
+    stride=2,             # window overlap
+    batch_size=8,
+    num_workers=4,
+    amp=True,             # mixed precision
 )
 
 embedder = SignRepEmbedder(config)
 ```
 
-## Embedding Storage
-
-Store embeddings for later retrieval:
-
-```python
-from sltk.embedding import EmbeddingStore
-
-# Create store
-store = EmbeddingStore("embeddings.h5")
-
-# Add embeddings
-store.add(
-    video_id="video_001",
-    embedding=embedding,
-    metadata={"gloss": "HELLO", "dataset": "wlasl"},
-)
-
-# Add batch
-store.add_batch(
-    video_ids=video_ids,
-    embeddings=embeddings,
-    metadata_list=metadata_list,
-)
-
-# Save to disk
-store.save()
-```
-
-### Retrieving Embeddings
-
-```python
-# Load existing store
-store = EmbeddingStore.load("embeddings.h5")
-
-# Get single embedding
-embedding = store.get("video_001")
-
-# Get with metadata
-embedding, metadata = store.get("video_001", return_metadata=True)
-
-# List all IDs
-all_ids = store.list_ids()
-print(f"Store contains {len(all_ids)} embeddings")
-```
-
-## Similarity Search
-
-### Building the Index
-
-```python
-from sltk.embedding import SignRepEmbedder, SimilaritySearch
-from sltk.data.datasets import WLASLDataset
-
-embedder = SignRepEmbedder()
-search = SimilaritySearch(embedder)
-
-# Index entire dataset
-dataset = WLASLDataset(root="/path/to/wlasl")
-search.index_dataset(dataset, show_progress=True)
-
-print(f"Indexed {len(search)} samples")
-```
-
-### Searching
-
-```python
-# Search by video
-matches = search.find_similar(
-    query="query_video.mp4",
-    top_k=10,
-)
-
-for match in matches:
-    print(f"ID: {match.sample_id}")
-    print(f"Score: {match.score:.3f}")
-    print(f"Gloss: {match.metadata.get('gloss')}")
-    print()
-```
-
-### Search with Filters
-
-```python
-# Filter by dataset
-matches = search.find_similar(
-    query="query.mp4",
-    top_k=10,
-    datasets=["wlasl"],  # Only search WLASL
-)
-
-# Exclude query video
-matches = search.find_similar(
-    query="query.mp4",
-    top_k=10,
-    exclude_self=True,
-)
-```
-
-## Cross-Dataset Search
-
-Find similar signs across multiple datasets:
-
-```python
-from sltk.embedding import SimilaritySearch
-from sltk.data.datasets import WLASLDataset, ASLCitizenDataset
-
-# Initialize
-embedder = SignRepEmbedder()
-search = SimilaritySearch(embedder)
-
-# Index multiple datasets with prefixes
-datasets = {
-    "wlasl": WLASLDataset(root="/path/to/wlasl"),
-    "asl_citizen": ASLCitizenDataset(root="/path/to/asl_citizen"),
-}
-
-for name, dataset in datasets.items():
-    search.index_dataset(dataset, prefix=name)
-    print(f"Indexed {name}: {len(dataset)} samples")
-
-# Cross-dataset search
-matches = search.find_similar("wlasl_video.mp4", top_k=20)
-
-# Group by dataset
-wlasl_matches = [m for m in matches if m.sample_id.startswith("wlasl")]
-citizen_matches = [m for m in matches if m.sample_id.startswith("asl_citizen")]
-
-print(f"WLASL matches: {len(wlasl_matches)}")
-print(f"ASL Citizen matches: {len(citizen_matches)}")
-```
-
-## Computing Similarity
-
-### Cosine Similarity
-
-```python
-from sltk.embedding import compute_cosine_similarity
-
-# Pairwise similarity
-similarity = compute_cosine_similarity(embedding_a, embedding_b)
-print(f"Similarity: {similarity:.3f}")
-
-# Batch similarity matrix
-similarity_matrix = compute_cosine_similarity(
-    embeddings_a,  # (N, D)
-    embeddings_b,  # (M, D)
-)
-print(f"Matrix shape: {similarity_matrix.shape}")  # (N, M)
-```
-
-### Other Metrics
-
-```python
-from sltk.embedding import (
-    compute_euclidean_distance,
-    compute_dtw_distance,
-)
-
-# Euclidean distance
-dist = compute_euclidean_distance(emb_a, emb_b)
-
-# Dynamic Time Warping (for sequences)
-dtw_dist = compute_dtw_distance(seq_a, seq_b)
-```
-
-## Clustering Similar Signs
-
-```python
-from sltk.embedding import EmbeddingStore
-from sltk.analysis import cluster_embeddings, reduce_dimensions
-import numpy as np
-
-# Load embeddings
-store = EmbeddingStore.load("embeddings.h5")
-ids = store.list_ids()
-embeddings = np.array([store.get(id)[0] for id in ids])
-
-# Cluster
-result = cluster_embeddings(
-    embeddings,
-    ids,
-    method="hdbscan",
-    min_cluster_size=5,
-)
-
-print(f"Found {result.n_clusters} clusters")
-print(f"Noise points: {result.n_noise}")
-
-# Analyze clusters
-for cluster_id in range(result.n_clusters):
-    samples = result.get_cluster_samples(cluster_id)
-    print(f"Cluster {cluster_id}: {len(samples)} samples")
-```
-
-### Visualization
-
-```python
-from sltk.visualisation import plot_embedding_clusters
-
-# Reduce to 2D
-reduced = reduce_dimensions(
-    embeddings,
-    n_components=2,
-    method="umap",
-)
-
-# Plot
-fig = plot_embedding_clusters(
-    reduced,
-    labels=result.labels,
-    sample_ids=ids,
-    title="Sign Clusters",
-)
-fig.savefig("clusters.png")
-```
-
-## Persisting the Index
-
-### Save Index
-
-```python
-# Save embeddings and metadata
-search.save("search_index.h5")
-```
-
-### Load Index
-
-```python
-# Load existing index
-embedder = SignRepEmbedder()
-search = SimilaritySearch.load("search_index.h5", embedder)
-
-# Continue searching
-matches = search.find_similar("new_query.mp4", top_k=10)
-```
-
-## Building a Sign Dictionary
-
-Create a searchable sign dictionary:
-
-```python
-from sltk.embedding import SignRepEmbedder, EmbeddingStore, SimilaritySearch
-from pathlib import Path
-
-class SignDictionary:
-    def __init__(self, index_path: str):
-        self.embedder = SignRepEmbedder()
-        self.store = EmbeddingStore.load(index_path) if Path(index_path).exists() else EmbeddingStore(index_path)
-        self.search = SimilaritySearch(self.embedder, store=self.store)
-
-    def add_sign(self, video_path: str, gloss: str, **metadata):
-        """Add a sign to the dictionary."""
-        embedding = self.embedder.embed_video(video_path)
-        video_id = Path(video_path).stem
-
-        self.store.add(video_id, embedding, metadata={
-            "gloss": gloss,
-            "video_path": str(video_path),
-            **metadata,
-        })
-
-    def find_similar(self, video_path: str, top_k: int = 10):
-        """Find similar signs."""
-        return self.search.find_similar(video_path, top_k=top_k)
-
-    def lookup_gloss(self, gloss: str, top_k: int = 5):
-        """Find examples of a specific gloss."""
-        results = []
-        for vid_id in self.store.list_ids():
-            _, meta = self.store.get(vid_id, return_metadata=True)
-            if meta.get("gloss", "").upper() == gloss.upper():
-                results.append((vid_id, meta))
-                if len(results) >= top_k:
-                    break
-        return results
-
-    def save(self):
-        self.store.save()
-
-# Usage
-dictionary = SignDictionary("sign_dictionary.h5")
-
-# Add signs
-dictionary.add_sign("videos/hello.mp4", "HELLO", signer="A1")
-dictionary.add_sign("videos/world.mp4", "WORLD", signer="A1")
-
-# Search
-matches = dictionary.find_similar("unknown_sign.mp4")
-for match in matches:
-    print(f"Possible gloss: {match.metadata.get('gloss')} ({match.score:.3f})")
-
-# Save
-dictionary.save()
-```
-
-## REST API Integration
-
-Use similarity search via the REST API:
-
-```python
-import requests
-
-BASE_URL = "http://localhost:8000"
-
-# Search for similar videos
-response = requests.post(f"{BASE_URL}/api/similarity/search", json={
-    "video_path": "/path/to/query.mp4",
-    "top_k": 10,
-    "target_datasets": ["wlasl", "asl_citizen"],
-})
-
-matches = response.json()["matches"]
-for match in matches:
-    print(f"{match['sample_id']}: {match['score']:.3f}")
-```
-
-## Best Practices
-
-1. **Pre-compute embeddings**: Index datasets offline for fast search
-2. **Use appropriate batch sizes**: Balance memory and speed
-3. **Filter by metadata**: Use dataset/gloss filters to narrow results
-4. **Validate matches**: High similarity doesn't guarantee same meaning
+The model checkpoint is auto-downloaded from HuggingFace Hub. Override with `SLTK_SIGNREP_CHECKPOINT`.
 
 ## Next Steps
 
-After similarity search:
-
-1. **Build applications**: Create sign lookup tools
-2. **Cross-dataset analysis**: Compare sign production across datasets
-3. **Sign verification**: Use similarity for annotation validation
+- [Full pipeline](full_pipeline.md) — combine spotting with segmentation and NMS
+- [Segmentation](segmentation.md) — produce the segment boundaries for spotting
+- [ELAN tutorial](elan.md) — work with the output ELAN files

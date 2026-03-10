@@ -1,0 +1,313 @@
+# End-to-End Pipeline: Video to Multi-Tier ELAN
+
+This tutorial walks through the complete SLTK pipeline, taking a raw sign language video and producing an ELAN annotation file with multiple tiers: sign boundaries, spotted glosses, and non-manual signals.
+
+## What You'll Build
+
+Starting from a single video, you'll produce an ELAN file with these tiers:
+
+| Tier | Source | Content |
+|------|--------|---------|
+| `Segmentation` | WiLoR + Transformer | Sign boundary regions |
+| `Gloss-Rank1` | SignRep + dictionary | Best-matching gloss per segment |
+| `BLINK` | TEASER | Eye closures |
+| `HEAD-NOD` | TEASER | Vertical head oscillation |
+| `HEAD-SHAKE` | TEASER | Horizontal head oscillation |
+| `HEAD-TILT` | TEASER | Side-to-side tilt |
+| `MOUTH-MOVEMENT` | TEASER (FLAME) | Lip/mouth movement |
+| `EYEBROW-RAISE` | TEASER (FLAME) | Eyebrow raise or furrow |
+| `EYE-GAZE` | NLF + TEASER | Gaze direction |
+
+## Prerequisites
+
+```bash
+pip install "signlangtk[wilor,nlf,teaser]"
+```
+
+You need a CUDA GPU for the extraction models. All model weights are auto-downloaded on first use.
+
+## Step 1: Extract Poses
+
+Run the extractors on your video. Each produces an H5 file.
+
+```python
+from pathlib import Path
+import torch
+
+VIDEO = "data/recording.mp4"
+OUTPUT = Path("data/features/")
+OUTPUT.mkdir(parents=True, exist_ok=True)
+stem = Path(VIDEO).stem
+
+# ── WiLoR: 3D hand keypoints + MANO rotation matrices ──────────
+from sltk.extraction.wilor import WiLoRExtractor
+
+with WiLoRExtractor() as ext:
+    ext.load_model()
+    wilor_result = ext.extract_from_video(VIDEO, str(OUTPUT / f"{stem}_wilor.h5"))
+    print(f"WiLoR: {wilor_result.num_frames} frames, {wilor_result.num_detections} hand detections")
+
+torch.cuda.empty_cache()
+
+# ── NLF: Full-body SMPL-X (55 joints) ──────────────────────────
+from sltk.extraction.nlf import NLFExtractor
+
+with NLFExtractor() as ext:
+    ext.load_model()
+    nlf_result = ext.extract_from_video(VIDEO, str(OUTPUT / f"{stem}_nlf.h5"))
+    print(f"NLF: {nlf_result.num_frames} frames")
+
+torch.cuda.empty_cache()
+
+# ── TEASER: FLAME face parameters ──────────────────────────────
+from sltk.extraction.teaser import TeaserExtractor
+
+with TeaserExtractor() as ext:
+    ext.load_model()
+    teaser_result = ext.extract_from_video(VIDEO, str(OUTPUT / f"{stem}_teaser.h5"))
+    print(f"TEASER: {teaser_result.num_frames} frames")
+```
+
+After this step you have three H5 files:
+- `recording_wilor.h5` — 21 keypoints per hand + MANO parameters
+- `recording_nlf.h5` — 55 SMPL-X joints + body parameters
+- `recording_teaser.h5` — FLAME face parameters (jaw, expression, shape, eyelid, head pose)
+
+## Step 2: Segment Signs
+
+The segmenter uses WiLoR hand features (192-dim MANO axis-angle representation) to predict per-frame BIO labels.
+
+```python
+from sltk.segmentation.runner import get_runner
+from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation.postprocess import extract_segments
+
+wilor_h5 = str(OUTPUT / f"{stem}_wilor.h5")
+
+# Load WiLoR H5 → 192-dim feature vectors
+features = h5_to_features(wilor_h5)
+print(f"Segmenter input: {features.shape}")  # (T, 192)
+
+# Run the Transformer model
+runner = get_runner()  # auto-downloads checkpoint
+labels = runner.predict(features)  # (T,) with values 0=OUT, 1=IN, 2=BEGIN
+
+# Extract segment boundaries as (start_frame, end_frame) tuples
+segments = extract_segments(labels)
+print(f"Found {len(segments)} sign segments")
+```
+
+## Step 3: Spot Glosses
+
+Match each detected segment against a dictionary of known signs using SignRep visual features.
+
+```python
+from sltk.embedding.pipeline import SignRepPipeline
+
+pipeline = SignRepPipeline()
+
+# Extract dense 768-dim features across the whole video
+continuous = pipeline.extract_continuous(VIDEO, stride=4)
+print(f"SignRep features: {continuous.features.shape}")  # (num_windows, 768)
+
+# Load dictionary (folder of .npz files, one per gloss)
+dictionary = pipeline.load_dictionary(
+    ["/data/dictionaries/bsldict/signrep/"],
+    feature_key="best_latent",
+)
+
+# Match segments to dictionary
+fps = wilor_result.fps
+spotted = pipeline.spot(
+    features=continuous,
+    segments=[
+        {"segment_id": i, "start_frame": s, "end_frame": e}
+        for i, (s, e) in enumerate(segments)
+    ],
+    dictionary=dictionary,
+    top_k=5,
+    segment_pooling="max",
+)
+
+# Preview results
+for seg in spotted.segments[:5]:
+    print(f"\nSegment {seg.start_ms}ms - {seg.end_ms}ms:")
+    for gl in seg.top_glosses[:3]:
+        print(f"  {gl['rank']}. {gl['gloss']} ({gl['similarity']:.3f})")
+```
+
+If you don't have a dictionary yet, see [Building a Dictionary](#building-a-dictionary) below.
+
+## Step 4: Detect Non-Manual Signals
+
+Use TEASER face data to detect blinks, head movements, mouth movements, eyebrow raises, and gaze direction.
+
+```python
+from sltk.nms.runner import detect_nms
+
+teaser_h5 = str(OUTPUT / f"{stem}_teaser.h5")
+nlf_h5 = str(OUTPUT / f"{stem}_nlf.h5")
+
+blinks, nms_events, quality = detect_nms(
+    teaser_h5,
+    detectors={"all"},        # all: blink, nod, shake, tilt, mouth, eyebrow, gaze, squint, lips
+    smpl_path=nlf_h5,         # enables gaze detection using NLF eye parameters
+)
+
+print(f"Tracking quality: {quality.detection_rate:.1%} detection rate")
+print(f"Blinks: {len(blinks)}")
+print(f"NMS events: {len(nms_events)}")
+
+# Count by type
+from collections import Counter
+tier_counts = Counter(e.tier for e in nms_events)
+for tier, count in tier_counts.most_common():
+    print(f"  {tier}: {count}")
+```
+
+## Step 5: Assemble Multi-Tier ELAN File
+
+Now combine all results into a single ELAN file with multiple annotation tiers.
+
+```python
+from sltk.io.elan_roundtrip import ElanDocument
+
+doc = ElanDocument.new(video_path=VIDEO)
+
+# ── Segmentation tier ──────────────────────────────────────────
+doc.add_tier("Segmentation")
+for start_frame, end_frame in segments:
+    doc.add_segment("Segmentation", start_frame / fps, end_frame / fps, "SIGN")
+
+# ── Spotted gloss tiers ────────────────────────────────────────
+doc.add_tier("Gloss-Rank1")
+doc.add_tier("Gloss-Score1")
+for seg in spotted.segments:
+    if seg.top_glosses:
+        best = seg.top_glosses[0]
+        start_sec = seg.start_ms / 1000
+        end_sec = seg.end_ms / 1000
+        doc.add_segment("Gloss-Rank1", start_sec, end_sec, best["gloss"])
+        doc.add_segment("Gloss-Score1", start_sec, end_sec, f"{best['similarity']:.3f}")
+
+# ── NMS tiers ──────────────────────────────────────────────────
+nms_tier_names = [
+    "BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT",
+    "MOUTH-MOVEMENT", "EYEBROW-RAISE", "EYEBROW-FURROW",
+    "EYE-GAZE", "EYE-SQUINT",
+]
+for tier_name in nms_tier_names:
+    doc.add_tier(tier_name)
+
+# Add blink annotations (convert frames to seconds)
+for b in blinks:
+    doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
+
+# Add other NMS annotations
+for ev in nms_events:
+    doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+
+# Save
+output_eaf = f"data/{stem}_full.eaf"
+doc.save(output_eaf)
+print(f"\nSaved multi-tier ELAN file: {output_eaf}")
+print(f"Tiers: {[t.name for t in doc.get_tiers()]}")
+```
+
+## Batch Processing
+
+Process an entire directory of videos:
+
+```python
+from pathlib import Path
+import torch
+
+video_dir = Path("data/videos/")
+output_dir = Path("data/output/")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+from sltk.extraction.wilor import WiLoRExtractor
+from sltk.extraction.teaser import TeaserExtractor
+from sltk.segmentation.runner import get_runner
+from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation.postprocess import extract_segments
+from sltk.nms.runner import detect_nms
+from sltk.io.elan_roundtrip import ElanDocument
+
+runner = get_runner()
+
+for video_path in sorted(video_dir.glob("*.mp4")):
+    stem = video_path.stem
+    print(f"\n{'='*60}\nProcessing: {stem}")
+
+    # Extract WiLoR
+    wilor_h5 = str(output_dir / f"{stem}_wilor.h5")
+    with WiLoRExtractor() as ext:
+        ext.load_model()
+        result = ext.extract_from_video(str(video_path), wilor_h5)
+    fps = result.fps
+
+    # Extract TEASER
+    teaser_h5 = str(output_dir / f"{stem}_teaser.h5")
+    with TeaserExtractor() as ext:
+        ext.load_model()
+        ext.extract_from_video(str(video_path), teaser_h5)
+
+    torch.cuda.empty_cache()
+
+    # Segment
+    features = h5_to_features(wilor_h5)
+    labels = runner.predict(features)
+    segments = extract_segments(labels)
+
+    # NMS
+    blinks, nms_events, quality = detect_nms(teaser_h5, detectors={"all"})
+
+    # Build ELAN
+    doc = ElanDocument.new(video_path=str(video_path))
+    doc.add_tier("Segmentation")
+    for s, e in segments:
+        doc.add_segment("Segmentation", s / fps, e / fps, "SIGN")
+
+    for tier in ["BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT", "MOUTH-MOVEMENT"]:
+        doc.add_tier(tier)
+
+    for b in blinks:
+        doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
+    for ev in nms_events:
+        if ev.tier in ["HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT", "MOUTH-MOVEMENT"]:
+            doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+
+    doc.save(str(output_dir / f"{stem}.eaf"))
+    print(f"  {len(segments)} segments, {len(blinks)} blinks, {len(nms_events)} NMS events")
+```
+
+## Building a Dictionary
+
+Before you can spot glosses (Step 3), you need a dictionary of sign features. Extract one feature per isolated sign video:
+
+```python
+from sltk.embedding.pipeline import SignRepPipeline
+from pathlib import Path
+
+pipeline = SignRepPipeline()
+dict_dir = Path("data/dictionary/")
+dict_dir.mkdir(parents=True, exist_ok=True)
+
+# Process isolated sign videos
+for video_path in Path("data/isolated_signs/").glob("*.mp4"):
+    gloss = video_path.stem.upper()  # e.g., HELLO.mp4 → HELLO
+    result = pipeline.extract_dictionary(str(video_path), method="middle")
+    result.save_npz(str(dict_dir / f"{gloss}.npz"))
+    print(f"  {gloss}: {result.feature.shape}")
+```
+
+Then pass the dictionary directory to `pipeline.load_dictionary()` in Step 3.
+
+## Next Steps
+
+- [Extraction Tutorial](extraction.md) — detailed configuration for each extractor
+- [Segmentation Tutorial](segmentation.md) — tuning the segmenter, evaluation
+- [NMS Tutorial](nms.md) — threshold tuning, detector configuration
+- [ELAN Tutorial](elan.md) — reading, modifying, and merging ELAN files
+- [Similarity Tutorial](similarity.md) — cross-dataset search and clustering

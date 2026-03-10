@@ -204,45 +204,36 @@ Top collocates:
 
 ## Pose Extraction
 
-Extract pose features from videos:
+Extract pose features from videos using WiLoR (3D hands), NLF (full body), or TEASER (face):
 
 ```python
-from sltk.extraction import MediaPipeExtractor
+from sltk.extraction.wilor import WiLoRExtractor
 
-# Create extractor
-extractor = MediaPipeExtractor()
-extractor.load_model()
+with WiLoRExtractor() as ext:
+    ext.load_model()  # auto-downloads weights on first use
+    result = ext.extract_from_video("video.mp4", "video_wilor.h5")
 
-# Extract poses from video
-result = extractor.extract_from_video("video.mp4")
+print(f"Frames: {result.num_frames}")
+print(f"Hand detections: {result.num_detections}")
+print(f"FPS: {result.fps}")
+```
+
+Or use MediaPipe for lightweight CPU-based extraction:
+
+```python
+from sltk.extraction.mediapipe import MediaPipeExtractor
+
+with MediaPipeExtractor() as ext:
+    ext.load_model()
+    result = ext.extract_from_video("video.mp4", "video_mediapipe.h5")
 
 if result.success:
-    poses = result.poses
-    print(f"Frames: {poses.num_frames}")
-    print(f"Keypoints: {poses.num_keypoints}")
-    print(f"Shape: {poses.data.shape}")  # (T, N, C) = frames, keypoints, coords
-    print(f"FPS: {poses.fps}")
-
-    # Save poses
-    poses.save("poses.h5")
+    print(f"Frames: {result.num_frames}")
 else:
     print(f"Extraction failed: {result.errors}")
-
-# Cleanup
-extractor.close()
 ```
 
-**Output:**
-```
-Frames: 150
-Keypoints: 543
-Shape: (150, 543, 3)
-FPS: 25.0
-```
-
-!!! info "Pose Format"
-    MediaPipe extracts 543 keypoints: 33 body + 468 face + 21 left hand + 21 right hand.
-    Each keypoint has (x, y, z) coordinates normalized to [0, 1].
+See the [Extraction Tutorial](../tutorials/extraction.md) for detailed configuration of all five extractors (WiLoR, NLF, TEASER, MediaPipe, RTMPose).
 
 ## Using the REST API
 
@@ -273,7 +264,11 @@ print(f"Found {len(data['concordance'])} matches")
 
 ## Next Steps
 
-- [Configuration](configuration.md) - Configure paths and settings
-- [Frontend Setup](frontend.md) - Set up the web interface
-- [API Reference](../api/overview.md) - Complete API documentation
-- [Datasets](../datasets/overview.md) - Browse supported datasets
+- **[End-to-End Pipeline](../tutorials/full_pipeline.md)** — Video to multi-tier ELAN file (the main workflow)
+- **[Pose Extraction](../tutorials/extraction.md)** — WiLoR hands, NLF body, TEASER face
+- **[Sign Segmentation](../tutorials/segmentation.md)** — Automatic sign boundary detection
+- **[Gloss Spotting](../tutorials/similarity.md)** — Dictionary matching with SignRep
+- **[Non-Manual Signals](../tutorials/nms.md)** — Blinks, nods, mouth, gaze detection
+- **[ELAN Files](../tutorials/elan.md)** — Reading, writing, and merging annotations
+- [Configuration](configuration.md) — Configure paths and settings
+- [Frontend Setup](frontend.md) — Set up the web interface

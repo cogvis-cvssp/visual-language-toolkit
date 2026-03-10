@@ -34,67 +34,76 @@ for line in concordance:
 
 ### Output Format
 
-Each concordance line shows:
-- Left context (preceding signs)
-- **Target gloss** (highlighted)
-- Right context (following signs)
-- Source file and timestamp
+Each concordance line shows left context, **target gloss**, and right context:
 
 ```
-GOOD MORNING ... [HELLO] ... HOW ARE-YOU    (video_001, 12.5s)
-WAVE GOODBYE ... [HELLO] ... NICE MEET-YOU  (video_042, 8.2s)
+                        GOOD MORNING |     HELLO       | HOW ARE-YOU
+                       WAVE GOODBYE  |     HELLO       | NICE MEET-YOU
 ```
 
 ## ConcordanceLine Object
 
-Each result is a `ConcordanceLine` with attributes:
+Each result is a `ConcordanceLine` dataclass with these fields:
 
 ```python
 line = concordance[0]
 
-# Context segments
-line.left_context   # List of preceding Segments
-line.right_context  # List of following Segments
-line.target         # The matched Segment
+# Context (lists of gloss strings)
+line.left_context   # list[str] — preceding glosses
+line.right_context  # list[str] — following glosses
+line.gloss          # str — the matched gloss
 
-# Metadata
-line.source_file    # Source file identifier
-line.timestamp      # Time position in video
+# Timing and source
+line.file_id        # Source file identifier
+line.start_time     # Start time in seconds
+line.end_time       # End time in seconds
+line.duration       # Duration in seconds
+line.tier           # Tier name the match came from
+line.signer_id      # Signer identifier (if provided)
 
 # Formatting
-line.to_kwic_string()           # Formatted KWIC string
-line.to_kwic_string(width=40)   # Fixed-width formatting
+line.to_kwic_string()                   # Formatted KWIC string
+line.to_kwic_string(context_width=3)    # Limit context words shown
 ```
 
 ## Advanced Options
 
 ### Case-Insensitive Matching
 
+By default, matching is case-insensitive. Override with:
+
 ```python
 concordance = build_concordance(
     segments_by_file,
-    target_gloss="hello",
-    case_sensitive=False,  # Matches HELLO, Hello, hello
+    target_gloss="HELLO",
+    case_sensitive=True,  # Exact case match only
     context_window=5,
 )
 ```
 
-### Filter by Tier
+### Include Signer Information
 
 ```python
-# Only search in specific annotation tiers
+# Provide signer IDs per file
+signer_ids = {
+    "video_001": "signer_A",
+    "video_002": "signer_B",
+}
+
 concordance = build_concordance(
     segments_by_file,
     target_gloss="THANK-YOU",
-    tiers=["Gloss", "DominantHand"],
     context_window=3,
+    signer_ids=signer_ids,
 )
+
+for line in concordance:
+    print(f"{line.signer_id}: {line.to_kwic_string()}")
 ```
 
 ### Multiple Targets
 
 ```python
-# Search for multiple glosses at once
 targets = ["HELLO", "HI", "GREET"]
 all_concordances = {}
 
@@ -108,23 +117,23 @@ for target in targets:
 
 ## Export Results
 
-### To DataFrame
+### To CSV
 
 ```python
-import pandas as pd
+import csv
 
-rows = []
-for line in concordance:
-    rows.append({
-        "left": " ".join(s.label for s in line.left_context),
-        "target": line.target.label,
-        "right": " ".join(s.label for s in line.right_context),
-        "source": line.source_file,
-        "time": line.timestamp,
-    })
+with open("concordance_results.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["left", "target", "right", "source", "start_time"])
 
-df = pd.DataFrame(rows)
-df.to_csv("concordance_results.csv", index=False)
+    for line in concordance:
+        writer.writerow([
+            " ".join(line.left_context),
+            line.gloss,
+            " ".join(line.right_context),
+            line.file_id,
+            line.start_time,
+        ])
 ```
 
 ### To JSON
@@ -134,11 +143,12 @@ import json
 
 results = [
     {
-        "left_context": [s.label for s in line.left_context],
-        "target": line.target.label,
-        "right_context": [s.label for s in line.right_context],
-        "source": line.source_file,
-        "timestamp": line.timestamp,
+        "left_context": line.left_context,
+        "target": line.gloss,
+        "right_context": line.right_context,
+        "source": line.file_id,
+        "start_time": line.start_time,
+        "end_time": line.end_time,
     }
     for line in concordance
 ]
@@ -161,25 +171,8 @@ curl -X POST http://localhost:8000/api/linguistic/concordance \
   }'
 ```
 
-Response:
-
-```json
-{
-  "concordance": [
-    {
-      "left": ["GOOD", "MORNING"],
-      "target": "HELLO",
-      "right": ["HOW", "ARE-YOU"],
-      "source": "annotations",
-      "time": 12.5
-    }
-  ],
-  "total_matches": 42
-}
-```
-
 ## Related Functions
 
-- `analyze_cooccurrence()` - Find collocates near target glosses
-- `extract_ngrams()` - Extract n-gram patterns
-- `lexical_statistics()` - Vocabulary frequency analysis
+- `analyze_cooccurrence()` — Find collocates near target glosses
+- `lexical_statistics()` — Vocabulary frequency analysis
+- `build_concordance()` — This function

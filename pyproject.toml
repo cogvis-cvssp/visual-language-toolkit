@@ -116,9 +116,10 @@ all = ["signlangtk[mediapipe,torch,data,metrics,analysis,vis,api,teaser,wilor,nl
 sltk = "sltk.cli.main:main"
 
 [project.urls]
-Repository = "https://github.com/ed-fish/sign-language-toolkit"
-Documentation = "https://github.com/ed-fish/sign-language-toolkit#readme"
-Issues = "https://github.com/ed-fish/sign-language-toolkit/issues"
+Repository = "https://github.com/ed-fish/Sign-Language-Toolkit"
+Documentation = "https://signlangtk.readthedocs.io/"
+Issues = "https://github.com/ed-fish/Sign-Language-Toolkit/issues"
+Changelog = "https://github.com/ed-fish/Sign-Language-Toolkit/releases"
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]

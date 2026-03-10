@@ -1,8 +1,9 @@
-site_name: SLTK
-site_description: Sign Language Toolkit for sign language video processing
-site_author: SLTK Contributors
-repo_url: https://github.com/YOUR-ORG/sltk  # TODO: Update when published
-repo_name: sltk
+site_name: SLTK — Sign Language Toolkit
+site_description: A Python library for sign language video processing — from raw video to rich, multi-tier ELAN annotation files.
+site_author: Ed Fish
+site_url: https://signlangtk.readthedocs.io/
+repo_url: https://github.com/ed-fish/Sign-Language-Toolkit
+repo_name: Sign-Language-Toolkit
 
 theme:
   name: material
@@ -63,32 +64,34 @@ nav:
     - Quick Start: getting-started/quickstart.md
     - Configuration: getting-started/configuration.md
     - Frontend: getting-started/frontend.md
+  - Tutorials:
+    - End-to-End Pipeline: tutorials/full_pipeline.md
+    - Pose Extraction: tutorials/extraction.md
+    - Sign Segmentation: tutorials/segmentation.md
+    - Gloss Spotting: tutorials/similarity.md
+    - Non-Manual Signals: tutorials/nms.md
+    - Feature Processing: tutorials/processing.md
+    - ELAN Annotation Files: tutorials/elan.md
+    - Working with Datasets: tutorials/datasets.md
+    - Concordance Analysis: tutorials/concordance.md
   - API Reference:
     - Overview: api/overview.md
     - Data Structures: api/data.md
     - Extraction: api/extraction.md
-    - Processing: api/processing.md
     - Segmentation: api/segmentation.md
-    - Analysis: api/analysis.md
     - Embedding: api/embedding.md
+    - Processing: api/processing.md
+    - Analysis: api/analysis.md
     - I/O: api/io.md
     - Metrics: api/metrics.md
-    - Visualisation: api/visualisation.md
-    - Utilities: api/utils.md
-    - REST API: api/rest-api.md
     - CLI: api/cli.md
+    - REST API: api/rest-api.md
   - Datasets:
     - Overview: datasets/overview.md
-  - Tutorials:
-    - Pose Extraction: tutorials/extraction.md
-    - Processing & Features: tutorials/processing.md
-    - Automatic Segmentation: tutorials/segmentation.md
-    - Working with Datasets: tutorials/datasets.md
-    - Similarity Search: tutorials/similarity.md
-    - ELAN Annotation Files: tutorials/elan.md
-    - Concordance Analysis: tutorials/concordance.md
 
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/your-org/sltk
+      link: https://github.com/ed-fish/Sign-Language-Toolkit
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/signlangtk/

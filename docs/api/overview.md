@@ -20,9 +20,9 @@ SLTK is organized into modules that can be used independently or chained togethe
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                              EXTRACTION / I/O                                │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐        │
-│  │ MediaPipe   │  │   Dataset   │  │  read_eaf() │  │ load_h5()   │        │
-│  │ WiLoR       │  │   Loaders   │  │ write_eaf() │  │ save_h5()   │        │
-│  │ NLF         │  │             │  │             │  │             │        │
+│  │ WiLoR       │  │   Dataset   │  │  read_eaf() │  │ load_h5()   │        │
+│  │ NLF/TEASER  │  │   Loaders   │  │ write_eaf() │  │ save_h5()   │        │
+│  │ MediaPipe   │  │             │  │             │  │             │        │
 │  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘        │
 └─────────┼────────────────┼────────────────┼────────────────┼────────────────┘
           │                │                │                │
@@ -36,22 +36,20 @@ SLTK is organized into modules that can be used independently or chained togethe
           │                │                │                │
           ▼                ▼                ▼                ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                              PROCESSING                                      │
+│                          ANALYSIS & TASKS                                    │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐        │
-│  │ Normalize   │  │  Resample   │  │   Smooth    │  │  Features   │        │
-│  │ (shoulder,  │  │  (fps, len) │  │ (gaussian,  │  │  (angles,   │        │
-│  │  hip, wrist)│  │             │  │  savgol)    │  │   velocity) │        │
-│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘        │
-└─────────┼────────────────┼────────────────┼────────────────┼────────────────┘
+│  │ Segmenta-   │  │ Embedding   │  │ NMS         │  │ Linguistic  │        │
+│  │   tion      │  │ (SignRep,   │  │ (blinks,    │  │ (KWIC,      │        │
+│  │             │  │  spotting)  │  │  nods...)   │  │  n-grams)   │        │
+│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘        │
+└─────────────────────────────────────────────────────────────────────────────┘
           │                │                │                │
           ▼                ▼                ▼                ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                          ANALYSIS & TASKS                                    │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐        │
-│  │ Linguistic  │  │ Embedding   │  │ Segmenta-   │  │  Metrics    │        │
-│  │ (KWIC,      │  │ (SignRep,   │  │   tion      │  │ (BLEU, IoU) │        │
-│  │  n-grams)   │  │  similarity)│  │             │  │             │        │
-│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘        │
+│                          OUTPUT                                              │
+│           ┌──────────────────────────────────────────────────┐              │
+│           │  Multi-tier ELAN files (.eaf)                     │              │
+│           └──────────────────────────────────────────────────┘              │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -59,87 +57,68 @@ SLTK is organized into modules that can be used independently or chained togethe
 
 | Task | Modules Used | Description |
 |------|--------------|-------------|
-| **Dataset exploration** | `data.datasets` → `analysis.linguistic` | Load dataset, compute vocabulary stats, build concordances |
-| **Feature extraction** | `extraction` → `processing` → `io.h5` | Extract poses from video, normalize, save to H5 |
-| **Sign segmentation** | `io.h5` → `segmentation` → `io.elan` | Load poses, detect boundaries, export to ELAN |
-| **Similarity search** | `extraction` → `embedding` | Embed videos, find similar signs across datasets |
-| **Model evaluation** | `data.datasets` → `metrics` | Load predictions and references, compute BLEU/WER |
+| **Pose extraction** | `extraction` → `io.h5` | Extract hand/body/face poses from video, save to H5 |
+| **Sign segmentation** | `segmentation` → `io.elan` | Detect sign boundaries from WiLoR features |
+| **Gloss spotting** | `embedding.pipeline` | Match segments to a dictionary of known signs |
+| **NMS detection** | `nms.runner` | Detect blinks, nods, shakes, mouth movements |
+| **ELAN generation** | `io.elan_roundtrip` | Build multi-tier annotation files |
+| **Linguistic analysis** | `analysis.linguistic` | Concordance, n-grams, co-occurrence |
+| **Dataset exploration** | `data.datasets` | Load WLASL, BSLCP, How2Sign, and more |
 
-## Module Overview
+## Module Reference
 
-### Core Data
-
-| Module | Description |
-|--------|-------------|
-| [`sltk.data.core`](data.md#core-data-structures) | Core data structures (PoseSequence, Segment, Sample) |
-| [`sltk.data.datasets`](data.md#datasets) | Dataset loaders for 10+ sign language datasets |
-| [`sltk.data.formats`](data.md#formats) | Pose format converters (MediaPipe, WiLoR, SMPLX) |
-
-### Pose Extraction
+### Extraction
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.extraction.mediapipe`](extraction.md#mediapipe) | MediaPipe holistic (body, hands, face) |
-| [`sltk.extraction.wilor`](extraction.md#wilor) | WiLoR 3D hand mesh with MANO parameters |
-| [`sltk.extraction.nlf`](extraction.md#nlf) | Neural Lifting Field SMPLX extraction |
-| [`sltk.extraction.uplift`](extraction.md#uplift) | 2D to 3D pose lifting |
+| [`sltk.extraction.wilor`](extraction.md) | WiLoR — 3D hand keypoints + MANO rotations |
+| [`sltk.extraction.nlf`](extraction.md) | NLF — Full-body SMPL-X pose |
+| [`sltk.extraction.teaser`](extraction.md) | TEASER — FLAME face parameters |
+| [`sltk.extraction.mediapipe`](extraction.md) | MediaPipe — Holistic (body, hands, face) |
+| [`sltk.extraction.rtmpose`](extraction.md) | RTMPose — Multi-person COCO-WholeBody |
 
-### Analysis
-
-| Module | Description |
-|--------|-------------|
-| [`sltk.analysis.linguistic`](analysis.md#linguistic-analysis) | Concordance, n-grams, co-occurrence |
-| [`sltk.analysis.clustering`](analysis.md#clustering) | Pose clustering (K-means, HDBSCAN) |
-| [`sltk.analysis.datasets`](analysis.md#dataset-analysis) | Dataset statistics and comparison |
-| [`sltk.analysis.captions`](analysis.md#caption-analysis) | Caption/subtitle analysis |
-
-### Embedding & Similarity
+### Segmentation & NMS
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.embedding.signrep`](embedding.md#signrep) | SignRep video embeddings |
-| [`sltk.embedding.similarity`](embedding.md#similarity-search) | Cross-dataset similarity search |
+| [`sltk.segmentation`](segmentation.md) | Automatic sign boundary detection |
+| [`sltk.nms`](../tutorials/nms.md) | Non-manual signal detection |
+
+### Embedding
+
+| Module | Description |
+|--------|-------------|
+| [`sltk.embedding.signrep`](embedding.md) | SignRep video embeddings |
+| [`sltk.embedding.pipeline`](embedding.md) | Gloss spotting pipeline |
 
 ### Processing
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.processing.normalization`](processing.md#normalization) | Pose normalization methods |
-| [`sltk.processing.features`](processing.md#features) | Feature extraction (angles, HaMeR) |
+| [`sltk.processing.normalization`](processing.md) | Pose normalization |
+| [`sltk.processing.features`](processing.md) | Feature computation (angles, HaMeR) |
 
 ### I/O
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.io.elan`](io.md#elan) | ELAN (.eaf) file reading and writing |
-| [`sltk.io.h5`](io.md#hdf5) | HDF5 pose file handling |
+| [`sltk.io.elan`](io.md) | Read/write ELAN (.eaf) files |
+| [`sltk.io.elan_roundtrip`](io.md) | XML-preserving ELAN document class |
+| [`sltk.io.h5`](io.md) | HDF5 pose file handling |
 
-### Segmentation
-
-| Module | Description |
-|--------|-------------|
-| [`sltk.segmentation`](segmentation.md) | Automatic sign segmentation |
-
-### Metrics
+### Analysis
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.metrics.segmentation`](metrics.md#segmentation) | Segmentation evaluation (IoU, F1) |
-| [`sltk.metrics.translation`](metrics.md#translation) | Translation metrics (BLEU, WER) |
+| [`sltk.analysis.linguistic`](analysis.md) | Concordance, n-grams, co-occurrence |
+| [`sltk.data.datasets`](../datasets/overview.md) | Dataset loaders |
 
-### Visualization
-
-| Module | Description |
-|--------|-------------|
-| [`sltk.visualisation.poses`](visualisation.md#poses) | Pose visualization |
-| [`sltk.visualisation.segments`](visualisation.md#segments) | Timeline visualization |
-
-### Utilities
+### Other
 
 | Module | Description |
 |--------|-------------|
-| [`sltk.utils.research`](utils.md) | Batch processing, export utilities |
-| [`sltk.cli`](cli.md) | Command line interface |
+| [`sltk.metrics`](metrics.md) | Evaluation metrics (IoU, BLEU, WER) |
+| [`sltk.cli`](cli.md) | Command-line interface |
 | [`sltk.api`](rest-api.md) | REST API server |
 
 ---
@@ -148,109 +127,40 @@ SLTK is organized into modules that can be used independently or chained togethe
 
 ```python
 # Core data structures
-from sltk.data import PoseSequence, Segment, SegmentList, Sample
+from sltk.data.core import PoseSequence, Segment, SegmentList, Sample
 
 # Dataset loading
 from sltk.data.datasets import get_dataset, list_datasets, WLASLDataset
 
 # Pose extraction
-from sltk.extraction import MediaPipeExtractor, WiLoRExtractor
+from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+from sltk.extraction.nlf import NLFExtractor, NLFConfig
+from sltk.extraction.teaser import TeaserExtractor, TeaserConfig
+from sltk.extraction.mediapipe import MediaPipeExtractor, MediaPipeConfig
+
+# Segmentation
+from sltk.segmentation.runner import segment_h5, get_runner
+from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation.postprocess import extract_segments
+
+# NMS detection
+from sltk.nms.runner import detect_nms, export_results
+
+# Embedding / Spotting
+from sltk.embedding.pipeline import SignRepPipeline
+from sltk.embedding.signrep import SignRepEmbedder
+
+# I/O
+from sltk.io.elan import read_eaf, write_eaf
+from sltk.io.elan_roundtrip import ElanDocument
+from sltk.io.h5 import load_poses_h5
 
 # Analysis
 from sltk.analysis import build_concordance, analyze_cooccurrence, lexical_statistics
 
-# Embedding
-from sltk.embedding import SignRepEmbedder, SimilaritySearch
-
-# I/O
-from sltk.io import read_eaf, write_eaf, load_poses_h5, save_poses_h5
-
 # Processing
-from sltk.processing import normalize, resample
-
-# Segmentation
-from sltk.segmentation import SignSegmenter, segment_video
-
-# Metrics
-from sltk.metrics import segment_iou, compute_wer
-
-# Visualization
-from sltk.visualisation import plot_poses, plot_timeline
-```
-
----
-
-## Common Patterns
-
-### Loading a Dataset
-
-```python
-from sltk.data.datasets import get_dataset, list_datasets
-
-# List available datasets
-print(list_datasets())
-# ['wlasl', 'asl_citizen', 'bslcp', 'bobsl', 'how2sign', ...]
-
-# Load a dataset
-dataset = get_dataset("wlasl", root="/path/to/wlasl", split="train")
-
-# Access samples
-for sample in dataset:
-    print(f"{sample.id}: {sample.glosses}")
-```
-
-### Extracting Poses
-
-```python
-from sltk.extraction import MediaPipeExtractor
-
-# Initialize and load model
-extractor = MediaPipeExtractor()
-extractor.load_model()
-
-# Extract from video
-result = extractor.extract_from_video("video.mp4")
-poses = result.poses  # PoseSequence
-
-# Save poses
-poses.save("output.h5")
-```
-
-### Running Linguistic Analysis
-
-```python
-from sltk.analysis import build_concordance, lexical_statistics
-from sltk.io import read_eaf
-
-# Load annotations
-segments_by_file = {}
-for eaf_file in eaf_files:
-    segments_by_file[eaf_file.stem] = list(read_eaf(eaf_file))
-
-# Build concordance
-concordance = build_concordance(segments_by_file, "HELLO", context_window=3)
-
-# Get vocabulary statistics
-stats = lexical_statistics(segments_by_file)
-print(f"Vocabulary: {stats.vocabulary_size} types, {stats.total_tokens} tokens")
-```
-
-### Similarity Search
-
-```python
-from sltk.embedding import SignRepEmbedder, SimilaritySearch
-
-# Initialize
-embedder = SignRepEmbedder()
-search = SimilaritySearch(embedder)
-
-# Index a dataset
-search.index_dataset(dataset)
-
-# Find similar signs
-matches = search.find_similar("query.mp4", top_k=10)
-for match in matches:
-    print(f"{match.sample_id}: {match.score:.3f}")
+from sltk.processing.features import compute_hamer_features
+from sltk.processing.normalization import normalize_poses
 ```
 
 ---
@@ -266,24 +176,3 @@ uvicorn sltk.api.main:app --port 8000
 Access interactive documentation at `http://localhost:8000/docs`.
 
 See [REST API Reference](rest-api.md) for endpoint details.
-
----
-
-## Command Line Interface
-
-```bash
-# Convert formats
-sltk convert input.npy output.h5 --from mediapipe --to h5
-
-# Evaluate predictions
-sltk evaluate predictions.eaf references.eaf --task segmentation
-
-# File info
-sltk info poses.h5
-
-# ELAN conversion
-sltk to-elan segments.json -o output.eaf
-sltk from-elan annotations.eaf -o segments.json
-```
-
-See [CLI Reference](cli.md) for all commands

@@ -1,337 +1,152 @@
-# Processing Tutorial
+# Feature Processing
 
-This tutorial covers pose normalization and feature extraction for sign language analysis.
+This tutorial covers computing pose features from H5 files and normalizing pose data for analysis and model input.
 
-## Overview
+## Feature Representations
 
-Processing typically involves:
+SLTK computes several feature representations from extracted pose data:
 
-1. **Normalization**: Center and scale poses for consistency
-2. **Resampling**: Adjust frame rate or fixed length
-3. **Smoothing**: Reduce noise in pose data
-4. **Feature Extraction**: Compute angles and model-compatible features
+| Feature | Dims | Input | Used By |
+|---------|------|-------|---------|
+| WiLoR segmenter features | 192 | WiLoR H5 | Transformer segmenter |
+| Angle features | 104 | Body + hand poses | General analysis |
+| HaMeR features | 288 | WiLoR MANO params | Hand representation |
+| Body angles from SMPLX | 22 | NLF H5 | Body analysis |
+| SignRep embeddings | 768 | Raw video | Spotting, similarity |
+
+## WiLoR Segmenter Features (192-dim)
+
+The segmenter's input features are computed from WiLoR MANO rotation matrices, converted to axis-angle and concatenated for both hands.
+
+```python
+from sltk.segmentation.h5_loader import h5_to_features
+
+features = h5_to_features("video_wilor.h5")
+print(f"Shape: {features.shape}")  # (T, 192)
+# = 2 hands x 16 joints x 6 axis-angle params
+```
+
+This is what you pass to `runner.predict()` for segmentation.
+
+## Angle Features (104-dim)
+
+Body joint angles (22) + hand Euler angles from MANO rotations (41 per hand):
+
+```python
+from sltk.processing.features import compute_angle_features
+
+angles = compute_angle_features(
+    body_poses,            # (T, 33, 3) from MediaPipe or NLF
+    right_hand_poses,      # (T, 21, 3)
+    left_hand_poses,       # (T, 21, 3)
+    mano_right=mano_right, # optional: MANO params dict
+    mano_left=mano_left,   # optional: MANO params dict
+)
+print(f"Angle features: {angles.shape}")  # (T, 104)
+```
+
+## Body Angles from SMPL-X (22-dim)
+
+If you only have NLF SMPL-X data:
+
+```python
+from sltk.processing.features import compute_body_angles_from_smplx
+
+body_angles = compute_body_angles_from_smplx(smplx_joints)  # (T, 55, 3) → (T, 22)
+```
+
+## HaMeR Features (288-dim)
+
+Flattened MANO rotation matrices for hand representation. Takes the raw MANO arrays from the WiLoR H5 file:
+
+```python
+from sltk.processing.features import compute_hamer_features
+
+# Each hand needs global_orient (T, 1, 3, 3) and hand_pose (T, 15, 3, 3)
+hamer = compute_hamer_features(
+    mano_global_orient_right,
+    mano_hand_pose_right,
+    mano_global_orient_left,
+    mano_hand_pose_left,
+)
+print(f"HaMeR features: {hamer.shape}")  # (T, 288)
+# = 2 x (135 hand_pose + 9 global_orient)
+```
+
+## Loading Combined Features from H5
+
+Load and compute features directly from H5 file pairs:
+
+```python
+from sltk.processing.features import load_features_from_h5
+
+# From MediaPipe body + WiLoR hands
+angles, hamer = load_features_from_h5("video_mediapipe.h5", "video_wilor.h5")
+# angles: (T, 104), hamer: (T, 288)
+```
+
+```python
+from sltk.processing.features import load_features_from_nlf_wilor
+
+# From NLF body + WiLoR hands
+angles, hamer = load_features_from_nlf_wilor("video_nlf.h5", "video_wilor.h5")
+```
+
+## Saving Features
+
+```python
+from sltk.processing.features import save_features
+
+save_features(
+    angle_features=angles,
+    hamer_features=hamer,
+    angles_path="features/angles/video.pt",
+    hamer_path="features/hamer/video.lzma",
+)
+# Supports .pt (PyTorch), .npy (NumPy), and .lzma formats
+```
 
 ## Pose Normalization
-
-### Center on Body Part
-
-```python
-from sltk.processing import shoulder_center, hip_center, wrist_center
-from sltk.io import load_poses_h5
-
-# Load poses
-poses = load_poses_h5("video_mediapipe.h5")
-
-# Center on mid-shoulder point
-centered = shoulder_center(poses)
-
-# Alternative centering points
-centered = hip_center(poses)        # Center on hips
-centered = wrist_center(poses)      # Center on wrist (for hands)
-```
-
-### Scale Normalization
-
-```python
-from sltk.processing import scale_to_unit_torso, scale_to_unit_shoulders
-
-# Scale so torso length = 1
-scaled = scale_to_unit_torso(poses)
-
-# Or scale so shoulder width = 1
-scaled = scale_to_unit_shoulders(poses)
-
-# For hand poses
-from sltk.processing import scale_to_unit_palm
-hand_scaled = scale_to_unit_palm(hand_poses)
-```
 
 ### Full Normalization
 
 ```python
-from sltk.processing import normalize_poses
+from sltk.processing.normalization import normalize_poses
 
-# Apply multiple normalizations
 normalized = normalize_poses(
     poses,
-    center="shoulder",      # "shoulder", "hip", "nose"
-    scale="unit_torso",     # "unit_torso", "unit_arm", None
-    align_facing=True,      # Rotate to face camera
+    method="shoulder_centered",  # or "hip_centered", "face_centered", "wrist_centered"
+    scale="unit_torso",          # or "unit_shoulders", "unit_palm", "none"
+    align_facing=True,
 )
 ```
 
-### Face Direction Alignment
+### Individual Operations
 
 ```python
-from sltk.processing import align_facing_direction
-
-# Rotate all frames to face forward
-aligned = align_facing_direction(poses)
+from sltk.processing.normalization import (
+    scale_to_unit_torso,
+    scale_to_unit_shoulders,
+    scale_to_unit_palm,
+    align_facing_direction,
+    compute_velocity,
+    compute_acceleration,
+)
 ```
 
-## Resampling
-
-### Change Frame Rate
-
-```python
-from sltk.io import load_poses_h5
-
-poses = load_poses_h5("video.h5")  # 30 FPS
-print(f"Original: {poses.num_frames} frames at {poses.fps} FPS")
-
-# Resample to 25 FPS
-resampled = poses.resample(target_fps=25.0)
-print(f"Resampled: {resampled.num_frames} frames at {resampled.fps} FPS")
-```
-
-### Fixed Length
-
-```python
-# Resample to exactly 64 frames (for model input)
-fixed = poses.resample(num_frames=64)
-print(f"Fixed length: {fixed.num_frames} frames")
-```
-
-### Interpolation Methods
-
-```python
-# Linear interpolation (default)
-resampled = poses.resample(target_fps=25.0, method="linear")
-
-# Cubic interpolation (smoother)
-resampled = poses.resample(target_fps=25.0, method="cubic")
-```
-
-## Smoothing
-
-### Gaussian Smoothing
-
-```python
-from sltk.io import load_poses_h5
-
-poses = load_poses_h5("noisy_poses.h5")
-
-# Apply Gaussian smoothing
-smoothed = poses.smooth(method="gaussian", sigma=1.0)
-```
-
-### Moving Average
-
-```python
-# Moving average smoothing
-smoothed = poses.smooth(method="moving_average", window_size=5)
-```
-
-### Savitzky-Golay Filter
-
-```python
-# Savitzky-Golay filter (preserves peaks)
-smoothed = poses.smooth(method="savgol", window_size=7, order=3)
-```
+Note: The individual scaling/centering functions take raw `np.ndarray` data and a `keypoint_indices` dict. For most use cases, use `normalize_poses()` which handles this automatically from the `PoseSequence` format.
 
 ## Motion Features
 
-### Velocity
-
 ```python
-from sltk.processing import compute_velocity
+from sltk.processing.normalization import compute_velocity, compute_acceleration
 
-# Compute frame-to-frame velocity
-velocity = compute_velocity(poses)
-print(f"Velocity shape: {velocity.shape}")  # (T-1, num_keypoints, 3)
-```
-
-### Acceleration
-
-```python
-from sltk.processing import compute_acceleration
-
-acceleration = compute_acceleration(poses)
-print(f"Acceleration shape: {acceleration.shape}")  # (T-2, num_keypoints, 3)
-```
-
-## Feature Extraction
-
-### Joint Angles
-
-Extract angles between joints:
-
-```python
-from sltk.processing import compute_body_angles, compute_hand_angles
-
-# Body angles (22 angles)
-body_angles = compute_body_angles(body_poses)
-print(f"Body angles: {body_angles.shape}")  # (T, 22)
-
-# Hand angles (41 angles per hand)
-hand_angles = compute_hand_angles(hand_poses)
-print(f"Hand angles: {hand_angles.shape}")  # (T, 41)
-```
-
-### Combined Angle Features
-
-```python
-from sltk.processing import compute_angle_features
-import numpy as np
-
-# Full angle feature vector
-angle_features = compute_angle_features(
-    body_poses,
-    right_hand_poses,
-    left_hand_poses,
-)
-print(f"Angle features: {angle_features.shape}")  # (T, 104)
-```
-
-### HaMeR Features
-
-Extract HaMeR-compatible features for segmentation:
-
-```python
-from sltk.processing import compute_hamer_features
-
-# Requires WiLoR poses
-hamer_features = compute_hamer_features(wilor_poses)
-print(f"HaMeR features: {hamer_features.shape}")  # (T, 288)
-```
-
-### Saving Features
-
-```python
-from sltk.processing import save_features
-
-save_features(
-    angle_features=angle_features,
-    hamer_features=hamer_features,
-    angles_path="features/angles/video.pt",
-    hamer_path="features/hamer/video.lzma",
-)
-```
-
-### Loading Features
-
-```python
-from sltk.processing import load_features_from_h5
-
-# Load features computed from H5 files
-angle_features, hamer_features = load_features_from_h5(
-    mediapipe_path="poses/video_mediapipe.h5",
-    wilor_path="poses/video_wilor.h5",
-)
-```
-
-## Complete Processing Pipeline
-
-```python
-from sltk.io import load_poses_h5
-from sltk.processing import (
-    normalize_poses,
-    compute_angle_features,
-    compute_hamer_features,
-    save_features,
-)
-from pathlib import Path
-
-def process_video_features(
-    mediapipe_path: str,
-    wilor_path: str,
-    output_dir: str,
-    target_fps: float = 25.0,
-):
-    """Full feature extraction pipeline."""
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    stem = Path(mediapipe_path).stem.replace("_mediapipe", "")
-
-    # Load poses
-    mp_poses = load_poses_h5(mediapipe_path)
-    wilor_poses = load_poses_h5(wilor_path)
-
-    # Normalize
-    mp_poses = normalize_poses(
-        mp_poses,
-        center="shoulder",
-        scale="unit_torso",
-    )
-
-    # Resample to consistent frame rate
-    if mp_poses.fps != target_fps:
-        mp_poses = mp_poses.resample(target_fps=target_fps)
-
-    # Smooth to reduce noise
-    mp_poses = mp_poses.smooth(method="gaussian", sigma=0.5)
-
-    # Extract features
-    angle_features = compute_angle_features(
-        mp_poses.body_poses,
-        mp_poses.right_hand_poses,
-        mp_poses.left_hand_poses,
-    )
-
-    hamer_features = compute_hamer_features(wilor_poses)
-
-    # Save
-    save_features(
-        angle_features=angle_features,
-        hamer_features=hamer_features,
-        angles_path=output_dir / "angles" / f"{stem}.pt",
-        hamer_path=output_dir / "hamer" / f"{stem}.lzma",
-    )
-
-    return angle_features, hamer_features
-
-# Usage
-angle_feat, hamer_feat = process_video_features(
-    "poses/video_mediapipe.h5",
-    "poses/video_wilor.h5",
-    "features/",
-)
-```
-
-## Training Data Preparation
-
-```python
-from sltk.io import load_poses_h5
-from sltk.processing import normalize_poses
-import numpy as np
-
-def prepare_training_sample(poses, target_frames=64):
-    """Prepare a single sample for model training."""
-    # Normalize
-    poses = normalize_poses(
-        poses,
-        center="shoulder",
-        scale="unit_torso",
-    )
-
-    # Smooth
-    poses = poses.smooth(method="gaussian", sigma=0.5)
-
-    # Fixed length
-    poses = poses.resample(num_frames=target_frames)
-
-    # Flatten for model input
-    features = poses.data.reshape(target_frames, -1)
-
-    return features.astype(np.float32)
-
-# Batch preparation
-def prepare_dataset(pose_files, target_frames=64):
-    """Prepare entire dataset."""
-    samples = []
-
-    for pose_file in pose_files:
-        poses = load_poses_h5(pose_file)
-        features = prepare_training_sample(poses, target_frames)
-        samples.append(features)
-
-    return np.stack(samples)  # (N, T, D)
+velocity = compute_velocity(poses)         # PoseSequence → (T-1, N, C)
+acceleration = compute_acceleration(poses) # PoseSequence → (T-2, N, C)
 ```
 
 ## Next Steps
 
-After processing:
-
-1. **Automatic segmentation**: Use features for sign boundary detection
-2. **Similarity search**: Compute embeddings for retrieval
-3. **Model training**: Use normalized features for classification
+- [Segment signs](segmentation.md) using the 192-dim WiLoR features
+- [Spot glosses](similarity.md) using SignRep 768-dim embeddings
+- [Build a full pipeline](full_pipeline.md) from extraction to ELAN
