@@ -1,9 +1,10 @@
-"""TEASER face processor: YOLO detection + crop/warp + TeaserEncoder.
+"""TEASER face processor: MediaPipe detection + crop/warp + TeaserEncoder.
 
 Analogous to ``wilor_deps/wilor_processor.py`` — bundles detection,
 pre-processing, and encoding into a single ``process_frames`` call.
 
-Ported from TEASER ``demo_video.py``.
+Ported from TEASER ``demo_video.py``.  Uses MediaPipe FaceLandmarker for
+face detection (matching the original TEASER implementation) instead of YOLO.
 """
 
 from __future__ import annotations
@@ -23,12 +24,12 @@ logger = logging.getLogger(__name__)
 # Config
 # ---------------------------------------------------------------------------
 
+
 @dataclass
 class TeaserProcessorConfig:
     """Configuration for :class:`TeaserProcessorOptimized`."""
 
     checkpoint_path: str = ""
-    face_detector_path: str = ""
     input_image_size: int = 224
     crop_scale: float = 1.4
     detection_confidence: float = 0.5
@@ -39,16 +40,17 @@ class TeaserProcessorConfig:
 # Batched crop / warp helpers  (GPU, no loops)
 # ---------------------------------------------------------------------------
 
+
 def crop_face_batched(
     landmarks: torch.Tensor,
     scale: float = 1.0,
     image_size: int = 224,
 ) -> torch.Tensor:
-    """Compute similarity-transform matrices from bounding-box corners.
+    """Compute similarity-transform matrices from landmark bounding boxes.
 
     Args:
-        landmarks: ``(B, N, 2)`` — either 5-point face landmarks or 2-corner
-            bounding boxes ``(B, 2, 2)`` from YOLO ``xyxy`` reshaped.
+        landmarks: ``(B, N, 2)`` — face landmarks or 2-corner
+            bounding boxes ``(B, 2, 2)`` reshaped.
         scale: Padding scale factor (1.4 is standard for TEASER).
         image_size: Output crop size.
 
@@ -136,6 +138,7 @@ def warp_batched(
 # IoU helper
 # ---------------------------------------------------------------------------
 
+
 def _box_iou(box_a: torch.Tensor, box_b: torch.Tensor) -> float:
     """Compute IoU between two ``(4,)`` xyxy boxes on CPU."""
     x1 = max(float(box_a[0]), float(box_b[0]))
@@ -150,27 +153,108 @@ def _box_iou(box_a: torch.Tensor, box_b: torch.Tensor) -> float:
 
 
 # ---------------------------------------------------------------------------
+# MediaPipe face detector
+# ---------------------------------------------------------------------------
+
+
+def _init_mediapipe_detector(confidence: float = 0.5):
+    """Create a MediaPipe FaceLandmarker (downloads model automatically)."""
+    import mediapipe as mp
+    from mediapipe.tasks.python import vision
+
+    base_options = mp.tasks.python.BaseOptions(
+        model_asset_path=_get_mediapipe_model_path(),
+    )
+    options = vision.FaceLandmarkerOptions(
+        base_options=base_options,
+        output_face_blendshapes=False,
+        output_facial_transformation_matrixes=False,
+        num_faces=1,
+        min_face_detection_confidence=confidence,
+        min_face_presence_confidence=confidence,
+    )
+    return vision.FaceLandmarker.create_from_options(options)
+
+
+def _get_mediapipe_model_path() -> str:
+    """Return path to face_landmarker.task, downloading if needed."""
+    import os
+    from pathlib import Path
+
+    # Check common locations
+    cache_dir = Path(
+        os.environ.get("SLTK_WEIGHTS_DIR", Path.home() / ".cache" / "sltk" / "weights")
+    )
+    cached = cache_dir / "face_landmarker.task"
+    if cached.exists():
+        return str(cached)
+
+    # Download from Google Storage (official MediaPipe model)
+    url = (
+        "https://storage.googleapis.com/mediapipe-models/"
+        "face_landmarker/face_landmarker/float16/latest/face_landmarker.task"
+    )
+    logger.info("Downloading MediaPipe face_landmarker.task...")
+    cached.parent.mkdir(parents=True, exist_ok=True)
+
+    import urllib.request
+
+    urllib.request.urlretrieve(url, str(cached))
+    logger.info("Saved to %s", cached)
+    return str(cached)
+
+
+def _detect_face_mediapipe(
+    detector,
+    frame_rgb: np.ndarray,
+) -> np.ndarray | None:
+    """Run MediaPipe face detection on a single RGB frame.
+
+    Args:
+        detector: MediaPipe FaceLandmarker instance.
+        frame_rgb: ``(H, W, 3)`` uint8 RGB.
+
+    Returns:
+        ``(478, 2)`` pixel-coordinate landmarks, or None if no face found.
+    """
+    import mediapipe as mp
+
+    mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_rgb)
+    result = detector.detect(mp_image)
+
+    if not result.face_landmarks:
+        return None
+
+    h, w = frame_rgb.shape[:2]
+    lm = result.face_landmarks[0]
+    landmarks = np.array(
+        [[l.x * w, l.y * h] for l in lm],
+        dtype=np.float32,
+    )
+    return landmarks
+
+
+# ---------------------------------------------------------------------------
 # Processor
 # ---------------------------------------------------------------------------
 
+
 class TeaserProcessorOptimized:
-    """Bundles YOLOv8 face detection and TeaserEncoder inference.
+    """Bundles MediaPipe face detection and TeaserEncoder inference.
 
     Usage::
 
-        cfg = TeaserProcessorConfig(checkpoint_path=..., face_detector_path=...)
+        cfg = TeaserProcessorConfig(checkpoint_path=...)
         proc = TeaserProcessorOptimized(cfg, torch.device("cuda:0"))
-        results = proc.process_frames(frames_tensor, frame_indices)
+        results = proc.process_frames(frames_list, frame_indices)
     """
 
     def __init__(self, config: TeaserProcessorConfig, device: torch.device) -> None:
         self.config = config
         self.device = device
 
-        # --- Load YOLOv8 face detector ---
-        from ultralytics import YOLO
-
-        self.detector = YOLO(config.face_detector_path).to(device)
+        # --- Load MediaPipe face detector ---
+        self.detector = _init_mediapipe_detector(config.detection_confidence)
 
         # --- Load TeaserEncoder ---
         from sltk.extraction.teaser_deps.teaser_encoder import TeaserEncoder
@@ -185,7 +269,9 @@ class TeaserProcessorOptimized:
         }
         self.model.load_state_dict(encoder_state)
         self.model.eval()
-        logger.info("TEASER encoder loaded (%d params)", sum(p.numel() for p in self.model.parameters()))
+        logger.info(
+            "TEASER encoder loaded (%d params)", sum(p.numel() for p in self.model.parameters())
+        )
 
     # -----------------------------------------------------------------------
     # Main entry point
@@ -220,38 +306,37 @@ class TeaserProcessorOptimized:
 
         prev_box: torch.Tensor | None = None
 
-        # --- YOLO detection on all frames at once ---
-        with torch.no_grad():
-            detections = self.detector(frames, verbose=False)
-
-        # --- Per-frame: select best face, track via IoU ---
+        # --- MediaPipe detection per frame ---
         valid_indices: list[int] = []
         valid_frames: list[np.ndarray] = []
         selected_boxes: list[torch.Tensor] = []
         selected_scores: list[torch.Tensor] = []
 
-        for i, result in enumerate(detections):
-            if len(result.boxes) == 0:
+        for i, frame_bgr in enumerate(frames):
+            frame_rgb = frame_bgr[:, :, ::-1].copy()  # BGR → RGB
+            landmarks = _detect_face_mediapipe(self.detector, frame_rgb)
+
+            if landmarks is None:
                 continue
 
-            if len(result.boxes) == 1:
-                best_idx = 0
-            elif prev_box is None:
-                best_idx = int(torch.argmax(result.boxes.conf))
-            else:
-                # IoU tracking — pick box closest to previous
-                ious = [
-                    _box_iou(prev_box, result.boxes.xyxy[j].detach().cpu())
-                    for j in range(len(result.boxes))
-                ]
-                best_idx = int(np.argmax(ious))
+            # Convert landmarks to xyxy bounding box
+            x_min, y_min = landmarks.min(axis=0)
+            x_max, y_max = landmarks.max(axis=0)
+            box = torch.tensor([x_min, y_min, x_max, y_max], dtype=torch.float32)
 
-            box = result.boxes.xyxy[best_idx].detach().cpu()
-            score = result.boxes.conf[best_idx].detach().cpu()
+            # IoU tracking for multi-face consistency (shouldn't happen with
+            # num_faces=1, but kept for robustness)
+            if prev_box is not None:
+                iou = _box_iou(prev_box, box)
+                # If IoU is very low, face might have jumped — still accept
+                # since MediaPipe returns only 1 face
+                _ = iou  # kept for future multi-face support
+
+            score = torch.tensor(1.0)  # MediaPipe doesn't expose per-detection scores
             prev_box = box
 
             valid_indices.append(i)
-            valid_frames.append(frames[i])
+            valid_frames.append(frame_bgr)
             selected_boxes.append(box)
             selected_scores.append(score)
             successful_frames.append(frame_indices[i])
@@ -259,7 +344,7 @@ class TeaserProcessorOptimized:
         if len(valid_indices) == 0:
             return self._empty_results(total_frames)
 
-        # --- Crop & warp ---
+        # --- Crop & warp using landmark bounding boxes ---
         boxes_tensor = torch.stack(selected_boxes).reshape(-1, 2, 2).to(self.device)
         tforms = crop_face_batched(
             boxes_tensor,
@@ -296,9 +381,16 @@ class TeaserProcessorOptimized:
 
         # --- Assemble results ---
         return self._assemble_results(
-            all_jaw, all_expr, all_eyelid, all_shape,
-            all_pose, all_cam, all_boxes, all_scores,
-            successful_frames, total_frames,
+            all_jaw,
+            all_expr,
+            all_eyelid,
+            all_shape,
+            all_pose,
+            all_cam,
+            all_boxes,
+            all_scores,
+            successful_frames,
+            total_frames,
         )
 
     # -----------------------------------------------------------------------

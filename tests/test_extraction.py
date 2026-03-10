@@ -367,13 +367,11 @@ class TestTeaserExtractor:
 
         config = TeaserConfig(
             checkpoint_path="/path/to/Teaser.pt",
-            face_detector_path="/path/to/face.pt",
             input_image_size=224,
             crop_scale=1.4,
         )
 
         assert config.checkpoint_path == "/path/to/Teaser.pt"
-        assert config.face_detector_path == "/path/to/face.pt"
         assert config.input_image_size == 224
         assert config.crop_scale == 1.4
 
@@ -398,12 +396,11 @@ class TestTeaserExtractor:
             extractor.load_model()
 
     @pytest.mark.skipif(not _check_torch_available(), reason="torch not installed")
-    def test_face_detector_fallback_to_ultralytics(self):
-        """Test that missing face_detector_path falls back to yolov8n-face.pt."""
+    def test_load_model_uses_mediapipe(self):
+        """Test that load_model creates processor without face_detector_path."""
         from sltk.extraction.teaser import TeaserConfig, TeaserExtractor
 
         config = TeaserConfig(checkpoint_path="/path/to/Teaser.pt")
-        config.face_detector_path = None
         extractor = TeaserExtractor(config)
 
         # Mock teaser_deps module in sys.modules to avoid importing torch
@@ -422,10 +419,10 @@ class TestTeaserExtractor:
         ):
             extractor.load_model()
 
-            # The config passed to TeaserProcessorConfig should have the fallback
+            # Processor config should NOT have face_detector_path
             call_kwargs = mock_cfg_cls.call_args
             assert call_kwargs is not None
-            assert call_kwargs.kwargs.get("face_detector_path") == "yolov8n-face.pt"
+            assert "face_detector_path" not in call_kwargs.kwargs
 
     def test_bundled_weights_resolved(self):
         """Test that bundled/cached weights are automatically resolved."""

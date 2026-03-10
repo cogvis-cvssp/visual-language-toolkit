@@ -51,8 +51,6 @@ class TeaserConfig(ExtractionConfig):
     Attributes:
         checkpoint_path: Path to TEASER encoder checkpoint.  Auto-resolved
             from bundled weights / HF Hub if ``None``.
-        face_detector_path: Path to YOLOv8 face detector.  Auto-resolved
-            if ``None``.
         input_image_size: Input resolution for the TEASER encoder in pixels.
             Must be 224 for the pretrained model.
         crop_scale: Factor by which the detected face bounding box is
@@ -64,7 +62,6 @@ class TeaserConfig(ExtractionConfig):
     """
 
     checkpoint_path: str | None = None
-    face_detector_path: str | None = None
 
     input_image_size: int = 224
     crop_scale: float = 1.4
@@ -79,11 +76,6 @@ class TeaserConfig(ExtractionConfig):
             bundled = get_weight_path("teaser_checkpoint")
             if bundled:
                 self.checkpoint_path = str(bundled)
-
-        if self.face_detector_path is None:
-            bundled = get_weight_path("teaser_face_detector")
-            if bundled:
-                self.face_detector_path = str(bundled)
 
 
 # ---------------------------------------------------------------------------
@@ -116,15 +108,14 @@ class TeaserExtractor(PoseExtractor):
     # -------------------------------------------------------------------
 
     def load_model(self, **kwargs: Any) -> None:
-        """Load YOLOv8 face detector and TeaserEncoder.
+        """Load MediaPipe face detector and TeaserEncoder.
 
         The TEASER encoder checkpoint (~360 MB) is auto-downloaded from
-        HuggingFace Hub on first use.  The YOLOv8 face detector falls
-        back to ``yolov8n-face.pt`` (auto-downloaded by ultralytics) if
-        no explicit path is set.
+        HuggingFace Hub on first use.  Face detection uses MediaPipe
+        FaceLandmarker (auto-downloaded), matching the original TEASER
+        implementation.
         """
         checkpoint_path = kwargs.get("checkpoint_path", self.config.checkpoint_path)
-        face_detector_path = kwargs.get("face_detector_path", self.config.face_detector_path)
 
         if checkpoint_path is None:
             raise ConfigurationError(
@@ -132,13 +123,6 @@ class TeaserExtractor(PoseExtractor):
                 "from HuggingFace Hub. Set SLTK_AUTO_DOWNLOAD=1 to skip "
                 "the prompt, or set SLTK_TEASER_CHECKPOINT=/path/to/Teaser.pt"
             )
-        if face_detector_path is None:
-            # Fall back to ultralytics auto-download
-            logger.info(
-                "No face detector path configured — using yolov8n-face.pt "
-                "(ultralytics will download automatically if needed)"
-            )
-            face_detector_path = "yolov8n-face.pt"
 
         try:
             from sltk.extraction.teaser_deps import (
@@ -155,7 +139,6 @@ class TeaserExtractor(PoseExtractor):
 
         proc_config = TeaserProcessorConfig(
             checkpoint_path=checkpoint_path,
-            face_detector_path=face_detector_path,
             input_image_size=self.config.input_image_size,
             crop_scale=self.config.crop_scale,
             detection_confidence=self.config.confidence_threshold,

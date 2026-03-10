@@ -2,11 +2,6 @@
 
 from __future__ import annotations
 
-from sltk.extraction.teaser_deps.teaser_processor import (
-    TeaserProcessorConfig,
-    TeaserProcessorOptimized,
-)
-
 __all__ = [
     "TeaserProcessorConfig",
     "TeaserProcessorOptimized",
@@ -15,7 +10,14 @@ __all__ = [
 
 
 def __getattr__(name: str) -> object:
-    """Lazy-load FLAME subpackage to avoid heavy imports at package init."""
+    """Lazy-load to avoid heavy imports (torch, mediapipe) at package init."""
+    if name in ("TeaserProcessorConfig", "TeaserProcessorOptimized"):
+        from sltk.extraction.teaser_deps.teaser_processor import (
+            TeaserProcessorConfig,
+            TeaserProcessorOptimized,
+        )
+
+        return locals()[name]
     if name == "FLAMEProcessor":
         from sltk.extraction.teaser_deps.flame.processor import FLAMEProcessor
 
