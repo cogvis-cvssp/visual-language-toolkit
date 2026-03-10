@@ -71,6 +71,7 @@ WEIGHT_PATHS_RELATIVE = {
     "signrep_checkpoint": "signrep/ckpt.pt",
     "segmentor": "segmentor/segmentor_v2.ckpt",
     "segmentor_v2": "segmentor/segmentor_v2.ckpt",
+    "teaser_checkpoint": "Teaser.pt",
 }
 
 # Default paths within the bundled weights directory

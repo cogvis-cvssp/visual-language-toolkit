@@ -2,6 +2,11 @@
 SLTK Command Line Interface.
 
 Usage:
+    sltk extract <backend> <video> [-o output.h5]
+    sltk segment <wilor.h5> [-o segments.json]
+    sltk spot <video> -s segments.json -D dict/
+    sltk nms <teaser.h5> [--nlf nlf.h5] [--video video.mp4]
+    sltk pipeline <video> [-o output_dir/]
     sltk convert <input> <output> --from <format> --to <format>
     sltk evaluate <predictions> <references> --task <task>
     sltk to-elan <input> --output <output.eaf>
@@ -795,6 +800,544 @@ def annotation_info(path):
         raise
     except Exception as e:
         raise click.ClickException(f"Failed to read annotation info: {e}")
+
+
+# =============================================================================
+# Extraction Commands
+# =============================================================================
+
+EXTRACTOR_BACKENDS = ["wilor", "nlf", "teaser"]
+
+
+@main.command("extract")
+@click.argument("backend", type=click.Choice(EXTRACTOR_BACKENDS))
+@click.argument("video", type=click.Path(exists=True))
+@click.option("--output", "-o", type=click.Path(), default=None, help="Output H5 path (default: <stem>_<backend>.h5)")
+@click.option("--device", "-d", default="cuda:0", help="Torch device (default: cuda:0)")
+@click.option("--batch-size", "-b", type=int, default=None, help="Frames per GPU batch")
+@click.option("--compile", is_flag=True, default=False, help="Enable torch.compile (slow first run)")
+def extract(backend, video, output, device, batch_size, compile):
+    """Extract poses from video.
+
+    \b
+    Backends:
+      wilor   - 3D hand keypoints + MANO rotations (~2.5 GB weights)
+      nlf     - 55 SMPL-X body joints + params (~540 MB weights)
+      teaser  - FLAME face parameters (~360 MB weights)
+
+    \b
+    Examples:
+      sltk extract wilor video.mp4
+      sltk extract wilor video.mp4 -o hands.h5
+      sltk extract teaser video.mp4 --device cpu
+    """
+    import torch
+
+    video_path = Path(video)
+    if output is None:
+        output = str(video_path.with_name(f"{video_path.stem}_{backend}.h5"))
+
+    click.echo(f"Extracting {backend} from {video_path.name}...")
+
+    try:
+        if backend == "wilor":
+            from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
+
+            config = WiLoRConfig(device=device, use_compile=compile)
+            if batch_size is not None:
+                config.img_batch_size = batch_size
+            with WiLoRExtractor(config) as ext:
+                ext.load_model()
+                result = ext.extract_from_video(video, output)
+
+        elif backend == "nlf":
+            from sltk.extraction.nlf import NLFConfig, NLFExtractor
+
+            config = NLFConfig(device=device)
+            if batch_size is not None:
+                config.img_batch_size = batch_size
+            with NLFExtractor(config) as ext:
+                ext.load_model()
+                result = ext.extract_from_video(video, output)
+
+        elif backend == "teaser":
+            from sltk.extraction.teaser import TeaserConfig, TeaserExtractor
+
+            config = TeaserConfig(device=device)
+            if batch_size is not None:
+                config.img_batch_size = batch_size
+            with TeaserExtractor(config) as ext:
+                ext.load_model()
+                result = ext.extract_from_video(video, output)
+
+        torch.cuda.empty_cache()
+
+        click.echo(f"  Frames:     {result.num_frames}")
+        click.echo(f"  Detections: {result.num_detections}")
+        click.echo(f"  FPS:        {result.fps}")
+        click.echo(f"  Output:     {output}")
+
+    except FileNotFoundError as e:
+        raise click.ClickException(str(e))
+    except RuntimeError as e:
+        if "CUDA" in str(e) or "out of memory" in str(e):
+            raise click.ClickException(
+                f"GPU error: {e}\nTry reducing --batch-size or using --device cpu"
+            )
+        raise click.ClickException(f"Extraction failed: {e}")
+    except Exception as e:
+        raise click.ClickException(f"Extraction failed: {e}")
+
+
+# =============================================================================
+# Segmentation Command
+# =============================================================================
+
+
+_VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".webm", ".mpg", ".mpeg"}
+
+
+@main.command("segment")
+@click.argument("input_path", type=click.Path(exists=True))
+@click.option("--output", "-o", type=click.Path(), default=None, help="Output path (.json, .eaf, or .pt)")
+@click.option("--format", "-f", "output_format", type=click.Choice(["json", "elan", "pt"]), default="json", help="Output format")
+@click.option("--fps", type=float, default=None, help="Video FPS (auto-detected from video/H5 if omitted)")
+@click.option("--video", type=click.Path(), default=None, help="Video path to link in ELAN output")
+@click.option("--device", "-d", default="auto", help="Torch device")
+@click.option("--batch-size", "-b", type=int, default=None, help="WiLoR batch size (only when input is a video)")
+@click.option("--keep-h5/--no-keep-h5", default=True, help="Keep intermediate WiLoR H5 when input is a video")
+def segment(input_path, output, output_format, fps, video, device, batch_size, keep_h5):
+    """Segment signs from WiLoR H5 features or directly from video.
+
+    INPUT_PATH can be a .h5 file, a directory of .h5 files, or a video file.
+    When a video is given, WiLoR hand extraction runs automatically first.
+
+    \b
+    Examples:
+      sltk segment video_wilor.h5
+      sltk segment video.mp4                          # auto-extracts WiLoR first
+      sltk segment video.mp4 -f elan -o segments.eaf
+      sltk segment video_wilor.h5 -o segments.eaf -f elan --video video.mp4
+      sltk segment poses/ -o results.json
+    """
+    from sltk.segmentation.output import OutputFormat
+    from sltk.segmentation.postprocess import extract_segments
+    from sltk.segmentation.runner import segment_h5
+
+    input_p = Path(input_path)
+    is_video = input_p.is_file() and input_p.suffix.lower() in _VIDEO_EXTENSIONS
+    h5_input = input_path
+    extracted_fps = None
+
+    # ── If input is a video, run WiLoR extraction first ────────
+    if is_video:
+        import torch
+
+        wilor_h5 = str(input_p.with_name(f"{input_p.stem}_wilor.h5"))
+
+        click.echo(f"[1/2] Extracting WiLoR hands from {input_p.name}...")
+        click.echo("  This requires a CUDA GPU and ~2.5 GB of model weights.")
+
+        try:
+            from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
+
+            wilor_device = "cuda:0" if device == "auto" else device
+            config = WiLoRConfig(device=wilor_device)
+            if batch_size is not None:
+                config.img_batch_size = batch_size
+
+            with WiLoRExtractor(config) as ext:
+                click.echo("  Loading WiLoR model...")
+                ext.load_model()
+                click.echo("  Running hand detection + pose estimation...")
+                wilor_result = ext.extract_from_video(str(input_p), wilor_h5)
+
+            extracted_fps = wilor_result.fps
+            torch.cuda.empty_cache()
+
+            click.echo(f"  Done: {wilor_result.num_frames} frames, "
+                        f"{wilor_result.num_detections} hand detections, "
+                        f"{extracted_fps:.1f} FPS")
+            click.echo(f"  WiLoR H5: {wilor_h5}")
+
+        except RuntimeError as e:
+            if "CUDA" in str(e) or "out of memory" in str(e):
+                raise click.ClickException(
+                    f"GPU error during WiLoR extraction: {e}\n"
+                    "Try reducing --batch-size or pre-extracting with: "
+                    "sltk extract wilor video.mp4 --device cpu"
+                )
+            raise click.ClickException(f"WiLoR extraction failed: {e}")
+        except Exception as e:
+            raise click.ClickException(f"WiLoR extraction failed: {e}")
+
+        h5_input = wilor_h5
+        # Default video link to the input video for ELAN output
+        if video is None:
+            video = str(input_p)
+
+        step_label = "[2/2] "
+    else:
+        step_label = ""
+
+    # ── Resolve FPS ────────────────────────────────────────────
+    if fps is None:
+        fps = extracted_fps or 25.0
+
+    # ── Resolve output path ────────────────────────────────────
+    fmt_map = {"json": OutputFormat.JSON, "elan": OutputFormat.ELAN, "pt": OutputFormat.PT}
+    fmt = fmt_map[output_format]
+
+    if output is None:
+        suffix = {"json": ".json", "elan": ".eaf", "pt": ".pt"}[output_format]
+        stem = input_p.stem if is_video else Path(h5_input).stem
+        output = str(input_p.with_name(f"{stem}_segments{suffix}"))
+
+    # ── Run segmentation ───────────────────────────────────────
+    click.echo(f"{step_label}Segmenting{' ' + Path(h5_input).name if not is_video else ''}...")
+    click.echo("  Loading segmentation model (~180 MB)...")
+
+    try:
+        predictions = segment_h5(
+            h5_input,
+            output_path=output,
+            output_format=fmt,
+            fps=fps,
+            media_path=video,
+            checkpoint_path=None,
+        )
+
+        for name, labels in predictions.items():
+            segs = extract_segments(labels)
+            n_frames = len(labels)
+            click.echo(f"  {name}: {len(segs)} segments ({n_frames} frames)")
+
+        click.echo(f"  Output: {output}")
+
+        # Clean up intermediate H5 if requested
+        if is_video and not keep_h5:
+            Path(wilor_h5).unlink(missing_ok=True)
+            click.echo(f"  Removed intermediate: {wilor_h5}")
+
+    except FileNotFoundError as e:
+        raise click.ClickException(str(e))
+    except Exception as e:
+        raise click.ClickException(f"Segmentation failed: {e}")
+
+
+# =============================================================================
+# Gloss Spotting Command
+# =============================================================================
+
+
+@main.command("spot")
+@click.argument("video", type=click.Path(exists=True))
+@click.option("--segments", "-s", type=click.Path(exists=True), required=True, help="Segments JSON file")
+@click.option("--dictionary", "-D", type=click.Path(exists=True), multiple=True, required=True, help="Dictionary directory (repeatable)")
+@click.option("--output", "-o", type=click.Path(), default=None, help="Output .eaf path")
+@click.option("--top-k", "-k", type=int, default=10, help="Top-K glosses per segment")
+@click.option("--stride", type=int, default=4, help="Frame stride for feature extraction")
+@click.option("--pooling", type=click.Choice(["max", "mean"]), default="max", help="Segment pooling strategy")
+def spot(video, segments, dictionary, output, top_k, stride, pooling):
+    """Spot glosses in video segments using SignRep.
+
+    Matches each detected segment against a dictionary of known signs
+    by cosine similarity of 768-dim visual embeddings.
+
+    \b
+    Examples:
+      sltk spot video.mp4 -s segments.json -D dict/ -o spotted.eaf
+      sltk spot video.mp4 -s segments.json -D dict1/ -D dict2/ -k 5
+    """
+    from sltk.embedding.pipeline import SignRepPipeline
+
+    video_path = Path(video)
+    if output is None:
+        output = str(video_path.with_name(f"{video_path.stem}_spotted.eaf"))
+
+    click.echo(f"Spotting glosses in {video_path.name}...")
+
+    try:
+        pipeline = SignRepPipeline()
+        result = pipeline.spot_from_video(
+            video_path=str(video),
+            segments_json=segments,
+            dictionary_dirs=[str(d) for d in dictionary],
+            top_k=top_k,
+            stride=stride,
+            segment_pooling=pooling,
+        )
+
+        click.echo(f"  Segments matched: {len(result.segments)}")
+
+        # Show top matches for first few segments
+        for seg in result.segments[:5]:
+            if seg.top_glosses:
+                best = seg.top_glosses[0]
+                click.echo(
+                    f"    {seg.start_ms}ms–{seg.end_ms}ms: "
+                    f"{best['gloss']} ({best['similarity']:.3f})"
+                )
+        if len(result.segments) > 5:
+            click.echo(f"    ... and {len(result.segments) - 5} more")
+
+        result.save_eaf(output, media_path=str(video))
+        click.echo(f"  Output: {output}")
+
+    except FileNotFoundError as e:
+        raise click.ClickException(str(e))
+    except Exception as e:
+        raise click.ClickException(f"Gloss spotting failed: {e}")
+
+
+# =============================================================================
+# NMS Detection Command
+# =============================================================================
+
+
+@main.command("nms")
+@click.argument("teaser_h5", type=click.Path(exists=True))
+@click.option("--output", "-o", type=click.Path(), default=None, help="Output directory")
+@click.option("--format", "-f", "formats", type=click.Choice(["eaf", "json", "csv"]), multiple=True, default=["eaf"], help="Output formats (repeatable)")
+@click.option("--video", type=click.Path(), default=None, help="Video path to link in ELAN output")
+@click.option("--nlf", type=click.Path(exists=True), default=None, help="NLF H5 file for gaze detection")
+@click.option("--detectors", type=str, default="all", help="Comma-separated detector names or 'all'")
+@click.option("--no-adaptive", is_flag=True, default=False, help="Disable adaptive thresholds")
+def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive):
+    """Detect non-manual signals from TEASER face data.
+
+    Detects blinks, head nods/shakes/tilts, mouth movements,
+    eyebrow raises, eye gaze, and squints.
+
+    \b
+    Examples:
+      sltk nms video_teaser.h5
+      sltk nms video_teaser.h5 --nlf video_nlf.h5 --video video.mp4
+      sltk nms video_teaser.h5 --detectors blink,nod,shake -f json
+    """
+    from sltk.nms.runner import detect_nms, export_results
+
+    h5_path = Path(teaser_h5)
+    out_dir = output if output else str(h5_path.parent)
+
+    det_set = set(d.strip() for d in detectors.split(","))
+
+    click.echo(f"Detecting NMS in {h5_path.name}...")
+
+    try:
+        blinks, nms_events, quality = detect_nms(
+            str(teaser_h5),
+            detectors=det_set,
+            no_adaptive=no_adaptive,
+            smpl_path=nlf,
+        )
+
+        click.echo(f"  Tracking quality: {quality.detection_rate:.1%} detection rate")
+        click.echo(f"  Blinks: {len(blinks)}")
+        click.echo(f"  NMS events: {len(nms_events)}")
+
+        # Count by tier
+        from collections import Counter
+
+        tier_counts = Counter(e.tier for e in nms_events)
+        for tier, count in tier_counts.most_common():
+            click.echo(f"    {tier:20s} {count:4d}")
+
+        # Map format names
+        fmt_map = {"eaf": "elan", "json": "json", "csv": "csv"}
+        export_fmts = [fmt_map[f] for f in formats]
+
+        paths = export_results(
+            blinks,
+            nms_events,
+            str(teaser_h5),
+            output_dir=out_dir,
+            formats=export_fmts,
+            media_path=video or "",
+        )
+
+        for fmt, path in paths.items():
+            click.echo(f"  {fmt}: {path}")
+
+    except FileNotFoundError as e:
+        raise click.ClickException(str(e))
+    except Exception as e:
+        raise click.ClickException(f"NMS detection failed: {e}")
+
+
+# =============================================================================
+# Full Pipeline Command
+# =============================================================================
+
+
+@main.command("pipeline")
+@click.argument("video", type=click.Path(exists=True))
+@click.option("--output", "-o", type=click.Path(), default=None, help="Output directory (default: ./output)")
+@click.option("--device", "-d", default="cuda:0", help="Torch device")
+@click.option("--skip-nlf", is_flag=True, default=False, help="Skip NLF body extraction")
+@click.option("--skip-teaser", is_flag=True, default=False, help="Skip TEASER face extraction and NMS")
+@click.option("--skip-nms", is_flag=True, default=False, help="Skip NMS detection (still extracts TEASER)")
+@click.option("--batch-size", "-b", type=int, default=None, help="Override batch size for all extractors")
+def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size):
+    """Run the full extraction-to-ELAN pipeline on a video.
+
+    Runs all extractors (WiLoR, NLF, TEASER), sign segmentation,
+    NMS detection, and assembles a multi-tier ELAN file.
+
+    \b
+    Examples:
+      sltk pipeline video.mp4
+      sltk pipeline video.mp4 -o results/
+      sltk pipeline video.mp4 --skip-nlf --device cuda:1
+      sltk pipeline video.mp4 -b 32  # smaller batches for low VRAM
+    """
+    import torch
+
+    video_path = Path(video)
+    out_dir = Path(output) if output else Path("output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = video_path.stem
+
+    click.echo(f"Pipeline: {video_path.name}")
+    click.echo(f"Output:   {out_dir}/")
+
+    # ── Step 1: WiLoR extraction ───────────────────────────────
+    wilor_h5 = str(out_dir / f"{stem}_wilor.h5")
+    click.echo("\n[1/5] Extracting WiLoR hands...")
+    try:
+        from sltk.extraction.wilor import WiLoRConfig, WiLoRExtractor
+
+        config = WiLoRConfig(device=device)
+        if batch_size is not None:
+            config.img_batch_size = batch_size
+        with WiLoRExtractor(config) as ext:
+            ext.load_model()
+            wilor_result = ext.extract_from_video(video, wilor_h5)
+        fps = wilor_result.fps
+        torch.cuda.empty_cache()
+        click.echo(f"  {wilor_result.num_frames} frames, {wilor_result.num_detections} detections")
+    except Exception as e:
+        raise click.ClickException(f"WiLoR extraction failed: {e}")
+
+    # ── Step 2: NLF extraction (optional) ──────────────────────
+    nlf_h5 = str(out_dir / f"{stem}_nlf.h5")
+    if not skip_nlf:
+        click.echo("\n[2/5] Extracting NLF body...")
+        try:
+            from sltk.extraction.nlf import NLFConfig, NLFExtractor
+
+            config = NLFConfig(device=device)
+            if batch_size is not None:
+                config.img_batch_size = batch_size
+            with NLFExtractor(config) as ext:
+                ext.load_model()
+                nlf_result = ext.extract_from_video(video, nlf_h5)
+            torch.cuda.empty_cache()
+            click.echo(f"  {nlf_result.num_frames} frames, {nlf_result.num_detections} detections")
+        except Exception as e:
+            raise click.ClickException(f"NLF extraction failed: {e}")
+    else:
+        nlf_h5 = None
+        click.echo("\n[2/5] Skipping NLF")
+
+    # ── Step 3: TEASER extraction (optional) ───────────────────
+    teaser_h5 = str(out_dir / f"{stem}_teaser.h5")
+    if not skip_teaser:
+        click.echo("\n[3/5] Extracting TEASER face...")
+        try:
+            from sltk.extraction.teaser import TeaserConfig, TeaserExtractor
+
+            config = TeaserConfig(device=device)
+            if batch_size is not None:
+                config.img_batch_size = batch_size
+            with TeaserExtractor(config) as ext:
+                ext.load_model()
+                teaser_result = ext.extract_from_video(video, teaser_h5)
+            torch.cuda.empty_cache()
+            click.echo(f"  {teaser_result.num_frames} frames, {teaser_result.num_detections} detections")
+        except Exception as e:
+            raise click.ClickException(f"TEASER extraction failed: {e}")
+    else:
+        teaser_h5 = None
+        click.echo("\n[3/5] Skipping TEASER")
+
+    # ── Step 4: Segmentation ───────────────────────────────────
+    click.echo("\n[4/5] Segmenting signs...")
+    try:
+        from sltk.segmentation.h5_loader import h5_to_features
+        from sltk.segmentation.postprocess import extract_segments, label_fixes
+        from sltk.segmentation.runner import get_runner
+
+        features = h5_to_features(wilor_h5)
+        runner = get_runner()
+        labels = label_fixes(runner.predict(features))
+        segments = extract_segments(labels)
+        click.echo(f"  {len(segments)} segments")
+    except Exception as e:
+        raise click.ClickException(f"Segmentation failed: {e}")
+
+    # ── Step 5: NMS detection (optional) ───────────────────────
+    blinks = []
+    nms_events = []
+    if teaser_h5 and not skip_nms:
+        click.echo("\n[5/5] Detecting NMS...")
+        try:
+            from sltk.nms.runner import detect_nms
+
+            blinks, nms_events, quality = detect_nms(
+                teaser_h5,
+                detectors={"all"},
+                smpl_path=nlf_h5,
+            )
+            click.echo(f"  {len(blinks)} blinks, {len(nms_events)} NMS events")
+            click.echo(f"  Tracking quality: {quality.detection_rate:.1%}")
+        except Exception as e:
+            click.echo(f"  Warning: NMS detection failed: {e}")
+    else:
+        click.echo("\n[5/5] Skipping NMS")
+
+    # ── Build ELAN file ────────────────────────────────────────
+    click.echo("\nBuilding ELAN file...")
+    try:
+        from sltk.io.elan_roundtrip import ElanDocument
+
+        doc = ElanDocument.new(video_path=video)
+
+        # Segmentation tier
+        doc.add_tier("Segmentation")
+        for start_frame, end_frame in segments:
+            doc.add_segment("Segmentation", start_frame / fps, end_frame / fps, "SIGN")
+
+        # NMS tiers
+        if blinks or nms_events:
+            nms_tier_names = [
+                "BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT",
+                "MOUTH-MOVEMENT", "EYEBROW-RAISE", "EYEBROW-FURROW",
+                "EYE-GAZE", "EYE-SQUINT",
+            ]
+            for tier_name in nms_tier_names:
+                doc.add_tier(tier_name)
+
+            for b in blinks:
+                doc.add_segment("BLINK", b.start_frame / fps, b.end_frame / fps, "blink")
+
+            for ev in nms_events:
+                doc.add_segment(ev.tier, ev.start_frame / fps, ev.end_frame / fps, ev.label)
+
+        eaf_path = str(out_dir / f"{stem}.eaf")
+        doc.save(eaf_path)
+
+        # Summary
+        tiers = doc.get_tiers()
+        total_annotations = sum(t.segment_count for t in tiers)
+        click.echo(f"\nSaved: {eaf_path}")
+        click.echo(f"  {len(tiers)} tiers, {total_annotations} annotations")
+        for t in tiers:
+            if t.segment_count > 0:
+                click.echo(f"    {t.name:25s} {t.segment_count:4d}")
+
+    except Exception as e:
+        raise click.ClickException(f"ELAN file generation failed: {e}")
 
 
 if __name__ == "__main__":

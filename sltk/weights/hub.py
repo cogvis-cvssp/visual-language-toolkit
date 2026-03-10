@@ -53,6 +53,9 @@ MODEL_FILES: dict[str, list[str]] = {
     "segmentor": [
         "segmentor/segmentor_v2.ckpt",
     ],
+    "teaser": [
+        "Teaser.pt",
+    ],
 }
 
 # Approximate download sizes per model group (MB)
@@ -61,6 +64,7 @@ MODEL_SIZES_MB: dict[str, float] = {
     "nlf": 540.0,
     "signrep": 350.0,
     "segmentor": 180.0,
+    "teaser": 360.0,
 }
 
 # Environment variables for setting custom weight paths per model
@@ -69,6 +73,7 @@ MODEL_ENV_VARS: dict[str, str] = {
     "nlf": "SLTK_NLF_MODEL",
     "signrep": "SLTK_SIGNREP_CHECKPOINT",
     "segmentor": "SLTK_SEGMENTOR_V2_CHECKPOINT",
+    "teaser": "SLTK_TEASER_CHECKPOINT",
 }
 
 # Map weight registry names (from weights.py) to model groups
@@ -82,6 +87,7 @@ WEIGHT_TO_MODEL: dict[str, str] = {
     "signrep_checkpoint": "signrep",
     "segmentor": "segmentor",
     "segmentor_v2": "segmentor",
+    "teaser_checkpoint": "teaser",
 }
 
 
@@ -151,7 +157,7 @@ def ensure_weights(model: str, *, confirm: bool = True) -> dict[str, Path]:
     downloading unless ``confirm=False`` or ``SLTK_AUTO_DOWNLOAD=1``.
 
     Args:
-        model: Model name — one of "wilor", "nlf", "signrep", "segmentor"
+        model: Model name — one of "wilor", "nlf", "signrep", "segmentor", "teaser"
         confirm: If True (default), prompt user before downloading.
                  Set to False to download without prompting.
 

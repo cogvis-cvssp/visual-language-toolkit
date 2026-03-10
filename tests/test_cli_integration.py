@@ -6,10 +6,11 @@ Tests all CLI commands, argument parsing, and error handling.
 
 import json
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, PropertyMock, patch
 
 import numpy as np
 import pytest
+import torch
 from click.testing import CliRunner
 
 from sltk.cli.main import main
@@ -800,3 +801,799 @@ class TestAnnotationInfoCommand:
 
         assert result.exit_code == 0
         assert "Directory" in result.output or "JSON files" in result.output
+
+
+# =============================================================================
+# Extract Command Tests
+# =============================================================================
+
+
+class TestExtractCommand:
+    """Tests for the extract command."""
+
+    def test_extract_help(self, runner):
+        result = runner.invoke(main, ["extract", "--help"])
+        assert result.exit_code == 0
+        assert "wilor" in result.output
+        assert "nlf" in result.output
+        assert "teaser" in result.output
+
+    def test_extract_invalid_backend(self, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+        result = runner.invoke(main, ["extract", "invalid_backend", str(video)])
+        assert result.exit_code != 0
+
+    def test_extract_nonexistent_video(self, runner):
+        result = runner.invoke(main, ["extract", "wilor", "/nonexistent/video.mp4"])
+        assert result.exit_code != 0
+
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_extract_wilor_success(self, mock_extractor_cls, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+        output = tmp_path / "test_wilor.h5"
+
+        mock_result = MagicMock()
+        mock_result.num_frames = 100
+        mock_result.num_detections = 50
+        mock_result.fps = 25.0
+
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(
+                main,
+                ["extract", "wilor", str(video), "-o", str(output)],
+            )
+
+        assert result.exit_code == 0
+        assert "100" in result.output  # num_frames
+        assert "50" in result.output  # num_detections
+
+    @patch("sltk.extraction.nlf.NLFExtractor")
+    def test_extract_nlf_success(self, mock_extractor_cls, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+
+        mock_result = MagicMock()
+        mock_result.num_frames = 200
+        mock_result.num_detections = 200
+        mock_result.fps = 30.0
+
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(
+                main,
+                ["extract", "nlf", str(video)],
+            )
+
+        assert result.exit_code == 0
+        assert "200" in result.output
+
+    @patch("sltk.extraction.teaser.TeaserExtractor")
+    def test_extract_teaser_success(self, mock_extractor_cls, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+
+        mock_result = MagicMock()
+        mock_result.num_frames = 150
+        mock_result.num_detections = 148
+        mock_result.fps = 25.0
+
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(
+                main,
+                ["extract", "teaser", str(video)],
+            )
+
+        assert result.exit_code == 0
+        assert "150" in result.output
+
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_extract_default_output_path(self, mock_extractor_cls, runner, tmp_path):
+        """Output defaults to <stem>_<backend>.h5 in the same directory."""
+        video = tmp_path / "my_video.mp4"
+        video.touch()
+
+        mock_result = MagicMock(num_frames=10, num_detections=5, fps=25.0)
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(main, ["extract", "wilor", str(video)])
+
+        assert result.exit_code == 0
+        assert "my_video_wilor.h5" in result.output
+
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_extract_with_batch_size(self, mock_extractor_cls, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+
+        mock_result = MagicMock(num_frames=10, num_detections=5, fps=25.0)
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(
+                main,
+                ["extract", "wilor", str(video), "--batch-size", "16"],
+            )
+
+        assert result.exit_code == 0
+
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_extract_cuda_oom_error(self, mock_extractor_cls, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.side_effect = RuntimeError(
+            "CUDA out of memory. Tried to allocate 2.00 GiB"
+        )
+        mock_extractor_cls.return_value = mock_ext
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(main, ["extract", "wilor", str(video)])
+
+        assert result.exit_code != 0
+        assert "GPU error" in result.output
+        assert "batch-size" in result.output
+
+
+# =============================================================================
+# Segment Command Tests
+# =============================================================================
+
+
+class TestSegmentCommand:
+    """Tests for the segment command."""
+
+    def test_segment_help(self, runner):
+        result = runner.invoke(main, ["segment", "--help"])
+        assert result.exit_code == 0
+        assert "WiLoR H5" in result.output or "video" in result.output.lower()
+        assert "--format" in result.output
+
+    def test_segment_nonexistent_input(self, runner):
+        result = runner.invoke(main, ["segment", "/nonexistent/file.h5"])
+        assert result.exit_code != 0
+
+    @patch("sltk.segmentation.runner.segment_h5")
+    def test_segment_h5_success(self, mock_segment, runner, tmp_path):
+        h5_file = tmp_path / "video_wilor.h5"
+        h5_file.touch()
+
+        mock_segment.return_value = {
+            "video_wilor": torch.tensor([0, 0, 2, 1, 1, 0, 0, 2, 1, 0])
+        }
+
+        result = runner.invoke(main, ["segment", str(h5_file)])
+
+        assert result.exit_code == 0
+        assert "segments" in result.output
+        mock_segment.assert_called_once()
+
+    @patch("sltk.segmentation.runner.segment_h5")
+    def test_segment_h5_elan_output(self, mock_segment, runner, tmp_path):
+        h5_file = tmp_path / "video_wilor.h5"
+        h5_file.touch()
+        video = tmp_path / "video.mp4"
+        video.touch()
+
+        mock_segment.return_value = {
+            "video_wilor": torch.tensor([0, 2, 1, 0])
+        }
+
+        result = runner.invoke(
+            main,
+            [
+                "segment", str(h5_file),
+                "-f", "elan",
+                "-o", str(tmp_path / "out.eaf"),
+                "--video", str(video),
+            ],
+        )
+
+        assert result.exit_code == 0
+        # Verify elan format was passed
+        call_kwargs = mock_segment.call_args
+        assert call_kwargs is not None
+
+    @patch("sltk.segmentation.runner.segment_h5")
+    def test_segment_default_output_path(self, mock_segment, runner, tmp_path):
+        h5_file = tmp_path / "clip_wilor.h5"
+        h5_file.touch()
+
+        mock_segment.return_value = {
+            "clip_wilor": torch.tensor([0, 2, 1, 0])
+        }
+
+        result = runner.invoke(main, ["segment", str(h5_file)])
+
+        assert result.exit_code == 0
+        assert "clip_wilor_segments.json" in result.output
+
+    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_segment_video_auto_extract(self, mock_extractor_cls, mock_segment, runner, tmp_path):
+        """When input is a video, WiLoR should be run first."""
+        video = tmp_path / "clip.mp4"
+        video.touch()
+
+        # Mock WiLoR extraction
+        mock_result = MagicMock()
+        mock_result.num_frames = 100
+        mock_result.num_detections = 80
+        mock_result.fps = 25.0
+
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        # Mock segmentation
+        mock_segment.return_value = {
+            "clip_wilor": torch.tensor([0, 2, 1, 1, 0, 2, 1, 0])
+        }
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(main, ["segment", str(video)])
+
+        assert result.exit_code == 0
+        assert "[1/2]" in result.output
+        assert "[2/2]" in result.output
+        assert "WiLoR" in result.output
+        assert "segments" in result.output
+        mock_ext.load_model.assert_called_once()
+        mock_ext.extract_from_video.assert_called_once()
+        mock_segment.assert_called_once()
+
+    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_segment_video_uses_extracted_fps(self, mock_extractor_cls, mock_segment, runner, tmp_path):
+        """FPS should be auto-detected from the WiLoR extraction result."""
+        video = tmp_path / "clip.mp4"
+        video.touch()
+
+        mock_result = MagicMock(num_frames=100, num_detections=80, fps=30.0)
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(main, ["segment", str(video)])
+
+        assert result.exit_code == 0
+        # segment_h5 should have been called with fps=30.0
+        _, kwargs = mock_segment.call_args
+        assert kwargs["fps"] == 30.0
+
+    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_segment_video_no_keep_h5(self, mock_extractor_cls, mock_segment, runner, tmp_path):
+        """--no-keep-h5 should remove the intermediate WiLoR H5."""
+        video = tmp_path / "clip.mp4"
+        video.touch()
+        wilor_h5 = tmp_path / "clip_wilor.h5"
+        wilor_h5.touch()  # Simulate it being created
+
+        mock_result = MagicMock(num_frames=10, num_detections=5, fps=25.0)
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(
+                main,
+                ["segment", str(video), "--no-keep-h5"],
+            )
+
+        assert result.exit_code == 0
+        assert "Removed intermediate" in result.output
+
+    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_segment_video_logs_steps(self, mock_extractor_cls, mock_segment, runner, tmp_path):
+        """Verify all user-facing log messages appear."""
+        video = tmp_path / "clip.mp4"
+        video.touch()
+
+        mock_result = MagicMock(num_frames=250, num_detections=480, fps=25.0)
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0, 2, 1, 1, 0])}
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(main, ["segment", str(video)])
+
+        assert result.exit_code == 0
+        assert "Extracting WiLoR hands" in result.output
+        assert "Loading WiLoR model" in result.output
+        assert "hand detection" in result.output
+        assert "250 frames" in result.output
+        assert "480 hand detections" in result.output
+        assert "WiLoR H5:" in result.output
+        assert "Loading segmentation model" in result.output
+
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_segment_video_wilor_failure(self, mock_extractor_cls, runner, tmp_path):
+        """WiLoR failure should produce a clear error."""
+        video = tmp_path / "clip.mp4"
+        video.touch()
+
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.side_effect = RuntimeError(
+            "CUDA out of memory"
+        )
+        mock_extractor_cls.return_value = mock_ext
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(main, ["segment", str(video)])
+
+        assert result.exit_code != 0
+        assert "GPU error" in result.output
+        assert "batch-size" in result.output
+
+    @patch("sltk.segmentation.runner.segment_h5")
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_segment_video_links_video_in_elan(self, mock_extractor_cls, mock_segment, runner, tmp_path):
+        """When segmenting a video with elan output, video should be auto-linked."""
+        video = tmp_path / "clip.mp4"
+        video.touch()
+
+        mock_result = MagicMock(num_frames=10, num_detections=5, fps=25.0)
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_extractor_cls.return_value = mock_ext
+
+        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(
+                main,
+                ["segment", str(video), "-f", "elan"],
+            )
+
+        assert result.exit_code == 0
+        _, kwargs = mock_segment.call_args
+        assert kwargs["media_path"] == str(video)
+
+    @patch("sltk.segmentation.runner.segment_h5")
+    def test_segment_h5_does_not_run_wilor(self, mock_segment, runner, tmp_path):
+        """H5 input should NOT trigger WiLoR extraction."""
+        h5_file = tmp_path / "video_wilor.h5"
+        h5_file.touch()
+
+        mock_segment.return_value = {"video_wilor": torch.tensor([0, 2, 1, 0])}
+
+        result = runner.invoke(main, ["segment", str(h5_file)])
+
+        assert result.exit_code == 0
+        assert "[1/2]" not in result.output
+        assert "WiLoR" not in result.output
+
+
+# =============================================================================
+# Spot Command Tests
+# =============================================================================
+
+
+class TestSpotCommand:
+    """Tests for the spot command."""
+
+    def test_spot_help(self, runner):
+        result = runner.invoke(main, ["spot", "--help"])
+        assert result.exit_code == 0
+        assert "--segments" in result.output
+        assert "--dictionary" in result.output
+
+    def test_spot_missing_segments(self, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+        dict_dir = tmp_path / "dict"
+        dict_dir.mkdir()
+
+        result = runner.invoke(
+            main,
+            ["spot", str(video), "-D", str(dict_dir)],
+        )
+        assert result.exit_code != 0
+
+    def test_spot_missing_dictionary(self, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+        seg_file = tmp_path / "segments.json"
+        seg_file.write_text("[]")
+
+        result = runner.invoke(
+            main,
+            ["spot", str(video), "-s", str(seg_file)],
+        )
+        assert result.exit_code != 0
+
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
+    def test_spot_success(self, mock_pipeline_cls, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+        seg_file = tmp_path / "segments.json"
+        seg_file.write_text('[{"segment_id": 0, "start_frame": 0, "end_frame": 25}]')
+        dict_dir = tmp_path / "dict"
+        dict_dir.mkdir()
+
+        # Mock SpottingResult
+        mock_seg = MagicMock()
+        mock_seg.start_ms = 0
+        mock_seg.end_ms = 1000
+        mock_seg.top_glosses = [
+            {"gloss": "HELLO", "similarity": 0.95, "rank": 1},
+        ]
+        mock_seg.segment_id = 0
+
+        mock_spot_result = MagicMock()
+        mock_spot_result.segments = [mock_seg]
+
+        mock_pipeline = MagicMock()
+        mock_pipeline.spot_from_video.return_value = mock_spot_result
+        mock_pipeline_cls.return_value = mock_pipeline
+
+        result = runner.invoke(
+            main,
+            [
+                "spot", str(video),
+                "-s", str(seg_file),
+                "-D", str(dict_dir),
+                "-o", str(tmp_path / "spotted.eaf"),
+            ],
+        )
+
+        assert result.exit_code == 0
+        assert "1" in result.output  # segments matched
+        assert "HELLO" in result.output
+        mock_spot_result.save_eaf.assert_called_once()
+
+    @patch("sltk.embedding.pipeline.SignRepPipeline")
+    def test_spot_default_output_path(self, mock_pipeline_cls, runner, tmp_path):
+        video = tmp_path / "my_clip.mp4"
+        video.touch()
+        seg_file = tmp_path / "segments.json"
+        seg_file.write_text("[]")
+        dict_dir = tmp_path / "dict"
+        dict_dir.mkdir()
+
+        mock_spot_result = MagicMock()
+        mock_spot_result.segments = []
+        mock_pipeline = MagicMock()
+        mock_pipeline.spot_from_video.return_value = mock_spot_result
+        mock_pipeline_cls.return_value = mock_pipeline
+
+        result = runner.invoke(
+            main,
+            ["spot", str(video), "-s", str(seg_file), "-D", str(dict_dir)],
+        )
+
+        assert result.exit_code == 0
+        assert "my_clip_spotted.eaf" in result.output
+
+
+# =============================================================================
+# NMS Command Tests
+# =============================================================================
+
+
+class TestNMSCommand:
+    """Tests for the nms command."""
+
+    def test_nms_help(self, runner):
+        result = runner.invoke(main, ["nms", "--help"])
+        assert result.exit_code == 0
+        assert "blink" in result.output.lower() or "non-manual" in result.output.lower()
+        assert "--detectors" in result.output
+
+    def test_nms_nonexistent_input(self, runner):
+        result = runner.invoke(main, ["nms", "/nonexistent/teaser.h5"])
+        assert result.exit_code != 0
+
+    @patch("sltk.nms.runner.export_results")
+    @patch("sltk.nms.runner.detect_nms")
+    def test_nms_success(self, mock_detect, mock_export, runner, tmp_path):
+        h5_file = tmp_path / "video_teaser.h5"
+        h5_file.touch()
+
+        mock_blink = MagicMock()
+        mock_blink.start_frame = 10
+        mock_blink.end_frame = 15
+
+        mock_event = MagicMock()
+        mock_event.tier = "HEAD-NOD"
+        mock_event.start_frame = 20
+        mock_event.end_frame = 30
+        mock_event.label = "nod"
+
+        mock_quality = MagicMock()
+        mock_quality.detection_rate = 0.95
+
+        mock_detect.return_value = ([mock_blink], [mock_event], mock_quality)
+        mock_export.return_value = {"elan": str(tmp_path / "video_teaser_nms.eaf")}
+
+        result = runner.invoke(main, ["nms", str(h5_file)])
+
+        assert result.exit_code == 0
+        assert "95" in result.output  # detection rate
+        assert "1" in result.output  # blink count
+        assert "HEAD-NOD" in result.output
+        mock_detect.assert_called_once()
+        mock_export.assert_called_once()
+
+    @patch("sltk.nms.runner.export_results")
+    @patch("sltk.nms.runner.detect_nms")
+    def test_nms_with_nlf(self, mock_detect, mock_export, runner, tmp_path):
+        teaser_h5 = tmp_path / "video_teaser.h5"
+        teaser_h5.touch()
+        nlf_h5 = tmp_path / "video_nlf.h5"
+        nlf_h5.touch()
+
+        mock_quality = MagicMock(detection_rate=0.90)
+        mock_detect.return_value = ([], [], mock_quality)
+        mock_export.return_value = {}
+
+        result = runner.invoke(
+            main,
+            ["nms", str(teaser_h5), "--nlf", str(nlf_h5)],
+        )
+
+        assert result.exit_code == 0
+        _, kwargs = mock_detect.call_args
+        assert kwargs["smpl_path"] == str(nlf_h5)
+
+    @patch("sltk.nms.runner.export_results")
+    @patch("sltk.nms.runner.detect_nms")
+    def test_nms_specific_detectors(self, mock_detect, mock_export, runner, tmp_path):
+        h5_file = tmp_path / "video_teaser.h5"
+        h5_file.touch()
+
+        mock_quality = MagicMock(detection_rate=0.85)
+        mock_detect.return_value = ([], [], mock_quality)
+        mock_export.return_value = {}
+
+        result = runner.invoke(
+            main,
+            ["nms", str(h5_file), "--detectors", "blink,nod"],
+        )
+
+        assert result.exit_code == 0
+        _, kwargs = mock_detect.call_args
+        assert kwargs["detectors"] == {"blink", "nod"}
+
+    @patch("sltk.nms.runner.export_results")
+    @patch("sltk.nms.runner.detect_nms")
+    def test_nms_json_format(self, mock_detect, mock_export, runner, tmp_path):
+        h5_file = tmp_path / "video_teaser.h5"
+        h5_file.touch()
+
+        mock_quality = MagicMock(detection_rate=0.90)
+        mock_detect.return_value = ([], [], mock_quality)
+        mock_export.return_value = {"json": str(tmp_path / "video_teaser_nms.json")}
+
+        result = runner.invoke(
+            main,
+            ["nms", str(h5_file), "-f", "json"],
+        )
+
+        assert result.exit_code == 0
+        _, kwargs = mock_export.call_args
+        assert "json" in kwargs["formats"]
+
+    @patch("sltk.nms.runner.export_results")
+    @patch("sltk.nms.runner.detect_nms")
+    def test_nms_no_adaptive(self, mock_detect, mock_export, runner, tmp_path):
+        h5_file = tmp_path / "video_teaser.h5"
+        h5_file.touch()
+
+        mock_quality = MagicMock(detection_rate=0.90)
+        mock_detect.return_value = ([], [], mock_quality)
+        mock_export.return_value = {}
+
+        result = runner.invoke(
+            main,
+            ["nms", str(h5_file), "--no-adaptive"],
+        )
+
+        assert result.exit_code == 0
+        _, kwargs = mock_detect.call_args
+        assert kwargs["no_adaptive"] is True
+
+
+# =============================================================================
+# Pipeline Command Tests
+# =============================================================================
+
+
+class TestPipelineCommand:
+    """Tests for the pipeline command."""
+
+    def test_pipeline_help(self, runner):
+        result = runner.invoke(main, ["pipeline", "--help"])
+        assert result.exit_code == 0
+        assert "extraction-to-ELAN" in result.output or "full" in result.output.lower()
+        assert "--skip-nlf" in result.output
+        assert "--skip-teaser" in result.output
+
+    def test_pipeline_nonexistent_video(self, runner):
+        result = runner.invoke(main, ["pipeline", "/nonexistent/video.mp4"])
+        assert result.exit_code != 0
+
+    @patch("sltk.io.elan_roundtrip.ElanDocument")
+    @patch("sltk.nms.runner.detect_nms")
+    @patch("sltk.segmentation.runner.get_runner")
+    @patch("sltk.segmentation.h5_loader.h5_to_features")
+    @patch("sltk.extraction.teaser.TeaserExtractor")
+    @patch("sltk.extraction.nlf.NLFExtractor")
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_pipeline_full_success(
+        self,
+        mock_wilor_cls,
+        mock_nlf_cls,
+        mock_teaser_cls,
+        mock_h5_to_features,
+        mock_get_runner,
+        mock_detect_nms,
+        mock_elan_doc,
+        runner,
+        tmp_path,
+    ):
+        video = tmp_path / "test.mp4"
+        video.touch()
+
+        # Mock all extractors
+        for mock_cls, frames, dets, fps in [
+            (mock_wilor_cls, 100, 80, 25.0),
+            (mock_nlf_cls, 100, 100, 25.0),
+            (mock_teaser_cls, 100, 98, 25.0),
+        ]:
+            mock_result = MagicMock(num_frames=frames, num_detections=dets, fps=fps)
+            mock_ext = MagicMock()
+            mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+            mock_ext.__exit__ = MagicMock(return_value=False)
+            mock_ext.extract_from_video.return_value = mock_result
+            mock_cls.return_value = mock_ext
+
+        # Mock segmentation
+        mock_h5_to_features.return_value = torch.randn(100, 192)
+        mock_seg_runner = MagicMock()
+        mock_seg_runner.predict.return_value = torch.tensor(
+            [0] * 10 + [2, 1, 1, 1, 1] + [0] * 10 + [2, 1, 1] + [0] * 72
+        )
+        mock_get_runner.return_value = mock_seg_runner
+
+        # Mock NMS
+        mock_blink = MagicMock(start_frame=5, end_frame=8)
+        mock_event = MagicMock(tier="HEAD-NOD", start_frame=20, end_frame=30, label="nod")
+        mock_quality = MagicMock(detection_rate=0.92)
+        mock_detect_nms.return_value = ([mock_blink], [mock_event], mock_quality)
+
+        # Mock ELAN document — use real int values so format strings work
+        mock_doc = MagicMock()
+        mock_tier = MagicMock()
+        mock_tier.name = "Segmentation"
+        mock_tier.segment_count = 2
+        mock_doc.get_tiers.return_value = [mock_tier]
+        mock_elan_doc.new.return_value = mock_doc
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(
+                main,
+                ["pipeline", str(video), "-o", str(tmp_path / "out")],
+            )
+
+        assert result.exit_code == 0
+        assert "[1/5]" in result.output
+        assert "[2/5]" in result.output
+        assert "[3/5]" in result.output
+        assert "[4/5]" in result.output
+        assert "[5/5]" in result.output
+        assert "Saved" in result.output
+
+    @patch("sltk.io.elan_roundtrip.ElanDocument")
+    @patch("sltk.segmentation.runner.get_runner")
+    @patch("sltk.segmentation.h5_loader.h5_to_features")
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_pipeline_skip_nlf_and_teaser(
+        self,
+        mock_wilor_cls,
+        mock_h5_to_features,
+        mock_get_runner,
+        mock_elan_doc,
+        runner,
+        tmp_path,
+    ):
+        video = tmp_path / "test.mp4"
+        video.touch()
+
+        mock_result = MagicMock(num_frames=50, num_detections=40, fps=25.0)
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.return_value = mock_result
+        mock_wilor_cls.return_value = mock_ext
+
+        mock_h5_to_features.return_value = torch.randn(50, 192)
+        mock_seg_runner = MagicMock()
+        mock_seg_runner.predict.return_value = torch.tensor([0] * 50)
+        mock_get_runner.return_value = mock_seg_runner
+
+        mock_doc = MagicMock()
+        mock_tier = MagicMock()
+        mock_tier.name = "Segmentation"
+        mock_tier.segment_count = 0
+        mock_doc.get_tiers.return_value = [mock_tier]
+        mock_elan_doc.new.return_value = mock_doc
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(
+                main,
+                ["pipeline", str(video), "--skip-nlf", "--skip-teaser"],
+            )
+
+        assert result.exit_code == 0
+        assert "Skipping NLF" in result.output
+        assert "Skipping TEASER" in result.output
+        assert "Skipping NMS" in result.output
+
+    @patch("sltk.extraction.wilor.WiLoRExtractor")
+    def test_pipeline_wilor_failure_aborts(self, mock_wilor_cls, runner, tmp_path):
+        video = tmp_path / "test.mp4"
+        video.touch()
+
+        mock_ext = MagicMock()
+        mock_ext.__enter__ = MagicMock(return_value=mock_ext)
+        mock_ext.__exit__ = MagicMock(return_value=False)
+        mock_ext.extract_from_video.side_effect = RuntimeError("Model load failed")
+        mock_wilor_cls.return_value = mock_ext
+
+        with patch("torch.cuda.empty_cache"):
+            result = runner.invoke(main, ["pipeline", str(video)])
+
+        assert result.exit_code != 0
+        assert "WiLoR extraction failed" in result.output

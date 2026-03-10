@@ -116,20 +116,29 @@ class TeaserExtractor(PoseExtractor):
     # -------------------------------------------------------------------
 
     def load_model(self, **kwargs: Any) -> None:
-        """Load YOLOv8 face detector and TeaserEncoder."""
+        """Load YOLOv8 face detector and TeaserEncoder.
+
+        The TEASER encoder checkpoint (~360 MB) is auto-downloaded from
+        HuggingFace Hub on first use.  The YOLOv8 face detector falls
+        back to ``yolov8n-face.pt`` (auto-downloaded by ultralytics) if
+        no explicit path is set.
+        """
         checkpoint_path = kwargs.get("checkpoint_path", self.config.checkpoint_path)
         face_detector_path = kwargs.get("face_detector_path", self.config.face_detector_path)
 
         if checkpoint_path is None:
             raise ConfigurationError(
-                "TEASER checkpoint_path required. "
-                "Set via TeaserConfig or load_model(checkpoint_path=...)"
+                "TEASER checkpoint not found. Weights should auto-download "
+                "from HuggingFace Hub. Set SLTK_AUTO_DOWNLOAD=1 to skip "
+                "the prompt, or set SLTK_TEASER_CHECKPOINT=/path/to/Teaser.pt"
             )
         if face_detector_path is None:
-            raise ConfigurationError(
-                "TEASER face_detector_path required. "
-                "Set via TeaserConfig or load_model(face_detector_path=...)"
+            # Fall back to ultralytics auto-download
+            logger.info(
+                "No face detector path configured — using yolov8n-face.pt "
+                "(ultralytics will download automatically if needed)"
             )
+            face_detector_path = "yolov8n-face.pt"
 
         try:
             from sltk.extraction.teaser_deps import (

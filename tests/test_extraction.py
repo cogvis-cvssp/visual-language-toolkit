@@ -1,5 +1,7 @@
 """Tests for extraction module."""
 
+from unittest.mock import MagicMock, patch
+
 import numpy as np
 import pytest
 
@@ -344,3 +346,76 @@ class TestExtractionIntegration:
         assert result.poses.num_frames == 50
         assert result.poses.fps == 30.0
         assert result.poses.format == "mediapipe"
+
+
+class TestTeaserExtractor:
+    """Tests for TEASER extractor."""
+
+    def test_config_creation(self):
+        """Test TeaserConfig creation with explicit paths."""
+        from sltk.extraction.teaser import TeaserConfig
+
+        config = TeaserConfig(
+            checkpoint_path="/path/to/Teaser.pt",
+            face_detector_path="/path/to/face.pt",
+            input_image_size=224,
+            crop_scale=1.4,
+        )
+
+        assert config.checkpoint_path == "/path/to/Teaser.pt"
+        assert config.face_detector_path == "/path/to/face.pt"
+        assert config.input_image_size == 224
+        assert config.crop_scale == 1.4
+
+    def test_extractor_initialization(self):
+        """Test TeaserExtractor initialization."""
+        from sltk.extraction.teaser import TeaserExtractor
+
+        extractor = TeaserExtractor()
+        assert extractor.name == "teaser"
+        assert extractor.output_format == "flame"
+        assert not extractor.is_initialized
+
+    def test_load_requires_checkpoint(self):
+        """Test that load_model raises when checkpoint is missing."""
+        from sltk.extraction.teaser import TeaserConfig, TeaserExtractor
+
+        config = TeaserConfig()
+        config.checkpoint_path = None
+        extractor = TeaserExtractor(config)
+
+        with pytest.raises(ConfigurationError, match="TEASER checkpoint"):
+            extractor.load_model()
+
+    def test_face_detector_fallback_to_ultralytics(self):
+        """Test that missing face_detector_path falls back to yolov8n-face.pt."""
+        from sltk.extraction.teaser import TeaserConfig, TeaserExtractor
+
+        config = TeaserConfig(checkpoint_path="/path/to/Teaser.pt")
+        config.face_detector_path = None
+        extractor = TeaserExtractor(config)
+
+        # Mock the processor import and torch to avoid loading real models
+        with patch("sltk.extraction.teaser_deps.TeaserProcessorOptimized"), \
+             patch("sltk.extraction.teaser_deps.TeaserProcessorConfig") as mock_cfg, \
+             patch("torch.device"):
+            extractor.load_model()
+
+            # The config passed to TeaserProcessorConfig should have the fallback
+            call_kwargs = mock_cfg.call_args
+            assert call_kwargs is not None
+            assert call_kwargs.kwargs.get("face_detector_path") == "yolov8n-face.pt" or \
+                   (call_kwargs.args and "yolov8n-face.pt" in str(call_kwargs))
+
+    def test_bundled_weights_resolved(self):
+        """Test that bundled/cached weights are automatically resolved."""
+        from sltk.extraction.teaser import TeaserConfig
+        from sltk.extraction.weights import get_weight_path
+
+        bundled_checkpoint = get_weight_path("teaser_checkpoint")
+        if not bundled_checkpoint:
+            pytest.skip("TEASER bundled weights not available")
+
+        config = TeaserConfig()
+        assert config.checkpoint_path is not None
+        assert config.checkpoint_path == str(bundled_checkpoint)
