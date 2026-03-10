@@ -1,64 +1,36 @@
 # SLTK Notebooks
 
-Interactive tutorials for the Sign Language Toolkit.
+Interactive tutorials for the Sign Language Toolkit — from raw video to multi-tier ELAN annotation files.
 
 ## Notebooks
 
-### Getting Started
-| Notebook | Description |
-|----------|-------------|
-| [01_getting_started.ipynb](01_getting_started.ipynb) | Core data structures, basic usage |
-| [02_datasets.ipynb](02_datasets.ipynb) | Loading BSLCP, BOBSL, ASLDict datasets |
-| [03_pose_processing.ipynb](03_pose_processing.ipynb) | Normalization, velocity, clustering |
-| [04_glossing.ipynb](04_glossing.ipynb) | Vocabulary management, gloss encoding |
-
-### Pose Extraction
-| Notebook | Description |
-|----------|-------------|
-| [05_extraction_overview.ipynb](05_extraction_overview.ipynb) | Overview of all extraction methods |
-| [06_mediapipe_extraction.ipynb](06_mediapipe_extraction.ipynb) | MediaPipe body/hand extraction |
-| [07_wilor_mano_extraction.ipynb](07_wilor_mano_extraction.ipynb) | WiLoR and MANO hand poses |
-| [08_nlf_smplx_extraction.ipynb](08_nlf_smplx_extraction.ipynb) | NLF and SMPLX full body poses |
-| [09_feature_viewer.ipynb](09_feature_viewer.ipynb) | Viewing all extracted features |
+| # | Notebook | Description |
+|---|----------|-------------|
+| 01 | [Pose Extraction](01_pose_extraction.ipynb) | Extract 3D poses with WiLoR (hands), NLF (body), TEASER (face) |
+| 02 | [Segmentation & Spotting](02_segmentation_and_spotting.ipynb) | Detect sign boundaries, match segments to a gloss dictionary |
+| 03 | [NMS & ELAN](03_nms_and_elan.ipynb) | Detect non-manual signals, build multi-tier ELAN files |
 
 ## Prerequisites
 
 ```bash
-pip install -e ..
-pip install jupyter matplotlib
+pip install "signlangtk[wilor,nlf,teaser]"
+pip install jupyter
 ```
 
-For pose features with LZ4 compression:
-```bash
-pip install hdf5plugin
+A CUDA GPU with at least 4 GB VRAM is required for extraction. Model weights (~3.5 GB total) are downloaded from HuggingFace Hub on first use.
+
+## Pipeline Overview
+
 ```
-
-For MediaPipe extraction:
-```bash
-pip install mediapipe
+Video (.mp4)
+    │
+    ├── WiLoR  ──► 3D hand keypoints + MANO rotations  (notebook 01)
+    ├── NLF    ──► 55 SMPL-X joints + body params       (notebook 01)
+    ├── TEASER ──► FLAME face parameters                 (notebook 01)
+    │
+    ├── Segmenter ──► Sign boundaries (from WiLoR)       (notebook 02)
+    ├── SignRep   ──► Gloss spotting (dictionary match)   (notebook 02)
+    ├── NMS       ──► Blinks, nods, mouth, gaze           (notebook 03)
+    │
+    └── All results ► Multi-tier ELAN file (.eaf)         (notebook 03)
 ```
-
-## Running
-
-```bash
-cd notebooks
-jupyter notebook
-```
-
-## Data Paths
-
-The notebooks assume access to:
-- BSLCP: `/vol/research/datasets/multiview/BSLCP`
-- BOBSL: `/vol/research/datasets/mixedmode/BOBSL/bobsl-v1-release`
-- ASLDict: `/vol/research/datasets/singlevideo/asldict`
-- Features: `/vol/research/SignFeaturePool/features2/BSLCP2`
-
-Modify paths as needed for your environment.
-
-## Extraction Methods
-
-| Method | Output | GPU Required | Best For |
-|--------|--------|--------------|----------|
-| MediaPipe | Body + Hands | No | Quick prototyping |
-| WiLoR | MANO hands | Yes | High-quality hands |
-| NLF | SMPLX body | Yes | Full body + hands |
