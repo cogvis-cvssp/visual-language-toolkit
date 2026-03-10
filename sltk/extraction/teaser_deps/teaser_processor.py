@@ -159,10 +159,10 @@ def _box_iou(box_a: torch.Tensor, box_b: torch.Tensor) -> float:
 
 def _init_mediapipe_detector(confidence: float = 0.5):
     """Create a MediaPipe FaceLandmarker (downloads model automatically)."""
-    import mediapipe as mp
+    from mediapipe.tasks import python as mp_python
     from mediapipe.tasks.python import vision
 
-    base_options = mp.tasks.python.BaseOptions(
+    base_options = mp_python.BaseOptions(
         model_asset_path=_get_mediapipe_model_path(),
     )
     options = vision.FaceLandmarkerOptions(
