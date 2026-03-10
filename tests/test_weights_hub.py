@@ -26,8 +26,7 @@ class TestWeightRegistries:
 
         for weight_name, model in WEIGHT_TO_MODEL.items():
             assert model in MODEL_FILES, (
-                f"WEIGHT_TO_MODEL['{weight_name}'] = '{model}' "
-                f"but '{model}' not in MODEL_FILES"
+                f"WEIGHT_TO_MODEL['{weight_name}'] = '{model}' " f"but '{model}' not in MODEL_FILES"
             )
 
     def test_weight_paths_relative_consistent_with_hub(self):
@@ -41,8 +40,7 @@ class TestWeightRegistries:
             if model is None:
                 continue  # Not all weights are auto-downloadable
             assert rel_path in MODEL_FILES[model], (
-                f"WEIGHT_PATHS_RELATIVE['{name}'] = '{rel_path}' "
-                f"not in MODEL_FILES['{model}']"
+                f"WEIGHT_PATHS_RELATIVE['{name}'] = '{rel_path}' " f"not in MODEL_FILES['{model}']"
             )
 
     def test_teaser_in_all_registries(self):
@@ -172,15 +170,22 @@ class TestEnsureWeights:
         mock_hf_download = MagicMock(return_value=str(tmp_path / "Teaser.pt"))
         with patch("sltk.weights.hub.hf_hub_download", mock_hf_download, create=True):
             # Patch the import inside ensure_weights
-            with patch.dict("sys.modules", {"huggingface_hub": MagicMock(
-                hf_hub_download=mock_hf_download,
-            )}):
+            with patch.dict(
+                "sys.modules",
+                {
+                    "huggingface_hub": MagicMock(
+                        hf_hub_download=mock_hf_download,
+                    )
+                },
+            ):
                 ensure_weights("teaser", confirm=True)
 
         mock_hf_download.assert_called_once()
         call_kwargs = mock_hf_download.call_args
-        assert call_kwargs.kwargs["filename"] == "Teaser.pt" or \
-               call_kwargs[1].get("filename") == "Teaser.pt"
+        assert (
+            call_kwargs.kwargs["filename"] == "Teaser.pt"
+            or call_kwargs[1].get("filename") == "Teaser.pt"
+        )
 
     def test_confirm_false_skips_prompt(self, tmp_path, monkeypatch):
         from sltk.weights.hub import ensure_weights
@@ -190,9 +195,14 @@ class TestEnsureWeights:
 
         mock_hf_download = MagicMock(return_value=str(tmp_path / "Teaser.pt"))
 
-        with patch.dict("sys.modules", {"huggingface_hub": MagicMock(
-            hf_hub_download=mock_hf_download,
-        )}):
+        with patch.dict(
+            "sys.modules",
+            {
+                "huggingface_hub": MagicMock(
+                    hf_hub_download=mock_hf_download,
+                )
+            },
+        ):
             ensure_weights("teaser", confirm=False)
 
         mock_hf_download.assert_called_once()

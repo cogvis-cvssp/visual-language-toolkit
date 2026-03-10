@@ -812,10 +812,18 @@ EXTRACTOR_BACKENDS = ["wilor", "nlf", "teaser"]
 @main.command("extract")
 @click.argument("backend", type=click.Choice(EXTRACTOR_BACKENDS))
 @click.argument("video", type=click.Path(exists=True))
-@click.option("--output", "-o", type=click.Path(), default=None, help="Output H5 path (default: <stem>_<backend>.h5)")
+@click.option(
+    "--output",
+    "-o",
+    type=click.Path(),
+    default=None,
+    help="Output H5 path (default: <stem>_<backend>.h5)",
+)
 @click.option("--device", "-d", default="cuda:0", help="Torch device (default: cuda:0)")
 @click.option("--batch-size", "-b", type=int, default=None, help="Frames per GPU batch")
-@click.option("--compile", is_flag=True, default=False, help="Enable torch.compile (slow first run)")
+@click.option(
+    "--compile", is_flag=True, default=False, help="Enable torch.compile (slow first run)"
+)
 def extract(backend, video, output, device, batch_size, compile):
     """Extract poses from video.
 
@@ -899,13 +907,32 @@ _VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".webm", ".mpg", ".mpeg"}
 
 @main.command("segment")
 @click.argument("input_path", type=click.Path(exists=True))
-@click.option("--output", "-o", type=click.Path(), default=None, help="Output path (.json, .eaf, or .pt)")
-@click.option("--format", "-f", "output_format", type=click.Choice(["json", "elan", "pt"]), default="json", help="Output format")
-@click.option("--fps", type=float, default=None, help="Video FPS (auto-detected from video/H5 if omitted)")
+@click.option(
+    "--output", "-o", type=click.Path(), default=None, help="Output path (.json, .eaf, or .pt)"
+)
+@click.option(
+    "--format",
+    "-f",
+    "output_format",
+    type=click.Choice(["json", "elan", "pt"]),
+    default="json",
+    help="Output format",
+)
+@click.option(
+    "--fps", type=float, default=None, help="Video FPS (auto-detected from video/H5 if omitted)"
+)
 @click.option("--video", type=click.Path(), default=None, help="Video path to link in ELAN output")
 @click.option("--device", "-d", default="auto", help="Torch device")
-@click.option("--batch-size", "-b", type=int, default=None, help="WiLoR batch size (only when input is a video)")
-@click.option("--keep-h5/--no-keep-h5", default=True, help="Keep intermediate WiLoR H5 when input is a video")
+@click.option(
+    "--batch-size",
+    "-b",
+    type=int,
+    default=None,
+    help="WiLoR batch size (only when input is a video)",
+)
+@click.option(
+    "--keep-h5/--no-keep-h5", default=True, help="Keep intermediate WiLoR H5 when input is a video"
+)
 def segment(input_path, output, output_format, fps, video, device, batch_size, keep_h5):
     """Segment signs from WiLoR H5 features or directly from video.
 
@@ -955,9 +982,11 @@ def segment(input_path, output, output_format, fps, video, device, batch_size, k
             extracted_fps = wilor_result.fps
             torch.cuda.empty_cache()
 
-            click.echo(f"  Done: {wilor_result.num_frames} frames, "
-                        f"{wilor_result.num_detections} hand detections, "
-                        f"{extracted_fps:.1f} FPS")
+            click.echo(
+                f"  Done: {wilor_result.num_frames} frames, "
+                f"{wilor_result.num_detections} hand detections, "
+                f"{extracted_fps:.1f} FPS"
+            )
             click.echo(f"  WiLoR H5: {wilor_h5}")
 
         except RuntimeError as e:
@@ -1032,12 +1061,23 @@ def segment(input_path, output, output_format, fps, video, device, batch_size, k
 
 @main.command("spot")
 @click.argument("video", type=click.Path(exists=True))
-@click.option("--segments", "-s", type=click.Path(exists=True), required=True, help="Segments JSON file")
-@click.option("--dictionary", "-D", type=click.Path(exists=True), multiple=True, required=True, help="Dictionary directory (repeatable)")
+@click.option(
+    "--segments", "-s", type=click.Path(exists=True), required=True, help="Segments JSON file"
+)
+@click.option(
+    "--dictionary",
+    "-D",
+    type=click.Path(exists=True),
+    multiple=True,
+    required=True,
+    help="Dictionary directory (repeatable)",
+)
 @click.option("--output", "-o", type=click.Path(), default=None, help="Output .eaf path")
 @click.option("--top-k", "-k", type=int, default=10, help="Top-K glosses per segment")
 @click.option("--stride", type=int, default=4, help="Frame stride for feature extraction")
-@click.option("--pooling", type=click.Choice(["max", "mean"]), default="max", help="Segment pooling strategy")
+@click.option(
+    "--pooling", type=click.Choice(["max", "mean"]), default="max", help="Segment pooling strategy"
+)
 def spot(video, segments, dictionary, output, top_k, stride, pooling):
     """Spot glosses in video segments using SignRep.
 
@@ -1098,10 +1138,22 @@ def spot(video, segments, dictionary, output, top_k, stride, pooling):
 @main.command("nms")
 @click.argument("teaser_h5", type=click.Path(exists=True))
 @click.option("--output", "-o", type=click.Path(), default=None, help="Output directory")
-@click.option("--format", "-f", "formats", type=click.Choice(["eaf", "json", "csv"]), multiple=True, default=["eaf"], help="Output formats (repeatable)")
+@click.option(
+    "--format",
+    "-f",
+    "formats",
+    type=click.Choice(["eaf", "json", "csv"]),
+    multiple=True,
+    default=["eaf"],
+    help="Output formats (repeatable)",
+)
 @click.option("--video", type=click.Path(), default=None, help="Video path to link in ELAN output")
-@click.option("--nlf", type=click.Path(exists=True), default=None, help="NLF H5 file for gaze detection")
-@click.option("--detectors", type=str, default="all", help="Comma-separated detector names or 'all'")
+@click.option(
+    "--nlf", type=click.Path(exists=True), default=None, help="NLF H5 file for gaze detection"
+)
+@click.option(
+    "--detectors", type=str, default="all", help="Comma-separated detector names or 'all'"
+)
 @click.option("--no-adaptive", is_flag=True, default=False, help="Disable adaptive thresholds")
 def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive):
     """Detect non-manual signals from TEASER face data.
@@ -1172,12 +1224,20 @@ def nms(teaser_h5, output, formats, video, nlf, detectors, no_adaptive):
 
 @main.command("pipeline")
 @click.argument("video", type=click.Path(exists=True))
-@click.option("--output", "-o", type=click.Path(), default=None, help="Output directory (default: ./output)")
+@click.option(
+    "--output", "-o", type=click.Path(), default=None, help="Output directory (default: ./output)"
+)
 @click.option("--device", "-d", default="cuda:0", help="Torch device")
 @click.option("--skip-nlf", is_flag=True, default=False, help="Skip NLF body extraction")
-@click.option("--skip-teaser", is_flag=True, default=False, help="Skip TEASER face extraction and NMS")
-@click.option("--skip-nms", is_flag=True, default=False, help="Skip NMS detection (still extracts TEASER)")
-@click.option("--batch-size", "-b", type=int, default=None, help="Override batch size for all extractors")
+@click.option(
+    "--skip-teaser", is_flag=True, default=False, help="Skip TEASER face extraction and NMS"
+)
+@click.option(
+    "--skip-nms", is_flag=True, default=False, help="Skip NMS detection (still extracts TEASER)"
+)
+@click.option(
+    "--batch-size", "-b", type=int, default=None, help="Override batch size for all extractors"
+)
 def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size):
     """Run the full extraction-to-ELAN pipeline on a video.
 
@@ -1254,7 +1314,9 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size)
                 ext.load_model()
                 teaser_result = ext.extract_from_video(video, teaser_h5)
             torch.cuda.empty_cache()
-            click.echo(f"  {teaser_result.num_frames} frames, {teaser_result.num_detections} detections")
+            click.echo(
+                f"  {teaser_result.num_frames} frames, {teaser_result.num_detections} detections"
+            )
         except Exception as e:
             raise click.ClickException(f"TEASER extraction failed: {e}")
     else:
@@ -1311,9 +1373,15 @@ def pipeline(video, output, device, skip_nlf, skip_teaser, skip_nms, batch_size)
         # NMS tiers
         if blinks or nms_events:
             nms_tier_names = [
-                "BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT",
-                "MOUTH-MOVEMENT", "EYEBROW-RAISE", "EYEBROW-FURROW",
-                "EYE-GAZE", "EYE-SQUINT",
+                "BLINK",
+                "HEAD-NOD",
+                "HEAD-SHAKE",
+                "HEAD-TILT",
+                "MOUTH-MOVEMENT",
+                "EYEBROW-RAISE",
+                "EYEBROW-FURROW",
+                "EYE-GAZE",
+                "EYE-SQUINT",
             ]
             for tier_name in nms_tier_names:
                 doc.add_tier(tier_name)

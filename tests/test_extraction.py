@@ -396,16 +396,19 @@ class TestTeaserExtractor:
         extractor = TeaserExtractor(config)
 
         # Mock the processor import and torch to avoid loading real models
-        with patch("sltk.extraction.teaser_deps.TeaserProcessorOptimized"), \
-             patch("sltk.extraction.teaser_deps.TeaserProcessorConfig") as mock_cfg, \
-             patch("torch.device"):
+        with (
+            patch("sltk.extraction.teaser_deps.TeaserProcessorOptimized"),
+            patch("sltk.extraction.teaser_deps.TeaserProcessorConfig") as mock_cfg,
+            patch("torch.device"),
+        ):
             extractor.load_model()
 
             # The config passed to TeaserProcessorConfig should have the fallback
             call_kwargs = mock_cfg.call_args
             assert call_kwargs is not None
-            assert call_kwargs.kwargs.get("face_detector_path") == "yolov8n-face.pt" or \
-                   (call_kwargs.args and "yolov8n-face.pt" in str(call_kwargs))
+            assert call_kwargs.kwargs.get("face_detector_path") == "yolov8n-face.pt" or (
+                call_kwargs.args and "yolov8n-face.pt" in str(call_kwargs)
+            )
 
     def test_bundled_weights_resolved(self):
         """Test that bundled/cached weights are automatically resolved."""

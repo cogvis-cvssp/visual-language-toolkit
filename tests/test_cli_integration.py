@@ -10,8 +10,9 @@ from unittest.mock import MagicMock, PropertyMock, patch
 
 import numpy as np
 import pytest
-import torch
 from click.testing import CliRunner
+
+torch = pytest.importorskip("torch", reason="torch required for CLI integration tests")
 
 from sltk.cli.main import main
 
@@ -988,9 +989,7 @@ class TestSegmentCommand:
         h5_file = tmp_path / "video_wilor.h5"
         h5_file.touch()
 
-        mock_segment.return_value = {
-            "video_wilor": torch.tensor([0, 0, 2, 1, 1, 0, 0, 2, 1, 0])
-        }
+        mock_segment.return_value = {"video_wilor": torch.tensor([0, 0, 2, 1, 1, 0, 0, 2, 1, 0])}
 
         result = runner.invoke(main, ["segment", str(h5_file)])
 
@@ -1005,17 +1004,19 @@ class TestSegmentCommand:
         video = tmp_path / "video.mp4"
         video.touch()
 
-        mock_segment.return_value = {
-            "video_wilor": torch.tensor([0, 2, 1, 0])
-        }
+        mock_segment.return_value = {"video_wilor": torch.tensor([0, 2, 1, 0])}
 
         result = runner.invoke(
             main,
             [
-                "segment", str(h5_file),
-                "-f", "elan",
-                "-o", str(tmp_path / "out.eaf"),
-                "--video", str(video),
+                "segment",
+                str(h5_file),
+                "-f",
+                "elan",
+                "-o",
+                str(tmp_path / "out.eaf"),
+                "--video",
+                str(video),
             ],
         )
 
@@ -1029,9 +1030,7 @@ class TestSegmentCommand:
         h5_file = tmp_path / "clip_wilor.h5"
         h5_file.touch()
 
-        mock_segment.return_value = {
-            "clip_wilor": torch.tensor([0, 2, 1, 0])
-        }
+        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 0])}
 
         result = runner.invoke(main, ["segment", str(h5_file)])
 
@@ -1058,9 +1057,7 @@ class TestSegmentCommand:
         mock_extractor_cls.return_value = mock_ext
 
         # Mock segmentation
-        mock_segment.return_value = {
-            "clip_wilor": torch.tensor([0, 2, 1, 1, 0, 2, 1, 0])
-        }
+        mock_segment.return_value = {"clip_wilor": torch.tensor([0, 2, 1, 1, 0, 2, 1, 0])}
 
         with patch("torch.cuda.empty_cache"):
             result = runner.invoke(main, ["segment", str(video)])
@@ -1076,7 +1073,9 @@ class TestSegmentCommand:
 
     @patch("sltk.segmentation.runner.segment_h5")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
-    def test_segment_video_uses_extracted_fps(self, mock_extractor_cls, mock_segment, runner, tmp_path):
+    def test_segment_video_uses_extracted_fps(
+        self, mock_extractor_cls, mock_segment, runner, tmp_path
+    ):
         """FPS should be auto-detected from the WiLoR extraction result."""
         video = tmp_path / "clip.mp4"
         video.touch()
@@ -1162,9 +1161,7 @@ class TestSegmentCommand:
         mock_ext = MagicMock()
         mock_ext.__enter__ = MagicMock(return_value=mock_ext)
         mock_ext.__exit__ = MagicMock(return_value=False)
-        mock_ext.extract_from_video.side_effect = RuntimeError(
-            "CUDA out of memory"
-        )
+        mock_ext.extract_from_video.side_effect = RuntimeError("CUDA out of memory")
         mock_extractor_cls.return_value = mock_ext
 
         with patch("torch.cuda.empty_cache"):
@@ -1176,7 +1173,9 @@ class TestSegmentCommand:
 
     @patch("sltk.segmentation.runner.segment_h5")
     @patch("sltk.extraction.wilor.WiLoRExtractor")
-    def test_segment_video_links_video_in_elan(self, mock_extractor_cls, mock_segment, runner, tmp_path):
+    def test_segment_video_links_video_in_elan(
+        self, mock_extractor_cls, mock_segment, runner, tmp_path
+    ):
         """When segmenting a video with elan output, video should be auto-linked."""
         video = tmp_path / "clip.mp4"
         video.touch()
@@ -1281,10 +1280,14 @@ class TestSpotCommand:
         result = runner.invoke(
             main,
             [
-                "spot", str(video),
-                "-s", str(seg_file),
-                "-D", str(dict_dir),
-                "-o", str(tmp_path / "spotted.eaf"),
+                "spot",
+                str(video),
+                "-s",
+                str(seg_file),
+                "-D",
+                str(dict_dir),
+                "-o",
+                str(tmp_path / "spotted.eaf"),
             ],
         )
 
