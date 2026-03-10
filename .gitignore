@@ -75,7 +75,6 @@ site/
 
 # Jupyter
 .ipynb_checkpoints/
-*.ipynb
 
 # Environment variables
 .env
