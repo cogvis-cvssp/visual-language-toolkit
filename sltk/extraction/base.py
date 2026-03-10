@@ -17,7 +17,19 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class ExtractionConfig:
-    """Base configuration for extraction."""
+    """Base configuration for all pose extractors.
+
+    Attributes:
+        device: Torch device string (e.g., ``"cuda:0"``, ``"cpu"``).
+        batch_size: Number of frames processed per GPU forward pass.  Higher
+            values use more VRAM but improve throughput.
+        confidence_threshold: Minimum detection confidence in ``[0, 1]``.
+            Detections below this score are discarded.
+        output_format: File format for saved results (currently ``"h5"`` only).
+        compress: Apply compression (LZ4 or gzip fallback) when writing H5.
+        verbose: Print progress messages to stdout.
+        extra: Arbitrary key-value metadata passed through to processors.
+    """
 
     device: str = "cuda:0"
     batch_size: int = 32
@@ -30,7 +42,19 @@ class ExtractionConfig:
 
 @dataclass
 class ExtractionResult:
-    """Result from pose extraction."""
+    """Result from pose extraction.
+
+    Attributes:
+        poses: Extracted keypoints / parameters as a :class:`PoseSequence`,
+            or ``None`` if extraction failed completely.
+        metadata: Dict with ``"source_video"``, ``"video_info"``, and
+            ``"extractor"`` keys (populated by each extractor).
+        num_frames: Total frames in the source video.
+        num_detections: Number of frames where at least one detection was found.
+        fps: Video frame rate.
+        errors: List of error strings.  Non-empty means extraction partially
+            or fully failed.  Check :attr:`success` as a shortcut.
+    """
 
     poses: PoseSequence | None = None
     metadata: dict[str, Any] = field(default_factory=dict)
@@ -41,15 +65,27 @@ class ExtractionResult:
 
     @property
     def success(self) -> bool:
+        """``True`` when ``poses`` is not None and ``errors`` is empty."""
         return self.poses is not None and len(self.errors) == 0
 
 
 class PoseExtractor(ABC):
-    """
-    Abstract base class for pose extraction.
+    """Abstract base class for pose extraction.
 
-    All extractors should inherit from this class and implement
-    the required methods for consistent API.
+    All extractors inherit from this class and share a common API:
+
+    Subclass contract:
+        * Implement :meth:`name`, :meth:`output_format`, :meth:`load_model`,
+          :meth:`extract_from_video`, and :meth:`extract_from_frames`.
+        * ``extract_from_video`` must auto-call ``load_model()`` if the model
+          has not been loaded yet.
+        * When ``output_path`` is not ``None``, ``extract_from_video`` saves
+          results to an H5 file at that path.  When ``None``, no file is
+          written — results are only returned in memory.
+        * Extraction failures are captured in
+          :attr:`ExtractionResult.errors`, not raised as exceptions.
+        * All extractors support the context-manager protocol
+          (``with Extractor() as ext: ...``) for automatic resource cleanup.
     """
 
     def __init__(self, config: ExtractionConfig | None = None):
@@ -103,15 +139,24 @@ class PoseExtractor(ABC):
         video_path: str | Path,
         output_path: str | Path | None = None,
     ) -> ExtractionResult:
-        """
-        Extract poses from a video file.
+        """Extract poses from a video file.
 
         Args:
-            video_path: Path to input video
-            output_path: Optional path for saving results
+            video_path: Path to input video file.  Supported codecs depend on
+                the backend (typically MP4, AVI, MOV).
+            output_path: If provided, saves extraction results to this H5 file
+                path.  Parent directories are created automatically.  If
+                ``None`` (the default), no file is written.
 
         Returns:
-            ExtractionResult with poses and metadata
+            :class:`ExtractionResult` with ``poses``, ``num_frames``,
+            ``num_detections``, ``fps``, ``metadata``, and ``errors``.
+
+        Note:
+            Extraction failures are *not* raised — they are captured in
+            ``result.errors``.  Check ``result.success`` to determine
+            whether extraction succeeded.  If the model has not been loaded,
+            ``load_model()`` is called automatically.
         """
         pass
 
@@ -121,15 +166,15 @@ class PoseExtractor(ABC):
         frames: np.ndarray,
         fps: float = 25.0,
     ) -> ExtractionResult:
-        """
-        Extract poses from numpy frames.
+        """Extract poses from numpy frames.
 
         Args:
-            frames: (T, H, W, 3) uint8 RGB frames
-            fps: Frame rate
+            frames: ``(T, H, W, 3)`` uint8 RGB array of video frames.
+            fps: Frame rate used to construct the output
+                :class:`~sltk.data.core.PoseSequence`.
 
         Returns:
-            ExtractionResult with poses and metadata
+            :class:`ExtractionResult` with ``poses`` and ``metadata``.
         """
         pass
 

@@ -252,7 +252,7 @@ config = SignRepConfig(
 embedder = SignRepEmbedder(config)
 ```
 
-The model checkpoint is auto-downloaded from HuggingFace Hub. Override with `SLTK_SIGNREP_CHECKPOINT`.
+The model checkpoint (~350 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with `SLTK_SIGNREP_CHECKPOINT`, or set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
 
 ## Next Steps
 

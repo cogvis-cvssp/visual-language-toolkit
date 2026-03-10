@@ -6,17 +6,20 @@ SLTK is configured through environment variables and per-extractor config object
 
 ### Model Weights
 
-All weights are auto-downloaded from HuggingFace Hub on first use. Override with explicit paths:
+Weights are downloaded from HuggingFace Hub on first use. SLTK prompts for confirmation before downloading, showing the model size and cache location. Override with explicit paths or skip the prompt:
 
 ```bash
+# Skip the download confirmation prompt (for scripts/CI)
+export SLTK_AUTO_DOWNLOAD=1
+
 # Override weight cache location (default: ~/.cache/sltk/weights/)
 export SLTK_WEIGHTS_DIR="/path/to/weights"
 
-# Per-model overrides
-export SLTK_WILOR_MODEL_PATH="/path/to/wilor_final.ckpt"
-export SLTK_NLF_MODEL_PATH="/path/to/nlf_model.torchscript"
+# Per-model overrides (bypass download entirely)
+export SLTK_WILOR_CHECKPOINT="/path/to/wilor_final.ckpt"
+export SLTK_NLF_MODEL="/path/to/nlf_model.torchscript"
 export SLTK_SIGNREP_CHECKPOINT="/path/to/signrep.pt"
-export SLTK_SEGMENTOR_PATH="/path/to/segmentor.ckpt"
+export SLTK_SEGMENTOR_V2_CHECKPOINT="/path/to/segmentor.ckpt"
 ```
 
 ### Dataset Paths
@@ -60,6 +63,7 @@ config = WiLoRConfig(
     det_batch_size=256,           # detections per batch
     rescale_factor=2.0,           # upscale for better detection
     detection_confidence=0.3,
+    use_compile=False,            # opt-in torch.compile (slow first run)
     use_amp=True,                 # mixed precision
     use_gpu_decode=True,          # decode video on GPU
 )

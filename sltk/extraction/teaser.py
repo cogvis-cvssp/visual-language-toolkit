@@ -46,13 +46,26 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class TeaserConfig(ExtractionConfig):
-    """TEASER-specific configuration."""
+    """TEASER-specific configuration.
 
-    # Model paths (auto-resolved from bundled weights if None)
+    Attributes:
+        checkpoint_path: Path to TEASER encoder checkpoint.  Auto-resolved
+            from bundled weights / HF Hub if ``None``.
+        face_detector_path: Path to YOLOv8 face detector.  Auto-resolved
+            if ``None``.
+        input_image_size: Input resolution for the TEASER encoder in pixels.
+            Must be 224 for the pretrained model.
+        crop_scale: Factor by which the detected face bounding box is
+            enlarged before cropping.  1.4 includes hairline and chin,
+            improving FLAME fitting accuracy.
+        img_batch_size: Cropped face images per encoder batch.  Reduce for
+            GPUs with less than 8 GB VRAM.
+        use_amp: Use automatic mixed precision (float16).
+    """
+
     checkpoint_path: str | None = None
     face_detector_path: str | None = None
 
-    # Processing
     input_image_size: int = 224
     crop_scale: float = 1.4
     img_batch_size: int = 32

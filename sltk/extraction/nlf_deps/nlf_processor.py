@@ -18,12 +18,16 @@ Author: Optimized for sign language video processing pipeline
 Target Hardware: NVIDIA H200 (141GB HBM3)
 """
 
+import logging
 import warnings
+
 # Suppress YOLO false positive warnings
 warnings.filterwarnings('ignore', message='.*torch.Tensor inputs should be normalized.*')
 warnings.filterwarnings('ignore', message='.*inference results will accumulate in RAM.*')
 
 import torch
+
+logger = logging.getLogger(__name__)
 import torch.nn.functional as F
 import torchvision  # Required for torchvision ops in TorchScript model
 import numpy as np
@@ -119,8 +123,8 @@ class NLFProcessorOptimized:
         self.detection_stream = torch.cuda.Stream(device=device)
         self.inference_stream = torch.cuda.Stream(device=device)
 
-        print(f"[NLF] Processor initialized on {device}")
-        print(f"[NLF] Batch sizes: img={config.img_batch_size}, det={config.det_batch_size}")
+        logger.info("NLF processor initialized on %s", device)
+        logger.info("NLF batch sizes: img=%d, det=%d", config.img_batch_size, config.det_batch_size)
 
     def _load_nlf_model(self):
         """Load NLF model from TorchScript checkpoint."""
@@ -134,9 +138,9 @@ class NLFProcessorOptimized:
                     mode=self.config.compile_mode,
                     fullgraph=False,  # Allow graph breaks for compatibility
                 )
-                print(f"[NLF] Model compiled with mode={self.config.compile_mode}")
+                logger.info("NLF model compiled successfully with mode=%s", self.config.compile_mode)
             except Exception as e:
-                warnings.warn(f"torch.compile failed, using eager mode: {e}")
+                logger.warning("torch.compile failed, using eager mode: %s", e)
 
     def _load_detector(self):
         """Load and configure YOLO detector for person detection."""
@@ -151,7 +155,7 @@ class NLFProcessorOptimized:
         if hasattr(self.detector, 'model'):
             self.detector.model = self.detector.model.to(self.device)
 
-        print(f"[NLF] YOLO device: {self.detector.device if hasattr(self.detector, 'device') else 'unknown'}")
+        logger.info("NLF YOLO detector loaded on %s", self.detector.device if hasattr(self.detector, 'device') else 'unknown')
 
         # Warmup detector
         # YOLO expects: BCHW, float32, [0,1] normalized
@@ -398,9 +402,7 @@ class NLFProcessorOptimized:
                     else:
                         preds = self.nlf_model.detect_smpl_batched(batch_imgs, model_name='smplx')
                 except Exception as e:
-                    print(f"[ERROR] NLF inference failed on batch {batch_start}-{batch_end}: {type(e).__name__}: {e}")
-                    import traceback
-                    traceback.print_exc()
+                    logger.error("NLF inference failed on batch %d-%d: %s: %s", batch_start, batch_end, type(e).__name__, e, exc_info=True)
                     return None
 
             # Wait for inference to complete
@@ -522,7 +524,7 @@ class NLFProcessorOptimized:
                     # Process entire batch at once - MUCH faster than per-frame!
                     preds = self.nlf_model.detect_smpl_batched(batch_tensor, model_name='smplx')
                 except Exception as e:
-                    print(f"[ERROR] NLF inference failed on batch {batch_start}-{batch_end}: {type(e).__name__}: {e}")
+                    logger.error("NLF inference failed on batch %d-%d: %s: %s", batch_start, batch_end, type(e).__name__, e)
                     continue
 
             # Process results for each frame in the batch

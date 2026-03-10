@@ -210,7 +210,7 @@ Extract pose features from videos using WiLoR (3D hands), NLF (full body), or TE
 from sltk.extraction.wilor import WiLoRExtractor
 
 with WiLoRExtractor() as ext:
-    ext.load_model()  # auto-downloads weights on first use
+    ext.load_model()  # downloads weights on first use (prompts for confirmation)
     result = ext.extract_from_video("video.mp4", "video_wilor.h5")
 
 print(f"Frames: {result.num_frames}")

@@ -177,7 +177,12 @@ def get_weight_path(name: str, custom_path: str | None = None) -> Path | None:
             if rel_path in paths:
                 return paths[rel_path]
         except Exception as e:
-            logger.warning("Failed to download weight '%s': %s", name, e)
+            env_var = ENV_OVERRIDES.get(name, "SLTK_WEIGHTS_DIR")
+            logger.warning(
+                "Failed to download weight '%s' from HF Hub: %s. "
+                "Set %s=/path/to/weights or SLTK_AUTO_DOWNLOAD=1",
+                name, e, env_var,
+            )
 
     return None
 

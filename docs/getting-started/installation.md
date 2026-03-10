@@ -137,13 +137,60 @@ except ImportError:
     print("WiLoR extraction: Not installed (pip install signlangtk[wilor])")
 ```
 
+### Verify GPU Setup
+
+If you plan to use GPU-accelerated extractors (WiLoR, NLF, TEASER, RTMPose):
+
+```python
+import torch
+print(f"CUDA available: {torch.cuda.is_available()}")
+print(f"GPU: {torch.cuda.get_device_name(0)}")
+print(f"VRAM: {torch.cuda.get_device_properties(0).total_mem / 1e9:.1f} GB")
+```
+
+!!! warning "Minimum VRAM"
+    | Extractor | Min VRAM | Default batch size |
+    |-----------|----------|--------------------|
+    | WiLoR | ~4 GB | `img_batch_size=128` |
+    | NLF | ~3 GB | `img_batch_size=64` |
+    | TEASER | ~2 GB | `img_batch_size=32` |
+    | RTMPose | ~2 GB | `img_batch_size=32` |
+
+    If you get CUDA out-of-memory errors, reduce `img_batch_size` in the
+    extractor's config (e.g., `WiLoRConfig(img_batch_size=32)`).
+
 ## Model Weights
 
-All model weights are **automatically downloaded** from HuggingFace Hub on first use and cached at `~/.cache/sltk/weights/`. No manual download needed.
+Model weights are downloaded from [HuggingFace Hub](https://huggingface.co/fiskenai/vltk) on first use and cached at `~/.cache/sltk/weights/`. SLTK will **prompt for confirmation** before downloading, showing the model size and cache location.
 
-Override the cache location with:
+| Model | Approx. Size | Cache Path |
+|-------|-------------|------------|
+| WiLoR (hands) | ~2.5 GB | `~/.cache/sltk/weights/wilor/` |
+| NLF (body) | ~540 MB | `~/.cache/sltk/weights/nlf/` |
+| SignRep (embedding) | ~350 MB | `~/.cache/sltk/weights/signrep/` |
+| Segmenter | ~180 MB | `~/.cache/sltk/weights/segmentor/` |
+
+!!! tip "Offline / Air-gapped machines"
+    Download weights once on a connected machine with `SLTK_AUTO_DOWNLOAD=1`,
+    then copy `~/.cache/sltk/weights/` to the target machine.  Or point
+    `SLTK_WEIGHTS_DIR` to a shared network location.
+
+To skip the confirmation prompt (e.g., in scripts or CI):
+```bash
+export SLTK_AUTO_DOWNLOAD=1
+```
+
+Override the cache location:
 ```bash
 export SLTK_WEIGHTS_DIR=/path/to/weights
+```
+
+Or point to individual model weights directly:
+```bash
+export SLTK_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
+export SLTK_NLF_MODEL=/path/to/nlf_model.torchscript
+export SLTK_SIGNREP_CHECKPOINT=/path/to/signrep.pt
+export SLTK_SEGMENTOR_V2_CHECKPOINT=/path/to/segmentor.ckpt
 ```
 
 ## Troubleshooting
@@ -162,8 +209,14 @@ brew install opencv
 
 ### WiLoR Model Downloads
 
-WiLoR models are downloaded automatically on first use. If you're behind a firewall, set an explicit path:
+WiLoR models (~2.5 GB) are downloaded with user confirmation on first use. If you're behind a firewall or prefer to manage weights manually:
 
+```bash
+# Option 1: Set env var to skip the download prompt
+export SLTK_WILOR_CHECKPOINT=/path/to/wilor_final.ckpt
+
+# Option 2: Set in Python
+```
 ```python
 from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
 

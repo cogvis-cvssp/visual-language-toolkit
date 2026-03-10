@@ -210,7 +210,7 @@ print(f"Mean IoU:           {results['mean_iou']:.3f}")
 
 ## Model Checkpoint
 
-The segmenter checkpoint is auto-downloaded from HuggingFace Hub on first use. Override with `SLTK_SEGMENTOR_PATH` environment variable.
+The segmenter checkpoint (~180 MB) is downloaded from HuggingFace Hub on first use (with confirmation prompt). Override with `SLTK_SEGMENTOR_V2_CHECKPOINT` environment variable, or set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
 
 The model architecture is a 4-layer Transformer encoder with:
 - Hidden size: 512

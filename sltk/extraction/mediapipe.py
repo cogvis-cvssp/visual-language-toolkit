@@ -153,7 +153,24 @@ from sltk.extraction.base import (
 
 @dataclass
 class MediaPipeConfig(ExtractionConfig):
-    """MediaPipe-specific configuration."""
+    """MediaPipe-specific configuration.
+
+    Attributes:
+        enable_body: Extract 33 body keypoints.
+        enable_hands: Extract 21 hand keypoints per hand.
+        enable_face: Extract 468 face landmarks. Significantly increases
+            output size.
+        model_complexity: Model variant — 0=lite, 1=full, 2=heavy.  Higher
+            values are more accurate but slower.
+        min_detection_confidence: Minimum confidence for new detections in
+            ``[0, 1]``.
+        min_tracking_confidence: Minimum confidence for tracked landmarks in
+            ``[0, 1]``.
+        static_image_mode: If ``True``, treats each frame independently.  If
+            ``False``, uses temporal tracking for smoother results.
+        use_video_mode: Use the task-based VIDEO running mode
+            (MediaPipe >= 0.10) for better temporal tracking.
+    """
 
     # Detection components to enable
     enable_body: bool = True
@@ -206,7 +223,12 @@ class MediaPipeExtractor(PoseExtractor):
         return "mediapipe"
 
     def load_model(self, **kwargs) -> None:
-        """Load MediaPipe models."""
+        """Load MediaPipe models.
+
+        Initializes the holistic / pose / hands / face-mesh models based on
+        the current config.  Called automatically by ``extract_from_video``
+        if not already loaded.
+        """
         try:
             import mediapipe as mp
         except ImportError:
@@ -443,7 +465,18 @@ class MediaPipeExtractor(PoseExtractor):
         video_path: str | Path,
         output_path: str | Path | None = None,
     ) -> ExtractionResult:
-        """Extract poses from video."""
+        """Extract poses from video.
+
+        Args:
+            video_path: Path to input video file.
+            output_path: If provided, saves results to this H5 file.
+                No file is written when ``None`` (the default).
+
+        Returns:
+            ExtractionResult containing a PoseSequence with up to 75
+            keypoints (33 body + 21 left hand + 21 right hand) when
+            ``enable_face`` is disabled, or up to 543 when enabled.
+        """
         if not self._initialized:
             self.load_model()
 
@@ -468,11 +501,17 @@ class MediaPipeExtractor(PoseExtractor):
         frames: np.ndarray,
         fps: float = 25.0,
     ) -> ExtractionResult:
-        """
-        Extract poses from numpy frames.
+        """Extract poses from numpy frames.
 
-        Uses VIDEO mode with timestamps for optimal performance when tracking
-        is enabled (default).
+        Uses VIDEO mode with timestamps for optimal performance when
+        tracking is enabled (default).
+
+        Args:
+            frames: ``(T, H, W, 3)`` uint8 RGB array of video frames.
+            fps: Frame rate, used for timestamp calculation in VIDEO mode.
+
+        Returns:
+            ExtractionResult containing a PoseSequence with detected landmarks.
         """
         if not self._initialized:
             self.load_model()

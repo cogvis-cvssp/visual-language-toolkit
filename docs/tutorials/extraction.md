@@ -14,7 +14,34 @@ with SomeExtractor(config) as ext:
 
 `extract_from_video()` returns an `ExtractionResult` with `.num_frames`, `.num_detections`, `.fps`, `.success`, and `.errors`.
 
-All weights are auto-downloaded from HuggingFace Hub on first use and cached at `~/.cache/sltk/weights/`.
+Weights are downloaded from HuggingFace Hub on first use (with confirmation prompt) and cached at `~/.cache/sltk/weights/`. Set `SLTK_AUTO_DOWNLOAD=1` to skip the prompt.
+
+!!! info "API Reference"
+    For complete configuration options and return types, see the [Extraction API Reference](../api/extraction.md).
+
+### Which Extractor Should I Use?
+
+| Use Case | Extractor | Why |
+|----------|-----------|-----|
+| Sign segmentation | WiLoR | Segmenter requires MANO hand features |
+| Full pipeline (ELAN output) | WiLoR + TEASER + NLF | All three needed for complete tiers |
+| Quick prototyping (no GPU) | MediaPipe | CPU-only, fast, lower accuracy |
+| Just hands | WiLoR | Best 3D hand accuracy |
+| Just face | TEASER | FLAME parametric model |
+| Just body | NLF | 55-joint SMPL-X |
+| Multi-person scenes | RTMPose | Built-in person tracking |
+
+### GPU Memory Requirements
+
+| Extractor | Min VRAM | Default Batch | Reduce To (8 GB GPU) |
+|-----------|----------|---------------|----------------------|
+| WiLoR | ~4 GB | `img_batch_size=128` | 32 |
+| NLF | ~3 GB | `img_batch_size=64` | 16 |
+| TEASER | ~2 GB | `img_batch_size=32` | 8 |
+| RTMPose | ~2 GB | `img_batch_size=32` | 8 |
+| MediaPipe | CPU only | N/A | N/A |
+
+---
 
 ## WiLoR — 3D Hand Reconstruction
 
@@ -242,12 +269,61 @@ for ExtractorClass in [WiLoRExtractor, NLFExtractor, TeaserExtractor]:
 Weights are resolved in this order (first match wins):
 
 1. Explicit path in config (e.g., `WiLoRConfig(checkpoint_path="...")`)
-2. Environment variable (e.g., `SLTK_WILOR_MODEL_PATH`)
+2. Environment variable (e.g., `SLTK_WILOR_CHECKPOINT`)
 3. Bundled at `sltk/weights/`
 4. HF Hub cache at `~/.cache/sltk/weights/`
-5. Auto-download from HuggingFace Hub
+5. Download from HuggingFace Hub (with interactive confirmation)
 
-Override the cache location with `SLTK_WEIGHTS_DIR`.
+Before downloading, SLTK shows the model size and asks for confirmation. To skip the prompt:
+
+```bash
+export SLTK_AUTO_DOWNLOAD=1       # always download without asking
+export SLTK_WEIGHTS_DIR=/my/cache  # override cache location
+```
+
+Per-model environment variables:
+
+| Variable | Model |
+|----------|-------|
+| `SLTK_WILOR_CHECKPOINT` | WiLoR hand pose (~2.5 GB) |
+| `SLTK_NLF_MODEL` | NLF full-body (~540 MB) |
+| `SLTK_SIGNREP_CHECKPOINT` | SignRep embedder (~350 MB) |
+| `SLTK_SEGMENTOR_V2_CHECKPOINT` | Sign segmenter (~180 MB) |
+
+## Error Handling
+
+Extraction failures are captured in `ExtractionResult.errors` rather than raised as exceptions. Always check `result.success`:
+
+```python
+from sltk.extraction.wilor import WiLoRExtractor
+from sltk.exceptions import ConfigurationError
+
+try:
+    with WiLoRExtractor() as ext:
+        ext.load_model()
+        result = ext.extract_from_video("video.mp4", "output.h5")
+
+        if result.success:
+            print(f"{result.num_detections} hand detections")
+        else:
+            print(f"Extraction failed: {result.errors}")
+
+except ConfigurationError as e:
+    # Weights not found / not downloaded
+    print(f"Setup error: {e}")
+except RuntimeError as e:
+    # CUDA out-of-memory, device errors
+    print(f"GPU error (try reducing img_batch_size): {e}")
+```
+
+For batch processing, `process_batch()` handles errors per video and continues:
+
+```python
+results = ext.process_batch(videos, output_dir="poses/")
+for path, result in results.items():
+    if not result.success:
+        print(f"Failed: {path} — {result.errors}")
+```
 
 ## Next Steps
 

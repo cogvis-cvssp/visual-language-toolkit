@@ -10,12 +10,18 @@ Usage:
     # Download only what you need
     paths = ensure_weights("wilor")      # downloads WiLoR weights only
     paths = ensure_weights("segmentor")  # downloads segmentor weights only
+
+    # Skip confirmation prompt (e.g. in scripts)
+    paths = ensure_weights("wilor", confirm=False)
+
+    # Or set SLTK_AUTO_DOWNLOAD=1 to always skip prompts
 """
 
 from __future__ import annotations
 
 import logging
 import os
+import sys
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
@@ -49,6 +55,22 @@ MODEL_FILES: dict[str, list[str]] = {
     ],
 }
 
+# Approximate download sizes per model group (MB)
+MODEL_SIZES_MB: dict[str, float] = {
+    "wilor": 2500.0,
+    "nlf": 540.0,
+    "signrep": 350.0,
+    "segmentor": 180.0,
+}
+
+# Environment variables for setting custom weight paths per model
+MODEL_ENV_VARS: dict[str, str] = {
+    "wilor": "SLTK_WILOR_CHECKPOINT",
+    "nlf": "SLTK_NLF_MODEL",
+    "signrep": "SLTK_SIGNREP_CHECKPOINT",
+    "segmentor": "SLTK_SEGMENTOR_V2_CHECKPOINT",
+}
+
 # Map weight registry names (from weights.py) to model groups
 WEIGHT_TO_MODEL: dict[str, str] = {
     "wilor_checkpoint": "wilor",
@@ -71,15 +93,67 @@ def get_cache_dir() -> Path:
     return _DEFAULT_CACHE_DIR
 
 
-def ensure_weights(model: str) -> dict[str, Path]:
+def _should_auto_download() -> bool:
+    """Check if auto-download is enabled via environment variable."""
+    return os.environ.get("SLTK_AUTO_DOWNLOAD", "").lower() in ("1", "true", "yes")
+
+
+def _prompt_download(model: str) -> bool:
+    """
+    Prompt the user for confirmation before downloading model weights.
+
+    Shows model size and how to set paths manually. Returns True if the
+    user confirms, False otherwise. Non-interactive sessions (no TTY)
+    will always return False.
+    """
+    size_mb = MODEL_SIZES_MB.get(model, 0)
+    env_var = MODEL_ENV_VARS.get(model, "SLTK_WEIGHTS_DIR")
+    cache_dir = get_cache_dir()
+
+    if size_mb >= 1000:
+        size_str = f"{size_mb / 1000:.1f} GB"
+    else:
+        size_str = f"{size_mb:.0f} MB"
+
+    print(f"\n{'=' * 60}", file=sys.stderr)
+    print(f"  SLTK: {model.upper()} model weights not found locally", file=sys.stderr)
+    print(f"{'=' * 60}", file=sys.stderr)
+    print(f"  Download size:  ~{size_str}", file=sys.stderr)
+    print(f"  Source:         huggingface.co/{HF_REPO_ID}", file=sys.stderr)
+    print(f"  Cache location: {cache_dir}/{model}/", file=sys.stderr)
+    print(f"", file=sys.stderr)
+    print(f"  To skip this prompt, set one of:", file=sys.stderr)
+    print(f"    export SLTK_AUTO_DOWNLOAD=1", file=sys.stderr)
+    print(f"    export {env_var}=/path/to/your/weights", file=sys.stderr)
+    print(f"    export SLTK_WEIGHTS_DIR=/path/to/all/weights", file=sys.stderr)
+    print(f"{'=' * 60}", file=sys.stderr)
+
+    # Check if we're in an interactive terminal
+    if not sys.stdin.isatty():
+        print("  Non-interactive session detected. Skipping download.", file=sys.stderr)
+        print(f"  Set SLTK_AUTO_DOWNLOAD=1 to enable automatic downloads.\n", file=sys.stderr)
+        return False
+
+    try:
+        response = input("  Download now? [y/N]: ").strip().lower()
+        return response in ("y", "yes")
+    except (EOFError, KeyboardInterrupt):
+        print("", file=sys.stderr)
+        return False
+
+
+def ensure_weights(model: str, *, confirm: bool = True) -> dict[str, Path]:
     """
     Ensure all weight files for a model are downloaded.
 
     Downloads from Hugging Face Hub on first use. Subsequent calls
-    return cached paths immediately.
+    return cached paths immediately. Prompts for confirmation before
+    downloading unless ``confirm=False`` or ``SLTK_AUTO_DOWNLOAD=1``.
 
     Args:
         model: Model name — one of "wilor", "nlf", "signrep", "segmentor"
+        confirm: If True (default), prompt user before downloading.
+                 Set to False to download without prompting.
 
     Returns:
         Dict mapping relative file paths to their local absolute paths.
@@ -87,6 +161,7 @@ def ensure_weights(model: str) -> dict[str, Path]:
     Raises:
         ValueError: If model name is unknown.
         ImportError: If huggingface_hub is not installed.
+        RuntimeError: If user declines the download.
     """
     if model not in MODEL_FILES:
         available = ", ".join(sorted(MODEL_FILES.keys()))
@@ -104,13 +179,32 @@ def ensure_weights(model: str) -> dict[str, Path]:
     files = MODEL_FILES[model]
     paths: dict[str, Path] = {}
 
+    # Check which files need downloading
+    missing: list[str] = []
     for rel_path in files:
         local_path = cache_dir / rel_path
-
         if local_path.exists():
             paths[rel_path] = local_path
-            continue
+        else:
+            missing.append(rel_path)
 
+    # If everything is cached, return immediately
+    if not missing:
+        logger.debug("All %s weights found in cache at %s", model, cache_dir)
+        return paths
+
+    # Prompt user before downloading
+    if confirm and not _should_auto_download():
+        if not _prompt_download(model):
+            env_var = MODEL_ENV_VARS.get(model, "SLTK_WEIGHTS_DIR")
+            raise RuntimeError(
+                f"Download declined for {model} weights. "
+                f"Set {env_var}=/path/to/weights or SLTK_AUTO_DOWNLOAD=1"
+            )
+
+    # Download missing files
+    logger.info("Downloading %d file(s) for %s model...", len(missing), model)
+    for rel_path in missing:
         logger.info("Downloading %s from %s...", rel_path, HF_REPO_ID)
         downloaded = hf_hub_download(  # type: ignore[call-overload]
             repo_id=HF_REPO_ID,
@@ -121,6 +215,7 @@ def ensure_weights(model: str) -> dict[str, Path]:
         paths[rel_path] = Path(downloaded)
         logger.info("Downloaded %s", rel_path)
 
+    logger.info("All %s weights ready at %s", model, cache_dir)
     return paths
 
 

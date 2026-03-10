@@ -1,19 +1,15 @@
-"""
-NLF (Neural Lifting Field) SMPLX pose extraction wrapper.
+"""NLF (Neural Lifting Field) SMPLX pose extraction wrapper.
 
 NLF provides full-body SMPLX parameters including body, hands, and face.
-The NLF processor is bundled with SLTK in the nlf_deps subpackage.
+Model weights are auto-downloaded from HF Hub on first use.
 
-Usage:
-    from sltk.extraction.nlf import NLFExtractor, NLFConfig
+Usage::
 
-    config = NLFConfig(
-        model_path="path/to/nlf_model.torchscript",
-        smplx_path="path/to/SMPLX_NEUTRAL.npz",
-    )
-    extractor = NLFExtractor(config)
-    extractor.load_model()
-    result = extractor.extract_from_video("video.mp4")
+    from sltk.extraction.nlf import NLFExtractor
+
+    with NLFExtractor() as extractor:
+        extractor.load_model()
+        result = extractor.extract_from_video("video.mp4", "body.h5")
 """
 
 from __future__ import annotations
@@ -39,7 +35,27 @@ from sltk.extraction.base import (
 
 @dataclass
 class NLFConfig(ExtractionConfig):
-    """NLF-specific configuration."""
+    """NLF-specific configuration.
+
+    Attributes:
+        model_path: Path to NLF TorchScript model.  Auto-resolved from
+            bundled weights / HF Hub if ``None``.
+        smplx_path: Path to SMPLX neutral body model (``.npz``).
+            Auto-resolved if ``None``.
+        detector_path: Path to YOLOv8 person detector.  Auto-resolved if
+            ``None``.
+        fov: Camera field of view in **degrees**.  Used to construct the
+            perspective projection matrix for the NLF model.
+        num_betas: Number of SMPLX body-shape coefficients.
+        img_batch_size: Cropped person images per NLF inference batch.
+            Reduce if running out of GPU memory.
+        det_batch_size: Frames per YOLO detection batch.
+        detection_confidence: Minimum YOLO confidence for person bounding
+            boxes.
+        use_amp: Use automatic mixed precision (float16) for faster inference.
+        use_gpu_decode: Use decord GPU video decoding.  Falls back to CPU
+            OpenCV if unavailable.
+    """
 
     # Model paths
     model_path: str | None = None
@@ -155,7 +171,17 @@ class NLFExtractor(PoseExtractor):
         video_path: str | Path,
         output_path: str | Path | None = None,
     ) -> ExtractionResult:
-        """Extract full-body poses from video."""
+        """Extract full-body SMPLX poses from video.
+
+        Args:
+            video_path: Path to input video file.
+            output_path: If provided, saves results to this H5 file.
+                No file is written when ``None`` (the default).
+
+        Returns:
+            ExtractionResult containing a PoseSequence with 55 SMPLX
+            keypoints per frame.
+        """
         if not self._initialized:
             self.load_model()
 
@@ -198,6 +224,7 @@ class NLFExtractor(PoseExtractor):
             return result
 
         except Exception as e:
+            logger.exception("%s extraction failed", self.name)
             return ExtractionResult(
                 errors=[str(e)],
                 fps=info.get("fps", 25.0),
@@ -342,7 +369,15 @@ class NLFExtractor(PoseExtractor):
         frames: np.ndarray,
         fps: float = 25.0,
     ) -> ExtractionResult:
-        """Extract from numpy frames."""
+        """Extract SMPLX poses from numpy frames.
+
+        Args:
+            frames: ``(T, H, W, 3)`` uint8 RGB array of video frames.
+            fps: Frame rate for the output PoseSequence.
+
+        Returns:
+            ExtractionResult with SMPLX keypoints.
+        """
         if not self._initialized:
             self.load_model()
 

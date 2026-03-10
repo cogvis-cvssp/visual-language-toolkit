@@ -197,15 +197,15 @@ with WiLoRExtractor() as ext:
 
 ### Model Weights
 
-All weights are auto-downloaded from [HuggingFace Hub](https://huggingface.co/fiskenai/sltk) and cached at `~/.cache/sltk/weights/`. Override with environment variables:
+All weights are auto-downloaded from [HuggingFace Hub](https://huggingface.co/fiskenai/vltk) and cached at `~/.cache/sltk/weights/`. Override with environment variables:
 
 | Variable | Model |
 |----------|-------|
-| `SLTK_WILOR_MODEL_PATH` | WiLoR hand model |
-| `SLTK_NLF_MODEL_PATH` | NLF body model |
+| `SLTK_WILOR_CHECKPOINT` | WiLoR hand model |
+| `SLTK_NLF_MODEL` | NLF body model |
 | `SLTK_TEASER_CHECKPOINT` | TEASER face model |
 | `SLTK_SIGNREP_CHECKPOINT` | SignRep embedding model |
-| `SLTK_SEGMENTOR_PATH` | Segmenter model |
+| `SLTK_SEGMENTOR_V2_CHECKPOINT` | Segmenter model |
 
 ---
 

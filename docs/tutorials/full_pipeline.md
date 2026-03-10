@@ -24,7 +24,7 @@ Starting from a single video, you'll produce an ELAN file with these tiers:
 pip install "signlangtk[wilor,nlf,teaser]"
 ```
 
-You need a CUDA GPU for the extraction models. All model weights are auto-downloaded on first use.
+You need a CUDA GPU for the extraction models. Model weights are downloaded from HuggingFace Hub on first use (with confirmation prompt). Set `SLTK_AUTO_DOWNLOAD=1` to skip prompts.
 
 ## Step 1: Extract Poses
 

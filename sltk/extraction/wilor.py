@@ -9,15 +9,12 @@ Note: WiLoR requires specific model checkpoints and dependencies.
 See: https://github.com/warmshao/WiLoR
 
 Usage:
-    from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+    from sltk.extraction.wilor import WiLoRExtractor
 
-    config = WiLoRConfig(
-        checkpoint_path="path/to/wilor_checkpoint.pth",
-        detector_path="path/to/yolo_hand.pt",
-    )
-    extractor = WiLoRExtractor(config)
-    extractor.load_model()
-    result = extractor.extract_from_video("video.mp4")
+    extractor = WiLoRExtractor()
+    extractor.load_model()  # auto-downloads weights from HF Hub on first use
+    result = extractor.extract_from_video("video.mp4", "video_wilor.h5")
+    extractor.close()
 """
 
 from __future__ import annotations
@@ -45,21 +42,41 @@ from sltk.extraction.base import (
 
 @dataclass
 class WiLoRConfig(ExtractionConfig):
-    """WiLoR-specific configuration."""
+    """WiLoR-specific configuration.
 
-    # Model paths
+    Attributes:
+        checkpoint_path: Path to WiLoR model checkpoint (``.ckpt``).
+            Auto-resolved from bundled weights / HF Hub if ``None``.
+        config_path: Path to WiLoR model YAML configuration.
+            Auto-resolved if ``None``.
+        detector_path: Path to YOLO hand detector (``.pt``).
+            Auto-resolved if ``None``.
+        rescale_factor: Factor by which detected hand bounding boxes are
+            enlarged before cropping for pose estimation.  A value of 2.0
+            means the crop is 2x the detected bbox; values below 1.5 may
+            clip fingers.
+        detection_confidence: Minimum YOLO confidence for hand bounding
+            boxes.  Lower values find more hands but increase false positives.
+        img_batch_size: Cropped hand images per WiLoR inference batch.
+            128 uses ~8 GB VRAM on a 24 GB GPU.  Reduce for smaller GPUs.
+        det_batch_size: Frames per YOLO hand detection batch.
+        use_compile: Use ``torch.compile()`` with ``mode="max-autotune"``.
+            ~20% throughput improvement after ~60 s compilation on first call.
+        use_amp: Use automatic mixed precision (float16).
+        use_gpu_decode: Use decord GPU video decoding.  Falls back to CPU
+            if unavailable.
+    """
+
     checkpoint_path: str | None = None
     config_path: str | None = None
     detector_path: str | None = None
 
-    # Processing parameters
     rescale_factor: float = 2.0
     detection_confidence: float = 0.3
     img_batch_size: int = 128
     det_batch_size: int = 256
 
-    # GPU acceleration
-    use_compile: bool = True
+    use_compile: bool = False
     use_amp: bool = True
     use_gpu_decode: bool = True
 
@@ -178,6 +195,14 @@ class WiLoRExtractor(PoseExtractor):
 
         Processes frames in batches of ``img_batch_size`` to stay within GPU
         memory on consumer cards (e.g. RTX 3090 with 24 GB).
+
+        Args:
+            video_path: Path to the input video file.
+            output_path: If provided, saves raw WiLoR results to this H5 file.
+                No file is written when this is None (the default).
+
+        Returns:
+            ExtractionResult containing hand poses and metadata.
         """
         if not self._initialized:
             self.load_model()
@@ -239,6 +264,7 @@ class WiLoRExtractor(PoseExtractor):
             return result
 
         except Exception as e:
+            logger.exception("%s extraction failed", self.name)
             return ExtractionResult(
                 errors=[str(e)],
                 fps=info.get("fps", 25.0),
@@ -412,7 +438,15 @@ class WiLoRExtractor(PoseExtractor):
         frames: np.ndarray,
         fps: float = 25.0,
     ) -> ExtractionResult:
-        """Extract from numpy frames."""
+        """Extract hand poses from numpy frames.
+
+        Args:
+            frames: ``(T, H, W, 3)`` uint8 RGB array of video frames.
+            fps: Frame rate for the output PoseSequence.
+
+        Returns:
+            ExtractionResult with 21 3D hand keypoints per detected hand.
+        """
         if not self._initialized:
             self.load_model()
 

@@ -18,6 +18,7 @@ Author: Optimized for sign language video processing pipeline
 Target Hardware: NVIDIA H200 (141GB HBM3)
 """
 
+import logging
 import warnings
 
 # Suppress YOLO false positive warnings
@@ -25,6 +26,8 @@ warnings.filterwarnings("ignore", message=".*torch.Tensor inputs should be norma
 warnings.filterwarnings("ignore", message=".*inference results will accumulate in RAM.*")
 
 from dataclasses import dataclass
+
+logger = logging.getLogger(__name__)
 
 import numpy as np
 import torch
@@ -53,7 +56,7 @@ class WiLORConfig:
     vitdet_chunk_size: int = 512  # ViTDet processing chunk size
 
     # Performance options
-    use_compile: bool = True  # Use torch.compile for model
+    use_compile: bool = False  # Use torch.compile for model (opt-in, causes slow first run)
     use_amp: bool = True  # Use automatic mixed precision
     compile_mode: str = "max-autotune"  # torch.compile mode
 
@@ -123,14 +126,15 @@ class WiLORProcessorOptimized:
         # Optionally compile model for faster inference
         if config.use_compile and hasattr(torch, "compile"):
             try:
+                logger.info("Compiling WiLoR model with mode=%s (first run will be slow)...", config.compile_mode)
                 self.model = torch.compile(
                     self.model,
                     mode=config.compile_mode,
                     fullgraph=False,  # Allow graph breaks for compatibility
                 )
-                print(f"[WiLoR] Model compiled with mode={config.compile_mode}")
+                logger.info("WiLoR model compiled successfully")
             except Exception as e:
-                warnings.warn(f"torch.compile failed, using eager mode: {e}")
+                logger.warning("torch.compile failed, using eager mode: %s", e)
 
         # Load YOLO detector
         self._load_detector()
@@ -153,8 +157,8 @@ class WiLORProcessorOptimized:
         self.detection_stream = torch.cuda.Stream(device=device)
         self.inference_stream = torch.cuda.Stream(device=device)
 
-        print(f"[WiLoR] Processor initialized on {device}")
-        print(f"[WiLoR] Batch sizes: img={config.img_batch_size}, det={config.det_batch_size}")
+        logger.info("WiLoR processor initialized on %s", device)
+        logger.info("WiLoR batch sizes: img=%d, det=%d", config.img_batch_size, config.det_batch_size)
 
     def _load_wilor_model(self):
         """Load WiLoR model from checkpoint."""
