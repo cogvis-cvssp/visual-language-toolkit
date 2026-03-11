@@ -182,7 +182,6 @@ video_wilor.h5
     └── betas          (M, 10)          # shape parameters
 ```
 
-> **Citation required.** WiLoR: Potamias et al., *End-to-end 3D Hand Localization and Reconstruction in-the-wild*, ECCV 2024.
 
 ### NLF — Full-Body SMPL-X
 
@@ -208,7 +207,6 @@ with TeaserExtractor(TeaserConfig(device="cuda:0")) as ext:
     result = ext.extract_from_video("video.mp4", "video_teaser.h5")
 ```
 
-> **Citation required.** TEASER: Liu et al., *Token Enhanced Spatial Modeling for Expressions Reconstruction*, 2025.
 
 ### Batch Processing
 
@@ -247,7 +245,6 @@ segment_h5("video_wilor.h5", output_path="segments.eaf",
            output_format=OutputFormat.ELAN, fps=25.0, media_path="video.mp4")
 ```
 
-> **Citation required.** He et al., *Improving Continuous Sign Language Recognition with Adapted Image Models*, WACV 2025.
 
 ---
 
@@ -274,7 +271,6 @@ for seg in result.segments:
         print(f"  {gl['gloss']} ({gl['similarity']:.3f})")
 ```
 
-> **Citation required.** SignRep: Wong et al., *Enhancing Self-supervised Sign Representations*, WACV 2025.
 
 ---
 
