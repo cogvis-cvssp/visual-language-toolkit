@@ -69,6 +69,124 @@ sltk pipeline video.mp4 -o output/
 
 ```python
 from sltk.extraction.wilor import WiLoRExtractor
+from sltk.extraction.teaser import TeaserExtractor
+from sltk.segmentation.runner import get_runner
+from sltk.segmentation.h5_loader import h5_to_features
+from sltk.segmentation.postprocess import extract_segments
+from sltk.nms.runner import detect_nms
+from sltk.io.elan_roundtrip import ElanDocument
+
+VIDEO, FPS = "recording.mp4", 25.0
+
+# ── Step 1: Extract 3D hand poses ─────────────────────────────────
+with WiLoRExtractor() as ext:
+    ext.load_model()
+    result = ext.extract_from_video(VIDEO, "recording_wilor.h5")
+    print(f"{result.num_detections} hand detections across {result.num_frames} frames")
+
+# ── Step 2: Extract face parameters ───────────────────────────────
+with TeaserExtractor() as ext:
+    ext.load_model()
+    ext.extract_from_video(VIDEO, "recording_teaser.h5")
+
+# ── Step 3: Segment signs ─────────────────────────────────────────
+features = h5_to_features("recording_wilor.h5")  # (T, 192) MANO features
+labels = get_runner().predict(features)            # 0=OUT, 1=IN, 2=BEGIN
+segments = extract_segments(labels)                # [(start, end), ...]
+
+# ── Step 4: Detect non-manual signals ─────────────────────────────
+blinks, nms_events, quality = detect_nms(
+    "recording_teaser.h5", detectors={"all"}
+)
+
+# ── Step 5: Assemble multi-tier ELAN file ─────────────────────────
+doc = ElanDocument.new(video_path=VIDEO)
+
+doc.add_tier("Segmentation")
+for s, e in segments:
+    doc.add_segment("Segmentation", s / FPS, e / FPS, "SIGN")
+
+for tier in ["BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT", "MOUTH-MOVEMENT"]:
+    doc.add_tier(tier)
+for b in blinks:
+    doc.add_segment("BLINK", b.start_frame / FPS, b.end_frame / FPS, "blink")
+for ev in nms_events:
+    doc.add_segment(ev.tier, ev.start_frame / FPS, ev.end_frame / FPS, ev.label)
+
+doc.save("recording.eaf")
+```
+
+---
+
+## Extraction
+
+Three GPU extractors share the same interface: `load_model()` → `extract_from_video()`. Weights auto-download from HuggingFace Hub on first use (~3.4 GB total).
+
+### WiLoR — 3D Hand Reconstruction
+
+21 keypoints per hand with MANO rotation matrices. Primary input for sign segmentation.
+
+```python
+from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
+
+config = WiLoRConfig(
+    device="cuda:0",
+    img_batch_size=128,       # reduce for <8GB VRAM
+    detection_confidence=0.3,
+    use_amp=True,
+)
+with WiLoRExtractor(config) as ext:
+    ext.load_model()
+    result = ext.extract_from_video("video.mp4", "video_wilor.h5")
+```
+
+**Output H5:**
+```
+video_wilor.h5
+├── attrs: fps, num_frames, resolution
+├── img_idx        (M,)              # frame index per detection
+├── kpts_3d        (M, 21, 3)       # 3D hand keypoints
+├── kpts_2d        (M, 21, 2)       # 2D projections
+├── right          (M,)             # True = right hand
+├── confidence     (M,)             # detection score
+├── bboxes         (M, 4)           # hand bounding boxes
+└── mano/
+    ├── hand_pose      (M, 15, 3, 3)   # joint rotations
+    ├── global_orient  (M, 1, 3, 3)    # wrist rotation
+    └── betas          (M, 10)          # shape parameters
+```
+
+
+### NLF — Full-Body SMPL-X
+
+55 SMPL-X joints (body + hands + face) with full pose parameters.
+
+```python
+from sltk.extraction.nlf import NLFExtractor, NLFConfig
+
+with NLFExtractor(NLFConfig(device="cuda:0")) as ext:
+    ext.load_model()
+    result = ext.extract_from_video("video.mp4", "video_nlf.h5")
+```
+
+### TEASER — FLAME Face Parameters
+
+FLAME 3D face parameters: jaw pose, expression, eyelid, shape, and head pose. Uses MediaPipe for face detection. This is the input for NMS detection.
+
+```python
+from sltk.extraction.teaser import TeaserExtractor, TeaserConfig
+
+with TeaserExtractor(TeaserConfig(device="cuda:0")) as ext:
+    ext.load_model()
+    result = ext.extract_from_video("video.mp4", "video_teaser.h5")
+```
+
+
+### Batch Processing
+
+```python
+from pathlib import Path
+from sltk.extraction.wilor import WiLoRExtractor
 
 with WiLoRExtractor() as ext:
     ext.load_model()
@@ -76,34 +194,78 @@ with WiLoRExtractor() as ext:
     print(f"{result.num_detections} hands across {result.num_frames} frames")
 ```
 
-See the [Quick Start guide](https://sign-language-toolkit.readthedocs.io/en/latest/getting-started/quickstart/) and [notebooks](notebooks/) for more examples.
+---
 
-#
+## Sign Segmentation
 
-## Supported Technologies
+A 4-layer Transformer that reads WiLoR hand features and predicts per-frame BIO labels.
 
-SLTK covers the full sign language research pipeline. Each section links to its tutorial and API reference.
+```bash
+# CLI
+sltk segment video_wilor.h5 -o segments.eaf -f elan --video video.mp4
 
-### Pose Extraction
+# Or directly from video (auto-extracts WiLoR first)
+sltk segment video.mp4 -o segments.eaf -f elan
+```
 
-Five extraction backends share the same interface: `load_model()` → `extract_from_video()`. Weights auto-download from [HuggingFace Hub](https://huggingface.co/fiskenai/vltk) on first use (~3.4 GB total).
+```python
+# Python
+from sltk.segmentation.runner import segment_h5
+from sltk.segmentation.output import OutputFormat
 
-| Backend | Output | GPU | Use Case | Reference |
-|---------|--------|-----|----------|-----------|
-| **[WiLoR](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/)** | 21 keypoints/hand + MANO rotations | Yes | Sign segmentation, hand analysis | [Potamias et al., CVPR 2025](https://github.com/rolpotamias/WiLoR) |
-| **[NLF](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/)** | 55 SMPL-X body joints + full params | Yes | Full-body pose, eye gaze | [Sárándi & Pons-Moll, NeurIPS 2024](https://github.com/isarandi/nlf) |
-| **[TEASER](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/)** | FLAME face params (jaw, expression, eyelid) | Yes | Non-manual signal detection | [Liu et al., ICLR 2025](https://github.com/Pixel-Talk/TEASER) |
-| **MediaPipe** | 33 body + 42 hand + 468 face landmarks | No | Quick prototyping, CPU-only | [Google MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) |
-| **RTMPose** | 133 COCO-WholeBody, multi-person | Yes | Multi-signer scenes | [Jiang et al., 2023](https://github.com/open-mmlab/mmpose) |
+segment_h5("video_wilor.h5", output_path="segments.eaf",
+           output_format=OutputFormat.ELAN, fps=25.0, media_path="video.mp4")
+```
 
-### Sign Segmentation & Gloss Spotting
 
-| Task | Technology | Input | Output | Reference |
-|------|-----------|-------|--------|-----------|
-| **[Sign Segmentation](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/segmentation/)** | Transformer (BIO tagging) | WiLoR hand features | Per-frame BIO labels → segment boundaries | [He et al., FG 2025](https://arxiv.org/abs/2504.08593) |
-| **[Gloss Spotting](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/similarity/)** | SignRep (768-dim ViT) | Video + dictionary | Top-k gloss matches per segment | [Wong et al., ICCV 2025](https://arxiv.org/abs/2503.08529) |
+---
 
-### Non-Manual Signal Detection
+## Gloss Spotting
+
+Match detected segments to a dictionary of known signs using SignRep embeddings (768-dim ViT features).
+
+```python
+from sltk.embedding.pipeline import SignRepPipeline
+
+pipeline = SignRepPipeline()
+continuous = pipeline.extract_continuous("video.mp4", stride=4)
+dictionary = pipeline.load_dictionary(["/data/dictionaries/bsldict/signrep/"])
+
+result = pipeline.spot(
+    features=continuous,
+    segments=[{"segment_id": 0, "start_frame": 12, "end_frame": 45}],
+    dictionary=dictionary,
+    top_k=5,
+)
+
+for seg in result.segments:
+    for gl in seg.top_glosses[:3]:
+        print(f"  {gl['gloss']} ({gl['similarity']:.3f})")
+```
+
+
+---
+
+## Non-Manual Signal Detection
+
+Detect blinks, head nods/shakes/tilts, mouth movements, eyebrow raises, gaze direction, and eye squints from TEASER face data.
+
+```bash
+# CLI
+sltk nms video_teaser.h5 -o nms_output/
+```
+
+```python
+from sltk.nms.runner import detect_nms
+
+blinks, nms_events, quality = detect_nms(
+    "video_teaser.h5",
+    detectors={"all"},
+    smpl_path="video_nlf.h5",  # optional: enables gaze detection
+)
+print(f"{len(blinks)} blinks, {len(nms_events)} NMS events")
+print(f"Tracking quality: {quality.detection_rate:.0%}")
+```
 
 | Detector | ELAN Tier | Signal | Source Data |
 |----------|-----------|--------|-------------|
