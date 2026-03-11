@@ -14,7 +14,7 @@
 
 ## What SLTK Offers
 
-- SLTK is an **open-source** Python toolkit that accelerates **sign language research** — from raw video to rich, multi-tier ELAN annotation files.
+- SLTK is an **open-source** Python toolkit that accelerates **sign language research** and makes SOTA computer vision tools and resources easily availble to linguists and other people working in Sign Language and AI. 
 
 - It provides a complete pipeline for **pose extraction**, **sign segmentation**, **gloss spotting**, **non-manual signal detection**, **corpus analysis**, and **evaluation** — all with a single CLI or Python API.
 
@@ -22,11 +22,9 @@
 
 ## Vision
 
-- Sign language research has long required manual annotation — a process that takes 10-100x real-time. SLTK automates the most labour-intensive parts.
-
 - We believe the field needs a **holistic toolkit** that jointly supports the full research workflow: video processing, pose extraction, temporal analysis, corpus management, and standardized evaluation.
 
-- SLTK is designed for **reproducibility**: every metric, every extraction step, and every analysis tool uses the same data structures and can be run from a single CLI command or Python script.
+- SLTK is designed for **reproducibility**: such that every metric, extraction step, and analysis tool uses the same data structures and can be run from a single CLI command or Python script.
 
 #
 
