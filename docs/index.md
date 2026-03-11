@@ -196,6 +196,7 @@ Step-by-step guides for every part of the toolkit:
 - **[Feature Processing](tutorials/processing.md)** — Pose features and normalization
 - **[ELAN Files](tutorials/elan.md)** — Reading, writing, and merging annotation files
 - **[Working with Datasets](tutorials/datasets.md)** — Loading and exploring sign language corpora
+- **[Evaluation Metrics](tutorials/metrics.md)** — Translation, production, and segmentation evaluation
 - **[Concordance Analysis](tutorials/concordance.md)** — KWIC, n-grams, and collocations
 
 ## Getting Started

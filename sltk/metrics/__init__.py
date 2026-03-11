@@ -2,6 +2,20 @@
 Evaluation metrics for sign language tasks.
 """
 
+from sltk.metrics.production import (
+    ape,
+    dtw_mje,
+    fgd,
+    fid,
+    mpjpe,
+    pa_mpjpe,
+    pck,
+    production_metrics,
+    psnr,
+    psnr_video,
+    ssim,
+    ssim_video,
+)
 from sltk.metrics.segmentation import (
     SegmentationResult,
     SegmentMatch,
@@ -19,13 +33,41 @@ from sltk.metrics.segmentation import (
     segmentation_summary,
     under_segmentation_rate,
 )
-from sltk.metrics.translation import bleu_score, rouge_score, translation_metrics
+from sltk.metrics.translation import (
+    bert_score_metric,
+    bleu_score,
+    bleurt_score,
+    chrf_score,
+    meteor_score,
+    rouge_score,
+    ter_score,
+    translation_metrics,
+)
 
 __all__ = [
     # Translation metrics
     "translation_metrics",
     "bleu_score",
     "rouge_score",
+    "bleurt_score",
+    "chrf_score",
+    "ter_score",
+    "meteor_score",
+    "bert_score_metric",
+    # Production metrics - pose
+    "production_metrics",
+    "mpjpe",
+    "pa_mpjpe",
+    "pck",
+    "dtw_mje",
+    "ape",
+    "fgd",
+    # Production metrics - video
+    "ssim",
+    "ssim_video",
+    "psnr",
+    "psnr_video",
+    "fid",
     # Basic segmentation metrics
     "segmentation_metrics",
     "boundary_f1",

@@ -207,8 +207,15 @@ Evaluate predictions against ground truth.
 # Segmentation evaluation
 sltk evaluate predictions.eaf references.eaf --task segmentation
 
-# Translation evaluation
+# Translation evaluation (default: BLEU-1 through BLEU-4 + ROUGE-L)
 sltk evaluate predictions.txt references.txt --task translation
+
+# Translation with specific metrics
+sltk evaluate preds.txt refs.txt --task translation -m bleu4 -m chrf -m ter -m meteor
+
+# Production (pose) evaluation
+sltk evaluate pred.h5 ref.h5 --task production
+sltk evaluate pred.h5 ref.h5 --task production -m mpjpe -m pck --pck-threshold 0.1
 
 # Save results to JSON
 sltk evaluate preds.eaf refs.eaf --task segmentation -o results.json
@@ -221,9 +228,19 @@ sltk evaluate preds.eaf refs.eaf --task segmentation --tolerance 0.2
 
 | Option | Description |
 |--------|-------------|
-| `--task` | Evaluation task: `segmentation` or `translation` (required) |
+| `--task` | Evaluation task: `translation`, `segmentation`, or `production` (required) |
+| `-m, --metrics` | Metrics to compute (repeatable). See below for available names. |
 | `-o, --output` | Output JSON file for results |
 | `--tolerance` | Boundary tolerance in seconds (segmentation only, default: 0.1) |
+| `--pck-threshold` | PCK distance threshold (production only, default: 0.05) |
+| `--encoding` | File encoding for text files (default: utf-8) |
+
+**Available metric names:**
+
+| Task | Metrics |
+|------|---------|
+| `translation` | `bleu1`, `bleu2`, `bleu3`, `bleu4`, `rouge_l`, `chrf`, `ter`, `meteor`, `bleurt`, `bertscore` |
+| `production` | `mpjpe`, `pa_mpjpe`, `pck`, `dtw_mje`, `ape_mean` |
 
 **Output example (segmentation):**
 
@@ -233,6 +250,15 @@ Results:
   boundary_precision: 0.8765
   boundary_recall: 0.8294
   mean_iou: 0.7845
+```
+
+**Output example (production):**
+
+```
+Results:
+  mpjpe: 0.0423
+  pa_mpjpe: 0.0312
+  pck: 0.7845
 ```
 
 ---

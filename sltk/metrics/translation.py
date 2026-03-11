@@ -1,7 +1,7 @@
 """
 Translation metrics for sign language to text evaluation.
 
-Supports BLEU, ROUGE, and other standard MT metrics.
+Supports BLEU, ROUGE, BLEURT, and other standard MT metrics.
 """
 
 import numpy as np
@@ -19,7 +19,7 @@ def translation_metrics(
         predictions: Model outputs (translated text)
         references: Ground truth translations
         metrics: Which metrics to compute. Default: all available.
-                 Options: 'bleu1', 'bleu2', 'bleu3', 'bleu4', 'rouge_l'
+                 Options: 'bleu1', 'bleu2', 'bleu3', 'bleu4', 'rouge_l', 'bleurt'
 
     Returns:
         Dictionary of metric names to scores
@@ -51,6 +51,26 @@ def translation_metrics(
     # ROUGE
     if "rouge_l" in metrics:
         results["rouge_l"] = rouge_score(predictions, references)
+
+    # BLEURT
+    if "bleurt" in metrics:
+        results["bleurt"] = bleurt_score(predictions, references)
+
+    # chrF / chrF++
+    if "chrf" in metrics:
+        results["chrf"] = chrf_score(predictions, references)
+
+    # TER
+    if "ter" in metrics:
+        results["ter"] = ter_score(predictions, references)
+
+    # METEOR
+    if "meteor" in metrics:
+        results["meteor"] = meteor_score(predictions, references)
+
+    # BERTScore
+    if "bertscore" in metrics:
+        results["bertscore"] = bert_score_metric(predictions, references)
 
     return results
 
@@ -131,6 +151,194 @@ def rouge_score(
     return float(np.mean(scores))
 
 
+def bleurt_score(
+    predictions: list[str],
+    references: list[str],
+    checkpoint: str = "lucadiliello/BLEURT-20-D12",
+    batch_size: int = 16,
+) -> float:
+    """
+    Compute BLEURT score using a learned metric.
+
+    BLEURT is a learned evaluation metric based on BERT that correlates
+    better with human judgments than n-gram metrics like BLEU. The model
+    is downloaded automatically from HuggingFace Hub on first use.
+
+    Args:
+        predictions: Model outputs
+        references: Ground truth
+        checkpoint: HuggingFace model checkpoint. Options:
+            - 'lucadiliello/BLEURT-20-D12' (default, distilled, ~3.5x smaller)
+            - 'lucadiliello/BLEURT-20' (full model, more accurate)
+        batch_size: Batch size for inference
+
+    Returns:
+        Mean BLEURT score across all pairs (roughly 0-1, higher is better)
+    """
+    try:
+        import torch
+        from bleurt_pytorch import BleurtForSequenceClassification, BleurtTokenizer
+    except ImportError:
+        raise ImportError("bleurt-pytorch required: pip install sltk[metrics]")
+
+    tokenizer = BleurtTokenizer.from_pretrained(checkpoint)
+    model = BleurtForSequenceClassification.from_pretrained(checkpoint)
+    model.eval()
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = model.to(device)
+
+    all_scores = []
+    for i in range(0, len(predictions), batch_size):
+        batch_refs = references[i : i + batch_size]
+        batch_preds = predictions[i : i + batch_size]
+        inputs = tokenizer(
+            batch_refs, batch_preds, padding="longest", return_tensors="pt"
+        ).to(device)
+        with torch.no_grad():
+            scores = model(**inputs).logits.flatten().tolist()
+        all_scores.extend(scores)
+
+    return float(np.mean(all_scores))
+
+
+def chrf_score(
+    predictions: list[str],
+    references: list[str],
+    char_order: int = 6,
+    word_order: int = 2,
+    beta: float = 2.0,
+) -> float:
+    """
+    Compute chrF/chrF++ score.
+
+    Args:
+        predictions: Model outputs
+        references: Ground truth
+        char_order: Character n-gram order (default 6)
+        word_order: Word n-gram order (0 for chrF, 2 for chrF++)
+        beta: Recall weight (default 2.0)
+
+    Returns:
+        chrF score (0-100)
+    """
+    try:
+        import sacrebleu
+    except ImportError:
+        raise ImportError("sacrebleu required: pip install sltk[metrics]")
+
+    result = sacrebleu.corpus_chrf(
+        predictions,
+        [references],
+        char_order=char_order,
+        word_order=word_order,
+        beta=beta,
+    )
+    return result.score
+
+
+def ter_score(
+    predictions: list[str],
+    references: list[str],
+    normalized: bool = False,
+    case_sensitive: bool = False,
+) -> float:
+    """
+    Compute Translation Edit Rate (TER).
+
+    Args:
+        predictions: Model outputs
+        references: Ground truth
+        normalized: Whether to apply normalization
+        case_sensitive: Whether comparison is case-sensitive
+
+    Returns:
+        TER score (0-100, lower is better)
+    """
+    try:
+        import sacrebleu
+    except ImportError:
+        raise ImportError("sacrebleu required: pip install sltk[metrics]")
+
+    result = sacrebleu.corpus_ter(
+        predictions,
+        [references],
+        normalized=normalized,
+        case_sensitive=case_sensitive,
+    )
+    return result.score
+
+
+def meteor_score(
+    predictions: list[str],
+    references: list[str],
+) -> float:
+    """
+    Compute METEOR score (synonym-aware unigram matching).
+
+    Args:
+        predictions: Model outputs
+        references: Ground truth
+
+    Returns:
+        METEOR score (0-1)
+    """
+    try:
+        from nltk.translate.meteor_score import single_meteor_score
+    except ImportError:
+        raise ImportError("nltk required: pip install nltk")
+
+    # Check for WordNet data
+    try:
+        from nltk.corpus import wordnet
+
+        wordnet.synsets("test")
+    except LookupError:
+        raise ImportError(
+            "METEOR requires WordNet: python -m nltk.downloader wordnet omw-1.4"
+        )
+
+    scores = []
+    for pred, ref in zip(predictions, references):
+        score = single_meteor_score(ref.split(), pred.split())
+        scores.append(score)
+
+    return float(np.mean(scores))
+
+
+def bert_score_metric(
+    predictions: list[str],
+    references: list[str],
+    model_type: str = "microsoft/deberta-xlarge-mnli",
+    batch_size: int = 64,
+) -> float:
+    """
+    Compute BERTScore (contextual embedding similarity).
+
+    Args:
+        predictions: Model outputs
+        references: Ground truth
+        model_type: HuggingFace model checkpoint
+        batch_size: Batch size for inference
+
+    Returns:
+        Corpus-level F1 as single float (0-1)
+    """
+    try:
+        from bert_score import score as bert_score_fn
+    except ImportError:
+        raise ImportError("bert-score required: pip install sltk[metrics-neural]")
+
+    P, R, F1 = bert_score_fn(
+        predictions,
+        references,
+        model_type=model_type,
+        batch_size=batch_size,
+        verbose=False,
+    )
+    return float(F1.mean().item())
+
+
 def _compute_bleu(
     predictions: list[str],
     references: list[str],
@@ -151,9 +359,10 @@ def _compute_bleu(
         smooth_value=0.0,
     )
 
-    results = {"bleu4": bleu.score}
+    results = {}
     for i, precision in enumerate(bleu.precisions[:4], 1):
         results[f"bleu{i}"] = precision
+    results["bleu4"] = bleu.score  # Combined BLEU-4 with brevity penalty (overwrites raw p4)
 
     return results
 

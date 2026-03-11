@@ -72,6 +72,21 @@ pip install "signlangtk[teaser]"
 
 Adds: PyTorch, FLAME face model, MediaPipe face detection, timm.
 
+### With Evaluation Metrics
+
+```bash
+# Lightweight text metrics (sacrebleu, rouge-score) — no model downloads
+pip install "signlangtk[metrics]"
+
+# Neural metrics (BLEURT, BERTScore) — requires model downloads
+pip install "signlangtk[metrics-neural]"
+
+# Video quality metrics (SSIM, PSNR, FID)
+pip install "signlangtk[metrics-video]"
+```
+
+Pose production metrics (MPJPE, PA-MPJPE, PCK, etc.) use only numpy/scipy and need no extra install.
+
 ### With Analysis Tools
 
 ```bash

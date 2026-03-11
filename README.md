@@ -2,55 +2,44 @@
   <img src="https://img.shields.io/pypi/v/signlangtk?color=blue&label=PyPI" alt="PyPI">
   <img src="https://img.shields.io/pypi/pyversions/signlangtk" alt="Python">
   <img src="https://img.shields.io/github/license/ed-fish/Sign-Language-Toolkit" alt="License">
-  <img src="https://img.shields.io/badge/tests-1673%20passed-brightgreen" alt="Tests">
+  <img src="https://img.shields.io/badge/tests-1697%20passed-brightgreen" alt="Tests">
   <a href="https://sign-language-toolkit.readthedocs.io/"><img src="https://readthedocs.org/projects/sign-language-toolkit/badge/?version=latest" alt="Docs"></a>
 </p>
 
 # Sign Language Toolkit (SLTK)
 
-**One command. Raw video in, multi-tier ELAN annotation out.**
+| [Tutorials](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/full_pipeline/) | [Documentation](https://sign-language-toolkit.readthedocs.io/) | [Notebooks](notebooks/) | [Contributing](https://sign-language-toolkit.readthedocs.io/en/latest/contributing/) | [PyPI](https://pypi.org/project/signlangtk/) |
 
-SLTK is a research toolkit that extracts 3D hand, body, and face poses from sign language video, segments individual signs, spots glosses from a dictionary, and detects non-manual signals — all assembled into a single ELAN file ready for linguistic analysis.
+#
 
-```bash
-pip install "signlangtk[all]"
-sltk pipeline video.mp4 -o output/
-# → output/video.eaf  (10+ tiers: segmentation, blinks, head nods, mouth, ...)
-```
+## What SLTK Offers
 
----
+- SLTK is an **open-source** Python toolkit that accelerates **sign language research** — from raw video to rich, multi-tier ELAN annotation files.
 
-## Pipeline Overview
+- It provides a complete pipeline for **pose extraction**, **sign segmentation**, **gloss spotting**, **non-manual signal detection**, **corpus analysis**, and **evaluation** — all with a single CLI or Python API.
 
-```
-┌──────────┐
-│ Video    │
-│ (.mp4)   │
-└────┬─────┘
-     │
-     ├──► WiLoR ────────► 3D hand keypoints + MANO rotations     → _wilor.h5
-     ├──► NLF ──────────► 55 SMPL-X body joints + params         → _nlf.h5
-     ├──► TEASER ───────► FLAME face params (jaw, eyes, shape)   → _teaser.h5
-     │
-     ├──► Segmenter ────► Sign boundaries (BIO labels)
-     ├──► SignRep ──────► Gloss spotting (dictionary matching)
-     ├──► NMS ──────────► Blinks, nods, shakes, mouth, gaze
-     │
-     └──► ElanDocument ─► Multi-tier ELAN file (.eaf)
-```
+- SLTK brings together state-of-the-art models (WiLoR, NLF, TEASER, SignRep) behind a unified interface, so researchers can focus on linguistics rather than engineering.
 
----
+## Vision
 
-## Installation
+- Sign language research has long required manual annotation — a process that takes 10-100x real-time. SLTK automates the most labour-intensive parts.
+
+- We believe the field needs a **holistic toolkit** that jointly supports the full research workflow: video processing, pose extraction, temporal analysis, corpus management, and standardized evaluation.
+
+- SLTK is designed for **reproducibility**: every metric, every extraction step, and every analysis tool uses the same data structures and can be run from a single CLI command or Python script.
+
+#
+
+## Quick Start
+
+### Installation
 
 ```bash
-# Core (ELAN I/O, CLI, corpus tools) — no GPU needed
+# Core library (ELAN I/O, CLI, corpus tools, analysis) — no GPU needed
 pip install signlangtk
 
-# With specific extractors (requires CUDA)
-pip install "signlangtk[wilor]"          # 3D hands
-pip install "signlangtk[nlf]"            # full body
-pip install "signlangtk[teaser]"         # face tracking
+# With GPU extraction backends
+pip install "signlangtk[wilor,nlf,teaser]"
 
 # Everything
 pip install "signlangtk[all]"
@@ -65,290 +54,146 @@ pip install "signlangtk[all]"
 git clone https://github.com/ed-fish/Sign-Language-Toolkit.git
 cd Sign-Language-Toolkit
 pip install -e ".[dev,api,wilor,nlf,teaser]"
-pytest  # 1673 tests
+pytest  # 1697 tests
 ```
 </details>
 
----
-
-## Quick Start
-
-### One-Command Pipeline (CLI)
-
-The fastest way to go from video to ELAN:
+### One-Command Pipeline
 
 ```bash
-# Full pipeline: extract all poses → segment → detect NMS → build ELAN
 sltk pipeline video.mp4 -o output/
-
-# Skip body extraction for speed (hands + face only)
-sltk pipeline video.mp4 -o output/ --skip-nlf
-
-# Individual steps
-sltk extract wilor video.mp4 -o hands.h5
-sltk extract teaser video.mp4 -o face.h5
-sltk segment hands.h5 -o segments.eaf -f elan --video video.mp4
-sltk nms face.h5 -o nms_output/
+# → output/video.eaf  (10+ tiers: segmentation, blinks, head nods, mouth, gaze, ...)
 ```
 
 ### Python API
 
 ```python
 from sltk.extraction.wilor import WiLoRExtractor
-from sltk.extraction.teaser import TeaserExtractor
-from sltk.segmentation.runner import get_runner
-from sltk.segmentation.h5_loader import h5_to_features
-from sltk.segmentation.postprocess import extract_segments
-from sltk.nms.runner import detect_nms
-from sltk.io.elan_roundtrip import ElanDocument
-
-VIDEO, FPS = "recording.mp4", 25.0
-
-# ── Step 1: Extract 3D hand poses ─────────────────────────────────
-with WiLoRExtractor() as ext:
-    ext.load_model()
-    result = ext.extract_from_video(VIDEO, "recording_wilor.h5")
-    print(f"{result.num_detections} hand detections across {result.num_frames} frames")
-
-# ── Step 2: Extract face parameters ───────────────────────────────
-with TeaserExtractor() as ext:
-    ext.load_model()
-    ext.extract_from_video(VIDEO, "recording_teaser.h5")
-
-# ── Step 3: Segment signs ─────────────────────────────────────────
-features = h5_to_features("recording_wilor.h5")  # (T, 192) MANO features
-labels = get_runner().predict(features)            # 0=OUT, 1=IN, 2=BEGIN
-segments = extract_segments(labels)                # [(start, end), ...]
-
-# ── Step 4: Detect non-manual signals ─────────────────────────────
-blinks, nms_events, quality = detect_nms(
-    "recording_teaser.h5", detectors={"all"}
-)
-
-# ── Step 5: Assemble multi-tier ELAN file ─────────────────────────
-doc = ElanDocument.new(video_path=VIDEO)
-
-doc.add_tier("Segmentation")
-for s, e in segments:
-    doc.add_segment("Segmentation", s / FPS, e / FPS, "SIGN")
-
-for tier in ["BLINK", "HEAD-NOD", "HEAD-SHAKE", "HEAD-TILT", "MOUTH-MOVEMENT"]:
-    doc.add_tier(tier)
-for b in blinks:
-    doc.add_segment("BLINK", b.start_frame / FPS, b.end_frame / FPS, "blink")
-for ev in nms_events:
-    doc.add_segment(ev.tier, ev.start_frame / FPS, ev.end_frame / FPS, ev.label)
-
-doc.save("recording.eaf")
-```
-
----
-
-## Extraction
-
-Three GPU extractors share the same interface: `load_model()` → `extract_from_video()`. Weights auto-download from HuggingFace Hub on first use (~3.4 GB total).
-
-### WiLoR — 3D Hand Reconstruction
-
-21 keypoints per hand with MANO rotation matrices. Primary input for sign segmentation.
-
-```python
-from sltk.extraction.wilor import WiLoRExtractor, WiLoRConfig
-
-config = WiLoRConfig(
-    device="cuda:0",
-    img_batch_size=128,       # reduce for <8GB VRAM
-    detection_confidence=0.3,
-    use_amp=True,
-)
-with WiLoRExtractor(config) as ext:
-    ext.load_model()
-    result = ext.extract_from_video("video.mp4", "video_wilor.h5")
-```
-
-**Output H5:**
-```
-video_wilor.h5
-├── attrs: fps, num_frames, resolution
-├── img_idx        (M,)              # frame index per detection
-├── kpts_3d        (M, 21, 3)       # 3D hand keypoints
-├── kpts_2d        (M, 21, 2)       # 2D projections
-├── right          (M,)             # True = right hand
-├── confidence     (M,)             # detection score
-├── bboxes         (M, 4)           # hand bounding boxes
-└── mano/
-    ├── hand_pose      (M, 15, 3, 3)   # joint rotations
-    ├── global_orient  (M, 1, 3, 3)    # wrist rotation
-    └── betas          (M, 10)          # shape parameters
-```
-
-> **Citation required.** WiLoR: Potamias et al., *End-to-end 3D Hand Localization and Reconstruction in-the-wild*, ECCV 2024.
-
-### NLF — Full-Body SMPL-X
-
-55 SMPL-X joints (body + hands + face) with full pose parameters.
-
-```python
-from sltk.extraction.nlf import NLFExtractor, NLFConfig
-
-with NLFExtractor(NLFConfig(device="cuda:0")) as ext:
-    ext.load_model()
-    result = ext.extract_from_video("video.mp4", "video_nlf.h5")
-```
-
-### TEASER — FLAME Face Parameters
-
-FLAME 3D face parameters: jaw pose, expression, eyelid, shape, and head pose. Uses MediaPipe for face detection. This is the input for NMS detection.
-
-```python
-from sltk.extraction.teaser import TeaserExtractor, TeaserConfig
-
-with TeaserExtractor(TeaserConfig(device="cuda:0")) as ext:
-    ext.load_model()
-    result = ext.extract_from_video("video.mp4", "video_teaser.h5")
-```
-
-> **Citation required.** TEASER: Liu et al., *Token Enhanced Spatial Modeling for Expressions Reconstruction*, 2025.
-
-### Batch Processing
-
-```python
-from pathlib import Path
-from sltk.extraction.wilor import WiLoRExtractor
 
 with WiLoRExtractor() as ext:
     ext.load_model()
-    for video in sorted(Path("videos/").glob("*.mp4")):
-        out = f"poses/{video.stem}_wilor.h5"
-        result = ext.extract_from_video(str(video), out)
-        print(f"  {video.name}: {result.num_detections} hands in {result.num_frames} frames")
+    result = ext.extract_from_video("video.mp4", "hands.h5")
+    print(f"{result.num_detections} hands across {result.num_frames} frames")
 ```
 
----
+See the [Quick Start guide](https://sign-language-toolkit.readthedocs.io/en/latest/getting-started/quickstart/) and [notebooks](notebooks/) for more examples.
 
-## Sign Segmentation
+#
 
-A 4-layer Transformer that reads WiLoR hand features and predicts per-frame BIO labels.
+## Supported Technologies
 
-```bash
-# CLI
-sltk segment video_wilor.h5 -o segments.eaf -f elan --video video.mp4
+SLTK covers the full sign language research pipeline. Each section links to its tutorial and API reference.
 
-# Or directly from video (auto-extracts WiLoR first)
-sltk segment video.mp4 -o segments.eaf -f elan
-```
+### Pose Extraction
 
-```python
-# Python
-from sltk.segmentation.runner import segment_h5
-from sltk.segmentation.output import OutputFormat
+Five extraction backends share the same interface: `load_model()` → `extract_from_video()`. Weights auto-download from [HuggingFace Hub](https://huggingface.co/fiskenai/vltk) on first use (~3.4 GB total).
 
-segment_h5("video_wilor.h5", output_path="segments.eaf",
-           output_format=OutputFormat.ELAN, fps=25.0, media_path="video.mp4")
-```
+| Backend | Output | GPU | Use Case | Reference |
+|---------|--------|-----|----------|-----------|
+| **[WiLoR](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/)** | 21 keypoints/hand + MANO rotations | Yes | Sign segmentation, hand analysis | [Potamias et al., CVPR 2025](https://github.com/rolpotamias/WiLoR) |
+| **[NLF](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/)** | 55 SMPL-X body joints + full params | Yes | Full-body pose, eye gaze | [Sárándi & Pons-Moll, NeurIPS 2024](https://github.com/isarandi/nlf) |
+| **[TEASER](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/)** | FLAME face params (jaw, expression, eyelid) | Yes | Non-manual signal detection | [Liu et al., ICLR 2025](https://github.com/Pixel-Talk/TEASER) |
+| **MediaPipe** | 33 body + 42 hand + 468 face landmarks | No | Quick prototyping, CPU-only | [Google MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) |
+| **RTMPose** | 133 COCO-WholeBody, multi-person | Yes | Multi-signer scenes | [Jiang et al., 2023](https://github.com/open-mmlab/mmpose) |
 
-> **Citation required.** He et al., *Improving Continuous Sign Language Recognition with Adapted Image Models*, WACV 2025.
+### Sign Segmentation & Gloss Spotting
 
----
+| Task | Technology | Input | Output | Reference |
+|------|-----------|-------|--------|-----------|
+| **[Sign Segmentation](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/segmentation/)** | Transformer (BIO tagging) | WiLoR hand features | Per-frame BIO labels → segment boundaries | [He et al., FG 2025](https://arxiv.org/abs/2504.08593) |
+| **[Gloss Spotting](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/similarity/)** | SignRep (768-dim ViT) | Video + dictionary | Top-k gloss matches per segment | [Wong et al., ICCV 2025](https://arxiv.org/abs/2503.08529) |
 
-## Gloss Spotting
+### Non-Manual Signal Detection
 
-Match detected segments to a dictionary of known signs using SignRep embeddings (768-dim ViT features).
+| Detector | ELAN Tier | Signal | Source Data |
+|----------|-----------|--------|-------------|
+| **[Blink](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/nms/)** | `BLINK` | Eye closures | TEASER eyelid |
+| **Nod** | `HEAD-NOD` | Vertical head oscillation | TEASER head pitch |
+| **Shake** | `HEAD-SHAKE` | Horizontal head oscillation | TEASER head yaw |
+| **Tilt** | `HEAD-TILT` | Side-to-side tilt | TEASER head roll |
+| **Mouth** | `MOUTH-MOVEMENT` | Lip and mouth movement | FLAME expression |
+| **Eyebrow** | `EYEBROW-RAISE` | Eyebrow raise or furrow | FLAME expression |
+| **Gaze** | `EYE-GAZE` | Gaze direction | NLF eye pose |
+| **Squint** | `EYE-SQUINT` | Partial eye closure | TEASER eyelid |
 
-```python
-from sltk.embedding.pipeline import SignRepPipeline
+### Evaluation Metrics
 
-pipeline = SignRepPipeline()
-continuous = pipeline.extract_continuous("video.mp4", stride=4)
-dictionary = pipeline.load_dictionary(["/data/dictionaries/bsldict/signrep/"])
+Standardized metrics for translation, production (pose & video), and segmentation evaluation. See the [Metrics tutorial](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/metrics/) and [notebook](notebooks/04_evaluation_metrics.ipynb).
 
-result = pipeline.spot(
-    features=continuous,
-    segments=[{"segment_id": 0, "start_frame": 12, "end_frame": 45}],
-    dictionary=dictionary,
-    top_k=5,
-)
+| Task | Metrics | Dependencies |
+|------|---------|--------------|
+| **[Translation](https://sign-language-toolkit.readthedocs.io/en/latest/api/metrics/#translation-metrics)** | BLEU-1/2/3/4, ROUGE-L, chrF/chrF++, TER, METEOR, WER | `signlangtk[metrics]` |
+| **[Translation (neural)](https://sign-language-toolkit.readthedocs.io/en/latest/api/metrics/#bertscore)** | BLEURT, BERTScore | `signlangtk[metrics-neural]` |
+| **[Production — Pose](https://sign-language-toolkit.readthedocs.io/en/latest/api/metrics/#pose-metrics)** | MPJPE, PA-MPJPE, PCK, DTW-MJE, APE, FGD | core (numpy/scipy) |
+| **[Production — Video](https://sign-language-toolkit.readthedocs.io/en/latest/api/metrics/#video-quality-metrics)** | SSIM, PSNR, FID | `signlangtk[metrics-video]` |
+| **[Segmentation](https://sign-language-toolkit.readthedocs.io/en/latest/api/metrics/#segmentation-metrics)** | Boundary F1, IoU, frame accuracy, label P/R/F1, confusion matrix | core |
 
-for seg in result.segments:
-    for gl in seg.top_glosses[:3]:
-        print(f"  {gl['gloss']} ({gl['similarity']:.3f})")
-```
+### Corpus & Linguistic Analysis
 
-> **Citation required.** SignRep: Wong et al., *Enhancing Self-supervised Sign Representations*, WACV 2025.
+| Tool | Description | Tutorial |
+|------|-------------|----------|
+| **Corpus Database** | SQLite per workspace, auto-ingests ELAN files, FTS5 search | [Concordance](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/concordance/) |
+| **Vocabulary** | Frequency distributions, type/token ratios | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
+| **Concordance (KWIC)** | Keyword-in-context with configurable window | [Concordance](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/concordance/) |
+| **N-grams** | Bigram/trigram extraction with frequency counts | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
+| **Collocations** | Co-occurrence analysis with PMI/log-likelihood | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
+| **Duration Analysis** | Sign duration histograms and statistics | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
+| **Cross-Workspace** | Compare vocabulary and patterns across corpora | [Analysis API](https://sign-language-toolkit.readthedocs.io/en/latest/api/analysis/) |
 
----
+### ELAN I/O
 
-## Non-Manual Signal Detection
+| Feature | Description |
+|---------|-------------|
+| **Read/Write** | Full ELAN (.eaf) round-trip preserving all XML structure |
+| **Create** | Build multi-tier ELAN files programmatically |
+| **Merge** | Combine tiers from multiple ELAN files |
+| **Export** | Convert to/from JSON, CSV, and other formats |
 
-Detect blinks, head nods/shakes/tilts, mouth movements, eyebrow raises, gaze direction, and eye squints from TEASER face data.
+See the [ELAN tutorial](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/elan/).
 
-```bash
-# CLI
-sltk nms video_teaser.h5 -o nms_output/
-```
+#
 
-```python
-from sltk.nms.runner import detect_nms
+## Supported Datasets
 
-blinks, nms_events, quality = detect_nms(
-    "video_teaser.h5",
-    detectors={"all"},
-    smpl_path="video_nlf.h5",  # optional: enables gaze detection
-)
-print(f"{len(blinks)} blinks, {len(nms_events)} NMS events")
-print(f"Tracking quality: {quality.detection_rate:.0%}")
-```
+Built-in loaders for major sign language datasets:
 
-| Detector | ELAN Tier | Signal | Source |
-|----------|-----------|--------|--------|
-| `blink` | `BLINK` | Eye closures | TEASER eyelid |
-| `nod` | `HEAD-NOD` | Vertical head oscillation | TEASER head pitch |
-| `shake` | `HEAD-SHAKE` | Horizontal head oscillation | TEASER head yaw |
-| `tilt` | `HEAD-TILT` | Side-to-side tilt | TEASER head roll |
-| `mouth` | `MOUTH-MOVEMENT` | Lip/mouth movement | FLAME expression |
-| `eyebrow` | `EYEBROW-RAISE` | Eyebrow raise/furrow | FLAME expression |
-| `gaze` | `EYE-GAZE` | Gaze direction | NLF eye pose |
-| `squint` | `EYE-SQUINT` | Partial eye closure | TEASER eyelid |
+| Dataset | Language | Type | Size | Tutorial |
+|---------|----------|------|------|----------|
+| [WLASL](https://dxli94.github.io/WLASL/) | ASL | Isolated | 2,000 classes | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) |
+| [ASL-Citizen](https://www.microsoft.com/en-us/research/project/asl-citizen/) | ASL | Isolated | Community-sourced | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) |
+| [How2Sign](https://how2sign.github.io/) | ASL | Continuous | 35K sentences | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) |
+| [BSLCP](https://bslcorpusproject.org/) | BSL | Continuous | Multi-view corpus | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) |
+| [BOBSL](https://www.robots.ox.ac.uk/~vgg/data/bobsl/) | BSL | Continuous | BBC archive | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) |
+| [Phoenix-2014T](https://www-i6.informatik.rwth-aachen.de/~koller/RWTH-PHOENIX-2014-T/) | DGS | Continuous | Weather broadcasts | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) |
+| [CSL-Daily](https://ustc-slr.github.io/datasets/2021_csl_daily/) | CSL | Continuous | Daily conversations | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) |
 
----
+#
 
-## ELAN I/O
+## Additional Features
 
-Read, write, and modify ELAN files while preserving all XML structure.
+- **Pipeline CLI:** Single command from raw video to multi-tier ELAN file (`sltk pipeline`)
+- **Unified Pose Format:** `PoseSequence` class normalizes all backends to `(T, N, C)` arrays with format conversion
+- **Web Interface:** React + FastAPI app for workspace management, corpus exploration, and video viewing
+- **Corpus Database:** SQLite per workspace with auto-ingest of ELAN files and full-text search
+- **Batch Processing:** All extractors support directory-level batch processing
+- **Model Weight Management:** Auto-download from HuggingFace Hub with environment variable overrides
+- **Modular Install:** Optional dependency groups (`[wilor]`, `[metrics]`, `[api]`, etc.) keep the base lightweight
 
-```python
-from sltk.io.elan_roundtrip import ElanDocument
-
-# Create new
-doc = ElanDocument.new(video_path="video.mp4")
-doc.add_tier("Gloss")
-doc.add_segment("Gloss", 0.0, 1.5, "HELLO")
-doc.save("output.eaf")
-
-# Open, modify, save (preserves all existing data)
-doc = ElanDocument.open("existing.eaf")
-doc.add_tier("AutoAnnotation")
-doc.add_segment("AutoAnnotation", 1.0, 2.5, "SIGN")
-doc.save()
-```
-
----
+#
 
 ## CLI Reference
 
 ```bash
 # Full pipeline
 sltk pipeline video.mp4 -o output/
-sltk pipeline video.mp4 -o output/ --skip-nlf --skip-nms
 
-# Individual extraction
+# Pose extraction
 sltk extract wilor video.mp4 -o hands.h5
 sltk extract nlf video.mp4 -o body.h5
 sltk extract teaser video.mp4 -o face.h5
 
-# Segmentation
+# Sign segmentation
 sltk segment hands.h5 -o segments.eaf -f elan --video video.mp4
-sltk segment video.mp4                          # auto-extracts WiLoR
 
 # Non-manual signal detection
 sltk nms face.h5 -o nms_output/
@@ -356,85 +201,78 @@ sltk nms face.h5 -o nms_output/
 # Gloss spotting
 sltk spot video.mp4 --segments segments.json --dictionary dict/
 
-# Format conversion and utilities
-sltk info video_wilor.h5
-sltk convert input.npy output.h5 --from mediapipe --to wilor
+# Evaluation
+sltk evaluate preds.txt refs.txt --task translation -m bleu4 -m chrf
+sltk evaluate pred.h5 ref.h5 --task production -m mpjpe -m pck
+sltk evaluate preds.eaf refs.eaf --task segmentation
+
+# ELAN utilities
 sltk to-elan segments.json --video video.mp4 -o annotations.eaf
 sltk from-elan annotations.eaf -o segments.json --tier Gloss
+sltk info video_wilor.h5
 
 # Web interface
 sltk serve --host 0.0.0.0 --port 8000
 ```
 
----
+See the full [CLI documentation](https://sign-language-toolkit.readthedocs.io/en/latest/api/cli/).
 
-## Web Interface
+#
 
-SLTK includes a React + FastAPI web application for workspace management, processing, and corpus exploration.
+## Tutorials & Notebooks
 
-```bash
-bash scripts/run_dev.sh   # FastAPI :8000 + Vite :5173
-```
+| # | Tutorial | Notebook | Description |
+|---|----------|----------|-------------|
+| 01 | [Pose Extraction](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/) | [Notebook](notebooks/01_pose_extraction.ipynb) | WiLoR hands, NLF body, TEASER face |
+| 02 | [Segmentation & Spotting](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/segmentation/) | [Notebook](notebooks/02_segmentation_and_spotting.ipynb) | Sign boundaries, dictionary matching |
+| 03 | [NMS & ELAN](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/nms/) | [Notebook](notebooks/03_nms_and_elan.ipynb) | Non-manual signals, ELAN file assembly |
+| 04 | [Evaluation Metrics](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/metrics/) | [Notebook](notebooks/04_evaluation_metrics.ipynb) | Translation, production, segmentation metrics |
+| 05 | [ELAN Files](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/elan/) | — | Reading, writing, merging annotation files |
+| 06 | [Datasets](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/datasets/) | — | Loading and exploring sign language corpora |
+| 07 | [Concordance](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/concordance/) | — | KWIC, n-grams, collocations |
+| 08 | [Feature Processing](https://sign-language-toolkit.readthedocs.io/en/latest/tutorials/processing/) | — | Pose features and normalization |
 
-| Route | Page | Purpose |
-|-------|------|---------|
-| `/` | Workspaces | Create/switch workspaces, scan directories |
-| `/process` | Process | Submit extraction and segmentation jobs |
-| `/explore` | Explore | Search glosses, view video clips, corpus stats |
-| `/viewer` | Viewer | Video playback with annotation overlay |
-| `/analysis/*` | Analysis | Vocabulary, concordance, n-grams, collocations |
-
----
-
-## Supported Formats
-
-| Format | Extractor | Output |
-|--------|-----------|--------|
-| WiLoR | `WiLoRExtractor` | 21 keypoints/hand + MANO 3D rotations |
-| NLF/SMPL-X | `NLFExtractor` | 55 body joints + full SMPL-X params |
-| TEASER/FLAME | `TeaserExtractor` | FLAME face params (jaw, expression, eyelid, shape) |
-| MediaPipe | `MediaPipeExtractor` | 33 body + 42 hand + 468 face landmarks |
-| RTMPose | `RTMPoseExtractor` | 133 COCO-WholeBody, multi-person |
-
-## Supported Datasets
-
-| Dataset | Language | Type | Size |
-|---------|----------|------|------|
-| [WLASL](https://dxli94.github.io/WLASL/) | ASL | Isolated | 2,000 classes |
-| [ASL-Citizen](https://www.microsoft.com/en-us/research/project/asl-citizen/) | ASL | Isolated | Community-sourced |
-| [How2Sign](https://how2sign.github.io/) | ASL | Continuous | 35K sentences |
-| [BSLCP](https://bslcorpusproject.org/) | BSL | Continuous | Multi-view corpus |
-| [BOBSL](https://www.robots.ox.ac.uk/~vgg/data/bobsl/) | BSL | Continuous | BBC archive |
-| [Phoenix-2014T](https://www-i6.informatik.rwth-aachen.de/~koller/RWTH-PHOENIX-2014-T/) | DGS | Continuous | Weather broadcasts |
-| [CSL-Daily](https://ustc-slr.github.io/datasets/2021_csl_daily/) | CSL | Continuous | Daily conversations |
-
----
+#
 
 ## Model Weights
 
-All weights are auto-downloaded from [HuggingFace Hub](https://huggingface.co/fiskenai/vltk) and cached at `~/.cache/sltk/weights/`. Override paths with environment variables:
+All weights auto-download from [HuggingFace Hub](https://huggingface.co/fiskenai/vltk) and cache at `~/.cache/sltk/weights/`.
 
-| Variable | Model | Size |
-|----------|-------|------|
-| `SLTK_WILOR_CHECKPOINT` | WiLoR hand model | ~2.5 GB |
-| `SLTK_NLF_MODEL` | NLF body model | ~540 MB |
-| `SLTK_TEASER_CHECKPOINT` | TEASER face model | ~350 MB |
-| `SLTK_SIGNREP_CHECKPOINT` | SignRep embedding model | ~350 MB |
-| `SLTK_SEGMENTOR_V2_CHECKPOINT` | Segmenter model | ~180 MB |
+| Model | Size | Env Override |
+|-------|------|-------------|
+| WiLoR (hands) | ~2.5 GB | `SLTK_WILOR_CHECKPOINT` |
+| NLF (body) | ~540 MB | `SLTK_NLF_MODEL` |
+| TEASER (face) | ~350 MB | `SLTK_TEASER_CHECKPOINT` |
+| SignRep (embedding) | ~350 MB | `SLTK_SIGNREP_CHECKPOINT` |
+| Segmenter | ~180 MB | `SLTK_SEGMENTOR_V2_CHECKPOINT` |
 
----
+Set `SLTK_AUTO_DOWNLOAD=1` to skip the confirmation prompt. Set `SLTK_WEIGHTS_DIR` to override the cache location.
+
+#
 
 ## Testing
 
 ```bash
-pytest                       # Full suite (1673 tests)
-pytest -m "not slow"         # Skip slow GPU tests
-pytest tests/test_nms.py     # Single module
+pytest                       # Full suite (1697 tests)
+pytest -m "not slow"         # Skip slow GPU/neural tests
+pytest tests/test_metrics.py # Single module
 ```
+
+#
 
 ## Documentation
 
 Full documentation at **[sign-language-toolkit.readthedocs.io](https://sign-language-toolkit.readthedocs.io/)**
+
+| Section | Content |
+|---------|---------|
+| [Installation](https://sign-language-toolkit.readthedocs.io/en/latest/getting-started/installation/) | Install options, GPU setup, weight management |
+| [Quick Start](https://sign-language-toolkit.readthedocs.io/en/latest/getting-started/quickstart/) | First steps with SLTK |
+| [API Reference](https://sign-language-toolkit.readthedocs.io/en/latest/api/overview/) | Full Python API docs |
+| [CLI Reference](https://sign-language-toolkit.readthedocs.io/en/latest/api/cli/) | Command-line interface |
+| [REST API](https://sign-language-toolkit.readthedocs.io/en/latest/api/rest-api/) | FastAPI endpoint reference |
+
+#
 
 ## License
 
@@ -447,12 +285,95 @@ SLTK bundles or depends on models with their own license terms:
 | Component | License | Link |
 |-----------|---------|------|
 | **MANO** (hand model) | Non-commercial | [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de/license.html) |
-| **SMPL-X** (body model) | Non-commercial | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de/license.html) |
-| **FLAME** (face model) | Non-commercial | [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de/license.html) |
-| **WiLoR** | Apache 2.0 | [Potamias et al., 2024](https://github.com/warmshao/WiLoR) |
-| **TEASER** | See paper | [Liu et al., 2025](https://github.com/Pixel-Talk/TEASER) |
-| **NLF** | See repository | [Sarandi et al.](https://github.com/isarandi/nlf) |
+| **SMPL-X** (body model) | Non-commercial | [smpl-x.is.tue.mpg.de](https://smpl-x.is.tue.mpg.de/modellicense.html) |
+| **FLAME** (face model) | Non-commercial / CC-BY-4.0 (2023+) | [flame.is.tue.mpg.de](https://flame.is.tue.mpg.de) |
+| **WiLoR** | Apache 2.0 | [Potamias et al., CVPR 2025](https://github.com/rolpotamias/WiLoR) |
+| **TEASER** | See repository | [Liu et al., ICLR 2025](https://github.com/Pixel-Talk/TEASER) |
+| **NLF** | MIT (non-commercial) | [Sárándi & Pons-Moll, NeurIPS 2024](https://github.com/isarandi/nlf) |
 
-## Citation
+#
 
-If you use SLTK in your research, please cite the relevant extraction models (WiLoR, TEASER, NLF), the segmentation model (He et al., 2025), and/or SignRep (Wong et al., 2025) as noted in each section above.
+## Citations & Acknowledgements
+
+SLTK integrates several third-party models and methods. **If you use these components in your research, please cite the original papers.** SLTK does not claim authorship of these models — it provides a unified interface to run them together.
+
+### Sign Segmentation — [He et al., FG 2025](https://arxiv.org/abs/2504.08593)
+
+The sign segmenter uses the Hands-On model for temporal sign boundary detection from hand pose features.
+
+```bibtex
+@inproceedings{he2025hands,
+  title={Hands-On: Segmenting Individual Signs from Continuous Sequences},
+  author={He, Low Jian and Walsh, Harry and Sincan, Ozge Mercanoglu and Bowden, Richard},
+  booktitle={2025 IEEE 19th International Conference on Automatic Face and Gesture Recognition (FG)},
+  pages={1--5},
+  year={2025},
+  organization={IEEE}
+}
+```
+
+### Gloss Spotting — [Wong et al., ICCV 2025](https://arxiv.org/abs/2503.08529)
+
+SignRep provides self-supervised sign language representations used for dictionary-based gloss matching.
+
+```bibtex
+@inproceedings{wong2025signrep,
+  title={SignRep: Enhancing Self-Supervised Sign Representations},
+  author={Wong, Ryan and Camgoz, Necati Cihan and Bowden, Richard},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages={22804--22814},
+  year={2025}
+}
+```
+
+### Face Reconstruction — [Liu et al., ICLR 2025](https://arxiv.org/abs/2502.10982)
+
+TEASER provides FLAME-based face parameter extraction (jaw pose, expression, eyelid) used for non-manual signal detection.
+
+```bibtex
+@article{liu2025teaser,
+  title={TEASER: Token Enhanced Spatial Modeling for Expressions Reconstruction},
+  author={Liu, Yunfei and Zhu, Lei and Lin, Lijian and Zhu, Ye and Zhang, Ailing and Li, Yu},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2025}
+}
+```
+
+### Hand Reconstruction — [Potamias et al., CVPR 2025](https://arxiv.org/abs/2409.12259)
+
+WiLoR provides end-to-end 3D hand localization and MANO parameter estimation from in-the-wild images.
+
+```bibtex
+@inproceedings{potamias2025wilor,
+  title={WiLoR: End-to-end 3D Hand Localization and Reconstruction in-the-wild},
+  author={Potamias, Rolandos Alexandros and Zhang, Jinglei and Deng, Jiankang and Zafeiriou, Stefanos},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year={2025}
+}
+```
+
+### Body Pose — [Sárándi & Pons-Moll, NeurIPS 2024](https://arxiv.org/abs/2407.07532)
+
+NLF estimates continuous 3D human body pose and shape (SMPL-X parameters, including eye gaze).
+
+```bibtex
+@inproceedings{sarandi2024nlf,
+  title={Neural Localizer Fields for Continuous 3D Human Pose and Shape Estimation},
+  author={S{\'a}r{\'a}ndi, Istv{\'a}n and Pons-Moll, Gerard},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2024}
+}
+```
+
+### Pose Estimation — [Jiang et al., 2023](https://arxiv.org/abs/2303.07399)
+
+RTMPose provides real-time multi-person whole-body keypoint detection (133 COCO-WholeBody landmarks).
+
+```bibtex
+@article{jiang2023rtmpose,
+  title={RTMPose: Real-Time Multi-Person Pose Estimation based on MMPose},
+  author={Jiang, Tao and Lu, Peng and Zhang, Li and Ma, Ningsheng and Han, Rui and Lyu, Chengqi and Li, Yining and Chen, Kai},
+  journal={arXiv preprint arXiv:2303.07399},
+  year={2023}
+}
+```

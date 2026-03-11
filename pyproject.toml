@@ -71,8 +71,21 @@ torch = ["torch>=2.0.0", "torchvision>=0.15.0"]
 # Data loading (for LMDB support)
 data = ["lmdb>=1.4.0", "msgpack>=1.0.0"]
 
-# Metrics
+# Metrics (lightweight text metrics, no model downloads)
 metrics = ["sacrebleu>=2.3.0", "rouge-score>=0.1.2"]
+
+# Neural metrics requiring model downloads
+metrics-neural = [
+    "signlangtk[metrics]",
+    "bleurt-pytorch>=0.0.1",
+    "bert-score>=0.3.13",
+]
+
+# Video quality metrics
+metrics-video = [
+    "scikit-image>=0.21.0",
+    "pytorch-fid>=0.3.0",
+]
 
 # Analysis (includes albumentations for SignRep embedding model)
 analysis = ["scikit-learn>=1.3.0", "umap-learn>=0.5.0", "hdbscan>=0.8.0", "albumentations>=1.3.0"]
@@ -110,7 +123,7 @@ docs = [
 
 # All optional deps (except dev)
 # rtmpose and smplfx excluded: mmcv requires special install via `mim install mmcv mmdet`
-all = ["signlangtk[mediapipe,torch,data,metrics,analysis,vis,api,teaser,wilor,nlf]"]
+all = ["signlangtk[mediapipe,torch,data,metrics,metrics-neural,metrics-video,analysis,vis,api,teaser,wilor,nlf]"]
 
 [project.scripts]
 sltk = "sltk.cli.main:main"

@@ -9,6 +9,7 @@ Interactive tutorials for the Sign Language Toolkit — from raw video to multi-
 | 01 | [Pose Extraction](01_pose_extraction.ipynb) | Extract 3D poses with WiLoR (hands), NLF (body), TEASER (face) |
 | 02 | [Segmentation & Spotting](02_segmentation_and_spotting.ipynb) | Detect sign boundaries, match segments to a gloss dictionary |
 | 03 | [NMS & ELAN](03_nms_and_elan.ipynb) | Detect non-manual signals, build multi-tier ELAN files |
+| 04 | [Evaluation Metrics](04_evaluation_metrics.ipynb) | Translation, production (pose & video), and segmentation metrics |
 
 ## Prerequisites
 
@@ -32,5 +33,7 @@ Video (.mp4)
     ├── SignRep   ──► Gloss spotting (dictionary match)   (notebook 02)
     ├── NMS       ──► Blinks, nods, mouth, gaze           (notebook 03)
     │
-    └── All results ► Multi-tier ELAN file (.eaf)         (notebook 03)
+    ├── All results ► Multi-tier ELAN file (.eaf)         (notebook 03)
+    │
+    └── Evaluation ► Translation, production, segmentation metrics (notebook 04)
 ```

@@ -64,14 +64,30 @@ def convert(input_path, output_path, from_format, to_format, fps):
 @click.argument("references", type=click.Path(exists=True))
 @click.option(
     "--task",
-    type=click.Choice(["translation", "segmentation"]),
+    type=click.Choice(["translation", "segmentation", "production"]),
     required=True,
     help="Evaluation task",
 )
 @click.option("--output", "-o", type=click.Path(), help="Output JSON file")
 @click.option("--tolerance", type=float, default=0.1, help="Boundary tolerance (segmentation)")
 @click.option("--encoding", default="utf-8", help="File encoding (default: utf-8)")
-def evaluate(predictions, references, task, output, tolerance, encoding):
+@click.option(
+    "--metrics",
+    "-m",
+    multiple=True,
+    help=(
+        "Metrics to compute. Can be repeated. "
+        "Translation: bleu1-4, rouge_l, bleurt, chrf, ter, meteor, bertscore. "
+        "Production: mpjpe, pa_mpjpe, pck, dtw_mje, ape_mean."
+    ),
+)
+@click.option(
+    "--pck-threshold",
+    type=float,
+    default=0.05,
+    help="PCK distance threshold (production, default 0.05)",
+)
+def evaluate(predictions, references, task, output, tolerance, encoding, metrics, pck_threshold):
     """Evaluate predictions against references."""
     # Validate files exist
     pred_path = Path(predictions)
@@ -112,7 +128,8 @@ def evaluate(predictions, references, task, output, tolerance, encoding):
             if not refs:
                 raise click.ClickException("References file is empty")
 
-            results = translation_metrics(preds, refs)
+            metric_list = list(metrics) if metrics else None
+            results = translation_metrics(preds, refs, metrics=metric_list)
 
         elif task == "segmentation":
             from sltk.io.elan import read_eaf
@@ -129,6 +146,28 @@ def evaluate(predictions, references, task, output, tolerance, encoding):
                 raise click.ClickException(f"Failed to read references ELAN file: {e}")
 
             results = segmentation_metrics(preds, refs, tolerance_sec=tolerance)
+
+        elif task == "production":
+            from sltk.data.core import PoseSequence
+            from sltk.metrics.production import production_metrics
+
+            try:
+                pred_poses = PoseSequence.load(predictions)
+            except Exception as e:
+                raise click.ClickException(f"Failed to load predictions pose file: {e}")
+
+            try:
+                ref_poses = PoseSequence.load(references)
+            except Exception as e:
+                raise click.ClickException(f"Failed to load references pose file: {e}")
+
+            metric_list = list(metrics) if metrics else None
+            results = production_metrics(
+                pred_poses,
+                ref_poses,
+                metrics=metric_list,
+                pck_threshold=pck_threshold,
+            )
 
         # Display results
         click.echo("\nResults:")

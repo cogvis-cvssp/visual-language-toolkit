@@ -8,7 +8,6 @@ per-segment and per-class analysis.
 
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -855,17 +854,17 @@ def confusion_matrix(
         ref_label = m.ref_segment.label if m.ref_segment.label else "<NONE>"
         matrix[pred_label][ref_label] += 1
 
-    # Add false positives
+    # Add false positives (unmatched predictions)
     for idx in unmatched_preds:
         pred_seg = predictions[idx]
         pred_label = pred_seg.label if pred_seg.label else "<NONE>"
-        matrix[pred_label]["<FN>"] += 1
+        matrix[pred_label]["<FP>"] += 1
 
-    # Add false negatives
+    # Add false negatives (unmatched references)
     for idx in unmatched_refs:
         ref_seg = references[idx]
         ref_label = ref_seg.label if ref_seg.label else "<NONE>"
-        matrix["<FP>"][ref_label] += 1
+        matrix["<FN>"][ref_label] += 1
 
     return matrix
 
@@ -1040,10 +1039,6 @@ def _compute_label_metrics(
     # Accuracy: fraction of matched segments with correct labels
     correct = sum(1 for m in matches if m.label_match)
     result.label_accuracy = correct / len(matches)
-
-    # Get all unique labels from references
-    Counter(seg.label for seg in references if seg.label is not None)
-    Counter(seg.label for seg in predictions if seg.label is not None)
 
     # Micro-averaged precision/recall/F1
     tp = 0
