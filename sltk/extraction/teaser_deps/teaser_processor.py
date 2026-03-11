@@ -158,50 +158,18 @@ def _box_iou(box_a: torch.Tensor, box_b: torch.Tensor) -> float:
 
 
 def _init_mediapipe_detector(confidence: float = 0.5):
-    """Create a MediaPipe FaceLandmarker (downloads model automatically)."""
-    from mediapipe.tasks import python as mp_python
-    from mediapipe.tasks.python import vision
+    """Create a MediaPipe FaceDetection instance.
 
-    base_options = mp_python.BaseOptions(
-        model_asset_path=_get_mediapipe_model_path(),
+    Uses ``model_selection=1`` (full-range model, effective up to ~5 m)
+    which is more robust than the short-range model for typical sign
+    language recording distances.
+    """
+    import mediapipe as mp
+
+    return mp.solutions.face_detection.FaceDetection(
+        model_selection=1,
+        min_detection_confidence=confidence,
     )
-    options = vision.FaceLandmarkerOptions(
-        base_options=base_options,
-        output_face_blendshapes=False,
-        output_facial_transformation_matrixes=False,
-        num_faces=1,
-        min_face_detection_confidence=confidence,
-        min_face_presence_confidence=confidence,
-    )
-    return vision.FaceLandmarker.create_from_options(options)
-
-
-def _get_mediapipe_model_path() -> str:
-    """Return path to face_landmarker.task, downloading if needed."""
-    import os
-    from pathlib import Path
-
-    # Check common locations
-    cache_dir = Path(
-        os.environ.get("SLTK_WEIGHTS_DIR", Path.home() / ".cache" / "sltk" / "weights")
-    )
-    cached = cache_dir / "face_landmarker.task"
-    if cached.exists():
-        return str(cached)
-
-    # Download from Google Storage (official MediaPipe model)
-    url = (
-        "https://storage.googleapis.com/mediapipe-models/"
-        "face_landmarker/face_landmarker/float16/latest/face_landmarker.task"
-    )
-    logger.info("Downloading MediaPipe face_landmarker.task...")
-    cached.parent.mkdir(parents=True, exist_ok=True)
-
-    import urllib.request
-
-    urllib.request.urlretrieve(url, str(cached))
-    logger.info("Saved to %s", cached)
-    return str(cached)
 
 
 def _detect_face_mediapipe(
@@ -211,27 +179,28 @@ def _detect_face_mediapipe(
     """Run MediaPipe face detection on a single RGB frame.
 
     Args:
-        detector: MediaPipe FaceLandmarker instance.
+        detector: MediaPipe FaceDetection instance.
         frame_rgb: ``(H, W, 3)`` uint8 RGB.
 
     Returns:
-        ``(478, 2)`` pixel-coordinate landmarks, or None if no face found.
+        ``(2, 2)`` array ``[[x_min, y_min], [x_max, y_max]]`` in pixel
+        coordinates, or ``None`` if no face found.
     """
-    import mediapipe as mp
+    result = detector.process(frame_rgb)
 
-    mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_rgb)
-    result = detector.detect(mp_image)
-
-    if not result.face_landmarks:
+    if not result.detections:
         return None
 
+    det = result.detections[0]
+    bb = det.location_data.relative_bounding_box
     h, w = frame_rgb.shape[:2]
-    lm = result.face_landmarks[0]
-    landmarks = np.array(
-        [[l.x * w, l.y * h] for l in lm],
-        dtype=np.float32,
-    )
-    return landmarks
+
+    x_min = bb.xmin * w
+    y_min = bb.ymin * h
+    x_max = (bb.xmin + bb.width) * w
+    y_max = (bb.ymin + bb.height) * h
+
+    return np.array([[x_min, y_min], [x_max, y_max]], dtype=np.float32)
 
 
 # ---------------------------------------------------------------------------
@@ -306,23 +275,26 @@ class TeaserProcessorOptimized:
 
         prev_box: torch.Tensor | None = None
 
+        from tqdm import tqdm
+
         # --- MediaPipe detection per frame ---
         valid_indices: list[int] = []
         valid_frames: list[np.ndarray] = []
         selected_boxes: list[torch.Tensor] = []
         selected_scores: list[torch.Tensor] = []
 
-        for i, frame_bgr in enumerate(frames):
+        for i, frame_bgr in tqdm(enumerate(frames), total=total_frames, desc="Face detection"):
             frame_rgb = frame_bgr[:, :, ::-1].copy()  # BGR → RGB
-            landmarks = _detect_face_mediapipe(self.detector, frame_rgb)
+            bbox = _detect_face_mediapipe(self.detector, frame_rgb)
 
-            if landmarks is None:
+            if bbox is None:
                 continue
 
-            # Convert landmarks to xyxy bounding box
-            x_min, y_min = landmarks.min(axis=0)
-            x_max, y_max = landmarks.max(axis=0)
-            box = torch.tensor([x_min, y_min, x_max, y_max], dtype=torch.float32)
+            # bbox is [[x_min, y_min], [x_max, y_max]]
+            box = torch.tensor(
+                [bbox[0, 0], bbox[0, 1], bbox[1, 0], bbox[1, 1]],
+                dtype=torch.float32,
+            )
 
             # IoU tracking for multi-face consistency (shouldn't happen with
             # num_faces=1, but kept for robustness)

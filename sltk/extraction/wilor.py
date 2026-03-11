@@ -220,14 +220,19 @@ class WiLoRExtractor(PoseExtractor):
 
             # Read all frames on CPU (numpy, ~2 GB for a typical video)
             all_frames_np = read_video_frames(video_path)
+            from tqdm import tqdm
+
             total = len(all_frames_np)
             batch_size = self.config.img_batch_size
 
             # Accumulate results across batches
             all_results: list[dict] = []
+            n_batches = (total + batch_size - 1) // batch_size
 
-            for start in range(0, total, batch_size):
+            pbar = tqdm(range(0, total, batch_size), total=n_batches, desc="WiLoR inference")
+            for start in pbar:
                 end = min(start + batch_size, total)
+                pbar.set_postfix(frames=f"{end}/{total}")
                 chunk_np = all_frames_np[start:end]
                 chunk_gpu = torch.from_numpy(chunk_np).to(self.config.device)
 
@@ -281,12 +286,11 @@ class WiLoRExtractor(PoseExtractor):
                 "num_detections": 0,
                 "kpts_2d": np.empty((0, 21, 2)),
                 "kpts_3d": np.empty((0, 21, 3)),
-                "frame_idx": np.empty((0,), dtype=np.int32),
-                "right": np.empty((0,), dtype=np.float32),
+                "img_idx": np.empty((0,), dtype=np.int32),
+                "right": np.empty((0,), dtype=bool),
             }
 
         merged: dict = {}
-        # Concatenate all array-valued keys
         for key in batch_results[0]:
             vals = [r[key] for r in batch_results if key in r]
             if isinstance(vals[0], np.ndarray):
@@ -294,7 +298,6 @@ class WiLoRExtractor(PoseExtractor):
             elif isinstance(vals[0], (int, float)):
                 merged[key] = sum(vals)
             elif isinstance(vals[0], dict):
-                # Recursively merge nested dicts (e.g. mano params)
                 sub_merged: dict = {}
                 for sub_key in vals[0]:
                     sub_vals = [v[sub_key] for v in vals if sub_key in v]
@@ -305,6 +308,10 @@ class WiLoRExtractor(PoseExtractor):
                 merged[key] = sub_merged
             else:
                 merged[key] = vals[-1]
+
+        # Compute num_detections from merged arrays
+        if "img_idx" in merged:
+            merged["num_detections"] = len(merged["img_idx"])
         return merged
 
     def _decode_video_gpu(self, video_path: Path) -> torch.Tensor:
@@ -349,29 +356,28 @@ class WiLoRExtractor(PoseExtractor):
         fps: float,
         num_frames: int,
     ) -> PoseSequence:
-        """Convert WiLoR results to PoseSequence."""
-        # WiLoR outputs sparse detections with frame_idx
-        # Convert to dense (T, N, C) format for PoseSequence
+        """Convert WiLoR results to PoseSequence.
 
-        kpts_3d = results.get("kpts_3d", np.array([]))
-        frame_idx = results.get("frame_idx", np.array([]))
-        right = results.get("right", np.array([]))
+        The processor returns flat per-detection arrays with ``img_idx``
+        indicating which frame each detection belongs to.  We convert
+        these into a dense ``(T, 42, 3)`` array (21 left + 21 right).
+        """
+        kpts_3d = results.get("kpts_3d", np.empty((0, 21, 3)))
+        img_idx = results.get("img_idx", np.empty((0,), dtype=np.int32))
+        right = results.get("right", np.empty((0,), dtype=bool))
 
-        # Initialize dense arrays (T, 2*21, 3) for left and right hands
+        # Dense arrays: (T, 42, 3) for left_hand[0:21] + right_hand[21:42]
         data = np.zeros((num_frames, 42, 3), dtype=np.float32)
         confidence = np.zeros((num_frames, 42), dtype=np.float32)
 
-        # Fill in detected poses
-        for frame in range(num_frames):
-            if frame < len(frame_idx):
-                start_idx, count = frame_idx[frame]
-                for i in range(count):
-                    det_idx = start_idx + i
-                    if det_idx < len(kpts_3d):
-                        is_right = right[det_idx] if det_idx < len(right) else True
-                        offset = 21 if is_right else 0
-                        data[frame, offset : offset + 21] = kpts_3d[det_idx]
-                        confidence[frame, offset : offset + 21] = 1.0
+        # Fill in detected poses using per-detection img_idx
+        for det_idx in range(len(img_idx)):
+            frame = int(img_idx[det_idx])
+            if 0 <= frame < num_frames and det_idx < len(kpts_3d):
+                is_right = bool(right[det_idx]) if det_idx < len(right) else True
+                offset = 21 if is_right else 0
+                data[frame, offset : offset + 21] = kpts_3d[det_idx]
+                confidence[frame, offset : offset + 21] = 1.0
 
         return PoseSequence(
             data=data,
@@ -383,7 +389,6 @@ class WiLoRExtractor(PoseExtractor):
                 "keypoint_order": ["left_hand", "right_hand"],
                 "sparse_results": {
                     "num_detections": len(kpts_3d),
-                    "frame_idx": frame_idx,
                 },
             },
         )

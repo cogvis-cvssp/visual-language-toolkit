@@ -45,11 +45,27 @@ def _read_mano_h5(file_path: Path) -> dict:
     """Read MANO data from a WiLoR H5 file."""
     params: dict = {"data": {}}
     with h5py.File(file_path, "r") as hf:
-        params["num_frames"] = hf.attrs["num_frames"]
-        params["frame_idx"] = hf["frame_idx"][:]
+        num_frames = int(hf.attrs["num_frames"])
+        params["num_frames"] = num_frames
         params["right"] = hf["right"][:]
         for key in hf["mano"].keys():
             params["data"][key] = hf["mano"][key][:]
+
+        # Support both dense frame_idx (T, 2) and flat img_idx (M,) formats
+        if "frame_idx" in hf:
+            params["frame_idx"] = hf["frame_idx"][:]
+        elif "img_idx" in hf:
+            img_idx = hf["img_idx"][:].astype(np.int32)
+            frame_idx = np.zeros((num_frames, 2), dtype=np.int32)
+            for det_idx, fid in enumerate(img_idx):
+                if 0 <= fid < num_frames:
+                    if frame_idx[fid, 1] == 0:
+                        frame_idx[fid] = [det_idx, 1]
+                    else:
+                        frame_idx[fid, 1] += 1
+            params["frame_idx"] = frame_idx
+        else:
+            params["frame_idx"] = np.zeros((num_frames, 2), dtype=np.int32)
     return params
 
 

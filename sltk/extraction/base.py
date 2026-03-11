@@ -340,10 +340,13 @@ def read_video_frames(
     if end_frame is None:
         end_frame = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
 
+    from tqdm import tqdm
+
     frames = []
     cap.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
+    total = (end_frame - start_frame + step - 1) // step
 
-    for i in range(start_frame, end_frame, step):
+    for i in tqdm(range(start_frame, end_frame, step), total=total, desc="Reading video"):
         ret, frame = cap.read()
         if not ret:
             break

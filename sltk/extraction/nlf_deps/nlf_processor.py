@@ -22,8 +22,8 @@ import logging
 import warnings
 
 # Suppress YOLO false positive warnings
-warnings.filterwarnings('ignore', message='.*torch.Tensor inputs should be normalized.*')
-warnings.filterwarnings('ignore', message='.*inference results will accumulate in RAM.*')
+warnings.filterwarnings("ignore", message=".*torch.Tensor inputs should be normalized.*")
+warnings.filterwarnings("ignore", message=".*inference results will accumulate in RAM.*")
 
 import torch
 
@@ -49,17 +49,17 @@ class NLFConfig:
     detector_name: str = "yolov8x"
 
     # Batch sizes (tuned for H200)
-    img_batch_size: int = 64        # Frames to decode at once (increased)
-    det_batch_size: int = 64        # Person detections for NLF at once (increased)
+    img_batch_size: int = 64  # Frames to decode at once (increased)
+    det_batch_size: int = 64  # Person detections for NLF at once (increased)
     person_prep_chunk_size: int = 64  # Person preprocessing chunk size (increased)
 
     # Performance options
-    use_compile: bool = False       # Use torch.compile for model
-    use_amp: bool = True           # Use automatic mixed precision
+    use_compile: bool = False  # Use torch.compile for model
+    use_amp: bool = True  # Use automatic mixed precision
     compile_mode: str = "max-autotune"  # torch.compile mode
 
     # YOLO specific
-    yolo_img_size: int = 640       # YOLO input resolution
+    yolo_img_size: int = 640  # YOLO input resolution
 
     # Model parameters
     fov: float = 55.0
@@ -131,14 +131,16 @@ class NLFProcessorOptimized:
         self.nlf_model = torch.jit.load(self.config.nlf_model_path).to(self.device).eval()
 
         # Optionally compile model for faster inference
-        if self.config.use_compile and hasattr(torch, 'compile'):
+        if self.config.use_compile and hasattr(torch, "compile"):
             try:
                 self.nlf_model = torch.compile(
                     self.nlf_model,
                     mode=self.config.compile_mode,
                     fullgraph=False,  # Allow graph breaks for compatibility
                 )
-                logger.info("NLF model compiled successfully with mode=%s", self.config.compile_mode)
+                logger.info(
+                    "NLF model compiled successfully with mode=%s", self.config.compile_mode
+                )
             except Exception as e:
                 logger.warning("torch.compile failed, using eager mode: %s", e)
 
@@ -147,24 +149,35 @@ class NLFProcessorOptimized:
         from ultralytics import YOLO
 
         # Load YOLO with explicit device specification
-        device_str = str(self.device).replace('cuda:', '')  # YOLO wants '0' not 'cuda:0'
+        device_str = str(self.device).replace("cuda:", "")  # YOLO wants '0' not 'cuda:0'
         self.detector = YOLO(self.config.yolo_model_path)
         self.detector.to(self.device)
 
         # Force model to GPU (newer ultralytics may need this)
-        if hasattr(self.detector, 'model'):
+        if hasattr(self.detector, "model"):
             self.detector.model = self.detector.model.to(self.device)
 
-        logger.info("NLF YOLO detector loaded on %s", self.detector.device if hasattr(self.detector, 'device') else 'unknown')
+        logger.info(
+            "NLF YOLO detector loaded on %s",
+            self.detector.device if hasattr(self.detector, "device") else "unknown",
+        )
 
         # Warmup detector
         # YOLO expects: BCHW, float32, [0,1] normalized
         dummy = torch.zeros(
-            1, 3, self.config.yolo_img_size, self.config.yolo_img_size,
-            dtype=torch.float32, device=self.device
+            1,
+            3,
+            self.config.yolo_img_size,
+            self.config.yolo_img_size,
+            dtype=torch.float32,
+            device=self.device,
         )
         with torch.no_grad():
-            _ = self.detector(dummy, verbose=False, device=self.device.index if hasattr(self.device, 'index') else 0)
+            _ = self.detector(
+                dummy,
+                verbose=False,
+                device=self.device.index if hasattr(self.device, "index") else 0,
+            )
 
     @torch.no_grad()
     def detect_persons(
@@ -191,11 +204,10 @@ class NLFProcessorOptimized:
         # Convert NHWC uint8 -> NCHW float32 normalized
         # IMPORTANT: .contiguous() needed after permute to avoid view() errors downstream
         frames_nchw = (
-            frames
-            .permute(0, 3, 1, 2)        # NHWC -> NCHW (changes strides, not contiguous)
-            .contiguous()               # Make contiguous in memory
-            .to(dtype=torch.float32)    # uint8 -> float32
-            .div_(255.0)                # [0,255] -> [0,1]
+            frames.permute(0, 3, 1, 2)  # NHWC -> NCHW (changes strides, not contiguous)
+            .contiguous()  # Make contiguous in memory
+            .to(dtype=torch.float32)  # uint8 -> float32
+            .div_(255.0)  # [0,255] -> [0,1]
         )
 
         # YOLO requires dimensions divisible by stride (32)
@@ -213,7 +225,7 @@ class NLFProcessorOptimized:
                 conf=self.config.detection_confidence,
                 classes=[0],  # Person class only
                 verbose=False,
-                device=self.device.index if hasattr(self.device, 'index') else 0,
+                device=self.device.index if hasattr(self.device, "index") else 0,
             )
 
         # Synchronize detection stream
@@ -230,7 +242,7 @@ class NLFProcessorOptimized:
 
             # Extract boxes, classes, and confidences (already on GPU)
             boxes = det.boxes.xyxy.clone()  # (n_det, 4)
-            confs = det.boxes.conf          # (n_det,)
+            confs = det.boxes.conf  # (n_det,)
 
             # Scale boxes back to original image coordinates
             boxes[:, [0, 2]] = (boxes[:, [0, 2]] - pad_w) / scale  # x coordinates
@@ -244,9 +256,7 @@ class NLFProcessorOptimized:
 
             all_boxes.append(boxes)
             # IMPORTANT: Use RELATIVE index (i) not absolute (base_frame_idx + i)
-            all_img_indices.append(
-                torch.full((n_det,), i, dtype=torch.int64, device=self.device)
-            )
+            all_img_indices.append(torch.full((n_det,), i, dtype=torch.int64, device=self.device))
             all_confidences.append(confs)
 
         # Handle no detections case
@@ -299,7 +309,7 @@ class NLFProcessorOptimized:
             frames_resized = F.interpolate(
                 frames,
                 size=(new_h, new_w),
-                mode='bilinear',
+                mode="bilinear",
                 align_corners=False,
             )
         else:
@@ -320,7 +330,7 @@ class NLFProcessorOptimized:
             frames_padded = F.pad(
                 frames_resized,
                 (pad_left, pad_right, pad_top, pad_bottom),
-                mode='constant',
+                mode="constant",
                 value=0.5,  # YOLO uses gray padding
             )
         else:
@@ -361,9 +371,7 @@ class NLFProcessorOptimized:
 
         # Pre-process all detections using GPU person preprocessor
         # img_indices here are RELATIVE (0 to N-1) for correct indexing into frames
-        preprocessed = self.person_preprocessor(
-            frames, boxes, img_indices, confidences
-        )
+        preprocessed = self.person_preprocessor(frames, boxes, img_indices, confidences)
 
         # Output accumulators (GPU tensors)
         all_boxes_gpu = []
@@ -373,15 +381,15 @@ class NLFProcessorOptimized:
         all_joint_uncertainties_gpu = []
         all_img_idx_gpu = []
         all_smplx_params = {
-            'global_orient': [],
-            'body_pose': [],
-            'betas': [],
-            'trans': [],
-            'left_hand_pose': [],
-            'right_hand_pose': [],
-            'jaw_pose': [],
-            'leye_pose': [],
-            'reye_pose': [],
+            "global_orient": [],
+            "body_pose": [],
+            "betas": [],
+            "trans": [],
+            "left_hand_pose": [],
+            "right_hand_pose": [],
+            "jaw_pose": [],
+            "leye_pose": [],
+            "reye_pose": [],
         }
 
         # Process in batches for memory efficiency
@@ -389,8 +397,7 @@ class NLFProcessorOptimized:
             batch_end = min(batch_start + det_batch_size, num_detections)
 
             # Slice preprocessed batch
-            batch_imgs = preprocessed['img'][batch_start:batch_end]
-
+            batch_imgs = preprocessed["img"][batch_start:batch_end]
 
             # Run NLF inference with AMP
             with torch.cuda.stream(self.inference_stream):
@@ -398,11 +405,20 @@ class NLFProcessorOptimized:
                     if self.config.use_amp:
                         with torch.cuda.amp.autocast():
                             # NLF expects (N, 3, H, W) float32 normalized images
-                            preds = self.nlf_model.detect_smpl_batched(batch_imgs, model_name='smplx')
+                            preds = self.nlf_model.detect_smpl_batched(
+                                batch_imgs, model_name="smplx"
+                            )
                     else:
-                        preds = self.nlf_model.detect_smpl_batched(batch_imgs, model_name='smplx')
+                        preds = self.nlf_model.detect_smpl_batched(batch_imgs, model_name="smplx")
                 except Exception as e:
-                    logger.error("NLF inference failed on batch %d-%d: %s: %s", batch_start, batch_end, type(e).__name__, e, exc_info=True)
+                    logger.error(
+                        "NLF inference failed on batch %d-%d: %s: %s",
+                        batch_start,
+                        batch_end,
+                        type(e).__name__,
+                        e,
+                        exc_info=True,
+                    )
                     return None
 
             # Wait for inference to complete
@@ -412,7 +428,7 @@ class NLFProcessorOptimized:
             # NLF returns dict with keys: pose, betas, trans, joints3d, joints2d, joint_uncertainties, etc.
             # Note: boxes come from YOLO detection, not from NLF
             # NLF returns lists with batch dimension: pred[key][0] contains the actual batch data
-            if 'pose' in preds and 'joints3d' in preds:
+            if "pose" in preds and "joints3d" in preds:
                 # Use YOLO detection boxes and confidences (passed as parameters, sliced for this batch)
                 batch_boxes = boxes[batch_start:batch_end]
                 batch_confidences = confidences[batch_start:batch_end]
@@ -420,26 +436,26 @@ class NLFProcessorOptimized:
                 all_confidences_gpu.append(batch_confidences)
 
                 # Extract NLF outputs - unwrap batch dimension [0]
-                all_joints3d_gpu.append(preds['joints3d'][0])
-                all_joints2d_gpu.append(preds['joints2d'][0])
-                all_joint_uncertainties_gpu.append(preds['joint_uncertainties'][0])
+                all_joints3d_gpu.append(preds["joints3d"][0])
+                all_joints2d_gpu.append(preds["joints2d"][0])
+                all_joint_uncertainties_gpu.append(preds["joint_uncertainties"][0])
 
                 # Image indices (relative, will convert to absolute later)
-                batch_img_idx = preprocessed['img_idx'][batch_start:batch_end]
+                batch_img_idx = preprocessed["img_idx"][batch_start:batch_end]
                 all_img_idx_gpu.append(batch_img_idx)
 
                 # SMPLX parameters - parse pose tensor
-                pose = preds['pose'][0]  # Unwrap batch: [0] -> (N, 165) - full pose
-                all_smplx_params['global_orient'].append(pose[:, :3])
-                all_smplx_params['body_pose'].append(pose[:, 3:66])
-                all_smplx_params['jaw_pose'].append(pose[:, 66:69])
-                all_smplx_params['leye_pose'].append(pose[:, 69:72])
-                all_smplx_params['reye_pose'].append(pose[:, 72:75])
-                all_smplx_params['left_hand_pose'].append(pose[:, 75:120])
-                all_smplx_params['right_hand_pose'].append(pose[:, 120:165])
+                pose = preds["pose"][0]  # Unwrap batch: [0] -> (N, 165) - full pose
+                all_smplx_params["global_orient"].append(pose[:, :3])
+                all_smplx_params["body_pose"].append(pose[:, 3:66])
+                all_smplx_params["jaw_pose"].append(pose[:, 66:69])
+                all_smplx_params["leye_pose"].append(pose[:, 69:72])
+                all_smplx_params["reye_pose"].append(pose[:, 72:75])
+                all_smplx_params["left_hand_pose"].append(pose[:, 75:120])
+                all_smplx_params["right_hand_pose"].append(pose[:, 120:165])
 
-                all_smplx_params['betas'].append(preds['betas'][0])
-                all_smplx_params['trans'].append(preds['trans'][0])
+                all_smplx_params["betas"].append(preds["betas"][0])
+                all_smplx_params["trans"].append(preds["trans"][0])
 
         # Handle case of no detections
         if len(all_boxes_gpu) == 0:
@@ -453,30 +469,23 @@ class NLFProcessorOptimized:
         joint_uncertainties_gpu = torch.cat(all_joint_uncertainties_gpu, dim=0)
         img_idx_gpu = torch.cat(all_img_idx_gpu, dim=0)
 
-        smplx_params_gpu = {
-            key: torch.cat(vals, dim=0)
-            for key, vals in all_smplx_params.items()
-        }
+        smplx_params_gpu = {key: torch.cat(vals, dim=0) for key, vals in all_smplx_params.items()}
 
         # Convert RELATIVE img_idx to ABSOLUTE by adding base_frame_idx
         # Single transfer to CPU at end
         img_idx_absolute = img_idx_gpu.cpu().numpy().astype(np.int32) + base_frame_idx
 
         # Add confidence scores to boxes
-        boxes_with_conf = torch.cat([
-            boxes_gpu,
-            confidences_gpu.unsqueeze(1)
-        ], dim=1)
+        boxes_with_conf = torch.cat([boxes_gpu, confidences_gpu.unsqueeze(1)], dim=1)
 
         return {
-            'img_idx': img_idx_absolute,
-            'boxes': boxes_with_conf.cpu().numpy().astype(np.float32),
-            'joints3d': joints3d_gpu.cpu().numpy().astype(np.float32),
-            'joints2d': joints2d_gpu.cpu().numpy().astype(np.float32),
-            'joint_uncertainties': joint_uncertainties_gpu.cpu().numpy().astype(np.float32),
-            'smplx': {
-                key: val.cpu().numpy().astype(np.float32)
-                for key, val in smplx_params_gpu.items()
+            "img_idx": img_idx_absolute,
+            "boxes": boxes_with_conf.cpu().numpy().astype(np.float32),
+            "joints3d": joints3d_gpu.cpu().numpy().astype(np.float32),
+            "joints2d": joints2d_gpu.cpu().numpy().astype(np.float32),
+            "joint_uncertainties": joint_uncertainties_gpu.cpu().numpy().astype(np.float32),
+            "smplx": {
+                key: val.cpu().numpy().astype(np.float32) for key, val in smplx_params_gpu.items()
             },
         }
 
@@ -501,8 +510,18 @@ class NLFProcessorOptimized:
             Dictionary with all SMPLX estimation results, or None if no persons detected.
         """
         # Output accumulators
-        raw_outputs = {'boxes': [], 'joints3d': [], 'joints2d': [], 'joint_uncertainties': [],
-                      'pose': [], 'betas': [], 'trans': [], 'img_idx': []}
+        raw_outputs = {
+            "boxes": [],
+            "joints3d": [],
+            "joints2d": [],
+            "joint_uncertainties": [],
+            "pose": [],
+            "betas": [],
+            "trans": [],
+            "img_idx": [],
+        }
+
+        from tqdm import tqdm
 
         num_frames = frames.shape[0]
 
@@ -510,8 +529,11 @@ class NLFProcessorOptimized:
         # NLF's detect_smpl_batched can process multiple frames at once
         # RTX 3090 (24GB) can handle ~32 frames, H200 can handle more
         nlf_batch_size = min(32, num_frames)  # Process as many frames as possible
+        n_batches = (num_frames + nlf_batch_size - 1) // nlf_batch_size
 
-        for batch_start in range(0, num_frames, nlf_batch_size):
+        for batch_start in tqdm(
+            range(0, num_frames, nlf_batch_size), total=n_batches, desc="NLF inference"
+        ):
             batch_end = min(batch_start + nlf_batch_size, num_frames)
             batch_frames = frames[batch_start:batch_end]
 
@@ -522,9 +544,15 @@ class NLFProcessorOptimized:
             with torch.inference_mode():
                 try:
                     # Process entire batch at once - MUCH faster than per-frame!
-                    preds = self.nlf_model.detect_smpl_batched(batch_tensor, model_name='smplx')
+                    preds = self.nlf_model.detect_smpl_batched(batch_tensor, model_name="smplx")
                 except Exception as e:
-                    logger.error("NLF inference failed on batch %d-%d: %s: %s", batch_start, batch_end, type(e).__name__, e)
+                    logger.error(
+                        "NLF inference failed on batch %d-%d: %s: %s",
+                        batch_start,
+                        batch_end,
+                        type(e).__name__,
+                        e,
+                    )
                     continue
 
             # Process results for each frame in the batch
@@ -533,17 +561,25 @@ class NLFProcessorOptimized:
                 frame_idx = batch_start + local_idx
 
                 # Check if this frame has detections
-                if 'boxes' not in preds or len(preds['boxes']) <= local_idx:
+                if "boxes" not in preds or len(preds["boxes"]) <= local_idx:
                     continue
 
-                frame_boxes = preds['boxes'][local_idx]
+                frame_boxes = preds["boxes"][local_idx]
                 if len(frame_boxes) == 0:
                     continue
 
                 num_detections = len(frame_boxes)
 
                 # Accumulate results - batch the GPU->CPU transfer
-                for key in ['boxes', 'joints3d', 'joints2d', 'joint_uncertainties', 'pose', 'betas', 'trans']:
+                for key in [
+                    "boxes",
+                    "joints3d",
+                    "joints2d",
+                    "joint_uncertainties",
+                    "pose",
+                    "betas",
+                    "trans",
+                ]:
                     if key in preds and len(preds[key]) > local_idx:
                         frame_data = preds[key][local_idx]
                         if num_detections > 0:
@@ -554,10 +590,10 @@ class NLFProcessorOptimized:
 
                 # Add frame indices for each detection
                 for j in range(num_detections):
-                    raw_outputs['img_idx'].append(base_frame_idx + frame_idx)
+                    raw_outputs["img_idx"].append(base_frame_idx + frame_idx)
 
         # Handle case of no detections
-        if len(raw_outputs['boxes']) == 0:
+        if len(raw_outputs["boxes"]) == 0:
             return None
 
         # Convert lists to numpy arrays
@@ -565,22 +601,22 @@ class NLFProcessorOptimized:
 
         # Reformat SMPLX parameters to match schema
         smplx_params = {
-            'global_orient': clean_outputs['pose'][:, :3],
-            'body_pose': clean_outputs['pose'][:, 3:66],
-            'jaw_pose': clean_outputs['pose'][:, 66:69],
-            'leye_pose': clean_outputs['pose'][:, 69:72],
-            'reye_pose': clean_outputs['pose'][:, 72:75],
-            'left_hand_pose': clean_outputs['pose'][:, 75:120],
-            'right_hand_pose': clean_outputs['pose'][:, 120:165],
-            'betas': clean_outputs['betas'],
-            'trans': clean_outputs['trans'],
+            "global_orient": clean_outputs["pose"][:, :3],
+            "body_pose": clean_outputs["pose"][:, 3:66],
+            "jaw_pose": clean_outputs["pose"][:, 66:69],
+            "leye_pose": clean_outputs["pose"][:, 69:72],
+            "reye_pose": clean_outputs["pose"][:, 72:75],
+            "left_hand_pose": clean_outputs["pose"][:, 75:120],
+            "right_hand_pose": clean_outputs["pose"][:, 120:165],
+            "betas": clean_outputs["betas"],
+            "trans": clean_outputs["trans"],
         }
 
         return {
-            'boxes': clean_outputs['boxes'],
-            'joints3d': clean_outputs['joints3d'],
-            'joints2d': clean_outputs['joints2d'],
-            'joint_uncertainties': clean_outputs['joint_uncertainties'],
-            'img_idx': clean_outputs['img_idx'].astype(np.int32),
-            'smplx': smplx_params,
+            "boxes": clean_outputs["boxes"],
+            "joints3d": clean_outputs["joints3d"],
+            "joints2d": clean_outputs["joints2d"],
+            "joint_uncertainties": clean_outputs["joint_uncertainties"],
+            "img_idx": clean_outputs["img_idx"].astype(np.int32),
+            "smplx": smplx_params,
         }

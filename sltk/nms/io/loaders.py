@@ -24,11 +24,16 @@ def load_teaser_data(
     a TrackingQuality assessment.
     """
     with h5py.File(h5_path, "r") as f:
-        if person not in f:
+        # Support both person-grouped (f["0"]/flame/...) and flat (f/flame/...) formats
+        if person in f and isinstance(f[person], h5py.Group):
+            grp = f[person]
+        elif "flame" in f:
+            # Flat format: data at root level (single-person TEASER output)
+            grp = f
+        else:
             available = list(f.keys())
             raise KeyError(f"Person '{person}' not in {h5_path}. Available: {available}")
 
-        grp = f[person]
         eyelid_both = grp["flame/eyelid_params"][:].astype(np.float64)
         successful_frames = grp["successful_frames"][:].astype(np.int64)
 

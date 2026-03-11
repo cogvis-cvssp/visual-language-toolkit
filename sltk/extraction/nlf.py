@@ -205,6 +205,8 @@ class NLFExtractor(PoseExtractor):
 
             # Process frames
             results = self._processor.process_frames(frames, base_frame_idx=0)
+            if results is None:
+                results = {}
 
             # Convert to PoseSequence
             poses = self._results_to_poses(results, info["fps"], info["num_frames"])
@@ -212,7 +214,7 @@ class NLFExtractor(PoseExtractor):
             result = ExtractionResult(
                 poses=poses,
                 num_frames=info["num_frames"],
-                num_detections=results.get("num_detections", 0),
+                num_detections=len(results.get("img_idx", [])),
                 fps=info["fps"],
                 metadata={
                     "source_video": str(video_path),
@@ -275,26 +277,30 @@ class NLFExtractor(PoseExtractor):
         fps: float,
         num_frames: int,
     ) -> PoseSequence:
-        """Convert NLF results to PoseSequence."""
-        # NLF outputs sparse detections with frame_idx
-        joints3d = results.get("joints3d", np.array([]))
-        frame_idx = results.get("frame_idx", np.array([]))
+        """Convert NLF results to PoseSequence.
 
-        # Initialize dense arrays (T, 55, 3) for SMPLX joints
+        The processor returns flat per-detection arrays with ``img_idx``
+        indicating which frame each detection belongs to.  We convert
+        these into a dense ``(T, 55, 3)`` array (one person per frame).
+        """
+        joints3d = results.get("joints3d", np.empty((0, 55, 3)))
+        img_idx = results.get("img_idx", np.empty((0,), dtype=np.int32))
+
+        # Dense arrays: (T, 55, 3) for SMPLX joints
         data = np.zeros((num_frames, 55, 3), dtype=np.float32)
         confidence = np.zeros((num_frames, 55), dtype=np.float32)
+        uncertainties = results.get("joint_uncertainties", None)
 
-        # Fill in detected poses (take first detection per frame)
-        for frame in range(num_frames):
-            if frame < len(frame_idx):
-                start_idx, count = frame_idx[frame]
-                if count > 0 and start_idx < len(joints3d):
-                    data[frame] = joints3d[start_idx]
-                    conf = results.get("joint_uncertainties", None)
-                    if conf is not None and start_idx < len(conf):
-                        confidence[frame] = 1.0 - np.clip(conf[start_idx], 0, 1)
-                    else:
-                        confidence[frame] = 1.0
+        # Fill in detected poses using per-detection img_idx
+        # Take first detection per frame (overwritten if multiple)
+        for det_idx in range(len(img_idx)):
+            frame = int(img_idx[det_idx])
+            if 0 <= frame < num_frames and det_idx < len(joints3d):
+                data[frame] = joints3d[det_idx]
+                if uncertainties is not None and det_idx < len(uncertainties):
+                    confidence[frame] = 1.0 - np.clip(uncertainties[det_idx], 0, 1)
+                else:
+                    confidence[frame] = 1.0
 
         return PoseSequence(
             data=data,
@@ -306,7 +312,6 @@ class NLFExtractor(PoseExtractor):
                 "keypoint_format": "smplx_55",
                 "sparse_results": {
                     "num_detections": len(joints3d),
-                    "frame_idx": frame_idx,
                 },
             },
         )
@@ -389,12 +394,14 @@ class NLFExtractor(PoseExtractor):
         frames_tensor = torch.from_numpy(frames).to(self.config.device)
 
         results = self._processor.process_frames(frames_tensor, base_frame_idx=0)
+        if results is None:
+            results = {}
         poses = self._results_to_poses(results, fps, len(frames))
 
         return ExtractionResult(
             poses=poses,
             num_frames=len(frames),
-            num_detections=results.get("num_detections", 0),
+            num_detections=len(results.get("img_idx", [])),
             fps=fps,
         )
 

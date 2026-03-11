@@ -182,13 +182,19 @@ class TeaserExtractor(PoseExtractor):
                     fps=info.get("fps", 25.0),
                 )
 
+            from tqdm import tqdm
+
             total_frames = info["num_frames"]
             batch_size = self.config.img_batch_size
 
             # Accumulate results across batches
             all_results: list[dict[str, Any]] = []
+            n_batches = (total_frames + batch_size - 1) // batch_size
 
-            for batch_start in range(0, total_frames, batch_size):
+            pbar = tqdm(
+                range(0, total_frames, batch_size), total=n_batches, desc="TEASER inference"
+            )
+            for batch_start in pbar:
                 batch_frames: list[np.ndarray] = []
                 batch_indices: list[int] = []
 
@@ -202,6 +208,7 @@ class TeaserExtractor(PoseExtractor):
                 if not batch_frames:
                     break
 
+                pbar.set_postfix(frames=f"{batch_start + len(batch_frames)}/{total_frames}")
                 batch_result = self._processor.process_frames(batch_frames, batch_indices)
                 all_results.append(batch_result)
 
